@@ -69,7 +69,7 @@ n = 13
 offset = "+19d"
 
 [[extra.audiences]]
-description = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"

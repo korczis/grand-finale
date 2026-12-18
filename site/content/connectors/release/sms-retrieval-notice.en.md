@@ -40,21 +40,21 @@ status = "inert"
 summary = "Real SMS. Inert: delivery receipts are not yet a verified observation."
 
 [[extra.audiences]]
-description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"

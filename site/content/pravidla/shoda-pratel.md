@@ -127,14 +127,14 @@ n = 11
 offset = "+10d"
 
 [[extra.audiences]]
-description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Marek drží celý projekt sám a chce předem určit, kdo ho převezme, kdyby se odmlčel."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"

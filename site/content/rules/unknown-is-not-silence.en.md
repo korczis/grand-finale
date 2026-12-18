@@ -168,14 +168,14 @@ n = 3
 offset = "+7d"
 
 [[extra.audiences]]
-description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
-description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"

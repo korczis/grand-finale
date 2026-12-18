@@ -35,21 +35,21 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.audiences]]
-description = "Jana chce předem určit, kdo jednou dostane rodinné fotografie a dopisy, a nechce, aby se to stalo omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Vít chce plán provozovat na vlastních strojích a každé jeho pravidlo si nejdřív přečíst a vyzkoušet."
+description = "Vít vypne dva ze tří svých serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"

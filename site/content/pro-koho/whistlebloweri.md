@@ -333,8 +333,10 @@ status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
 [extra.sheet]
+else_title = "Co se může stát"
 lead = "Petra připravila důvěrný balík pro editora a právníka. Pak skončí v nemocnici bez telefonu a plán se dá do pohybu. Vrátí se, když ještě běží ochranná lhůta. Stačí jeden její podpis a nic se nepředá."
 name = "Petra"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Platné odvolání nebo pozdní odpověď cyklus uzavře bez předání."
@@ -426,7 +428,7 @@ title = "Jak plán pomáhá"
 [[extra.sheet.parts]]
 key = "course"
 text = ["Plán nese podpis Petřiným klíčem. Každá změna chce nový podpis.", "Okno vyprší, dva ze tří přátel potvrdí, že ji nezastihli, a servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta; do jejího konce může Petra vše zastavit.", "Petra podepíše odvolání svým klíčem: nic se nepředá a cyklus se uzavře."]
-title = "Co se stalo"
+title = "Krok za krokem"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -446,7 +448,7 @@ scenario = "cancel-during-hold"
 name = "Petra"
 paragraph = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka. Oba si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
 perex = "Petra připravila důvěrný balík pro editora a právníka. Pak skončí v nemocnici bez telefonu a plán se dá do pohybu. Vrátí se, když ještě běží ochranná lhůta. Stačí jeden její podpis a nic se nepředá."
-sentence = "Petra chce, aby její důvěrné dokumenty dostali jen lidé, které si vybrala, a aby to mohla do poslední chvíle zastavit."
+sentence = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 
 [extra.use_case]
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."

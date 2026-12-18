@@ -293,7 +293,7 @@ outcome = "Cyklus se uzavře jako potvrzený; žádný účinek, další výzva 
 situation = "Okno vyprší bez odpovědi, kanály byly zdravé. Ana během okna přátel podepíše, že autora plánu zastihla."
 
 [extra.story.audience]
-description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"

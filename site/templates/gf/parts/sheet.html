@@ -14,10 +14,10 @@
       <ol class="mt-2 space-y-1 text-sm" data-sheet-moments>{% for m in ex.sheet.moments %}
         <li class="flex gap-3"><span class="w-16 shrink-0 font-mono">{{ m.offset }}</span><span>{{ m.label }}{% if m.times > 1 %} ({{ m.times }}×){% endif %}</span></li>{% endfor %}
       </ol></section>
-    <section><h4 class="font-semibold text-heading">{{ trans(key="sheet_else", lang=lang) }}</h4>
+    <section><h4 class="font-semibold text-heading">{{ ex.sheet.else_title }}</h4>
       <dl class="mt-2 space-y-2 text-sm" data-sheet-else>{% for row in ex.sheet.else %}
         <div><dt class="font-medium text-heading">{{ row.when }}</dt><dd>{{ row.then }}</dd></div>{% endfor %}
       </dl></section>
   </div>
-  <p class="mt-6 border-t border-default pt-3 text-sm text-body-subtle" data-sheet-source>{{ trans(key="sheet_source", lang=lang) }} <span class="break-all font-mono">{{ ex.sheet.run.scenario }}, {{ ex.sheet.run.digest }}</span><br><span class="break-all">{{ ctx.permalink | safe }}</span></p>
+  <p class="mt-6 border-t border-default pt-3 text-sm text-body-subtle" data-sheet-source>{{ ex.sheet.source }} <span class="break-all font-mono">{{ ex.sheet.run.scenario }}, {{ ex.sheet.run.digest }}</span><br><span class="break-all">{{ ctx.permalink | safe }}</span></p>
 </article>

@@ -35,14 +35,14 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
-description = "Jana chce předem určit, kdo jednou dostane rodinné fotografie a dopisy, a nechce, aby se to stalo omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -185,8 +185,10 @@ status = "implemented"
 title = "Vědomé potvrzení uzavře cyklus"
 
 [extra.sheet]
+else_title = "Když to jde jinak"
 lead = "Klára fotí v horách a na výzvu odpoví pozdě. Plán se mezitím začal ptát přátel. Nevadí: dokud se nic nepředalo, platí i pozdní odpověď."
 name = "Klára"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Nepočítá se"

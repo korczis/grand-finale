@@ -35,14 +35,14 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.audiences]]
-description = "Petra chce, aby její důvěrné dokumenty dostali jen lidé, které si vybrala, a aby to mohla do poslední chvíle zastavit."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
-description = "Tomáš pracuje tam, kde vypadává signál, a nechce, aby si někdo výpadek vyložil jako jeho mlčení."
+description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"

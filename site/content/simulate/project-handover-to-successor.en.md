@@ -430,7 +430,7 @@ outcome = "The (made-up) handover runbook goes to the named successor alone, exa
 situation = "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch."
 
 [extra.story.audience]
-description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"

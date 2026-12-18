@@ -74,14 +74,14 @@ n = 16
 offset = "+13d1h"
 
 [[extra.audiences]]
-description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
+description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"

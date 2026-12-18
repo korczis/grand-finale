@@ -30,14 +30,14 @@ status_label = "navrženo"
 title_tag = "Potvrzení přes oznámení v mobilu jedním dotykem · Grand Finale"
 
 [[extra.audiences]]
-description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Jana chce předem určit, kdo jednou dostane rodinné fotografie a dopisy, a nechce, aby se to stalo omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"

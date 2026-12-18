@@ -522,8 +522,10 @@ status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [extra.sheet]
+else_title = "Co se může stát"
 lead = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana s ní včera mluvila, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
 name = "Ana"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Jedno potvrzené setkání (podle plánu) cyklus uzavře."
@@ -585,7 +587,7 @@ title = "Jak plán pomáhá"
 [[extra.sheet.parts]]
 key = "course"
 text = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
-title = "Co se stalo"
+title = "Krok za krokem"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -605,7 +607,7 @@ scenario = "friend-confirms-contact"
 name = "Ana"
 paragraph = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 perex = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana s ní včera mluvila, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
-sentence = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
+sentence = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 
 [extra.use_case]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."

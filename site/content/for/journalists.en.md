@@ -534,8 +534,10 @@ status = "implemented"
 title = "Neither activity nor a link fetch is a confirmation"
 
 [extra.sheet]
+else_title = "What can happen"
 lead = "Tomáš is on assignment and the signal is weak. When the connection fails, silence alone cannot tell whether it is him or the network. The plan does not guess: it stops, asks no friends and hands nothing over."
 name = "Tomáš"
+source = "The times and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "A valid reply on any channel closes the cycle."
@@ -582,7 +584,7 @@ title = "How the plan helps"
 [[extra.sheet.parts]]
 key = "course"
 text = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses, the friends are not asked and nothing is handed over."]
-title = "What happened"
+title = "Step by step"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -602,7 +604,7 @@ scenario = "channel-outage"
 name = "Tomáš"
 paragraph = "Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."
 perex = "Tomáš is on assignment and the signal is weak. When the connection fails, silence alone cannot tell whether it is him or the network. The plan does not guess: it stops, asks no friends and hands nothing over."
-sentence = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
+sentence = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 
 [[extra.templates]]
 id = "journalist"

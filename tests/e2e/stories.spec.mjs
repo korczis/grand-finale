@@ -67,6 +67,8 @@ for (const [lang, list] of Object.entries(LIST)) {
       }
       await expect(page.locator('[data-sheet-part=course] li'), a.id).toHaveText(steps(a.b, lang));
       await expect(page.locator('[data-sheet-else] dd'), a.id).toHaveText(['on_confirm', 'on_unknown', 'on_effect'].map(t));
+      // A card says two different things: what happens to the person, and who finds themselves here.
+      expect(t('you_if').includes(t('sentence').split(' ').slice(1, 6).join(' ')), a.id).toBe(false);
       // The moments and the source are those of the scenario the audience's plan plays.
       const run = async () => [await page.locator('[data-sheet-moments] li').allTextContents(), await page.locator('[data-sheet-source] .font-mono').textContent()];
       const mine = await run();

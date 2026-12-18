@@ -55,21 +55,21 @@ n = 8
 offset = "+8d"
 
 [[extra.audiences]]
-description = "Jana chce předem určit, kdo jednou dostane rodinné fotografie a dopisy, a nechce, aby se to stalo omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Petra chce, aby její důvěrné dokumenty dostali jen lidé, které si vybrala, a aby to mohla do poslední chvíle zastavit."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
-description = "Marek drží celý projekt sám a chce předem určit, kdo ho převezme, kdyby se odmlčel."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"

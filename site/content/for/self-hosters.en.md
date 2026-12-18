@@ -679,8 +679,10 @@ status = "implemented"
 title = "A safe path to an effect"
 
 [extra.sheet]
+else_title = "What can happen"
 lead = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes and watches what the plan does. It stops. One node alone must not decide."
 name = "Vít"
+source = "The times and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "A valid confirmation any time before the effect closes the cycle."
@@ -782,7 +784,7 @@ title = "How the plan helps"
 [[extra.sheet.parts]]
 key = "course"
 text = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
-title = "What happened"
+title = "Step by step"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -802,7 +804,7 @@ scenario = "no-agreement"
 name = "Vít"
 paragraph = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 perex = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes and watches what the plan does. It stops. One node alone must not decide."
-sentence = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
+sentence = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
 
 [extra.use_case]
 description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."

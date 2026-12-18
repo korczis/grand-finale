@@ -34,7 +34,7 @@ path = "akademie/plan-predem/"
 title = "Nejdřív rozhodni, potom nastav plán"
 
 [[extra.audiences]]
-description = "Jana chce předem určit, kdo jednou dostane rodinné fotografie a dopisy, a nechce, aby se to stalo omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
@@ -916,8 +916,10 @@ status = "implemented"
 title = "Bezpečná cesta k účinku"
 
 [extra.sheet]
+else_title = "Když to jde jinak"
 lead = "Jana chce, aby rodinné fotografie dostal jednou její bratr a nikdo jiný. Samotné ticho ale nic neznamená. Plán proto nejdřív ověří, že cesty k ní fungovaly, zeptá se přátel a ještě den počká."
 name = "Jana"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Cyklus se uzavře, nic se nepředá"

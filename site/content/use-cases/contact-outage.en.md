@@ -40,7 +40,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
@@ -320,8 +320,10 @@ status = "implemented"
 title = "Unknown is not silence"
 
 [extra.sheet]
+else_title = "If it goes another way"
 lead = "Tomáš is on assignment and does not answer. But the SMS gateway went down and nobody knows anything about the Git channel. So the plan does not say that Tomáš is silent. It says that it does not know."
 name = "Tomáš"
+source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "Confirmed"

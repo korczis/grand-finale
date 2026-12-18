@@ -29,21 +29,21 @@ status_label = "simulated"
 title_tag = "An independent witness with nothing to gain · Grand Finale"
 
 [[extra.audiences]]
-description = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
-description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"

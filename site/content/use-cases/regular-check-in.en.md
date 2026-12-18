@@ -284,8 +284,10 @@ status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
 
 [extra.sheet]
+else_title = "If it goes another way"
 lead = "This is what almost every cycle looks like. Klára gets a challenge, answers it within a few days, and that is the end of it. Her friends know nothing about it and nothing is sent."
 name = "Klára"
+source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "Not counted; the window keeps running"

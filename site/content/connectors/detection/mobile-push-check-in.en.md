@@ -30,14 +30,14 @@ status_label = "proposed"
 title_tag = "Check in from a phone notification with one tap · Grand Finale"
 
 [[extra.audiences]]
-description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"

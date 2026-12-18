@@ -20,14 +20,14 @@ prompt = "A scheduled social media post appears during the waiting window. Does 
 title_tag = "A check-in is more than online activity · Grand Finale"
 
 [[extra.audiences]]
-description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
-description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
+description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"

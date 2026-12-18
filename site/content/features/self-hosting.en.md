@@ -37,21 +37,21 @@ status_label = "proposed"
 title_tag = "Self-hosted independent nodes · Grand Finale"
 
 [[extra.audiences]]
-description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
+description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"

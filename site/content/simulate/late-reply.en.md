@@ -297,7 +297,7 @@ outcome = "The cycle is stood down; no release starts."
 situation = "The window ended as verified silence and friends were asked. A day later a signed reply arrives."
 
 [extra.story.audience]
-description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"

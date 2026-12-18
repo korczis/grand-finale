@@ -34,7 +34,7 @@ path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
 
 [[extra.audiences]]
-description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
@@ -193,8 +193,10 @@ status = "implemented"
 title = "Unknown is not silence"
 
 [extra.sheet]
+else_title = "If it goes another way"
 lead = "Jana did not answer the challenge, so the plan turned to her friends. But Ana has just spoken with her. One signature from Ana is enough, and nothing else happens."
 name = "Ana"
+source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "Rejected"

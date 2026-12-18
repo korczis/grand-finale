@@ -430,7 +430,7 @@ outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a
 situation = "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval."
 
 [extra.story.audience]
-description = "Marek drží celý projekt sám a chce předem určit, kdo ho převezme, kdyby se odmlčel."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"

@@ -34,7 +34,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
+description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -565,8 +565,10 @@ status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
 [extra.sheet]
+else_title = "If it goes another way"
 lead = "The same plan, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
 name = "Tomáš"
+source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "The host refuses, pause"

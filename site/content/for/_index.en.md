@@ -21,7 +21,7 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
-description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
 fiction = "made-up character"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
@@ -30,7 +30,7 @@ title = "A digital legacy you stay in control of"
 you_if = "This is you if you want to decide in advance who receives the family photographs and letters, and never by mistake."
 
 [[extra.items]]
-description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 fiction = "made-up character"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
@@ -39,7 +39,7 @@ title = "What a friend sees when asked to confirm"
 you_if = "This is you if someone close asked you to confirm, and you want to know what your signature means and what it does not."
 
 [[extra.items]]
-description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 fiction = "made-up character"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
@@ -48,7 +48,7 @@ title = "A journalist off the grid: an outage is not silence"
 you_if = "This is you if you work where the signal drops out, and you do not want an outage read as your silence."
 
 [[extra.items]]
-description = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 fiction = "made-up character"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -57,7 +57,7 @@ title = "A confidential bundle with its own handover conditions"
 you_if = "This is you if you want confidential documents to reach only the people you choose, and only under the conditions you set."
 
 [[extra.items]]
-description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 fiction = "made-up character"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -66,7 +66,7 @@ title = "When infrastructure fails and then comes back"
 you_if = "This is you if you work in an unstable region and want to know what the plan does when its nodes lose each other for a while."
 
 [[extra.items]]
-description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
+description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
 fiction = "made-up character"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -75,7 +75,7 @@ title = "For integrators and self-hosters: one plan, one decision"
 you_if = "This is you if you want to run the plan on your own machines and read every rule first."
 
 [[extra.items]]
-description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 fiction = "made-up character"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"

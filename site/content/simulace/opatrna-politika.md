@@ -422,7 +422,7 @@ outcome = "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří p�
 situation = "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
 
 [extra.story.audience]
-description = "Vít chce plán provozovat na vlastních strojích a každé jeho pravidlo si nejdřív přečíst a vyzkoušet."
+description = "Vít vypne dva ze tří svých serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"

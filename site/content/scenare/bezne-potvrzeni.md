@@ -284,8 +284,10 @@ status = "implemented"
 title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 
 [extra.sheet]
+else_title = "Když to jde jinak"
 lead = "Takhle vypadá skoro každý cyklus. Kláře přijde výzva, ona na ni během pár dní odpoví a tím to končí. Přátelé o ničem nevědí a nic se neodesílá."
 name = "Klára"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Nepočítá se, okno běží dál"

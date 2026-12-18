@@ -349,8 +349,10 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [extra.sheet]
+else_title = "Co se může stát"
 lead = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned. Počká na nové kolo, ve kterém se dva ze tří serverů shodnou."
 name = "Amira"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Platná odpověď od Amiry nebo její odvolání kdykoli do konce ochranné lhůty akci zastaví, i když dorazí pozdě."
@@ -457,7 +459,7 @@ title = "Jak plán pomáhá"
 [[extra.sheet.parts]]
 key = "course"
 text = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo do svého termínu selže, protože servery vidí každý něco jiného.", "Síť se obnoví; ve druhém kole vidí dva ze tří serverů stejný stav a shodnou se.", "Uplyne 24hodinová ochranná lhůta bez odvolání a proběhne simulovaný účinek."]
-title = "Co se stalo"
+title = "Krok za krokem"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -477,7 +479,7 @@ scenario = "partition-recovery"
 name = "Amira"
 paragraph = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
 perex = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned. Počká na nové kolo, ve kterém se dva ze tří serverů shodnou."
-sentence = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
+sentence = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 
 [extra.use_case]
 description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto počká, až se dva ze tří shodnou."

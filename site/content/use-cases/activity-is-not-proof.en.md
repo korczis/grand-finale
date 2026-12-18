@@ -35,7 +35,7 @@ path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
 [[extra.audiences]]
-description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
@@ -180,8 +180,10 @@ status = "implemented"
 title = "Neither activity nor a link fetch is a confirmation"
 
 [extra.sheet]
+else_title = "If it goes another way"
 lead = "New commits appear in the repository and a post has gone out. It looks as if Tomáš is fine. But all of that can run without him, so the plan waits for a deliberate answer."
 name = "Tomáš"
+source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "Valid when bound to the challenge"

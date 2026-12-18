@@ -30,7 +30,7 @@ title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
-description = "Marek drží celý projekt sám a chce předem určit, kdo ho převezme, kdyby se odmlčel."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -112,8 +112,10 @@ status = "implemented"
 title = "Bezpečná cesta k účinku"
 
 [extra.sheet]
+else_title = "Když to jde jinak"
 lead = "Na Markově knihovně stojí desítky dalších projektů a jen on ji umí vydat. Když se odmlčí, má ji převzít člověk, kterého vybral sám. Plán mu předá postup, ale až po ověření a po 3 dnech na odvolání."
 name = "Marek"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Cyklus se uzavře, nic se nepředá"

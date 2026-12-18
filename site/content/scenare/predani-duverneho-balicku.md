@@ -35,7 +35,7 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
-description = "Petra chce, aby její důvěrné dokumenty dostali jen lidé, které si vybrala, a aby to mohla do poslední chvíle zastavit."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
@@ -609,8 +609,10 @@ status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
 [extra.sheet]
+else_title = "Když to jde jinak"
 lead = "Petra byla pár dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
 name = "Petra"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Odmítnuto, předání pokračuje"

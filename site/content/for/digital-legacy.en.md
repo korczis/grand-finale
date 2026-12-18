@@ -551,8 +551,10 @@ status = "implemented"
 title = "A safe path to an effect"
 
 [extra.sheet]
+else_title = "What can happen"
 lead = "Jana has been sorting the family archive for years and knows who should have it one day. She does not want anything to move just because she is quiet for a while. The plan asks her first, then her friends, and until the hold ends the last word is hers."
 name = "Jana"
+source = "The times and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "The cycle closes and nothing is sent."
@@ -639,7 +641,7 @@ title = "How the plan helps"
 [[extra.sheet.parts]]
 key = "course"
 text = ["Every 14 days a challenge reaches Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
-title = "What happened"
+title = "Step by step"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -659,7 +661,7 @@ scenario = "family-archive-handover"
 name = "Jana"
 paragraph = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
 perex = "Jana has been sorting the family archive for years and knows who should have it one day. She does not want anything to move just because she is quiet for a while. The plan asks her first, then her friends, and until the hold ends the last word is hers."
-sentence = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
+sentence = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
 
 [[extra.templates]]
 id = "family-legacy"

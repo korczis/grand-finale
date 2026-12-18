@@ -32,14 +32,14 @@ path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.audiences]]
-description = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"

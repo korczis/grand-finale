@@ -206,7 +206,7 @@ impl Audience {
             parts: vec![
                 part("stakes", "stakes", one(&t.situation)),
                 part("setup", "helps", one(&t.helps)),
-                part("course", "course", &t.steps),
+                part("course", "steps", &t.steps),
                 part("decision", "decision", one(&t.decision)),
                 part("limit", "limit", one(&t.limit)),
             ],
@@ -1597,6 +1597,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let st = steps(ctx, &uc.scenario, lang);
             let told = a.told(lang);
             let mut sheet = told.sheet(&st, ui);
+            sheet["source"] = json!(ui("sheet_source_times"));
+            sheet["else_title"] = json!(ui("consequences"));
             sheet["else"] = json!([
                 {"when": ui("after_confirm"), "then": t.on_confirm},
                 {"when": ui("when_unknown"), "then": t.on_unknown},
@@ -1758,6 +1760,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let told = ctx.story(&u.id).told(lang);
             let mut sheet = told.sheet(&st, ui);
             let rows = t.exceptions.iter();
+            sheet["source"] = json!(ui("sheet_source"));
+            sheet["else_title"] = json!(ui("sheet_else"));
             sheet["else"] = rows.map(|e| json!({"when": e[1], "then": e[2]})).collect();
             sheet["run"] = json!({"scenario": u.scenario, "digest": summary["trace_digest"]});
             extra.insert("story".into(), told.page());

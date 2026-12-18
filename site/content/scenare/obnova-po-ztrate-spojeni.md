@@ -34,7 +34,7 @@ path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
 [[extra.audiences]]
-description = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -249,8 +249,10 @@ status = "implemented"
 title = "Bezpečná cesta k účinku"
 
 [extra.sheet]
+else_title = "Když to jde jinak"
 lead = "Amira se neozvala a přátelé ji nezastihli. Jenže právě teď se rozpadla síť mezi servery jejího plánu. První kolo skončí bez shody. Rozhodne až druhé, když se spojení obnoví."
 name = "Amira"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Pauza"

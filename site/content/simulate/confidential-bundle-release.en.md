@@ -448,7 +448,7 @@ outcome = "The stand-down wins; the cycle closes with no handover. The encrypted
 situation = "Every condition holds and a 24-hour hold is running. The principal signs a stand-down."
 
 [extra.story.audience]
-description = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"

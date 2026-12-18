@@ -30,7 +30,7 @@ title_tag = "Handing a project to a named successor · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
-description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
@@ -112,8 +112,10 @@ status = "implemented"
 title = "A safe path to an effect"
 
 [extra.sheet]
+else_title = "If it goes another way"
 lead = "Dozens of other projects rest on Marek's library, and only he can release it. If he falls silent, a person he chose himself should take over. The plan hands over a runbook, but only after checks and 3 days for a stand-down."
 name = "Marek"
+source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "The cycle closes, nothing is handed over"

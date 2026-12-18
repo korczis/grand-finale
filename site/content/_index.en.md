@@ -51,7 +51,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.audiences]]
-description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then two separate paths: a letter to one recipient, a sealed archive to another."
@@ -61,7 +61,7 @@ situation = "Jana, a made-up character, is sorting family photographs and writin
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Illustration: a phone with a question mark and a friend who answers with a signed confirmation that she reached you."
@@ -71,7 +71,7 @@ situation = "Ana, a made-up character, receives a request from her friend Jana's
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
@@ -81,7 +81,7 @@ situation = "Tomáš, a made-up character, is on assignment somewhere with a wea
 title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
-description = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Illustration: a sealed envelope with a lock, the hold and a single designated recipient."
@@ -91,7 +91,7 @@ situation = "Petra, a made-up character, prepared a confidential bundle of docum
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
@@ -101,7 +101,7 @@ situation = "Amira, a made-up character, travels with a humanitarian convoy. The
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
+description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
@@ -111,7 +111,7 @@ situation = "Vít, a made-up character, runs the servers and repositories of a s
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."

@@ -522,8 +522,10 @@ status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
 [extra.sheet]
+else_title = "What can happen"
 lead = "Jana's plan asks Ana one thing: did you reach her? Ana spoke with her yesterday, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
 name = "Ana"
+source = "The times and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "One confirmed contact (as the plan sets) closes the cycle."
@@ -585,7 +587,7 @@ title = "How the plan helps"
 [[extra.sheet.parts]]
 key = "course"
 text = ["Jana's window elapsed and the channels verifiably worked.", "Ana, Ben and Cyril receive a request valid for three days.", "Ana signs: I reached her (her basis stays with her; only a digest is stored).", "The cycle closes as confirmed; the next challenge comes on schedule."]
-title = "What happened"
+title = "Step by step"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -605,7 +607,7 @@ scenario = "friend-confirms-contact"
 name = "Ana"
 paragraph = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
 perex = "Jana's plan asks Ana one thing: did you reach her? Ana spoke with her yesterday, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
-sentence = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
+sentence = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 
 [extra.use_case]
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."

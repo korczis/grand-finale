@@ -333,8 +333,10 @@ status = "implemented"
 title = "Only an authorized plan revision runs"
 
 [extra.sheet]
+else_title = "What can happen"
 lead = "Petra prepared a confidential bundle for an editor and a lawyer. Then she ends up in hospital without her phone and the plan starts to move. She is back while the hold is still running. One signature of hers is enough and nothing is handed over."
 name = "Petra"
+source = "The times and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "A valid stand-down or late reply closes the cycle with no handover."
@@ -426,7 +428,7 @@ title = "How the plan helps"
 [[extra.sheet.parts]]
 key = "course"
 text = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, two of three friends attest they could not reach her, and the plan's nodes agree.", "A 24-hour hold runs; until it ends, Petra can stop everything.", "Petra signs a stand-down with her key: nothing is handed over and the cycle closes."]
-title = "What happened"
+title = "Step by step"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -446,7 +448,7 @@ scenario = "cancel-during-hold"
 name = "Petra"
 paragraph = "Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."
 perex = "Petra prepared a confidential bundle for an editor and a lawyer. Then she ends up in hospital without her phone and the plan starts to move. She is back while the hold is still running. One signature of hers is enough and nothing is handed over."
-sentence = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
+sentence = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 
 [extra.use_case]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."

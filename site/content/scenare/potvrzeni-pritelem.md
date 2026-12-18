@@ -34,7 +34,7 @@ path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.audiences]]
-description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
@@ -193,8 +193,10 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [extra.sheet]
+else_title = "Když to jde jinak"
 lead = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana s ní ale před chvílí mluvila. Stačí její jediný podpis a nic dalšího se nestane."
 name = "Ana"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Odmítnuto"

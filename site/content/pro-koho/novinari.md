@@ -534,8 +534,10 @@ status = "implemented"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [extra.sheet]
+else_title = "Co se může stát"
 lead = "Tomáš je na reportáži a signál je slabý. Když spadne spojení, z ticha se nepozná, jestli mlčí on, nebo síť. Plán to nehádá: zastaví se, přátel se neptá a nic nepředá."
 name = "Tomáš"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Platná odpověď kterýmkoli kanálem cyklus uzavře."
@@ -582,7 +584,7 @@ title = "Jak plán pomáhá"
 [[extra.sheet.parts]]
 key = "course"
 text = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví, přátelé se neosloví a nic se nepředá."]
-title = "Co se stalo"
+title = "Krok za krokem"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -602,7 +604,7 @@ scenario = "channel-outage"
 name = "Tomáš"
 paragraph = "Tomáš, vymyšlená postava, je na reportáži v místě se slabým signálem. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešná eskalace by pro něj znamenala, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, zatímco on jen nemá signál."
 perex = "Tomáš je na reportáži a signál je slabý. Když spadne spojení, z ticha se nepozná, jestli mlčí on, nebo síť. Plán to nehádá: zastaví se, přátel se neptá a nic nepředá."
-sentence = "Tomáš pracuje tam, kde vypadává signál, a nechce, aby si někdo výpadek vyložil jako jeho mlčení."
+sentence = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
 
 [[extra.templates]]
 id = "journalist"

@@ -349,8 +349,10 @@ status = "implemented"
 title = "Unknown is not silence"
 
 [extra.sheet]
+else_title = "What can happen"
 lead = "Amira has not been in touch and her friends could not reach her. Then the network between her plan's nodes splits and each sees something different. So the plan does not decide at once. It waits for a new round in which two of three nodes agree."
 name = "Amira"
+source = "The times and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "A valid reply or stand-down from Amira at any time until the hold ends stops the action, even when it arrives late."
@@ -457,7 +459,7 @@ title = "How the plan helps"
 [[extra.sheet.parts]]
 key = "course"
 text = ["Node C is unreachable; node B acknowledges an older state of the evidence.", "The first round fails at its deadline because the nodes each see something different.", "The network recovers; in the second round two of three nodes see the same state and agree.", "The 24-hour hold passes with no stand-down, and the simulated effect runs."]
-title = "What happened"
+title = "Step by step"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -477,7 +479,7 @@ scenario = "partition-recovery"
 name = "Amira"
 paragraph = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
 perex = "Amira has not been in touch and her friends could not reach her. Then the network between her plan's nodes splits and each sees something different. So the plan does not decide at once. It waits for a new round in which two of three nodes agree."
-sentence = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
+sentence = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 
 [extra.use_case]
 description = "After a network outage the nodes of Amira's plan each see something else, so the plan waits until two of three agree."

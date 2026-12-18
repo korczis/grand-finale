@@ -35,7 +35,7 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -609,8 +609,10 @@ status = "implemented"
 title = "Only an authorized plan revision runs"
 
 [extra.sheet]
+else_title = "If it goes another way"
 lead = "Petra was away for a few days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
 name = "Petra"
+source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "Rejected, the handover continues"

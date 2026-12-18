@@ -34,7 +34,7 @@ path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.audiences]]
-description = "Vít chce plán provozovat na vlastních strojích a každé jeho pravidlo si nejdřív přečíst a vyzkoušet."
+description = "Vít vypne dva ze tří svých serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -565,8 +565,10 @@ status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [extra.sheet]
+else_title = "Když to jde jinak"
 lead = "Stejný plán, stejné ticho, jiné pravidlo. Tomáš chce, aby se přátelé ptali až po druhém zmeškaném cyklu a aby souhlasili všichni tři. Dva podpisy tu nestačí."
 name = "Tomáš"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Hostitel odmítne, pauza"

@@ -34,7 +34,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.audiences]]
-description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -249,8 +249,10 @@ status = "implemented"
 title = "A safe path to an effect"
 
 [extra.sheet]
+else_title = "If it goes another way"
 lead = "Amira has not been in touch and her friends could not reach her. But right now the network between the nodes of her plan has split. The first round ends with no agreement. Only the second decides, once the link is back."
 name = "Amira"
+source = "The times, the exceptions and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
 then = "Pause"

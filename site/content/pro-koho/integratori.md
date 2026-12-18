@@ -679,8 +679,10 @@ status = "implemented"
 title = "Bezpečná cesta k účinku"
 
 [extra.sheet]
+else_title = "Co se může stát"
 lead = "Vít nevěří systému, který si nemůže přečíst. Než mu svěří něco skutečného, vypne dva ze tří serverů a sleduje, co plán udělá. Zastaví se. Jeden server sám rozhodnout nesmí."
 name = "Vít"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Platné potvrzení kdykoli před účinkem cyklus uzavře."
@@ -782,7 +784,7 @@ title = "Jak plán pomáhá"
 [[extra.sheet.parts]]
 key = "course"
 text = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
-title = "Co se stalo"
+title = "Krok za krokem"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -802,7 +804,7 @@ scenario = "no-agreement"
 name = "Vít"
 paragraph = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 perex = "Vít nevěří systému, který si nemůže přečíst. Než mu svěří něco skutečného, vypne dva ze tří serverů a sleduje, co plán udělá. Zastaví se. Jeden server sám rozhodnout nesmí."
-sentence = "Vít chce plán provozovat na vlastních strojích a každé jeho pravidlo si nejdřív přečíst a vyzkoušet."
+sentence = "Vít vypne dva ze tří svých serverů, aby viděl, co plán udělá, než mu něco svěří."
 
 [extra.use_case]
 description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."

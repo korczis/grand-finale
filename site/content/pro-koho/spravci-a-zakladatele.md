@@ -277,8 +277,10 @@ status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
 [extra.sheet]
+else_title = "Co se může stát"
 lead = "Na Markově knihovně stojí desítky projektů a práva k ní má jen on. Nástupce proto jmenuje předem. Plán se nejdřív ptá jeho, pak strážců, a nakonec mu nechá ještě 72 hodin, aby vše zastavil."
 name = "Marek"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Cyklus se uzavře a nic se nepředá."
@@ -365,7 +367,7 @@ title = "Jak plán pomáhá"
 [[extra.sheet.parts]]
 key = "course"
 text = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když neodpoví a cesty k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
-title = "Co se stalo"
+title = "Krok za krokem"
 
 [[extra.sheet.parts]]
 key = "decision"
@@ -385,7 +387,7 @@ scenario = "maintainer-handover"
 name = "Marek"
 paragraph = "Marek, vymyšlená postava, spravuje sám knihovnu a stojí na ní desítky dalších projektů. Práva k forge, registru balíčků i nasazení má jen on. Když se odmlčí, nová verze nevyjde. A kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
 perex = "Na Markově knihovně stojí desítky projektů a práva k ní má jen on. Nástupce proto jmenuje předem. Plán se nejdřív ptá jeho, pak strážců, a nakonec mu nechá ještě 72 hodin, aby vše zastavil."
-sentence = "Marek drží celý projekt sám a chce předem určit, kdo ho převezme, kdyby se odmlčel."
+sentence = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 
 [[extra.templates]]
 id = "maintainer-founder"

@@ -35,7 +35,7 @@ path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
 [[extra.audiences]]
-description = "Tomáš pracuje tam, kde vypadává signál, a nechce, aby si někdo výpadek vyložil jako jeho mlčení."
+description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
@@ -180,8 +180,10 @@ status = "implemented"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [extra.sheet]
+else_title = "Když to jde jinak"
 lead = "V repozitáři přibývají commity a na síti vyšel příspěvek. Vypadá to, že je Tomáš v pořádku. Jenže to všechno umí běžet i bez něj, a plán proto čeká na vědomou odpověď."
 name = "Tomáš"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
 [[extra.sheet.else]]
 then = "Platná, pokud je vázaná na výzvu"

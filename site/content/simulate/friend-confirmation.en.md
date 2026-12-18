@@ -293,7 +293,7 @@ outcome = "The cycle closes as confirmed; no effect; the next challenge on sched
 situation = "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal."
 
 [extra.story.audience]
-description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"

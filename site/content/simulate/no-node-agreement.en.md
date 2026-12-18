@@ -454,7 +454,7 @@ outcome = "Both rounds fail at their deadlines; the plan pauses."
 situation = "The friends reached a quorum, but nodes B and C answer in no round."
 
 [extra.story.audience]
-description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
