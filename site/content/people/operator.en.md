@@ -134,7 +134,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]

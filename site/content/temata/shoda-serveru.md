@@ -124,7 +124,7 @@ offset = "+10d1h"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]
@@ -243,7 +243,7 @@ path = "simulace/predani-digitalniho-archivu/"
 title = "Simulace: Předání digitálního archivu určenému příjemci"
 
 [[extra.groups.items]]
-description = "Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17, výsledek „zastaveno včas“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/predani-duverneho-balicku/"
 title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
@@ -263,7 +263,7 @@ path = "simulace/predani-projektu-nastupci/"
 title = "Simulace: Předání projektu jmenovanému nástupci"
 
 [[extra.groups.items]]
-description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/vecerni-cesta-domu/"
 title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
 

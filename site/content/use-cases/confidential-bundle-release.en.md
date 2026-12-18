@@ -829,10 +829,10 @@ reason = "next cycle 1 opens"
 released = []
 scenario = "cancel-during-hold"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Stopped in time; the cycle has closed"
 timeline = "gen/timeline-cancel-during-hold.svg"
 trace_digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
-worded = "awaiting"
+worded = "cancelled"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

@@ -226,9 +226,14 @@ title = "Simulátor s virtuálním časem"
 
 [extra.states]
 awaiting = "Čeká na další cyklus nebo důkaz"
+cancelled = "Zastaveno včas, cyklus se uzavřel"
+confirmed = "Kontakt potvrzen, cyklus se uzavřel"
 effected = "Simulovaný účinek proběhl, plán skončil"
 invalid = "Neplatný plán"
+missed = "Bez odpovědi, cyklus skončil"
+notified = "Simulované upozornění proběhlo, plán skončil"
 paused = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+scheduled = "Naplánováno: první výzva ještě nepřišla"
 
 [[extra.tags]]
 id = "evidence"

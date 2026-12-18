@@ -58,7 +58,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "Someone you trust gets in touch"
 
 [extra.cases.use_case]
@@ -169,7 +169,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]
@@ -289,7 +289,7 @@ at = "en/simulate/"
 title = "Simulation"
 
 [[extra.groups.items]]
-description = "Someone you trust gets in touch: 7 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "Someone you trust gets in touch: 7 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Simulation: Someone you trust gets in touch"
 
@@ -299,7 +299,7 @@ path = "en/simulate/digital-archive-handover/"
 title = "Simulation: Passing a digital archive to a designated recipient"
 
 [[extra.groups.items]]
-description = "A friend's confirmation closes the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A friend's confirmation closes the cycle: 9 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/friend-confirmation/"
 title = "Simulation: A friend's confirmation closes the cycle"
 
@@ -309,7 +309,7 @@ path = "en/simulate/contact-outage/"
 title = "Simulation: Contact outage: unknown, not escalation"
 
 [[extra.groups.items]]
-description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A late reply stops the cycle: 9 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
 
@@ -319,7 +319,7 @@ path = "en/simulate/project-handover-to-successor/"
 title = "Simulation: Handing a project to a named successor"
 
 [[extra.groups.items]]
-description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
+description = "An evening walk home: one notice and nothing more: 8 steps, outcome “people told”. The command line's engine, in your browser."
 path = "en/simulate/evening-walk-home/"
 title = "Simulation: An evening walk home: one notice and nothing more"
 

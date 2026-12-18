@@ -22,7 +22,7 @@ path = "en/"
 description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Contact confirmed; the cycle has closed"
 title = "Someone you trust gets in touch"
 
 [[extra.items]]
@@ -36,7 +36,7 @@ title = "Passing a digital archive to a designated recipient"
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 path = "en/use-cases/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Contact confirmed; the cycle has closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.items]]
@@ -50,7 +50,7 @@ title = "Contact outage: unknown, not escalation"
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 path = "en/use-cases/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Stopped in time; the cycle has closed"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.items]]
@@ -71,7 +71,7 @@ title = "Missing node agreement leads to a pause"
 description = "Klára answers a day after the deadline, and her signature still stops everything."
 path = "en/use-cases/late-reply/"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Stopped in time; the cycle has closed"
 title = "A late reply stops the cycle"
 
 [[extra.items]]
@@ -99,7 +99,7 @@ title = "The same silence, a more cautious rule"
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 path = "en/use-cases/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Contact confirmed; the cycle has closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.items]]
@@ -113,14 +113,14 @@ title = "Handing a project to a named successor"
 description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
 path = "en/use-cases/planned-absence/"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Stopped in time; the cycle has closed"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.items]]
 description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."
 path = "en/use-cases/evening-walk-home/"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated notice ran; the plan has ended"
 title = "An evening walk home: one notice and nothing more"
 
 [[extra.tags]]

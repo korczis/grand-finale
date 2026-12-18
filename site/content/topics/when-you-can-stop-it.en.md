@@ -62,7 +62,7 @@ offset = "+10d12h"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -115,7 +115,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
@@ -168,7 +168,7 @@ offset = "+24d12h"
 [extra.cases.story]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [extra.cases.use_case]
@@ -258,12 +258,12 @@ at = "en/simulate/"
 title = "Simulation"
 
 [[extra.groups.items]]
-description = "A confidential bundle and a stand-down in the hold: 17 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A confidential bundle and a stand-down in the hold: 17 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/confidential-bundle-release/"
 title = "Simulation: A confidential bundle and a stand-down in the hold"
 
 [[extra.groups.items]]
-description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A late reply stops the cycle: 9 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
 

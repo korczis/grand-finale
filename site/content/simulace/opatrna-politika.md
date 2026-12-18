@@ -37,7 +37,7 @@ path = "simulace/"
 [extra.next]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.player]

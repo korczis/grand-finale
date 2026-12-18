@@ -70,7 +70,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]

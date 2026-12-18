@@ -28,7 +28,7 @@ title = "Ticho není důkaz: co když vypadne spojení?"
 [[extra.counter]]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.counter]]
@@ -40,7 +40,7 @@ title = "Výpadek kontaktu: neznámý stav místo eskalace"
 [[extra.counter]]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.counter]]
@@ -52,7 +52,7 @@ title = "Nedosažená shoda serverů vede na pauzu"
 [[extra.counter]]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.counter]]
@@ -70,13 +70,13 @@ title = "Aktivita není potvrzení"
 [[extra.counter]]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.counter]]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.crumbs]]
@@ -101,7 +101,7 @@ offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+1
 [extra.prev]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.rules]]

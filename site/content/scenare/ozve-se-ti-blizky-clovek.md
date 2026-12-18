@@ -183,10 +183,10 @@ reason = "next cycle 1 opens"
 released = []
 scenario = "trusted-person-reaches"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 timeline = "gen/timeline-trusted-person-reaches.svg"
 trace_digest = "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
-worded = "awaiting"
+worded = "confirmed"
 
 [[extra.sim.intents]]
 at = "2027-06-07T09:00:00Z"

@@ -229,7 +229,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
@@ -287,7 +287,7 @@ offset = "+1d"
 [extra.cases.story]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [extra.cases.use_case]

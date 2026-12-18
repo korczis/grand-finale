@@ -255,10 +255,10 @@ reason = "next cycle 2 opens"
 released = []
 scenario = "early-stand-down"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Zastaveno včas, cyklus se uzavřel"
 timeline = "gen/timeline-early-stand-down.svg"
 trace_digest = "sha256:a2c4aeb6a7d6d75b7b663e14c9380ab9c11a13f0165c024a84e61602370bd077"
-worded = "awaiting"
+worded = "cancelled"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

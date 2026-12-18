@@ -151,10 +151,35 @@ pub struct SimResult {
     pub scenario: String,
     pub log: Vec<LogEntry>,
     pub trace: Trace,
+    /// How the run ended, in one word for a reader: see [`ending`].
+    pub ending: String,
     /// Scenario events never materialized (their cycle or request never happened), with reasons.
     pub unmaterialized: Vec<String>,
     /// Expectation failures; empty when the scenario has no expectation or meets it.
     pub failures: Vec<String>,
+}
+
+/// Whether all this plan can do is tell people something: a safety notice hands nothing over.
+pub fn only_warns(plan: &Plan) -> bool {
+    plan.nodes.iter().all(|n| match &n.spec {
+        NodeSpec::Action { effect, .. } => effect.class() == EffectClass::SafetyNotice,
+        _ => true,
+    })
+}
+
+/// How a run ended, in one word for a reader. It is the state of the plan, with three exceptions:
+/// an effect that only warned people is `notified`; a plan that waits for its next cycle is named
+/// by the result of the cycle it has just closed (`confirmed`, `cancelled` or `missed`), because
+/// something did happen; and before its first cycle it is `scheduled`, because there is no
+/// challenge to answer yet. The trace and its digest do not change.
+pub fn ending(plan: &Plan, trace: &Trace) -> String {
+    let state = trace.status.state.as_str();
+    match (state, trace.cycles.last()) {
+        ("effected", _) if only_warns(plan) => "notified".into(),
+        ("awaiting", None) => "scheduled".into(),
+        ("awaiting", Some(cycle)) if cycle.closed_at.is_some() => cycle.result.clone(),
+        _ => state.into(),
+    }
 }
 
 struct Pending {
@@ -361,6 +386,7 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
     SimResult {
         scenario: scenario.id.clone(),
         log,
+        ending: ending(plan, &trace),
         trace,
         unmaterialized,
         failures,

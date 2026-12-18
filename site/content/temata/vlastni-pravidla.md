@@ -120,7 +120,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]
@@ -173,7 +173,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]
@@ -210,12 +210,12 @@ path = "simulace/predani-digitalniho-archivu/"
 title = "Simulace: Předání digitálního archivu určenému příjemci"
 
 [[extra.groups.items]]
-description = "Potvrzení přítelem uzavře cyklus: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Potvrzení přítelem uzavře cyklus: počet kroků 9, výsledek „uzavřeno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/potvrzeni-pritelem/"
 title = "Simulace: Potvrzení přítelem uzavře cyklus"
 
 [[extra.groups.items]]
-description = "Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17, výsledek „zastaveno včas“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/predani-duverneho-balicku/"
 title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
@@ -230,7 +230,7 @@ path = "simulace/nedosazena-shoda-uzlu/"
 title = "Simulace: Nedosažená shoda serverů vede na pauzu"
 
 [[extra.groups.items]]
-description = "Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „zastaveno včas“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/pozdni-odpoved/"
 title = "Simulace: Pozdní odpověď cyklus zastaví"
 
@@ -250,7 +250,7 @@ path = "simulace/predani-projektu-nastupci/"
 title = "Simulace: Předání projektu jmenovanému nástupci"
 
 [[extra.groups.items]]
-description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „zastaveno včas“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/planovana-nepritomnost/"
 title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 

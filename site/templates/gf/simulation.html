@@ -8,7 +8,8 @@
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
 {%- set sv = ex.sim.state %}
-{#- The words of the ending: a run that only warned people says so, never "handed over". #}
+{#- The words of the ending, from the engine (`sim::ending`): a run that only warned people says so,
+    never "handed over", and a cycle that closed is never "waiting". #}
 {%- set sw = ex.sim.worded %}
 {%- set total = ex.steps | length %}
 <div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }}, {{ ex.player.edges | json_encode() }})" @keydown.window="key($event)" data-story>

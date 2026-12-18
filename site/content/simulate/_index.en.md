@@ -27,7 +27,7 @@ path = "en/simulate/a-trusted-person-gets-in-touch/"
 plan = "away-for-a-while"
 scenario = "trusted-person-reaches"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Contact confirmed; the cycle has closed"
 title = "Someone you trust gets in touch"
 
 [[extra.items]]
@@ -45,7 +45,7 @@ path = "en/simulate/friend-confirmation/"
 plan = "journalist"
 scenario = "friend-confirms-contact"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Contact confirmed; the cycle has closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.items]]
@@ -63,7 +63,7 @@ path = "en/simulate/confidential-bundle-release/"
 plan = "journalist"
 scenario = "cancel-during-hold"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Stopped in time; the cycle has closed"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.items]]
@@ -90,7 +90,7 @@ path = "en/simulate/late-reply/"
 plan = "journalist"
 scenario = "late-confirmation"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Stopped in time; the cycle has closed"
 title = "A late reply stops the cycle"
 
 [[extra.items]]
@@ -126,7 +126,7 @@ path = "en/simulate/regular-check-in/"
 plan = "journalist"
 scenario = "timely-confirmation"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Contact confirmed; the cycle has closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.items]]
@@ -144,7 +144,7 @@ path = "en/simulate/planned-absence/"
 plan = "journalist"
 scenario = "early-stand-down"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Stopped in time; the cycle has closed"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.items]]
@@ -153,7 +153,7 @@ path = "en/simulate/evening-walk-home/"
 plan = "evening-walk"
 scenario = "evening-walk-missed"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated notice ran; the plan has ended"
 title = "An evening walk home: one notice and nothing more"
 
 [extra.own]

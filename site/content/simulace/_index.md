@@ -27,7 +27,7 @@ path = "simulace/ozve-se-ti-blizky-clovek/"
 plan = "away-for-a-while"
 scenario = "trusted-person-reaches"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.items]]
@@ -45,7 +45,7 @@ path = "simulace/potvrzeni-pritelem/"
 plan = "journalist"
 scenario = "friend-confirms-contact"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.items]]
@@ -63,7 +63,7 @@ path = "simulace/predani-duverneho-balicku/"
 plan = "journalist"
 scenario = "cancel-during-hold"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Zastaveno včas, cyklus se uzavřel"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.items]]
@@ -90,7 +90,7 @@ path = "simulace/pozdni-odpoved/"
 plan = "journalist"
 scenario = "late-confirmation"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Zastaveno včas, cyklus se uzavřel"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.items]]
@@ -126,7 +126,7 @@ path = "simulace/bezne-potvrzeni/"
 plan = "journalist"
 scenario = "timely-confirmation"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.items]]
@@ -144,7 +144,7 @@ path = "simulace/planovana-nepritomnost/"
 plan = "journalist"
 scenario = "early-stand-down"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Zastaveno včas, cyklus se uzavřel"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.items]]
@@ -153,7 +153,7 @@ path = "simulace/vecerni-cesta-domu/"
 plan = "evening-walk"
 scenario = "evening-walk-missed"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulované upozornění proběhlo, plán skončil"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [extra.own]

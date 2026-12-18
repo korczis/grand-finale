@@ -226,9 +226,14 @@ title = "Simulator with virtual time"
 
 [extra.states]
 awaiting = "Waiting for the next cycle or evidence"
+cancelled = "Stopped in time; the cycle has closed"
+confirmed = "Contact confirmed; the cycle has closed"
 effected = "The simulated effect ran; the plan has ended"
 invalid = "Invalid plan"
+missed = "No answer; the cycle has ended"
+notified = "The simulated notice ran; the plan has ended"
 paused = "Paused: waiting for a person and a new authorized revision"
+scheduled = "Scheduled: the first challenge has not come yet"
 
 [[extra.tags]]
 id = "evidence"

@@ -37,7 +37,7 @@ path = "simulace/"
 [extra.next]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.player]
@@ -48,7 +48,7 @@ offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+1
 [extra.prev]
 path = "simulace/ozve-se-ti-blizky-clovek/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.rules]]

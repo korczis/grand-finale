@@ -124,7 +124,7 @@ offset = "+10d1h"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -243,7 +243,7 @@ path = "en/simulate/digital-archive-handover/"
 title = "Simulation: Passing a digital archive to a designated recipient"
 
 [[extra.groups.items]]
-description = "A confidential bundle and a stand-down in the hold: 17 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A confidential bundle and a stand-down in the hold: 17 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/confidential-bundle-release/"
 title = "Simulation: A confidential bundle and a stand-down in the hold"
 
@@ -263,7 +263,7 @@ path = "en/simulate/project-handover-to-successor/"
 title = "Simulation: Handing a project to a named successor"
 
 [[extra.groups.items]]
-description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
+description = "An evening walk home: one notice and nothing more: 8 steps, outcome “people told”. The command line's engine, in your browser."
 path = "en/simulate/evening-walk-home/"
 title = "Simulation: An evening walk home: one notice and nothing more"
 

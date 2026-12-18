@@ -13,8 +13,9 @@ synthetic data; nothing is sent.
 2. Find the step *friends* and change the time they have from `3d` to `5d`.
 3. Read **What your plan will do**. The sentence about her people now says they have 5 days, and
    the plan is no longer validly signed.
-4. Choose **Sign with the test key**, then **Run in the browser**. The state is `awaiting`: Lenka reached
-   her, the first cycle closed and the next one opens on 2027-06-21.
+4. Choose **Sign with the test key**, then **Run in the browser**. The editor says **Closed**: Lenka
+   reached her and the first cycle closed. The state of the plan is `awaiting`, because the next
+   cycle opens on 2027-06-21.
 5. Choose **Export JSON**. The file is `away-for-a-while.plan.json`. **Import JSON** reads it back, also in
    another browser.
 
