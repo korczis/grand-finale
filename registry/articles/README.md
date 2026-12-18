@@ -34,7 +34,7 @@ Check one while you write it: `cargo xtask articles audience/journalists`, or a 
 
 | File | What it is |
 |---|---|
-| [outside.toml](outside.toml) | Help and tools outside this site that the articles cite as out:<id>: the platforms' own tools first, and who really helps people at risk. |
+| [outside.toml](outside.toml) | Help, tools and laws outside this site that the articles and the answers of the FAQ cite as out:<id>: the platforms' own tools first, who really helps people at risk, and the texts of the law. |
 | [skeletons.toml](skeletons.toml) | The skeletons of long texts: which parts an article of each page family has, how long it is, and what it must link. |
 
 <!-- readme-index:end -->
