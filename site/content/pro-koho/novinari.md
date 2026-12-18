@@ -54,7 +54,7 @@ sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [extra.article]
-characters = 7328
+characters = 7334
 checklist = ["Napiš si, jak dlouhé ticho je u tebe ještě běžné. Podle toho nastav okno, ne podle přání redakce.", "Vyber tři lidi, kteří tě umějí sehnat i jinak než přes mobil, a zeptej se jich, jestli to vezmou.", "Domluv se s redakcí, kdo rozhoduje, když se plán zastaví a čeká na člověka.", "Sepiš, co má editor dostat, a vyškrtni všechno, co by mohlo ohrozit zdroj.", "Přehraj si v simulaci výpadek brány a pak běžný cyklus, ve kterém odpověď dorazí včas.", "Ulož si kontakt na pomoc pro novináře dřív, než odjedeš."]
 minutes = 7
 outside = ["https://cpj.org/emergency-response/how-to-get-help/", "https://ssd.eff.org/"]
@@ -153,7 +153,7 @@ Pak přijde na řadu rytmus. Ve vzorovém plánu odchází [pravidelná výzva](
 
 Nakonec rozhodni, kdo a co:
 
-- **[Přátelé](/grand-finale/slovnik/#friend)**, kterých se plán zeptá. Mají to být lidé, kteří tě opravdu umějí sehnat, ne ti, kdo mají nejvyšší funkci.
+- **Tvoji [přátelé](/grand-finale/slovnik/#friend)**, kterých se plán zeptá. Mají to být lidé, kteří tě opravdu umějí sehnat, ne ti, kdo mají nejvyšší funkci.
 - **Příjemci**, tedy komu má materiál připadnout. U Tomáše je to editor a advokát. Jejich role popisuje stránka o [příjemci](/grand-finale/lide/prijemce/).
 - **Materiál**, který předáš. Méně je víc: předej to, s čím umí druhý člověk hned pracovat."""
 id = "article-setup"
