@@ -1,0 +1,24 @@
+id: I0090
+milestone: M013
+title: "The maintainer and founder path: persona, template and plain step texts in Czech and English"
+slug: maintainer-founder-path
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The maintainers-founders audience gets its page and the founder/maintainer template's copy for the journey's first step (persona, plain-language step texts, cs and en), as registry data with no code under site/static/js."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - "registry/"
+  - ".ai/repo/why/audiences/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "The audience has its own page in both languages, linked from /pro-koho/"
+  - "The template's steps carry plain texts in cs and en from the registry"
+  - "No copy names a capability above its status tier"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
