@@ -66,6 +66,11 @@ jobs:
           python3 threats.py --check
           python3 threats_test.py
 
+      - name: The invariant table names tests and scenarios that exist
+        # lean.yml judges a pull request only when formal/ changes, and every deploy. A Rust test
+        # renamed in crates/ is refused here, before it can stop a deploy (I0059).
+        run: python3 formal/check.py --no-audit
+
       - name: wasm build (the browser engine)
         run: |
           cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown --locked
