@@ -15,8 +15,18 @@ mod util;
 use std::path::PathBuf;
 use util::Out;
 
+/// The workspace this run was invoked in. `cargo run` sets `CARGO_MANIFEST_DIR` at run time to
+/// the invoking checkout's xtask, so with one target directory shared by several worktrees a
+/// binary built in another worktree still writes into the tree that ran it; the compile-time
+/// value is only the fallback for a binary started by hand.
 fn root() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+    root_from(std::env::var_os("CARGO_MANIFEST_DIR"))
+}
+
+fn root_from(run_time: Option<std::ffi::OsString>) -> PathBuf {
+    run_time
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")))
         .parent()
         .expect("workspace root")
         .to_path_buf()
@@ -52,5 +62,21 @@ fn main() {
     if let Err(e) = result {
         eprintln!("xtask: {e}");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod root_tests {
+    use super::root_from;
+    use std::path::PathBuf;
+
+    #[test]
+    fn the_run_time_manifest_dir_wins_over_the_compiled_one() {
+        let other = std::ffi::OsString::from("/elsewhere/checkout/xtask");
+        assert_eq!(root_from(Some(other)), PathBuf::from("/elsewhere/checkout"));
+        assert_eq!(
+            root_from(None),
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap()
+        );
     }
 }
