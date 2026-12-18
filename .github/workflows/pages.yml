@@ -5,7 +5,9 @@
 #            pinned in .zola-version, Tailwind 4 + Flowbite 4, site-kit SEO and link gate; then
 #            Playwright on that exact build (every route in both languages, journeys, WASM
 #            against CLI digests, editor, phone, keyboard, no-JS, the coverage gate)
-#   deploy   main only, a `needs` of site
+#   engine   main only: ci.yml, the Rust gates (a pull request runs ci.yml by itself)
+#   proofs   main only: lean.yml, the Lean proofs and their audit
+#   deploy   main only, after site, engine and proofs: a red one never reaches production (I0059)
 #   verify   production serves this commit (revision.txt), then the same Playwright suite runs
 #            against production itself
 name: pages
@@ -77,8 +79,8 @@ jobs:
       - name: Wiki sync and readme-index self-test (hermetic, no network)
         run: bash scripts/wiki-sync.test.sh
 
-      - name: Link-graph, page inventory and language-parity gate self-tests
-        run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs
+      - name: Link-graph, page inventory, language-parity and deploy gate self-tests
+        run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs
 
       - name: Build and gate the site
         run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
@@ -98,8 +100,16 @@ jobs:
         with:
           path: site/public
 
+  engine:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    uses: ./.github/workflows/ci.yml
+
+  proofs:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    uses: ./.github/workflows/lean.yml
+
   deploy:
-    needs: site
+    needs: [site, engine, proofs]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
