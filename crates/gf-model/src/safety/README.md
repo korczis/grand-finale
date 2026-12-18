@@ -21,6 +21,7 @@ Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence,
 | [observe.rs](observe.rs) | Geo observations `grand-finale.geo-evidence/v1` (ADR 0015 decision 8), bound to one session. |
 | [point.rs](point.rs) | Integer positions and spherical distance. |
 | [session.rs](session.rs) | The safety session contract `grand-finale.safety-session/v1` (ADR 0015 decision 1). |
+| [signal.rs](signal.rs) | Safety signals `grand-finale.safety-signal/v1` (I0136): a deliberate check-in, a safe completion, a device heartbeat, an SOS and an incident candidate are distinct evidence, each signed by the party who may send it and bound to one authorized session. |
 | [smooth.rs](smooth.rs) | Position fixes smoothed over time with AlgoGlyph's One Euro filter (Casiez, Roussel and Vogel, CHI 2012; `algoglyph_kernels::filter::one_euro`). |
 | [track.rs](track.rs) | Geofence events from a session's observation log (ADR 0015 decision 3): `geo_evaluate(session, entries, now)` replays the log from the start and returns a trace of what the geography shows. |
 | [trig.rs](trig.rs) | The engine's own trigonometry: `sin`, `cos`, `atan`, `atan2` and `asin` on `f64`, built from IEEE 754 basic operations (`+ - * /`), exact operations (`floor`, negation) and `sqrt` (correctly rounded by IEEE 754). No platform libm is called, and Rust never fuses `a * b + c`, so native code and `wasm32` produce the same bits for the same input. That keeps a geofence decision and its trace digest identical in the browser and in the CLI. |

@@ -10,6 +10,8 @@
 //!   implausible fixes that stay unknown.
 //! - [`trig`]: the engine's own trigonometry, so native code and WASM compute identical bits.
 //! - [`point`]: integer positions and spherical distance.
+//! - [`signal`]: check-in, completion, heartbeat, SOS and incident candidate, distinct and
+//!   signed; only a deliberate check-in or completion confirms.
 //! - [`session`]: the session contract `grand-finale.safety-session/v1` and its validation.
 //! - [`geojson`]: geofences as GeoJSON Features for map editors, with an exact round trip.
 //! - [`grant`]: the guardian grant `grand-finale.guardian-grant/v1` and material changes.
@@ -24,6 +26,7 @@ pub mod grant;
 pub mod observe;
 pub mod point;
 pub mod session;
+pub mod signal;
 pub mod smooth;
 pub mod track;
 pub mod trig;
