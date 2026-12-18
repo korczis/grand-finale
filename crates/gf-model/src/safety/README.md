@@ -13,6 +13,7 @@ Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence,
 
 | File | What it is |
 |---|---|
+| [fence.rs](fence.rs) | Geofences: circle, polygon with holes and route corridor, in integers (ADR 0015 decision 8). |
 | [mod.rs](mod.rs) | Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence, decided in Rust only. |
 | [point.rs](point.rs) | Integer positions and spherical distance. |
 | [trig.rs](trig.rs) | The engine's own trigonometry: `sin`, `cos`, `atan`, `atan2` and `asin` on `f64`, built from IEEE 754 basic operations (`+ - * /`), exact operations (`floor`, negation) and `sqrt` (correctly rounded by IEEE 754). No platform libm is called, and Rust never fuses `a * b + c`, so native code and `wasm32` produce the same bits for the same input. That keeps a geofence decision and its trace digest identical in the browser and in the CLI. |
