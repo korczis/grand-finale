@@ -34,6 +34,10 @@ state = "effected"
 state_label = "Předáno"
 title = "Předání digitálního archivu určenému příjemci"
 
+[extra.own]
+path = "simulace/vlastni-klice/"
+title = "Projdi si předání s vlastními klíči"
+
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]

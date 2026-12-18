@@ -128,4 +128,9 @@ scenario = "maintainer-handover"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 title = "Předání projektu jmenovanému nástupci"
+
+[extra.own]
+description = "Prohlížeč ti vytvoří skutečné podpisové klíče. Podepíšeš potvrzení, odpovědi přátel i odvolání a engine každý podpis ověří. Předání zůstává simulované."
+path = "simulace/vlastni-klice/"
+title = "Projdi si předání s vlastními klíči"
 +++

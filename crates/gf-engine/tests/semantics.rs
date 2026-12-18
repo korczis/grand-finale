@@ -5,6 +5,7 @@
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
 use gf_engine::eval::{evaluate, evaluate_with, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
+use gf_model::crypto::verify_statement;
 use gf_model::time::{parse_instant, parse_span, DAY, HOUR};
 use gf_model::validate::{parse_and_validate, validate, AuthState, Issue};
 use gf_model::*;
@@ -329,6 +330,38 @@ fn a_reference_to_a_step_that_a_route_does_not_pass_is_reported() {
         assert_eq!(rename("release").as_deref(), Some("bad_reference"));
         assert_eq!(rename(named), None);
         assert!(p.node(to).is_some());
+    }
+}
+
+/// What [`Evidence::statement`] gives a signer is what the evaluator verifies: every signature in
+/// every fixture run verifies over it with the signer's registered key, or the run says it was
+/// rejected.
+#[test]
+fn a_statement_to_sign_is_the_statement_that_is_verified() {
+    let mut kinds = std::collections::BTreeMap::new();
+    for s in all_scenarios() {
+        let p = plan(&s.plan);
+        let digest = validate(&p).digest.unwrap();
+        let r = run(&p, &s);
+        for e in &r.log {
+            let Some((signer, st)) = e.evidence.statement(&p, &digest) else {
+                continue;
+            };
+            let v = serde_json::to_value(&e.evidence).unwrap();
+            let sig = v.get("signature").or(v.get("proof")).unwrap();
+            let pk = &p.verifier(&signer).unwrap().public_key;
+            let good = verify_statement(pk, &st, sig.as_str().unwrap()).is_ok();
+            let refused = r
+                .trace
+                .events
+                .iter()
+                .any(|x| x.evidence == Some(e.seq) && x.rule.starts_with("evidence.rejected"));
+            assert!(good || refused, "{} entry {}", s.id, e.seq);
+            *kinds.entry(e.evidence.kind()).or_insert(0) += usize::from(good);
+        }
+    }
+    for kind in ["response", "attestation", "ack", "cancel", "sos"] {
+        assert!(kinds.get(kind).is_some_and(|n| *n > 0), "{kind}: {kinds:?}");
     }
 }
 

@@ -2,7 +2,7 @@
 // situation and the outcome first; a player that steps the engine's trace with the plan graph
 // marking the current node; the outcome, the recipients, the deciding rules and what would change
 // it; the proof (the command line, the digest, the input) last. Every fact is the build's own.
-import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, expect, simulationUrls, siteText, test } from './fixtures.mjs';
 
 const ARCHIVE = `${BASE}simulace/predani-digitalniho-archivu/`;
 const state = (page) => page.evaluate(() => {
@@ -39,7 +39,7 @@ test('the story comes first: who, what happened, how it ended, and a way straigh
 
 test('every outcome has its own words, a pause says it is a safeguard', async ({ page }) => {
   const seen = new Set();
-  for (const url of sitemapUrls().filter((u) => /\/simulace\/[^/]+\/$/.test(u))) {
+  for (const url of simulationUrls().filter((u) => !u.includes('/en/'))) {
     await page.goto(url);
     const sv = await page.locator('[data-outcome]').getAttribute('data-outcome');
     seen.add(sv);

@@ -34,6 +34,10 @@ state = "effected"
 state_label = "Handed over"
 title = "Passing a digital archive to a designated recipient"
 
+[extra.own]
+path = "en/simulate/own-keys/"
+title = "Walk a handover with your own keys"
+
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]

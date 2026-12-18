@@ -128,4 +128,9 @@ scenario = "maintainer-handover"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 title = "Handing a project to a named successor"
+
+[extra.own]
+description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
+path = "en/simulate/own-keys/"
+title = "Walk a handover with your own keys"
 +++

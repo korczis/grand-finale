@@ -86,6 +86,7 @@ struct SiteFile {
     repo: String,
     home: Lang<HomeText>,
     how: Lang<HowText>,
+    own_keys: Lang<HowText>,
     sections: Lang<BTreeMap<String, String>>,
     ui: Lang<BTreeMap<String, String>>,
     faq: Vec<Faq>,
@@ -686,6 +687,8 @@ pub enum Kind {
     Rule,
     Simulate,
     Simulation,
+    /// One path run with keys the reader's browser makes, below the simulations.
+    OwnKeys,
     Architecture,
     ArchPage,
     Faq,
@@ -708,6 +711,9 @@ pub enum Kind {
     Catalog,
     CatalogEntry,
 }
+
+/// The scenario whose plan a reader can run with keys of their own (`Kind::OwnKeys`).
+const OWN_KEYS_RUN: &str = "maintainer-handover";
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
     let cs = lang == "cs";
@@ -766,6 +772,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "simulace/"
             } else {
                 "en/simulate/"
+            }
+        }
+        Kind::OwnKeys => {
+            if cs {
+                "simulace/vlastni-klice/"
+            } else {
+                "en/simulate/own-keys/"
             }
         }
         Kind::Architecture | Kind::ArchPage => {
@@ -2105,6 +2118,13 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "timeline_alt".into(),
                 json!(format!("{}: {}", ui("timeline"), t.title)),
             );
+            if u.scenario == OWN_KEYS_RUN {
+                let own = reg.site.own_keys.get(lang);
+                extra.insert(
+                    "own".into(),
+                    json!({"title": own.title, "path": route(Kind::OwnKeys, lang, None)}),
+                );
+            }
             let title = format!("{}: {}", sec("simulate"), t.title);
             // Its own description and card, derived from what the engine returned: the use case's
             // title, the number of steps and the outcome (unique per simulation, never the use
@@ -2161,7 +2181,45 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             );
             p.extra.insert("plan".into(), json!("sim/plan.json"));
             p.extra.insert("wasm".into(), json!("wasm/gf_wasm.wasm"));
+            let own = reg.site.own_keys.get(lang);
+            let own_path = route(Kind::OwnKeys, lang, None);
+            p.extra.insert(
+                "own".into(),
+                json!({"title": own.title, "description": own.description, "path": own_path}),
+            );
             pages.push(p);
+
+            // The same plan as the maintainer's simulation, with keys made in the browser.
+            let sim = &ctx.sims[OWN_KEYS_RUN];
+            let played = reg.use_cases.iter().find(|u| u.scenario == OWN_KEYS_RUN);
+            let played = played.expect("a story plays the maintainer's handover");
+            let mut extra = Map::new();
+            extra.insert("kind".into(), json!("own_keys"));
+            extra.insert("intro".into(), json!(own.intro));
+            extra.insert("graph_src".into(), json!(graph_src(sim, lang)));
+            extra.insert("run".into(), json!(format!("sim/{OWN_KEYS_RUN}.json")));
+            let example = slug(lang, &played.slug_cs, &played.slug_en);
+            extra.insert(
+                "example".into(),
+                json!(route(Kind::Simulation, lang, Some(example))),
+            );
+            pages.push(Page {
+                kind: Kind::OwnKeys,
+                lang: lang.into(),
+                path: own_path,
+                alt: route(Kind::OwnKeys, other(lang), None),
+                title: own.title.clone(),
+                description: own.description.clone(),
+                template: "gf/own_keys.html",
+                weight: None,
+                crumbs: vec![
+                    home.clone(),
+                    crumb_section(reg, lang, Kind::Simulate, "simulate"),
+                ],
+                social: social("page", "own-keys", lang, own.title.clone()),
+                extra,
+                body: String::new(),
+            });
         }
 
         // Features.
@@ -3864,7 +3922,9 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             &[],
         )?;
         let (about, paper) = (reg.about.about.get(lang), reg.about.paper.get(lang));
+        let own = reg.site.own_keys.get(lang);
         let project = [
+            ("page-own-keys", &own.title, &own.description),
             ("page-about", &about.title, &about.description),
             ("page-paper", &paper.title, &paper.description),
         ];
