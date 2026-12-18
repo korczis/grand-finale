@@ -6,7 +6,7 @@
 use crate::util::{json_pretty, Out};
 use gf_model::crypto::{test_public_key, test_signing_key};
 use gf_model::plan::{Document, Effect, Recipient};
-use gf_model::validate::{authorize, validate};
+use gf_model::validate::{authorize, plan_digest, validate};
 use gf_model::{NodeSpec, Plan};
 use std::path::Path;
 
@@ -32,6 +32,16 @@ fn finish(mut plan: Plan, root: &Path) -> Result<Plan, String> {
         return Err(format!("{}: {:?}", plan.id, report.errors));
     }
     Ok(plan)
+}
+
+/// The fixture plan `id` as written by hand, with its policies, keys and signature filled in.
+fn authored(root: &Path, id: &str) -> Result<Plan, String> {
+    let file = format!("fixtures/plans/{id}.plan.json");
+    let text = std::fs::read_to_string(root.join(&file)).map_err(|e| format!("{file}: {e}"))?;
+    finish(
+        serde_json::from_str(&text).map_err(|e| format!("{file}: {e}"))?,
+        root,
+    )
 }
 
 /// The cautious variant: the same plan with every policy call switched to `policy.cautious`.
@@ -103,6 +113,12 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let base = finish(base, root)?;
     let derived = finish(cautious(&base), root)?;
     let family = finish(family(&base), root)?;
+    let walk_home = authored(root, "walk-home")?;
+    out.write(
+        root,
+        "fixtures/plans/walk-home.plan.json",
+        &json_pretty(&walk_home),
+    )?;
     out.write(
         root,
         "fixtures/plans/journalist.plan.json",
@@ -121,8 +137,8 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     Ok(())
 }
 
-/// Safety fixtures (I0114): sign every `fixtures/safety/<name>.session.json` with its authorizing
-/// parties' test keys, then replay each scenario in `fixtures/safety/<name>/` and record its trace
+/// Safety fixtures (I0114): bind every `fixtures/safety/<name>.session.json` to the digest of the
+/// fixture plan it names, sign it with its authorizing parties' test keys, then replay each scenario in `fixtures/safety/<name>/` and record its trace
 /// beside it as `<id>.trace.json`. A session that does not validate, or a scenario that fails its
 /// expectations or the rules no case may break, stops the generation.
 pub fn safety(root: &Path, out: &mut Out) -> Result<(), String> {
@@ -143,8 +159,12 @@ pub fn safety(root: &Path, out: &mut Out) -> Result<(), String> {
             .ok_or("a session file name")?
             .to_string();
         let text = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
-        let session: SafetySession =
+        let mut session: SafetySession =
             serde_json::from_str(&text).map_err(|e| format!("{name}.session.json: {e}"))?;
+        // the session authorizes exactly the fixture plan it names
+        let plan = authored(root, &session.plan.id)?;
+        session.plan.revision = plan.revision;
+        session.plan.digest = plan_digest(&plan);
         let session = signed_fixture(session);
         if let Some(p) = session.validate().into_iter().next() {
             return Err(format!(

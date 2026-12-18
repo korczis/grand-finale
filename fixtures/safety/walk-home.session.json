@@ -4,7 +4,7 @@
   "plan": {
     "id": "walk-home",
     "revision": 1,
-    "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50"
   },
   "parties": [
     {
@@ -117,8 +117,8 @@
   "authorization": [
     {
       "by": "parent",
-      "digest": "sha256:bc00a223ef85eb269a6e0b6d82c93559a4194308e51f5fd157b16c32786a31cd",
-      "signature": "aebe6fcdb73f0dc97928911fbe53a0725ba84455c5dbd2ef7d683d0bdc247ce6e50c5d5907354cfc1741346d70395632ca5f426ad320e9ca94fe50a84a475f0a"
+      "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+      "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
     }
   ]
 }
