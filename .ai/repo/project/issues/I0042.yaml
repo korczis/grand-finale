@@ -1,0 +1,22 @@
+id: I0042
+milestone: M008
+title: "Make the presentation doctrine a blocking project rule"
+slug: presentation-doctrine-rule
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The twelve doctrine lines become .ai/repo/rules/project/presentation-doctrine.v1.md, each line naming the gf.* check that enforces it; status labels stay the seven of project.honest-status."
+why: "The owner's order of 2026-12-18 (presentation-doctrine knowledge record), split into one deliverable per issue as the owner chose the same day."
+scope:
+  - ".ai/repo/rules/project/"
+depends_on: []
+acceptance_criteria:
+  - "The rule is blocking and majordomus doctor passes"
+  - "Each line names its check id"
+  - "Line 4 uses the seven labels of project.honest-status, not a second vocabulary"
+validation:
+  - "majordomus doctor"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

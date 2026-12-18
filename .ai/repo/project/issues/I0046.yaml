@@ -1,0 +1,26 @@
+id: I0046
+milestone: M008
+title: "Switchable views of one scenario: story, flow, timeline, decision table, audit, legal, developer"
+slug: scenario-views
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each scenario page offers seven views rendered from the one engine trace and plan, switched by ?view= with a deep link; a view that disagrees with the source is a test failure."
+why: "The owner's order of 2026-12-18 (presentation-doctrine knowledge record), split into one deliverable per issue as the owner chose the same day."
+scope:
+  - "site/templates/"
+  - "site/static/js/"
+  - "xtask/"
+  - "tests/e2e/"
+depends_on:
+  - "I0044"
+acceptance_criteria:
+  - "All seven views render from one source with the same trace digest"
+  - "?view= deep links load the view directly, in both languages"
+  - "Gated JS is covered 100 %"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

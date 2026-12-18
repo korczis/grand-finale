@@ -1,0 +1,25 @@
+id: I0043
+milestone: M008
+title: "Run the gf.* checks before deploy and on production, with a shrink-only baseline"
+slug: presentation-gates
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "One runner executes every gf.* check on the built site in the Pages workflow (a need of deploy) and on production; a failure outside the baseline refuses the publish, and a passing listed check must leave the baseline."
+why: "The owner's order of 2026-12-18 (presentation-doctrine knowledge record), split into one deliverable per issue as the owner chose the same day."
+scope:
+  - "scripts/"
+  - "tests/e2e/"
+  - ".github/workflows/"
+depends_on:
+  - "I0042"
+acceptance_criteria:
+  - "The runner is a need of the deploy job"
+  - "The baseline only shrinks, refused otherwise"
+  - "Each check has a fixture that must fail"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
