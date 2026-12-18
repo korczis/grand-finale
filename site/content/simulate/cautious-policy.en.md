@@ -475,7 +475,7 @@ outcome = "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not 
 situation = "The same verified silence as in the archive handover, but the plan uses policy.cautious."
 
 [extra.story.audience]
-description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"

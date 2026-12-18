@@ -40,7 +40,7 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
@@ -54,11 +54,11 @@ path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"

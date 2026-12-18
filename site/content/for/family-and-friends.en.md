@@ -534,7 +534,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 
 [extra.sheet]
 else_title = "What can happen"
-lead = "Jana's plan asks Ana one thing: did you reach her? Ana spoke with her yesterday, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
+lead = "Jana's plan asks Ana one thing: did you reach her? Ana calls her and reaches her, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
 name = "Ana"
 source = "The times and this digest come from the simulated run:"
 
@@ -587,7 +587,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."]
+text = ["Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana calls her and reaches her. She knows what she confirms, whom it is about, and that her signature counts for this cycle only."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
@@ -616,8 +616,8 @@ scenario = "friend-confirms-contact"
 
 [extra.story]
 name = "Ana"
-paragraph = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
-perex = "Jana's plan asks Ana one thing: did you reach her? Ana spoke with her yesterday, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
+paragraph = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana calls her and reaches her. She knows what she confirms, whom it is about, and that her signature counts for this cycle only."
+perex = "Jana's plan asks Ana one thing: did you reach her? Ana calls her and reaches her, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
 sentence = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 
 [extra.use_case]

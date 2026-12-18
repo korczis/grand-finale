@@ -467,7 +467,7 @@ outcome = "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě j
 situation = "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala."
 
 [extra.story.audience]
-description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"

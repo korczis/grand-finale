@@ -41,18 +41,18 @@ status = "inert"
 summary = "Signed responses on a Git host. Inert: key custody and host attestation pending."
 
 [[extra.audiences]]
-description = "Vít vypne dva ze tří svých serverů, aby viděl, co plán udělá, než mu něco svěří."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
-description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.audiences]]
 description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."

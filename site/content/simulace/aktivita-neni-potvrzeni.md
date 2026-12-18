@@ -417,11 +417,11 @@ outcome = "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odm�
 situation = "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
 
 [extra.story.audience]
-description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [extra.use_case]
 description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."

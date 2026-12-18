@@ -679,7 +679,7 @@ scenario = "family-archive-handover"
 name = "Jana"
 paragraph = "Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."
 perex = "Jana roky třídí rodinný archiv a ví, kdo ho má jednou dostat. Nechce ale, aby se něco pohnulo jen proto, že je chvíli ticho. Plán se nejdřív zeptá jí, pak přátel a do konce ochranné lhůty má poslední slovo ona."
-sentence = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
+sentence = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 
 [[extra.templates]]
 editor = "simulace/?template=family-archive-handover#editor"

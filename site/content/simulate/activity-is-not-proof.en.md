@@ -417,11 +417,11 @@ outcome = "Activity is recorded and ignored, the scanner's link fetch is rejecte
 situation = "Routine automated activity happens during the window, but the principal does not deliberately answer."
 
 [extra.story.audience]
-description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [extra.use_case]
 description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."

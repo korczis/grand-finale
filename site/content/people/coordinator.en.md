@@ -179,7 +179,7 @@ key = "audiences"
 title = "Who it is for"
 
 [[extra.related.items]]
-description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"

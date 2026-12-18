@@ -10,7 +10,7 @@ alt = "pro-koho/integratori/"
 alt_lang = "cs"
 at_risk = false
 decision = "The node agreement threshold (2 of 3) within a round decides; after the last round without agreement the plan pauses."
-helps = "The same decision engine runs on a server, on the command line and in a browser, and reaches the same result bit for bit. The running plan enforces authority, not a form."
+helps = "The same decision engine runs on the command line and in a browser, and reaches the same result bit for bit. The running plan enforces authority, not a form. The plan's nodes are only simulated so far."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
@@ -698,7 +698,7 @@ title = "A safe path to an effect"
 
 [extra.sheet]
 else_title = "What can happen"
-lead = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes and watches what the plan does. It stops. One node alone must not decide."
+lead = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes in the simulation and watches what the plan does. It stops. One node alone must not decide."
 name = "Vít"
 source = "The times and this digest come from the simulated run:"
 
@@ -791,12 +791,12 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."]
+text = ["Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines one day. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["The same decision engine runs on a server, on the command line and in a browser, and reaches the same result bit for bit. The running plan enforces authority, not a form."]
+text = ["The same decision engine runs on the command line and in a browser, and reaches the same result bit for bit. The running plan enforces authority, not a form. The plan's nodes are only simulated so far."]
 title = "How the plan helps"
 
 [[extra.sheet.parts]]
@@ -820,9 +820,9 @@ scenario = "no-agreement"
 
 [extra.story]
 name = "Vít"
-paragraph = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
-perex = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes and watches what the plan does. It stops. One node alone must not decide."
-sentence = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
+paragraph = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines one day. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+perex = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes in the simulation and watches what the plan does. It stops. One node alone must not decide."
+sentence = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 
 [extra.use_case]
 description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."

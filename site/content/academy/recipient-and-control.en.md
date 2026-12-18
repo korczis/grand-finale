@@ -20,7 +20,7 @@ prompt = "Checks have passed, but a valid cancellation arrives during the hold. 
 title_tag = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"

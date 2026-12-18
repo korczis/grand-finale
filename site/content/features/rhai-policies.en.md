@@ -33,7 +33,7 @@ status_label = "implemented in the simulated core"
 title_tag = "Your own plan rules · Grand Finale"
 
 [[extra.audiences]]
-description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"

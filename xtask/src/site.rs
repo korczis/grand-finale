@@ -269,6 +269,7 @@ impl Audience {
                 part("decision", "decision", one(&t.decision)),
                 part("limit", "limit", one(&t.limit)),
             ],
+            also: vec![&t.on_confirm, &t.on_unknown, &t.on_effect],
         }
     }
 }
@@ -2995,8 +2996,7 @@ fn check_registry(ctx: &mut Ctx) {
             (reg.stories.iter().filter(|s| s.use_case == u.id)).collect();
         match (told.as_slice(), ctx.sims.get(&u.scenario)) {
             ([one], Some(sim)) => {
-                let truth =
-                    stories::true_durations(&sim.plan, &sim.scenario_json, &sim.trace.events);
+                let truth = stories::Truth::of(&sim.plan, &sim.scenario_json, &sim.trace.events);
                 let said = LANGS.map(|l| stories::problems(&one.told(l), &truth));
                 probs.extend(said.concat());
                 // An audience tells its own story of the same run.
@@ -4178,7 +4178,7 @@ mod tests {
     fn an_audience_story_is_judged_like_any_other_and_named_by_its_file() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
         let sim = simulate(root, "family-archive-handover").unwrap();
-        let truth = stories::true_durations(&sim.plan, &sim.scenario_json, &sim.trace.events);
+        let truth = stories::Truth::of(&sim.plan, &sim.scenario_json, &sim.trace.events);
         let mut a = audiences(&audiences_toml()).remove(0);
         for l in LANGS {
             assert_eq!(stories::problems(&a.told(l), &truth), Vec::<String>::new());
@@ -4190,6 +4190,10 @@ mod tests {
                 && p.contains("says '5 dní'"),
             "{p}"
         );
+        // What can happen is printed on the same sheet, so it is judged too.
+        a.en.on_effect = "After one of three friends signs, the brother gets it.".into();
+        let p = stories::problems(&a.told("en"), &truth).join("\n");
+        assert!(p.contains("says 'one of three friends'"), "{p}");
     }
 
     #[test]
