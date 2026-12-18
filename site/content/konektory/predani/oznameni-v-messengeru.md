@@ -290,6 +290,26 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_notify"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Založ bota a ulož jeho přístup na hostitele plánu, nikam jinam.", "Požádej příjemce, aby s botem začali konverzaci nebo ho pozvali do soukromé místnosti; v Matrixu volte šifrovanou místnost.", "Napiš zprávu bez hesel a citlivého obsahu; citlivé věci nech šifrovanému archivu nebo předání dokumentů.", "Pošli zkušební zprávu a domluvte se, podle čeho příjemci pravou poznají."]
 demo = "Simulace odvolání v ochranné lhůtě ukáže, že i když jsou všechny podmínky splněné, podepsané odvolání účinek zastaví a nic neodejde. Stejně by se zastavilo i oznámení v messengeru."

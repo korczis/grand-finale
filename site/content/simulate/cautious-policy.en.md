@@ -481,6 +481,16 @@ image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
 [extra.use_case]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"

@@ -381,6 +381,21 @@ use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Sepiš servery, které nástupce převezme, a jaká práva na nich bude potřebovat.", "Ověř s nástupcem otisk jeho veřejného klíče a zaregistruj ho v plánu.", "Připrav na serverech účet nebo záznam, který plán jen aktivuje.", "V simulaci výpadku kanálu si ověř, že ticho na nefunkčním kanálu nic nespustí."]
 demo = "Simulace výpadku kontaktu ukáže, že ticho na kanálu, o kterém není prokázáno, že funguje, skončí stavem neznámo a žádný přístup se nepřidá."

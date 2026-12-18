@@ -101,6 +101,11 @@ path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
 [[extra.use_cases]]
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"

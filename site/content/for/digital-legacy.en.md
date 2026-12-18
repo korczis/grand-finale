@@ -681,6 +681,16 @@ paragraph = "Jana, a made-up character, is sorting family photographs and writin
 perex = "Jana has been sorting the family archive for years and knows who should have it one day. She does not want anything to move just because she is quiet for a while. The plan asks her first, then her friends, and until the hold ends the last word is hers."
 sentence = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
 [[extra.templates]]
 editor = "en/simulate/?template=family-archive-handover#editor"
 id = "family-legacy"

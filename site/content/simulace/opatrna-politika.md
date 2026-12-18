@@ -481,6 +481,16 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
 [extra.use_case]
 description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"

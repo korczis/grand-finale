@@ -919,6 +919,21 @@ ref = "coordination.simulated"
 kind = "typ důkazu"
 ref = "evidence.ack"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Vyber koordinátory u různých lidí, poskytovatelů a pokud možno v různých zemích.", "Zaregistruj jejich klíče.", "Stanov, kolik z nich se musí shodnout.", "Vyzkoušej v simulaci, co se stane, když se neshodnou."]
 demo = "Simulace „žádná shoda serverů“ ukáže, jak se dva ze tří koordinátorů neozvou, práh není splněný a plán nic neudělá, i když přátelé už podepsali."

@@ -118,6 +118,11 @@ path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [[extra.use_cases]]
 description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"

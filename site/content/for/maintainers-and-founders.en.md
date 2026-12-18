@@ -389,6 +389,26 @@ paragraph = "Marek, a made-up character, maintains a library on his own that doz
 perex = "Dozens of projects depend on Marek's library and only he holds the rights to it. So he names a successor in advance. The plan asks Marek first, then his trusted contacts, and finally leaves Marek another 72 hours to stop it."
 sentence = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
 [[extra.templates]]
 editor = "en/simulate/?template=maintainer-handover#editor"
 id = "maintainer-founder"

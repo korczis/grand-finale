@@ -592,6 +592,11 @@ image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
 [extra.use_case]
 description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"

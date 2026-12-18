@@ -867,6 +867,16 @@ reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold
 recipient_labels = ["redaktor", "právník"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0

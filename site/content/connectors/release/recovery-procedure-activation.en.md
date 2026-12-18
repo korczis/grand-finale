@@ -260,6 +260,21 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
 [extra.text]
 configure = ["List the recovery steps and, for each, whether it can be undone.", "Put the irreversible steps last and give them a separate, stricter rule.", "Grant permission for these steps only, and agree with your successor what they do next.", "Try recovery after an outage in the simulation: delayed events are processed in the right order."]
 demo = "The recovery after outage simulation shows that when the network heals, delayed events are processed in the order they were received, and the decision rests on them alone, not on what anyone assumed during the outage."

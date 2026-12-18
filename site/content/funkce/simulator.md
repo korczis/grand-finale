@@ -129,6 +129,11 @@ path = "pravidla/shoda-uzlu/"
 status = "simulated"
 title = "Shoda serverů na stejném stavu"
 
+[[extra.tags]]
+id = "rehearsal"
+path = "temata/zkouska-nanecisto/"
+title = "Zkouška nanečisto"
+
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"

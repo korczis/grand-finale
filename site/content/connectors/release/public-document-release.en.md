@@ -310,6 +310,26 @@ use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
 visibility = "restricted"
 visibility_label = "restricted"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Write the document and have an editor or a lawyer read it.", "Strip file metadata and details that would identify sources or other people.", "Set up the private handover first and the publication after it.", "Give the publication stricter, independent conditions, such as an editor's confirmation.", "Try the cautious policy in the simulation, which picks the safer route when things are unclear."]
 demo = "The cautious policy simulation shows the plan's rule choosing the safer route when things are unclear, and publishing nothing. The simulator does not model the publication itself yet."

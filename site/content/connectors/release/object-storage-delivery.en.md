@@ -260,6 +260,26 @@ use_cases = ["archive-handover", "recovery-after-outage", "confidential-bundle"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Choose the files, ideally encrypted beforehand for their recipients.", "Create an access key that can only read those files and keep it on the plan's host.", "Choose the links' lifetime; shorter is safer, but the recipient must have time to download.", "Decide how recipients learn the links; ideally on a channel no third party sees."]
 demo = "The archive handover simulation shows the chain of conditions this effect would also have to pass. It does not simulate issuing a signed link itself: it simulates handing over a synthetic document."

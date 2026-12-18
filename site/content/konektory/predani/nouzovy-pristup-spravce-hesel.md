@@ -251,6 +251,16 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Ve svém správci hesel nastav nouzový kontakt a čekací lhůtu, třeba týden.", "V plánu zaregistruj tentýž kontakt a krátkou zprávu, co má udělat.", "Nastav pravidlo efektu tak, aby zpráva odešla až po potvrzení přátel a ochranné lhůtě.", "Vyzkoušej si v simulaci, že opatrná politika plán při nejistotě raději pozastaví."]
 demo = "Simulace opatrné politiky ukáže, jak plán v nejasné situaci zvolí opatrnou cestu a kontakt nevyzve."

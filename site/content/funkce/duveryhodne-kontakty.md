@@ -156,6 +156,11 @@ path = "pravidla/shoda-pratel/"
 status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
 [[extra.use_cases]]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"

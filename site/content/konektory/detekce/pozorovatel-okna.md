@@ -223,6 +223,16 @@ ref = "evidence.channel_health"
 kind = "uzel plánu"
 ref = "node.window"
 
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
 [extra.text]
 configure = ["Zvol délku okna tak, aby ses do něj vešel i ve špatném týdnu.", "Rozhodni, kterými kanály výzva přijde a kdo hlídá jejich zdraví.", "Vyzkoušej v simulaci odpověď včas, odpověď pozdě a výpadek kanálu."]
 demo = "Simulace pozdní odpovědi ukáže, jak odpověď přijatá minutu po zavření okna dostane štítek pozdní a cyklus nepotvrdí, i když je jinak v pořádku."

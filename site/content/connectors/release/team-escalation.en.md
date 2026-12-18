@@ -263,6 +263,26 @@ use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
 kind = "effect type"
 ref = "effect.simulated_notify"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
 [extra.text]
 configure = ["Write a short message: what is known, what is not, who the contact person is and what to do.", "Choose who in the team receives it, and verify their contacts.", "Set the rule so the message goes before any handover.", "In the simulation, see that nothing goes without the coordinators' agreement."]
 demo = "The archive handover simulation shows the effect starting only after silence, friends' attestations, the coordinators' agreement and the hold. The simulator models notifying recipients with a message; in the sample plan the effect is a document release, and an alert would take the same path."

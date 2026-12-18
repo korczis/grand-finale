@@ -337,6 +337,26 @@ label = "documented"
 path = "en/connectors/detection/status/documented/"
 value = "documented"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"

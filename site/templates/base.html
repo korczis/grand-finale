@@ -36,6 +36,9 @@
 <meta property="og:description" content="{{ ctx.description }}">
 <meta property="og:url" content="{{ here }}">
 <meta property="og:type" content="{% if ex.kind == 'home' %}website{% else %}article{% endif %}">
+{%- if ex.tags is defined and ex.kind != "home" %}{% for t in ex.tags %}
+<meta property="article:tag" content="{{ t.title }}">
+{%- endfor %}{% endif %}
 <meta property="og:locale" content="{% if lang == 'cs' %}cs_CZ{% else %}en_US{% endif %}">
 <meta property="og:locale:alternate" content="{% if lang == 'cs' %}en_US{% else %}cs_CZ{% endif %}">
 <meta property="og:image" content="{{ base }}{{ ex.og_image }}">
@@ -87,6 +90,9 @@
 {% block layout %}
 <main id="main" tabindex="-1" class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-6">
   {% block content %}{% endblock content %}
+{%- if ex.tags is defined and ex.kind != "topic" and ex.kind != "list-topics" %}
+{% include "gf/parts/tags.html" %}
+{%- endif %}
 {% include "gf/parts/guide.html" %}
 {%- if ex.academy_links is defined %}
 {% set ltitle = trans(key="academy_related", lang=lang) %}{% set litems = ex.academy_links %}{% set lid = "related-academy" %}{% include "gf/parts/links.html" %}

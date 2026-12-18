@@ -173,6 +173,11 @@ path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
 [[extra.use_cases]]
 description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 id = "contact-outage"

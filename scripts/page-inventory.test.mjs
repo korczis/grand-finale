@@ -6,7 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { PRIORITY, REPAIR, decode, depths, inventory, journeys, measure, readRecords, refusals, relations, summary, textOf, untranslated } from './page-inventory.mjs';
+import { PRIORITY, REPAIR, bar, covered, decode, depths, inventory, journeys, measure, readRecords, refusals, relations, summary, textOf, untranslated } from './page-inventory.mjs';
 
 const SITE = 'https://x.test/s/';
 const policy = { min_in: 1, min_out: 1, exempt: {} };
@@ -88,6 +88,10 @@ test('typed relations skip the crumbs and links out, and are named by their fiel
 test('broken: relations, links, fragments, cards and pages that lead nowhere', () => {
   assert.deepEqual(findings(on('a', 'cs', (s) => { s.extra.rules = [{ path: 'gone/' }]; })).filter((f) => f.class === 'broken'),
     [{ class: 'broken', lang: 'cs', detail: 'relation rules -> gone/' }]);
+  // A relation may name a moment on its page; only the page has to be there.
+  const step = (to) => findings(on('a', 'cs', (s) => { s.extra.proof = { path: `${to}?step=4#s4` }; })).filter((f) => f.class === 'broken').map((f) => f.detail);
+  assert.deepEqual(step(pathOf('b', 'cs')), []);
+  assert.deepEqual(step('gone/'), ['relation proof -> gone/?step=4#s4']);
   const links = `<a href="${SITE}gone/">x</a><a href="#nope">x</a><a href="#yes">x</a><p id="yes"></p><a href="http://[bad">x</a><a>x</a><a href="https://other.test/">x</a><a href="${SITE}card.png">x</a>`;
   assert.deepEqual(findings(on('a', 'cs', (s) => { s.main += links; })).map((f) => f.detail),
     [`link ${SITE}gone/`, 'fragment #nope', 'link http://[bad']);
@@ -112,7 +116,7 @@ test('missing and redundant visuals: an entity page shows one of its own', () =>
   const plan = (focus, sim) => (s) => {
     if (!['a', 'b'].includes(s.id)) return;
     if (sim) s.extra.sim = { scenario: s.id };
-    s.main += `<figure x-data="gfGraph('p.json', '${focus ? s.id : ''}')" data-graph="p"></figure>`;
+    s.main += `<figure x-data="gfGraph('p.json', '${focus ? s.id : ''}', 0, false)" data-graph="p"></figure>`;
   };
   const shared = (edit) => findings(edit).filter((f) => f.class === 'redundant' && f.lang === 'cs').map((f) => f.detail);
   assert.deepEqual(shared(plan(false, false)), ['visual p also shown by rule:b']);
@@ -160,6 +164,21 @@ test('inaccessible, redundant, non-interactive and untested', () => {
   const { rows } = inventory(s);
   assert.deepEqual(classes(rows.find((r) => r.entity === 'rule:a').findings), ['untested']);
   assert.deepEqual(rows.find((r) => r.entity === 'home').pages.cs.tests, ['home.spec.mjs']);
+});
+
+test('a spec may name the kind of page it walks, and only one that exists', () => {
+  assert.deepEqual(covered('// @covers entry catalog\nx\n// @covers topic\n'), ['entry', 'catalog', 'topic']);
+  const s = (specs) => inventory({ ...site(on('a', null, (x) => { x.main += '<div x-data="gfSim(1)"></div>'; })), specs });
+  assert.deepEqual(s({ 'a.spec.mjs': '// @covers rule' }).rows.find((r) => r.entity === 'rule:a').findings, []);
+  assert.deepEqual(refusals(s({ 'a.spec.mjs': '// @covers rule ghost' })), ['a browser spec says @covers ghost, and no page is of that kind']);
+});
+
+test('the bar refuses a new finding and an allowance that is no longer needed', () => {
+  const worse = inventory(site(on('a', 'cs', (s) => { s.title = 'cs title b'; })));
+  assert.deepEqual(bar(worse, {}), ['rule:a (cs) redundant: title shared with things/b/', 'rule:b (cs) redundant: title shared with things/a/']);
+  assert.deepEqual(bar(worse, { 'rule:a': ['redundant'], 'rule:b': ['redundant'] }), []);
+  assert.deepEqual(bar(inventory(site()), { 'rule:a': ['redundant'], gone: ['missing'] }),
+    ['site/page-bar.json still allows rule:a redundant, which is gone; remove it', 'site/page-bar.json still allows gone missing, which is gone; remove it']);
 });
 
 // A reader's path in one language, every step in place; `cut` breaks one page's links.

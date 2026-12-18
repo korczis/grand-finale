@@ -152,6 +152,21 @@ status_label = "navrženo"
 title = "Výzva podepsaná PGP"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Vytvoř nástroji vlastní klíč a zaregistruj jeho veřejnou část.", "Nastav nástroj tak, aby výzvu stáhl a odpověď poslal jen po tvém ručním spuštění.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Vyzkoušej jednu platnou, jednu zopakovanou a jednu nepodepsanou odpověď."]
 demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne podvržené a zopakované odpovědi, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."

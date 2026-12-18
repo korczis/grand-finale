@@ -475,6 +475,21 @@ paragraph = "Petra, vymyšlená postava, připravila důvěrný balík dokument�
 perex = "Petra připravila důvěrný balík pro editora a právníka. Pak skončí v nemocnici bez telefonu a plán se dá do pohybu. Vrátí se, když ještě běží ochranná lhůta. Stačí jeden její podpis a nic se nepředá."
 sentence = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [extra.use_case]
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"

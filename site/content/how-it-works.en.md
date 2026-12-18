@@ -867,6 +867,16 @@ reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold
 recipient_labels = ["the editor", "the lawyer"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0

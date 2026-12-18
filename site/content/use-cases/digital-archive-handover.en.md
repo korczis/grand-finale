@@ -1436,4 +1436,24 @@ name = "Jana"
 paragraph = "The plan sent Jana a challenge by e-mail, SMS and in a Git repository. She did not answer for seven days, although all three ways worked. So the plan asked Ana, Ben and Cyril. Ana and Ben signed that they could not reach her. After three days the friends' window closed and two of the three nodes confirmed the same state. Then a hold of 24 hours ran, in which one signature from Jana would have stopped everything. She did not write, so her brother received the archive. The archive is made up and all of this was only simulated."
 perex = "Jana wants her brother, and nobody else, to have the family photographs one day. But silence alone means nothing. So the plan first checks that the ways to reach her worked, asks her friends and then waits one more day."
 sentence = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 +++

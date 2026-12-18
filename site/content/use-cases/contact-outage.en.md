@@ -547,4 +547,9 @@ name = "Tomáš"
 paragraph = "The challenge went to Tomáš in three ways. E-mail worked for all 7 days. The SMS gateway went down after 2 days, and not one report came about the Git channel. The plan wants at least two verified ways, and here there was only one. No answer came, but nobody can say whether the challenge could be read at all. So the state is unknown. The plan stopped, did not ask his friends and handed nothing to anyone."
 perex = "Tomáš is on assignment and does not answer. But the SMS gateway went down and nobody knows anything about the Git channel. So the plan does not say that Tomáš is silent. It says that it does not know."
 sentence = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 +++

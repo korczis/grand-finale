@@ -13,6 +13,7 @@ inventory those steps start from, and it shrinks as they land.
 |---|---|---|---|
 | Folder and file signpost tables (every `README.md`, the wiki sidebar's lower half) | git tree, `Cargo.toml` descriptions, `//!` docs, front matter | `scripts/readme-index.mjs` | `readme-index --check` (pre-commit, site build) |
 | Node kinds on the site (`how.html`) | `NODE_KINDS` in `crates/gf-model/src/plan.rs` plus `registry/site.toml` | `xtask/src/site.rs` | `cargo xtask gen --check`; a kind without its strings is refused |
+| Topics of every page (`extra.tags`) and the pages under `/temata/` and `/en/topics/` | `registry/topics.toml` (which rules and features a topic is about) and the links between pages | `xtask/src/topics.rs` | `gen --check`; a page that inherits no topic and a rule or feature without one are refused; `tests/e2e/topics.spec.mjs` |
 | Connector status and `site/static/data/connectors.json` | `adapters::REGISTRY` plus `registry/connectors/` | `xtask/src/connectors.rs` | `gen --check`; `the_status_is_derived_never_typed`; `atlas.spec.mjs` |
 | Simulation data `site/static/sim/*.json` with their expected digests | `fixtures/` run by the native engine | `xtask/src/site.rs` | `gen --check`; `every_fixture_scenario_meets_its_expectation`; `simulation.spec.mjs` |
 | Site counts, footer build line, social cards | registry, fixtures, git | `xtask`, `scripts/site-build.mjs` | rebuilt on every build |

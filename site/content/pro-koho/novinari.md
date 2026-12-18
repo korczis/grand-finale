@@ -624,6 +624,21 @@ paragraph = "Tomáš, vymyšlená postava, je na reportáži daleko od redakce. 
 perex = "Tomáš je na reportáži a brána na jeho SMS vypadla. Plán nehádá, jestli mlčí on, nebo síť: zastaví se a přátel se neptá. Kdyby ale cesty fungovaly a jen Tomáš neměl signál, bral by to jako ticho."
 sentence = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
 [[extra.templates]]
 editor = "simulace/?template=channel-outage#editor"
 id = "journalist"

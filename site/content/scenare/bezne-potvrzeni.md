@@ -672,4 +672,14 @@ name = "Klára"
 paragraph = "Plán poslal Kláře výzvu e-mailem, SMS a do Git repozitáře. Po 2 dnech na ni odpověděla podepsaným commitem. Plán ověřil, že odpověď patří k této výzvě, a cyklus zavřel. Za 14 dní od první výzvy odešla další a Klára na ni za 1 den odpověděla kódem z SMS. Přátel se plán neptal, servery zůstaly v klidu a nikdo nic nedostal."
 perex = "Takhle vypadá skoro každý cyklus. Kláře přijde výzva, ona na ni během pár dní odpoví a tím to končí. Přátelé o ničem nevědí a nic se neodesílá."
 sentence = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 +++

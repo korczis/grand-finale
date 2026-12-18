@@ -921,4 +921,9 @@ name = "Petra"
 paragraph = "Petra confirmed the first challenge with a signature after only 1 day. The next cycle began after 14 days, and this time somebody else wrote. They repeated her old answer, signed with a stranger's key, guessed a code and aimed at another challenge, another cycle and another version of the plan. None of it passed. The window ended as silence, the friends signed nothing within 3 days and the plan stopped. Nobody received anything."
 perex = "Petra answered properly a while ago. But in the next cycle only forgeries arrive: an old answer, a stranger's signature, a guessed code. The plan sorts them out one by one and writes down why."
 sentence = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 +++

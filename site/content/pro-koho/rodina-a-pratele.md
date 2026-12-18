@@ -620,6 +620,11 @@ paragraph = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany ž
 perex = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana jí zavolá, zastihne ji, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
 sentence = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
 [extra.use_case]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"

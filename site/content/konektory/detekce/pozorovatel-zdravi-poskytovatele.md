@@ -393,6 +393,26 @@ use_cases = ["activity-not-proof", "regular-check-in"]
 kind = "typ důkazu"
 ref = "evidence.channel_health"
 
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "temata/zkouska-nanecisto/"
+title = "Zkouška nanečisto"
+
 [extra.text]
 configure = ["Pro každý kanál výzvy vyber, jak se ověří jeho zdraví.", "Zaregistruj pozorovatele a jeho klíč.", "Nastav, jak často zkoušky běží.", "Vyzkoušej v simulaci výpadek kanálu a návrat po něm."]
 demo = "Simulace výpadku kontaktu ukáže, jak spadlý kanál promění okno v neznámo a plán se zastaví, místo aby se obrátil na přátele."

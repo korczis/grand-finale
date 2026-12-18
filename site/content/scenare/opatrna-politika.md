@@ -1116,4 +1116,14 @@ name = "Tomáš"
 paragraph = "Tomáš první výzvu zmeškal a plán jen zavřel cyklus a zkusil to znovu. Po 14 dnech odešla druhá výzva a zase bez odpovědi. Teprve teď dostali přátelé žádost a na podpis měli 5 dní. Ana a Ben podepsali, že Tomáše nezastihli, Cyril nepodepsal nic. U běžného pravidla by dva podpisy stačily. Tady jsou potřeba tři, a tak se plán zastavil a čeká na člověka."
 perex = "Stejné kroky, stejné ticho, jiné pravidlo. Tomáš chce, aby se přátelé ptali až po druhém zmeškaném cyklu a aby souhlasili všichni tři. Dva podpisy tu nestačí."
 sentence = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 +++

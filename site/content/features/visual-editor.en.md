@@ -175,6 +175,16 @@ path = "en/rules/authorized-revision/"
 status = "implemented"
 title = "Only an authorized plan revision runs"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
 [[extra.use_cases]]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"

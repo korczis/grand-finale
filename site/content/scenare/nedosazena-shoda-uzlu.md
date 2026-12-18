@@ -1058,4 +1058,19 @@ name = "Vít"
 paragraph = "Vít si v simulaci připravil zlý den. Okno uplynulo, cesty fungovaly a dva přátelé podepsali, že ho nezastihli. Pak vypnul dva ze tří serverů. Ten poslední potvrdil stav v prvním i druhém kole, jenže jeho hlas sám nestačí. Po 2 dnech skončila obě kola bez shody. Plán se zastavil a čeká na člověka. Nikdo nic nedostal a poslední server na tom sám nic nezměnil."
 perex = "Vít chce plán provozovat na vlastních strojích a zkouší, co se stane při vážné poruše. Vypne dva servery ze tří. Všechno ostatní je splněné, ale plán se zastaví a nic nepředá."
 sentence = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

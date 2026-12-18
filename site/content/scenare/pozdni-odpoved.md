@@ -522,4 +522,24 @@ name = "Klára"
 paragraph = "Klára byla týden na hřebeni bez signálu a okno na odpověď jí uteklo. Cesty k ní přitom podle hlášení fungovaly, a plán se proto zeptal přátel. Ana už po 2 hodinách podepsala, že Kláru nezastihla. Jenže druhý den sešla Klára do údolí a podepsala odpověď na původní výzvu. Přišla pozdě, ale platila. Plán cyklus zavřel, na další přátele nečekal a nikdo nic nedostal."
 perex = "Klára fotí v horách a na výzvu odpoví pozdě. Plán se mezitím začal ptát přátel. Nevadí: dokud se nic nepředalo, platí i pozdní odpověď."
 sentence = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 +++

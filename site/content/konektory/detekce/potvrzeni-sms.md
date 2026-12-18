@@ -269,6 +269,26 @@ ref = "channel.sms.simulated"
 kind = "typ důkazu"
 ref = "evidence.response"
 
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
 [extra.text]
 configure = ["Zadej číslo a potvrď zkušební kód.", "Ulož si číslo, ze kterého výzvy chodí, abys je poznal.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Přidej druhý kanál, třeba e-mail, pro případ výpadku sítě."]
 demo = "Simulace výpadku kontaktu ukáže SMS bránu, která po dvou dnech přestane fungovat. Okno pak nevyprší jako mlčení, ale jako neznámý stav, plán se zastaví a nikdo nic nedostane."

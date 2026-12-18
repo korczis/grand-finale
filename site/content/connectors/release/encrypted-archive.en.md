@@ -296,6 +296,26 @@ visibility_label = "recipients only"
 kind = "effect type"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
 [extra.text]
 configure = ["Ask the recipients to create their own keys and give you the public halves.", "Prepare the material and consider which metadata (file names, dates) to strip from it.", "Set the conditions and the hold more strictly than for ordinary documents.", "Walk through a stand-down during the hold in the simulation, so you know how to stop it."]
 demo = "The stand-down during the hold simulation shows that even with every condition met, a signed stand-down stops the handover. In this release a synthetic document is simulated in place of an encrypted archive."

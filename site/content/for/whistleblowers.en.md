@@ -475,6 +475,21 @@ paragraph = "Petra, a made-up character, prepared a confidential bundle of docum
 perex = "Petra prepared a confidential bundle for an editor and a lawyer. Then she ends up in hospital without her phone and the plan starts to move. She is back while the hold is still running. One signature of hers is enough and nothing is handed over."
 sentence = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
 [extra.use_case]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"

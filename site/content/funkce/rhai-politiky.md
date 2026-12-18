@@ -88,6 +88,11 @@ path = "pravidla/politika-navrhuje/"
 status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
 
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [[extra.use_cases]]
 description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"

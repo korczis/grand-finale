@@ -9,6 +9,7 @@ weight = 8
 alt = "pravidla/ochranna-lhuta-a-odvolani/"
 alt_lang = "cs"
 engine_rules = ["cancel.stand_down", "cancel.after_effect", "evidence.accepted.late_confirmation"]
+graphs = ["gen/graph/journalist.en.json"]
 id = "hold-and-stand-down"
 kind = "rule"
 lang = "en"
@@ -74,6 +75,112 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.en.json"
+start = 16
+title = "You stop it during the hold"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+10d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "The principal stands down: nothing happens"
+n = 16
+offset = "+10d12h"
+
+[extra.cases.story]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[extra.cases.use_case]
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
+id = "confidential-bundle"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "late-confirmation"
+nodes = ["schedule", "challenge", "window", "policy", "friends"]
+released = []
+src = "gen/cases/late-confirmation.en.json"
+start = 8
+title = "You reply late"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
+edge = "policy:escalate"
+engine_rule = "evidence.accepted.late_confirmation"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "Valid late reply: stand-down"
+n = 8
+node = "friends"
+node_kind = "attestation"
+node_name = "Friends are asked"
+offset = "+8d"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+
+[extra.cases.story]
+path = "en/simulate/late-reply/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A late reply stops the cycle"
+
+[extra.cases.use_case]
+description = "Klára answers a day after the deadline, and her signature still stops everything."
+id = "late-reply"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+title = "A late reply stops the cycle"
 
 [[extra.crumbs]]
 label = "Home"
@@ -194,6 +301,11 @@ text = "`cancelled` without [effect](/grand-finale/en/glossary/#action), or the 
 key = "exceptions"
 label = "Exceptions"
 text = "History is not rewritten: a stand-down after the effect undoes nothing."
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

@@ -277,6 +277,26 @@ visibility_label = "veřejné"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [extra.text]
 configure = ["Vyber repozitáře a připrav jejich úplnou kopii včetně historie a issues.", "Projdi historii a odstraň hesla, klíče a cizí osobní údaje.", "Zaregistruj veřejné klíče nástupců a ověř je s nimi přímo.", "Domluv si, jak často archiv obnovíš, aby nezastaral.", "Vyzkoušej v simulaci celé předání: ticho, přátelé, kvorum, zadržení, doručení."]
 demo = "Simulace předání archivu projde celou cestou: ticho na zdravých kanálech, potvrzení přátel, kvorum, zadržení a nakonec simulované doručení syntetického dokumentu jmenovaným příjemcům."

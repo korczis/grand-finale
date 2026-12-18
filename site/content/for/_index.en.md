@@ -82,4 +82,24 @@ path = "en/for/maintainers-and-founders/"
 persona = "Project maintainer · Marek"
 title = "A project that is not left without a maintainer"
 you_if = "This is you if a project, its releases or a company rests on you and only one person holds the rights."
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 +++

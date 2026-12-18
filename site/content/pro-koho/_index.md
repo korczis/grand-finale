@@ -82,4 +82,24 @@ path = "pro-koho/spravci-a-zakladatele/"
 persona = "Správce projektu · Marek"
 title = "Projekt, který nezůstane bez správce"
 you_if = "Tohle jsi ty, pokud na tobě stojí projekt, vydání nebo firma a práva k nim má jen jeden člověk."
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 +++

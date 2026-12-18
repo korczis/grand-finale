@@ -158,6 +158,16 @@ status_label = "simulated"
 title = "Email check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
 [extra.text]
 configure = ["Create a passkey on the plan's page and name it.", "Add a second key on another device or a security key as a backup.", "Choose how often a challenge comes and how long you have to answer.", "Set the channel that reminds you of a challenge, such as email."]
 demo = "No simulation covers this connector yet. How the host refuses a signature by someone else's key and an old signature for a past challenge is shown by the forged and replayed replies simulation on simulated email, SMS and Git."

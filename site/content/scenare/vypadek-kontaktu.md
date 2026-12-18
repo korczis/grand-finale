@@ -547,4 +547,9 @@ name = "Tomáš"
 paragraph = "Výzva odešla Tomášovi třemi cestami. E-mail fungoval celých 7 dní. SMS brána po 2 dnech vypadla a o cestě přes Git nepřišlo jediné hlášení. Plán chce mít ověřené aspoň dvě cesty, tady byla jen jedna. Odpověď nepřišla, ale nejde říct, jestli výzvu vůbec bylo kde číst. Stav je proto neznámý. Plán se zastavil, přátel se neptal a nikomu nic nepředal."
 perex = "Tomáš je na reportáži a neodpovídá. Jenže SMS brána mezitím vypadla a o cestě přes Git nikdo nic neví. Plán proto neřekne, že Tomáš mlčí. Řekne, že neví."
 sentence = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 +++

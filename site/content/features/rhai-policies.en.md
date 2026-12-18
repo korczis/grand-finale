@@ -88,6 +88,11 @@ path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
 title = "The policy proposes, the host enforces"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [[extra.use_cases]]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"

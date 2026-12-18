@@ -296,6 +296,26 @@ visibility_label = "jen příjemci"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
 [extra.text]
 configure = ["Domluv se s příjemci, ať si vytvoří vlastní klíče a předají ti jejich veřejné části.", "Připrav materiál a zvaž, co z metadat (názvy souborů, data) z něj odstranit.", "Nastav podmínky a ochrannou lhůtu přísněji než pro běžné dokumenty.", "Projdi si v simulaci odvolání během ochranné lhůty, abys věděl, jak předání zastavit."]
 demo = "Simulace odvolání v ochranné lhůtě ukáže, že i při splněných podmínkách podepsané odvolání předání zastaví. Místo šifrovaného archivu se v této verzi simuluje syntetický dokument."

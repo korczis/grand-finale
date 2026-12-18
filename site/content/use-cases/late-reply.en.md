@@ -522,4 +522,24 @@ name = "Klára"
 paragraph = "Klára spent a week on a ridge with no signal and missed the time to answer. The reports said the ways to reach her worked, so the plan asked her friends. After only 2 hours Ana signed that she could not reach Klára. But the next day Klára came down to the valley and signed an answer to the first challenge. It was late, but it was valid. The plan closed the cycle, did not wait for the other friends, and nobody received anything."
 perex = "Klára takes photographs in the mountains and answers the challenge late. Meanwhile the plan has begun to ask her friends. That is all right: until something is handed over, a late answer counts too."
 sentence = "Klára answers a day after the deadline, and her signature still stops everything."
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 +++

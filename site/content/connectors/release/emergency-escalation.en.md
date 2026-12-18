@@ -418,6 +418,21 @@ visibility_label = "restricted"
 kind = "effect type"
 ref = "effect.simulated_notify"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Ask the contact whether they accept the role, and explain what the message means and what it does not.", "Write a calm message: that you are not answering, how to try to reach you, and how to tell the plan the outcome.", "Choose after how many missed cycles to escalate and how long the contact has.", "Try in the simulation how a friend's confirmation closes the cycle."]
 demo = "The friend confirmation simulation shows the escalation: the window expires on healthy channels, a friend, Ana, signs that she reached you, and the cycle closes with nothing handed over. The contact outage simulation shows that without verified silence nobody is alarmed."

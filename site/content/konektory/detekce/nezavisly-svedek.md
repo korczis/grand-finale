@@ -913,6 +913,26 @@ use_cases = ["cautious-policy", "archive-handover"]
 kind = "typ důkazu"
 ref = "evidence.attestation"
 
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
 [extra.text]
 configure = ["Vyber někoho, kdo z plánu nic nezíská a obdarované nezná.", "Zaregistruj jeho veřejný klíč a označ ho jako nezávislého.", "Rozhodni, pro které účinky plán vyžaduje aspoň jeden nezávislý hlas.", "Vyzkoušej v simulaci předání archivu se shodou přátel a svědka."]
 demo = "Simulace předání archivu ukáže celou cestu: ticho, potvrzení přátel, dosažený práh, ochrannou lhůtu a teprve potom simulované doručení."

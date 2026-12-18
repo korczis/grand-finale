@@ -919,6 +919,21 @@ ref = "coordination.simulated"
 kind = "evidence type"
 ref = "evidence.ack"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Pick coordinators with different people, different providers and, if possible, in different countries.", "Register their keys.", "Set how many of them must agree.", "Try in the simulation what happens when they do not agree."]
 demo = "The no node agreement simulation shows two of three coordinators staying silent, the threshold unmet, and the plan doing nothing even though friends have already signed."

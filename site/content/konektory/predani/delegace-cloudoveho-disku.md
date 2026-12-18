@@ -264,6 +264,16 @@ use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Zjisti, jestli tvůj disk nabízí vlastní funkci pro neaktivní účet nebo nouzový přístup, a pokud ano, nastav nejdřív ji.", "Vytvoř složku jen s tím, co mají příjemci vidět.", "Zapiš do plánu účty příjemců, právo jen ke čtení a dobu platnosti přístupu.", "Rozhodni, kdo smí přístup odvolat, kdyby se ukázalo, že jsi v pořádku."]
 demo = "Simulace předání archivu ukáže řetězec podmínek, který by musel splnit i tento účinek. Udělení přístupu ke složce sama nesimuluje: simuluje předání syntetického dokumentu."

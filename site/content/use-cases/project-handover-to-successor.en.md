@@ -595,4 +595,24 @@ name = "Marek"
 paragraph = "Marek did not answer for 7 days and the ways to reach him worked. The plan asked Eva, Filip and Gita. Eva and Filip signed that they could not reach him. Two of the three nodes agreed and the hold began, a longer one here: 72 hours. Marek could have stopped it all at any time. He did not write, so the successor received the runbook Marek had written in advance. The repository, the package registry and the deployment stayed as they were, and all of this was only simulated."
 perex = "Dozens of other projects rest on Marek's library, and only he can release it. If he falls silent, a person he chose himself should take over. The plan hands over a runbook, but only after checks and 3 days for a stand-down."
 sentence = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++

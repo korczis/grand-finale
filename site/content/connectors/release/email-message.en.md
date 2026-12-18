@@ -320,6 +320,26 @@ visibility_label = "recipients only"
 kind = "effect type"
 ref = "effect.simulated_notify"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.text]
 configure = ["Write a message for each recipient separately and store it in the plan.", "Check the addresses: send each recipient a test message now and tell them who another one might one day come from, and why.", "Decide whether the email carries the whole text or only says that something is waiting and points to a secure pickup elsewhere.", "Walk through the whole path in the simulation, including a stand-down during the hold."]
 demo = "The archive handover simulation walks the whole path from silence to effect: verified silence, the friends' quorum, node agreement and the hold. It shows it on a document release; an email notice is a separate effect that goes through the same chain and is recorded once."

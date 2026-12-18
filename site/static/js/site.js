@@ -143,6 +143,32 @@
       },
     }));
 
+    // Narrows the lists inside it as the reader types, without accents or case; a group left with
+    // nothing to show goes too.
+    Alpine.data('filter', () => ({
+      q: '',
+      shown: 0,
+      init() {
+        this.apply();
+        this.$watch('q', () => this.apply());
+      },
+      apply() {
+        const plain = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        const words = plain(this.q).split(/\s+/).filter(Boolean);
+        this.shown = 0;
+        for (const group of this.$root.querySelectorAll('[data-filter-group]')) {
+          let kept = 0;
+          for (const item of group.querySelectorAll('[data-filter-item]')) {
+            const text = plain(item.textContent);
+            item.hidden = !words.every((w) => text.includes(w));
+            if (!item.hidden) kept += 1;
+          }
+          group.hidden = kept === 0;
+          this.shown += kept;
+        }
+      },
+    }));
+
     Alpine.data('search', () => ({
       shown: false,
       ready: false,

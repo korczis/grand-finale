@@ -296,6 +296,26 @@ visibility_label = "restricted"
 kind = "effect type"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.text]
 configure = ["List which documents belong to which recipient, and upload their current versions.", "For legal documents, write where the original is; the plan hands over a copy and information, not a legal act.", "Choose how each recipient learns about the documents: email, an SMS retrieval notice, a messenger.", "Walk through the whole handover in the simulation, and once with a stand-down during the hold."]
 demo = "The archive handover simulation walks the whole path: verified silence, the friends' quorum, node agreement, the hold and a simulated handover of a synthetic document to an editor and a lawyer, once, under a stable effect id."

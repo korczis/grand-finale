@@ -27,6 +27,8 @@ mod lessons;
 mod stories;
 #[path = "templates.rs"]
 pub mod templates;
+#[path = "topics.rs"]
+mod topics;
 
 use crate::svg;
 use crate::util::{json_pretty, Out};
@@ -574,6 +576,8 @@ struct Registry {
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
     terms: Vec<glossary::Term>,
+    /// The site's tags: every page inherits them from the rules and features it links to.
+    topics: Vec<topics::Topic>,
     connectors: Vec<connectors::Connector>,
     /// The guide: every kind and entry of registry/catalog/.
     catalog: catalog::Catalog,
@@ -604,6 +608,7 @@ impl Registry {
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             terms: load::<glossary::GlossaryFile>(root, "registry/glossary.toml")?.term,
+            topics: load::<topics::TopicFile>(root, "registry/topics.toml")?.topic,
             connectors: connectors::load(root)?,
             catalog: catalog::Catalog::load(root)?,
             exercised: connectors::exercised(root)?,
@@ -701,6 +706,9 @@ pub enum Kind {
     ReleaseConnector,
     ReleaseFacet,
     ReleaseFacetValue,
+    /// The topics every page is tagged with, and one page per topic.
+    Topics,
+    Topic,
     /// The project at five lengths, and its longest one, the paper, below it.
     About,
     Paper,
@@ -830,6 +838,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/connectors/release/"
             }
         }
+        Kind::Topics | Kind::Topic => {
+            if cs {
+                "temata/"
+            } else {
+                "en/topics/"
+            }
+        }
         Kind::Catalog | Kind::CatalogEntry => "",
     }
 }
@@ -865,6 +880,7 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::DetectionFacet
             | Kind::ReleaseFacet
             | Kind::About
+            | Kind::Topics
             | Kind::Catalog
     );
     if is_section {
@@ -2284,10 +2300,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 let hits: Vec<Value> = st
                     .iter()
                     .filter(|s| {
-                        let e = s["engine_rule"].as_str().unwrap_or("");
-                        r.engine_rules
-                            .iter()
-                            .any(|x| x == e || (x.ends_with('.') && e.starts_with(x.as_str())))
+                        topics::covers(&r.engine_rules, s["engine_rule"].as_str().unwrap_or(""))
                     })
                     .map(|s| json!({"n": s["n"], "label": s["label"], "offset": s["offset"]}))
                     .collect();
@@ -2335,6 +2348,22 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("adr".into(), json!({"id": r.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|a| ctx.gh(&a)).unwrap_or_default()}));
+            // The rule plays where it decided; one that never decides in a run shows the plan.
+            let all: Vec<String> = reg.use_cases.iter().map(|u| u.id.clone()).collect();
+            let cases = catalog::playing(ctx, &all, lang, |e| topics::covers(&r.engine_rules, e));
+            if cases.is_empty() {
+                extra.insert(
+                    "graph_src".into(),
+                    json!(graph_src(&ctx.sims["silent-release"], lang)),
+                );
+                extra.insert(
+                    "graph_alt".into(),
+                    json!(format!("{}: {}", ui("graph_alt"), t.title)),
+                );
+            } else {
+                extra.insert("graphs".into(), json!(cases::graphs(&cases)));
+                extra.insert("cases".into(), json!(cases));
+            }
             extra.insert("applied".into(), json!(applied));
             extra.insert(
                 "features".into(),
@@ -3201,6 +3230,11 @@ fn check_registry(ctx: &mut Ctx) {
         }
     }
     probs.extend(glossary::problems(&reg.terms));
+    probs.extend(topics::problems(
+        &reg.topics,
+        &reg.rules.iter().map(|r| r.id.as_str()).collect(),
+        &reg.features.iter().map(|f| f.id.as_str()).collect(),
+    ));
     // Translations: the same keys in both languages.
     for (what, m) in [("ui", &reg.site.ui), ("sections", &reg.site.sections)] {
         let cs: BTreeSet<_> = m.cs.keys().collect();
@@ -3489,6 +3523,7 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
             ("faq", Kind::Faq),
             ("about", Kind::About),
             ("glossary", Kind::Glossary),
+            ("topics", Kind::Topics),
         ]
         .iter()
         .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
@@ -3612,6 +3647,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         }
     }
     link_terms(&mut ctx, &mut pages);
+    topics::pages(&mut ctx, &mut pages);
     let mut rendered = BTreeMap::new();
     for p in &pages {
         let file = content_file(p.kind, &p.path, &p.lang);
@@ -3881,6 +3917,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             "architecture",
             "faq",
             "glossary",
+            "topics",
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();
@@ -3967,6 +4004,19 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &r.get(lang).title,
                 &r.get(lang).description,
                 &cites(&|a| a.rules.contains(&r.id)),
+            )?;
+        }
+        for t in &reg.topics {
+            write(
+                lang,
+                &format!("topic-{}", t.id),
+                &k("topics"),
+                &t.get(lang).name,
+                &t.get(lang).description,
+                &cites(&|a| {
+                    a.rules.iter().any(|r| t.rules.contains(r))
+                        || a.features.iter().any(|f| t.features.contains(f))
+                }),
             )?;
         }
         for a in &reg.arch {

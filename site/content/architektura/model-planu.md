@@ -105,6 +105,16 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/val
 [[extra.sources]]
 path = "crates/gf-model/src/canonical.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/canonical.rs"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++
 **Deklarované** jsou identita a klíče, [kanály](/grand-finale/slovnik/#channel), [plán](/grand-finale/slovnik/#plan), lhůty, pravidla v Rhai, příjemci, oprávnění akcí, prahy a koordinace. Jsou to pole dokumentu `grand-finale.plan/v1`; [neznámé](/grand-finale/slovnik/#unknown) pole se odmítne.
 

@@ -620,6 +620,11 @@ paragraph = "Ana, a made-up character, receives a request from her friend Jana's
 perex = "Jana's plan asks Ana one thing: did you reach her? Ana calls her and reaches her, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
 sentence = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
 [extra.use_case]
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"

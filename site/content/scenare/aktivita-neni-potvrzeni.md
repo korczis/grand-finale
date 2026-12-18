@@ -629,4 +629,19 @@ name = "Tomáš"
 paragraph = "Po 3 hodinách otevřel odkaz v e-mailu automatický skener. Pak přibyl commit, vyšel předem připravený příspěvek a proběhla transakce na blockchainu. Tomáš sám ale neodpověděl. Plán aktivitu zapsal a nepočítal ji ani pro něj, ani proti němu. Po 7 dnech se zeptal přátel, žádný podpis během 3 dnů nepřišel a plán se zastavil. Nic se nepředalo."
 perex = "V repozitáři přibývají commity a na síti vyšel příspěvek. Vypadá to, že je Tomáš v pořádku. Jenže to všechno umí běžet i bez něj, a plán proto čeká na vědomou odpověď."
 sentence = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

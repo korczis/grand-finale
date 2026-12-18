@@ -203,6 +203,16 @@ status_label = "simulováno"
 title = "Potvrzení e-mailem"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
 [extra.text]
 configure = ["Nainstaluj aplikaci a spáruj ji s plánem.", "Nech aplikaci vytvořit klíč a zaregistruj jeho veřejnou část.", "Zapni oznámení a vyzkoušej si jednu odpověď.", "Přidej záložní kanál pro případ ztráty telefonu."]
 demo = "Tento kanál zatím simulace nepokrývá. Totéž pravidlo, podepsanou odpověď na čerstvou výzvu přijatou v okně, ukazuje simulace pravidelného potvrzení na simulovaném e-mailu a SMS."

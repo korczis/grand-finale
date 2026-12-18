@@ -1133,4 +1133,24 @@ name = "Petra"
 paragraph = "Petra 7 dní neodpověděla a dva přátelé podepsali, že ji nezastihli. Shodly se i servery a začala běžet ochranná lhůta 24 hodin. Po 11 hodinách se Petra dostala ke svému klíči. Je v pořádku a o balíku chce rozhodnout sama. Podepsala odvolání, plán ho přijal a cyklus zavřel. Redaktor ani právník nic nedostali a Petra nemusela nikomu nic vysvětlovat."
 perex = "Petra byla přes deset dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
 sentence = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 +++

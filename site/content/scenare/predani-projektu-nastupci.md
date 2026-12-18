@@ -595,4 +595,24 @@ name = "Marek"
 paragraph = "Marek 7 dní neodpověděl a cesty k němu fungovaly. Plán se zeptal Evy, Filipa a Gity. Eva a Filip podepsali, že ho nezastihli. Dva ze tří serverů se shodly a začala ochranná lhůta, tady delší: 72 hodin. Marek mohl po celou dobu všechno zastavit. Neozval se, a tak nástupce dostal předávací postup, který Marek napsal předem. Repozitář, registr balíčků i nasazení zůstaly beze změny a všechno proběhlo jen v simulaci."
 perex = "Na Markově knihovně stojí desítky dalších projektů a jen on ji umí vydat. Když se odmlčí, má ji převzít člověk, kterého vybral sám. Plán mu předá postup, ale až po ověření a po 3 dnech na odvolání."
 sentence = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

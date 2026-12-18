@@ -345,6 +345,16 @@ waiting = "Čeká na další cyklus nebo důkaz"
 outcome = "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
 situation = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
 [extra.use_case]
 description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"

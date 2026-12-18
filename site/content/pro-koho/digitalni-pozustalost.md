@@ -681,6 +681,16 @@ paragraph = "Jana, vymyšlená postava, třídí rodinné fotografie a píše os
 perex = "Jana roky třídí rodinný archiv a ví, kdo ho má jednou dostat. Nechce ale, aby se něco pohnulo jen proto, že je chvíli ticho. Plán se nejdřív zeptá jí, pak přátel a do konce ochranné lhůty má poslední slovo ona."
 sentence = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
 [[extra.templates]]
 editor = "simulace/?template=family-archive-handover#editor"
 id = "family-legacy"

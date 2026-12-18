@@ -149,6 +149,21 @@ visibility_label = "jen příjemci"
 kind = "schopnost simulátoru"
 ref = "channel.chain.simulated"
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Vytvoř si samostatnou adresu jen pro potvrzování a zaregistruj ji.", "Podepiš zkušební výzvu, abys ověřil, že tvoje peněženka podpis zvládne.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď; počítej s frontou v síti.", "Rozhodni, jestli ti stačí, že je časová stopa veřejná, nebo zvolíš jiný kanál."]
 demo = "Simulace automatické aktivity ukáže běžnou transakci z peněženky během okna. Hostitel ji zaznamená a jako potvrzení odmítne, stejně jako commit nebo naplánovaný příspěvek."

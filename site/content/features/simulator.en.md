@@ -129,6 +129,11 @@ path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
 
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"

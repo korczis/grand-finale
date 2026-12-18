@@ -223,6 +223,16 @@ ref = "evidence.channel_health"
 kind = "plan node"
 ref = "node.window"
 
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
 [extra.text]
 configure = ["Pick a window length you can meet even in a bad week.", "Decide which channels the challenge uses and who watches their health.", "Try a timely answer, a late answer and a channel outage in the simulation."]
 demo = "The late reply simulation shows an answer received a minute after the window closed being labelled late and not confirming the cycle, although it is otherwise fine."

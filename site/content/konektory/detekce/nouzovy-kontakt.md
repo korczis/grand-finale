@@ -622,6 +622,21 @@ use_cases = ["cautious-policy", "archive-handover"]
 kind = "typ důkazu"
 ref = "evidence.attestation"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
 [extra.text]
 configure = ["Domluv se s kontaktem, co od něj čekáš a co ne.", "Zaregistruj jeho veřejný klíč.", "Rozhodni, co plán udělá, když kontakt nahlásí nemoc nebo nehodu: počkat, prodloužit lhůtu, zeptat se dalších.", "Vyzkoušej v simulaci, jak kontakt potvrdí, že se ti ozval."]
 demo = "Simulace potvrzení od přítele ukáže, jak podepsané sdělení „ozval se mi“ cyklus uzavře. Stejnou cestou jde zpráva nouzového kontaktu."

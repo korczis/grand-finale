@@ -269,6 +269,26 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
 [extra.text]
 configure = ["Vyber alba a videa a ke každému výběru urči příjemce.", "Zvaž, jestli z fotek odstranit polohu a jiná skrytá data.", "U velkých sbírek zvol předání přístupem k úložišti s omezenou platností.", "Jednou za čas výběr aktualizuj; plán předá poslední verzi, kterou jsi schválil."]
 demo = "Simulace předání archivu ukáže cestu, kterou musí projít každé předání fotek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu, a pak jedno simulované předání syntetického dokumentu."

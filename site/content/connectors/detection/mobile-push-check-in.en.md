@@ -203,6 +203,16 @@ status_label = "simulated"
 title = "Email check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
 [extra.text]
 configure = ["Install the app and pair it with the plan.", "Let the app create a key and register its public half.", "Turn on notifications and try one answer.", "Add a fallback channel in case the phone is lost."]
 demo = "No simulation covers this channel yet. The same rule, a signed answer to a fresh challenge received within the window, is shown by the regular check-in simulation on simulated email and SMS."

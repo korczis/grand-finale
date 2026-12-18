@@ -142,6 +142,26 @@ use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 kind = "evidence type"
 ref = "evidence.activity"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
 [extra.text]
 configure = ["Register the device or job that should ping.", "Decide whether the heartbeat serves as a device health report or only as a log entry.", "Set up a real challenge with a signed answer beside it."]
 demo = "The activity-is-not-proof simulation shows a heartbeat arriving in the middle of a window, the plan recording it, and the window still closing without confirmation."

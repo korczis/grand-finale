@@ -428,6 +428,26 @@ use_cases = ["cautious-policy", "no-node-agreement", "confidential-bundle"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Sepiš, co provozuješ, kde to běží a na čem to závisí.", "Domluv se s nástupcem a připrav mu u služeb role s co nejmenšími právy.", "Přístupy k serverům a API řeš zvlášť, jeho vlastními klíči.", "Přehled pravidelně obnovuj; každá změna je nová schválená revize plánu."]
 demo = "Simulace předání archivu ukáže cestu od ticha přes potvrzení přátel a shodu koordinátorů až k ochranné lhůtě. Provozní předání by stálo na téže cestě, ale simulace ho zatím nemodeluje."

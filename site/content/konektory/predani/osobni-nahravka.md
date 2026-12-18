@@ -263,6 +263,26 @@ visibility_label = "jen příjemci"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Nahraj vzkaz pro každého příjemce zvlášť, v klidu a třeba víckrát.", "Zvol, jak se příjemce o vzkazu dozví a kde si ho vyzvedne.", "Nastav podmínky a ochrannou lhůtu; klidně přísnější než pro praktické zprávy.", "Starší nahrávky časem nahraď; plán předá poslední schválenou verzi."]
 demo = "Simulace předání archivu ukáže celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a jedno simulované předání. Místo nahrávky se simuluje syntetický dokument."

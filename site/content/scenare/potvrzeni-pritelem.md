@@ -553,4 +553,19 @@ name = "Ana"
 paragraph = "Jana nestihla odpovědět do 7 dní a cesty k ní přitom fungovaly. Plán proto požádal o potvrzení Anu, Bena a Cyrila. Ana se s Janou spojila a druhý den podepsala, že ji zastihla. Důvod si nechala pro sebe, plán drží jen jeho otisk. Cyklus se hned zavřel. Ben a Cyril už odpovídat nemuseli, nikdo nic nedostal a další výzva přijde podle plánu."
 perex = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana jí ale zavolá a zastihne ji. Stačí její jediný podpis a nic dalšího se nestane."
 sentence = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

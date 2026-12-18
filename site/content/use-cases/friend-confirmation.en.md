@@ -553,4 +553,19 @@ name = "Ana"
 paragraph = "Jana did not manage to answer within 7 days, although the ways to reach her worked. So the plan asked Ana, Ben and Cyril to confirm. Ana got in touch with Jana and signed the next day that she had reached her. She kept her reason to herself; the plan holds only its digest. The cycle closed at once. Ben and Cyril no longer had to answer, nobody received anything, and the next challenge comes on schedule."
 perex = "Jana did not answer the challenge, so the plan turned to her friends. But Ana calls her and reaches her. One signature from Ana is enough, and nothing else happens."
 sentence = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++

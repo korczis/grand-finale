@@ -824,6 +824,21 @@ paragraph = "Vít, a made-up character, runs the servers and repositories of a s
 perex = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes in the simulation and watches what the plan does. It stops. One node alone must not decide."
 sentence = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.use_case]
 description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"

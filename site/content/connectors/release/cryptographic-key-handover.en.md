@@ -397,6 +397,26 @@ status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
 [extra.text]
 configure = ["Consider whether encrypting the archives for the recipient as well is enough; then the key need not move.", "Prepare a revocation certificate and store it separately.", "Encrypt the private key on your own device for the named recipient and store only the bundle in the plan.", "Make the rule stricter than for messages: more attestations and a longer hold."]
 demo = "The confidential bundle simulation shows your signed stand-down during the hold stopping the handover before it becomes irreversible. The document is synthetic and holds no real key."

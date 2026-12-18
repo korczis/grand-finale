@@ -290,6 +290,26 @@ visibility_label = "restricted"
 kind = "effect type"
 ref = "effect.simulated_notify"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Create the bot and keep its credentials on the plan's host, nowhere else.", "Ask the recipients to start a chat with the bot or invite it to a private room; on Matrix, choose an encrypted room.", "Write a message without passwords or sensitive content; leave those to the encrypted archive or the document handover.", "Send a test message and agree how the recipients will recognise the real one."]
 demo = "The stand-down during the hold simulation shows that even with every condition met, a signed stand-down stops the effect and nothing goes out. A messenger notice would stop the same way."

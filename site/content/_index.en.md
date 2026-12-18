@@ -255,6 +255,26 @@ description = "What a cycle writes to its log: a new challenge, a reply, a chann
 path = "en/activity/"
 title = "Activity"
 
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0

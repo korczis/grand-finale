@@ -250,6 +250,11 @@ path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
 [[extra.trace]]
 id = "attestation.contact_confirmed"
 label = "A friend confirmed contact; the cycle closes"

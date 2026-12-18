@@ -921,4 +921,9 @@ name = "Petra"
 paragraph = "První výzvu Petra potvrdila podpisem už po 1 dni. Další cyklus začal po 14 dnech a tentokrát se ozval někdo jiný. Zopakoval její starou odpověď, podepsal se cizím klíčem, hádal kód a mířil na jinou výzvu, jiný cyklus i jinou verzi plánu. Nic z toho neprošlo. Okno skončilo jako ticho, přátelé během 3 dnů nic nepodepsali a plán se zastavil. Nikdo nic nedostal."
 perex = "Petra nedávno odpověděla správně. V dalším cyklu už ale přicházejí jen podvrhy: stará odpověď, cizí podpis, uhodnutý kód. Plán je jeden po druhém vyřadí a u každého zapíše proč."
 sentence = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 +++

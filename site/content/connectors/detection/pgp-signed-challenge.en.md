@@ -202,6 +202,16 @@ status_label = "proposed"
 title = "Signed webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
 [extra.text]
 configure = ["Register your key's fingerprint and prove it by signing a test challenge.", "Pick the channel you will send signatures on, such as email or the plan's page.", "Choose how often a challenge comes and how long you have to answer.", "Note when your key expires and renew it in time."]
 demo = "No simulation covers this connector yet. How the host refuses a foreign signature and a replayed old reply is shown by the forged and replayed replies simulation on simulated email, SMS and Git."

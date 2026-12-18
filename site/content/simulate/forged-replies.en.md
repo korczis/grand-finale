@@ -592,6 +592,11 @@ image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
 [extra.use_case]
 description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"

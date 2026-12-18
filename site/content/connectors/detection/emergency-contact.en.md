@@ -622,6 +622,21 @@ use_cases = ["cautious-policy", "archive-handover"]
 kind = "evidence type"
 ref = "evidence.attestation"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
 [extra.text]
 configure = ["Agree with your contact on what you expect of them, and what you do not.", "Register their public key.", "Decide what the plan does when the contact reports illness or an accident: wait, extend the deadline, ask others.", "Try in the simulation how the contact confirms that you got in touch."]
 demo = "The friend confirmation simulation shows how a signed statement that you got in touch closes the cycle. An emergency contact's report travels the same way."

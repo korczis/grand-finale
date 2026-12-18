@@ -257,6 +257,26 @@ use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.text]
 configure = ["Připrav stránku a nech si ji od někoho přečíst.", "Ulož ji do soukromého repozitáře nebo větve, která se zatím nezveřejňuje.", "Zkontroluj, že tarif forge Pages pro tento repozitář dovoluje.", "Pokud stránka poběží na vlastní doméně, domluv, kdo bude doménu dál platit.", "Nastav pro tento efekt přísnější kvorum a delší zadržení a vyzkoušej si odvolání v simulaci."]
 demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotné nasazení stránky simulace zatím nemodeluje."

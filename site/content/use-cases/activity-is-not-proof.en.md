@@ -629,4 +629,19 @@ name = "Tomáš"
 paragraph = "After 3 hours an automatic scanner opened the link in the e-mail. Then came a commit, a post prepared in advance and a transaction on a blockchain. But Tomáš himself did not answer. The plan wrote the activity down and counted it neither for him nor against him. After 7 days it asked his friends, no signature came within 3 days and the plan stopped. Nothing was handed over."
 perex = "New commits appear in the repository and a post has gone out. It looks as if Tomáš is fine. But all of that can run without him, so the plan waits for a deliberate answer."
 sentence = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++

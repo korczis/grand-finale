@@ -271,6 +271,26 @@ use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.text]
 configure = ["Nejdřív zjisti, jestli služba nemá nouzový přístup nebo delegaci; pokud ano, použij je.", "Pro zbylé účty sepiš na svém zařízení přihlašovací údaje a krátký návod.", "Zašifruj je pro jmenovaného příjemce a do plánu ulož jen výsledný balíček.", "Domluv se s příjemcem, že po převzetí heslo změní, a v simulaci si vyzkoušej odvolání během ochranné lhůty."]
 demo = "Simulace důvěrného balíčku ukáže, jak tvé podepsané odvolání během ochranné lhůty předání zruší. Žádné skutečné heslo v ní není: dokument je syntetický."

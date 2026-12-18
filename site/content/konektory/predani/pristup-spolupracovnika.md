@@ -264,6 +264,26 @@ use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.text]
 configure = ["Vyber repozitáře nebo tým a pro každého člověka nejmenší roli, která stačí.", "Ověř účet spolupracovníka přímo s ním.", "Řekni mu předem, že pozvánka může přijít, a jak dlouho podle forge platí.", "Zvaž, jestli přístup nemá v plánu sám vypršet, když se znovu ozveš.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]
 demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu zvolí bezpečnější cestu, když důkazy nejsou jednoznačné. Samotnou pozvánku simulace zatím nemodeluje."

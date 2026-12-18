@@ -1116,4 +1116,14 @@ name = "Tomáš"
 paragraph = "Tomáš missed the first challenge, and the plan only closed the cycle and tried again. After 14 days a second challenge went out and again there was no answer. Only now did his friends get a request, with 5 days to sign. Ana and Ben signed that they could not reach Tomáš, and Cyril signed nothing. With the usual rule two signatures would do. Here it takes three, so the plan stopped and waits for a person."
 perex = "The same steps, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
 sentence = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 +++

@@ -917,6 +917,26 @@ ref = "evidence.attestation"
 kind = "uzel plánu"
 ref = "node.quorum"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.text]
 configure = ["Vyber přátele a domluv se s nimi, co od nich čekáš.", "Zaregistruj jejich veřejné klíče.", "Stanov, kolik z nich se musí shodnout, než plán pokročí.", "Vyzkoušej v simulaci, jak přítel potvrdí, že tě zastihl."]
 demo = "Simulace potvrzení od přítele ukáže, jak Jana podepíše, že s tebou mluvila, a cyklus se uzavře, i když jsi sám na výzvu nestihl odpovědět."

@@ -345,6 +345,16 @@ waiting = "Waiting for the next cycle or evidence"
 outcome = "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent."
 situation = "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code."
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
 [extra.use_case]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"

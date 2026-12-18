@@ -397,6 +397,26 @@ status_label = "popsáno"
 title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
 [extra.text]
 configure = ["Zvaž, jestli nestačí zašifrovat potřebné archivy rovnou i pro příjemce; pak klíč předávat nemusíš.", "Připrav si odvolací certifikát a ulož ho odděleně.", "Zašifruj soukromý klíč na svém zařízení pro jmenovaného příjemce a do plánu ulož jen balíček.", "Nastav pravidlo přísněji než u zpráv: více potvrzení a delší ochrannou lhůtu."]
 demo = "Simulace důvěrného balíčku ukáže, jak tvé podepsané odvolání během ochranné lhůty předání zastaví dřív, než je nevratné. Dokument je syntetický, žádný skutečný klíč v něm není."

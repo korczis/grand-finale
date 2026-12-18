@@ -86,6 +86,26 @@ id = "rfc9591"
 text = "D. Connolly, C. Komlo, I. Goldberg, C. Wood: The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol. RFC 9591, 2024."
 url = "https://www.rfc-editor.org/rfc/rfc9591"
 
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
 [[extra.toc]]
 id = "introduction"
 n = 1

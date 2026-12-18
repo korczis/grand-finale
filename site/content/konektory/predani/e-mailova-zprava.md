@@ -320,6 +320,26 @@ visibility_label = "jen příjemci"
 kind = "typ účinku"
 ref = "effect.simulated_notify"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.text]
 configure = ["Napiš zprávu pro každého příjemce zvlášť a ulož ji do plánu.", "Ověř adresy: pošli příjemcům předem zkušební zprávu a řekni jim, od koho a proč by jednou mohla přijít další.", "Rozhodni, jestli zpráva nese celý text, nebo jen oznámí, že něco čeká, a odkáže na bezpečné převzetí jinde.", "Projdi si v simulaci celou cestu včetně odvolání během ochranné lhůty."]
 demo = "Simulace předání archivu projde celou cestu od ticha po účinek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu. Ukazuje ji na předání dokumentu; e-mailové oznámení je samostatný účinek, který prochází stejným řetězcem a zapíše se jednou."

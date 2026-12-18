@@ -672,4 +672,14 @@ name = "Klára"
 paragraph = "The plan sent Klára a challenge by e-mail, SMS and in a Git repository. After 2 days she answered it with a signed commit. The plan checked that the answer belonged to this challenge and closed the cycle. The next one came 14 days after the first, and within 1 day Klára answered it with the code from the SMS. The plan did not ask her friends, the nodes stayed idle and nobody received anything."
 perex = "This is what almost every cycle looks like. Klára gets a challenge, answers it within a few days, and that is the end of it. Her friends know nothing about it and nothing is sent."
 sentence = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 +++

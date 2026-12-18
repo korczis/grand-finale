@@ -101,6 +101,11 @@ path = "en/rules/authorized-revision/"
 status = "implemented"
 title = "Only an authorized plan revision runs"
 
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
 [[extra.use_cases]]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"

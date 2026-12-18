@@ -212,6 +212,21 @@ status_label = "proposed"
 title = "Signed webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
 [extra.text]
 configure = ["Choose which systems send events, and which ones.", "Paste the webhook address into their settings.", "Decide whether events only go to the log or also count as channel health reports."]
 demo = "The activity-is-not-proof simulation shows the plan recording automated activity without confirming the cycle with it."

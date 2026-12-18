@@ -401,6 +401,26 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [extra.text]
 configure = ["Sepiš služby, servery, domény, zálohy a účty, na kterých závisí.", "U každé napiš, jak ji bezpečně vypnout nebo předat a co se stane, když se nic neudělá.", "Hesla a klíče jen jmenuj; předej je zvlášť přes nouzový přístup nebo balíček obnovy.", "Zaregistruj klíče příjemců a ověř je s nimi přímo.", "Dej si připomínku, abys příručku pravidelně kontroloval, a vyzkoušej předání v simulaci."]
 demo = "Simulace předání archivu projde celou cestou: ticho na zdravých kanálech, potvrzení přátel, kvorum, zadržení a nakonec simulované doručení syntetického dokumentu jmenovaným příjemcům."

@@ -903,6 +903,26 @@ status_label = "simulated"
 title = "Trusted friend attestation"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Decide which effects require a death record; a private delivery to your family often does not need one.", "Name who may present the record and who reviews it, and agree with them in advance.", "Write a short note for your family on what to do, and what they no longer need to do."]
 demo = "The cautious policy simulation shows how the plan takes the more cautious route when evidence is uncertain. It does not model records yet."

@@ -237,6 +237,21 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.text]
 configure = ["List the services and tokens your operations depend on, and check whether each can invite another person.", "Where it can, prepare a least-privilege role for your successor that the plan only activates.", "Where it cannot, encrypt your token on your own device for the successor and store only the bundle.", "Agree with your successor to revoke your token on receipt and issue their own."]
 demo = "The no node agreement simulation shows that without agreement no access is issued and the plan stays where it is."

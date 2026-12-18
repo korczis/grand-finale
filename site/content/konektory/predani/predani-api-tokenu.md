@@ -237,6 +237,21 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.text]
 configure = ["Sepiš, které služby a tokeny provoz drží, a u každé zjisti, jestli umí pozvat dalšího člověka.", "Kde to jde, připrav nástupci roli s co nejmenšími oprávněními, kterou plán jen aktivuje.", "Kde to nejde, zašifruj svůj token na svém zařízení pro nástupce a ulož jen balíček.", "Domluv s nástupcem, že tvůj token po převzetí odvolá a vydá si vlastní."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukáže, že bez shody se žádný přístup nevydá a plán zůstane stát."

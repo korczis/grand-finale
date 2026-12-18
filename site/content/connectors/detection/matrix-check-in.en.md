@@ -363,6 +363,26 @@ use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
 [extra.text]
 configure = ["Create a private encrypted room with the plan's bot.", "Verify your devices and the bot with each other.", "Choose how often a challenge comes and how long you have to answer.", "If you run your own server, add a second channel in case it goes down."]
 demo = "No simulation covers this channel yet. How delayed events are processed in the right order once a connection heals is shown by the recovery after outage simulation on simulated email, SMS and Git."

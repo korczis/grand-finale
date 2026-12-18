@@ -9,6 +9,7 @@ weight = 3
 alt = "pravidla/vazba-dukazu/"
 alt_lang = "cs"
 engine_rules = ["evidence.rejected.wrong_nonce", "evidence.rejected.wrong_cycle", "evidence.rejected.signature_mismatch", "evidence.rejected.bad_code", "evidence.duplicate"]
+graphs = ["gen/graph/journalist.en.json"]
 id = "evidence-binding"
 kind = "rule"
 lang = "en"
@@ -74,6 +75,64 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "forged-and-replayed"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-and-replayed.en.json"
+start = 8
+title = "Someone forges your reply"
+
+[extra.cases.decided]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+node_name = "Friends agree"
+offset = "+24d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.cases.hits]]
+label = "Duplicate entry counted once"
+n = 8
+offset = "+15d"
+
+[[extra.cases.hits]]
+label = "Evidence rejected"
+n = 9
+offset = "+15d1h"
+
+[extra.cases.story]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[extra.cases.use_case]
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
+id = "forged-replies"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+title = "Forged and replayed replies"
 
 [[extra.crumbs]]
 label = "Home"
@@ -208,6 +267,11 @@ text = "Invalid evidence is `rejected` with a specific code; the same entry twic
 key = "exceptions"
 label = "Exceptions"
 text = "None."
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

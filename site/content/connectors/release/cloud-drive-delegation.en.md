@@ -264,6 +264,16 @@ use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Check whether your drive offers its own inactive-account or emergency access feature, and if so, set that up first.", "Create a folder holding only what the recipients should see.", "Record the recipients' accounts, read-only rights and the access lifetime in the plan.", "Decide who may revoke the access if it turns out you are fine."]
 demo = "The archive handover simulation shows the chain of conditions this effect would also have to pass. It does not simulate granting folder access itself: it simulates handing over a synthetic document."

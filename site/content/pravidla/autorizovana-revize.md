@@ -10,6 +10,8 @@ alt = "en/rules/authorized-revision/"
 alt_lang = "en"
 applied = []
 engine_rules = ["plan.unauthorized"]
+graph_alt = "Graf referenčního plánu: Běží jen autorizovaná revize plánu"
+graph_src = "gen/graph/journalist.cs.json"
 id = "authorized-revision"
 kind = "rule"
 lang = "cs"
@@ -157,6 +159,11 @@ text = "[Neautorizovaná revize](/grand-finale/slovnik/#authorization) = [pauza]
 key = "exceptions"
 label = "Výjimky"
 text = "Rizikovější změny (kratší [okno](/grand-finale/slovnik/#window), nižší práh) budou vyžadovat odklad a druhý [kanál](/grand-finale/slovnik/#channel): návrh."
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

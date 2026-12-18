@@ -624,6 +624,21 @@ paragraph = "Tomáš, a made-up character, is on assignment far from the newsroo
 perex = "Tomáš is on assignment and the gateway for his SMS is down. The plan does not guess whether it is him or the network: it stops and asks no friends. But if the ways worked and only Tomáš had no signal, it would count as silence."
 sentence = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
 [[extra.templates]]
 editor = "en/simulate/?template=channel-outage#editor"
 id = "journalist"

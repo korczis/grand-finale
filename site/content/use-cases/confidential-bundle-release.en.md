@@ -1133,4 +1133,24 @@ name = "Petra"
 paragraph = "Petra did not answer for 7 days and two friends signed that they could not reach her. The nodes agreed as well, and a hold of 24 hours began. After 11 hours Petra got to her key. She is well and wants to decide about the bundle herself. She signed a stand-down, the plan accepted it and closed the cycle. Neither the editor nor the lawyer received anything, and Petra did not have to explain herself to anyone."
 perex = "Petra was away for more than ten days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
 sentence = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++

@@ -393,6 +393,26 @@ use_cases = ["activity-not-proof", "regular-check-in"]
 kind = "evidence type"
 ref = "evidence.channel_health"
 
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
 [extra.text]
 configure = ["For each challenge channel, choose how its health is verified.", "Register the observer and its key.", "Set how often the tests run.", "Try a channel outage and the recovery after it in the simulation."]
 demo = "The contact outage simulation shows a channel going down, the window turning unknown, and the plan stopping instead of turning to your friends."

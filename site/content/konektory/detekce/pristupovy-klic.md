@@ -158,6 +158,16 @@ status_label = "simulováno"
 title = "Potvrzení e-mailem"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
 [extra.text]
 configure = ["Na stránce plánu vytvoř přístupový klíč a pojmenuj ho.", "Přidej druhý klíč na jiném zařízení nebo bezpečnostním klíči jako zálohu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Nastav kanál, kterým ti připomenutí výzvy přijde, třeba e-mail."]
 demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne podpis cizím klíčem i starý podpis na minulou výzvu, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."

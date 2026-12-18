@@ -401,6 +401,26 @@ visibility_label = "restricted"
 kind = "effect type"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
 [extra.text]
 configure = ["List the services, servers, domains, backups and accounts they depend on.", "For each, write how to shut it down or hand it over safely, and what happens if nobody acts.", "Only name passwords and keys; hand them over separately through emergency access or a recovery package.", "Register the recipients' keys and verify them with them directly.", "Set a reminder to review the runbook regularly, and try the handover in the simulation."]
 demo = "The archive handover simulation walks the whole path: silence on healthy channels, friends' attestations, the quorum, the hold and finally the simulated release of a synthetic document to the named recipients."

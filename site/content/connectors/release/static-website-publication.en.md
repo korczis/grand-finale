@@ -317,6 +317,26 @@ use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
 visibility = "restricted"
 visibility_label = "restricted"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
 [extra.text]
 configure = ["Write and prepare the page, and have someone you trust read it.", "Check that it reveals nothing about other people that could endanger them.", "Choose the hosting and address, and find out how long the page stays up when nobody pays.", "Give this effect a stricter quorum and a longer hold than a private delivery.", "Check in the simulation that a signed stand-down during the hold stops the publication."]
 demo = "The confidential bundle simulation shows a rule that applies here too: your signed stand-down during the hold cancels the effect. The simulator does not model the page deployment itself yet."

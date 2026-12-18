@@ -903,6 +903,26 @@ status_label = "simulováno"
 title = "Nouzový kontakt z rodiny"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Rozhodni, u kterých účinků plán dokument vyžaduje a u kterých ne.", "Urči, kdo smí dokument předložit a kdo ho posoudí.", "Napiš, jaký druh dokumentu očekáváš, aby posuzovatel věděl, co hledá."]
 demo = "Simulace opatrné politiky ukáže, jak plán při nejistých důkazech volí opatrnější cestu. Dokumenty sama zatím nemodeluje."

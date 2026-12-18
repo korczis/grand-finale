@@ -903,6 +903,26 @@ status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Rozhodni, u kterých účinků plán doklad vyžaduje; u soukromého doručení blízkým často není potřeba.", "Urči, kdo smí doklad předložit a kdo ho posoudí, a domluv se s nimi předem.", "Napiš pro pozůstalé krátký pokyn, co mají udělat a co už udělat nemusí."]
 demo = "Simulace opatrné politiky ukáže, jak plán při nejistých důkazech volí opatrnější cestu. Doklady sama zatím nemodeluje."

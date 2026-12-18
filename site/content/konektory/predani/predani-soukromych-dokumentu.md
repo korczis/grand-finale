@@ -296,6 +296,26 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.text]
 configure = ["Sepiš, které dokumenty patří kterému příjemci, a nahraj jejich aktuální verze.", "U právních dokumentů napiš, kde je originál; plán předává kopii a informaci, ne právní úkon.", "Zvol, jak se příjemce o dokumentech dozví: e-mail, SMS s oznámením o vyzvednutí, messenger.", "Projdi si v simulaci celé předání a jednou i odvolání během ochranné lhůty."]
 demo = "Simulace předání archivu projde celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a simulované předání syntetického dokumentu redaktorovi a právníkovi, jednou, se stálým identifikátorem účinku."

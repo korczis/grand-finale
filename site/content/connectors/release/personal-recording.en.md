@@ -263,6 +263,26 @@ visibility_label = "recipients only"
 kind = "effect type"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Record a message for each recipient separately, calmly, as many takes as you like.", "Choose how the recipient learns about the message and where they collect it.", "Set the conditions and the hold; stricter than for practical messages if you like.", "Replace older recordings over time; the plan hands over the latest approved version."]
 demo = "The archive handover simulation shows the whole path: verified silence, the friends' quorum, node agreement, the hold and one simulated handover. A synthetic document stands in for the recording."

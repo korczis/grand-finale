@@ -363,6 +363,26 @@ use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
 [extra.text]
 configure = ["Založ s botem plánu soukromou šifrovanou místnost.", "Ověř vzájemně svoje zařízení a bota.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Pokud máš vlastní server, přidej i druhý kanál pro případ jeho výpadku."]
 demo = "Tento kanál zatím simulace nepokrývá. Jak se po obnovení spojení zpracují zpožděné události ve správném pořadí, ukazuje simulace zotavení po výpadku na simulovaném e-mailu, SMS a Gitu."

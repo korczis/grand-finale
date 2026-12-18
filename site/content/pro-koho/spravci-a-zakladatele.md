@@ -389,6 +389,26 @@ paragraph = "Marek, vymyšlená postava, spravuje sám knihovnu a stojí na ní 
 perex = "Na Markově knihovně stojí desítky projektů a práva k ní má jen on. Nástupce proto jmenuje předem. Plán se nejdřív ptá Marka, pak strážců, a nakonec Markovi nechá ještě 72 hodin, aby vše zastavil."
 sentence = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
 [[extra.templates]]
 editor = "simulace/?template=maintainer-handover#editor"
 id = "maintainer-founder"

@@ -824,6 +824,21 @@ paragraph = "Vít, vymyšlená postava, spravuje servery a repozitáře malé fi
 perex = "Vít nevěří systému, který si nemůže přečíst. Než mu svěří něco skutečného, vypne v simulaci dva ze tří serverů a sleduje, co plán udělá. Zastaví se. Jeden server sám rozhodnout nesmí."
 sentence = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "temata/zkouska-nanecisto/"
+title = "Zkouška nanečisto"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.use_case]
 description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"

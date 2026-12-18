@@ -340,6 +340,26 @@ visibility_label = "jen příjemci"
 kind = "typ účinku"
 ref = "effect.simulated_notify"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["S každým příjemcem se předem domluv, kde si případnou zprávu vyzvedne a čím se tam prokáže.", "Napiš krátký text bez obsahu a bez tajemství: kdo píše, že něco čeká a kde.", "Ověř čísla zkušební SMS a domluvte se, jak pravou zprávu pozná.", "Připoj SMS k účinku, na který upozorňuje, aby odešla jen spolu s ním."]
 demo = "Simulace předání archivu ukáže, kdy plán smí účinek spustit a že proběhne jednou. Oznámení SMS je samostatný účinek, který jde stejným řetězcem jako předání, na které upozorňuje."

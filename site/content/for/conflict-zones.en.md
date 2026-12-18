@@ -492,6 +492,16 @@ paragraph = "Amira, a made-up character, travels with a humanitarian convoy. The
 perex = "Amira has not been in touch and her friends could not reach her. Then her plan's nodes lose each other and see different things. The plan gives them one more round. If two of three nodes agree in it, the plan goes on. If not, it stops."
 sentence = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
 [extra.use_case]
 description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"

@@ -310,6 +310,16 @@ ref = "channel.email.simulated"
 kind = "evidence type"
 ref = "evidence.response"
 
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
 [extra.text]
 configure = ["Enter your address and have a test challenge sent.", "Add the challenge sender to your trusted contacts so it does not land in spam.", "Choose how often a challenge comes and how long you have to answer.", "Decide whether the plan also wants a signature or a second channel, such as SMS."]
 demo = "The automated activity simulation shows a scanner opening the challenge link during the window. The host records it and refuses it as confirmation; the cycle stays open until a real reply arrives."

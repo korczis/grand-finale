@@ -257,6 +257,26 @@ use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 visibility = "public"
 visibility_label = "public"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.text]
 configure = ["Pick the repositories that may go public; leave the rest out.", "Review the whole history: no passwords, keys, tokens or private configuration.", "Remove or anonymise third parties' personal data in code, issues and commits.", "Add a licence and a README so others know what they may do with the code.", "Give this effect a stricter quorum and a longer hold than a private delivery.", "Check in the simulation that a signed stand-down during the hold stops the effect."]
 demo = "The confidential bundle simulation shows a rule that applies here too: when your signed stand-down arrives during the hold, the effect does not start. The simulator does not model the visibility change itself yet."

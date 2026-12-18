@@ -310,6 +310,16 @@ ref = "channel.email.simulated"
 kind = "typ důkazu"
 ref = "evidence.response"
 
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
 [extra.text]
 configure = ["Zadej adresu a nech si poslat zkušební výzvu.", "Přidej odesílatele výzev mezi důvěryhodné kontakty, aby výzva neskončila ve spamu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Rozhodni, jestli plán bude chtít i podpis nebo druhý kanál, třeba SMS."]
 demo = "Simulace automatické aktivity ukáže skener, který v době okna otevře odkaz z výzvy. Hostitel to zaznamená a odmítne jako potvrzení; cyklus zůstane otevřený, dokud nepřijde skutečná odpověď."

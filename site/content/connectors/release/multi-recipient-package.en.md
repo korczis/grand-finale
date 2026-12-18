@@ -230,6 +230,26 @@ visibility_label = "recipients only"
 kind = "effect type"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Decide who should get what, and name a recipient for each part.", "Check each recipient's public key with them.", "Encrypt each part separately on your own device and store only the results in the plan.", "Put the more sensitive parts under a stricter rule, and walk the whole path in the simulation."]
 demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the coordinators' agreement, the hold and the (simulated) release of synthetic documents to named recipients."

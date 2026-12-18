@@ -212,6 +212,21 @@ status_label = "navrženo"
 title = "Podepsaný webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
 [extra.text]
 configure = ["Vyber, které systémy mají události posílat a jaké.", "Vlož adresu webhooku do jejich nastavení.", "Rozhodni, jestli chceš události jen v deníku, nebo i jako zprávu o zdraví kanálu."]
 demo = "Simulace „činnost není důkaz“ ukáže, jak plán zapíše automatickou činnost, ale cyklus jí nepotvrdí."

@@ -309,6 +309,26 @@ visibility_label = "recipients only"
 kind = "effect type"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
 [extra.text]
 configure = ["Write a letter for each addressee separately and store it in the plan.", "For each, choose how the letter will reach them and how they will learn it is waiting.", "Set the conditions and the hold for letters; stricter than for other effects if you like.", "Reread and revise the letters now and then; the plan always hands over the latest version you approved."]
 demo = "The archive handover simulation shows a letter's whole path: verified silence, the friends' quorum, node agreement, the hold and a simulated handover to the named recipients, once, under a stable effect id."

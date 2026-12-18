@@ -251,6 +251,16 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["In your password manager, set an emergency contact and a waiting period, say one week.", "In the plan, register the same contact and a short message on what to do.", "Set the effect's rule so the message goes only after friends' attestations and the hold.", "In the simulation, see a cautious policy pause the plan when things are unclear."]
 demo = "The cautious policy simulation shows the plan choosing the cautious route in an unclear situation and not prompting your contact."

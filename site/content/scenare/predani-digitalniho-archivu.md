@@ -1436,4 +1436,24 @@ name = "Jana"
 paragraph = "Plán poslal Janě výzvu e-mailem, SMS a do Git repozitáře. Sedm dní neodpověděla, i když všechny tři cesty fungovaly. Plán se proto zeptal Any, Bena a Cyrila. Ana a Ben podepsali, že Janu nezastihli. Po třech dnech se okno přátel zavřelo a dva ze tří serverů potvrdily stejný stav. Pak běžela ochranná lhůta 24 hodin, ve které by Jana všechno zastavila jedním podpisem. Neozvala se, a tak archiv dostal její bratr. Archiv je vymyšlený a všechno proběhlo jen v simulaci."
 perex = "Jana chce, aby rodinné fotografie dostal jednou její bratr a nikdo jiný. Samotné ticho ale nic neznamená. Plán proto nejdřív ověří, že cesty k ní fungovaly, zeptá se přátel a ještě den počká."
 sentence = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 +++

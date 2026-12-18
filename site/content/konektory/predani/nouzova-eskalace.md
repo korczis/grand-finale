@@ -418,6 +418,21 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_notify"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Zeptej se kontaktu, jestli roli přijímá, a vysvětli mu, co zpráva znamená a co ne.", "Napiš klidnou zprávu: že se neozýváš, jak tě zkusit zastihnout a jak dát plánu vědět výsledek.", "Zvol, po kolika zmeškaných cyklech se má eskalovat a jak dlouhou má kontakt lhůtu.", "Vyzkoušej si v simulaci, jak potvrzení přítele cyklus uzavře."]
 demo = "Simulace potvrzení přítelem ukáže eskalaci: okno vyprší na zdravých kanálech, přítelkyně Ana podepíše, že tě zastihla, a cyklus se uzavře bez jakéhokoli předání. Simulace výpadku kontaktu ukáže, že bez ověřeného mlčení se nikdo neburcuje."

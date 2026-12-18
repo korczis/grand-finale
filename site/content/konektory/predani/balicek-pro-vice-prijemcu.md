@@ -230,6 +230,26 @@ visibility_label = "jen příjemci"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.text]
 configure = ["Rozmysli, kdo má dostat co, a ke každé části urči příjemce.", "Ověř s každým příjemcem jeho veřejný klíč.", "Zašifruj každou část zvlášť na svém zařízení a do plánu ulož jen výsledky.", "Citlivější části dej pod přísnější pravidlo a vyzkoušej si v simulaci celou cestu."]
 demo = "Simulace předání archivu ukáže celou cestu: ticho, potvrzení přátel, shodu koordinátorů, ochrannou lhůtu a (simulované) doručení syntetických dokumentů jmenovaným příjemcům."
