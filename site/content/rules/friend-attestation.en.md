@@ -435,7 +435,7 @@ sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.examples]]
-changes = ["left out: cycle null · + · a friend's attestation", "added: cycle 0 · +8d · a friend's attestation (friend: friend.stranger, observation: contact)"]
+changes = ["left out: a friend's attestation", "added: cycle 0 · +8d · a friend's attestation (friend: friend.stranger, observation: contact)"]
 cycles = ["paused"]
 end = "paused"
 end_label = "The system stops and waits for a person"

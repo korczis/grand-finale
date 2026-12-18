@@ -435,7 +435,7 @@ sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.examples]]
-changes = ["vynecháno: cyklus null · + · svědectví přítele", "přidáno: cyklus 0 · +8d · svědectví přítele (friend: friend.stranger, observation: contact)"]
+changes = ["vynecháno: svědectví přítele", "přidáno: cyklus 0 · +8d · svědectví přítele (friend: friend.stranger, observation: contact)"]
 cycles = ["paused"]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
