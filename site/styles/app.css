@@ -202,7 +202,7 @@ main code {
    either theme (gf/parts/sheet.html). Everything that neither holds the sheet nor is in it goes. */
 @page sheet {
   size: A4;
-  margin: 13mm 15mm;
+  margin: 12mm 15mm;
 }
 @media print {
   body:has([data-sheet]) *:not(:has([data-sheet]), [data-sheet], [data-sheet] *) {
@@ -224,7 +224,7 @@ main code {
     border: 0;
     box-shadow: none;
     font-size: var(--print-sm);
-    line-height: 1.4;
+    line-height: 1.35;
   }
   [data-sheet],
   [data-sheet] * {
@@ -234,7 +234,7 @@ main code {
   }
   [data-sheet] h3 { font-size: var(--print-xl); line-height: 1.2; }
   [data-sheet] h4 { font-size: var(--print-base); }
-  [data-sheet] [data-sheet-lead] { font-size: var(--print-lg); line-height: 1.4; }
+  [data-sheet] [data-sheet-lead] { font-size: var(--print-lg); line-height: 1.35; }
   [data-sheet] section { break-inside: avoid; }
   [data-sheet] [data-sheet-part] { margin-top: 3mm; }
   [data-sheet] [data-sheet-run] { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; padding-top: 3mm; }
