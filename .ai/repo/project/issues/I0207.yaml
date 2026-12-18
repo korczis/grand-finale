@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the merged commit with a scenario for each phase"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T21:51:29Z
+started_at: 2026-12-18T21:51:11Z
+started_event: sha256:0cc3f5827485ec8f4d749de27c706ec1fbc4cf233b1b24c800c9e80ff8f0e38e
+verified_at: 2026-12-18T21:51:18Z
+verified_event: sha256:1f5f2547651784fbcf336abddc91691f8fc6997699ec93864835c66b764bed59
+completed_at: 2026-12-18T21:51:29Z
+completed_event: sha256:8ac598c14638d8a4fbef706f9545e4e06352ff6647bf7b9ea9b4b9e625f6deee
+evidence:
+  - covers: "the merged commit with a scenario for each phase"
+    type: ci
+    command: "workflow pages, job verify, on the trunk commit"
+    result: "On f0b58ab5, which production served: semantics.rs:375 an_outage_reported_at_any_hour_before_the_effect_pauses_the_cycle and :418 an_outage_reported_after_the_effect_is_recorded_and_changes_nothing pass in job engine/rust; registry/exceptions.toml has a run for the friends' time, the servers' round, the end of the hold and after the effect, replayed by xtask gen --check; Witnesses.lean passes in job proofs; docs/wiki/Evidence-and-Trust.md and registry/trace.toml say the same"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50384638367"
+    commit: f0b58ab53e630d19b55d80acc7b40f01947634f3
+    recorded_at: 2026-12-18T21:51:25Z

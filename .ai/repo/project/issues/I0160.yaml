@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T21:51:04Z
+started_at: 2026-12-18T21:50:45Z
+started_event: sha256:ada4084c4c310987f0d3be5830a73861f1cac541c0a172d552f6334947686224
+verified_at: 2026-12-18T21:50:50Z
+verified_event: sha256:5da349fbf0dd757af35a3359c810482d205ff7821480c83d61098f67d25c855d
+completed_at: 2026-12-18T21:51:04Z
+completed_event: sha256:3fbe0e8fefff63c3709ebe7f3cec5cbae8f117c7de92df01a328a59a6da14c4e
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflow pages, job verify, on the trunk commit"
+    result: "Read on f0b58ab5, which production served: PROGRESS.md holds the S00 table, 11 gates with their exit code on 8a02b41; docs/wiki/Derivation-Map.md lists the README tables, the threat model, the roadmap table, the node kinds, the rule ids and the validator codes, and has a row for each of the five S02 seams with its test or none. The page is on the published wiki (HTTP 200). Job verify of the run passed in a real browser"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50384638367"
+    commit: f0b58ab53e630d19b55d80acc7b40f01947634f3
+    recorded_at: 2026-12-18T21:50:57Z

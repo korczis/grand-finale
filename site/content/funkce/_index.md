@@ -241,7 +241,7 @@ href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
 surface = "docs"
 
 [[extra.groups.items]]
-description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Pravidlo se přitom drží v mezích, které mu dá plán; v simulaci je hlídá jádro."
 path = "funkce/rhai-politiky/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -755,7 +755,7 @@ href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
 surface = "docs"
 
 [[extra.items]]
-description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Pravidlo se přitom drží v mezích, které mu dá plán; v simulaci je hlídá jádro."
 path = "funkce/rhai-politiky/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"

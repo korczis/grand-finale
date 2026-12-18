@@ -376,21 +376,21 @@ Vedle testů má projekt model jádra v jazyce Lean 4 <a href="#ref-lean4">[3]</
 
 | Označení | Invariant | Stav |
 |---|---|---|
-| INV-001 | Žádný účinek bez povolení (běhový invariant R1) | simulováno |
-| INV-002 | Zmeškané potvrzení nikdy nevede k tvrzení o smrti | simulováno |
-| INV-003 | Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje | simulováno |
-| INV-004 | Izolace přehrání pomocí nonce, cyklu a otisku plánu | simulováno |
-| INV-005 | Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů | simulováno |
-| INV-006 | Neplatný nebo odvolaný důkaz se nikdy nepřijme | popsáno |
-| INV-007 | Potvrzení přátel není shoda uzlů | simulováno |
-| INV-008 | Aktivní cyklus si drží připnutou verzi plánu | popsáno |
-| INV-009 | Povolení příjemce | popsáno |
-| INV-010 | Povolení soukromého doručení nikdy neznamená veřejné | popsáno |
-| INV-011 | Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně) | simulováno |
-| INV-012 | Nedostatečné důkazy nikdy nepovolí nevratný účinek | simulováno |
-| INV-013 | Idempotentní záměr účinku | simulováno |
-| INV-014 | Správně utvořený stav se zachová | simulováno |
-| INV-015 | Tajemství se nikdy neuvolní přes veřejný konektor bez odtajnění | popsáno |
+| INV-001 | [Žádný účinek bez povolení (běhový invariant R1)](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L29) | simulováno |
+| INV-002 | [Zmeškané potvrzení nikdy nevede k tvrzení o smrti](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L72) | simulováno |
+| INV-003 | [Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L98) | simulováno |
+| INV-004 | [Izolace přehrání pomocí nonce, cyklu a otisku plánu](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L139) | simulováno |
+| INV-005 | [Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L202) | simulováno |
+| INV-006 | [Neplatný nebo odvolaný důkaz se nikdy nepřijme](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L244) | popsáno |
+| INV-007 | [Potvrzení přátel není shoda uzlů](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L304) | simulováno |
+| INV-008 | [Aktivní cyklus si drží připnutou verzi plánu](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L323) | popsáno |
+| INV-009 | [Povolení příjemce](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L352) | popsáno |
+| INV-010 | [Povolení soukromého doručení nikdy neznamená veřejné](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L378) | popsáno |
+| INV-011 | [Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L406) | simulováno |
+| INV-012 | [Nedostatečné důkazy nikdy nepovolí nevratný účinek](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L458) | simulováno |
+| INV-013 | [Idempotentní záměr účinku](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L476) | simulováno |
+| INV-014 | [Správně utvořený stav se zachová](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L494) | simulováno |
+| INV-015 | [Tajemství se nikdy neuvolní přes veřejný konektor bez odtajnění](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L515) | popsáno |
 
 **Důkaz se týká modelu, ne programu.** Ukazuje, že pravidla platí pro každý plán a deník, který model připouští. Neukazuje, že kód v Rustu modelu přesně odpovídá. Tuto mezeru zmenšují testy a scénáře přiřazené ke každému invariantu, ale neuzavírají ji. Kryptografie je v modelu předpoklad: věty, které potřebují nezfalšovatelný podpis, ho uvádějí jako podmínku.
 
