@@ -20,4 +20,18 @@ validation:
 evidence_required:
   - "the merged commit with the test"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:55:11Z
+started_at: 2026-12-18T15:55:02Z
+started_event: sha256:434935ad4b9f89fdc62c9b23f2361d0fce0aa197346c07028088f8bcf3a518af
+verified_at: 2026-12-18T15:55:05Z
+verified_event: sha256:fca91f0063082da43764fa89b899a6cddb2038cb874b34b9f03dd3869ae1387c
+completed_at: 2026-12-18T15:55:11Z
+completed_event: sha256:5826aa795d9f3907211d225d40568c05820f787fa58d762d8f88e00bea986ad1
+evidence:
+  - covers: "the merged commit with the test"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "ci run 50322062583: a_weaker_quorum_behind_a_failed_one_is_reported"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062583"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:55:09Z

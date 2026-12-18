@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the merged commit, the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:54:16Z
+started_at: 2026-12-18T15:54:10Z
+started_event: sha256:b583e28711a86d6ced0399b232bcb0559601edcfed39b1bc3ef7bdd9fab53efe
+verified_at: 2026-12-18T15:54:12Z
+verified_event: sha256:9063d147af7a3246a09a3fda2ded19f5ce6726228ba5f4de11ffd36eb0e0f704
+completed_at: 2026-12-18T15:54:16Z
+completed_event: sha256:b67dc8cbccdf2d057b555b713fb6696e4eadf51f155d7d30c00c8eef24b5c725
+evidence:
+  - covers: "the merged commit, the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "site job: language-parity: 257 page(s) compared in Czech and English, 0 difference(s)"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:54:14Z

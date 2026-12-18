@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the merged pull request and its green CI"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:56:07Z
+started_at: 2026-12-18T15:55:57Z
+started_event: sha256:187448e651a0a3fe882bd5222864732f439cfdbd3a89fc5470ccb71c7b6adb2f
+verified_at: 2026-12-18T15:56:00Z
+verified_event: sha256:4b45cbe469acdbffe6e87feed5c004c9ac03e31b24921150e0582be7f34c6f73
+completed_at: 2026-12-18T15:56:07Z
+completed_event: sha256:39a96c547fadf1bdf4f2cbc09ee36b33a53202a2ec2c97cf91088d69cf2280c9
+evidence:
+  - covers: "the merged pull request and its green CI"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: safety.spec.mjs:15 the ride and the walk home have recorded cases; safety.spec.mjs:20 every case of walk-home is the same in the browser and on the command line (and 1 more); safety.spec.mjs:36 a ride whose route was changed after it was signed raises nothing. ci run 50322062583: every_case_replays_to_its_recorded_trace_and_digest, an_unsigned_or_changed_session_is_refused"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:56:04Z

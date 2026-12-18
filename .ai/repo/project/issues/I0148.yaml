@@ -26,4 +26,18 @@ validation:
 evidence_required:
   - "the merged commit and a green Pages run"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:53:25Z
+started_at: 2026-12-18T15:53:18Z
+started_event: sha256:4ccce11e22641e3f82a44eadec592cf4329c1b376485969506b5f67520923d60
+verified_at: 2026-12-18T15:53:21Z
+verified_event: sha256:d1ba71df8580b6267cb2044bf7d6b5c5f46ed19b52fe9efab092dea8ff43683f
+completed_at: 2026-12-18T15:53:25Z
+completed_event: sha256:5e6a55c4404c2c5a1b1ece3180bc1bbad395c0aaff843c5d4d7c1e93462b156a
+evidence:
+  - covers: "the merged commit and a green Pages run"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: relations.spec.mjs:13 every question of otazky/ leads on, and is linked back (and 1 more); relations.spec.mjs:35 every architecture page links its siblings and only listed pages. site job: link-graph: 514/514 pages meet 2 in / 3 out"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:53:24Z

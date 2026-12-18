@@ -17,4 +17,18 @@ validation:
 evidence_required:
   - "the merged pull request and its green CI"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:52:46Z
+started_at: 2026-12-18T15:52:35Z
+started_event: sha256:f1a7cf742f0a830494da12648476bf704dbb872d84854cb215d7aed48e3cfae6
+verified_at: 2026-12-18T15:52:39Z
+verified_event: sha256:bafc7dea20f65e8607270359d62f86c302f7e7ca55da7e818e3add88946cd75c
+completed_at: 2026-12-18T15:52:46Z
+completed_event: sha256:b2651ad3d42771688b9390573d96abe628e6b4982c943ebcfd8b3825cd8c0b1a
+evidence:
+  - covers: "the merged pull request and its green CI"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "ci run 50322062583: every_kind_round_trips_exactly_through_text, a_feature_carries_the_size_of_its_own_kind_and_of_no_other, malformed_features_are_refused"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062583"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:52:43Z
