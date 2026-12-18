@@ -17,8 +17,8 @@ og_alt = "Self-hosted check-in and escalation workflows"
 og_image = "social/en/architecture-self-hosted-workflows.png"
 path = "en/architecture/self-hosted-check-ins/"
 question = "How do I run it myself?"
-status = "implemented"
-status_label = "implemented"
+status = "simulated"
+status_label = "simulated"
 title_tag = "Self-hosted check-in and escalation workflows · Grand Finale"
 
 [extra.adr]
@@ -31,7 +31,7 @@ label = "Home"
 path = "en/"
 
 [[extra.crumbs]]
-label = "Architecture"
+label = "Mechanisms and principles"
 path = "en/architecture/"
 
 [[extra.sources]]

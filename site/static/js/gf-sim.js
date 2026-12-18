@@ -106,9 +106,19 @@
       auth: '',
       errors: '',
       note: '',
-      branches,
-      scenario: branches.length ? branches[0].scenario : '',
+      all: branches,
+      branches: [],
+      scenario: '',
       result: null,
+      // The editor offers only the scenarios written for the plan it holds: a scenario of
+      // another plan would replay evidence that plan never asked for.
+      fit() {
+        const id = this.plan && this.plan.id;
+        this.branches = this.all.filter((b) => b.plan === id);
+        if (!this.branches.some((b) => b.scenario === this.scenario)) {
+          this.scenario = this.branches.length ? this.branches[0].scenario : '';
+        }
+      },
       async init() {
         // The editor loads the engine when it scrolls into view.
         const io = new IntersectionObserver(async (entries) => {
@@ -138,6 +148,7 @@
         return Array.isArray(n.spec[f]) ? n.spec[f].join(', ') : n.spec[f];
       },
       async check() {
+        this.fit();
         try {
           const call = await load();
           this.report = call({ op: 'validate', plan: this.plan });
@@ -206,10 +217,6 @@
         try {
           const call = await load();
           const fixture = await fetchJson(`${siteBase}sim/${this.scenario}.json`);
-          if (fixture.plan.id !== this.plan.id) {
-            this.note = `${this.scenario}: plan ${fixture.plan.id}`;
-            return;
-          }
           this.result = call({ op: 'simulate', plan: this.plan, scenario: fixture.scenario });
         } catch (e) {
           this.errors = String(e.message || e);

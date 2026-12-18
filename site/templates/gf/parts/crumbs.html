@@ -1,6 +1,6 @@
 {#- Visible breadcrumbs from the generated `ex.crumbs` and the page title. -#}
 <nav class="mb-4 flex" aria-label="{{ trans(key='breadcrumb', lang=lang) }}">
-  <ol class="inline-flex flex-wrap items-center gap-1 text-sm">
+  <ol class="inline-flex flex-wrap items-center gap-1 text-base sm:text-sm">
     {%- for c in ex.crumbs %}
     <li class="inline-flex items-center gap-1"><a href="{{ base }}{{ c.path }}" class="inline-flex min-h-11 min-w-11 items-center justify-center text-body hover:text-fg-brand hover:underline">{{ c.label }}</a>
       <svg class="h-4 w-4 text-body-subtle rtl:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg></li>

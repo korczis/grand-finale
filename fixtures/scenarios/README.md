@@ -19,6 +19,7 @@ Simulator scenarios (grand-finale.scenario/v1): each one plays a situation and s
 | [cautious-policy.scenario.json](cautious-policy.scenario.json) | Same silence, cautious policy |
 | [channel-outage.scenario.json](channel-outage.scenario.json) | Channel outage: unknown, not silence |
 | [conflicting-attestations.scenario.json](conflicting-attestations.scenario.json) | Conflicting attestations |
+| [family-archive-handover.scenario.json](family-archive-handover.scenario.json) | A family archive reaches the brother after verified silence |
 | [forged-and-replayed.scenario.json](forged-and-replayed.scenario.json) | Forged and replayed responses |
 | [forged-attestations.scenario.json](forged-attestations.scenario.json) | Forged attestations |
 | [friend-confirms-contact.scenario.json](friend-confirms-contact.scenario.json) | A friend confirms contact |

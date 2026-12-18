@@ -1,63 +1,115 @@
-{#- Home, cs at / and en at /en/: the question, two actions, a timeline derived from the reference
-    simulation and the audiences. Every value comes from the generated front matter. -#}
+{#- Home, cs at / and en at /en/: full-bleed bands, mobile first. The question and two actions,
+    the cycle in plain steps (derived from the reference simulation), the promises every plan
+    keeps, who it is for, the connector atlas, today's honest status and the next step. Every value
+    comes from the generated front matter; this template overrides `layout` so nothing (rail,
+    table of contents) narrows the landing. -#}
 {% extends "base.html" %}
-{% block content %}
-<section class="grid items-center gap-8 py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:py-12">
-  <div>
-    <p class="mb-4 inline-flex items-center gap-2 rounded-base border border-default bg-neutral-primary px-3 py-1 text-xs font-medium text-fg-warning">{% set st = "simulated" %}{% set stl = trans(key="status_simulated", lang=lang) %}{% include "gf/parts/status.html" %}<span class="text-body">{{ trans(key="footer_note", lang=lang) }}</span></p>
-    <h1 class="text-4xl font-extrabold tracking-tight text-heading md:text-5xl lg:text-6xl">{{ ex.h1 }}</h1>
-    <p class="mt-5 max-w-2xl text-lg text-body md:text-xl">{{ ex.lead }}</p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="{{ base }}{{ ex.cta_primary.path }}" class="inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta_primary.label }}</a>
-      <a href="{{ base }}{{ ex.cta_secondary.path }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default bg-neutral-primary px-5 text-base font-medium text-heading hover:bg-neutral-secondary-medium focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">{{ ex.cta_secondary.label }}<span class="rounded-base bg-brand-softer px-1.5 py-0.5 text-xs text-fg-brand">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
+{% block layout %}
+<main id="main" tabindex="-1" class="min-w-0 pt-16" data-landing>
+
+<section class="relative overflow-hidden border-b border-default bg-neutral-primary" aria-labelledby="hero-h">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(29,78,216,0.10),transparent),radial-gradient(40rem_24rem_at_-10%_110%,rgba(4,120,87,0.08),transparent)]"></div>
+  <div class="relative mx-auto grid max-w-screen-xl items-center gap-10 px-4 py-14 md:py-20 lg:grid-cols-12 lg:py-24">
+    <div class="lg:col-span-6">
+      <p class="mb-5 inline-flex flex-wrap items-center gap-2 text-base sm:text-sm text-body">{% set st = "simulated" %}{% set stl = trans(key="status_simulated", lang=lang) %}{% include "gf/parts/status.html" %}<span>{{ ex.today }}</span></p>
+      <h1 id="hero-h" class="text-4xl font-extrabold leading-tight tracking-tight text-heading sm:text-5xl xl:text-6xl">{{ ex.h1 }}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-body md:text-xl">{{ ex.lead }}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="{{ base }}{{ ex.cta_primary.path }}" class="inline-flex min-h-12 items-center justify-center rounded-base bg-brand px-6 text-base font-semibold text-white shadow-xs hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta_primary.label }}</a>
+        <a href="{{ base }}{{ ex.cta_secondary.path }}" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-base border border-default bg-neutral-primary px-6 text-base font-semibold text-heading hover:bg-neutral-secondary-medium focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">{{ ex.cta_secondary.label }}<span class="rounded-base bg-brand-softer px-1.5 py-0.5 text-xs text-fg-brand dark:bg-brand-soft dark:text-white">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
+      </div>
+      <p class="mt-6 text-base text-body-subtle">{{ ex.not_death }}</p>
     </div>
-    <p class="mt-6 text-sm text-body-subtle">{{ ex.not_death }}</p>
+    <figure class="lg:col-span-6">
+      <img src="{{ base }}{{ ex.hero }}" alt="{{ ex.hero_alt }}" width="1200" height="600" class="w-full rounded-base border border-default bg-neutral-primary shadow-sm" fetchpriority="high">
+    </figure>
   </div>
-  <figure>
-    <img src="{{ base }}{{ ex.hero }}" alt="{{ ex.hero_alt }}" width="1200" height="600" class="w-full rounded-base border border-default" fetchpriority="high">
-  </figure>
 </section>
 
-<section class="mt-8" aria-labelledby="timeline-h">
-  <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
-    <h2 id="timeline-h" class="text-2xl font-bold text-heading">{{ ex.timeline_title }}</h2>
-    <a href="{{ base }}{{ ex.timeline_sim }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ trans(key="open_simulation", lang=lang) }} →</a>
+<section class="border-b border-default bg-neutral-primary-soft" aria-labelledby="timeline-h">
+  <div class="mx-auto max-w-screen-xl px-4 py-14 md:py-20">
+    <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <h2 id="timeline-h" class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ex.timeline_title }}</h2>
+      <a href="{{ base }}{{ ex.timeline_sim }}" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand hover:underline">{{ trans(key="open_simulation", lang=lang) }} →</a>
+    </div>
+    <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {%- for s in ex.timeline %}
+      <li class="relative flex flex-col rounded-base border border-default bg-neutral-primary p-5">
+        <span class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-softer text-base sm:text-sm font-bold text-fg-brand dark:bg-brand-soft dark:text-white" aria-hidden="true">{{ loop.index }}</span>
+        <span class="font-mono text-base sm:text-sm font-semibold text-fg-brand">{{ s.offset }}</span>
+        <p class="mt-1 text-base font-medium text-heading">{{ s.label }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
   </div>
-  <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-    {%- for s in ex.timeline %}
-    <li class="relative rounded-base border border-default bg-neutral-primary p-4">
-      <span class="font-mono text-sm font-semibold text-fg-brand">{{ s.offset }}</span>
-      <p class="mt-1 font-medium text-heading">{{ s.label }}</p>
-      {%- if s.rule %}<a href="{{ base }}{{ s.rule.path }}" class="mt-2 inline-flex min-h-11 items-center text-sm text-body underline hover:text-fg-brand">{{ s.rule.title }}</a>{% endif %}
-    </li>
-    {%- endfor %}
-  </ol>
 </section>
 
-<section class="mt-14" aria-labelledby="aud-h">
-  <h2 id="aud-h" class="mb-4 text-2xl font-bold text-heading">{{ ex.audiences_title }}</h2>
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {%- for a in ex.audiences %}
-    <li class="flex">
-      <a href="{{ base }}{{ a.path }}" class="group flex w-full flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium">
-        <img src="{{ base }}{{ a.image }}" alt="{{ a.image_alt }}" width="640" height="400" loading="lazy" class="aspect-[16/10] w-full object-cover">
-        <span class="flex flex-1 flex-col gap-2 p-5">
-          <span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ a.title }}</span>
-          <span class="text-sm text-body">{{ a.situation | truncate(length=170) }}</span>
-        </span>
+<section class="border-b border-default bg-neutral-primary" aria-labelledby="promises-h">
+  <div class="mx-auto max-w-screen-xl px-4 py-14 md:py-20">
+    <h2 id="promises-h" class="mb-8 max-w-3xl text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ex.promises_title }}</h2>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-promises>
+      {%- for p in ex.promises %}
+      <li class="border-s-4 border-brand ps-4">
+        <h3 class="text-lg font-semibold text-heading">{{ p.title }}</h3>
+        <p class="mt-2 text-base text-body">{{ p.text }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="border-b border-default bg-neutral-primary-soft" aria-labelledby="aud-h">
+  <div class="mx-auto max-w-screen-xl px-4 py-14 md:py-20">
+    <h2 id="aud-h" class="mb-8 text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ex.audiences_title }}</h2>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {%- for a in ex.audiences %}
+      <li class="flex">
+        <a href="{{ base }}{{ a.path }}" class="group flex w-full flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md focus:outline-none focus:ring-4 focus:ring-brand-medium motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <img src="{{ base }}{{ a.image }}" alt="{{ a.image_alt }}" width="640" height="400" loading="lazy" class="aspect-[16/10] w-full object-cover">
+          <span class="flex flex-1 flex-col gap-2 p-5">
+            <span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ a.title }}</span>
+            <span class="text-base text-body">{{ a.situation | truncate(length=170) }}</span>
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{%- if ex.connector_families is defined %}
+<section class="border-b border-default bg-neutral-primary" aria-labelledby="conn-h">
+  <div class="mx-auto max-w-screen-xl px-4 py-14 md:py-20">
+    <h2 id="conn-h" class="max-w-3xl text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ex.connectors_title }}</h2>
+    <p class="mt-4 max-w-3xl text-lg text-body">{{ ex.connectors_lead }}</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {%- for f in ex.connector_families %}
+      <a href="{{ base }}{{ f.path }}" class="group flex flex-col rounded-base border border-default bg-neutral-primary-soft p-6 hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium" data-home-family="{{ f.family }}">
+        <span class="text-base sm:text-sm font-medium uppercase tracking-wide text-body-subtle">{{ f.count }} {{ trans(key="c_count", lang=lang) }}</span>
+        <span class="mt-1 text-2xl font-bold text-heading group-hover:text-fg-brand">{{ f.title }}</span>
+        <span class="mt-2 text-base text-body">{{ f.description }}</span>
       </a>
-    </li>
-    {%- endfor %}
-  </ul>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="border-b border-default bg-neutral-primary-soft" aria-labelledby="note-h">
+  <div class="mx-auto max-w-screen-xl px-4 py-14 md:py-16">
+    <div class="rounded-base border border-warning-subtle bg-warning-soft p-6">
+      <h2 id="note-h" class="text-xl font-semibold text-heading">{{ trans(key="status", lang=lang) }}</h2>
+      <p class="mt-2 max-w-3xl text-base text-body">{{ ex.status_note }}</p>
+    </div>
+    {% include "gf/parts/follow.html" %}
+  </div>
 </section>
 
-<section class="mt-14 rounded-base border border-warning-subtle bg-warning-soft p-5" aria-labelledby="note-h">
-  <h2 id="note-h" class="font-semibold text-heading">{{ trans(key="status", lang=lang) }}</h2>
-  <p class="mt-1 text-body">{{ ex.status_note }}</p>
+<section class="bg-neutral-primary" aria-labelledby="more-h">
+  <div class="mx-auto max-w-screen-xl px-4 py-14 md:py-20">
+    <h2 id="more-h" class="mb-8 text-3xl font-bold tracking-tight text-heading">{{ trans(key="continue", lang=lang) }}</h2>
+    {% set items = ex.sections %}{% include "gf/parts/cards.html" %}
+  </div>
 </section>
-
-<section class="mt-14" aria-labelledby="more-h">
-  <h2 id="more-h" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="continue", lang=lang) }}</h2>
-  {% set items = ex.sections %}{% include "gf/parts/cards.html" %}
-</section>
-{% endblock content %}
+</main>
+{% endblock layout %}

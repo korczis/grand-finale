@@ -8,21 +8,26 @@ title = "Grand Finale: když se neozveš, co se má stát?"
 alt = "en/"
 alt_lang = "en"
 audiences_title = "Pro koho to je"
+connectors_lead = "Konektory detekce sbírají signály, konektory předání doručují. Každý má svůj příběh, rizika a poctivě uvedený stav."
+connectors_path = "konektory/"
+connectors_title = "Jak se plán dozví, že jsi v pořádku, a co pak smí předat"
 crumbs = []
 h1 = "Když se neozveš, co se má stát?"
 hero = "gen/hero.svg"
 hero_alt = "Ilustrace: přerušené spojení mezi telefonem a třemi přáteli, propojené předem domluvenou cestou k zapečetěnému archivu."
 kind = "home"
 lang = "cs"
-lead = "Urči, kdo se tě má pokusit zastihnout, jak dlouho má čekat a za jakých podmínek se smí předat zpráva nebo archiv."
+lead = "Ty určíš, kdo se tě pokusí zastihnout, jak dlouho počká a kteří přátelé se musí shodnout, než se předá zpráva nebo archiv. Samotné ticho nikdy nic nedokazuje."
 not_death = "Zmeškaná odpověď je stav scénáře, ne závěr o tvém životě."
 og_alt = "Náhled stránky Grand Finale"
 og_image = "social/cs/page-home.png"
 path = ""
+promises_title = "Co platí v každém plánu"
 status_note = "Projekt je ve fázi simulace: všechny kanály a účinky jsou simulované, data syntetická. Nepoužívej ho k ochraně ohrožených lidí."
 timeline_sim = "simulace/predani-digitalniho-archivu/"
 timeline_title = "Od výzvy k rozhodnutí"
 title_tag = "Grand Finale: když se neozveš, co se má stát?"
+today = "Dnes je to simulace: nic se neposílá a všechna data jsou vymyšlená."
 
 [[extra.audiences]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
@@ -64,19 +69,33 @@ title = "Důvěrný balík s vlastními podmínkami předání"
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
-image_alt = "Ilustrace: uzly rozdělené přerušenou sítí, otazník u odříznutých uzlů a hodiny opožděné události."
+image_alt = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
 path = "pro-koho/konfliktni-oblasti/"
-situation = "Během výpadku infrastruktury nelze ověřit, co se stalo. Jeden uzel je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné události."
+situation = "Amira (syntetická) jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: Rust jádro, Rhai pravidla, WASM v prohlížeči a co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
-image_alt = "Ilustrace: dva uzly potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
+image_alt = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
 path = "pro-koho/integratori/"
-situation = "Provozovatel chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří uzlů nejsou dostupné."
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+situation = "Provozovatel chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.connector_families]]
+count = 21
+description = "Jak se pozná, že jsi v pořádku: odpověď e-mailem, podepsaný commit, potvrzení přítele, zdraví kanálu. Co je důkaz a co ne."
+family = "detection"
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.connector_families]]
+count = 39
+description = "Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. Každý účinek s vlastním pravidlem."
+family = "release"
+path = "konektory/predani/"
+title = "Konektory předání"
 
 [extra.cta_primary]
 label = "Najít svůj scénář"
@@ -86,8 +105,24 @@ path = "pro-koho/"
 label = "Vyzkoušet simulaci"
 path = "simulace/"
 
+[[extra.promises]]
+text = "Zmeškaná odpověď je jen stav. Když nejde doložit, že cesty k tobě fungovaly, plán počká."
+title = "Ticho není smrt"
+
+[[extra.promises]]
+text = "Dopis, archiv i přístup mají vlastní podmínky a vlastní příjemce."
+title = "Každý účinek má své pravidlo"
+
+[[extra.promises]]
+text = "Před každým účinkem běží ochranná lhůta. Tvoje podepsané zastavení v ní platí vždy."
+title = "Tvoje stop vyhraje"
+
+[[extra.promises]]
+text = "Každé rozhodnutí si projdeš v simulaci a uvidíš proč, krok po kroku."
+title = "Všechno jde předem vyzkoušet"
+
 [[extra.sections]]
-description = "Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda uzlů, ochranná lhůta. Co rozhoduješ ty a co hlídá runtime."
+description = "Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda serverů, ochranná lhůta. Co rozhoduješ ty a co hlídá systém."
 path = "jak-to-funguje/"
 title = "Jak to funguje"
 
@@ -97,24 +132,24 @@ path = "scenare/"
 title = "Scénáře"
 
 [[extra.sections]]
-description = "Katalog funkcí se skutečným stavem: návrh, simulace, implementace."
+description = "Co Grand Finale umí a v jakém je to stavu: od návrhu přes simulaci po ověřený provoz, u každé funkce zvlášť."
 path = "funkce/"
 title = "Funkce"
 
 [[extra.sections]]
-description = "Co runtime vynucuje: vstup, podmínky, oprávnění, časová hranice, výsledek a podklad v kódu a testech."
+description = "Pravidla, která nikdo neobejde: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a čím je to doloženo."
 path = "pravidla/"
 title = "Pravidla"
 
 [[extra.sections]]
-description = "Spusť scénáře ve stejném jádru jako CLI (Rust ve WASM), krok po kroku, s editorem plánu."
+description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"
 
 [[extra.sections]]
-description = "Model plánu, Rust/Rhai/WASM, distribuovaná koordinace, model hrozeb, ekosystém a samohostování."
+description = "Pro techniky: jak fungují důkazy, okna, kvórum, ochranná lhůta a odvolání, a co je implementuje. Odkazy do zdrojů."
 path = "architektura/"
-title = "Architektura"
+title = "Mechanismy a principy"
 
 [[extra.sections]]
 description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé a provozovatel."
@@ -126,7 +161,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "Principál (kódem nebo podpisem)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "request"
 kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
@@ -140,14 +175,14 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Principál (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem nebo podpisem)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 3
 node = "window"
 offset = "+7d"
-waiting = "Přítel atestuje: nezastihl/a (+8d)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.timeline.rule]
 path = "pravidla/neznamy-stav/"
@@ -158,28 +193,28 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Principál (pozdní odpovědí) a registrovaní přátelé (atestací)"
+intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
 n = 6
 node = "friends"
 offset = "+7d"
-waiting = "Přítel atestuje: nezastihl/a (+8d)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "Principál (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Shoda přátel splněna"
 n = 11
 node = "quorum"
 offset = "+10d"
-waiting = "Uzel potvrzuje stejný stav (+10d1h)"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-pratel/"
@@ -190,10 +225,10 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "Principál (odvoláním do konce ochranné lhůty) a uzly (potvrzením nebo pozdržením)"
+intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
-label = "Uzly se shodly, běží ochranná lhůta"
+label = "Servery plánu se shodly, běží ochranná lhůta"
 n = 15
 node = "release"
 offset = "+10d1h"
@@ -219,5 +254,5 @@ waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.timeline.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 +++

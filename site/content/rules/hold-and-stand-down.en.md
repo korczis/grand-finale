@@ -16,7 +16,7 @@ og_alt = "The hold and the stand-down"
 og_image = "social/en/rule-hold-and-stand-down.png"
 path = "en/rules/hold-and-stand-down/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "The hold and the stand-down · Grand Finale"
 
 [extra.adr]
@@ -71,7 +71,7 @@ label = "Rules"
 path = "en/rules/"
 
 [[extra.features]]
-description = "A Rhai policy decides whether and for how long to escalate; before any effect a hold runs during which you can stop everything."
+description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
 id = "escalation-grace"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
@@ -131,7 +131,7 @@ path = "fixtures/scenarios/late-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

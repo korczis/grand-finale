@@ -13,6 +13,9 @@
 /site/static/wasm
 /site/static/vendor
 /site/static/css
+/site/static/data/*
+!/site/static/data/connectors.json
+!/site/static/data/README.md
 /site/static/build.json
 /site/public
 /wiki

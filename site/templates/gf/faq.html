@@ -5,7 +5,7 @@
 <h1 class="mb-6 text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
 <dl class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
   {%- for f in ex.faq %}
-  <div id="{{ f.id }}" class="scroll-mt-24 p-5"><dt class="text-lg font-semibold text-heading"><a href="#{{ f.id }}" class="hover:underline">{{ f.q }}</a></dt><dd class="mt-2 text-body">{{ f.a }}</dd></div>
+  <div id="{{ f.id }}" class="scroll-mt-24 p-5"><dt class="text-lg font-semibold text-heading"><a href="#{{ f.id }}" class="inline-flex min-h-11 items-center hover:underline">{{ f.q }}</a></dt><dd class="mt-2 text-body">{{ f.a }}</dd></div>
   {%- endfor %}
 </dl>
 {% endblock content %}

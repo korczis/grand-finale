@@ -10,6 +10,7 @@ actors = ["Principal (synthetic)"]
 alt = "scenare/bezne-potvrzeni/"
 alt_lang = "cs"
 audiences = []
+connectors_release = []
 id = "regular-check-in"
 inputs = ["A challenge every 14 days, a 7-day window", "A reply bound to the plan, cycle and challenge"]
 kind = "use_case"
@@ -24,6 +25,214 @@ situation = "The principal receives a challenge by e-mail, SMS and in a Git repo
 table = [["Normal course", "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code.", "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent."], ["Exception", "A reply to an old challenge", "Rejected; the window keeps running"], ["Exception", "Only activity (a commit without the challenge signature)", "Confirms nothing; the window keeps running"]]
 timeline_alt = "Timeline (derived from the simulation): A regular check-in: you answer and nothing happens"
 title_tag = "A regular check-in: you answer and nothing happens · Grand Finale"
+
+[[extra.connectors_detection]]
+description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "email-check-in"
+path = "en/connectors/detection/email-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Email check-in"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "sms-check-in"
+path = "en/connectors/detection/sms-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "SMS check-in"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "mobile-push"
+path = "en/connectors/detection/mobile-push-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Phone notification"
+use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+
+[[extra.connectors_detection]]
+description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "telegram-bot"
+path = "en/connectors/detection/telegram-bot-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Telegram bot"
+use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "matrix-check-in"
+path = "en/connectors/detection/matrix-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Matrix check-in"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "team-chat-check-in"
+path = "en/connectors/detection/slack-discord-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Slack or Discord check-in"
+use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "git-signed-commit"
+path = "en/connectors/detection/signed-git-commit/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Signed Git commit"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "passkey-webauthn"
+path = "en/connectors/detection/passkey-check-in/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Passkey"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "pgp-signed-challenge"
+path = "en/connectors/detection/pgp-signed-challenge/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "PGP-signed challenge"
+use_cases = ["forged-replies", "regular-check-in", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "blockchain-signed-message"
+path = "en/connectors/detection/blockchain-signed-message/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Signed blockchain message"
+use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
+
+[[extra.connectors_detection]]
+description = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "signed-webhook"
+path = "en/connectors/detection/signed-webhook/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Signed webhook"
+use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
+
+[[extra.connectors_detection]]
+description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
+family = "detection"
+group = "observation"
+group_label = "Technical observation"
+id = "scheduled-heartbeat"
+path = "en/connectors/detection/scheduled-heartbeat/"
+role = "evidence"
+role_label = "external evidence"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Scheduled heartbeat"
+use_cases = ["activity-not-proof", "regular-check-in"]
+
+[[extra.connectors_detection]]
+description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+family = "detection"
+group = "observation"
+group_label = "Technical observation"
+id = "monitoring-window-observer"
+path = "en/connectors/detection/check-in-window-observer/"
+role = "observer"
+role_label = "observation"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Check-in window observer"
+use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.crumbs]]
 label = "Home"
@@ -41,7 +250,7 @@ status = "simulated"
 title = "Regular check-ins"
 
 [[extra.features]]
-description = "Every piece of evidence is verified against the pinned plan digest, cycle, nonce and key; activity and scanners confirm nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -68,6 +277,7 @@ now = "2027-01-24T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "next cycle 2 opens"
+released = []
 scenario = "timely-confirmation"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
@@ -78,16 +288,20 @@ trace_digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-18T09:00:00Z"
 effect_id = "fx-1ff5b9b12319052e"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+14d"
 reason = "fresh challenge for cycle 1 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.steps]]

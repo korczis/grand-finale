@@ -6,10 +6,11 @@ title = "Běžné potvrzení: odpovíš a nic se neděje"
 weight = 11
 
 [extra]
-actors = ["Principál (syntetický)"]
+actors = ["Ty (vymyšlený autor plánu)"]
 alt = "en/use-cases/regular-check-in/"
 alt_lang = "en"
 audiences = []
+connectors_release = []
 id = "regular-check-in"
 inputs = ["Výzva každých 14 dní, okno 7 dní", "Odpověď vázaná na plán, cyklus a výzvu"]
 kind = "use_case"
@@ -20,10 +21,218 @@ outcome = "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedoz
 path = "scenare/bezne-potvrzeni/"
 recipients = "Nikdo nic nedostane; přátelé ani příjemci se o cyklu nedozví."
 sim_path = "simulace/bezne-potvrzeni/"
-situation = "Principál dostane výzvu e-mailem, SMS a do Git repozitáře a během okna odpoví podepsaným commitem nebo kódem z výzvy."
-table = [["Běžný průběh", "Principál dostane výzvu e-mailem, SMS a do Git repozitáře a během okna odpoví podepsaným commitem nebo kódem z výzvy.", "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."], ["Výjimka", "Odpověď na starou výzvu", "Odmítnuta, okno běží dál"], ["Výjimka", "Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál"]]
+situation = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
+table = [["Běžný průběh", "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy.", "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."], ["Výjimka", "Odpověď na starou výzvu", "Odmítnuta, okno běží dál"], ["Výjimka", "Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál"]]
 timeline_alt = "Časová osa (odvozená ze simulace): Běžné potvrzení: odpovíš a nic se neděje"
 title_tag = "Běžné potvrzení: odpovíš a nic se neděje · Grand Finale"
+
+[[extra.connectors_detection]]
+description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "email-check-in"
+path = "konektory/detekce/potvrzeni-e-mailem/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Potvrzení e-mailem"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "sms-check-in"
+path = "konektory/detekce/potvrzeni-sms/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Potvrzení přes SMS"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "mobile-push"
+path = "konektory/detekce/oznameni-v-telefonu/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Oznámení v telefonu"
+use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+
+[[extra.connectors_detection]]
+description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "telegram-bot"
+path = "konektory/detekce/telegram-bot/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Telegram bot"
+use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "matrix-check-in"
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Potvrzení přes Matrix"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "team-chat-check-in"
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Potvrzení přes Slack nebo Discord"
+use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "git-signed-commit"
+path = "konektory/detekce/podepsany-git-commit/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Podepsaný Git commit"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "passkey-webauthn"
+path = "konektory/detekce/pristupovy-klic/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Přístupový klíč (passkey)"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "pgp-signed-challenge"
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Výzva podepsaná PGP"
+use_cases = ["forged-replies", "regular-check-in", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "blockchain-signed-message"
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Podepsaná zpráva na blockchainu"
+use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
+
+[[extra.connectors_detection]]
+description = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "signed-webhook"
+path = "konektory/detekce/podepsany-webhook/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Podepsaný webhook"
+use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
+
+[[extra.connectors_detection]]
+description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
+family = "detection"
+group = "observation"
+group_label = "Technické pozorování"
+id = "scheduled-heartbeat"
+path = "konektory/detekce/pravidelny-heartbeat/"
+role = "evidence"
+role_label = "vnější důkaz"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Pravidelný heartbeat"
+use_cases = ["activity-not-proof", "regular-check-in"]
+
+[[extra.connectors_detection]]
+description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
+family = "detection"
+group = "observation"
+group_label = "Technické pozorování"
+id = "monitoring-window-observer"
+path = "konektory/detekce/pozorovatel-okna/"
+role = "observer"
+role_label = "pozorování"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Pozorovatel okna"
+use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.crumbs]]
 label = "Domů"
@@ -41,7 +250,7 @@ status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.features]]
-description = "Každý důkaz se ověří proti připnutému otisku plánu, cyklu, výzvě a klíči; aktivita a skenery nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -68,6 +277,7 @@ now = "2027-01-24T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "next cycle 2 opens"
+released = []
 scenario = "timely-confirmation"
 state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
@@ -78,16 +288,20 @@ trace_digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-18T09:00:00Z"
 effect_id = "fx-1ff5b9b12319052e"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+14d"
 reason = "fresh challenge for cycle 1 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.steps]]
@@ -95,7 +309,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Principál (odpovědí na výzvu)"
+intervene = "Ty (odpovědí na výzvu)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -109,7 +323,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "Principál (kódem nebo podpisem)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "request"
 kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
@@ -123,7 +337,7 @@ at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "Principál (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem nebo podpisem)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
@@ -141,7 +355,7 @@ at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "Principál (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem nebo podpisem)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno skončilo potvrzením"
@@ -173,7 +387,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
 engine_rule = "schedule.due"
-intervene = "Principál (odpovědí na výzvu)"
+intervene = "Ty (odpovědí na výzvu)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -187,7 +401,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "Principál (kódem nebo podpisem)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "request"
 kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
@@ -201,7 +415,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "Principál (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem nebo podpisem)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
@@ -219,7 +433,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "Principál (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem nebo podpisem)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno skončilo potvrzením"

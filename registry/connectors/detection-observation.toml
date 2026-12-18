@@ -1,0 +1,446 @@
+# Detection connectors, group "observation": what watches the windows, the channels and the hosts,
+# and what it may not conclude. Schema and checks: xtask/src/connectors.rs. Status is derived.
+
+[[connector]]
+id = "event-webhook"
+family = "detection"
+group = "observation"
+role = "transport"
+simulated_by = []
+sensitivity = "medium"
+use_cases = ["activity-not-proof", "contact-outage"]
+audiences = ["self-hosters"]
+related = ["scheduled-heartbeat", "provider-health-observer", "git-signed-commit"]
+demo = "activity-not-proof"
+slug_cs = "obecny-webhook-udalosti"
+slug_en = "generic-event-webhook"
+
+[connector.cs]
+name = "Obecný webhook událostí"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
+what = "Webhook je adresa, na kterou ti jiné systémy pošlou krátkou zprávu, když se něco stane: proběhla záloha, někdo se přihlásil, doma se otevřely dveře. Plán takovou událost zapíše do deníku, aby bylo vidět, co se kolem tebe děje. Potvrzení, že jsi v pořádku, z ní ale nikdy nevyvodí; to umí jen tvá podepsaná odpověď na výzvu."
+who = "Pro lidi, kteří provozují vlastní servery nebo chytrou domácnost a chtějí mít v deníku plánu souvislosti. Kdo chce, aby událost něco potvrzovala, potřebuje podepsaný webhook s odpovědí na výzvu."
+valid = "Událost by se zapsala jen tehdy, když přijde na adresu, kterou jsi v plánu zaregistroval, a projde kontrolou formátu. Rozhoduje čas, kdy ji přijal hostitel plánu, ne čas uvedený v události. Ani platná událost ale nic nepotvrzuje: je to činnost, ne tvé rozhodnutí."
+threats = "Kdokoli, kdo zná adresu, může poslat falešnou událost; proto událost nikdy nic nepotvrzuje ani nespouští. Automat běží dál i tehdy, když ty už ne: pravidelná záloha po týdnu ticha neříká nic o tobě. Poškozená nebo podivná zpráva se zapíše jako vadný vstup a nepočítá se. Do události nikdy nedávej hesla ani tokeny."
+permissions = [
+  "Adresa webhooku, kterou plán vygeneruje a kterou vložíš do svých systémů.",
+  "Hostitel plánu nepotřebuje žádný přístup k tvým systémům.",
+]
+configure = [
+  "Vyber, které systémy mají události posílat a jaké.",
+  "Vlož adresu webhooku do jejich nastavení.",
+  "Rozhodni, jestli chceš události jen v deníku, nebo i jako zprávu o zdraví kanálu.",
+]
+failure = "Když události přestanou chodit, plán z toho nevyvozuje nic o tobě: mohl spadnout server, síť nebo jen automat. Zapíše výpadek a čeká na podepsanou odpověď nebo na ostatní důkazy."
+timing = "Události chodí kdykoli, nezávisle na oknech. Plán je řadí podle času přijetí na hostiteli."
+retention = "Hostitel by si zapsal druh události, zdroj a čas přijetí. Obsah zprávy by zkrátil na nutné minimum; citlivé údaje do deníku nepatří."
+interacts = "Doplňuje pravidelný heartbeat a pozorovatele zdraví poskytovatele. Kdo potřebuje událost, která potvrzuje, sáhne po podepsaném webhooku nebo po podepsaném Git commitu."
+demo = "Simulace „činnost není důkaz“ ukáže, jak plán zapíše automatickou činnost, ale cyklus jí nepotvrdí."
+not_built = "Obecný webhook zatím neexistuje ani v simulaci: ta zná automatickou činnost jako druh důkazu, ale ne příjem událostí zvenčí. Žádná adresa se zatím nevytváří."
+inputs = ["událost z tvého systému na zaregistrovanou adresu"]
+outputs = ["záznam činnosti v deníku, nikdy potvrzení", "nebo záznam vadného vstupu"]
+pipeline = ["Tvůj systém", "Webhook", "Kontrola adresy a formátu", "Zápis jako činnost", "Pravidlo plánu"]
+story_title = "Záloha běží, Marek ne"
+story = "Marek má doma server, který každou noc pošle plánu zprávu o hotové záloze. Když Marek odjede a přestane odpovídat na výzvy, zálohy chodí dál. Plán je poctivě zapisuje do deníku, ale za potvrzení je nepovažuje. Okno skončí bez odpovědi a plán se zeptá Markových přátel."
+
+[[connector.cs.faq]]
+q = "Proč událost nepotvrzuje, že jsem v pořádku?"
+a = "Protože ji mohl poslat automat, který běží bez tebe, nebo kdokoli, kdo zná adresu. Potvrzení je tvé vědomé rozhodnutí, podepsané a vázané na výzvu."
+
+[[connector.cs.faq]]
+q = "K čemu tedy webhook je?"
+a = "Dává souvislosti. V deníku je pak vidět, co se kolem tebe dělo, a lidé, kteří plán posuzují, mají víc podkladů."
+
+[connector.en]
+name = "Generic event webhook"
+title = "An event webhook: what happens around you, not proof it is you"
+description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
+what = "A webhook is an address your other systems send a short message to when something happens: a backup ran, someone logged in, a door opened at home. The plan records the event in its log, so it is clear what is going on around you. It never infers that you are fine from it; only your signed answer to a challenge can do that."
+who = "People who run their own servers or a smart home and want context in the plan's log. Anyone who wants an event to confirm something needs a signed webhook that answers a challenge."
+valid = "An event would be recorded only when it arrives at the address you registered in the plan and passes a format check. What counts is when the plan's host received it, not the time the event states. Even a valid event confirms nothing: it is activity, not your decision."
+threats = "Anyone who knows the address can send a fake event; that is why an event never confirms or starts anything. Automation keeps running when you no longer do: a nightly backup after a week of silence says nothing about you. A damaged or odd message is recorded as malformed input and does not count. Never put passwords or tokens in an event."
+permissions = [
+  "A webhook address the plan generates and you paste into your systems.",
+  "The plan's host needs no access to your systems.",
+]
+configure = [
+  "Choose which systems send events, and which ones.",
+  "Paste the webhook address into their settings.",
+  "Decide whether events only go to the log or also count as channel health reports.",
+]
+failure = "When events stop arriving, the plan concludes nothing about you: a server, a network or just the automation may have failed. It records the gap and waits for a signed answer or other evidence."
+timing = "Events arrive at any time, independent of windows. The plan orders them by the host's time of receipt."
+retention = "The host would record the kind of event, its source and the time of receipt. It would trim the content to the minimum; sensitive details do not belong in the log."
+interacts = "It complements a scheduled heartbeat and the provider health observer. Anyone who needs an event that confirms reaches for a signed webhook or a signed Git commit."
+demo = "The activity-is-not-proof simulation shows the plan recording automated activity without confirming the cycle with it."
+not_built = "A generic webhook does not exist yet, not even in the simulation: it knows automated activity as a kind of evidence, but not receiving events from outside. No address is created yet."
+inputs = ["an event from your system at the registered address"]
+outputs = ["an activity entry in the log, never a confirmation", "or a malformed-input entry"]
+pipeline = ["Your system", "Webhook", "Address and format check", "Recorded as activity", "The plan's rule"]
+story_title = "The backup runs, Marek does not"
+story = "Marek has a server at home that tells the plan every night that a backup finished. When Marek goes away and stops answering challenges, the backups keep coming. The plan dutifully records them in its log, but does not count them as confirmation. The window closes without an answer and the plan asks Marek's friends."
+
+[[connector.en.faq]]
+q = "Why does an event not confirm that I am fine?"
+a = "Because automation running without you could have sent it, or anyone who knows the address. A confirmation is your deliberate decision, signed and bound to a challenge."
+
+[[connector.en.faq]]
+q = "Then what is the webhook for?"
+a = "Context. The log shows what was happening around you, and the people who weigh the plan have more to go on."
+
+[[connector]]
+id = "scheduled-heartbeat"
+family = "detection"
+group = "observation"
+role = "evidence"
+simulated_by = ["evidence.activity"]
+sensitivity = "low"
+use_cases = ["activity-not-proof", "regular-check-in"]
+audiences = ["self-hosters", "digital-legacy"]
+related = ["event-webhook", "monitoring-window-observer", "provider-health-observer"]
+demo = "activity-not-proof"
+slug_cs = "pravidelny-heartbeat"
+slug_en = "scheduled-heartbeat"
+
+[connector.cs]
+name = "Pravidelný heartbeat"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
+what = "Heartbeat je pravidelný signál od zařízení nebo skriptu: telefon, server nebo plánovaná úloha se ozve každou hodinu. Je to lákavé, protože nevyžaduje žádnou práci. Právě proto to není potvrzení. Plán heartbeat zapíše jako automatickou činnost, ukáže ho v časové ose a cyklus potvrdí jen tvá podepsaná odpověď."
+who = "Pro každého, kdo by si přál, aby se plán potvrzoval sám. Tento konektor existuje hlavně proto, aby bylo vidět, proč to nejde, a co heartbeat naopak říct umí."
+valid = "Heartbeat se zapíše jako činnost, pokud přijde od zaregistrovaného zdroje. Rozhoduje čas přijetí na hostiteli. Za potvrzení cyklu se nepočítá nikdy, ani když přijde přesně v okně."
+threats = "Automat běží dál, když jsi nemocný, zadržený nebo mrtvý; heartbeat by v tu chvíli lhal. Kdo ti vezme telefon, heartbeat nezastaví. Kdo zná formát, může heartbeat napodobit. Plán, který by heartbeat bral jako potvrzení, by v nejhorší chvíli mlčel, nebo by ho šlo udržet naživu bez tebe."
+permissions = [
+  "Zaregistrovaný zdroj heartbeatu (zařízení nebo úloha).",
+  "Žádný přístup k tvým účtům ani zprávám.",
+]
+configure = [
+  "Zaregistruj zařízení nebo úlohu, která se má ozývat.",
+  "Rozhodni, jestli má heartbeat sloužit jako zpráva o zdraví zařízení, nebo jen jako záznam v deníku.",
+  "Nastav vedle něj skutečnou výzvu s podepsanou odpovědí.",
+]
+failure = "Když heartbeat zmizí, plán z toho nevyvozuje nic o tobě; zařízení se mohlo vybít nebo ztratit síť. Zapíše výpadek a dál čeká na tvou odpověď."
+timing = "Heartbeat chodí ve vlastním rytmu, nezávisle na oknech výzev. Plán ho řadí podle času přijetí."
+retention = "Hostitel zapíše zdroj a čas přijetí do neměnného deníku. Nic dalšího heartbeat nenese."
+interacts = "Může doplnit pozorovatele okna jako důkaz, že zařízení na tvé straně žije. Tvé potvrzení nenahradí nikdy; to dělá odpověď na výzvu některým z kanálů."
+demo = "Simulace „činnost není důkaz“ ukáže, jak heartbeat dorazí uprostřed okna, plán ho zapíše a okno přesto skončí bez potvrzení."
+not_built = "Skutečný příjem heartbeatu ze zařízení zatím neexistuje. Simulace modeluje automatickou činnost jako druh důkazu, který plán odmítne jako potvrzení."
+inputs = ["pravidelný signál od zaregistrovaného zařízení nebo úlohy"]
+outputs = ["záznam činnosti v deníku, nikdy potvrzení"]
+pipeline = ["Zařízení nebo úloha", "Doručení signálu", "Kontrola zdroje", "Zápis jako činnost", "Pravidlo plánu"]
+story_title = "Telefon v šuplíku"
+story = "Lea si nastaví, aby se její telefon ozýval plánu každou hodinu. Pak ho zapomene v šuplíku a odjede na tři týdny bez něj. Telefon se ozývá dál a plán každou zprávu zapíše. Výzvy ale zůstanou bez odpovědi a plán se zeptá Leiných přátel. Kdyby heartbeat potvrzoval, plán by tři týdny tvrdil, že je Lea v pořádku, a nevěděl by nic."
+
+[[connector.cs.faq]]
+q = "Nešlo by heartbeat počítat aspoň napůl?"
+a = "Ne. Buď jsi rozhodl ty, nebo ne. Heartbeat může ukázat, že zařízení žije, ale ne, že jsi tu ty."
+
+[[connector.cs.faq]]
+q = "K čemu je tedy dobrý?"
+a = "Odliší rozbitý telefon od mlčení. Když heartbeat chodí a ty neodpovídáš, víš, že zařízení funguje a ticho má jiný důvod."
+
+[connector.en]
+name = "Scheduled heartbeat"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
+what = "A heartbeat is a regular signal from a device or script: a phone, a server or a scheduled job pings every hour. It is tempting because it takes no effort. That is exactly why it is not confirmation. The plan records a heartbeat as automated activity, shows it on the timeline, and only your signed answer confirms the cycle."
+who = "Anyone who wishes the plan would confirm itself. This connector exists mostly to show why that cannot work, and what a heartbeat can tell you instead."
+valid = "A heartbeat is recorded as activity when it comes from a registered source. The host's time of receipt counts. It never confirms a cycle, not even when it arrives right inside the window."
+threats = "Automation keeps running when you are ill, detained or dead; at that moment a heartbeat would lie. Someone who takes your phone does not stop its heartbeat. Someone who knows the format can imitate it. A plan that took a heartbeat as confirmation would stay silent at the worst moment, or could be kept alive without you."
+permissions = [
+  "A registered heartbeat source (a device or a job).",
+  "No access to your accounts or messages.",
+]
+configure = [
+  "Register the device or job that should ping.",
+  "Decide whether the heartbeat serves as a device health report or only as a log entry.",
+  "Set up a real challenge with a signed answer beside it.",
+]
+failure = "When the heartbeat disappears, the plan concludes nothing about you; the device may have run out of battery or lost the network. It records the gap and keeps waiting for your answer."
+timing = "A heartbeat keeps its own rhythm, independent of challenge windows. The plan orders it by the time of receipt."
+retention = "The host writes the source and time of receipt to an append-only log. A heartbeat carries nothing else."
+interacts = "It can complement the window observer as evidence that a device on your side is alive. It never replaces your confirmation; an answer to a challenge on one of the channels does that."
+demo = "The activity-is-not-proof simulation shows a heartbeat arriving in the middle of a window, the plan recording it, and the window still closing without confirmation."
+not_built = "Real reception of a heartbeat from a device does not exist yet. The simulation models automated activity as a kind of evidence that the plan refuses as confirmation."
+inputs = ["a regular signal from a registered device or job"]
+outputs = ["an activity entry in the log, never a confirmation"]
+pipeline = ["Device or job", "Signal delivery", "Source check", "Recorded as activity", "The plan's rule"]
+story_title = "A phone in a drawer"
+story = "Lea sets her phone to ping the plan every hour. Then she leaves it in a drawer and goes away for three weeks without it. The phone keeps pinging and the plan records every ping. The challenges, though, go unanswered, and the plan asks Lea's friends. Had the heartbeat counted, the plan would have claimed for three weeks that Lea was fine, while knowing nothing."
+
+[[connector.en.faq]]
+q = "Could a heartbeat count at least halfway?"
+a = "No. Either you decided, or you did not. A heartbeat can show that a device is alive, not that you are there."
+
+[[connector.en.faq]]
+q = "Then what is it good for?"
+a = "It tells a broken phone from silence. When the heartbeat keeps coming and you do not answer, you know the device works and the silence has another cause."
+
+[[connector]]
+id = "monitoring-window-observer"
+family = "detection"
+group = "observation"
+role = "observer"
+simulated_by = ["evidence.channel_health", "node.window"]
+sensitivity = "low"
+use_cases = ["late-reply", "contact-outage", "regular-check-in"]
+audiences = ["self-hosters", "journalists", "conflict-zones"]
+related = ["provider-health-observer", "scheduled-heartbeat", "distributed-node-observation"]
+demo = "late-reply"
+slug_cs = "pozorovatel-okna"
+slug_en = "check-in-window-observer"
+
+[connector.cs]
+name = "Pozorovatel okna"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
+what = "Každá výzva otevře okno, ve kterém můžeš odpovědět. Pozorovatel okna hlídá, kdy se otevřelo a kdy zavřelo, co v něm přišlo a jestli byly kanály po celou dobu prokazatelně zdravé. Z toho plyne jeden ze tří výsledků: potvrzeno, zmeškáno, nebo neznámo. Zmeškáno je jen ticho na kanálech, které po celé okno fungovaly; všechno ostatní je neznámo a plán počká."
+who = "Pro každého, kdo nechce, aby výpadek pošty nebo sítě vypadal jako jeho mlčení. Zvlášť pro lidi s nespolehlivým připojením: novináře na cestách, lidi v oblastech konfliktu."
+valid = "Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením. Zmeškání platí jen tehdy, když zdraví každého kanálu výzvy bylo ověřené po celé okno. Odpověď přijatá po zavření se zapíše jako pozdní a okno už nepotvrdí."
+threats = "Čas v odpovědi si odesílatel může nastavit, proto rozhoduje jen čas přijetí. Kdo by chtěl tvé ticho uspěchat, mohl by zablokovat kanál; proto ticho na kanálu bez ověřeného zdraví znamená neznámo, ne zmeškání. Pozdní odpověď není podvrh, jen nestačí; plán ji ukáže, aby bylo jasné, že ses ozval."
+permissions = [
+  "Přístup ke zprávám o zdraví kanálů, které výzva používá.",
+  "Žádný přístup k obsahu tvých zpráv.",
+]
+configure = [
+  "Zvol délku okna tak, aby ses do něj vešel i ve špatném týdnu.",
+  "Rozhodni, kterými kanály výzva přijde a kdo hlídá jejich zdraví.",
+  "Vyzkoušej v simulaci odpověď včas, odpověď pozdě a výpadek kanálu.",
+]
+failure = "Když zprávy o zdraví kanálu chybějí nebo ukazují výpadek, okno skončí jako neznámo a plán se zastaví. Nikdy z toho neudělá zmeškání."
+timing = "Okno se otevře s výzvou a zavře po lhůtě z plánu. Pozorovatel rozhoduje až po zavření, podle všeho, co hostitel do té doby přijal."
+retention = "Hostitel zapíše otevření, zavření, výsledek okna a důvod (která odpověď, který výpadek) do neměnného deníku."
+interacts = "Opírá se o pozorovatele zdraví poskytovatele. Jeho výsledek rozhoduje, jestli se plán vůbec obrátí na přátele: jen zmeškání vede dál, neznámo zastaví."
+demo = "Simulace pozdní odpovědi ukáže, jak odpověď přijatá minutu po zavření okna dostane štítek pozdní a cyklus nepotvrdí, i když je jinak v pořádku."
+not_built = "Pozorovatel je v simulaci hotový: okno a zdraví kanálu jsou modelované. Skutečné kanály, jejichž zdraví by hlídal, zatím neexistují."
+inputs = ["otevření a zavření okna", "odpovědi přijaté hostitelem", "zprávy o zdraví kanálů"]
+outputs = ["výsledek okna: potvrzeno, zmeškáno, nebo neznámo", "záznam v deníku důkazů"]
+pipeline = ["Výzva a okno", "Kanály a jejich zdraví", "Časy přijetí", "Rozhodnutí o výsledku okna", "Pravidlo plánu"]
+story_title = "Minuta po půlnoci"
+story = "Tomáš má okno do půlnoci a odpoví v 0:01, protože mu ujel vlak. Pozorovatel okna jeho odpověď zapíše jako pozdní: podpis sedí, výzva sedí, jen čas ne. Cyklus se nepotvrdí a plán se zeptá Tomášových přátel. Jana hned ráno podepíše, že s ním mluvila, a cyklus se uzavře."
+
+[[connector.cs.faq]]
+q = "Proč se pozdní odpověď nepočítá, když je zjevně moje?"
+a = "Protože okno je jediné pravidlo, které nelze ohýbat podle situace. Pozdní odpověď ale plán ukáže, a přátelé, kteří ji uvidí, mohou cyklus uzavřít."
+
+[[connector.cs.faq]]
+q = "Co když mi spadne e-mail přesně v době okna?"
+a = "Pokud byl výpadek zaznamenaný, okno skončí jako neznámo a plán počká. Tvé ticho se nezapočítá."
+
+[connector.en]
+name = "Check-in window observer"
+title = "A window observer: when silence is a miss, and when it is unknown"
+description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+what = "Every challenge opens a window in which you can answer. The window observer watches when it opened and closed, what arrived in it, and whether the channels were provably healthy throughout. That gives one of three outcomes: confirmed, missed or unknown. Missed is only silence on channels that worked for the whole window; everything else is unknown, and the plan waits."
+who = "Anyone who does not want a mail or network outage to look like their silence. Especially people with unreliable connections: journalists on the road, people in conflict zones."
+valid = "Only an answer the host received between opening and closing belongs to the window. A miss counts only when the health of every challenge channel was verified for the whole window. An answer received after closing is recorded as late and no longer confirms the window."
+threats = "A sender can set the time in an answer, so only the time of receipt counts. Someone who wanted to hurry your silence along could block a channel; that is why silence on a channel without verified health is unknown, not a miss. A late answer is not a forgery, it just is not enough; the plan shows it, so it is clear you did get in touch."
+permissions = [
+  "Access to health reports for the channels the challenge uses.",
+  "No access to the content of your messages.",
+]
+configure = [
+  "Pick a window length you can meet even in a bad week.",
+  "Decide which channels the challenge uses and who watches their health.",
+  "Try a timely answer, a late answer and a channel outage in the simulation.",
+]
+failure = "When channel health reports are missing or show an outage, the window ends as unknown and the plan stops. It never turns that into a miss."
+timing = "The window opens with the challenge and closes after the plan's timeout. The observer decides only after closing, from everything the host received by then."
+retention = "The host writes the opening, the closing, the window's outcome and its reason (which answer, which outage) to an append-only log."
+interacts = "It relies on the provider health observer. Its outcome decides whether the plan turns to your friends at all: only a miss leads on, unknown stops."
+demo = "The late reply simulation shows an answer received a minute after the window closed being labelled late and not confirming the cycle, although it is otherwise fine."
+not_built = "The observer is complete in the simulation: the window and channel health are modelled. The real channels whose health it would watch do not exist yet."
+inputs = ["the window opening and closing", "answers the host received", "channel health reports"]
+outputs = ["the window's outcome: confirmed, missed or unknown", "an entry in the evidence log"]
+pipeline = ["Challenge and window", "Channels and their health", "Times of receipt", "Window outcome decision", "The plan's rule"]
+story_title = "A minute past midnight"
+story = "Tomáš's window closes at midnight and he answers at 0:01, because he missed his train. The window observer records his answer as late: the signature fits, the challenge fits, only the time does not. The cycle is not confirmed and the plan asks Tomáš's friends. Jana signs first thing in the morning that she spoke with him, and the cycle closes."
+
+[[connector.en.faq]]
+q = "Why does a late answer not count when it is clearly mine?"
+a = "Because the window is the one rule that cannot bend to circumstances. The plan does show the late answer, though, and friends who see it can close the cycle."
+
+[[connector.en.faq]]
+q = "What if my email goes down right during the window?"
+a = "If the outage was recorded, the window ends as unknown and the plan waits. Your silence is not counted."
+
+[[connector]]
+id = "provider-health-observer"
+family = "detection"
+group = "observation"
+role = "observer"
+simulated_by = ["evidence.channel_health"]
+sensitivity = "low"
+use_cases = ["contact-outage", "recovery-after-outage"]
+audiences = ["self-hosters", "conflict-zones", "journalists"]
+related = ["monitoring-window-observer", "distributed-node-observation", "event-webhook"]
+demo = "contact-outage"
+slug_cs = "pozorovatel-zdravi-poskytovatele"
+slug_en = "provider-health-observer"
+
+[connector.cs]
+name = "Pozorovatel zdraví poskytovatele"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+description = "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
+what = "Výzva k tobě jde přes cizí služby: poštovního poskytovatele, SMS bránu, messenger. Ty občas vypadnou. Pozorovatel zdraví si každou službu po celé okno ověřuje vlastními zkušebními zprávami a zapisuje, kdy fungovala a kdy ne. Když služba vypadne, plán ví, že tvé ticho nic neznamená."
+who = "Pro každého, kdo spoléhá na cizí služby, tedy prakticky pro všechny. Nejvíc pro lidi v místech, kde se síť vypíná nebo filtruje."
+valid = "Kanál je zdravý jen tehdy, když zkušební zprávy prošly po celé okno. Rozhoduje čas, kdy hostitel zkoušku přijal. Stránka se stavem služby od poskytovatele je jen nápověda: poskytovatel ji píše o sobě a výpadek u tebe doma nevidí."
+threats = "Útočník, který chce tvé ticho uspěchat, může zablokovat kanál jen k tobě; zkoušky, které jdou jinou cestou než výzva, by to neviděly, proto má zkouška jít co nejblíž cestě výzvy. Falešná zpráva o zdraví by mohla ticho proměnit v zmeškání; proto pozorovatel podepisuje své zprávy a plán přijímá jen zaregistrované pozorovatele."
+permissions = [
+  "Zkušební schránka nebo číslo, na které pozorovatel posílá zkoušky (syntetické, ne tvoje).",
+  "Podpisový klíč pozorovatele zaregistrovaný v plánu.",
+]
+configure = [
+  "Pro každý kanál výzvy vyber, jak se ověří jeho zdraví.",
+  "Zaregistruj pozorovatele a jeho klíč.",
+  "Nastav, jak často zkoušky běží.",
+  "Vyzkoušej v simulaci výpadek kanálu a návrat po něm.",
+]
+failure = "Když pozorovatel sám vypadne, zprávy o zdraví chybějí a každé okno skončí jako neznámo. Plán se zastaví, místo aby hádal."
+timing = "Zkoušky běží po celé okno v rytmu z plánu. Po výpadku se zpožděné zprávy zpracují v pořadí, v jakém je hostitel přijal."
+retention = "Hostitel zapíše výsledky zkoušek, jejich časy a podpis pozorovatele do neměnného deníku. Obsah zkoušek je syntetický a nic neprozrazuje."
+interacts = "Dodává pozorovateli okna, z čeho pozná, jestli je ticho zmeškání, nebo neznámo. Bez něj je každé ticho jen neznámo."
+demo = "Simulace výpadku kontaktu ukáže, jak spadlý kanál promění okno v neznámo a plán se zastaví, místo aby se obrátil na přátele."
+not_built = "Skutečné zkoušky na skutečných službách zatím neexistují. Simulace modeluje zdraví kanálu jako důkaz: zdravý, nebo nedostupný po dobu okna."
+inputs = ["výsledky zkušebních zpráv na kanálech výzvy"]
+outputs = ["zdraví kanálu po celé okno: zdravý, nebo nedostupný", "záznam v deníku důkazů"]
+pipeline = ["Poskytovatel služby", "Zkušební zpráva", "Ověření podpisu pozorovatele", "Kontrola pokrytí okna", "Pravidlo plánu"]
+story_title = "Výpadek v celém městě"
+story = "Ve městě, kde žije Lea, vypnou na dva dny mobilní síť. Lea nedostane výzvu a neodpoví. Pozorovatel zdraví ale zapíše, že SMS brána k ní nedoručovala, a okno skončí jako neznámo. Plán se zastaví a přátel se neptá. Když síť naběhne, Lea odpoví na novou výzvu a všechno pokračuje."
+
+[[connector.cs.faq]]
+q = "Nestačí stránka se stavem služby od poskytovatele?"
+a = "Ne. Poskytovatel o sobě píše, co sám vidí. Výpadek jen k tobě nebo ve tvé zemi na ní často není."
+
+[[connector.cs.faq]]
+q = "Co když výpadek trvá týdny?"
+a = "Plán stojí, dokud se zdraví kanálu neprokáže nebo dokud nezměníš plán. Neznámo se samo nikdy nepromění v zmeškání."
+
+[connector.en]
+name = "Provider health observer"
+title = "When mail or the SMS gateway is down, silence does not count"
+description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+what = "A challenge reaches you through other people's services: a mail provider, an SMS gateway, a messenger. Sometimes they go down. The health observer checks each service for the whole window with its own test messages, and records when it worked and when it did not. When a service fails, the plan knows your silence means nothing."
+who = "Anyone who relies on other people's services, which is practically everyone. Most of all people in places where the network is switched off or filtered."
+valid = "A channel is healthy only when the test messages went through for the whole window. What counts is when the host received each test. A provider's own status page is only a hint: the provider writes it about itself, and it does not see an outage at your home."
+threats = "An attacker who wants to hurry your silence along can block the channel to you alone; tests that take a different path from the challenge would miss that, so a test should follow the challenge's path as closely as possible. A forged health report could turn silence into a miss; that is why the observer signs its reports and the plan accepts registered observers only."
+permissions = [
+  "A test mailbox or number the observer sends tests to (synthetic, not yours).",
+  "The observer's signing key, registered in the plan.",
+]
+configure = [
+  "For each challenge channel, choose how its health is verified.",
+  "Register the observer and its key.",
+  "Set how often the tests run.",
+  "Try a channel outage and the recovery after it in the simulation.",
+]
+failure = "When the observer itself goes down, health reports are missing and every window ends as unknown. The plan stops instead of guessing."
+timing = "Tests run for the whole window at the plan's rhythm. After an outage, delayed reports are processed in the order the host received them."
+retention = "The host writes test results, their times and the observer's signature to an append-only log. Test content is synthetic and reveals nothing."
+interacts = "It gives the window observer what it needs to tell a miss from unknown. Without it, every silence is only unknown."
+demo = "The contact outage simulation shows a channel going down, the window turning unknown, and the plan stopping instead of turning to your friends."
+not_built = "Real tests against real services do not exist yet. The simulation models channel health as evidence: healthy, or down for the window."
+inputs = ["test message results on the challenge channels"]
+outputs = ["channel health for the whole window: healthy or down", "an entry in the evidence log"]
+pipeline = ["Service provider", "Test message", "Observer signature check", "Window coverage check", "The plan's rule"]
+story_title = "A citywide outage"
+story = "The mobile network in Lea's city is switched off for two days. Lea never gets the challenge and does not answer. The health observer records that the SMS gateway could not deliver to her, and the window ends as unknown. The plan stops and asks no friends. When the network comes back, Lea answers a new challenge and everything carries on."
+
+[[connector.en.faq]]
+q = "Isn't the provider's status page enough?"
+a = "No. A provider writes about itself what it sees. An outage affecting only you, or your country, is often not on it."
+
+[[connector.en.faq]]
+q = "What if the outage lasts for weeks?"
+a = "The plan stands still until the channel's health is proven or you change the plan. Unknown never turns into a miss by itself."
+
+[[connector]]
+id = "distributed-node-observation"
+family = "detection"
+group = "observation"
+role = "agreement"
+simulated_by = ["coordination.simulated", "evidence.ack"]
+sensitivity = "high"
+use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
+audiences = ["self-hosters", "conflict-zones", "whistleblowers"]
+related = ["monitoring-window-observer", "provider-health-observer", "trusted-friend-attestation"]
+demo = "no-node-agreement"
+slug_cs = "shoda-nezavislych-uzlu"
+slug_en = "distributed-node-agreement"
+
+[connector.cs]
+name = "Shoda nezávislých serverů"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
+what = "Plán nemusí běžet jen na jednom počítači. Několik nezávislých koordinátorů, třeba tvůj server, server přítele a jeden v jiné zemi, sleduje tytéž důkazy a každý zvlášť potvrdí, k čemu dospěl. Plán pokročí k účinku teprve tehdy, když se na tomtéž kroku shodne předem stanovený počet z nich. Jeden spadlý nebo napadený server tak nic nerozhodne."
+who = "Pro lidi, kteří nechtějí, aby o nich rozhodoval jeden stroj: správce vlastních serverů, oznamovatele, lidi v oblastech, kde lze jeden server snadno zabavit nebo vypnout."
+valid = "Platí jen potvrzení koordinátora zaregistrovaného v plánu, vázané na otisk plánu, cyklus, účinek, kolo, pozici v deníku a lhůtu. Musí se jich sejít aspoň tolik, kolik plán vyžaduje. Potvrzení k jinému cyklu nebo jinému účinku se nepočítá."
+threats = "Kdo ovládne jeden server, získá jeden hlas, ne rozhodnutí. Servery, které běží u stejného poskytovatele nebo ve stejné zemi, mohou vypadnout najednou, proto je rozlož. Shoda serverů není svědectví lidí: servery se shodnou na tom, co viděly v deníku, ne na tom, jestli jsi v pořádku. Proto ji plán nikdy nebere jako náhradu potvrzení přátel, ani jako povolení."
+permissions = [
+  "Podpisové klíče koordinátorů zaregistrované v plánu.",
+  "Každý koordinátor potřebuje kopii zašifrovaného plánu a deníku, ne obsah, který by se doručoval.",
+]
+configure = [
+  "Vyber koordinátory u různých lidí, poskytovatelů a pokud možno v různých zemích.",
+  "Zaregistruj jejich klíče.",
+  "Stanov, kolik z nich se musí shodnout.",
+  "Vyzkoušej v simulaci, co se stane, když se neshodnou.",
+]
+failure = "Když se koordinátoři nesejdou v potřebném počtu, například protože je část z nich odříznutá, nestane se nic. Po obnovení spojení se zpožděná potvrzení zpracují v pořadí přijetí."
+timing = "Koordinátoři potvrzují až ve chvíli, kdy plán dospěje k účinku, a mají na to lhůtu. Po ní kolo propadne a nic se nestane."
+retention = "Hostitel zapíše potvrzení každého koordinátora, jeho podpis a čas přijetí do neměnného deníku."
+interacts = "Navazuje na pozorovatele okna a na potvrzení přátel: ti rozhodují, co se stalo, servery jen ověřují, že to všechny viděly stejně. Po shodě serverů ještě běží ochranná lhůta."
+demo = "Simulace „žádná shoda serverů“ ukáže, jak se dva ze tří koordinátorů neozvou, práh není splněný a plán nic neudělá, i když přátelé už podepsali."
+not_built = "Skutečné nezávislé servery zatím neexistují. Simulace modeluje koordinátory a jejich potvrzení v jednom procesu."
+inputs = ["podepsaná potvrzení koordinátorů vázaná na krok plánu"]
+outputs = ["práh shody splněn, nebo nesplněn", "záznam v deníku důkazů"]
+pipeline = ["Nezávislí koordinátoři", "Doručení potvrzení", "Ověření podpisu", "Kontrola vazby a prahu", "Pravidlo plánu"]
+story_title = "Dva servery mlčí"
+story = "Marek má plán na třech koordinátorech: doma, u Jany a u kamaráda v jiné zemi. Když Marek dlouho mlčí a přátelé podepíšou, že ho nezastihli, potvrdí to jen jeho domácí server. Druhé dva jsou kvůli výpadku sítě odříznuté. Práh dvou ze tří není splněný a plán nic neudělá. Až se spojení obnoví, zpožděná potvrzení se zpracují v pořadí a teprve potom začne běžet ochranná lhůta."
+
+[[connector.cs.faq]]
+q = "Je shoda serverů totéž co potvrzení přátel?"
+a = "Ne. Přátelé svědčí o tobě. Servery jen potvrzují, že všechny viděly v deníku totéž. Jedno nenahrazuje druhé a ani jedno není povolení."
+
+[[connector.cs.faq]]
+q = "Musím provozovat vlastní servery?"
+a = "Ne nutně. Koordinátora může provozovat přítel nebo služba, které věříš; důležité je, aby byly na sobě nezávislé."
+
+[connector.en]
+name = "Distributed node agreement"
+title = "Independent node agreement: one failed server decides nothing"
+description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
+what = "A plan need not run on one computer. Several independent coordinators, say your server, a friend's server and one in another country, follow the same evidence and each confirms separately what it concluded. The plan moves towards an effect only when an agreed number of them confirm the same step. One failed or compromised server decides nothing."
+who = "People who do not want one machine to decide about them: self-hosters, whistleblowers, people in places where a single server can easily be seized or switched off."
+valid = "Only an acknowledgment from a coordinator registered in the plan, bound to the plan fingerprint, cycle, effect, round, log position and deadline. At least as many must arrive as the plan requires. An acknowledgment for another cycle or another effect does not count."
+threats = "Whoever controls one node gains one vote, not a decision. Nodes with the same provider or in the same country can fail together, so spread them out. Node agreement is not people attesting: the nodes agree on what they saw in the log, not on whether you are fine. That is why the plan never treats it as a substitute for your friends' attestation, nor as authorization."
+permissions = [
+  "The coordinators' signing keys, registered in the plan.",
+  "Each coordinator needs a copy of the encrypted plan and log, not the content to be delivered.",
+]
+configure = [
+  "Pick coordinators with different people, different providers and, if possible, in different countries.",
+  "Register their keys.",
+  "Set how many of them must agree.",
+  "Try in the simulation what happens when they do not agree.",
+]
+failure = "When not enough coordinators come together, for example because some are cut off, nothing happens. Once connectivity returns, delayed acknowledgments are processed in order of receipt."
+timing = "Coordinators acknowledge only once the plan reaches an effect, and they have a deadline. After it, the round lapses and nothing happens."
+retention = "The host writes each coordinator's acknowledgment, its signature and the time of receipt to an append-only log."
+interacts = "It follows the window observer and friend attestation: they decide what happened, the nodes only check that all of them saw it the same way. After the nodes agree, the hold still runs."
+demo = "The no node agreement simulation shows two of three coordinators staying silent, the threshold unmet, and the plan doing nothing even though friends have already signed."
+not_built = "Real independent nodes do not exist yet. The simulation models the coordinators and their acknowledgments in one process."
+inputs = ["signed coordinator acknowledgments bound to a plan step"]
+outputs = ["agreement threshold met, or not met", "an entry in the evidence log"]
+pipeline = ["Independent coordinators", "Acknowledgment delivery", "Signature check", "Binding and threshold check", "The plan's rule"]
+story_title = "Two nodes stay silent"
+story = "Marek runs his plan on three coordinators: at home, at Jana's and at a friend's abroad. When Marek has been silent a long time and his friends sign that they cannot reach him, only his home server acknowledges. The other two are cut off by a network outage. The two-of-three threshold is not met and the plan does nothing. When connectivity returns, the delayed acknowledgments are processed in order, and only then does the hold begin."
+
+[[connector.en.faq]]
+q = "Is node agreement the same as friends attesting?"
+a = "No. Friends attest about you. Nodes only confirm that they all saw the same thing in the log. Neither replaces the other, and neither is authorization."
+
+[[connector.en.faq]]
+q = "Do I have to run my own servers?"
+a = "Not necessarily. A friend or a service you trust can run a coordinator; what matters is that they are independent of each other."

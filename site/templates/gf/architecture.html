@@ -13,7 +13,7 @@
 {%- endif %}
 <section class="mt-8" aria-labelledby="src">
   <h2 id="src" class="mb-2 text-xl font-bold text-heading">{{ trans(key="evidence", lang=lang) }}</h2>
-  <ul class="text-sm">
+  <ul class="text-base sm:text-sm">
     {%- for s in ex.sources %}<li><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ s.url }}">{{ s.path }}</a></li>{% endfor %}
     <li><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ ex.adr.url }}">{{ ex.adr.path }}</a></li>
   </ul>

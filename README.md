@@ -247,7 +247,7 @@ MIT.
 | [docs/](docs/README.md) | Project documentation: architecture decision records and the wiki source. |
 | [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, Rhai policies and scenarios. |
 | [formal/](formal/README.md) | A Lean 4 model of the engine with machine-checked proofs of the safety invariants INV-001 to INV-015, mapped to the Rust tests and scenarios that exercise them. |
-| [registry/](registry/README.md) | The site's registry: audiences, use cases, features, rules, architecture pages and site settings, one TOML file each; cargo xtask gen generates the bilingual pages from it. |
+| [registry/](registry/README.md) | The site's registry: audiences, use cases, features, rules, architecture pages, site settings and the connector atlas; cargo xtask gen generates the bilingual pages from it. |
 | [scripts/](scripts/README.md) | Repository scripts: the README signpost generator, the site build and vendored tools. |
 | [site/](site/README.md) | The Zola site: the README tree rendered as one page per folder, Flowbite 4, Alpine.js and ECharts, built by scripts/site-build.mjs. |
 | [tests/](tests/README.md) | Tests beyond the Rust crates: the Playwright suite of the built site. |
