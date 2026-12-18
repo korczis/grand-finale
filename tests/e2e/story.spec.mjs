@@ -32,7 +32,7 @@ test('the story comes first: who, what happened, how it ended, and a way straigh
   await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('#result').getBoundingClientRect().top))).toBeLessThanOrEqual(96);
   await expect(page.locator('[data-outcome="effected"]')).toContainText('Nikdo. Účinek proběhl');
   await expect(page.locator('[data-received]')).toContainText('bratr');
-  await expect(page.locator('[data-why] a').first()).toHaveAttribute('href', /\/pravidla\//);
+  await expect(page.locator('[data-why] li a').first()).toHaveAttribute('href', /\/pravidla\//);
   await expect(page.locator('[data-neighbours] a[rel=prev]')).toHaveAttribute('href', /\/simulace\//);
   await expect(page.locator('[data-neighbours] a[rel=next]')).toHaveAttribute('href', /\/simulace\//);
 });
@@ -45,7 +45,7 @@ test('every outcome has its own words, a pause says it is a safeguard', async ({
     const sv = await page.locator('[data-outcome]').getAttribute('data-outcome');
     seen.add(sv);
     await expect(page.locator('[data-paused-note]')).toHaveCount(sv === 'paused' ? 1 : 0);
-    const counter = page.locator('[data-counter] a');
+    const counter = page.locator('[data-counter] li a');
     for (const a of await counter.all()) {
       await expect(a.locator('[data-state]')).not.toHaveAttribute('data-state', sv);
     }

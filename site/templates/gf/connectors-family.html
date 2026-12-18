@@ -18,7 +18,7 @@
   {#- Browsing by task: a plain nested list of links that js/gf-atlas.js turns into a tree (roles,
       arrow keys, one tab stop). Own implementation: the Pro set has no tree. -#}
   <nav class="mb-6 rounded-base border border-default bg-neutral-primary p-4" aria-labelledby="tree-h" data-tree x-init="tree($el)">
-    <h2 id="tree-h" class="text-lg font-semibold text-heading">{{ trans(key="c_tree", lang=lang) }}</h2>
+    <h2 id="tree-h" class="text-lg font-semibold text-heading"><a href="{{ base }}{{ trans(key='path_connectors', lang=lang) }}" class="gf-heading-link">{{ trans(key="c_tree", lang=lang) }}</a></h2>
     <p id="tree-hint" class="hidden text-sm text-body-subtle lg:in-[.gf-js]:block">{{ trans(key="c_tree_hint", lang=lang) }}</p>
     <ul class="mt-2 grid items-start gap-x-6 sm:grid-cols-2" data-tree-root>
       {%- for t in ex.tree %}
@@ -101,7 +101,7 @@
   </div>
   <div class="hidden mb-10" :class="{ 'hidden': rows.length < 2 }" data-atlas-compare>
     <div class="mb-3 flex flex-wrap items-center gap-3">
-      <h2 id="cmp" tabindex="-1" class="scroll-mt-24 text-2xl font-bold text-heading">{{ trans(key="c_compare", lang=lang) }}</h2>
+      <h2 id="cmp" tabindex="-1" class="scroll-mt-24 text-2xl font-bold text-heading"><a href="#cmp" class="gf-heading-link">{{ trans(key="c_compare", lang=lang) }}</a></h2>
     </div>
     <div class="overflow-x-auto rounded-base border border-default" tabindex="0" role="region" aria-labelledby="cmp">
       <table class="w-full text-left text-base text-body">
@@ -117,11 +117,11 @@
   </div>
 </div>
 <nav class="mb-10" aria-labelledby="browse" data-browse>
-  <h2 id="browse" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="cf_browse", lang=lang) }}</h2>
+  <h2 id="browse" class="mb-4 text-2xl font-bold text-heading"><a href="#browse" class="gf-heading-link">{{ trans(key="cf_browse", lang=lang) }}</a></h2>
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {%- for f in ex.facets %}
     <section class="rounded-base border border-default bg-neutral-primary p-4" aria-labelledby="browse-{{ f.name }}" data-browse-facet="{{ f.name }}">
-      <h3 id="browse-{{ f.name }}" class="mb-2 text-lg font-semibold text-heading">{% if f.path is defined %}<a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline">{{ f.label }}</a>{% else %}<span class="inline-flex min-h-11 items-center">{{ f.label }}</span>{% endif %}</h3>
+      <h3 id="browse-{{ f.name }}" class="mb-2 text-lg font-semibold text-heading">{% if f.path is defined %}<a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline">{{ f.label }}</a>{% else %}<a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline">{{ f.label }}</a>{% endif %}</h3>
       <ul class="flex flex-wrap gap-2">
         {%- for v in f.values %}
         <li><a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-3 text-base text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium" data-browse-value="{{ v.value }}">{{ v.label }}<span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-base sm:text-sm text-body">{{ v.count }}</span></a></li>

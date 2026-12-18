@@ -1,0 +1,34 @@
+id: I0217
+milestone: M013
+title: "Every heading of the simulation pages leads to its page"
+slug: simulation-headings-lead-to-their-pages
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every h2 and h3 inside <main> of the simulation index, of each simulation and of the two connector family hubs is a link: to the page that tells more where one exists, and to its own anchor only where none does. The link is the heading's only element."
+why: "The owner's /loop message of 2026-12-18 asks for the simulation pages to be consistent, templated, described in .ai and enforced. Measured on production at 26a9529 in Chrome at 1440 px: 3 of 3 headings of /simulace/, 12 of 12 of /simulace/vypadek-kontaktu/ and 3 of 8 of /konektory/detekce/ led nowhere, and the rule of I0189 judges the home page only."
+scope:
+  - "site/templates/gf/simulate.html"
+  - "site/templates/gf/simulation.html"
+  - "site/templates/gf/connectors-family.html"
+  - "site/templates/gf/parts/"
+  - "site/templates/gf/own_keys.html"
+  - "site/templates/base.html"
+  - "site/static/js/gf-graph.js"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/"
+  - ".ai/repo/project/issues/I0217.yaml"
+depends_on: []
+acceptance_criteria:
+  - "The browser test walks every simulation page and both family hubs of the sitemap in cs and en, and refuses a heading of <main> that is not a link; on production at 26a9529 it lists the headings above"
+  - "A heading links to its own anchor only when the test's reasoned list names it; a listed heading that links to a page must leave the list"
+  - "Every target is a page of the build, and an anchor target exists on its page"
+  - "No button of the figure covers a node at 390, 1024, 1280, 1440 and 1920 px on any page with a graph; without the fix the test lists contact-outage and silence-and-uncertainty in both languages at 1280 and 1440 px"
+  - "project.every-heading-and-card-leads-to-its-page has a new version that names these page families"
+validation:
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit and the production walk with GF_LIVE=1"
+created_at: 2026-12-18
+updated_at: 2026-12-18

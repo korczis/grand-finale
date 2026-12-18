@@ -53,12 +53,12 @@ for (const [lang, index, first, simulation, counterpart] of [
     await page.goto(BASE + first);
     await page.locator('section[aria-labelledby=lesson-connectors] a').first().click();
     await expect(page.locator('#related-academy')).toBeVisible();
-    await page.locator('section[aria-labelledby=related-academy] a').first().click();
+    await page.locator('section[aria-labelledby=related-academy] li a').first().click();
     await expect(page).toHaveURL(BASE + first);
     await page.locator('[data-academy-simulation]').first().click();
     await expect(page).toHaveURL(BASE + simulation);
     await expect(page.locator('#related-academy')).toBeVisible();
-    await page.locator('section[aria-labelledby=related-academy] a').first().click();
+    await page.locator('section[aria-labelledby=related-academy] li a').first().click();
     await expect(page).toHaveURL(BASE + first);
     expect(page.consoleErrors).toEqual([]);
   });

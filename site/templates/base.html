@@ -112,7 +112,7 @@
 {%- endif %}
 {% include "gf/parts/guide.html" %}
 {%- if ex.academy_links is defined %}
-{% set ltitle = trans(key="academy_related", lang=lang) %}{% set litems = ex.academy_links %}{% set lid = "related-academy" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="academy_related", lang=lang) %}{% set litems = ex.academy_links %}{% set lid = "related-academy" %}{% set lpath = trans(key="path_academy", lang=lang) %}{% include "gf/parts/links.html" %}
 {%- endif %}
 </main>
 {% endblock layout %}

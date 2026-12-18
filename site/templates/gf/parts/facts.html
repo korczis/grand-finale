@@ -7,7 +7,7 @@
   <dt class="text-body-subtle">{{ trans(key="sim_plan_digest", lang=lang) }}</dt><dd class="break-all font-mono text-body">{{ ex.sim.plan_digest }}</dd>
   <dt class="text-body-subtle">{{ trans(key="sim_now", lang=lang) }}</dt><dd class="font-mono text-body">{{ ex.sim.now }}</dd>
 </dl>
-<h3 class="mt-4 font-semibold text-heading">{{ trans(key="sim_intents", lang=lang) }}</h3>
+<h3 class="mt-4 font-semibold text-heading"><a href="{{ base }}{{ trans(key='path_connectors_release', lang=lang) }}" class="gf-heading-link">{{ trans(key="sim_intents", lang=lang) }}</a></h3>
 <ul class="mt-2 space-y-1 text-sm text-body">
   {%- for i in ex.sim.intents %}<li><span class="font-mono">{{ i.offset }}</span> <code>{{ i.kind }}</code> → {{ i.recipients | join(sep=", ") }} <span class="break-all text-body-subtle">({{ i.effect_id }})</span></li>{% endfor %}
 </ul>

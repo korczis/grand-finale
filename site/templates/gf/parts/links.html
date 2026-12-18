@@ -1,7 +1,8 @@
-{#- A titled list of links, with an optional index for atlas ids and a short note. -#}
+{#- A titled list of links, with an optional index for atlas ids and a short note. `lpath` names the
+    page the title leads to. -#}
 {%- if litems | length > 0 %}
 <section class="mt-10" aria-labelledby="{{ lid }}">
-  <h2 id="{{ lid }}" class="mb-3 text-xl font-bold text-heading">{{ ltitle }}</h2>
+  <h2 id="{{ lid }}" class="mb-3 text-xl font-bold text-heading">{% if lpath is defined and lpath %}<a href="{{ base }}{{ lpath }}" class="gf-heading-link">{{ ltitle }}</a>{% else %}{{ ltitle }}{% endif %}</h2>
   {%- if lnote is defined and lnote %}<p class="mb-3 max-w-3xl text-sm text-body">{{ lnote }}</p>{% endif %}
   {%- set folded = lid == 'scenario-connectors' and litems | length > 8 %}
   {%- if folded %}<details data-folded><summary class="inline-flex min-h-11 cursor-pointer items-center rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft">{{ trans(key="links_show", lang=lang) }} ({{ litems | length }})</summary><div class="mt-3">{% endif %}
