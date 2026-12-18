@@ -30,7 +30,8 @@
     </div>
   </div>
   {%- if ex.story.audience %}
-  <img src="{{ base }}{{ ex.story.audience.image }}" alt="" width="224" height="224" class="hidden aspect-square w-full self-center rounded-base md:block" loading="lazy">
+  <img src="{{ base }}{{ ex.story.audience.image }}" alt="" width="224" height="224" class="hidden aspect-square w-full self-center rounded-base md:block dark:md:hidden" loading="lazy">
+  <img src="{{ base }}{{ ex.story.audience.image | replace(from=".svg", to="-dark.svg") }}" alt="" width="224" height="224" class="hidden aspect-square w-full self-center rounded-base dark:md:block" data-dark-twin loading="lazy">
   {%- endif %}
 </header>
 
