@@ -97,11 +97,11 @@ status = "implemented"
 title = "Bezpečná cesta k účinku"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.use_cases]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."

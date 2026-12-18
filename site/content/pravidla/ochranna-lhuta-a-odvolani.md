@@ -101,7 +101,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Shoda uzlů."
+text = "Shoda serverů."
 
 [[extra.table]]
 key = "conditions"

@@ -8,19 +8,20 @@ weight = 3
 [extra]
 alt = "en/for/journalists/"
 alt_lang = "en"
-at_risk = false
-decision = "Rozhoduje počet kanálů ověřeně zdravých po celé okno (zde aspoň dva ze tří)."
-helps = "Mlčení se počítá jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a nevratný krok se nespustí."
+at_risk = true
+decision = "Rozhoduje, kolik kanálů bylo po celé sedmidenní okno ověřeně zdravých: plán chce aspoň dva ze tří, tady je jen jeden."
+helps = "Samotné ticho nic nedokazuje. Mlčení se počítá jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a nevratný krok se nespustí."
 id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Ilustrace: přeškrtnutý signál, otazník neznámého stavu a symbol pauzy místo eskalace."
 kind = "audience"
 lang = "cs"
+limit = "Grand Finale nechrání tebe ani tvé zdroje: nešifruje komunikaci, neskrývá polohu a nikoho nevaruje v reálném čase."
 og_alt = "Novinář bez signálu: výpadek není mlčení"
 og_image = "social/cs/audience-journalists.png"
 path = "pro-koho/novinari/"
-situation = "Tomáš je na reportáži. Uprostřed týdne přestane fungovat SMS brána a monitor Git kanálu nic nehlásí. Důvěryhodná osoba potřebuje vědět, jestli Tomáš mlčí, nebo jestli se jen nedá ověřit."
-steps = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví místo eskalace."]
+situation = "Tomáš, vymyšlená postava, je na reportáži v místě se slabým signálem. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešná eskalace by pro něj znamenala, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, zatímco on jen nemá signál."
+steps = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví, přátelé se neosloví a nic se nepředá."]
 title_tag = "Novinář bez signálu: výpadek není mlčení · Grand Finale"
 
 [[extra.academy_links]]

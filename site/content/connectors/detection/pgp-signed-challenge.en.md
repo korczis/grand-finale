@@ -37,11 +37,11 @@ path = "en/for/journalists/"
 title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."

@@ -6,7 +6,7 @@ title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 weight = 4
 
 [extra]
-actors = ["Autorka plánu (vymyšlená)", "Přátelé", "Servery A, B, C", "Příjemce: novinář (vymyšlený)"]
+actors = ["Autorka plánu (vymyšlená)", "Přátelé", "Servery A, B, C", "Příjemci: editor a právník (vymyšlení)"]
 alt = "en/use-cases/confidential-bundle-release/"
 alt_lang = "en"
 connectors_detection = []
@@ -18,7 +18,7 @@ og_alt = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 og_image = "social/cs/use-case-confidential-bundle.png"
 outcome = "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."
 path = "scenare/predani-duverneho-balicku/"
-recipients = "Příjemce nic nedostane."
+recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/predani-duverneho-balicku/"
 situation = "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání."
 table = [["Běžný průběh", "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání.", "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."], ["Výjimka", "Odvolání podepsané cizím klíčem", "Odmítnuto, předání pokračuje"], ["Výjimka", "Odvolání po předání", "Zaznamená se jako pozdní, historie se nepřepisuje"]]
@@ -588,11 +588,11 @@ status = "implemented"
 title = "Ochranná lhůta a odvolání"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.rules]]
 description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
@@ -826,7 +826,7 @@ waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -890,7 +890,7 @@ waiting = "Tvoje odvolání: nic se nestane (+10d12h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.steps]]
 at = "2027-01-14T21:00:00Z"

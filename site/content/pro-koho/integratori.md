@@ -16,10 +16,11 @@ image = "gen/audience-nodes.svg"
 image_alt = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
 kind = "audience"
 lang = "cs"
+limit = "Grand Finale za tebe nic neprovozuje: žádná hostovaná služba, žádné zálohy, žádný dohled nad tvými stroji."
 og_alt = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 og_image = "social/cs/audience-self-hosters.png"
 path = "pro-koho/integratori/"
-situation = "Vít spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
+situation = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
@@ -634,7 +635,7 @@ text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
 
 [[extra.related_audiences]]
-description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda uzlů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"
+description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda serverů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -648,11 +649,11 @@ path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."

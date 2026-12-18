@@ -19,7 +19,7 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 path = "en/use-cases/digital-archive-handover/"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
@@ -40,7 +40,7 @@ state_label = "Paused: waiting for a person and a new authorized revision"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.items]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 path = "en/use-cases/confidential-bundle-release/"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"

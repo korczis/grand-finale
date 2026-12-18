@@ -122,7 +122,7 @@ label = "A node acknowledges the same state"
 n = 14
 
 [[extra.node_kinds.steps]]
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 
 [[extra.node_kinds.steps]]
@@ -437,7 +437,7 @@ waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.timeline.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"
@@ -492,7 +492,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 node = "release"
 node_kind = "action"

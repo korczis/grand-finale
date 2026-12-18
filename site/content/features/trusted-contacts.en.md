@@ -81,11 +81,11 @@ status = "implemented"
 title = "A friend attests under their own identity"
 
 [[extra.rules]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.use_cases]]
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."

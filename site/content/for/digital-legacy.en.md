@@ -9,18 +9,19 @@ weight = 1
 alt = "pro-koho/digitalni-pozustalost/"
 alt_lang = "cs"
 at_risk = false
-decision = "The end of the hold decides: until then Jana can stop everything with a signed stand-down or a valid, even late, reply."
-helps = "You decide in advance who gets what and what must hold before anything moves. Any valid confirmation from you closes the cycle, even a late one."
+decision = "The end of the 24-hour hold decides: until then Jana stops everything with a signed stand-down or a valid, even late, reply."
+helps = "You decide in advance who gets what and what must hold before anything moves. Any valid confirmation from you closes the cycle, even a late one, until the hold ends."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then two separate paths: a letter to one recipient, a sealed archive to another."
 kind = "audience"
 lang = "en"
+limit = "Grand Finale is not a will: it transfers no ownership or inheritance rights and replaces neither a notary nor inheritance proceedings."
 og_alt = "A digital legacy you stay in control of"
 og_image = "social/en/audience-digital-legacy.png"
 path = "en/for/digital-legacy/"
-situation = "Jana is sorting family photographs and preparing a personal letter for her daughter. She wants her brother to receive the archive and only her daughter to receive the letter – never by mistake or before her own conditions are met."
-steps = ["Every 14 days a challenge reaches Jana (in the simulation today; later by email, SMS or a Git repository).", "Jana has seven days for a deliberate reply with a code or a signature.", "If she does not answer and the ways to reach her verifiably worked, the plan asks three of her friends.", "Only when the friends agree, the servers agree and a hold passes does her brother receive the archive (simulated for now)."]
+situation = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
+steps = ["Every 14 days a challenge reaches Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
 title_tag = "A digital legacy you stay in control of · Grand Finale"
 
 [[extra.academy_links]]
@@ -458,12 +459,12 @@ text = "The cycle closes and nothing is sent."
 [[extra.consequences]]
 key = "unknown"
 label = "When the state is unknown"
-text = "If the channels cannot be shown to have worked, the plan pauses and waits for a person."
+text = "If the ways to reach Jana cannot be shown to have worked, the state is unknown: the plan pauses and waits for a person."
 
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "Once every condition holds, her brother receives the archive exactly once (simulated for now). The letter for her daughter waits for its own rule."
+text = "Once every condition holds, her brother receives the archive exactly once (simulated for now). This plan hands the letter to nobody: its one effect is the archive. Separate conditions for the letter are only proposed so far."
 
 [[extra.crumbs]]
 label = "Home"
@@ -518,7 +519,7 @@ description = "Shares: The hold and the stand-down · Encrypted bundle handover 
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.related_audiences]]
 description = "Shares: Escalation and grace periods"
@@ -549,7 +550,7 @@ status = "implemented"
 title = "A safe path to an effect"
 
 [extra.use_case]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

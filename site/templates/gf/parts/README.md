@@ -13,7 +13,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 
 | File | What it is |
 |---|---|
-| [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state). |
+| [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
 | [links.html](links.html) | A titled list of links: `ltitle`, `litems`, `lid`. |

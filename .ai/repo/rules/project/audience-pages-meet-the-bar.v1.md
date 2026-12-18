@@ -25,6 +25,14 @@ What is measured, and where:
 
 - **Story.** The registry check refuses a situation under 25 words, a deciding moment under 12
   words, steps outside 3 to 4, and a missing language.
+- **Limit.** Each audience says what Grand Finale does not do for its person (it is not a will,
+  it protects no one in the field, it checks nothing for a friend). The registry check refuses a
+  `limit` that is missing or under 8 words in either language (`limit_problems` in
+  `xtask/src/site.rs`, with unit tests). The page puts it first in "what it does not do for you
+  yet", above the limits derived from its features, so nothing is said twice (I0150).
+- **Hub.** The hub opens with an intro, shows the simulation-only notice above the fold, and
+  labels each card with the persona, the made-up character's name and one "this is you if" line,
+  all registry data.
 - **Links.** The similar situations are derived, not typed. They are the audiences sharing the
   most use cases, rules and features, each shown with what it shares. The registry check refuses
   an audience that shares nothing with any other, because its page would be a dead end. The page
@@ -32,8 +40,9 @@ What is measured, and where:
 - **QA.** `tests/e2e/audiences.spec.mjs` walks every audience page the sitemap lists, in both
   languages. It checks the story's sections and the three consequences, that the call to action
   opens a listed simulation, that each similar situation carries its reason, the rules and
-  features, that every internal link is listed in the sitemap, the language twin, the hub's link
-  to every audience, and that a phone at 390 px never scrolls sideways.
+  features, the person's own limit at the top of "what it does not do", that every internal link
+  is listed in the sitemap, the language twin, the hub's link to every audience, its intro,
+  notice and card labels, and that a phone at 390 px never scrolls sideways.
 
 # Source
 

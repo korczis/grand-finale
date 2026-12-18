@@ -9,17 +9,18 @@ weight = 2
 alt = "en/for/family-and-friends/"
 alt_lang = "en"
 at_risk = false
-decision = "Rozhoduje platné, podepsané potvrzení přítele v okně přátel. Potvrzení pro jiný plán, jiný cyklus nebo od neregistrované osoby se odmítne."
+decision = "Rozhoduje platné potvrzení přítele, podepsané jeho klíčem v okně přátel. Potvrzení pro jiný plán, jiný cyklus nebo od neregistrované osoby se odmítne."
 helps = "Přátelé nemusí hádat. Každý potvrzuje pod svou registrovanou identitou a se svým důvodem, a jediné potvrzené setkání cyklus uzavře."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Ilustrace: telefon s otazníkem a přítelkyně, která podepsaným potvrzením odpovídá, že tě zastihla."
 kind = "audience"
 lang = "cs"
+limit = "Tvůj podpis nepotvrzuje, že je Jana v pořádku, jen to, zda jsi ji zastihla. Za tebe to Grand Finale neověří."
 og_alt = "Co uvidí přítel, když ho požádáš o potvrzení"
 og_image = "social/cs/audience-family-friends.png"
 path = "pro-koho/rodina-a-pratele/"
-situation = "Ana dostane žádost: potvrď do tří dnů, jestli jsi Janu zastihla. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
+situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 steps = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
 title_tag = "Co uvidí přítel, když ho požádáš o potvrzení · Grand Finale"
 
@@ -505,11 +506,11 @@ status = "implemented"
 title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň k různých přátel s různými klíči potvrdí, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [extra.use_case]
 description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."

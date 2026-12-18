@@ -9,18 +9,19 @@ weight = 1
 alt = "en/for/digital-legacy/"
 alt_lang = "en"
 at_risk = false
-decision = "Rozhoduje konec ochranné lhůty: do té chvíle může Jana vše zastavit podepsaným odvoláním nebo platnou, byť pozdní odpovědí."
-helps = "Rozhodneš dopředu, kdo co dostane a co musí platit, než se cokoli pohne. Jakékoli tvé platné potvrzení cyklus uzavře, i když přijde pozdě."
+decision = "Rozhoduje konec 24hodinové ochranné lhůty: do té chvíle Jana vše zastaví podepsaným odvoláním nebo platnou, byť pozdní odpovědí."
+helps = "Rozhodneš dopředu, kdo co dostane a co musí platit, než se cokoli pohne. Jakékoli tvé platné potvrzení cyklus uzavře, i pozdní, dokud neskončí ochranná lhůta."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak dvě oddělené cesty: dopis k jednomu příjemci, zapečetěný archiv k druhému."
 kind = "audience"
 lang = "cs"
+limit = "Grand Finale není závěť: nepřevádí vlastnictví ani dědická práva a nenahradí notáře ani dědické řízení."
 og_alt = "Digitální pozůstalost, kterou máš pod kontrolou"
 og_image = "social/cs/audience-digital-legacy.png"
 path = "pro-koho/digitalni-pozustalost/"
-situation = "Jana třídí rodinné fotografie a připravuje osobní dopis pro dceru. Chce, aby se archiv dostal k bratrovi a dopis jen k dceři – ale nikdy omylem nebo bez splnění jejích podmínek."
-steps = ["Každých 14 dní Janě přijde výzva (dnes jen v simulaci; později e-mailem, SMS nebo do Git repozitáře).", "Jana má sedm dní na vědomou odpověď kódem nebo podpisem.", "Když neodpoví a cesty k ní prokazatelně fungovaly, plán se zeptá tří jejích přátel.", "Až když se přátelé shodnou, servery se shodnou a uplyne ochranná lhůta, dostane archiv bratr (zatím jen v simulaci)."]
+situation = "Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."
+steps = ["Každých 14 dní Janě přijde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Jana sedm dní neodpoví, ačkoli všechny tři cesty k ní prokazatelně fungovaly.", "Plán se zeptá tří jejích přátel; dva ze tří potvrdí, že ji nezastihli.", "Shodnou se dva ze tří serverů, uplyne 24hodinová ochranná lhůta a archiv dostane bratr (zatím jen v simulaci)."]
 title_tag = "Digitální pozůstalost, kterou máš pod kontrolou · Grand Finale"
 
 [[extra.academy_links]]
@@ -458,12 +459,12 @@ text = "Cyklus se uzavře a nic se neodešle."
 [[extra.consequences]]
 key = "unknown"
 label = "Při neznámém stavu"
-text = "Když nejde ověřit, že cesty k Janě fungovaly, plán se zastaví a čeká na člověka."
+text = "Když nejde ověřit, že cesty k Janě fungovaly, stav je neznámý: plán se pozastaví a čeká na člověka."
 
 [[extra.consequences]]
 key = "effect"
 label = "Když jsou splněné podmínky účinku"
-text = "Když platí všechny podmínky, dostane archiv bratr, a to právě jednou (zatím v simulaci). Dopis pro dceru čeká na své vlastní pravidlo."
+text = "Když platí všechny podmínky, dostane archiv bratr, a to právě jednou (zatím v simulaci). Dopis tento plán nepředá nikomu: jeho jediný účinek je archiv. Samostatné podmínky pro dopis jsou zatím jen navržené."
 
 [[extra.crumbs]]
 label = "Domů"
