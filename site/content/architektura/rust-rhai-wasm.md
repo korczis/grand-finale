@@ -22,9 +22,9 @@ status_label = "implementováno v simulovaném jádře"
 title_tag = "Rust, Rhai a WASM: kde co běží a proč · Grand Finale"
 
 [extra.adr]
-id = "0001"
-path = "docs/adr/0001-rhai-policies-no-native-libraries.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0001-rhai-policies-no-native-libraries.md"
+id = "0005"
+path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -50,4 +50,4 @@ Hodnotitel `evaluate(plán, log, teď)` je čistá funkce: žádné hodiny, náh
 
 Rhai (`=1.27.0`, funkce `no_time`, `no_float`, `only_i64`) nemá registrovanou žádnou hostitelskou funkci, nemá `eval` ani importy a má limity operací, hloubky a velikostí. Každá chyba je neurčitý výsledek.
 
-Nativní dynamické knihovny se nenačítají (ADR 0001): rozšíření jsou Rhai moduly připnuté otiskem plánu, později verzované WASM nebo podprocesové rozhraní.
+Nativní dynamické knihovny se nenačítají (ADR 0005): rozšíření jsou Rhai moduly připnuté otiskem plánu, později verzované WASM nebo podprocesové rozhraní.

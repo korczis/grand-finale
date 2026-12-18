@@ -33,8 +33,8 @@ title = "Co mohou potvrdit lidé, kterým věříš"
 
 [extra.adr]
 id = "0004"
-path = "docs/adr/0004-unknown-state-and-coordination.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md"
+path = ".ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
 
 [[extra.applied]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
@@ -179,7 +179,7 @@ text = "`agreed` pokračuje do ochranné lhůty; jinak další kolo nebo pauza."
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Produkční protokol shody, čas a úložiště svědků jsou návrh (ADR 0004)."
+text = "Produkční protokol shody, čas a úložiště svědků jsou návrh (ADR 0008)."
 
 [[extra.tests]]
 path = "fixtures/scenarios/partition-recovery.scenario.json"

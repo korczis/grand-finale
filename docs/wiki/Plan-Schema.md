@@ -16,7 +16,7 @@ the WASM build and the site all read this one model. Every type refuses unknown 
 |---|---|
 | Parsing, validation, S1, digest, authorization check | implemented |
 | Channels, documents and effects | simulated (`carrier` must be `simulated`, documents must be synthetic) |
-| Reauthorization rules for riskier changes (cooling-off, second channel, notice) | proposed (ADR 0002) |
+| Reauthorization rules for riskier changes (cooling-off, second channel, notice) | proposed (ADR 0006) |
 
 ## Top level
 
@@ -161,5 +161,5 @@ keys from the test keys, derives the `journalist-cautious` variant and signs bot
 ## Related
 
 [[Glossary]] · [[Cycle Evaluation]] · [[Rhai Policy Sandbox]] ·
-[ADR 0002](https://github.com/korczis/grand-finale/blob/main/docs/adr/0002-plan-model-and-authorization.md) ·
+[ADR 0006](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md) ·
 [Only an authorized plan revision runs](https://korczis.github.io/grand-finale/en/rules/authorized-revision/)

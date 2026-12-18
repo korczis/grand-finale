@@ -1,9 +1,17 @@
 ---
-title: "ADR 0001: Rhai for changeable policy, no native dynamic libraries"
-description: "Changeable decisions run as sandboxed Rhai pinned by the plan digest; native dynamic libraries are never loaded."
+schema: adr/v1
+id: adr-0005
+kind: adr
+title: "Rhai for changeable policy, no native dynamic libraries"
+status: accepted
+date: 2026-12-17
+tags:
+  - engine
+provenance:
+  origin: authored
 ---
 
-# ADR 0001: Rhai for changeable policy, no native dynamic libraries
+# 5. Rhai for changeable policy, no native dynamic libraries
 
 - **Status:** accepted
 - **Date:** 2026-12-17

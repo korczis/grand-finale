@@ -69,10 +69,10 @@ its change is on `main`, served on production and checked in a real browser ther
 ## Designed, not yet on the plan
 
 These are named in decision records as future work and have no issue yet: reauthorization rules
-for riskier plan changes (ADR 0002), the network agreement protocol, distributed time, witness
-storage, and key custody and rotation (ADR 0004), threshold custody of release material
-(ADR 0005), a versioned extension boundary for adapters (ADR 0001), modules as folders
-(`.ai` ADR 0001), a generated JSON Schema for the plan, and real carriers (each inert adapter
+for riskier plan changes (ADR 0006), the network agreement protocol, distributed time, witness
+storage, and key custody and rotation (ADR 0008), threshold custody of release material
+(ADR 0009), a versioned extension boundary for adapters (ADR 0005), modules as folders
+(ADR 0001), a generated JSON Schema for the plan, and real carriers (each inert adapter
 names what it lacks; see [[Adapter Authoring]]).
 
 ## Related

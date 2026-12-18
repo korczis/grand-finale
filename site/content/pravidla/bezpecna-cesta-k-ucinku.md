@@ -33,8 +33,8 @@ title = "Urči příjemce, hranice a možnost odvolání"
 
 [extra.adr]
 id = "0002"
-path = "docs/adr/0002-plan-model-and-authorization.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0002-plan-model-and-authorization.md"
+path = ".ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
 
 [[extra.applied]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."

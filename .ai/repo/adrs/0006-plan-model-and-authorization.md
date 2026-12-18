@@ -1,9 +1,17 @@
 ---
-title: "ADR 0002: One plan model, canonical digest and authorized revisions"
-description: "A typed acyclic plan per cycle, GF-CJ1 canonical JSON, a digest without layout, static S1 and runtime R1."
+schema: adr/v1
+id: adr-0006
+kind: adr
+title: "One plan model, canonical digest and authorized revisions"
+status: accepted
+date: 2026-12-17
+tags:
+  - engine
+provenance:
+  origin: authored
 ---
 
-# ADR 0002: One plan model, canonical digest and authorized revisions
+# 6. One plan model, canonical digest and authorized revisions
 
 - **Status:** accepted
 - **Date:** 2026-12-17

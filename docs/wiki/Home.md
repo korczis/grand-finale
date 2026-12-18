@@ -63,7 +63,7 @@ proposed, illustrated, simulated, implemented, operationally verified.
 | Engine in WASM, browser editor | implemented | PR #2 |
 | Real carriers (e-mail, SMS, Git, social, chain) | proposed | registered inert |
 | Network protocol between independent nodes | proposed | [[Coordination and Distribution]] |
-| Threshold custody of release material | proposed | ADR 0005 |
+| Threshold custody of release material | proposed | ADR 0009 |
 
 Nothing is operationally verified.
 

@@ -1,0 +1,27 @@
+id: I0048
+milestone: M008
+title: "A derived status badge on every claim and one evidence dashboard"
+slug: claim-badges
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every capability claim on every page carries its project.honest-status label, derived where the engine can derive it, and the evidence dashboard lists every claim with links to code, test or Lean theorem."
+why: "The owner's order of 2026-12-18 (presentation-doctrine knowledge record), split into one deliverable per issue as the owner chose the same day."
+scope:
+  - "registry/"
+  - "xtask/"
+  - "site/"
+  - "tests/e2e/"
+depends_on:
+  - "I0042"
+acceptance_criteria:
+  - "The set of claims on pages is a subset of the dashboard rows"
+  - "Implemented links code, tested links a test, proven links a Lean theorem"
+  - "A typed status above the derived one is refused"
+validation:
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

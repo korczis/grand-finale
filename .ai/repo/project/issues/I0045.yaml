@@ -1,0 +1,25 @@
+id: I0045
+milestone: M008
+title: "Add the missing audiences: incapacity, founders and maintainers, IT/ops, lawyers and notaries, crypto holders"
+slug: missing-audiences
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The five segments the research ranks and the site lacks get their audience pages, stories, use cases and default views, in Czech and English."
+why: "The owner's order of 2026-12-18 (presentation-doctrine knowledge record), split into one deliverable per issue as the owner chose the same day."
+scope:
+  - "registry/"
+  - "site/"
+  - "tests/e2e/"
+depends_on:
+  - "I0044"
+acceptance_criteria:
+  - "Each new audience has cs and en pages, a synthetic story and at least one simulated scenario"
+  - "Incapacity is never presented as death"
+  - "Crypto copy never suggests Grand Finale holds keys"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

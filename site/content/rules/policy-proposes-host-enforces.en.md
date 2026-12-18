@@ -27,8 +27,8 @@ title = "Rehearse your plan before you trust it"
 
 [extra.adr]
 id = "0001"
-path = "docs/adr/0001-rhai-policies-no-native-libraries.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0001-rhai-policies-no-native-libraries.md"
+path = ".ai/repo/adrs/0001-a-module-is-a-folder-markdown-lean-rhai-wiring-front-end-and.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0001-a-module-is-a-folder-markdown-lean-rhai-wiring-front-end-and.md"
 
 [[extra.applied]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."

@@ -33,8 +33,8 @@ title = "What the people you trust can confirm"
 
 [extra.adr]
 id = "0004"
-path = "docs/adr/0004-unknown-state-and-coordination.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md"
+path = ".ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
 
 [[extra.applied]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
@@ -179,7 +179,7 @@ text = "`agreed` continues into the hold; otherwise another round or a pause."
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "The production agreement protocol, time and witness storage are a design (ADR 0004)."
+text = "The production agreement protocol, time and witness storage are a design (ADR 0008)."
 
 [[extra.tests]]
 path = "fixtures/scenarios/partition-recovery.scenario.json"

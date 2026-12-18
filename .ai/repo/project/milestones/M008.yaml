@@ -1,0 +1,26 @@
+id: M008
+title: "The presentation doctrine: audience first, switchable views, derived formats, enforced"
+slug: m008
+order: 80
+priority: p0
+problem: "The owner ordered on 2026-12-18 (verbatim in .ai/repo/knowledge/curated/presentation-doctrine.md): more rules, switchable views, derived formats, illustrativeness and beauty, researched by audience, remembered and enforced. The live site has one view per scenario, no derived formats and no audience-default view."
+outcome: "Every scenario renders its views and formats from one source, every page declares its audience and view, every claim carries a derived status badge, and each doctrine line is a gf.* check refusing the publish outside a shrink-only baseline."
+scope:
+  - "registry/"
+  - "site/"
+  - "xtask/"
+  - "scripts/"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/"
+  - ".github/workflows/"
+acceptance_criteria:
+  - "Each of the twelve doctrine lines maps to a gf.* check that runs before deploy and against production"
+  - "Every scenario page offers its views by ?view= and its formats, all from one source"
+  - "The landing routes each audience to its default view"
+validation:
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+depends_on: []
+created_at: 2026-12-18
+updated_at: 2026-12-18

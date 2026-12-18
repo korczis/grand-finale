@@ -7,7 +7,7 @@ document's id and its recipients to a local outbox, and nothing leaves the proce
 
 > **Landing note.** Written from `crates/gf-engine/src/eval.rs` and
 > `crates/gf-engine/src/adapters.rs` (PR #1, `feat/engine-simulator`). Threshold custody is
-> [ADR 0005](https://github.com/korczis/grand-finale/blob/main/docs/adr/0005-threshold-custody.md),
+> [ADR 0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md),
 > status proposed, landing with PR #2.
 > The reader's version: [Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) in Mechanisms and principles.
 
@@ -89,13 +89,13 @@ A pause (declared, implicit on `unknown`, a failed coordination or an unauthoriz
 stops the plan. It resumes only through a new revision that the principal authorizes, with
 `revision` incremented and `parent_digest` naming the digest it replaces. Riskier changes (a
 shorter window, a lower threshold, an added action or friend, a changed script) are to require a
-cooling-off period, a second channel and notice; that is proposed in ADR 0002. Today any content
+cooling-off period, a second channel and notice; that is proposed in ADR 0006. Today any content
 change invalidates the signature until the principal signs again.
 
 ## Threshold custody (proposed)
 
 A logical quorum inside software does not bind an operator who holds plaintext and a credential
-that can publish it. ADR 0005 proposes per-recipient encryption on the principal's device, a
+that can publish it. ADR 0009 proposes per-recipient encryption on the principal's device, a
 content key split k-of-n among friends or independent nodes and released only on a signature
 over `(plan_digest, cycle, action_id, effect_id)`, and no operator holding a publishing
 credential. Coercion of k share holders could still release early, and recovery when shares are
