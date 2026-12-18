@@ -8,9 +8,10 @@ title = "Podepsaná událost, která spustí cizí systém nebo workflow"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/external-workflow-webhook/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=external-workflow-webhook,public-document,static-website,authorized-workflow"
 family = "release"
-graph = "gen/connector-external-workflow-webhook-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Autorizace efektu → Podepsaná událost příjemci → Záznam výsledku"
+graph_src = "gen/graph/connector-external-workflow-webhook.cs.json"
 group = "publication"
 group_label = "Zveřejnění"
 id = "external-workflow-webhook"
@@ -237,9 +238,13 @@ path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[extra.task]
+path = "konektory/predani/#predat-spravu-nebo-spustit-postup"
+title = "Předat správu nebo spustit postup"
 
 [extra.text]
 configure = ["Domluv se s provozovatelem přijímajícího systému, co událost spustí a kdo to schválí.", "Dej mu veřejný klíč plánu a ověř, že podpis a jednorázové číslo opravdu kontroluje.", "Ujisti se, že událost nenese nic víc než otisk plánu, cyklus, efekt a jednorázové číslo.", "Rozhodni, co se má stát, když příjemce neodpoví nebo událost odmítne.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic neodešle."]
@@ -293,4 +298,46 @@ id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "no-node-agreement"
+label = "Kolo bez shody"
+n = 17
+offset = "+12d"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+step = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
+title = "Nedosažená shoda serverů vede na pauzu"
+watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
 +++

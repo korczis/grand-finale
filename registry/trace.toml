@@ -158,7 +158,7 @@ en = "No node agreement: pause"
 [[label]]
 id = "cancel.stand_down"
 cs = "Tvoje odvolání: nic se nestane"
-en = "The principal stands down: nothing happens"
+en = "You stand down: nothing happens"
 
 [[label]]
 id = "cancel.after_effect"

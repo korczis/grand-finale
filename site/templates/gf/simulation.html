@@ -1,5 +1,5 @@
 {#- One simulation as a story (knowledge simulation-design-brief-2026-12-18): who, what happened
-    and how it ended first; the plan graph plays the engine's steps with a narration; the proof
+    and how it ended first; the run's own flowchart plays the engine's steps with a narration; the proof
     (digest, command line, input) last. Every fact comes from the engine's trace computed when the
     site was built; with JavaScript the same fixture runs in the browser's WASM build and the two
     digests are compared. The step is kept in the URL (?step=N#sN) and survives the language
@@ -11,7 +11,7 @@
 {#- The words of the ending: a run that only warned people says so, never "handed over". #}
 {%- set sw = ex.sim.worded %}
 {%- set total = ex.steps | length %}
-<div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }}, {{ ex.player.edges | json_encode() }}, {{ ex.player.path | json_encode() }})" @keydown.window="key($event)" data-story>
+<div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }}, {{ ex.player.edges | json_encode() }})" @keydown.window="key($event)" data-story>
 
 <p class="mb-4"><span class="inline-flex items-center gap-2 rounded-base bg-neutral-secondary-medium px-3 py-1 text-sm font-medium text-heading" data-ribbon><span aria-hidden="true">◇</span>{{ trans(key="story_ribbon", lang=lang) }}</span></p>
 
@@ -38,6 +38,7 @@
   {%- endif %}
 </header>
 
+<p hidden class="mt-4 rounded-base border border-warning-subtle bg-warning-soft p-4 text-base text-fg-warning" role="status" data-step-missing>{{ trans(key="step_missing", lang=lang) }}</p>
 <noscript><p class="mt-4 rounded-base border border-default bg-neutral-primary p-4 text-base text-body">{{ trans(key="sim_noscript", lang=lang) }}</p></noscript>
 
 <section id="player" class="mt-10" aria-labelledby="player-h" x-ref="player">

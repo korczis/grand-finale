@@ -146,7 +146,8 @@ impl Told<'_> {
 
 /// The steps a printed timeline needs: what a rule proposed is left out, equal neighbours are
 /// counted once, and a pause for lack of agreement stands where the rounds end. The engine names
-/// that pause at the action's start, before the rounds it speaks of (I0187).
+/// that pause at the action's start, before the rounds it speaks of (I0187); `runs::settle` puts it
+/// right for every page, and a trace read without it still prints in order.
 fn moments(steps: &[Value]) -> Vec<Value> {
     let pause = |s: &&Value| s["engine_rule"] == "coordination.pause";
     let last = steps.last().map_or(Value::Null, |s| s["offset"].clone());

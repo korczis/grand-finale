@@ -42,10 +42,10 @@ config = """
 """
 config_pointer = "/nodes/6"
 graph = "gen/plan-release.svg"
-graph_alt = "Graph of the reference plan: Separate conditions per effect"
-graph_focus = "release"
-graph_src = "gen/graph/journalist.en.json"
-graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
+graph_alt = "How it works: Separate conditions per effect"
+graph_focus = "quiet"
+graph_src = "gen/graph/feature-separate-effect-conditions.en.json"
+graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-partition-recovery.en.json"]
 id = "separate-effect-conditions"
 kind = "feature"
 lang = "en"
@@ -101,7 +101,7 @@ title = "Travelling solo: a stand-down sent ahead is not enough"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -112,7 +112,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -121,9 +121,9 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
@@ -168,7 +168,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -180,18 +180,18 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -221,7 +221,7 @@ title = "A confidential bundle and a stand-down in the hold"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-partition-recovery.en.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.en.json"
@@ -232,7 +232,7 @@ title = "The network splits and heals"
 at = "2027-01-16T10:00:00Z"
 cycle = 0
 detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.4:release.5"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -241,9 +241,9 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 20
-node = "release"
+node = "release.5"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+12d1h"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
@@ -346,7 +346,7 @@ href = "en/features/separate-effect-conditions/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 4
+count = 5
 href = "en/features/separate-effect-conditions/#use-cases"
 surface = "situations"
 
@@ -399,6 +399,10 @@ id = "handover"
 path = "en/topics/safe-handover/"
 title = "Safe handover"
 
+[extra.task]
+path = "en/features/#choose-what-happens"
+title = "Choose what happens"
+
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
@@ -426,6 +430,13 @@ sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.use_cases]]
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
+id = "cautious-policy"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.use_cases]]
 description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
@@ -438,5 +449,75 @@ id = "planned-absence"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "confidential-bundle"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=15#s15"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "maintainer-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+13d1h"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+step = "en/simulate/project-handover-to-successor/?step=16#s16"
+title = "Handing a project to a named successor"
+watch = "The simulated handover of the runbook to the named successor; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "planned-absence"
+label = "The plan's nodes agree; the hold runs"
+n = 20
+offset = "+24d1h"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+step = "en/simulate/planned-absence/?step=20#s20"
+title = "A planned absence: a stand-down ahead is not enough"
+watch = "The plan's nodes agree; the hold runs"
 +++
 An `action` node carries the [effect](/grand-finale/en/glossary/#action), its own node-agreement threshold, rounds and [hold](/grand-finale/en/glossary/#hold). A [cycle's](/grand-finale/en/glossary/#cycle) graph ends in one action today; fanning out into several effects with different conditions is on the roadmap.

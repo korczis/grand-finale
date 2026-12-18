@@ -8,9 +8,10 @@ title = "Alerting your team when a member stops checking in"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/upozorneni-tymu/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=team-escalation,operational-handover,emergency-escalation,team-notification"
 family = "release"
-graph = "gen/connector-team-escalation-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Team alerted → Outcome record"
+graph_src = "gen/graph/connector-team-escalation.en.json"
 group = "continuity"
 group_label = "Continuity and operations"
 id = "team-escalation"
@@ -199,7 +200,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -269,11 +270,6 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
@@ -282,6 +278,15 @@ title = "Your rules and their limits"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[extra.task]
+path = "en/connectors/release/#alert-a-person-or-a-team"
+title = "Alert a person or a team"
 
 [extra.text]
 configure = ["Write a short message: what is known, what is not, who the contact person is and what to do.", "Choose who in the team receives it, and verify their contacts.", "Set the rule so the message goes before any handover.", "In the simulation, see that nothing goes without the coordinators' agreement."]
@@ -335,4 +340,46 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "friend-confirmation"
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+step = "en/simulate/friend-confirmation/?step=8#s8"
+title = "A friend's confirmation closes the cycle"
+watch = "A friend confirms, under their own identity, that they reached you, and the cycle ends."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "no-node-agreement"
+label = "The round fails"
+n = 17
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=17#s17"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
 +++

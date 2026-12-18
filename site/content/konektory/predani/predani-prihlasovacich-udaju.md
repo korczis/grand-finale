@@ -8,9 +8,10 @@ title = "Předání hesla a přihlášení důvěryhodné osobě"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/credential-handover/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=credential-handover,password-manager-emergency-access,recovery-codes,recovery-package"
 family = "release"
-graph = "gen/connector-credential-handover-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Povolení efektu → Doručení šifrovaného balíčku → Záznam výsledku"
+graph_src = "gen/graph/connector-credential-handover.cs.json"
 group = "secrets"
 group_label = "Klíče a přístupy"
 id = "credential-handover"
@@ -291,6 +292,10 @@ id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
 
+[extra.task]
+path = "konektory/predani/#predat-pristup-nebo-obnovu"
+title = "Předat přístup nebo obnovu"
+
 [extra.text]
 configure = ["Nejdřív zjisti, jestli služba nemá nouzový přístup nebo delegaci; pokud ano, použij je.", "Pro zbylé účty sepiš na svém zařízení přihlašovací údaje a krátký návod.", "Zašifruj je pro jmenovaného příjemce a do plánu ulož jen výsledný balíček.", "Domluv se s příjemcem, že po převzetí heslo změní, a v simulaci si vyzkoušej odvolání během ochranné lhůty."]
 demo = "Simulace důvěrného balíčku ukáže, jak tvé podepsané odvolání během ochranné lhůty předání zruší. Žádné skutečné heslo v ní není: dokument je syntetický."
@@ -348,4 +353,46 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++

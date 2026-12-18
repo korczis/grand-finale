@@ -208,6 +208,8 @@
   "story_received_h": "Who would receive what",
   "story_record": "The full record of steps",
   "story_ribbon": "Simulation · nothing is sent",
+  "story_run_graph": "The course of this simulation",
+  "story_run_note": "The graph shows only what happened in this simulation. The plan it runs is on the page How it works.",
   "story_scrub": "Position in the simulation's time",
   "story_skip": "Straight to the outcome",
   "story_speed": "Playback speed",

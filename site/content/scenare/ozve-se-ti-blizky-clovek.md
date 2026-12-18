@@ -73,31 +73,9 @@ status = "implemented"
 title = "Simulátor s virtuálním časem"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "window:elapsed", "window:elapsed", "friends:contact"]
-nodes = ["schedule", "challenge", "window", "friends", "friends", "friends", "confirmed"]
+edges = ["", "", "challenge:window", "window:friends", "step-5:friends.2", "friends:friends.2", "friends.2:confirmed"]
+nodes = ["challenge", "challenge", "window", "friends", "step-5", "friends.2", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+8d", "+8d", "+8d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "contact"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
@@ -197,7 +175,7 @@ scenario = "trusted-person-reaches"
 [extra.sim]
 cycles = 1
 data = "sim/trusted-person-reaches.json"
-graph = "gen/graph/away-for-a-while.cs.json"
+graph = "gen/graph/run-trusted-person-reaches.cs.json"
 now = "2027-06-20T09:00:00Z"
 plan = "away-for-a-while"
 plan_digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"

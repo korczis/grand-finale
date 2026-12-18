@@ -25,6 +25,10 @@ mod exceptions;
 mod glossary;
 #[path = "lessons.rs"]
 mod lessons;
+#[path = "nav.rs"]
+mod nav;
+#[path = "runs.rs"]
+mod runs;
 #[path = "stories.rs"]
 mod stories;
 #[path = "templates.rs"]
@@ -418,7 +422,7 @@ struct Arch {
     edge: Vec<ArchEdge>,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct ArchNode {
     id: String,
@@ -431,7 +435,7 @@ struct ArchNode {
     en: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct ArchEdge {
     from: String,
@@ -451,62 +455,77 @@ impl Arch {
         gh: impl Fn(&str) -> String,
         label: impl Fn(&str) -> String,
     ) -> Value {
-        let pick = |cs: &str, en: &str| if lang == "en" { en } else { cs }.to_string();
-        let end = |id: &str| {
-            self.node
-                .iter()
-                .find(|n| n.id == id)
-                .map(|n| pick(&n.cs, &n.en))
-                .unwrap_or_default()
-        };
-        let nodes: Vec<Value> = self
-            .node
-            .iter()
-            .map(|n| {
-                let mut outcomes: Vec<String> = Vec::new();
-                for e in self.edge.iter().filter(|e| e.from == n.id) {
-                    let words = pick(&e.cs, &e.en);
-                    if !outcomes.contains(&words) {
-                        outcomes.push(words);
-                    }
-                }
-                let text = pick(&n.cs, &n.en);
-                json!({
-                    "id": n.id,
-                    "kind": n.kind,
-                    "kind_name": ui(&format!("archkind_{}", n.kind)),
-                    "kind_text": ui(&format!("archtext_{}", n.kind)),
-                    "label": text,
-                    "sub": text,
-                    "status": n.status,
-                    "status_label": label(&n.status),
-                    "terminal": outcomes.is_empty(),
-                    "outcomes": outcomes,
-                    "unwired": [],
-                    "source": n.source,
-                    "source_url": if n.source.is_empty() { String::new() } else { gh(&n.source) },
-                })
-            })
-            .collect();
-        let edges: Vec<Value> = self
-            .edge
-            .iter()
-            .map(|e| {
-                json!({
-                    "id": format!("{}->{}", e.from, e.to), "from": e.from, "to": e.to,
-                    "outcome": pick(&e.cs, &e.en),
-                    "from_label": end(&e.from), "to_label": end(&e.to),
-                })
-            })
-            .collect();
-        json!({
-            "schema": "grand-finale.graph/v1",
-            "plan": format!("arch-{}", self.id),
-            "lang": lang,
-            "nodes": nodes,
-            "edges": edges,
-        })
+        let plan = format!("arch-{}", self.id);
+        topology(&plan, &self.node, &self.edge, lang, ui, gh, label)
     }
+}
+
+/// Parts and edges as the graph component reads them (grand-finale.graph/v1): an architecture
+/// page's topology and the diagrams of features and rules. Edges with the same words leave one
+/// port of their part.
+fn topology(
+    plan: &str,
+    nodes: &[ArchNode],
+    edges: &[ArchEdge],
+    lang: &str,
+    ui: impl Fn(&str) -> String,
+    gh: impl Fn(&str) -> String,
+    label: impl Fn(&str) -> String,
+) -> Value {
+    let pick = |cs: &str, en: &str| if lang == "en" { en } else { cs }.to_string();
+    let end = |id: &str| {
+        nodes
+            .iter()
+            .find(|n| n.id == id)
+            .map(|n| pick(&n.cs, &n.en))
+            .unwrap_or_default()
+    };
+    let drawn: Vec<Value> = nodes
+        .iter()
+        .map(|n| {
+            let mut outcomes: Vec<String> = Vec::new();
+            for e in edges.iter().filter(|e| e.from == n.id) {
+                let words = pick(&e.cs, &e.en);
+                if !outcomes.contains(&words) {
+                    outcomes.push(words);
+                }
+            }
+            let text = pick(&n.cs, &n.en);
+            let [name, about] = nav::kind_keys(&n.kind);
+            json!({
+                "id": n.id,
+                "kind": nav::accent(&n.kind),
+                "kind_name": ui(&name),
+                "kind_text": ui(&about),
+                "label": text,
+                "sub": text,
+                "status": n.status,
+                "status_label": label(&n.status),
+                "terminal": outcomes.is_empty(),
+                "outcomes": outcomes,
+                "unwired": [],
+                "source": n.source,
+                "source_url": if n.source.is_empty() { String::new() } else { gh(&n.source) },
+            })
+        })
+        .collect();
+    let wires: Vec<Value> = edges
+        .iter()
+        .map(|e| {
+            json!({
+                "id": format!("{}->{}", e.from, e.to), "from": e.from, "to": e.to,
+                "outcome": pick(&e.cs, &e.en),
+                "from_label": end(&e.from), "to_label": end(&e.to),
+            })
+        })
+        .collect();
+    json!({
+        "schema": "grand-finale.graph/v1",
+        "plan": plan,
+        "lang": lang,
+        "nodes": drawn,
+        "edges": wires,
+    })
 }
 
 #[derive(Deserialize)]
@@ -586,6 +605,8 @@ struct Registry {
     connectors: Vec<connectors::Connector>,
     /// The guide: every kind and entry of registry/catalog/.
     catalog: catalog::Catalog,
+    /// The sidebar, the task groups, the search words, the moments and the diagrams.
+    nav: nav::Navigation,
     /// The engine capabilities the fixture corpus runs (I0054): a connector is `simulated` only
     /// when one of these runs what it names.
     exercised: std::collections::BTreeSet<String>,
@@ -618,6 +639,7 @@ impl Registry {
             topics: load::<topics::TopicFile>(root, "registry/topics.toml")?.topic,
             connectors: connectors::load(root)?,
             catalog: catalog::Catalog::load(root)?,
+            nav: nav::load(root)?,
             exercised: connectors::exercised(root)?,
             templates: templates::load(root)?,
             tools: api::load(root)?,
@@ -991,6 +1013,8 @@ pub struct Sim {
     pub plan_json: Value,
     pub scenario_json: Value,
     pub trace: Trace,
+    /// The engine's own order and times: the step each entry became (`runs::settle`).
+    pub record: Vec<(usize, String)>,
     pub opened: i64,
 }
 
@@ -1014,7 +1038,8 @@ fn leaves(kind: &str) -> bool {
     !["simulated_challenge", "simulated_escalation_notice"].contains(&kind)
 }
 
-/// The graph projection (grand-finale.graph/v1) of a simulation's plan in one language.
+/// The graph projection (grand-finale.graph/v1) of a simulation's plan in one language: what the
+/// editor and the pages about the plan draw. A simulation's own flowchart is `runs::src`.
 fn graph_src(sim: &Sim, lang: &str) -> String {
     format!("gen/graph/{}.{lang}.json", graph_stem(sim))
 }
@@ -1035,10 +1060,11 @@ fn simulate(root: &Path, scenario: &str) -> Result<Sim, String> {
     let plan_text =
         std::fs::read_to_string(root.join(&plan_file)).map_err(|e| format!("{plan_file}: {e}"))?;
     let plan: Plan = serde_json::from_str(&plan_text).map_err(|e| format!("{plan_file}: {e}"))?;
-    let r = run_scenario(&plan, &s);
+    let mut r = run_scenario(&plan, &s);
     if !r.failures.is_empty() {
         return Err(format!("{file}: expectation failed: {:?}", r.failures));
     }
+    let record = runs::settle(&mut r.trace.events);
     let opened = r
         .trace
         .cycles
@@ -1051,6 +1077,7 @@ fn simulate(root: &Path, scenario: &str) -> Result<Sim, String> {
         scenario_json: serde_json::from_str(&text).map_err(|e| e.to_string())?,
         plan,
         trace: r.trace,
+        record,
         opened,
     })
 }
@@ -1336,6 +1363,17 @@ struct Page {
     body: String,
 }
 
+impl Page {
+    /// The overview a detail page belongs to.
+    fn kind_overview(&self) -> Kind {
+        match self.kind {
+            Kind::DetectionConnector => Kind::DetectionConnectors,
+            Kind::ReleaseConnector => Kind::ReleaseConnectors,
+            other => other,
+        }
+    }
+}
+
 /// TOML has no null: an absent optional value is left out of the front matter (a template
 /// tests it with `is defined`).
 fn drop_nulls(v: Value) -> Value {
@@ -1439,7 +1477,7 @@ fn who_can(sim: &Sim, i: usize) -> String {
     if seen(&|x| x.kind == "intent" && x.rule.starts_with("effect.")) {
         return "after_effected".into();
     }
-    if paused(&sim.trace.events, &past) {
+    if paused(&past) {
         return "after_paused".into();
     }
     if seen(&|x| x.rule.starts_with("cycle.")) {
@@ -1455,18 +1493,10 @@ fn who_can(sim: &Sim, i: usize) -> String {
         .into()
 }
 
-/// Whether the cycle of `past` has safely paused by then. The engine names the pause of an action
-/// without agreement at the action's start, before the rounds it speaks of, so that one counts
-/// only once no later step of the rounds is left.
-pub fn paused(events: &[Event], past: &[&Event]) -> bool {
-    let Some(last) = past.last() else {
-        return false;
-    };
-    past.iter().any(|x| x.rule.starts_with("pause."))
-        || (past.iter().any(|x| x.rule == "coordination.pause")
-            && !events.iter().any(|x| {
-                x.cycle == last.cycle && x.at > last.at && x.rule.starts_with("coordination.")
-            }))
+/// Whether the cycle of `past` has safely paused by then.
+pub fn paused(past: &[&Event]) -> bool {
+    past.iter()
+        .any(|x| x.rule.starts_with("pause.") || x.rule == "coordination.pause")
 }
 
 /// Steps of a simulation as shown on its page: label, offset, kind, node, rule link, who can
@@ -1586,7 +1616,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
         "plan_digest": sim.trace.plan_digest,
         "plan": sim.plan.id,
         "data": format!("sim/{}.json", sim.scenario),
-        "graph": graph_src(sim, lang),
+        "graph": runs::src(&sim.scenario, lang),
         "timeline": format!("gen/timeline-{}.svg", sim.scenario),
         "released": intents.iter().filter(|i| i["kind"].as_str().is_some_and(leaves)).cloned().collect::<Vec<_>>(),
         "intents": intents,
@@ -1944,7 +1974,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 cases::summary(&case, lang)
             })
             .collect();
-        extra.insert("graphs".into(), json!(cases::graphs(&cases)));
+        // Here the plan is the subject: every situation lights its own path through one drawing.
+        extra.insert(
+            "graphs".into(),
+            json!([graph_src(&ctx.sims[reference], lang)]),
+        );
         extra.insert("cases".into(), json!(cases));
         extra.insert("reference".into(), json!(reference));
         extra.insert(
@@ -2109,6 +2143,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let sim_path = route(Kind::Simulation, lang, Some(s));
             let st = steps(ctx, &u.scenario, lang);
             let summary = sim_summary(ctx, &u.scenario, lang);
+            let drawn = runs::of(ctx, &u.scenario, &st, lang);
             // What both pages need to play and check the same run.
             let mut run = Map::new();
             let fixture = format!("fixtures/scenarios/{}.scenario.json", u.scenario);
@@ -2126,10 +2161,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             run.insert("editor".into(), json!(route(Kind::Simulate, lang, None)));
             run.insert(
                 "player".into(),
-                json!({"nodes": st.iter().map(|v| v["node"].clone()).collect::<Vec<_>>(),
-                       "edges": ctx.sims[&u.scenario].trace.events.iter()
-                           .map(|e| cases::entered_by(&ctx.sims[&u.scenario].trace, e)).collect::<Vec<_>>(),
-                       "path": cases::path_taken(&ctx.sims[&u.scenario].trace),
+                json!({"nodes": drawn.nodes, "edges": drawn.edges,
                        "offsets": st.iter().map(|v| v["offset"].clone()).collect::<Vec<_>>()}),
             );
             // The last column is the end the engine reached: in the scenario itself, and in the
@@ -2170,6 +2202,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("table".into(), json!(table));
             extra.insert("recipients".into(), json!(t.recipients));
             extra.insert("steps".into(), json!(st));
+            if let Some(record) = runs::record(&ctx.sims[&u.scenario], &st) {
+                extra.insert("record".into(), json!(record));
+            }
             extra.insert("sim".into(), summary.clone());
             extra.insert("sim_path".into(), json!(sim_path));
             extra.insert("views".into(), json!(SCENARIO_VIEWS));
@@ -2590,19 +2625,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("adr".into(), json!({"id": r.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|a| ctx.gh(&a)).unwrap_or_default()}));
-            // The rule plays where it decided; one that never decides in a run shows the plan.
+            // The rule plays where it decided; its own diagram stands above either way.
             let all: Vec<String> = reg.use_cases.iter().map(|u| u.id.clone()).collect();
             let cases = catalog::playing(ctx, &all, lang, |e| topics::covers(&r.engine_rules, e));
-            if cases.is_empty() {
-                extra.insert(
-                    "graph_src".into(),
-                    json!(graph_src(&ctx.sims["silent-release"], lang)),
-                );
-                extra.insert(
-                    "graph_alt".into(),
-                    json!(format!("{}: {}", ui("graph_alt"), t.title)),
-                );
-            } else {
+            if !cases.is_empty() {
                 extra.insert("graphs".into(), json!(cases::graphs(&cases)));
                 extra.insert("cases".into(), json!(cases));
             }
@@ -3573,41 +3599,6 @@ pub fn motifs() -> Vec<String> {
 // Config: the Zola configuration with the translation strings, derived.
 
 // Only page titles and routes go into the shell. The same localized pages also power the hubs.
-fn sidebar(pages: &[Page], lang: &str) -> Value {
-    let in_language = |kind| {
-        pages
-            .iter()
-            .filter(move |p| p.lang == lang && p.kind == kind)
-    };
-    let entries = |kind| {
-        in_language(kind)
-            .map(|p| json!({"title": p.title, "path": p.path}))
-            .collect::<Vec<_>>()
-    };
-    let families: Vec<Value> = [
-        (Kind::DetectionConnectors, Kind::DetectionConnector),
-        (Kind::ReleaseConnectors, Kind::ReleaseConnector),
-    ]
-    .into_iter()
-    .flat_map(|(family, detail)| {
-        in_language(family)
-            .map(move |p| json!({"title": p.title, "path": p.path, "children": entries(detail)}))
-    })
-    .collect();
-    // The API page stands with the technical pages.
-    let technical = [entries(Kind::ArchPage), entries(Kind::Api)].concat();
-    json!({
-        "audiences": entries(Kind::Audience),
-        "use_cases": entries(Kind::UseCase),
-        "academy": entries(Kind::AcademyLesson),
-        "features": entries(Kind::Feature),
-        "connectors": families,
-        "rules": entries(Kind::Rule),
-        "simulate": entries(Kind::Simulation),
-        "architecture": technical,
-    })
-}
-
 // The use cases declare features and the connectors declare use cases. Project both
 // directions once; the templates resolve each id against its localized title and route.
 fn atlas_links(reg: &Registry, pages: &[Page]) -> BTreeMap<String, Value> {
@@ -3729,14 +3720,6 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
         s.push_str(&format!("{page} = {}\n", esc(&kind)));
     }
     s.push('\n');
-    for lang in LANGS {
-        s.push_str(&format!("[extra.sidebar.{lang}]\n"));
-        let entries = toml::Value::try_from(sidebar(pages, lang)).expect("sidebar is TOML");
-        for (key, links) in entries.as_table().expect("sidebar is a table") {
-            s.push_str(&format!("{key} = {links}\n"));
-        }
-        s.push('\n');
-    }
     for (name, links) in atlas_links(reg, pages) {
         s.push_str(&format!("[extra.atlas.{name}]\n"));
         let entries = toml::Value::try_from(links).expect("atlas links are TOML");
@@ -3873,6 +3856,9 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     connectors::check(&mut ctx);
     catalog::check(&mut ctx);
     templates::check(&mut ctx)?;
+    for p in nav::problems(&reg.nav, reg, &ctx.sims) {
+        ctx.problem(p);
+    }
     if !ctx.problems.is_empty() {
         return Err(format!("site registry:\n  {}", ctx.problems.join("\n  ")));
     }
@@ -3880,6 +3866,7 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     connectors::pages(&mut ctx, &mut pages);
     about::pages(&mut ctx, &mut pages)?;
     pages.extend(catalog::pages(&mut ctx));
+    nav::enrich(&mut ctx, &mut pages);
     catalog::backlinks(&ctx, &mut pages);
     // Reverse the typed Academy links into the source entities, including their simulations.
     for page in &mut pages {
@@ -3939,6 +3926,24 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         rendered.insert(file, text);
     }
     check_pages(&mut ctx, &pages, &rendered);
+    // Every simulation's own flowchart, judged before anything is written.
+    let mut graphs: BTreeMap<&str, Vec<(String, Value)>> = BTreeMap::new();
+    for scenario in cases::played(&mut ctx, "silent-release") {
+        for lang in LANGS {
+            let st = steps(&mut ctx, &scenario, lang);
+            let run = runs::of(&ctx, &scenario, &st, lang);
+            let drawn = graphs.entry(lang).or_default();
+            drawn.push((scenario.clone(), run.graph));
+        }
+    }
+    for drawn in graphs.values() {
+        ctx.problems.extend(runs::problems(drawn));
+    }
+    let plans = LANGS
+        .iter()
+        .flat_map(|l| ctx.sims.values().map(|s| graph_src(s, l)))
+        .collect();
+    ctx.problems.extend(runs::repeated(&pages, &plans));
     if !ctx.problems.is_empty() {
         return Err(format!("site pages:\n  {}", ctx.problems.join("\n  ")));
     }
@@ -3949,6 +3954,13 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         expected.insert(file.clone());
     }
     out.write(root, "site/config.toml", &config(&reg, &pages))?;
+    nav::write(&mut ctx, root, &pages, out)?;
+    for (lang, drawn) in &graphs {
+        for (scenario, g) in drawn {
+            let file = format!("site/static/{}", runs::src(scenario, lang));
+            out.write(root, &file, &json_pretty(g))?;
+        }
+    }
     for scenario in cases::played(&mut ctx, "silent-release") {
         for lang in LANGS {
             let case = cases::project(&mut ctx, &scenario, lang);
