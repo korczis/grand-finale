@@ -1323,8 +1323,9 @@ fn a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace() {
         (&before.status, &before.cycles, &before.intents),
         (&after.status, &after.cycles, &after.intents)
     );
-    // Received in the very second the hold ends, it stands before the effect that comes a second
-    // later, so the longer trace begins with the shorter one.
+    // Received in the very second the hold of another cycle ends, it is read there and refused as
+    // one of the wrong cycle. It is told once, not twice, and it stands before the effect that
+    // comes a second later, so the longer trace begins with the shorter one.
     let s = scenario("silent-release");
     let p = plan(&s.plan);
     let r = run(&p, &s);
@@ -1342,8 +1343,13 @@ fn a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace() {
         .cloned()
         .collect();
     let digest = gf_model::validate::plan_digest(&p);
+    let seq = tie.len() as u64;
+    let told = |t: &Trace| -> Vec<String> {
+        let of_it = t.events.iter().filter(|e| e.evidence == Some(seq));
+        of_it.map(|e| e.rule.clone()).collect()
+    };
     tie.push(LogEntry {
-        seq: tie.len() as u64,
+        seq,
         at: format_instant(end),
         source: "simulator".into(),
         evidence: Evidence::Cancel {
@@ -1355,7 +1361,8 @@ fn a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace() {
         },
     });
     let (short, long) = (evaluate(&p, &tie, end), evaluate(&p, &tie, end + 1));
-    assert_eq!((named(&short).len(), effect(&short)), (1, None));
+    assert_eq!(told(&short), ["evidence.rejected.wrong_cycle"]);
+    assert_eq!((told(&long), effect(&short)), (told(&short), None));
     assert_eq!(effect(&long), Some(end));
     assert_eq!(long.events[..short.events.len()], short.events[..]);
     // One that does not verify is not the principal's word, so it is not named as theirs.
