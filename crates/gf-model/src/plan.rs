@@ -189,6 +189,9 @@ pub enum Effect {
         recipients: Vec<String>,
         message: String,
     },
+    /// Publish a synthetic document to the public (simulated: written to a local outbox). Class D:
+    /// it names no recipients, because everyone is.
+    SimulatedPublish { document: String },
     /// A class A private safety notice (simulated). Its text is derived from `reason`, never
     /// written by the plan, so it states only what the evidence shows.
     SafetyNotice {
@@ -281,6 +284,7 @@ impl Effect {
             Effect::SimulatedRelease { .. } | Effect::SimulatedNotify { .. } => {
                 EffectClass::SensitiveRelease
             }
+            Effect::SimulatedPublish { .. } => EffectClass::PublicDisclosure,
             Effect::SafetyNotice { .. } => EffectClass::SafetyNotice,
         }
     }

@@ -558,19 +558,27 @@ pub fn validate(plan: &Plan) -> Report {
                 );
                 caps.insert("coordination.simulated".into());
                 caps.insert("store.effect_ledger".into());
+                let mut document_known = |document: &str| {
+                    if plan.documents.iter().all(|d| d.id != document) {
+                        errors.push(issue(
+                            "unknown_document",
+                            p("effect.document"),
+                            format!("no document '{document}'"),
+                        ));
+                    }
+                };
+                let none = Vec::new();
                 let (recips, kind) = match effect {
                     Effect::SimulatedRelease {
                         document,
                         recipients,
                     } => {
-                        if plan.documents.iter().all(|d| &d.id != document) {
-                            errors.push(issue(
-                                "unknown_document",
-                                p("effect.document"),
-                                format!("no document '{document}'"),
-                            ));
-                        }
+                        document_known(document);
                         (recipients, "effect.simulated_release")
+                    }
+                    Effect::SimulatedPublish { document } => {
+                        document_known(document);
+                        (&none, "effect.simulated_publish")
                     }
                     Effect::SimulatedNotify {
                         recipients,
@@ -590,7 +598,7 @@ pub fn validate(plan: &Plan) -> Report {
                     }
                 };
                 caps.insert(kind.into());
-                if recips.is_empty() {
+                if recips.is_empty() && effect.class() != EffectClass::PublicDisclosure {
                     errors.push(issue(
                         "no_recipients",
                         p("effect.recipients"),
@@ -778,11 +786,15 @@ pub fn validate(plan: &Plan) -> Report {
             }
             if let NodeSpec::Action { effect, .. } = &n.spec {
                 if let Some(fs) = flags.get(n.id.as_str()) {
+                    // Each refusal once per action, so a class boundary is never hidden behind
+                    // another refusal of the same node.
+                    let mut refused = BTreeSet::new();
                     for (f, count) in fs {
                         inferred.action_paths += count;
                         if let Some((code, message)) = path_refusal(effect, *f) {
-                            errors.push(issue(code, format!("nodes.{}", n.id), message));
-                            break;
+                            if refused.insert(code) {
+                                errors.push(issue(code, format!("nodes.{}", n.id), message));
+                            }
                         }
                     }
                 }

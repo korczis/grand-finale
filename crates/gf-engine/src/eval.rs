@@ -55,7 +55,7 @@ pub struct Event {
 pub struct Intent {
     pub effect_id: String,
     /// `simulated_challenge`, `simulated_escalation_notice`, `simulated_release`, `simulated_notify`,
-    /// `simulated_safety_notice`.
+    /// `simulated_publish`, `simulated_safety_notice`.
     pub kind: String,
     pub cycle: u32,
     pub node: String,
@@ -1628,6 +1628,12 @@ impl<'p> Ev<'p> {
             Effect::SimulatedNotify { recipients, .. } => {
                 ("simulated_notify", recipients.clone(), None, GUARDED)
             }
+            Effect::SimulatedPublish { document } => (
+                "simulated_publish",
+                Vec::new(),
+                Some(document.clone()),
+                GUARDED,
+            ),
             Effect::SafetyNotice { recipients, reason } => (
                 "simulated_safety_notice",
                 recipients.clone(),

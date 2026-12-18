@@ -197,6 +197,7 @@ pub const REGISTRY: &[AdapterInfo] = &[
         provides: &[
             "effect.simulated_release",
             "effect.simulated_notify",
+            "effect.simulated_publish",
             "effect.simulated_safety_notice",
         ],
         summary: "Writes simulated effects to a local outbox, once per effect id.",
