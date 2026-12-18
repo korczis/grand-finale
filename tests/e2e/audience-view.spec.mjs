@@ -20,6 +20,9 @@ test('every page declares whom it is for and which view it is', () => {
   }
   expect(wrong).toEqual([]);
   expect([...audiences].filter((id) => !seen.has(id)), 'an audience no page is for').toEqual([]);
+  // A page that names nobody is for everyone, whatever view it is; the API is for those who run it.
+  for (const rel of ['', 'en/', 'jak-to-funguje/', 'en/how-it-works/']) expect(declared(siteText(`${rel}index.html`))[0], rel).toBe('everyone');
+  expect(declared(siteText('en/api/index.html'))[0]).toBe('self-hosters maintainers-founders');
 });
 
 for (const [lang, home] of [['cs', ''], ['en', 'en/']]) {

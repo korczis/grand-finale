@@ -223,10 +223,10 @@ situation = "Arjun, a made-up character, measures the water of a lake far from t
 title = "A field scientist: the station sends, but not your answer"
 
 [extra.audiences.opens]
-label = "Record"
-path = "en/use-cases/activity-is-not-proof/?view=audit"
+label = "Decisions"
+path = "en/use-cases/activity-is-not-proof/?view=decisions"
 title = "Activity is not confirmation"
-view = "audit"
+view = "decisions"
 
 [[extra.audiences]]
 description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."

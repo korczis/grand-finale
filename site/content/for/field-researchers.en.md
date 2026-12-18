@@ -175,10 +175,10 @@ text = "Real e-mail, SMS and Git channels are inert."
 title = "Regular check-ins"
 
 [extra.opens]
-label = "Record"
-path = "en/use-cases/activity-is-not-proof/?view=audit"
+label = "Decisions"
+path = "en/use-cases/activity-is-not-proof/?view=decisions"
 title = "Activity is not confirmation"
-view = "audit"
+view = "decisions"
 
 [[extra.related_audiences]]
 description = "Shares: Contact outage: unknown, not escalation · Activity is not confirmation · Neither activity nor a link fetch is a confirmation · Regular check-ins · Evidence verification"

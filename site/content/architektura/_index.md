@@ -13,7 +13,7 @@ more_title = "Pro techniky: podrobný článek"
 og_alt = "Mechanismy a principy – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pro techniky: jak fungují důkazy, okna, kvórum, ochranná lhůta a odvolání, a co je implementuje. Odkazy…"
 og_image = "social/cs/page-architecture.png"
 path = "architektura/"
-readers = ["maintainers-founders"]
+readers = ["self-hosters", "maintainers-founders"]
 title_tag = "Mechanismy a principy · Grand Finale"
 view = "developer"
 

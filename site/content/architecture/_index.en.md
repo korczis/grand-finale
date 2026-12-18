@@ -13,7 +13,7 @@ more_title = "For engineers: the detailed paper"
 og_alt = "Mechanisms and principles – A Grand Finale card illustrating the made-up people the page is for: For engineers: how evidence, windows, quorum, the hold and stand-down work, and what implements each…"
 og_image = "social/en/page-architecture.png"
 path = "en/architecture/"
-readers = ["maintainers-founders"]
+readers = ["self-hosters", "maintainers-founders"]
 title_tag = "Mechanisms and principles · Grand Finale"
 view = "developer"
 

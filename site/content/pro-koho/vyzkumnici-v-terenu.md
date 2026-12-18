@@ -175,10 +175,10 @@ text = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
 title = "Pravidelné výzvy"
 
 [extra.opens]
-label = "Záznam"
-path = "scenare/aktivita-neni-potvrzeni/?view=audit"
+label = "Rozhodnutí"
+path = "scenare/aktivita-neni-potvrzeni/?view=decisions"
 title = "Aktivita není potvrzení"
-view = "audit"
+view = "decisions"
 
 [[extra.related_audiences]]
 description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Aktivita není potvrzení · Aktivita ani otevření odkazu nejsou potvrzení · Pravidelné výzvy · Ověření důkazů"

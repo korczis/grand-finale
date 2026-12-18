@@ -223,10 +223,10 @@ situation = "Arjun, vymyšlená postava, měří vodu v jezeře daleko od města
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
 [extra.audiences.opens]
-label = "Záznam"
-path = "scenare/aktivita-neni-potvrzeni/?view=audit"
+label = "Rozhodnutí"
+path = "scenare/aktivita-neni-potvrzeni/?view=decisions"
 title = "Aktivita není potvrzení"
-view = "audit"
+view = "decisions"
 
 [[extra.audiences]]
 description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."

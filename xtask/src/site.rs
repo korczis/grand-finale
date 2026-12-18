@@ -66,6 +66,8 @@ const SCENARIO_VIEWS: [&str; 8] = [
 ];
 /// What a page for no audience in particular declares.
 const EVERYONE: &str = "everyone";
+/// The audiences that run the software themselves: the architecture and the API are for them.
+const OPERATORS: [&str; 2] = ["self-hosters", "maintainers-founders"];
 const DESC_MIN: usize = 50;
 const DESC_MAX: usize = 170;
 const TITLE_MAX: usize = 65;
@@ -1441,9 +1443,9 @@ impl Page {
     }
 
     /// Whom this page is for (`readers`): the audience it tells about, else the audiences it is linked with,
-    /// else those who start with the view it is, else everyone. The home page lists them all and is
-    /// for everyone.
-    fn audience(&self, reg: &Registry) -> Vec<String> {
+    /// else everyone. How the software is built and its API are for those who run it. The home page
+    /// lists every audience and is for everyone.
+    fn audience(&self) -> Vec<String> {
         let id = |v: &Value| v["id"].as_str().map(String::from);
         let named: Vec<String> = match self.kind {
             Kind::Home => vec![],
@@ -1463,17 +1465,9 @@ impl Page {
         if !named.is_empty() {
             return named;
         }
-        let start = |a: &&Audience| a.default_view == self.view() && a.default_view != "story";
-        let start: Vec<String> = reg
-            .audiences
-            .iter()
-            .filter(start)
-            .map(|a| a.id.clone())
-            .collect();
-        if start.is_empty() {
-            vec![EVERYONE.into()]
-        } else {
-            start
+        match self.kind {
+            Kind::Architecture | Kind::ArchPage | Kind::Api => OPERATORS.map(String::from).to_vec(),
+            _ => vec![EVERYONE.into()],
         }
     }
 
@@ -1511,7 +1505,7 @@ impl Page {
         let mut extra = self.extra.clone();
         extra.insert("lang".into(), json!(self.lang));
         extra.insert("path".into(), json!(self.path));
-        extra.insert("readers".into(), json!(self.audience(reg)));
+        extra.insert("readers".into(), json!(self.audience()));
         extra.insert("view".into(), json!(self.view()));
         extra.insert("alt".into(), json!(self.alt));
         extra.insert("alt_lang".into(), json!(other(&self.lang)));
