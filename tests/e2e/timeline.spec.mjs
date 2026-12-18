@@ -4,7 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, expect, ROOT, sitemapUrls, test } from './fixtures.mjs';
 
-const SIMS = sitemapUrls().filter((u) => /\/(simulace|en\/simulate)\/[^/]+\/$/.test(u));
+// One's own keys (vlastni-klice) is a form, not a recorded run.
+const SIMS = sitemapUrls().filter((u) => /\/(simulace|en\/simulate)\/[^/]+\/$/.test(u) && !/\/(vlastni-klice|own-keys)\/$/.test(u));
 const ready = (page) => page.waitForSelector('[data-graph][data-dir]');
 
 test('one component renders the steps of a run, and one table its raw record', () => {

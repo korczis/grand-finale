@@ -460,3 +460,19 @@ test.describe('no JavaScript', () => {
     }
   });
 });
+
+// A drawing that no player moves has nothing to bring its hidden part into view.
+for (const width of [390, 768, 1024, 1440]) {
+  test(`the plan beside one's own keys is never cut at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${BASE}simulace/vlastni-klice/`);
+    const canvas = page.locator('[data-own-keys] [x-ref=canvas]');
+    await canvas.scrollIntoViewIfNeeded();
+    await page.waitForSelector('[data-graph][data-dir]');
+    await expect.poll(() => canvas.evaluate((el) => {
+      const b = el.__gf.cy.elements().renderedBoundingBox();
+      return [b.x1 >= -1, b.y1 >= -1, b.x2 <= el.clientWidth + 1, b.y2 <= el.clientHeight + 1];
+    })).toEqual([true, true, true, true]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}

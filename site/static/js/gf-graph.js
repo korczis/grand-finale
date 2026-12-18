@@ -160,7 +160,7 @@
         const outcome = p.id.slice(n.id.length + 1);
         els.push({
           group: 'nodes',
-          data: { id: `port:${p.id}`, text: said(n, outcome), node: n.id, edge: `${n.id}:${outcome}` },
+          data: { id: `port:${p.id}`, text: said(n, outcome), outcome, node: n.id, edge: `${n.id}:${outcome}` },
           position: { x: c.x + p.x + p.width / 2, y: c.y + p.y + p.height / 2 },
           classes: `port ${dir === 'RIGHT' ? 'port-right' : 'port-down'}${n.unwired.includes(outcome) ? ' open' : ''}`,
           grabbable: false,
@@ -418,8 +418,10 @@
         let scale = Math.min(1, width / laid.width);
         // A player on a wide screen shows the whole drawing at once: it shrinks to the screen as
         // far as its words stay readable, and past that the page scrolls. Nothing is ever cut.
-        this.whole = !max || innerWidth >= 1024;
-        if (max && this.whole) scale = Math.min(scale, Math.max(LEAST, this.screen() / laid.height));
+        // On a small screen only a drawing with a player is cut, because the player moves it.
+        const screen = innerWidth >= 1024;
+        this.whole = !max || screen || !this.bar();
+        if (max && screen) scale = Math.min(scale, Math.max(LEAST, this.screen() / laid.height));
         let h = this.full ? window.innerHeight - 72 : Math.max(220, Math.ceil(laid.height * scale) + 4);
         // On a phone or tablet the drawing takes about half the screen, so the narration beside
         // it stays in view, and never reaches under the bar of the player it stands in.
@@ -551,7 +553,7 @@
         this.$refs.canvas.style.cursor = port ? 'crosshair' : '';
         if (ev.type === 'pointerdown' && ev.button === 0 && port) {
           const { x, y } = port.renderedPosition();
-          this.wire(port.data('node'), port.data('text'));
+          this.wire(port.data('node'), port.data('outcome'));
           this.aim = { x1: x, y1: y, x2: x, y2: y };
           // Full screen pans by itself, and the release may come outside the canvas.
           this.cy.userPanningEnabled(false);
