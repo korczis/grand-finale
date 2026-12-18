@@ -10,6 +10,9 @@ with formal/invariants.toml. Every count, join and flag in the JSON is derived h
 Refused:
 - an unknown key, a missing field, a duplicate or misnumbered id (T01, T02, ...);
 - a category not in [categories], or a category with no threat;
+- a category without label and cs.label, a row without cs.threat, cs.failure, cs.mitigation, or
+  with cs.gap where it has no gap and the reverse (project.bilingual-parity: no English sentence
+  on a Czech page, so every shown text has its Czech twin);
 - an invariant not in invariants.toml, a Rust test that is no `fn` in crates/, a scenario with
   no fixtures/scenarios/<name>.scenario.json, a rule id that occurs in crates/ as no string;
 - a status that is not a label of project.honest-status v2, or above `simulated`;
@@ -34,7 +37,8 @@ from check import LABELS  # noqa: E402  (one list of honest-status labels for bo
 
 CEILING = "simulated"
 KEYS = {"id", "category", "threat", "failure", "mitigation", "rules", "invariants", "rust_tests",
-        "scenarios", "status", "gap"}
+        "scenarios", "status", "gap", "cs"}
+CS = ("threat", "failure", "mitigation")
 TEXT = ("category", "threat", "failure", "mitigation", "status")
 LISTS = ("rules", "invariants", "rust_tests", "scenarios")
 REJECTED = "evidence.rejected."
@@ -66,8 +70,20 @@ def validate(root: Path, doc: dict, invariants: dict, rust: str, errors: list[st
     ids = [r.get("id") for r in rows]
     if ids != want:
         errors.append(f"threat ids {ids} != {want}")
+    for c, cat in categories.items():
+        cs = cat.get("cs") if isinstance(cat, dict) else None
+        if not isinstance(cat, dict) or not cat.get("label") or not isinstance(cs, dict) or not cs.get("label"):
+            errors.append(f"category {c}: needs label and cs.label")
     for r in rows:
         rid = r.get("id", "?")
+        cs = r.get("cs") if isinstance(r.get("cs"), dict) else {}
+        for key in CS:
+            if not isinstance(cs.get(key), str) or not cs[key]:
+                errors.append(f"{rid}: missing cs.{key}, the Czech twin of {key}")
+        if bool(cs.get("gap")) != bool(r.get("gap")):
+            errors.append(f"{rid}: cs.gap must exist exactly when gap does")
+        for key in sorted(set(cs) - set(CS) - {"gap"}):
+            errors.append(f"{rid}: unknown key cs.{key}")
         for key in sorted(set(r) - KEYS):
             errors.append(f"{rid}: unknown key {key}")
         for key in TEXT:
@@ -123,11 +139,13 @@ def derive(doc: dict, invariants: dict) -> dict:
             "threat": r["threat"],
             "failure": r["failure"],
             "mitigation": r["mitigation"],
+            "cs": {k: r["cs"][k] for k in (*CS, "gap") if r["cs"].get(k)},
             "rules": r["rules"],
             "invariants": [
                 {
                     "id": i,
                     "title": invariants[i]["title"],
+                    "cs": {"title": invariants[i]["cs"]["title"], **({"gap": invariants[i]["cs"]["gap"]} if invariants[i]["cs"].get("gap") else {})},
                     "theorem": invariants[i]["theorem"],
                     "status": invariants[i]["status"],
                     "gap": invariants[i].get("gap"),
@@ -147,10 +165,11 @@ def derive(doc: dict, invariants: dict) -> dict:
         "categories": [
             {
                 "id": c,
-                "label": label,
+                "label": cat["label"],
+                "cs": {"label": cat["cs"]["label"]},
                 "threats": [t["id"] for t in threats if t["category"] == c],
             }
-            for c, label in doc["categories"].items()
+            for c, cat in doc["categories"].items()
         ],
         "statuses": {s: sum(t["status"] == s for t in threats) for s in statuses},
         "threats": threats,

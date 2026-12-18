@@ -129,6 +129,32 @@ class ThreatsTest(unittest.TestCase):
         self.edit('gap = "Nothing proves or runs that an authorized revision cannot re-effect a past cycle: evaluate_with replays the whole log under the new plan and effect ids hash the digest, so the ledger\'s dedupe does not span revisions."\n', '')
         self.refused("T07: 'documented' without a gap")
 
+    def test_row_without_czech_twin(self):
+        self.edit('cs.threat = "Padělaná odpověď: cizí klíč, uhodnutý kód nebo špatná nonce"\n', '')
+        self.refused("T01: missing cs.threat, the Czech twin of threat")
+
+    def test_czech_gap_without_gap(self):
+        self.edit('cs.mitigation = "Přísné ověření', 'cs.gap = "nic"\ncs.mitigation = "Přísné ověření')
+        self.refused("T01: cs.gap must exist exactly when gap does")
+
+    def test_unknown_czech_key(self):
+        self.edit('cs.mitigation = "Přísné ověření', 'cs.note = "x"\ncs.mitigation = "Přísné ověření')
+        self.refused("T01: unknown key cs.note")
+
+    def test_category_without_czech_label(self):
+        self.edit('cs.label = "Padělání"\n', '')
+        self.refused("category forgery: needs label and cs.label")
+
+    def test_json_carries_the_czech_twins(self):
+        data = json.loads(self.json.read_text(encoding="utf-8"))
+        self.assertTrue(all(c["cs"]["label"] for c in data["categories"]))
+        for t in data["threats"]:
+            self.assertEqual(set(t["cs"]) >= {"threat", "failure", "mitigation"}, True, t["id"])
+            self.assertEqual("gap" in t["cs"], bool(t["gap"]), t["id"])
+            for inv in t["invariants"]:
+                self.assertTrue(inv["cs"]["title"], inv["id"])
+                self.assertEqual("gap" in inv["cs"], bool(inv["gap"]), inv["id"])
+
     def test_proposed_control_must_not_look_operational(self):
         self.edit('invariants = ["INV-006"]\nrust_tests = []', 'invariants = ["INV-006"]\nrust_tests = ["sign_and_verify_with_test_keys"]')
         self.refused("T09: a proposed control names tests, scenarios or rules")
