@@ -1,7 +1,7 @@
-{#- Shell of every page in both languages. The product pages carry their route, counterpart,
-    breadcrumbs and social card in generated front matter (cargo xtask gen); the README-tree pages
-    under /en/docs/ come from scripts/readme-index.mjs. SEO is written here; site-kit only fills
-    what a page lacks. -#}
+{#- Shell of every page in both languages: the Flowbite Pro application shell (a fixed top bar,
+    a sidebar that is a drawer on phones and persistent from lg, the content beside it). Every
+    page carries its route, counterpart, breadcrumbs and social card in generated front matter
+    (cargo xtask gen). SEO is written here; site-kit only fills what a page lacks. -#}
 {%- set_global build = load_data(path="static/build.json", required=false) -%}
 {%- if section is defined -%}{%- set_global ctx = section -%}
 {%- elif page is defined -%}{%- set_global ctx = page -%}
@@ -72,13 +72,18 @@
 </head>
 <body class="bg-neutral-primary-soft text-body antialiased" data-base="{{ base }}" data-lang="{{ lang }}">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-base focus:bg-neutral-primary focus:px-4 focus:py-2 focus:text-heading focus:shadow">{{ trans(key="skip", lang=lang) }}</a>
+{#- The landing (kind "home") is full-bleed: its sidebar is a drawer at every width. -#}
+{%- set_global landing = ex.kind is defined and ex.kind == "home" -%}
 {% include "partials/navbar.html" %}
+{% include "partials/sidebar.html" %}
+<div id="main-content" class="relative min-h-screen pt-16{% if not landing %} lg:ms-64{% endif %}">
 {% block layout %}
-<main id="main" tabindex="-1" class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-20">
+<main id="main" tabindex="-1" class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-6">
   {% block content %}{% endblock content %}
 </main>
 {% endblock layout %}
 {% include "partials/footer.html" %}
+</div>
 <script defer src="{{ base }}vendor/flowbite.min.js"></script>
 </body>
 </html>

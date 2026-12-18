@@ -15,6 +15,7 @@ description: "`cargo xtask <command>`: the repository's generators and gates."
 |---|---|
 | [fixtures.rs](fixtures.rs) | Fixture plans: embed the Rhai sources, fill test public keys, derive the cautious variant and sign every plan with the principal's published test key. Deterministic: Ed25519 signatures are deterministic (RFC 8032), so a second run writes identical bytes. |
 | [main.rs](main.rs) | `cargo xtask <command>`: the repository's generators and gates. |
+| [portrait.rs](portrait.rs) | Synthetic portraits for the audience social cards: one painted person per audience, drawn as layered vector shapes with soft blurred light and shadow (head, face, hair strands, clothing folds, an accessory) plus a badge that names the audience's deciding moment. Every person is invented; none depicts a real individual. The drawing is deterministic: a seeded generator places the hair strands, so the same registry always yields the same bytes. |
 | [site.rs](site.rs) | The bilingual product site, generated from `registry/*.toml`, the reference plan and the native simulation of every use case's fixture scenario. |
 | [svg.rs](svg.rs) | The site's pictures, drawn from data: the plan graph (layered by longest path), a simulation's timeline (one marker per trace event), the hero and audience illustrations (one shared visual language: a connection that breaks and a pre-agreed path that continues it) and the social cards. Deterministic text output, so `gen --check` can refuse a stale picture. |
 | [util.rs](util.rs) | Writing generated files, or checking them for drift. |

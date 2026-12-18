@@ -2097,24 +2097,36 @@ pub fn cards(root: &Path) -> Result<usize, String> {
     let reg = Registry::load(root)?;
     let mut n = 0;
     let dir = root.join("site/static/social");
-    let mut write =
-        |lang: &str, name: &str, kicker: &str, title: &str, sub: &str| -> Result<(), String> {
-            let d = dir.join(lang);
-            std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
-            std::fs::write(
-                d.join(format!("{name}.svg")),
-                svg::card(kicker, title, sub, lang),
-            )
-            .map_err(|e| e.to_string())?;
-            n += 1;
-            Ok(())
-        };
+    let mut write = |lang: &str,
+                     name: &str,
+                     kicker: &str,
+                     title: &str,
+                     sub: &str,
+                     person: Option<&crate::portrait::Persona>|
+     -> Result<(), String> {
+        let d = dir.join(lang);
+        std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
+        std::fs::write(
+            d.join(format!("{name}.svg")),
+            svg::card_with(kicker, title, sub, lang, person),
+        )
+        .map_err(|e| e.to_string())?;
+        n += 1;
+        Ok(())
+    };
     for lang in LANGS {
         let sec = reg.site.sections.get(lang);
         let h = reg.site.home.get(lang);
-        write(lang, "page-home", SITE_NAME, &h.h1, &h.lead)?;
+        write(lang, "page-home", SITE_NAME, &h.h1, &h.lead, None)?;
         let how = reg.site.how.get(lang);
-        write(lang, "page-how", SITE_NAME, &how.title, &how.description)?;
+        write(
+            lang,
+            "page-how",
+            SITE_NAME,
+            &how.title,
+            &how.description,
+            None,
+        )?;
         for key in [
             "audiences",
             "use_cases",
@@ -2126,7 +2138,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();
-            write(lang, &format!("page-{key}"), SITE_NAME, &t, &d)?;
+            write(lang, &format!("page-{key}"), SITE_NAME, &t, &d, None)?;
         }
         let k = |key: &str| sec.get(key).cloned().unwrap_or_default();
         for a in &reg.audiences {
@@ -2136,6 +2148,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("audiences"),
                 &a.get(lang).title,
                 &a.get(lang).description,
+                Some(&crate::portrait::persona(&a.motif)?),
             )?;
         }
         for u in &reg.use_cases {
@@ -2145,6 +2158,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("use_cases"),
                 &u.get(lang).title,
                 &u.get(lang).description,
+                None,
             )?;
         }
         for f in &reg.features {
@@ -2159,6 +2173,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &kicker,
                 &f.get(lang).title,
                 &f.get(lang).description,
+                None,
             )?;
         }
         for r in &reg.rules {
@@ -2168,6 +2183,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("rules"),
                 &r.get(lang).title,
                 &r.get(lang).description,
+                None,
             )?;
         }
         for a in &reg.arch {
@@ -2177,6 +2193,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("architecture"),
                 &a.get(lang).title,
                 &a.get(lang).description,
+                None,
             )?;
         }
     }

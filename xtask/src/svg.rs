@@ -424,10 +424,25 @@ pub fn motif(name: &str) -> Result<String, String> {
     Ok(s)
 }
 
-/// A 1200x630 social card: kicker, a title of up to three lines and a summary of up to three.
-pub fn card(kicker: &str, title: &str, sub: &str, lang: &str) -> String {
+/// A 1200x630 social card: kicker, a title of up to three lines and a summary of up to three;
+/// with an audience's person (`crate::portrait`) on the right, the text keeps to the left column.
+pub fn card_with(
+    kicker: &str,
+    title: &str,
+    sub: &str,
+    lang: &str,
+    person: Option<&crate::portrait::Persona>,
+) -> String {
     let mut s = open(1200, 630, title);
     let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"1200\" height=\"630\" fill=\"url(#g)\"/>");
+    if let Some(p) = person {
+        crate::portrait::draw(&mut s, p, 760.0);
+    }
+    let (title_w, title_lines, title_px, title_dy, sub_w, sub_px) = if person.is_some() {
+        (21, 4, 52, 60.0, 42, 25)
+    } else {
+        (30, 3, 60, 72.0, 62, 28)
+    };
     let _ = writeln!(
         s,
         "<rect x=\"72\" y=\"72\" width=\"64\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>"
@@ -438,15 +453,15 @@ pub fn card(kicker: &str, title: &str, sub: &str, lang: &str) -> String {
         esc(kicker)
     );
     let mut y = 210.0;
-    for l in wrap(title, 30, 3) {
-        let _ = writeln!(s, "<text x=\"72\" y=\"{y}\" font-size=\"60\" font-weight=\"800\" fill=\"#ffffff\">{}</text>", esc(&l));
-        y += 72.0;
+    for l in wrap(title, title_w, title_lines) {
+        let _ = writeln!(s, "<text x=\"72\" y=\"{y}\" font-size=\"{title_px}\" font-weight=\"800\" fill=\"#ffffff\">{}</text>", esc(&l));
+        y += title_dy;
     }
     y += 12.0;
-    for l in wrap(sub, 62, 3) {
+    for l in wrap(sub, sub_w, 3) {
         let _ = writeln!(
             s,
-            "<text x=\"72\" y=\"{y}\" font-size=\"28\" fill=\"#cbd5e1\">{}</text>",
+            "<text x=\"72\" y=\"{y}\" font-size=\"{sub_px}\" fill=\"#cbd5e1\">{}</text>",
             esc(&l)
         );
         y += 40.0;
@@ -458,7 +473,12 @@ pub fn card(kicker: &str, title: &str, sub: &str, lang: &str) -> String {
     } else {
         "korczis.github.io/grand-finale/en"
     };
-    let _ = writeln!(s, "<text x=\"1128\" y=\"582\" font-size=\"24\" fill=\"#93c5fd\" text-anchor=\"end\">{site}</text>");
+    let (url_x, url_anchor) = if person.is_some() {
+        (340, "start")
+    } else {
+        (1128, "end")
+    };
+    let _ = writeln!(s, "<text x=\"{url_x}\" y=\"582\" font-size=\"24\" fill=\"#93c5fd\" text-anchor=\"{url_anchor}\">{site}</text>");
     s.push_str("</svg>\n");
     s
 }

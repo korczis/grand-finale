@@ -1,5 +1,5 @@
 {#- Flowbite sitemap footer (adapted): the sections and audiences of the page's language, the
-    project links and the build that served the page. Every list is read from the generated
+    engineers' door (engineers_keys, source, wiki, decisions) and the build that served the page. Every list is read from the generated
     sections, never typed. -#}
 {%- if lang == "cs" %}{% set aud = get_section(path="pro-koho/_index.md", metadata_only=true) %}{% set ucs = get_section(path="scenare/_index.md", metadata_only=true) %}
 {%- else %}{% set aud = get_section(path="for/_index.en.md", metadata_only=true) %}{% set ucs = get_section(path="use-cases/_index.en.md", metadata_only=true) %}{% endif %}
@@ -37,11 +37,12 @@
     <div>
       <h2 class="mb-3 text-base font-semibold uppercase text-heading">{{ trans(key="project", lang=lang) }}</h2>
       <ul class="text-base">
-        <li><a href="{{ config.extra.repo_url }}" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">GitHub</a></li>
-        <li><a href="{{ base }}en/docs/" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="docs", lang=lang) }}</a></li>
-        <li><a href="{{ config.extra.repo_url }}/wiki" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">Wiki</a></li>
-        <li><a href="{{ config.extra.repo_url }}/tree/main/docs/adr" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">ADR</a></li>
-        <li><a href="{{ config.extra.repo_url }}/tree/main/.ai" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">Majordomus (.ai)</a></li>
+        {%- for k in trans(key="engineers_keys", lang=lang) | split(pat=" ") %}
+        <li><a href="{{ base }}{{ trans(key='path_' ~ k, lang=lang) }}" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="nav_" ~ k, lang=lang) }}</a></li>
+        {%- endfor %}
+        <li><a href="{{ config.extra.repo_url }}" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="engineers_source", lang=lang) }}</a></li>
+        <li><a href="{{ config.extra.repo_url }}/wiki" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="engineers_wiki", lang=lang) }}</a></li>
+        <li><a href="{{ config.extra.repo_url }}/tree/main/.ai/repo/adrs" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="engineers_adr", lang=lang) }}</a></li>
       </ul>
       {%- if build and build.commit %}
       <p class="mt-3 text-xs text-body-subtle">{{ trans(key="build", lang=lang) }} <a class="font-mono text-fg-brand hover:underline" href="{{ config.extra.repo_url }}/commit/{{ build.commit }}">{{ build.commit | truncate(length=7, end='') }}</a> · {{ build.built_at }}</p>

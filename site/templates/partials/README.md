@@ -13,11 +13,8 @@ Template partials: navbar, sidebar folder tree, page header, folder cards and th
 
 | File | What it is |
 |---|---|
-| [docs-home.html](docs-home.html) | The README tree's landing (/en/docs/): hero, the cycle in four acts and the repository map. |
-| [folders.html](folders.html) | The subfolders of a section as cards, derived from the section tree. |
-| [footer.html](footer.html) | Flowbite sitemap footer (adapted): the sections and audiences of the page's language, the project links and the build that served the page. |
-| [header.html](header.html) | Page header: the README's title and description, and where its source lives. |
-| [navbar.html](navbar.html) | Flowbite marketing navbar (adapted): fixed, collapses under lg, 44 px targets, search, theme toggle and the language switch. |
-| [tree.html](tree.html) | The folder tree of the sidebar, derived from the section tree (one section per README.md); a branch opens along the current page's path, five levels deep. |
+| [footer.html](footer.html) | Flowbite sitemap footer (adapted): the sections and audiences of the page's language, the engineers' door (engineers_keys, source, wiki, decisions) and the build that served the page. |
+| [navbar.html](navbar.html) | Flowbite Pro application shell: the top bar. |
+| [sidebar.html](sidebar.html) | Flowbite Pro application shell: the sidebar. |
 
 <!-- readme-index:end -->

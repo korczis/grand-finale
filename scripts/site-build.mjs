@@ -2,13 +2,14 @@
 // The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the
 // tested build is the deployed build:
 //
-//   1. the README signposts and the generated illustrations must be current (--check);
-//   2. the README tree is rendered into site/content, its index into site/static/data;
-//   3. static/build.json records the commit and the derived counts the templates show;
-//   4. Flowbite, Alpine and ECharts are copied from node_modules (self-hosted, never a CDN);
-//   5. Tailwind 4 compiles site/styles/app.css;
-//   6. zola builds site/public (internal links checked as errors);
-//   7. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links.
+//   1. the README signposts and the generated illustrations must be current (--check); the
+//      README tree itself is not published here: the site explains the product, and the wiki
+//      (generated from the same tree) and the architecture pages carry the technical detail;
+//   2. static/build.json records the commit the footer and revision.txt show;
+//   3. Flowbite and Alpine are copied from node_modules (self-hosted, never a CDN);
+//   4. Tailwind 4 compiles site/styles/app.css;
+//   5. zola builds site/public (internal links checked as errors);
+//   6. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links.
 //
 //   node scripts/site-build.mjs [--base-url <url>] [--serve]
 
@@ -60,20 +61,11 @@ for (const lang of fs.readdirSync(path.join(SITE, 'static/social'))) {
 run('node', ['scripts/readme-index.mjs', '--check']);
 run('node', ['scripts/illustrations.mjs', '--check']);
 const baseUrl = opt('--base-url');
-run('node', ['scripts/readme-index.mjs', '--site', 'site/content/docs', ...(baseUrl ? ['--base', baseUrl] : ['--base', 'https://korczis.github.io/grand-finale/'])]);
-
-const index = JSON.parse(execFileSync('node', ['scripts/readme-index.mjs', '--json'], { cwd: ROOT, encoding: 'utf8' }));
-fs.mkdirSync(path.join(SITE, 'static/data'), { recursive: true });
-fs.writeFileSync(path.join(SITE, 'static/data/readme-index.json'), JSON.stringify(index));
-
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
 const commit = process.env.GITHUB_SHA || (head.status === 0 ? head.stdout.trim() : '0000000000000000000000000000000000000000');
 const build = {
   commit,
   built_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
-  folders: index.folders.length,
-  files: index.folders.reduce((n, f) => n + f.files.length, 0),
-  exempt: index.exempt.length,
 };
 fs.writeFileSync(path.join(SITE, 'static/build.json'), `${JSON.stringify(build, null, 2)}\n`);
 
@@ -82,7 +74,6 @@ fs.mkdirSync(vendor, { recursive: true });
 for (const [from, to] of [
   ['flowbite/dist/flowbite.min.js', 'flowbite.min.js'],
   ['alpinejs/dist/cdn.min.js', 'alpine.min.js'],
-  ['echarts/dist/echarts.min.js', 'echarts.min.js'],
 ]) {
   fs.copyFileSync(path.join(ROOT, 'node_modules', from), path.join(vendor, to));
 }
@@ -100,4 +91,4 @@ fs.writeFileSync(path.join(OUT, 'build.json'), `${JSON.stringify(build, null, 2)
 const kit = ['--config', 'site/site-kit.json', ...(baseUrl ? ['--site', `${baseUrl.replace(/\/$/, '')}/`] : []), '--commit', commit];
 run('node', ['scripts/vendor/site-kit/seo.mjs', OUT, ...kit]);
 run('node', ['scripts/vendor/site-kit/links.mjs', OUT, ...kit]);
-console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)}, ${build.folders} folders)`);
+console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)})`);
