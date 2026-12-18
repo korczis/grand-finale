@@ -11,7 +11,6 @@ alt = "en/use-cases/project-handover-to-successor/"
 alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.json --json"
 connectors_detection = []
-connectors_release = []
 editor = "simulace/"
 id = "maintainer-handover"
 inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná [potvrzení](/grand-finale/slovnik/#confirmation) „nezastihl/a jsem ho“", "Souhlas dvou ze tří serverů, pak 72 hodin [ochranné lhůty](/grand-finale/slovnik/#hold)"]
@@ -42,6 +41,94 @@ id = "family-business"
 image = "gen/audience-workshop.svg"
 path = "pro-koho/rodinna-firma/"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.connectors_release]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
+family = "release"
+group = "code"
+group_label = "Kód, repozitáře a infrastruktura"
+id = "infrastructure-runbook"
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "private-delivery"
+role_label = "soukromé doručení"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Provozní příručka infrastruktury"
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
+visibility = "recipients"
+visibility_label = "jen příjemci"
+
+[[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
+family = "release"
+group = "code"
+group_label = "Kód, repozitáře a infrastruktura"
+id = "repository-succession"
+path = "konektory/predani/predani-repozitare-nastupci/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "state-change"
+role_label = "změna stavu"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Předání repozitáře nástupci"
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+visibility = "restricted"
+visibility_label = "omezený okruh"
+
+[[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
+family = "release"
+group = "code"
+group_label = "Kód, repozitáře a infrastruktura"
+id = "source-archive"
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "private-delivery"
+role_label = "soukromé doručení"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Archiv zdrojového kódu"
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+visibility = "recipients"
+visibility_label = "jen příjemci"
+
+[[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
+family = "release"
+group = "continuity"
+group_label = "Kontinuita a provoz"
+id = "operational-handover"
+path = "konektory/predani/provozni-predani/"
+reversibility = "revocable"
+reversibility_label = "odvolatelné"
+role = "delegation"
+role_label = "delegování"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Provozní předání"
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
+visibility = "restricted"
+visibility_label = "omezený okruh"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -80,39 +167,9 @@ status = "implemented"
 title = "Simulátor s virtuálním časem"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.player.path.cycles.path]]
-node = "release"
-outcome = "effected"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
@@ -254,7 +311,7 @@ scenario = "maintainer-handover"
 [extra.sim]
 cycles = 1
 data = "sim/maintainer-handover.json"
-graph = "gen/graph/maintainer-founder.cs.json"
+graph = "gen/graph/run-maintainer-handover.cs.json"
 now = "2027-01-17T21:00:00Z"
 plan = "maintainer-founder"
 plan_digest = "sha256:0312184e415cb3733066e68af0ba9f9319ee3b82ec87a577cc4175af381147fb"

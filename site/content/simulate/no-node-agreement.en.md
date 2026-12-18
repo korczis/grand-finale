@@ -76,39 +76,9 @@ state_label = "Waiting"
 title = "A late reply stops the cycle"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release"]
-offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+11d", "+11d", "+11d1h", "+12d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.player.path.cycles.path]]
-node = "release"
-outcome = "paused"
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "release:release.2", "release.2:release.3", "step-16:release.4", "release.3:release.4", "release.4:release.5"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "release.2", "release.3", "step-16", "release.4", "release.5"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+11d", "+11d", "+11d1h", "+12d", "+12d"]
 
 [extra.prev]
 path = "en/simulate/recovery-after-lost-connection/"
@@ -126,7 +96,7 @@ title = "Node agreement on the same state"
 [extra.sim]
 cycles = 1
 data = "sim/no-agreement.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-no-agreement.en.json"
 now = "2027-01-18T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -376,28 +346,8 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
-then = "No node agreement: pause"
-waiting = "A node acknowledges the same state (+10d1h)"
-
-[[extra.steps]]
-at = "2027-01-14T09:00:00Z"
-cycle = 0
-detail = "no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
-engine_rule = "coordination.pause"
-intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
-kind = "status"
-kind_label = "status"
-label = "No node agreement: pause"
-n = 13
-node = "release"
-node_kind = "action"
-offset = "+10d"
 then = "A node acknowledges the same state"
 waiting = "A node acknowledges the same state (+10d1h)"
-
-[extra.steps.rule]
-path = "en/rules/node-agreement/"
-title = "Node agreement on the same state"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
@@ -408,7 +358,7 @@ intervene = "You (late reply or stand-down) and the servers (acknowledge or hold
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
-n = 14
+n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
@@ -424,7 +374,7 @@ intervene = "You (late reply or stand-down) and the servers (acknowledge or hold
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
-n = 15
+n = 14
 node = "release"
 node_kind = "action"
 offset = "+11d"
@@ -444,7 +394,7 @@ intervene = "You (late reply or stand-down) and the servers (acknowledge or hold
 kind = "request"
 kind_label = "request"
 label = "A node-agreement round opens"
-n = 16
+n = 15
 node = "release"
 node_kind = "action"
 offset = "+11d"
@@ -460,7 +410,7 @@ intervene = "You (late reply or stand-down) and the servers (acknowledge or hold
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
-n = 17
+n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
@@ -476,6 +426,26 @@ intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
+n = 17
+node = "release"
+node_kind = "action"
+offset = "+12d"
+then = "No node agreement: pause"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.steps.rule]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.steps]]
+at = "2027-01-16T09:00:00Z"
+cycle = 0
+detail = "no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
+engine_rule = "coordination.pause"
+intervene = "Only you, with a new authorized plan revision"
+kind = "status"
+kind_label = "status"
+label = "No node agreement: pause"
 n = 18
 node = "release"
 node_kind = "action"

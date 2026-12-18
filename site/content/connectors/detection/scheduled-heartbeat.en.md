@@ -8,9 +8,10 @@ title = "A scheduled heartbeat, and why automation cannot confirm you"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/pravidelny-heartbeat/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=scheduled-heartbeat,event-webhook,monitoring-window-observer,provider-health-observer"
 family = "detection"
-graph = "gen/connector-scheduled-heartbeat-en.svg"
 graph_alt = "Signal path: Device or job → Signal delivery → Source check → Recorded as activity → The plan's rule"
+graph_src = "gen/graph/connector-scheduled-heartbeat.en.json"
 group = "observation"
 group_label = "Technical observation"
 id = "scheduled-heartbeat"
@@ -164,14 +165,13 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "rehearsal"
-path = "en/topics/rehearsal/"
-title = "Rehearsing the plan"
+[extra.task]
+path = "en/connectors/detection/#watch-systems-and-availability"
+title = "Watch systems and availability"
 
 [extra.text]
 configure = ["Register the device or job that should ping.", "Decide whether the heartbeat serves as a device health report or only as a log entry.", "Set up a real challenge with a signed answer beside it."]
-demo = "The activity-is-not-proof simulation shows a heartbeat arriving in the middle of a window, the plan recording it, and the window still closing without confirmation."
+demo = "The activity-is-not-proof simulation shows a commit, a scheduled post and a transaction being recorded and confirming nothing. A heartbeat would be treated the same way."
 failure = "When the heartbeat disappears, the plan concludes nothing about you; the device may have run out of battery or lost the network. It records the gap and keeps waiting for your answer."
 inputs = ["a regular signal from a registered device or job"]
 interacts = "It can complement the window observer as evidence that a device on your side is alive. It never replaces your confirmation; an answer to a challenge on one of the channels does that."
@@ -213,4 +213,32 @@ id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "activity-not-proof"
+label = "Activity recorded, confirms nothing"
+n = 4
+offset = "+1d"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+step = "en/simulate/activity-is-not-proof/?step=4#s4"
+title = "Activity is not confirmation"
+watch = "Mere activity is recorded, and does not count as a confirmation."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
 +++

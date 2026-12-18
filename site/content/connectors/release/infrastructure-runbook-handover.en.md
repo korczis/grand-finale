@@ -8,9 +8,10 @@ title = "A server runbook for whoever takes your infrastructure over"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/provozni-prirucka-infrastruktury/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=infrastructure-runbook,collaborator-access,domain-dns-handover,source-archive"
 family = "release"
-graph = "gen/connector-infrastructure-runbook-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Delivery authorization → Encrypted runbook delivery → Outcome record"
+graph_src = "gen/graph/connector-infrastructure-runbook.en.json"
 group = "code"
 group_label = "Code, repositories and infrastructure"
 id = "infrastructure-runbook"
@@ -373,7 +374,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Source code archive"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -393,7 +394,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Repository transfer to a successor"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -407,19 +408,23 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
 id = "stopping"
 path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
+
+[extra.task]
+path = "en/connectors/release/#deliver-content-privately"
+title = "Deliver content privately"
 
 [extra.text]
 configure = ["List the services, servers, domains, backups and accounts they depend on.", "For each, write how to shut it down or hand it over safely, and what happens if nobody acts.", "Only name passwords and keys; hand them over separately through emergency access or a recovery package.", "Register the recipients' keys and verify them with them directly.", "Set a reminder to review the runbook regularly, and try the handover in the simulation."]
@@ -473,4 +478,67 @@ id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.use_cases]]
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "maintainer-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+13d1h"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+step = "en/simulate/project-handover-to-successor/?step=16#s16"
+title = "Handing a project to a named successor"
+watch = "The simulated handover of the runbook to the named successor; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "confidential-bundle"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
 +++

@@ -1,36 +1,64 @@
 {#- Flowbite Pro application shell: the top bar. Fixed and full width over the sidebar (z-30), the
-    sidebar toggle on phones, the logo, search, theme toggle, the language switch and the
+    sidebar toggle on phones, the logo, the finder (pages and connectors), theme toggle, the language switch and the
     source link, every target 44 px. The sections live in the sidebar; the switch leads to the
     same page in the other language and site.js keeps the simulation step across it. -#}
 <nav class="fixed start-0 top-0 z-30 w-full border-b border-default bg-neutral-primary" aria-label="Main">
   <div class="flex h-16 items-center justify-between gap-2 px-3 lg:px-5">
     <div class="flex min-w-0 items-center gap-1">
-    <button type="button" data-drawer-target="sidebar" data-drawer-toggle="sidebar" aria-controls="sidebar" aria-expanded="false" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base text-body hover:bg-neutral-secondary-soft focus:ring-2 focus:ring-neutral-tertiary lg:hidden" aria-label="{{ trans(key='menu', lang=lang) }}">
+    <button type="button" data-js data-drawer-target="sidebar" data-drawer-toggle="sidebar" aria-controls="sidebar" aria-expanded="false" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base text-body hover:bg-neutral-secondary-soft focus:ring-2 focus:ring-neutral-tertiary lg:hidden" aria-label="{{ trans(key='menu', lang=lang) }}">
       <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10"/></svg>
     </button>
+    <noscript><a href="#site-map" class="inline-flex min-h-11 items-center px-2 text-base font-medium text-fg-brand underline lg:hidden">{{ trans(key="menu_plain", lang=lang) }}</a></noscript>
     <a href="{{ base }}{{ trans(key='path_home', lang=lang) }}" class="flex min-h-11 min-w-11 items-center gap-2">
       <img src="{{ base }}favicon.svg" class="h-7 w-7" alt="" width="28" height="28">
       <span class="hidden text-base font-semibold whitespace-nowrap text-heading min-[360px]:inline sm:text-xl">{{ config.title }}</span>
     </a>
     </div>
-    <div class="flex items-center gap-1" x-data="search" @keydown.window.prevent.slash="open()">
-      <button type="button" @click="open()" class="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-base border border-default bg-neutral-secondary-medium px-2 text-base text-body hover:bg-neutral-secondary-soft lg:w-80 lg:px-3" aria-label="{{ trans(key='search', lang=lang) }}">
+    <div class="flex items-center gap-1" x-data="search" @keydown.window.slash="slash($event)" @gf:find.window="open()">
+      <button type="button" data-js @click="open()" aria-haspopup="dialog" class="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-base border border-default bg-neutral-secondary-medium px-2 text-base text-body hover:bg-neutral-secondary-soft lg:w-80 lg:px-3" aria-label="{{ trans(key='find', lang=lang) }}">
         <svg class="h-5 w-5 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
-        <span class="hidden flex-1 text-start lg:inline">{{ trans(key="search", lang=lang) }}</span><kbd class="hidden rounded border border-default px-1.5 text-xs lg:inline">/</kbd>
+        <span class="hidden flex-1 text-start lg:inline">{{ trans(key="find", lang=lang) }}</span><kbd class="hidden rounded border border-default px-1.5 text-xs lg:inline">/</kbd>
       </button>
-      <div x-cloak x-show="shown" x-transition.opacity class="fixed inset-0 z-50 flex items-start justify-center bg-neutral-primary-strong/60 p-4 pt-20" @keydown.escape.window="close()" @click.self="close()">
-        <div class="w-full max-w-2xl rounded-base border border-default bg-neutral-primary p-4 shadow-xl" role="dialog" aria-modal="true" aria-label="{{ trans(key='search', lang=lang) }}">
-          <label for="site-search" class="sr-only">{{ trans(key="search", lang=lang) }}</label>
-          <input id="site-search" x-ref="q" x-model.debounce.120ms="q" type="search" autocomplete="off" placeholder="{{ trans(key='search_placeholder', lang=lang) }}" class="block w-full rounded-base border border-default-medium bg-neutral-secondary-medium p-3 text-base text-heading focus:border-brand focus:ring-brand">
-          <ul class="mt-3 max-h-[60vh] space-y-1 overflow-y-auto" aria-live="polite">
-            <template x-for="r in results" :key="r.path">
-              <li><a :href="r.path" class="block rounded-base p-3 hover:bg-neutral-secondary-soft"><span class="block font-medium text-heading" x-text="r.title"></span><span class="block text-base text-body" x-text="r.snippet"></span></a></li>
+      {#- A native modal dialog: the browser keeps focus in it, closes it on Escape and gives the
+          focus back to whatever opened it. -#}
+      <dialog x-ref="box" @click.self="close()" @keydown="keys($event)" class="m-0 mx-auto mt-16 w-[calc(100vw-2rem)] max-w-2xl rounded-base border border-default bg-neutral-primary p-0 text-body shadow-xl backdrop:bg-black/50 sm:mt-20" aria-label="{{ trans(key='find', lang=lang) }}" data-finder>
+        <div class="flex max-h-[calc(100dvh-6rem)] flex-col p-4">
+          <div class="flex items-center gap-2">
+            <label for="site-search" class="sr-only">{{ trans(key="find", lang=lang) }}</label>
+            <input id="site-search" x-ref="q" x-model.debounce.120ms="q" type="search" autocomplete="off" placeholder="{{ trans(key='find_placeholder', lang=lang) }}" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand">
+            <button type="button" @click="close()" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base text-body hover:bg-neutral-secondary-soft" aria-label="{{ trans(key='find_close', lang=lang) }}"><svg class="size-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m6 6 12 12M18 6 6 18"/></svg></button>
+          </div>
+          <p class="sr-only" role="status" x-text="q && ready ? total + ' {{ trans(key='c_shown', lang=lang) }}' : ''"></p>
+          <div class="mt-3 min-h-0 flex-1 overflow-y-auto" data-find-results>
+            <div x-show="!q.trim()">
+              {%- set nav = load_data(path="static/gen/nav/questions." ~ lang ~ ".json") %}
+              <ul class="mb-4" data-questions>{% for a in nav %}<li><a href="{{ base }}{{ a.path }}" @click="close()" class="flex min-h-11 items-center rounded-base px-3 text-base font-medium text-heading hover:bg-neutral-secondary-soft focus-visible:outline-2 focus-visible:outline-brand" data-ask>{{ a.title }}</a></li>{% endfor %}</ul>
+              <p class="text-sm text-body-subtle">{{ trans(key="find_tries", lang=lang) }}</p>
+              <p class="mt-2 flex flex-wrap gap-2">{% for w in trans(key="find_tries_words", lang=lang) | split(pat="|") %}<button type="button" @click="q = '{{ w }}'; $refs.q.focus()" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-base text-heading hover:bg-neutral-secondary-soft" data-try>{{ w }}</button>{% endfor %}</p>
+            </div>
+            <template x-for="g in groups" :key="g.t">
+              <section class="mb-4" :aria-label="g.label" :data-find-group="g.t">
+                <h3 class="flex items-center justify-between gap-3 px-3 text-sm font-semibold text-body-subtle"><span><span x-text="g.label"></span> <span class="font-normal" x-show="g.n > g.hits.length" x-text="g.hits.length + ' / ' + g.n" data-find-cut></span></span><a x-show="g.more" :href="g.more" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ trans(key="find_all", lang=lang) }} →</a></h3>
+                <ul class="space-y-1">
+                  <template x-for="r in g.hits" :key="r.path">
+                    <li><a :href="r.path" @click="close()" class="block rounded-base px-3 py-2 hover:bg-neutral-secondary-soft focus-visible:outline-2 focus-visible:outline-brand" data-hit>
+                      <span class="flex flex-wrap items-center gap-x-2"><span class="font-medium text-heading" x-text="r.title"></span><span x-show="r.status" class="rounded-base border border-default px-2 py-0.5 text-xs text-body" x-text="r.status"></span></span>
+                      <span class="block text-sm text-body" x-text="[r.note, r.text].filter(Boolean).join(' · ')"></span>
+                      <span class="block text-sm text-body-subtle" x-show="r.trail" x-text="r.trail"></span></a></li>
+                  </template>
+                </ul>
+              </section>
             </template>
-            <li x-show="q && !results.length && ready" class="p-3 text-base text-body">{{ trans(key="search_none", lang=lang) }}</li>
-          </ul>
+            <div x-cloak x-show="q.trim() && ready && !total" class="p-3 text-base text-body" data-find-none>
+              <p>{{ trans(key="find_none", lang=lang) }}</p>
+              <p class="mt-3 flex flex-wrap gap-3"><button type="button" @click="q = ''; $refs.q.focus()" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-heading hover:bg-neutral-secondary-soft">{{ trans(key="find_clear", lang=lang) }}</button><a href="{{ base }}{{ trans(key='path_connectors', lang=lang) }}" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="nav_connectors", lang=lang) }}</a></p>
+            </div>
+            <p x-cloak x-show="failed" class="p-3 text-base text-fg-danger-strong" data-find-error>{{ trans(key="find_error", lang=lang) }}</p>
+          </div>
         </div>
-      </div>
-      <button type="button" x-data="theme" @click="toggle()" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base text-body hover:bg-neutral-secondary-soft" :aria-label="dark ? '{{ trans(key='theme_light', lang=lang) }}' : '{{ trans(key='theme_dark', lang=lang) }}'" aria-label="{{ trans(key='theme_dark', lang=lang) }}">
+      </dialog>
+      <script type="application/json" data-find-kinds>{ {%- for k in "input output feature rule scenario simulation audience question lesson guide mechanism page filter" | split(pat=" ") %}"{{ k }}": {{ trans(key="nav_kind_" ~ k, lang=lang) | json_encode() | safe }}, {% endfor %}"body": {{ trans(key="find_body", lang=lang) | json_encode() | safe }}, "more": {"input": "{{ base }}{{ trans(key='path_connectors_detection', lang=lang) }}", "output": "{{ base }}{{ trans(key='path_connectors_release', lang=lang) }}"}}</script>
+      <button type="button" data-js x-data="theme" @click="toggle()" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base text-body hover:bg-neutral-secondary-soft" :aria-label="dark ? '{{ trans(key='theme_light', lang=lang) }}' : '{{ trans(key='theme_dark', lang=lang) }}'" aria-label="{{ trans(key='theme_dark', lang=lang) }}">
         <svg x-show="!dark" class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 0 1-.5-17.986V3c-.354.966-.5 1.911-.5 3a9 9 0 0 0 9 9c.239 0 .254.018.488 0A9.004 9.004 0 0 1 12 21Z"/></svg>
         <svg x-cloak x-show="dark" class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M12 5V3m0 18v-2M7.05 7.05 5.636 5.636m12.728 12.728L16.95 16.95M5 12H3m18 0h-2M7.05 16.95l-1.414 1.414M18.364 5.636 16.95 7.05M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
       </button>

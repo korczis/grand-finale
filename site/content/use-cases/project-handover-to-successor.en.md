@@ -11,7 +11,6 @@ alt = "scenare/predani-projektu-nastupci/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.json --json"
 connectors_detection = []
-connectors_release = []
 editor = "en/simulate/"
 id = "maintainer-handover"
 inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that every [channel](/grand-finale/en/glossary/#channel) worked the whole time", 'Two signed "I could not reach him" [attestations](/grand-finale/en/glossary/#attestation)', "Two of three servers agreeing, then a 72-hour [hold](/grand-finale/en/glossary/#hold)"]
@@ -42,6 +41,94 @@ id = "family-business"
 image = "gen/audience-workshop.svg"
 path = "en/for/family-business/"
 title = "A family business: a late reply breaks nothing"
+
+[[extra.connectors_release]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+family = "release"
+group = "code"
+group_label = "Code, repositories and infrastructure"
+id = "infrastructure-runbook"
+path = "en/connectors/release/infrastructure-runbook-handover/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "private-delivery"
+role_label = "private delivery"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Infrastructure runbook"
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
+visibility = "recipients"
+visibility_label = "recipients only"
+
+[[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
+family = "release"
+group = "code"
+group_label = "Code, repositories and infrastructure"
+id = "repository-succession"
+path = "en/connectors/release/repository-transfer-to-successor/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "state-change"
+role_label = "state change"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Repository transfer to a successor"
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+visibility = "restricted"
+visibility_label = "restricted"
+
+[[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+family = "release"
+group = "code"
+group_label = "Code, repositories and infrastructure"
+id = "source-archive"
+path = "en/connectors/release/source-code-archive/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "private-delivery"
+role_label = "private delivery"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Source code archive"
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+visibility = "recipients"
+visibility_label = "recipients only"
+
+[[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
+family = "release"
+group = "continuity"
+group_label = "Continuity and operations"
+id = "operational-handover"
+path = "en/connectors/release/operational-handover/"
+reversibility = "revocable"
+reversibility_label = "revocable"
+role = "delegation"
+role_label = "delegation"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Operational handover"
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
+visibility = "restricted"
+visibility_label = "restricted"
 
 [[extra.crumbs]]
 label = "Home"
@@ -80,39 +167,9 @@ status = "implemented"
 title = "Simulator with virtual time"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.player.path.cycles.path]]
-node = "release"
-outcome = "effected"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -254,7 +311,7 @@ scenario = "maintainer-handover"
 [extra.sim]
 cycles = 1
 data = "sim/maintainer-handover.json"
-graph = "gen/graph/maintainer-founder.en.json"
+graph = "gen/graph/run-maintainer-handover.en.json"
 now = "2027-01-17T21:00:00Z"
 plan = "maintainer-founder"
 plan_digest = "sha256:0312184e415cb3733066e68af0ba9f9319ee3b82ec87a577cc4175af381147fb"

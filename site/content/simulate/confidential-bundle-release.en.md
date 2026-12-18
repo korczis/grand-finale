@@ -70,35 +70,9 @@ state_label = "Handed over"
 title = "Recovery after a lost connection"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "step-16:release.3", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
 
 [extra.prev]
 path = "en/simulate/contact-outage/"
@@ -130,7 +104,7 @@ title = "Only an authorized plan revision runs"
 [extra.sim]
 cycles = 1
 data = "sim/cancel-during-hold.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -397,7 +371,7 @@ node = "release"
 node_kind = "action"
 offset = "+10d1h"
 then = "A node acknowledges the same state"
-waiting = "The principal stands down: nothing happens (+10d12h)"
+waiting = "You stand down: nothing happens (+10d12h)"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
@@ -413,7 +387,7 @@ node = "release"
 node_kind = "action"
 offset = "+10d1h"
 then = "The plan's nodes agree; the hold runs"
-waiting = "The principal stands down: nothing happens (+10d12h)"
+waiting = "You stand down: nothing happens (+10d12h)"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
@@ -428,8 +402,8 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
-then = "The principal stands down: nothing happens"
-waiting = "The principal stands down: nothing happens (+10d12h)"
+then = "You stand down: nothing happens"
+waiting = "You stand down: nothing happens (+10d12h)"
 
 [extra.steps.rule]
 path = "en/rules/node-agreement/"
@@ -443,7 +417,7 @@ engine_rule = "cancel.stand_down"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 node = "release"
 node_kind = "action"

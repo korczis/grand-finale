@@ -8,9 +8,10 @@ title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/scheduled-heartbeat/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=scheduled-heartbeat,event-webhook,monitoring-window-observer,provider-health-observer"
 family = "detection"
-graph = "gen/connector-scheduled-heartbeat-cs.svg"
 graph_alt = "Cesta signálu: Zařízení nebo úloha → Doručení signálu → Kontrola zdroje → Zápis jako činnost → Pravidlo plánu"
+graph_src = "gen/graph/connector-scheduled-heartbeat.cs.json"
 group = "observation"
 group_label = "Technické pozorování"
 id = "scheduled-heartbeat"
@@ -164,14 +165,13 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
-[[extra.tags]]
-id = "rehearsal"
-path = "temata/zkouska-nanecisto/"
-title = "Zkouška nanečisto"
+[extra.task]
+path = "konektory/detekce/#sledovat-systemy-a-dostupnost"
+title = "Sledovat systémy a dostupnost"
 
 [extra.text]
 configure = ["Zaregistruj zařízení nebo úlohu, která se má ozývat.", "Rozhodni, jestli má heartbeat sloužit jako zpráva o zdraví zařízení, nebo jen jako záznam v deníku.", "Nastav vedle něj skutečnou výzvu s podepsanou odpovědí."]
-demo = "Simulace „činnost není důkaz“ ukáže, jak heartbeat dorazí uprostřed okna, plán ho zapíše a okno přesto skončí bez potvrzení."
+demo = "Simulace „činnost není důkaz“ ukáže commit, naplánovaný příspěvek a transakci, které plán zapíše a nic jimi nepotvrdí. S heartbeatem by naložil stejně."
 failure = "Když heartbeat zmizí, plán z toho nevyvozuje nic o tobě; zařízení se mohlo vybít nebo ztratit síť. Zapíše výpadek a dál čeká na tvou odpověď."
 inputs = ["pravidelný signál od zaregistrovaného zařízení nebo úlohy"]
 interacts = "Může doplnit pozorovatele okna jako důkaz, že zařízení na tvé straně žije. Tvé potvrzení nenahradí nikdy; to dělá odpověď na výzvu některým z kanálů."
@@ -213,4 +213,32 @@ id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "activity-not-proof"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 4
+offset = "+1d"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+step = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+title = "Aktivita není potvrzení"
+watch = "Pouhá aktivita se zaznamená, ale jako potvrzení neplatí."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=3#s3"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
 +++
