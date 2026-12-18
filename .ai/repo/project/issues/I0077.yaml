@@ -1,0 +1,28 @@
+id: I0077
+milestone: M008
+title: "How it works: the cycle and timeline follow the theme at real size; every step links"
+slug: how-it-works-readable
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Inline the plan graph and the reference timeline so they take the theme's tokens and keep their labels at real size, place timeline markers so none overlap, and give every node-kind card and heading an anchor with links to the steps it produced."
+why: "The owner on /jak-to-funguje/ (2026-12-18): ugly layout, missing interactivity, Flowbite rules broken; measured at 1440 px: a light box on the dark theme with ~8 px labels, markers 12-15 overlapping at d10, 9 of 9 cards and 9 of 11 headings without an anchor."
+scope:
+  - "xtask/src/svg.rs"
+  - "xtask/src/site.rs"
+  - "site/templates/gf/how.html"
+  - "site/styles/app.css"
+  - "tests/e2e/reader.spec.mjs"
+depends_on: []
+acceptance_criteria:
+  - "In dark, both pictures draw on a dark token and no label renders below 12 px"
+  - "No two timeline markers closer than 20 px"
+  - "Every node-kind card and h2 has a self link; each card links the reference steps its nodes produced"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check of /jak-to-funguje/ on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

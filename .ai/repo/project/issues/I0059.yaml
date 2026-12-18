@@ -1,0 +1,21 @@
+id: I0059
+milestone: M009
+title: "Deploy needs the Rust tests and the Lean check, not only the site job"
+slug: deploy-needs-every-gate
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The Pages deploy job needs rust, msrv and lean, so a red engine or proof never reaches production."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+scope:
+  - ".github/workflows/"
+depends_on: []
+acceptance_criteria:
+  - "deploy's needs include every gate"
+  - "A red gate blocks deploy, shown on a test branch"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

@@ -347,6 +347,7 @@ kind_label = "cyklus"
 label = "Začíná nový cyklus"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Neznámý stav: pozorování neúplné (+7d)"
 
@@ -361,6 +362,7 @@ kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Neznámý stav: pozorování neúplné (+7d)"
 
@@ -375,6 +377,7 @@ kind_label = "výsledek"
 label = "Neznámý stav: pozorování neúplné"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -393,6 +396,7 @@ kind_label = "stav"
 label = "Plán pozastaven"
 n = 4
 node = "review"
+node_kind = "pause"
 offset = "+7d"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 +++

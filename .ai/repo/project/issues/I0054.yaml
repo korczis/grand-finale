@@ -1,0 +1,24 @@
+id: I0054
+milestone: M009
+title: "A connector is simulated only when a fixture runs its capability"
+slug: connector-status-needs-a-run
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The derived connector status requires a scenario fixture that exercises the simulated_by capability; channel.chain (blockchain-signed-message) and the generic attestation behind independent-witness derive documented until one does."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+scope:
+  - "xtask/src/connectors.rs"
+  - "registry/connectors/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "The derivation reads the fixtures, never a typed status"
+  - "blockchain-signed-message and independent-witness show documented"
+  - "A test refuses simulated without a fixture run"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
