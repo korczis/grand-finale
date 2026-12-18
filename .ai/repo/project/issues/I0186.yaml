@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the merge commit and the served build that carries the engine"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T14:04:16Z
+started_at: 2026-12-18T14:04:06Z
+started_event: sha256:6a532e4dedaa8c4f9b759bbb1d1bbd7c5b9946bbc1e5e917b6899ac1d9c0626d
+verified_at: 2026-12-18T14:04:10Z
+verified_event: sha256:24d78b5969e67fec943b9d39b11b965f9295f2a6c07448033089997a11d9e901
+completed_at: 2026-12-18T14:04:16Z
+completed_event: sha256:3a0ae004e899b40ea9ac6bd0e0e885a2ca5a9edf903ca1c9a6a3fff0d76176de
+evidence:
+  - covers: "the merge commit and the served build that carries the engine"
+    type: ci
+    command: "npm run test:e2e with GF_LIVE=1 (workflow pages, job verify)"
+    result: "PR #84 merged as 464f0f8ca8c, an ancestor of the served commit; its tests in crates/gf-engine/tests/semantics.rs and the Lean model ran in that PR's checks; simulation.spec.mjs:18 replayed the fixtures in the served engine with the digests of the command line; production serves 26a9529c (build.json, 2026-12-18 14:44 CET); verify job of Pages run 50299941549 on it: 1700 passed, 1 failed, 1 skipped, the one failure being nav.spec.mjs:59 on its 30 s limit (I0215)"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50299941549"
+    commit: 26a9529cb1c5de6add45869f4fe0fcc9e03b8ed5
+    recorded_at: 2026-12-18T14:04:14Z
