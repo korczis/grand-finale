@@ -330,3 +330,26 @@ between 20:35Z and 20:45Z, in Czech; quoted as asked.
   zkontroluji produkci a pustím audit celého webu. Cena: jedno další nasazení, zhruba hodina čekání."
 - Consequence: #129 lands after #128, and after #127, whose checks were green first. The site audit
   then runs on production for I0027.
+
+## The engine repair and the words of a plan's state: pull requests #133 and #135
+
+Asked through the question dialog in session f88c6c5f-aeaa-4d03-8ed4-1bcee673c691 on 2026-12-18 at
+about 23:17Z, in Czech; quoted as asked.
+
+- Question: "Smím sloučit PR #133, opravu rozhodovacího jádra? Když výpadek všech kanálů přišel
+  přesně v sekundu, kdy plán poslal výzvu, jádro už vydanou výzvu zpětně smazalo ze stopy. Nově
+  vydaná výzva zůstává. Všechny kontroly jsou zelené (1976 testů webu, testy v Rustu, formální
+  model) a otisky sdílených příkladů se nemění."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Sloučení hned nasadí veřejný web, pak změnu ověřím na produkci. Cena: PR
+  #134 (podvržené odvolání) pak musí znovu vygenerovat 12 stránek pravidel a projít CI, asi 30 minut
+  navíc."
+- Question: "Smím sloučit i PR #135, jakmile jeho CI skončí zeleně? Editor po simulaci říká stav
+  plánu česky místo anglické věty „awaiting next cycle 1 opens“, přidává tři chybějící testy a
+  uzavírá záznamy čtyř hotových úkolů. Rozhodovací jádro ani otisky nemění. Předchozí verze prošla
+  celá, teď běží CI po sloučení s novou hlavní větví."
+- Answer: "Ano, až bude zelené (Recommended)"
+- What the option said: "Sloučím ho sám bez dalšího dotazu, jen když projdou všechny kontroly, a
+  ověřím ho na produkci. Cena: další nasazení veřejného webu, asi 40 minut i s kontrolou."
+- Consequence: #133 (I0213) landed as ee0a62a2 at 23:18Z. #135 (I0226) lands when every check of its
+  head is green. Neither answer covers #134, which the session that wrote it asks about itself.
