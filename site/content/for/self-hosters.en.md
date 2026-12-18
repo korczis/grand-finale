@@ -19,8 +19,10 @@ lang = "en"
 og_alt = "For integrators and self-hosters: one plan, one decision"
 og_image = "social/en/audience-self-hosters.png"
 path = "en/for/self-hosters/"
+portrait = "img/persona-self-hosters.webp"
 situation = "An operator wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
+templates = []
 title_tag = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.academy_links]]

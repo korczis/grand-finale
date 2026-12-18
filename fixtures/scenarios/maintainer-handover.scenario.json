@@ -1,0 +1,66 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "maintainer-handover",
+  "title": "A handover runbook reaches the named successor after verified silence",
+  "summary": "Every channel is verified healthy for the whole window, the maintainer does not confirm, two of three trusted contacts attest no contact, the coordinators agree and the 72-hour hold passes: the synthetic handover runbook is released (simulated) to the successor alone.",
+  "plan": "maintainer-founder",
+  "until": "13d12h",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.eva",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.filip",
+      "observation": "no_contact"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "window.elapsed_healthy",
+      "quorum.met",
+      "coordination.agreed",
+      "effect.simulated_release"
+    ]
+  }
+}

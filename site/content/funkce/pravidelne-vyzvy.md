@@ -101,5 +101,12 @@ id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.use_cases]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
 +++
 Periodicitu nese uzel `schedule`, ne hrana grafu: jeden graf popisuje jeden [cyklus](/grand-finale/slovnik/#cycle) a [plánovač](/grand-finale/slovnik/#schedule) ho opakuje. Každá [výzva](/grand-finale/slovnik/#challenge) má vlastní nonce, takže odpověď z minulého cyklu neplatí. [Kanály](/grand-finale/slovnik/#channel) jsou v této verzi simulované; skutečné doručování je registrované jako [neaktivní adaptér](/grand-finale/slovnik/#inert-adapter).

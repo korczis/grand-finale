@@ -324,6 +324,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+2d)"
 
 [[extra.steps]]
@@ -339,6 +340,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+2d)"
 
 [[extra.steps]]
@@ -354,6 +356,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "The window ends confirmed"
 waiting = "A new cycle opens (+14d)"
 
 [extra.steps.rule]
@@ -373,6 +376,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
 [extra.steps.rule]
@@ -392,6 +396,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+2d"
+then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
 [[extra.steps]]
@@ -407,6 +412,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+15d)"
 
 [[extra.steps]]
@@ -422,6 +428,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+15d)"
 
 [[extra.steps]]
@@ -437,6 +444,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.steps.rule]
@@ -456,6 +464,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.steps.rule]
@@ -475,5 +484,6 @@ n = 10
 node = "confirmed"
 node_kind = "complete"
 offset = "+15d"
+then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 +++

@@ -155,6 +155,18 @@ label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 8
 offset = "+21d"
 
+[[extra.applied]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.applied.steps]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
 [[extra.audiences]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
 id = "journalists"
@@ -246,4 +258,11 @@ id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.use_cases]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
 +++

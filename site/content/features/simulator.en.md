@@ -94,5 +94,12 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.use_cases]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 +++
 The simulator answers only what the runtime actually published ([challenges](/grand-finale/en/glossary/#challenge), escalations, rounds), signs with the published [test keys](/grand-finale/en/glossary/#test-key) and orders entries by receive time. The evaluator is a pure function `evaluate(plan, log, now)`.

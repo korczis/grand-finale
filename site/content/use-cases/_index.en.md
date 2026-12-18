@@ -94,4 +94,11 @@ path = "en/use-cases/regular-check-in/"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.items]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+path = "en/use-cases/project-handover-to-successor/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Handing a project to a named successor"
 +++

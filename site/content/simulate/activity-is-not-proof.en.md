@@ -8,6 +8,8 @@ weight = 9
 [extra]
 alt = "simulace/aktivita-neni-potvrzeni/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/automated-activity.scenario.json --json"
+editor = "en/simulate/"
 id = "activity-not-proof"
 kind = "simulation"
 lang = "en"
@@ -23,6 +25,36 @@ id = "confirmation-is-evidence"
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
+[[extra.counter]]
+path = "en/simulate/friend-confirmation/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.counter]]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.counter]]
+path = "en/simulate/recovery-after-lost-connection/"
+state = "effected"
+state_label = "Handed over"
+title = "Recovery after a lost connection"
+
+[[extra.counter]]
+path = "en/simulate/late-reply/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A late reply stops the cycle"
+
+[[extra.counter]]
+path = "en/simulate/regular-check-in/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A regular check-in: you answer and nothing happens"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -30,6 +62,22 @@ path = "en/"
 [[extra.crumbs]]
 label = "Simulation"
 path = "en/simulate/"
+
+[extra.next]
+path = "en/simulate/cautious-policy/"
+state = "paused"
+state_label = "Paused"
+title = "The same silence, a more cautious rule"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
+
+[extra.prev]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
 
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
@@ -86,6 +134,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Evidence rejected (+3h)"
 
 [[extra.steps]]
@@ -101,6 +150,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Evidence rejected"
 waiting = "Evidence rejected (+3h)"
 
 [[extra.steps]]
@@ -116,6 +166,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+3h"
+then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+1d)"
 
 [extra.steps.rule]
@@ -135,6 +186,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+2d)"
 
 [extra.steps.rule]
@@ -154,6 +206,7 @@ n = 5
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+4d)"
 
 [extra.steps.rule]
@@ -173,6 +226,7 @@ n = 6
 node = "window"
 node_kind = "window"
 offset = "+4d"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [extra.steps.rule]
@@ -192,6 +246,7 @@ n = 7
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "The friends' window ends (+10d)"
 
 [extra.steps.rule]
@@ -211,6 +266,7 @@ n = 8
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "The friends' window ends (+10d)"
 
 [extra.steps.rule]
@@ -230,6 +286,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Registered friends asked"
 waiting = "The friends' window ends (+10d)"
 
 [extra.steps.rule]
@@ -249,6 +306,7 @@ n = 10
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
 [[extra.steps]]
@@ -264,6 +322,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "The policy proposes, the host checked bounds"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [[extra.steps]]
@@ -279,6 +338,7 @@ n = 12
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "The friends' quorum is not met"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
@@ -298,11 +358,12 @@ n = 13
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -317,7 +378,19 @@ n = 14
 node = "review"
 node_kind = "pause"
 offset = "+10d"
+then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.story]
+outcome = "Activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses."
+situation = "Routine automated activity happens during the window, but the principal does not deliberately answer."
+
+[extra.story.audience]
+description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+id = "journalists"
+image = "gen/audience-outage.svg"
+path = "en/for/journalists/"
+title = "A journalist off the grid: a missed check-in is not an outage"
 
 [extra.use_case]
 description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."

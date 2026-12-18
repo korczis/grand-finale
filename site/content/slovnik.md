@@ -89,7 +89,7 @@ title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.groups.terms.uses]]
 path = "architektura/model-hrozeb/"
@@ -166,6 +166,10 @@ path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.terms.uses]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.groups.terms.uses]]
 path = "funkce/duveryhodne-kontakty/"
 title = "Důvěryhodné kontakty"
 
@@ -195,7 +199,7 @@ title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
@@ -311,7 +315,7 @@ title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/politika-navrhuje/"
@@ -466,6 +470,10 @@ path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.terms.uses]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.groups.terms.uses]]
 path = "funkce/pravidelne-vyzvy/"
 title = "Pravidelné výzvy"
 
@@ -537,7 +545,7 @@ title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/autorizovana-revize/"
@@ -568,6 +576,10 @@ title = "Stejné mlčení, opatrnější pravidlo"
 [[extra.groups.terms.uses]]
 path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
 
 [[extra.groups.terms.uses]]
 path = "funkce/duveryhodne-kontakty/"
@@ -637,7 +649,7 @@ title = "Neznámý stav není mlčení"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/ochranna-lhuta-a-odvolani/"
@@ -667,7 +679,7 @@ title = "Neznámý stav není mlčení"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
@@ -846,6 +858,10 @@ title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 [[extra.groups.terms.uses]]
 path = "scenare/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
 
 [[extra.groups.terms.uses]]
 path = "funkce/eskalace-a-ochranna-lhuta/"

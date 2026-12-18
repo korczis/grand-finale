@@ -8,6 +8,8 @@ weight = 5
 [extra]
 alt = "simulace/obnova-po-ztrate-spojeni/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/partition-recovery.scenario.json --json"
+editor = "en/simulate/"
 id = "recovery-after-outage"
 kind = "simulation"
 lang = "en"
@@ -23,6 +25,54 @@ id = "unknown-is-a-state"
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
+[[extra.counter]]
+path = "en/simulate/friend-confirmation/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.counter]]
+path = "en/simulate/contact-outage/"
+state = "paused"
+state_label = "Paused"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.counter]]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.counter]]
+path = "en/simulate/no-node-agreement/"
+state = "paused"
+state_label = "Paused"
+title = "Missing node agreement leads to a pause"
+
+[[extra.counter]]
+path = "en/simulate/late-reply/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A late reply stops the cycle"
+
+[[extra.counter]]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[[extra.counter]]
+path = "en/simulate/activity-is-not-proof/"
+state = "paused"
+state_label = "Paused"
+title = "Activity is not confirmation"
+
+[[extra.counter]]
+path = "en/simulate/regular-check-in/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A regular check-in: you answer and nothing happens"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -30,6 +80,22 @@ path = "en/"
 [[extra.crumbs]]
 label = "Simulation"
 path = "en/simulate/"
+
+[extra.next]
+path = "en/simulate/no-node-agreement/"
+state = "paused"
+state_label = "Paused"
+title = "Missing node agreement leads to a pause"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
+
+[extra.prev]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
@@ -112,6 +178,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -127,6 +194,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -142,6 +210,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -161,6 +230,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -180,6 +250,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -199,6 +270,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+8d)"
 
 [[extra.steps]]
@@ -214,6 +286,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+8d6h)"
 
 [extra.steps.rule]
@@ -233,6 +306,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
 [extra.steps.rule]
@@ -252,6 +326,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.steps]]
@@ -267,6 +342,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
@@ -286,11 +362,12 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -305,6 +382,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "A node acknowledges the same state"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.steps]]
@@ -320,6 +398,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "A node sees a different state"
 waiting = "The round fails (+11d)"
 
 [[extra.steps]]
@@ -335,6 +414,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "The round fails"
 waiting = "The round fails (+11d)"
 
 [extra.steps.rule]
@@ -354,6 +434,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+11d1h)"
 
 [extra.steps.rule]
@@ -373,6 +454,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "A node acknowledges the same state"
 waiting = "A node acknowledges the same state (+11d1h)"
 
 [[extra.steps]]
@@ -388,6 +470,7 @@ n = 17
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "A node acknowledges the same state"
 waiting = "Simulated effect (nothing is sent) (+12d1h)"
 
 [[extra.steps]]
@@ -403,6 +486,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "The plan's servers agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+12d1h)"
 
 [[extra.steps]]
@@ -418,6 +502,7 @@ n = 19
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Simulated effect (nothing is sent)"
 waiting = "Simulated effect (nothing is sent) (+12d1h)"
 
 [extra.steps.rule]
@@ -437,11 +522,23 @@ n = 20
 node = "release"
 node_kind = "action"
 offset = "+12d1h"
+then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.story]
+outcome = "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id."
+situation = "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered."
+
+[extra.story.audience]
+description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
 
 [extra.use_case]
 description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."

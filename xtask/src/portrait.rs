@@ -59,6 +59,7 @@ pub enum Badge {
     Lock,
     Partition,
     Terminal,
+    Branch,
 }
 
 /// The person of an audience motif (`registry/audiences.toml` `motif`).
@@ -134,6 +135,16 @@ pub fn persona(motif: &str) -> Result<Persona, String> {
             W::Shirt,
             E::Headset,
             B::Terminal,
+        ),
+        "successor" => p(
+            "#d9a07a",
+            "#4a3426",
+            "#41556b",
+            H::Curly,
+            "#334155",
+            W::Hoodie,
+            E::Glasses,
+            B::Branch,
         ),
         other => {
             return Err(format!(
@@ -495,6 +506,10 @@ fn badge(s: &mut String, b: Badge) {
         Badge::Terminal => {
             let _ = writeln!(s, "<rect x=\"18\" y=\"18\" width=\"114\" height=\"70\" rx=\"8\" fill=\"{ink}\"/><text x=\"30\" y=\"46\" font-size=\"15\" fill=\"#93c5fd\" font-family=\"monospace\">$ check</text><text x=\"30\" y=\"72\" font-size=\"15\" fill=\"#86efac\" font-family=\"monospace\">ok 15/15</text>");
         }
+        Badge::Branch => {
+            // A branch handed on: the line that forks to the successor's commit.
+            let _ = writeln!(s, "<path d=\"M52 28 V80 M52 62 C52 40 100 52 100 34\" fill=\"none\" stroke=\"{ink}\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"52\" cy=\"26\" r=\"9\" fill=\"#fff\" stroke=\"{ink}\" stroke-width=\"4\"/><circle cx=\"52\" cy=\"82\" r=\"9\" fill=\"#fff\" stroke=\"{ink}\" stroke-width=\"4\"/><circle cx=\"100\" cy=\"32\" r=\"9\" fill=\"#047857\"/>");
+        }
     }
     s.push_str("</g>\n");
 }
@@ -512,6 +527,7 @@ mod tests {
             "bundle",
             "partition",
             "nodes",
+            "successor",
         ];
         let mut seen = Vec::new();
         for m in motifs {
@@ -523,6 +539,18 @@ mod tests {
             seen.push(s);
         }
         assert!(persona("unknown").is_err());
+    }
+
+    /// An audience without an editorial photograph gets its motif's person drawn at the
+    /// photographs' size, and its illustration.
+    #[test]
+    fn a_motif_without_a_photograph_is_drawn() {
+        let s = crate::svg::portrait("successor").unwrap();
+        assert!(s.contains("viewBox=\"0 0 768 480\"") && s.ends_with("</g>\n</svg>\n"));
+        assert!(crate::svg::portrait("unknown").is_err());
+        assert!(crate::svg::motif("successor")
+            .unwrap()
+            .ends_with("</svg>\n"));
     }
 
     #[test]

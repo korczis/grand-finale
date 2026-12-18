@@ -8,6 +8,8 @@ weight = 11
 [extra]
 alt = "simulace/bezne-potvrzeni/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/timely-confirmation.scenario.json --json"
+editor = "en/simulate/"
 id = "regular-check-in"
 kind = "simulation"
 lang = "en"
@@ -23,6 +25,36 @@ id = "confirmation-is-evidence"
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
+[[extra.counter]]
+path = "en/simulate/contact-outage/"
+state = "paused"
+state_label = "Paused"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.counter]]
+path = "en/simulate/recovery-after-lost-connection/"
+state = "effected"
+state_label = "Handed over"
+title = "Recovery after a lost connection"
+
+[[extra.counter]]
+path = "en/simulate/no-node-agreement/"
+state = "paused"
+state_label = "Paused"
+title = "Missing node agreement leads to a pause"
+
+[[extra.counter]]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[[extra.counter]]
+path = "en/simulate/activity-is-not-proof/"
+state = "paused"
+state_label = "Paused"
+title = "Activity is not confirmation"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -30,6 +62,22 @@ path = "en/"
 [[extra.crumbs]]
 label = "Simulation"
 path = "en/simulate/"
+
+[extra.next]
+path = "en/simulate/project-handover-to-successor/"
+state = "effected"
+state_label = "Handed over"
+title = "Handing a project to a named successor"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
+offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
+
+[extra.prev]
+path = "en/simulate/cautious-policy/"
+state = "paused"
+state_label = "Paused"
+title = "The same silence, a more cautious rule"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
@@ -93,6 +141,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+2d)"
 
 [[extra.steps]]
@@ -108,6 +157,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+2d)"
 
 [[extra.steps]]
@@ -123,6 +173,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "The window ends confirmed"
 waiting = "A new cycle opens (+14d)"
 
 [extra.steps.rule]
@@ -142,6 +193,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
 [extra.steps.rule]
@@ -161,6 +213,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+2d"
+then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
 [[extra.steps]]
@@ -176,6 +229,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+15d)"
 
 [[extra.steps]]
@@ -191,6 +245,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+15d)"
 
 [[extra.steps]]
@@ -206,6 +261,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.steps.rule]
@@ -225,6 +281,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.steps.rule]
@@ -244,7 +301,12 @@ n = 10
 node = "confirmed"
 node_kind = "complete"
 offset = "+15d"
+then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+outcome = "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent."
+situation = "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code."
 
 [extra.use_case]
 description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."

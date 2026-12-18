@@ -225,6 +225,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -240,6 +241,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -255,6 +257,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
 [extra.steps.rule]
@@ -274,6 +277,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
 [extra.steps.rule]
@@ -293,6 +297,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
 [extra.steps.rule]
@@ -312,6 +317,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
 [[extra.steps]]
@@ -327,6 +333,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+7d2h"
+then = "Pozdní platná odpověď: odvolání"
 waiting = "Pozdní platná odpověď: odvolání (+8d)"
 
 [extra.steps.rule]
@@ -346,6 +353,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.steps.rule]
@@ -365,5 +373,6 @@ n = 9
 node = ""
 node_kind = "schedule"
 offset = "+8d"
+then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 +++

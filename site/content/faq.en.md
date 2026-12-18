@@ -127,11 +127,11 @@ status = "implemented"
 title = "A friend attests under their own identity"
 
 [[extra.faq.sources]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.faq]]
 a = "An operator holding plaintext and a publishing credential can, which is why per-recipient encryption and threshold key release are the design (ADR 0009)."

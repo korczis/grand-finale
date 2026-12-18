@@ -97,7 +97,7 @@
   /** A node's height: the kind's name and the plan's label, wrapped to the node's width. */
   function textHeight(n, w, size) {
     const perLine = Math.max(8, Math.floor((w - 24) / (size.font * 0.56)));
-    const lines = Math.ceil(n.kind_name.length / perLine) + Math.ceil(n.label.length / perLine);
+    const lines = Math.ceil(n.kind_name.length / perLine) + Math.ceil(n.sub.length / perLine);
     return Math.max(size.h, Math.ceil(lines * size.font * 1.3 + 22));
   }
 
@@ -126,7 +126,7 @@
       const c = box.get(n.id);
       els.push({
         group: 'nodes',
-        data: { ...n, text: `${n.kind_name}\n${n.label}`, w: c.width, h: c.height, font: size.font },
+        data: { ...n, text: `${n.kind_name}\n${n.sub}`, w: c.width, h: c.height, font: size.font },
         position: centre(c),
         classes: `node kind-${n.kind}${n.status === 'simulated' ? ' simulated' : ''}`,
       });
@@ -218,6 +218,10 @@
       { selector: 'node.on', style: { 'border-width': 2.5, 'border-color': brand } },
       { selector: 'edge.on', style: { width: 3, 'line-color': brand, 'target-arrow-color': brand, opacity: 1 } },
       { selector: 'node.port.on', style: { 'background-color': brand, color: brand, opacity: 1 } },
+      { selector: 'node.node.now', style: {
+        'border-width': 3, 'border-color': brand, opacity: 1, 'underlay-color': brand,
+        'underlay-opacity': 0.16, 'underlay-padding': 8, 'underlay-shape': 'round-rectangle',
+      } },
     ];
     for (const [kind, v] of Object.entries(KIND_ACCENT)) {
       const c = token(v, brand);
@@ -227,7 +231,7 @@
   }
 
   document.addEventListener('alpine:init', () => {
-    window.Alpine.data('gfGraph', (src, focus = '') => ({
+    window.Alpine.data('gfGraph', (src, focus = '', max = 0) => ({
       state: 'idle',
       error: '',
       dir: '',
@@ -246,6 +250,9 @@
         }, { rootMargin: '400px' });
         io.observe(this.fig);
         this.ro = new ResizeObserver(() => this.cy && this.layout());
+        window.addEventListener('gf:step', (ev) => this.mark(ev.detail.node));
+        // A trace or a step may arrive before the drawing exists; it is kept and applied after.
+        window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
         new MutationObserver(() => this.cy && this.cy.style(style()))
           .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
       },
@@ -267,12 +274,11 @@
           // to the one Cytoscape hands its events.
           cy.__v_skip = true;
           this.cy = cy;
-          this.cy.on('tap', 'node.node', (ev) => this.select(ev.target.id(), false));
+          this.cy.on('tap', 'node.node', (ev) => this.pick(ev.target.id(), false));
           this.cy.on('tap', (ev) => ev.target === ev.cy && this.select(null, false));
           this.$refs.canvas.__gf = this;
           await this.layout();
           this.ro.observe(this.$refs.canvas);
-          window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
           if (focus) this.select(focus, false);
           this.state = 'ready';
         } catch (e) {
@@ -298,7 +304,10 @@
         }
         if (run !== this.seq) return;
         const scale = Math.min(1, width / laid.width);
-        const h = this.full ? window.innerHeight - 72 : Math.max(220, Math.ceil(laid.height * scale) + 4);
+        let h = this.full ? window.innerHeight - 72 : Math.max(220, Math.ceil(laid.height * scale) + 4);
+        // On a phone or tablet the drawing takes about half the screen, so the narration beside
+        // it stays in view.
+        if (max && !this.full) h = Math.min(h, innerWidth < 1024 ? Math.max(220, Math.round(innerHeight / 2)) : max);
         this.$refs.canvas.style.height = `${h}px`;
         const sel = this.selected && this.selected.id;
         this.cy.batch(() => {
@@ -310,12 +319,26 @@
         this.fit();
         if (sel) this.cy.$id(sel).select();
         if (this.traced) this.trace(this.traced);
+        if (this.now) this.mark(this.now);
         this.fig.dataset.dir = dir;
         this.fig.dataset.scale = this.cy.zoom().toFixed(2);
       },
+      /** The whole drawing; one taller than the canvas (a height limit) fits the width and
+       * starts at the top, the current step then keeps itself in view. */
       fit() {
-        this.cy.fit(undefined, 4);
-        if (this.cy.zoom() > 1 && !this.full) this.cy.zoom(1) && this.cy.center();
+        const w = this.cy.width();
+        const bb = this.cy.elements().boundingBox();
+        // The margin holds the current step's highlight (border and underlay), so it never
+        // reaches past the canvas.
+        const pad = 12;
+        const z = Math.min(1, (w - 2 * pad) / bb.w);
+        if (!this.full && bb.h * z > this.cy.height() - 2 * pad) {
+          this.cy.zoom(z);
+          this.cy.pan({ x: (w - bb.w * z) / 2 - bb.x1 * z, y: pad - bb.y1 * z });
+        } else {
+          this.cy.fit(undefined, pad);
+          if (this.cy.zoom() > 1 && !this.full) this.cy.zoom(1) && this.cy.center();
+        }
         this.home = this.cy.zoom();
         this.cy.minZoom(this.home / 2);
       },
@@ -400,9 +423,30 @@
         this.selected = { ...this.graph.nodes.find((x) => x.id === id), out };
         if (center) this.cy.animate({ center: { eles: n } }, { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250 });
       },
+      /** A reader chose a node (a tap, the text version, the inspector): select it and say so,
+       * so a simulation on the page can move to the step on it. */
+      pick(id, center) {
+        this.select(id, center);
+        window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id } }));
+      },
+      /** Mark the node the simulation's current step is on, and bring it into view when it is
+       * outside the canvas. */
+      mark(node) {
+        this.now = node;
+        if (!this.cy) return;
+        this.cy.nodes('.now').removeClass('now');
+        const n = node && this.cy.$id(node);
+        if (!n || n.empty()) return;
+        n.addClass('now');
+        const b = n.renderedBoundingBox();
+        if (b.x1 >= 0 && b.y1 >= 0 && b.x2 <= this.cy.width() && b.y2 <= this.cy.height()) return;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.cy.animate({ center: { eles: n } }, { duration: reduce ? 0 : 300 });
+      },
       /** Mark the path an engine trace took; everything it did not touch is dimmed. */
       trace(t) {
         this.traced = t;
+        if (!this.cy) return;
         const on = new Set();
         const edges = new Set();
         for (const c of t.cycles) {

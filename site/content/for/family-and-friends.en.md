@@ -19,8 +19,10 @@ lang = "en"
 og_alt = "What a friend sees when asked to confirm"
 og_image = "social/en/audience-family-friends.png"
 path = "en/for/family-and-friends/"
+portrait = "img/persona-family-friends.webp"
 situation = "Ana receives a request: confirm within three days whether you reached Jana. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
 steps = ["Jana's window elapsed and the channels verifiably worked.", "Ana, Ben and Cyril receive a request valid for three days.", "Ana signs: I reached her (her basis stays with her; only a digest is stored).", "The cycle closes as confirmed; the next challenge comes on schedule."]
+templates = []
 title_tag = "What a friend sees when asked to confirm · Grand Finale"
 
 [[extra.academy_links]]
@@ -557,11 +559,11 @@ status = "implemented"
 title = "A friend attests under their own identity"
 
 [[extra.rules]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [extra.use_case]
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."

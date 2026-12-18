@@ -139,6 +139,23 @@ label = "A friend attests: no contact"
 n = 13
 offset = "+22d6h"
 
+[[extra.applied]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact"
+n = 8
+offset = "+8d6h"
+
 [[extra.audiences]]
 description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
 id = "family-friends"

@@ -8,6 +8,8 @@ weight = 2
 [extra]
 alt = "simulace/potvrzeni-pritelem/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/friend-confirms-contact.scenario.json --json"
+editor = "en/simulate/"
 id = "friend-confirmation"
 kind = "simulation"
 lang = "en"
@@ -23,6 +25,36 @@ id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
 
+[[extra.counter]]
+path = "en/simulate/contact-outage/"
+state = "paused"
+state_label = "Paused"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.counter]]
+path = "en/simulate/recovery-after-lost-connection/"
+state = "effected"
+state_label = "Handed over"
+title = "Recovery after a lost connection"
+
+[[extra.counter]]
+path = "en/simulate/no-node-agreement/"
+state = "paused"
+state_label = "Paused"
+title = "Missing node agreement leads to a pause"
+
+[[extra.counter]]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[[extra.counter]]
+path = "en/simulate/activity-is-not-proof/"
+state = "paused"
+state_label = "Paused"
+title = "Activity is not confirmation"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -30,6 +62,22 @@ path = "en/"
 [[extra.crumbs]]
 label = "Simulation"
 path = "en/simulate/"
+
+[extra.next]
+path = "en/simulate/contact-outage/"
+state = "paused"
+state_label = "Paused"
+title = "Contact outage: unknown, not escalation"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "confirmed"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
+[extra.prev]
+path = "en/simulate/digital-archive-handover/"
+state = "effected"
+state_label = "Handed over"
+title = "Passing a digital archive to a designated recipient"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
@@ -93,6 +141,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -108,6 +157,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -123,6 +173,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: contact (+8d)"
 
 [extra.steps.rule]
@@ -142,6 +193,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: contact (+8d)"
 
 [extra.steps.rule]
@@ -161,6 +213,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Registered friends asked"
 waiting = "A friend attests: contact (+8d)"
 
 [extra.steps.rule]
@@ -180,6 +233,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "A friend attests: contact"
 waiting = "A friend attests: contact (+8d)"
 
 [[extra.steps]]
@@ -195,6 +249,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [[extra.steps]]
@@ -210,6 +265,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.steps.rule]
@@ -229,7 +285,19 @@ n = 9
 node = "confirmed"
 node_kind = "complete"
 offset = "+8d"
+then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+outcome = "The cycle closes as confirmed; no effect; the next challenge on schedule."
+situation = "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal."
+
+[extra.story.audience]
+description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
 
 [extra.use_case]
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."

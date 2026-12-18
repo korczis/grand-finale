@@ -89,7 +89,7 @@ title = "A friend attests under their own identity"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.groups.terms.uses]]
 path = "en/architecture/threat-model/"
@@ -166,6 +166,10 @@ path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.groups.terms.uses]]
 path = "en/features/escalation-and-grace/"
 title = "Escalation and grace periods"
 
@@ -187,7 +191,7 @@ title = "Self-hosted independent nodes"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/node-agreement/"
@@ -303,7 +307,7 @@ title = "Neither activity nor a link fetch is a confirmation"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/policy-proposes-host-enforces/"
@@ -446,6 +450,10 @@ path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.groups.terms.uses]]
 path = "en/features/regular-check-ins/"
 title = "Regular check-ins"
 
@@ -509,7 +517,7 @@ title = "A friend attests under their own identity"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/authorized-revision/"
@@ -554,6 +562,10 @@ path = "en/use-cases/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.groups.terms.uses]]
 path = "en/features/trusted-contacts/"
 title = "Trusted contacts"
 
@@ -593,7 +605,7 @@ title = "Unknown is not silence"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/node-agreement/"
@@ -659,7 +671,7 @@ title = "Unknown is not silence"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/node-agreement/"
@@ -821,7 +833,7 @@ title = "A friend attests under their own identity"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/node-agreement/"
@@ -866,6 +878,10 @@ title = "A confidential bundle and a stand-down in the hold"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 
 [[extra.groups.terms.uses]]
 path = "en/features/escalation-and-grace/"
@@ -958,6 +974,10 @@ other = "kanál"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 
 [[extra.groups.terms.uses]]
 path = "en/features/regular-check-ins/"

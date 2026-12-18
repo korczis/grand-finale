@@ -12,10 +12,10 @@
 </nav>
 {%- for g in ex.groups %}
 <section class="mt-10" aria-labelledby="group-{{ g.id }}">
-  <h2 id="group-{{ g.id }}" class="mb-3 scroll-mt-24 text-2xl font-bold text-heading">{{ g.title }}</h2>
+  <h2 id="group-{{ g.id }}" class="mb-3 text-2xl font-bold text-heading">{{ g.title }}</h2>
   <dl class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
     {%- for t in g.terms %}
-    <div id="{{ t.id }}" class="scroll-mt-24 p-5 target:bg-brand-softer" data-term>
+    <div id="{{ t.id }}" class="p-5 target:bg-brand-softer" data-term>
       <dt class="text-lg font-semibold text-heading"><a href="#{{ t.id }}" class="inline-flex min-h-11 items-center hover:underline"><span>{{ t.name | markdown(inline=true) | safe }}</span></a></dt>
       <dd class="text-base text-body-subtle">{{ trans(key="glossary_other", lang=lang) }}: <span lang="{{ other_lang }}">{{ t.other | markdown(inline=true) | safe }}</span></dd>
       <dd class="mt-2 max-w-3xl text-body">{{ t.definition | markdown(inline=true) | safe }}</dd>
