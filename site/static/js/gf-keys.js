@@ -56,14 +56,6 @@
           plan.authorization = { verifier: signer, digest, signature: await this.sign(keys[signer], text) };
           Object.assign(this, { plan, keys, log: [], now: plan.nodes.find((n) => n.spec.type === 'schedule').spec.first });
           this.judge();
-          // Silence counts only on channels known to be healthy; here that is a given input.
-          const asked = this.request('challenge');
-          for (const channel of asked.channels) {
-            this.receive('simulator', {
-              type: 'channel_health', channel, from: asked.opened_at, to: asked.expires_at, status: 'healthy', complete: true,
-            });
-          }
-          this.judge();
         } catch (e) {
           this.fail(e);
         }
@@ -148,6 +140,16 @@
       /** Nobody does anything until the next deadline the engine is waiting for. */
       wait() {
         this.now = this.trace.status.next_deadline;
+        // Silence counts only on channels known to be healthy; here that is a given input. A monitor
+        // can report on a window only once it has ended.
+        const asked = this.request('challenge');
+        if (this.now === asked.expires_at) {
+          for (const channel of asked.channels) {
+            this.receive('simulator', {
+              type: 'channel_health', channel, from: asked.opened_at, to: asked.expires_at, status: 'healthy', complete: true,
+            });
+          }
+        }
         this.judge();
       },
       friends() {
