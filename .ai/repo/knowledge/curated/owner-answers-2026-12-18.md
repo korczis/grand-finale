@@ -274,6 +274,32 @@ between 17:35Z and 17:59Z, in Czech; quoted as asked.
   issue's own `why` quotes "Ano, opravit (Recommended)" and "Ano, opravit stejně (Recommended)" from
   session df513bc2, given before the repair landed. The question was not needed; the answer agrees.
 
+## The fourth train, and the wiki once more
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18 at
+19:01Z and answered at 19:35Z, in Czech; quoted as asked.
+
+- Question: "Smím nechat sloučit PR #128 v Grand Finale do main a tím ho nasadit na veřejný web?
+  Přináší celou cestu motorkáře Jonáše od příběhu až po příkazovou řádku a jeho jízdu minutu po
+  minutě (odchod z trasy, ztracená poloha, zapomenuté ohlášení). K tomu tři opravy: uzavřený cyklus
+  se konečně hlásí jako uzavřený, graf řekne, když se nepodařilo ho nakreslit, a engine už do
+  záznamu nezapíše okamžik, který teprve přijde. Rozhodnutí ani účinky enginu se nemění. Všechno je
+  simulace."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Až bude celé CI zelené a web poslouží a ověří #123. Místně prošlo všech
+  1909 testů v prohlížeči. Cena: změní se otisk záznamu jednoho uloženého scénáře (no-agreement) a
+  čeká nás jedno další nasazení."
+- Question: "Smím po nasazení #128 jednou znovu zveřejnit wiki Grand Finale na GitHubu? Čtyři
+  odkazy na stránce Derivation Map dnes otevírají syrový text místo stránky. Oprava je v #128, na
+  veřejnou wiki se ale dostane až novým zveřejněním."
+- Answer: "Ano, po #128 (Recommended)"
+- What the option said: "Zveřejním ji jednou z hlavní větve, až bude #128 na produkci ověřený.
+  Nejdřív zkontroluji, že nikdo wiki ručně neupravil a že v ní není nic soukromého. Cena: veřejná
+  změna více stránek najednou."
+- Consequence: #128 lands once its checks are green and production serves and has verified #123.
+  The session that asked merges it. The wiki is then published once from main; the answer covers
+  that one publication.
+
 ## The long texts: pull request #127 and the branch after it
 
 Asked through the question dialog in session 7e027337-ddf9-4ee4-950f-b0d29373962b on 2026-12-18
@@ -288,3 +314,19 @@ at about 18:56Z, in Czech; quoted as asked.
   změnou."
 - Consequence: #127 (I0219) and then feature/page-family-articles (I0220) land, each with all its
   checks green. The owner reads the texts on the live site; changes they ask for are a new change.
+
+## The small repairs: pull request #129
+
+Asked through the question dialog in session 7e68c684-e863-4068-a7fb-c1a3f632390c on 2026-12-18
+between 20:35Z and 20:45Z, in Czech; quoted as asked.
+
+- Question: "Smím sloučit PR #129 v Grand Finale do main a tím ho nasadit na veřejný web? Jsou v něm
+  malé opravy: odkazy v odpovědích na stránce otázek byly v tmavém režimu skoro nečitelné, stahování
+  nástrojů v CI teď přežije krátký výpadek sítě (kvůli němu dnes večer spadlo jedno nasazení) a
+  grafické knihovny hlídá test velikosti. Dál zapisuje 14 hotových úkolů a tvoje dnešní odpovědi.
+  Engine, plány ani scénáře nemění. Druhá relace opravu čitelnosti přečetla bez námitek."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Až bude na main #128, celé CI zelené a web poslouží a ověří #128. Po nasazení
+  zkontroluji produkci a pustím audit celého webu. Cena: jedno další nasazení, zhruba hodina čekání."
+- Consequence: #129 lands after #128, and after #127, whose checks were green first. The site audit
+  then runs on production for I0027.
