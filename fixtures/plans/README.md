@@ -17,5 +17,6 @@ Fixture plans (grand-finale.plan/v1), signed with the published test keys by car
 | [journalist-cautious.plan.json](journalist-cautious.plan.json) | Synthetic journalist, cautious policy: escalate after two missed cycles |
 | [journalist.plan.json](journalist.plan.json) | Synthetic journalist: check-in every 14 days |
 | [maintainer-founder.plan.json](maintainer-founder.plan.json) | Synthetic maintainer: the handover runbook goes to the named successor alone |
+| [walk-home.plan.json](walk-home.plan.json) | Synthetic walk home: a missed check-in or an SOS raises only a safety notice |
 
 <!-- readme-index:end -->

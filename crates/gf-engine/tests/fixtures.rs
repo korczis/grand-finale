@@ -107,6 +107,10 @@ const PLANS: &[(&str, &str)] = &[
         "journalist-cautious",
         "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73",
     ),
+    (
+        "walk-home",
+        "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+    ),
 ];
 
 fn root() -> PathBuf {
@@ -180,7 +184,8 @@ fn every_existing_effect_stays_class_c() {
         assert_eq!(e.class(), EffectClass::SensitiveRelease, "{e:?}");
         assert!(e.class().guarded());
     }
-    for (id, _) in PLANS {
+    // the Safety Session plans came after effect classes; safety_plans.rs holds them to class A
+    for (id, _) in PLANS.iter().filter(|(id, _)| *id != "walk-home") {
         for n in &plan(id).nodes {
             if let NodeSpec::Action { effect, .. } = &n.spec {
                 assert_eq!(

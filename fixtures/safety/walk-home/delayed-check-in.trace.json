@@ -117,7 +117,7 @@
     {
       "schema": "grand-finale.safety-alert/v1",
       "session": "walk-home-2027-03-01",
-      "session_digest": "sha256:bc00a223ef85eb269a6e0b6d82c93559a4194308e51f5fd157b16c32786a31cd",
+      "session_digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
       "recipient": "child",
       "event": "reminder",
       "certainty": "unknown",

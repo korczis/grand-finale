@@ -1,0 +1,232 @@
+{
+  "schema": "grand-finale.plan/v1",
+  "id": "walk-home",
+  "revision": 1,
+  "title": "Synthetic walk home: a missed check-in or an SOS raises only a safety notice",
+  "principal": {
+    "label": "Ema (fictional child)",
+    "verifier": "child"
+  },
+  "verifiers": [
+    {
+      "id": "child",
+      "label": "Ema's signing key",
+      "role": "principal",
+      "algorithm": "ed25519",
+      "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+    },
+    {
+      "id": "coord.a",
+      "label": "Node A (simulated)",
+      "role": "coordinator",
+      "algorithm": "ed25519",
+      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
+    },
+    {
+      "id": "coord.b",
+      "label": "Node B (simulated)",
+      "role": "coordinator",
+      "algorithm": "ed25519",
+      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
+    },
+    {
+      "id": "coord.c",
+      "label": "Node C (simulated)",
+      "role": "coordinator",
+      "algorithm": "ed25519",
+      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch.sms",
+      "label": "SMS reply with code",
+      "kind": "sms",
+      "proof": "code",
+      "carrier": "simulated"
+    }
+  ],
+  "recipients": [
+    {
+      "id": "parent",
+      "label": "Parent"
+    },
+    {
+      "id": "aunt",
+      "label": "Aunt, second contact"
+    }
+  ],
+  "documents": [],
+  "policies": [],
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every Monday at 15:00",
+      "spec": {
+        "type": "schedule",
+        "every": "7d",
+        "first": "2027-03-01T15:00:00Z"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Are you home?",
+      "spec": {
+        "type": "challenge",
+        "channels": [
+          "ch.sms"
+        ],
+        "purpose": "arrival"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "The session's 90 minutes",
+      "spec": {
+        "type": "window",
+        "challenge": "challenge",
+        "duration": "90m",
+        "required_confirmations": 1,
+        "min_healthy_channels": 1
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "notice-sos",
+      "label": "Tell the contacts about the SOS",
+      "spec": {
+        "type": "action",
+        "effect": {
+          "type": "safety_notice",
+          "recipients": [
+            "parent",
+            "aunt"
+          ],
+          "reason": "sos"
+        },
+        "coordination": {
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "threshold": 2,
+          "ack_window": "1h",
+          "rounds": 2
+        },
+        "hold": "0m"
+      },
+      "ui": {
+        "x": 620,
+        "y": 80
+      }
+    },
+    {
+      "id": "notice-contact",
+      "label": "Tell the contacts that contact is lost",
+      "spec": {
+        "type": "action",
+        "effect": {
+          "type": "safety_notice",
+          "recipients": [
+            "parent",
+            "aunt"
+          ],
+          "reason": "contact_lost"
+        },
+        "coordination": {
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "threshold": 2,
+          "ack_window": "1h",
+          "rounds": 2
+        },
+        "hold": "0m"
+      },
+      "ui": {
+        "x": 620,
+        "y": 200
+      }
+    },
+    {
+      "id": "review",
+      "label": "Unknown: wait for a person",
+      "spec": {
+        "type": "pause",
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision"
+      },
+      "ui": {
+        "x": 620,
+        "y": 440
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "Home, confirmed",
+      "spec": {
+        "type": "complete",
+        "result": "confirmed"
+      },
+      "ui": {
+        "x": 620,
+        "y": 320
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "schedule",
+      "to": "challenge",
+      "on": "due"
+    },
+    {
+      "from": "challenge",
+      "to": "window",
+      "on": "issued"
+    },
+    {
+      "from": "challenge",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "window",
+      "to": "confirmed",
+      "on": "confirmed"
+    },
+    {
+      "from": "window",
+      "to": "notice-contact",
+      "on": "elapsed"
+    },
+    {
+      "from": "window",
+      "to": "notice-sos",
+      "on": "sos"
+    },
+    {
+      "from": "window",
+      "to": "review",
+      "on": "unknown"
+    }
+  ],
+  "authorization": {
+    "verifier": "child",
+    "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
+    "signature": "58152e75747871b9d968ed44d9d586b5c1f8f4d44592d731031338e6f204ae33e47e086ad4c9fef07df30acd15930b68d955675d78e8ba78a7780e21244c3308"
+  }
+}
