@@ -740,8 +740,8 @@ then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.story]
-course = "Podvrhy chodily během 5 dnů. Zopakovanou odpověď plán poznal jako dvojí doručení. Dalších pět pokusů odmítl, každý z jiného důvodu: cizí klíč, špatný kód, jiná výzva, jiný cyklus, jiná verze plánu. Okno proto skončilo bez platné odpovědi. Přátelé dostali 3 dny a nepodepsal nikdo. Bez shody přátel se plán zastavil."
-limit = "Plán posuzuje podpis a kód, ne člověka. Neví, kdo podvrhy poslal, a nikoho nestíhá. Kdyby někdo získal Petřin klíč, uměl by odpovědět místo ní. O klíč se proto musí starat ona a při podezření vydat novou verzi plánu."
+course = "Podvrhy chodily během 5 dnů. Zopakovanou odpověď plán poznal jako dvojí doručení. Dalších pět pokusů odmítl: cizí klíč, špatný kód, jiná výzva, jiný cyklus, jiná verze plánu. U cizího klíče i jiné verze zapsal, že podpis nesedí. Okno proto skončilo bez platné odpovědi. Přátelé dostali 3 dny a nepodepsal nikdo. Bez shody přátel se plán zastavil."
+limit = "Plán posuzuje podpis a kód, ne člověka. Neví, kdo podvrhy poslal, a nikoho nestíhá. Kdo by získal Petřin klíč nebo četl kód v jejím e-mailu či SMS, uměl by odpovědět místo ní. O klíč i schránku se proto musí starat ona a při podezření vydat novou verzi plánu."
 name = "Petra"
 paragraph = "První výzvu Petra potvrdila podpisem už po 1 dni. Další cyklus začal po 14 dnech a tentokrát se ozval někdo jiný. Zopakoval její starou odpověď, podepsal se cizím klíčem, hádal kód a mířil na jinou výzvu, jiný cyklus i jinou verzi plánu. Nic z toho neprošlo. Okno skončilo jako ticho, přátelé během 3 dnů nic nepodepsali a plán se zastavil. Nikdo nic nedostal."
 perex = "Petra nedávno odpověděla správně. V dalším cyklu už ale přicházejí jen podvrhy: stará odpověď, cizí podpis, uhodnutý kód. Plán je jeden po druhém vyřadí a u každého zapíše proč."

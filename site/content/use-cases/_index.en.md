@@ -19,7 +19,7 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
-description = "Jana does not answer and her brother receives the family archive, but only after two friends, the nodes and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 path = "en/use-cases/digital-archive-handover/"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
@@ -47,7 +47,7 @@ state_label = "Waiting for the next cycle or evidence"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.items]]
-description = "After a network outage the nodes of Amira's plan each see something else, so the plan waits until two of three agree."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 path = "en/use-cases/recovery-after-lost-connection/"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
@@ -82,7 +82,7 @@ state_label = "Paused: waiting for a person and a new authorized revision"
 title = "Activity is not confirmation"
 
 [[extra.items]]
-description = "Tomáš sets a stricter rule, and two signatures that would do elsewhere end in a pause here."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 path = "en/use-cases/cautious-policy/"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"

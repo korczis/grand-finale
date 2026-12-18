@@ -474,7 +474,7 @@ path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [extra.use_case]
-description = "Jana does not answer and her brother receives the family archive, but only after two friends, the nodes and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

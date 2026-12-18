@@ -410,7 +410,7 @@ paragraph = "Klára byla týden na hřebeni bez signálu a okno na odpověď jí
 perex = "Klára fotí v horách a na výzvu odpoví pozdě. Plán se mezitím začal ptát přátel. Nevadí: dokud se nic nepředalo, platí i pozdní odpověď."
 sentence = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 setup = "Výzva přijde každých 14 dní a na odpověď je 7 dní. Když termín uplyne, plán se nejdřív ptá přátel a dává jim 3 dny. Po celou tu dobu i během ochranné lhůty smí Klára odpovědět pozdě. Stačí platná odpověď na stejnou výzvu. Platná pozdní odpověď má stejnou váhu jako odvolání."
-stakes = "Klára, vymyšlená postava, fotí v horách a občas je pár dní mimo dosah. Kdyby se odmlčela nadlouho, mají její podklady dostat redaktor a právník. Nechce ale, aby se rozjely jen kvůli zpožděnému sestupu. A nechce kvůli tomu každý týden hlídat hodiny."
+stakes = "Klára, vymyšlená postava, fotí v horách a občas je pár dní mimo dosah. Kdyby se odmlčela nadlouho, mají její podklady dostat redaktor a právník. Nechce ale, aby se rozjely jen kvůli zpožděnému sestupu. A nechce kvůli tomu pořád hlídat termín."
 
 [[extra.story.moments]]
 label = "Začíná nový cyklus"

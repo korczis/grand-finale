@@ -415,14 +415,14 @@ then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.story]
-course = "Okno na odpověď skončilo a plán oslovil všechny tři přátele. Ana Janě zavolala a druhý den podepsala, že ji zastihla. Plán její podpis ověřil: patřil registrované přítelkyni, tomuto plánu a této žádosti. Cyklus se proto zavřel jako potvrzený. Servery se už na nic neptaly, ochranná lhůta se nespustila a nikdo nic nedostal."
+course = "Okno na odpověď skončilo a plán oslovil všechny tři přátele. Ana Janě zavolala a druhý den podepsala, že ji zastihla. Plán její podpis ověřil: patřil registrované přítelkyni, tomuto plánu a této žádosti. Cyklus se proto zavřel jako potvrzený. Serverů se plán už neptal, ochranná lhůta se nespustila a nikdo nic nedostal."
 limit = "Podpis říká jen to, že Ana Janu zastihla. Neříká, jak se Janě daří, a plán to z něj nevyvozuje. Platí pro jediný cyklus a jedinou žádost. A jestli Ana mluví pravdu, to za ni žádný program neověří."
 name = "Ana"
 paragraph = "Jana nestihla odpovědět do 7 dní a cesty k ní přitom fungovaly. Plán proto požádal o potvrzení Anu, Bena a Cyrila. Ana se s Janou spojila a druhý den podepsala, že ji zastihla. Důvod si nechala pro sebe, plán drží jen jeho otisk. Cyklus se hned zavřel. Ben a Cyril už odpovídat nemuseli, nikdo nic nedostal a další výzva přijde podle plánu."
-perex = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana s ní ale před chvílí mluvila. Stačí její jediný podpis a nic dalšího se nestane."
+perex = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana jí ale zavolá a zastihne ji. Stačí její jediný podpis a nic dalšího se nestane."
 sentence = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 setup = "Jana si vybrala tři přátele a každý má vlastní klíč. Plán se jich smí zeptat až po 7 dnech ověřeného ticha a na odpověď jim dává 3 dny. Jediný podpis „zastihla jsem ji“ cyklus zavře. K pokračování by naopak musely přijít dva podpisy, že ji nezastihli. Ana tak sama nic nespustí, ale sama může všechno zastavit."
-stakes = "Ana, vymyšlená postava, je Janina kamarádka. Jednoho dne jí přijde žádost, aby potvrdila, jestli Janu zastihla. Nechce hádat a nechce nic pokazit. Potřebuje vědět, co přesně podepisuje, za koho mluví a co se stane potom. Janě zase záleží na tom, aby obyčejné zpoždění nespustilo víc, než je nutné."
+stakes = "Ana, vymyšlená postava, je Janina kamarádka. Jednoho dne jí přijde žádost, aby potvrdila, jestli Janu zastihla. Nechce hádat a nechce nic pokazit. Potřebuje vědět, co přesně podepisuje, co tím říká o Janě a co se stane potom. Janě zase záleží na tom, aby obyčejné zpoždění nespustilo víc, než je nutné."
 
 [[extra.story.moments]]
 label = "Začíná nový cyklus"

@@ -410,7 +410,7 @@ paragraph = "Klára spent a week on a ridge with no signal and missed the time t
 perex = "Klára takes photographs in the mountains and answers the challenge late. Meanwhile the plan has begun to ask her friends. That is all right: until something is handed over, a late answer counts too."
 sentence = "Klára answers a day after the deadline, and her signature still stops everything."
 setup = "A challenge comes every 14 days and there are 7 days to answer. When the time is up, the plan first asks her friends and gives them 3 days. All that time, and during the hold as well, Klára may answer late. A valid answer to the same challenge is enough. A valid late answer weighs as much as a stand-down."
-stakes = "Klára, a made-up character, takes photographs in the mountains and is sometimes out of reach for a few days. If she fell silent for long, an editor and a lawyer should receive her material. But she does not want it to set off only because her way down took longer. And she does not want to watch the clock every week."
+stakes = "Klára, a made-up character, takes photographs in the mountains and is sometimes out of reach for a few days. If she fell silent for long, an editor and a lawyer should receive her material. But she does not want it to set off only because her way down took longer. And she does not want to keep watching the deadline."
 
 [[extra.story.moments]]
 label = "A new cycle opens"

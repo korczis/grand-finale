@@ -532,14 +532,14 @@ then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.story]
-course = "Na první výzvu odpověděla Klára po 2 dnech podepsaným commitem. Plán podpis ověřil a cyklus zavřel jako potvrzený. Druhá výzva přišla přesně podle plánu. Klára na ni odepsala kódem z SMS, tentokrát za 1 den. I tento cyklus se zavřel. Další začne zase ve svém termínu."
+course = "Na první výzvu odpověděla Klára po 2 dnech podepsaným commitem. Plán podpis ověřil a cyklus zavřel jako potvrzený. Druhá výzva odešla přesně podle plánu. Klára na ni odepsala kódem z SMS, tentokrát za 1 den. I tento cyklus se zavřel. Další začne zase ve svém termínu."
 limit = "Odpověď říká jen to, že Klára na tuto výzvu vědomě reagovala. O zbytku dnů do další výzvy plán nic neví. A protože jde o simulaci, žádný e-mail ani SMS zatím nikomu nepřijde."
 name = "Klára"
-paragraph = "Kláře přišla výzva e-mailem, SMS a do Git repozitáře. Po 2 dnech na ni odpověděla podepsaným commitem. Plán ověřil, že odpověď patří k této výzvě, a cyklus zavřel. Za 14 dní od první výzvy přišla další a Klára na ni za 1 den odpověděla kódem z SMS. Přátel se plán neptal, servery zůstaly v klidu a nikdo nic nedostal."
+paragraph = "Plán poslal Kláře výzvu e-mailem, SMS a do Git repozitáře. Po 2 dnech na ni odpověděla podepsaným commitem. Plán ověřil, že odpověď patří k této výzvě, a cyklus zavřel. Za 14 dní od první výzvy odešla další a Klára na ni za 1 den odpověděla kódem z SMS. Přátel se plán neptal, servery zůstaly v klidu a nikdo nic nedostal."
 perex = "Takhle vypadá skoro každý cyklus. Kláře přijde výzva, ona na ni během pár dní odpoví a tím to končí. Přátelé o ničem nevědí a nic se neodesílá."
 sentence = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 setup = "Výzva přijde každých 14 dní třemi cestami a Klára má 7 dní na odpověď. Stačí jedna platná odpověď kteroukoli cestou: podpis jejím klíčem, nebo kód, který ve výzvě přišel. Každá výzva je nová, takže stará odpověď na ni nepasuje."
-stakes = "Klára, vymyšlená postava, chce mít plán pro případ, že se dlouho neozve. Nechce ale, aby jí každodenní život zabral víc než pár vteřin. A nechce, aby přátelé dostávali zprávy pokaždé, když má plno práce."
+stakes = "Klára, vymyšlená postava, chce mít plán pro případ, že se dlouho neozve. Nechce ale, aby ji stál víc než pár vteřin. A nechce, aby přátelé dostávali zprávy pokaždé, když má plno práce."
 
 [[extra.story.moments]]
 label = "Začíná nový cyklus"

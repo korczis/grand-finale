@@ -19,7 +19,7 @@ label = "Domů"
 path = ""
 
 [[extra.items]]
-description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po hlasu dvou přátel, shodě serverů a ochranné lhůtě."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 path = "scenare/predani-digitalniho-archivu/"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
@@ -47,7 +47,7 @@ state_label = "Čeká na další cyklus nebo důkaz"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.items]]
-description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto počká, až se dva ze tří shodnou."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 path = "scenare/obnova-po-ztrate-spojeni/"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
@@ -82,7 +82,7 @@ state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 title = "Aktivita není potvrzení"
 
 [[extra.items]]
-description = "Tomáš si nastaví přísnější pravidlo a dva podpisy, které by jinde stačily, tady skončí pauzou."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 path = "scenare/opatrna-politika/"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"

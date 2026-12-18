@@ -297,7 +297,7 @@ id = "q2"
 q = "If I revoke access, do downloaded files disappear too?"
 
 [[extra.use_cases]]
-description = "Jana does not answer and her brother receives the family archive, but only after two friends, the nodes and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -311,7 +311,7 @@ sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.use_cases]]
-description = "Tomáš sets a stricter rule, and two signatures that would do elsewhere end in a pause here."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
