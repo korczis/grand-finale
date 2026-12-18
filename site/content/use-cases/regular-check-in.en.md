@@ -247,8 +247,8 @@ title = "Signed webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
-coverage = "explains"
-coverage_label = "The run shows the same rule"
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 family = "detection"
 group = "observation"
@@ -259,8 +259,8 @@ role = "evidence"
 role_label = "external evidence"
 sensitivity = "low"
 sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Scheduled heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

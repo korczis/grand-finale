@@ -50,11 +50,11 @@ test('every connector tells search engines and language models its status first'
 
 // No example publishes, notifies by message or hands over a key, so none of them may read as
 // simulated (I0058); what an example does give still does.
-test('a release connector is simulated only when an example gives its effect', () => {
+test('a connector is simulated only when an example runs what is its own', () => {
   const status = Object.fromEntries(all.map((c) => [c.id, c.status]));
   for (const c of family('release').filter((x) => x.visibility === 'public')) expect(c.status, c.id).not.toBe('simulated');
-  for (const id of ['email-message', 'sms-retrieval-notice', 'team-escalation', 'credential-handover']) expect(status[id], id).not.toBe('simulated');
-  for (const id of ['private-document-handover', 'encrypted-archive']) expect(status[id], id).toBe('simulated');
+  for (const id of ['email-message', 'team-escalation', 'encrypted-archive', 'multi-recipient-package', 'recovery-package', 'independent-witness']) expect(status[id], id).toBe('documented');
+  for (const id of ['private-document-handover', 'photo-video-delivery', 'infrastructure-runbook']) expect(status[id], id).toBe('simulated');
 });
 
 test('no built page carries a credential-shaped string', () => {

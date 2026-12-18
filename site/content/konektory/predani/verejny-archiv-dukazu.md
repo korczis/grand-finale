@@ -133,8 +133,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nezávislý svědek"
 use_cases = ["archive-handover", "cautious-policy"]
 

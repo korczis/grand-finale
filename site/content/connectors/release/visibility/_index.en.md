@@ -99,7 +99,7 @@ count = 16
 explore = "en/connectors/release/?visibility=recipients"
 label = "recipients only"
 path = "en/connectors/release/visibility/recipients/"
-text = "Only the people you named can see the result. The content is encrypted for them alone."
+text = "Only the people you named can see the result. Encrypting it for them is still a design."
 value = "recipients"
 
 [[extra.values]]

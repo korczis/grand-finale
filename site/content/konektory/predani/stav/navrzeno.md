@@ -698,13 +698,13 @@ path = "konektory/detekce/stav/navrzeno/"
 title = "Konektory detekce"
 
 [[extra.siblings]]
-count = 6
+count = 12
 label = "popsáno"
 path = "konektory/predani/stav/popsano/"
 value = "documented"
 
 [[extra.siblings]]
-count = 9
+count = 3
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"
 value = "simulated"

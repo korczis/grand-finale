@@ -117,8 +117,8 @@ role = "evidence"
 role_label = "vnější důkaz"
 sensitivity = "low"
 sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Pravidelný heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

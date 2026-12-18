@@ -64,16 +64,10 @@ path = "konektory/predani/stav/navrzeno/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 1
+count = 2
 label = "popsáno"
 path = "konektory/predani/stav/popsano/"
 value = "documented"
-
-[[extra.breakdown.values]]
-count = 1
-label = "simulováno"
-path = "konektory/predani/stav/simulovano/"
-value = "simulated"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -281,8 +275,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Balíček pro více příjemců"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"

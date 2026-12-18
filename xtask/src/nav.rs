@@ -162,6 +162,15 @@ pub struct Navigation {
     diagrams: Vec<Diagram>,
 }
 
+impl Navigation {
+    /// The documents of the fixture plans a connector stands for; none when no plan holds
+    /// anything of its kind.
+    pub fn documents(&self, connector: &str) -> &[String] {
+        let said = self.nav.stands_for.iter().find(|s| s.id == connector);
+        said.map(|s| s.documents.as_slice()).unwrap_or_default()
+    }
+}
+
 /// A sidebar item: its key, its overview page and the kind of the pages below it.
 const SECTIONS: [(&str, Kind, Option<Kind>); 14] = [
     ("how", Kind::How, None),
@@ -573,7 +582,7 @@ fn shows(reference: &str, rule: &str, detail: &str) -> bool {
 
 /// Whether an engine element is shared by connectors of one kind, so that it alone cannot tell
 /// which of them a run uses.
-fn shared_element(reference: &str) -> bool {
+pub fn shared_element(reference: &str) -> bool {
     matches!(
         reference,
         "effect.simulated_release" | "evidence.attestation" | "evidence.activity"

@@ -481,7 +481,7 @@ a = "Ne. Každá část je zašifrovaná jen pro svého příjemce. Pokud chceš
 
 [[connector.cs.faq]]
 q = "Můžou mít části různá pravidla?"
-a = "Ano. Citlivější část můžeš dát pod přísnější pravidlo, třeba s více potvrzeními a delší ochrannou lhůtou, zatímco dopisy půjdou dřív."
+a = "Zatím ne v jednom plánu. Jeden cyklus provede nejvýš jeden účinek, takže citlivější část s více potvrzeními a delší lhůtou dnes potřebuje samostatný plán."
 
 [connector.en]
 name = "Multi-recipient package"
@@ -525,4 +525,4 @@ a = "No. Each part is encrypted for its recipient alone. If you want them to kno
 
 [[connector.en.faq]]
 q = "Can the parts have different rules?"
-a = "Yes. A more sensitive part can go under a stricter rule, with more attestations and a longer hold, while the letters go earlier."
+a = "Not in one plan yet. One cycle performs at most one effect, so a more sensitive part with more attestations and a longer hold needs a plan of its own today."

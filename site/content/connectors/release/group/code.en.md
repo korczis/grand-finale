@@ -70,7 +70,13 @@ path = "en/connectors/release/status/proposed/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 2
+count = 1
+label = "documented"
+path = "en/connectors/release/status/documented/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 1
 label = "simulated"
 path = "en/connectors/release/status/simulated/"
 value = "simulated"
@@ -281,8 +287,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Source code archive"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"

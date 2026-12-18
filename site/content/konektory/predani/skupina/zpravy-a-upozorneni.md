@@ -46,16 +46,10 @@ path = "konektory/predani/stav/"
 title = "Stav"
 
 [[extra.breakdown.values]]
-count = 5
+count = 6
 label = "popsáno"
 path = "konektory/predani/stav/popsano/"
 value = "documented"
-
-[[extra.breakdown.values]]
-count = 1
-label = "simulováno"
-path = "konektory/predani/stav/simulovano/"
-value = "simulated"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -271,8 +265,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Osobní dopisy"
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 visibility = "recipients"

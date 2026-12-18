@@ -66,8 +66,8 @@ title = "Trusted friend attestation"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
-coverage = "explains"
-coverage_label = "The run shows the same rule"
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
 family = "detection"
 group = "people"
@@ -78,8 +78,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 

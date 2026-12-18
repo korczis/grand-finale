@@ -139,8 +139,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nouzový kontakt z rodiny"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
@@ -155,8 +155,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nezávislý svědek"
 use_cases = ["archive-handover", "cautious-policy"]
 

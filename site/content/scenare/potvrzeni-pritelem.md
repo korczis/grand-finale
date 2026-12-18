@@ -66,8 +66,8 @@ title = "Potvrzení od důvěryhodných přátel"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
-coverage = "explains"
-coverage_label = "Běh ukazuje stejné pravidlo"
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
 family = "detection"
 group = "people"
@@ -78,8 +78,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nouzový kontakt z rodiny"
 use_cases = ["friend-confirmation", "cautious-policy"]
 

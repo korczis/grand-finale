@@ -18,10 +18,11 @@
 //! status (`inert` → `documented`, `planned` → `proposed`) applies when no simulation models it.
 
 use super::{
-    chars, crumb_home, other, route, slug, social, Ctx, Kind, Page, Qa, Registry, Texts, DESC_MAX,
-    DESC_MIN, LANGS, TITLE_MAX,
+    chars, crumb_home, nav, other, route, slug, social, Ctx, Kind, Page, Qa, Registry, Texts,
+    DESC_MAX, DESC_MIN, LANGS, TITLE_MAX,
 };
 use gf_engine::adapters::REGISTRY as ADAPTERS;
+use gf_model::plan::{NodeSpec, Plan};
 use gf_model::NODE_KINDS;
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
@@ -311,64 +312,69 @@ fn type_tags(schema: schemars::Schema) -> BTreeSet<String> {
     out
 }
 
-/// What the fixture corpus runs: `channel.<kind>.simulated` for every channel kind a plan under
-/// `fixtures/plans/` declares (I0054), and `effect.<type>` for every effect a scenario under
-/// `fixtures/scenarios/` expects to be given (I0058). A carrier or an effect no run uses has never
-/// run, so it confers no more than `documented`.
+/// What the fixture scenarios really run, read from their own logs and traces (I0054, I0058):
+/// `channel.<kind>.simulated` for every channel their plans declare, `evidence.<type>` for every
+/// entry of a log, `node.<kind>` for every step taken, `effect.<type>` for every effect given and
+/// `document.<id>` for every document handed over. What no run uses confers no more than
+/// `documented`.
 pub fn exercised(root: &Path) -> Result<BTreeSet<String>, String> {
-    let dir = root.join("fixtures/plans");
-    let mut out = BTreeSet::new();
-    let entries = std::fs::read_dir(&dir).map_err(|e| format!("fixtures/plans: {e}"))?;
-    for e in entries.flatten() {
-        let name = e.file_name().to_string_lossy().into_owned();
-        if !name.ends_with(".plan.json") {
-            continue;
-        }
-        let rel = format!("fixtures/plans/{name}");
-        let text = std::fs::read_to_string(e.path()).map_err(|e| format!("{rel}: {e}"))?;
-        let plan: Value = serde_json::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
-        for ch in plan["channels"].as_array().into_iter().flatten() {
-            if let Some(kind) = ch["kind"].as_str() {
-                out.insert(format!("channel.{kind}.simulated"));
-            }
-        }
-    }
-    let effects = type_tags(schemars::schema_for!(gf_model::plan::Effect));
     let dir = root.join("fixtures/scenarios");
+    let mut out = BTreeSet::new();
     let entries = std::fs::read_dir(&dir).map_err(|e| format!("fixtures/scenarios: {e}"))?;
     for e in entries.flatten() {
         let name = e.file_name().to_string_lossy().into_owned();
         if !name.ends_with(".scenario.json") {
             continue;
         }
+        let read =
+            |rel: &str| std::fs::read_to_string(root.join(rel)).map_err(|e| format!("{rel}: {e}"));
         let rel = format!("fixtures/scenarios/{name}");
-        let text = std::fs::read_to_string(e.path()).map_err(|e| format!("{rel}: {e}"))?;
-        let scenario: Value = serde_json::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
-        for (intent, count) in scenario["expect"]["intents"]
-            .as_object()
-            .into_iter()
-            .flatten()
-        {
-            // A safety notice is expected as `simulated_safety_notice`.
-            let given = |t: &&String| intent == *t || intent.strip_prefix("simulated_") == Some(t);
-            if count.as_u64().unwrap_or(0) > 0 {
-                out.extend(effects.iter().filter(given).map(|t| format!("effect.{t}")));
+        let scenario =
+            gf_engine::sim::parse_scenario(&read(&rel)?).map_err(|e| format!("{rel}: {e}"))?;
+        let rel = format!("fixtures/plans/{}.plan.json", scenario.plan);
+        let plan: Plan = serde_json::from_str(&read(&rel)?).map_err(|e| format!("{rel}: {e}"))?;
+        let run = gf_engine::sim::run(&plan, &scenario);
+        let tag = |v: Value| v["type"].as_str().unwrap_or_default().to_string();
+        for c in &plan.channels {
+            let kind = json!(c.kind);
+            out.insert(format!(
+                "channel.{}.simulated",
+                kind.as_str().unwrap_or_default()
+            ));
+        }
+        for e in &run.log {
+            out.insert(format!("evidence.{}", tag(json!(e.evidence))));
+        }
+        for s in run.trace.cycles.iter().flat_map(|c| &c.path) {
+            out.insert(format!("node.{}", s.kind));
+        }
+        for i in &run.trace.intents {
+            out.extend(i.document.iter().map(|d| format!("document.{d}")));
+            for n in plan.nodes.iter().filter(|n| n.id == i.node) {
+                if let NodeSpec::Action { effect, .. } = &n.spec {
+                    out.insert(format!("effect.{}", tag(json!(effect))));
+                }
             }
         }
     }
     Ok(out)
 }
 
-/// The engine index as the fixtures prove it: a simulated channel no fixture plan runs, or an
-/// effect no fixture scenario gives, confers `documented`, never `simulated` (I0054, I0058).
+/// Whether a run judges this element: a channel, an effect, a kind of evidence or of step. An
+/// adapter of the engine itself (its store, its clock) is judged by its own registry status.
+fn judged(element: &str) -> bool {
+    ["effect.", "evidence.", "node."]
+        .iter()
+        .any(|p| element.starts_with(p))
+        || (element.starts_with("channel.") && element.ends_with(".simulated"))
+}
+
+/// The engine index as the fixtures prove it: what no fixture scenario runs confers `documented`,
+/// never `simulated` (I0054, I0058).
 pub fn proven_index(reg: &Registry) -> BTreeMap<String, (&'static str, &'static str)> {
     let mut m = engine_index();
     for (k, v) in m.iter_mut() {
-        let channel = k.starts_with("channel.") && k.ends_with(".simulated");
-        if (channel || k.starts_with("effect."))
-            && v.1 == "simulated"
-            && !reg.exercised.contains(k.as_str())
-        {
+        if judged(k) && v.1 == "simulated" && !reg.exercised.contains(k.as_str()) {
             v.1 = "documented";
         }
     }
@@ -531,7 +537,7 @@ pub fn facets(reg: &Registry) -> Vec<Facet<'_>> {
     let idx = proven_index(reg);
     let status: BTreeMap<&str, &'static str> = conns
         .iter()
-        .map(|c| (c.id.as_str(), derive(c, &idx).status))
+        .map(|c| (c.id.as_str(), derive(reg, c, &idx).status))
         .collect();
     let mut out = Vec::new();
     for (family, _) in FAMILIES {
@@ -691,12 +697,29 @@ pub struct Derived {
     pub adapter: Option<(String, &'static str, &'static str)>,
 }
 
-pub fn derive(c: &Connector, idx: &BTreeMap<String, (&'static str, &'static str)>) -> Derived {
+/// The status of a connector: the best of what models it. An element connectors share (one simulated
+/// release, one kind of attestation, one kind of activity) tells nothing about one of them, so it
+/// confers `simulated` only to a connector whose own content some run hands over.
+pub fn derive(
+    reg: &Registry,
+    c: &Connector,
+    idx: &BTreeMap<String, (&'static str, &'static str)>,
+) -> Derived {
+    let own = reg
+        .nav
+        .documents(&c.id)
+        .iter()
+        .any(|d| reg.exercised.contains(&format!("document.{d}")));
     let mut status = "proposed";
     let mut simulated = Vec::new();
     for r in &c.simulated_by {
         if let Some((kind, s)) = idx.get(r) {
             simulated.push((r.clone(), *kind));
+            let s = if *s == "simulated" && !own && nav::shared_element(r) {
+                "documented"
+            } else {
+                *s
+            };
             if rank(s) > rank(status) {
                 status = s;
             }
@@ -727,7 +750,7 @@ pub fn statuses(reg: &Registry) -> BTreeMap<&str, &'static str> {
     let idx = proven_index(reg);
     reg.connectors
         .iter()
-        .map(|c| (c.id.as_str(), derive(c, &idx).status))
+        .map(|c| (c.id.as_str(), derive(reg, c, &idx).status))
         .collect()
 }
 
@@ -864,7 +887,7 @@ pub fn check(ctx: &mut Ctx) {
             if !paths.insert(p.clone()) {
                 probs.push(format!("{at}: route {p} is taken"));
             }
-            let n = chars(&described(reg, c, derive(c, &idx).status, lang));
+            let n = chars(&described(reg, c, derive(reg, c, &idx).status, lang));
             if !(DESC_MIN..=DESC_MAX).contains(&n) {
                 probs.push(format!(
                     "{at} ({lang}): description with its status is {n} characters, want {DESC_MIN}..{DESC_MAX}"
@@ -1245,7 +1268,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
     let derived: BTreeMap<&str, Derived> = reg
         .connectors
         .iter()
-        .map(|c| (c.id.as_str(), derive(c, &idx)))
+        .map(|c| (c.id.as_str(), derive(reg, c, &idx)))
         .collect();
     let model = facets(reg);
     for lang in LANGS {
@@ -1662,7 +1685,7 @@ pub fn inventory(reg: &Registry, base: &str) -> Value {
         .connectors
         .iter()
         .map(|c| {
-            let d = derive(c, &idx);
+            let d = derive(reg, c, &idx);
             json!({
                 "id": c.id, "family": c.family, "group": c.group, "role": c.role,
                 "status": d.status,
@@ -1746,7 +1769,7 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
     }
     let idx = proven_index(reg);
     for c in &reg.connectors {
-        let d = derive(c, &idx);
+        let d = derive(reg, c, &idx);
         let kicker = format!(
             "{} · {}",
             k(&format!("connectors_{}", c.family)),
@@ -1831,13 +1854,13 @@ mod tests {
             .find(|c| c.id == "git-signed-commit")
             .unwrap()
             .clone();
-        assert_eq!(derive(&c, &idx).status, "simulated");
+        assert_eq!(derive(&reg, &c, &idx).status, "simulated");
         c.simulated_by.clear();
-        assert_eq!(derive(&c, &idx).status, "documented");
+        assert_eq!(derive(&reg, &c, &idx).status, "documented");
         c.adapter = Some("action.encrypted_bundle".into());
-        assert_eq!(derive(&c, &idx).status, "proposed");
+        assert_eq!(derive(&reg, &c, &idx).status, "proposed");
         c.adapter = None;
-        let d = derive(&c, &idx);
+        let d = derive(&reg, &c, &idx);
         assert_eq!((d.status, d.adapter.is_none()), ("proposed", true));
     }
 
@@ -1931,7 +1954,10 @@ mod tests {
             .find(|c| c.id == "blockchain-signed-message")
             .unwrap()
             .clone();
-        assert_eq!(derive(&chain, &proven_index(&reg)).status, "documented");
+        assert_eq!(
+            derive(&reg, &chain, &proven_index(&reg)).status,
+            "documented"
+        );
         // The facet pages read the same index: the connector is listed under `documented`.
         let listed = |status: &str| {
             facets(&reg)
@@ -1942,7 +1968,10 @@ mod tests {
         };
         assert!(listed("documented") && !listed("simulated"));
         reg.exercised.insert("channel.chain.simulated".into());
-        assert_eq!(derive(&chain, &proven_index(&reg)).status, "simulated");
+        assert_eq!(
+            derive(&reg, &chain, &proven_index(&reg)).status,
+            "simulated"
+        );
     }
 
     /// The engine can publish and notify, but no example ever does, so what depends on it alone is
@@ -1950,23 +1979,63 @@ mod tests {
     #[test]
     fn an_effect_is_simulated_only_when_a_fixture_scenario_gives_it() {
         let mut reg = Registry::load(&root()).unwrap();
-        for given in ["effect.simulated_release", "effect.safety_notice"] {
-            assert!(reg.exercised.contains(given), "{given}");
+        for used in [
+            "effect.simulated_release",
+            "effect.safety_notice",
+            "evidence.attestation",
+            "node.quorum",
+            "document.doc.archive",
+        ] {
+            assert!(reg.exercised.contains(used), "{used}");
         }
         let status = |reg: &Registry, id: &str, by: &str| {
             let mut c = reg.connectors.iter().find(|c| c.id == id).unwrap().clone();
             c.simulated_by = vec![by.into()];
-            derive(&c, &proven_index(reg)).status
+            derive(reg, &c, &proven_index(reg)).status
         };
         for (id, by) in [
             ("email-message", "effect.simulated_notify"),
             ("static-website", "effect.simulated_publish"),
+            ("email-check-in", "evidence.sos"),
         ] {
             assert!(!reg.exercised.contains(by), "{by}");
             assert_eq!(status(&reg, id, by), "documented", "{id}");
             reg.exercised.insert(by.into());
             assert_eq!(status(&reg, id, by), "simulated", "{id}");
         }
+    }
+
+    /// One simulated release stands behind nine connectors, and one attestation behind three. Only
+    /// those whose own content a run hands over are simulated by it.
+    #[test]
+    fn a_shared_element_simulates_only_what_a_run_hands_over() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let by_release: Vec<String> = reg
+            .connectors
+            .iter()
+            .filter(|c| c.family == "release" && statuses(&reg)[c.id.as_str()] == "simulated")
+            .map(|c| c.id.clone())
+            .collect();
+        assert_eq!(
+            by_release,
+            [
+                "infrastructure-runbook",
+                "private-document-handover",
+                "photo-video-delivery"
+            ]
+        );
+        for id in [
+            "encrypted-archive",
+            "multi-recipient-package",
+            "recovery-package",
+            "independent-witness",
+            "emergency-contact",
+            "scheduled-heartbeat",
+        ] {
+            assert_eq!(statuses(&reg)[id], "documented", "{id}");
+        }
+        reg.exercised.remove("document.doc.runbook");
+        assert_eq!(statuses(&reg)["infrastructure-runbook"], "documented");
     }
 
     /// Nothing goes public and no key is handed over in any example (I0058).
@@ -1977,12 +2046,9 @@ mod tests {
         let unsafe_ones: Vec<&Connector> = reg
             .connectors
             .iter()
-            .filter(|c| {
-                c.visibility.as_deref() == Some("public")
-                    || (c.group == "secrets" && c.id != "recovery-package")
-            })
+            .filter(|c| c.visibility.as_deref() == Some("public") || c.group == "secrets")
             .collect();
-        assert_eq!(unsafe_ones.len(), 15);
+        assert_eq!(unsafe_ones.len(), 16);
         for c in unsafe_ones {
             assert!(
                 rank(status[c.id.as_str()]) <= rank("documented"),

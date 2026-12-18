@@ -381,7 +381,7 @@ path = "konektory/detekce/co-dela/pozorovani/"
 title = "Co dělá: pozorování · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory detekce s touto hodnotou: 1."
+description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory detekce s touto hodnotou: 4."
 path = "konektory/detekce/stav/popsano/"
 title = "Stav: popsáno · Konektory detekce"
 
@@ -441,7 +441,7 @@ path = "konektory/detekce/obecny-webhook-udalosti/"
 title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 
 [[extra.groups.items]]
-description = "Simulováno. Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
+description = "Popsáno. Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 path = "konektory/detekce/pravidelny-heartbeat/"
 title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
 

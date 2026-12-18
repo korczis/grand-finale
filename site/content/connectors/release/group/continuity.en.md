@@ -64,16 +64,10 @@ path = "en/connectors/release/status/proposed/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 1
+count = 2
 label = "documented"
 path = "en/connectors/release/status/documented/"
 value = "documented"
-
-[[extra.breakdown.values]]
-count = 1
-label = "simulated"
-path = "en/connectors/release/status/simulated/"
-value = "simulated"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -281,8 +275,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Multi-recipient package"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"

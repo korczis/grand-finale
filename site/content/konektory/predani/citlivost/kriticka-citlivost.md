@@ -106,9 +106,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 2
-label = "simulováno"
-path = "konektory/predani/stav/simulovano/"
-value = "simulated"
+label = "popsáno"
+path = "konektory/predani/stav/popsano/"
+value = "documented"
 
 [[extra.breakdown]]
 facet = "visibility"
@@ -279,8 +279,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "critical"
 sensitivity_label = "kritická citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Šifrovaný archiv"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
 visibility = "recipients"
@@ -459,8 +459,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "critical"
 sensitivity_label = "kritická citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Balíček pro obnovu"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "recipients"

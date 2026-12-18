@@ -540,7 +540,7 @@
       "simulated_by": [
         "evidence.activity"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje.",
         "en": "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
@@ -762,7 +762,7 @@
       "simulated_by": [
         "evidence.attestation"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení.",
         "en": "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
@@ -803,7 +803,7 @@
       "simulated_by": [
         "evidence.attestation"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku.",
         "en": "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
@@ -1083,7 +1083,7 @@
       "simulated_by": [
         "effect.simulated_release"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže.",
         "en": "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
@@ -1412,7 +1412,7 @@
       "simulated_by": [
         "effect.simulated_release"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení.",
         "en": "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
@@ -1501,7 +1501,7 @@
       "simulated_by": [
         "effect.simulated_release"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc.",
         "en": "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
@@ -1583,7 +1583,7 @@
       "simulated_by": [
         "effect.simulated_release"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený.",
         "en": "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
@@ -1923,7 +1923,7 @@
       "simulated_by": [
         "effect.simulated_release"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou.",
         "en": "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
@@ -2473,10 +2473,10 @@
       "simulated_by": [
         "effect.simulated_release"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství.",
-        "en": "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
+        "en": "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
       },
       "url": {
         "cs": "https://korczis.github.io/grand-finale/konektory/predani/balicek-pro-obnovu/",
@@ -2609,7 +2609,7 @@
           "value": "proposed"
         },
         {
-          "count": 1,
+          "count": 4,
           "url": {
             "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/popsano/",
             "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/documented/"
@@ -2621,7 +2621,7 @@
           "value": "illustrated"
         },
         {
-          "count": 10,
+          "count": 7,
           "url": {
             "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/simulovano/",
             "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/simulated/"
@@ -2817,7 +2817,7 @@
           "value": "proposed"
         },
         {
-          "count": 6,
+          "count": 12,
           "url": {
             "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/popsano/",
             "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/documented/"
@@ -2829,7 +2829,7 @@
           "value": "illustrated"
         },
         {
-          "count": 9,
+          "count": 3,
           "url": {
             "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/simulovano/",
             "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/simulated/"

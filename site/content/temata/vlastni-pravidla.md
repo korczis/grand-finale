@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 149
+count = 150
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -501,7 +501,12 @@ path = "konektory/detekce/stav/navrzeno/"
 title = "Stav: navrženo · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory detekce s touto hodnotou: 10."
+description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory detekce s touto hodnotou: 4."
+path = "konektory/detekce/stav/popsano/"
+title = "Stav: popsáno · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory detekce s touto hodnotou: 7."
 path = "konektory/detekce/stav/simulovano/"
 title = "Stav: simulováno · Konektory detekce"
 
@@ -576,7 +581,7 @@ path = "konektory/predani/co-dela/upozorneni/"
 title = "Co dělá: upozornění · Konektory předání"
 
 [[extra.groups.items]]
-description = "Doručí obsah jen určeným příjemcům, šifrovaný pro ně. Konektory předání s touto hodnotou: 12."
+description = "Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh. Konektory předání s touto hodnotou: 12."
 path = "konektory/predani/co-dela/soukrome-doruceni/"
 title = "Co dělá: soukromé doručení · Konektory předání"
 
@@ -611,12 +616,12 @@ path = "konektory/predani/stav/navrzeno/"
 title = "Stav: navrženo · Konektory předání"
 
 [[extra.groups.items]]
-description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory předání s touto hodnotou: 6."
+description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory předání s touto hodnotou: 12."
 path = "konektory/predani/stav/popsano/"
 title = "Stav: popsáno · Konektory předání"
 
 [[extra.groups.items]]
-description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory předání s touto hodnotou: 9."
+description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory předání s touto hodnotou: 3."
 path = "konektory/predani/stav/simulovano/"
 title = "Stav: simulováno · Konektory předání"
 
@@ -646,7 +651,7 @@ path = "konektory/predani/kdo-uvidi/"
 title = "Kdo uvidí · Konektory předání"
 
 [[extra.groups.items]]
-description = "Výsledek uvidí jen lidé, které jsi jmenovitě určil. Obsah je šifrovaný právě pro ně. Konektory předání s touto hodnotou: 16."
+description = "Výsledek uvidí jen lidé, které jsi jmenovitě určil. Šifrování pro ně je zatím návrh. Konektory předání s touto hodnotou: 16."
 path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 title = "Kdo uvidí: jen příjemci · Konektory předání"
 
@@ -696,7 +701,7 @@ path = "konektory/detekce/obecny-webhook-udalosti/"
 title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 
 [[extra.groups.items]]
-description = "Simulováno. Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
+description = "Popsáno. Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 path = "konektory/detekce/pravidelny-heartbeat/"
 title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
 
@@ -721,12 +726,12 @@ path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
 title = "Když se neozveš: potvrzení od přátel, kterým věříš"
 
 [[extra.groups.items]]
-description = "Simulováno. Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
+description = "Popsáno. Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
 path = "konektory/detekce/nouzovy-kontakt/"
 title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
 
 [[extra.groups.items]]
-description = "Simulováno. Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
+description = "Popsáno. Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
 path = "konektory/detekce/nezavisly-svedek/"
 title = "Nezávislý svědek, který na výsledku nic nezíská"
 
@@ -761,7 +766,7 @@ path = "konektory/predani/vydani-na-githubu/"
 title = "Poslední vydání projektu na GitHubu, připravené předem"
 
 [[extra.groups.items]]
-description = "Simulováno. Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
+description = "Popsáno. Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
 path = "konektory/predani/archiv-zdrojoveho-kodu/"
 title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
 
@@ -801,7 +806,7 @@ path = "konektory/predani/spusteni-postupu-obnovy/"
 title = "Spuštění postupu obnovy, když správce chybí"
 
 [[extra.groups.items]]
-description = "Simulováno. Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
+description = "Popsáno. Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
 path = "konektory/predani/balicek-pro-vice-prijemcu/"
 title = "Šifrovaný balíček s jinou částí pro každého příjemce"
 
@@ -811,7 +816,7 @@ path = "konektory/predani/predani-soukromych-dokumentu/"
 title = "Předání závěti, smluv a pokynů jmenovaným lidem"
 
 [[extra.groups.items]]
-description = "Simulováno. Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
+description = "Popsáno. Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
 path = "konektory/predani/sifrovany-archiv/"
 title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
 
@@ -821,7 +826,7 @@ path = "konektory/predani/predani-fotek-a-videi/"
 title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
 
 [[extra.groups.items]]
-description = "Simulováno. Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
+description = "Popsáno. Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
 path = "konektory/predani/osobni-nahravka/"
 title = "Zvukový nebo video vzkaz pro blízké na později"
 
@@ -861,7 +866,7 @@ path = "konektory/predani/nouzova-eskalace/"
 title = "Upozornění nouzovému kontaktu, že se neozýváš"
 
 [[extra.groups.items]]
-description = "Simulováno. Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Popsáno. Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
 path = "konektory/predani/osobni-dopisy/"
 title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
 
@@ -931,7 +936,7 @@ path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 title = "Nouzový přístup ke správci hesel bez předání hesla"
 
 [[extra.groups.items]]
-description = "Simulováno. Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
+description = "Popsáno. Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
 path = "konektory/predani/balicek-pro-obnovu/"
 title = "Šifrovaný balíček pro obnovu přístupů"
 

@@ -426,12 +426,12 @@ path = "en/connectors/detection/status/proposed/"
 title = "Status: proposed · Detection connectors"
 
 [[extra.groups.items]]
-description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Detection connectors with this value: 1."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Detection connectors with this value: 4."
 path = "en/connectors/detection/status/documented/"
 title = "Status: documented · Detection connectors"
 
 [[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 10."
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 7."
 path = "en/connectors/detection/status/simulated/"
 title = "Status: simulated · Detection connectors"
 
@@ -511,7 +511,7 @@ path = "en/connectors/detection/generic-event-webhook/"
 title = "An event webhook: what happens around you, not proof it is you"
 
 [[extra.groups.items]]
-description = "Simulated. A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
+description = "Documented. A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
 

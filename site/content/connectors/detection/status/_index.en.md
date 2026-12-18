@@ -68,24 +68,24 @@ label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 
 [[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [[extra.values]]
 count = 10
@@ -96,7 +96,7 @@ text = "Designed in words, nothing built yet. It describes what the connector wo
 value = "proposed"
 
 [[extra.values]]
-count = 1
+count = 4
 explore = "en/connectors/detection/?status=documented"
 label = "documented"
 path = "en/connectors/detection/status/documented/"
@@ -110,7 +110,7 @@ text = "Shown by a picture or a walkthrough, not by the engine. It helps underst
 value = "illustrated"
 
 [[extra.values]]
-count = 10
+count = 7
 explore = "en/connectors/detection/?status=simulated"
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"

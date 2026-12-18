@@ -333,7 +333,7 @@ path = "en/connectors/detection/sensitivity/critical/"
 title = "Sensitivity: critical sensitivity · Detection connectors"
 
 [[extra.groups.items]]
-description = "Simulated. A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
+description = "Documented. A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
 path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
 
@@ -353,7 +353,7 @@ path = "en/connectors/release/repository-transfer-to-successor/"
 title = "Transferring a repository to a successor under forge rules"
 
 [[extra.groups.items]]
-description = "Simulated. A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+description = "Documented. A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
 path = "en/connectors/release/source-code-archive/"
 title = "An encrypted source code archive for named successors"
 
@@ -368,7 +368,7 @@ path = "en/connectors/release/operational-handover/"
 title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
-description = "Simulated. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+description = "Documented. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 path = "en/connectors/release/encrypted-archive/"
 title = "An encrypted evidence archive for an editor or a lawyer"
 
@@ -378,7 +378,7 @@ path = "en/connectors/release/photo-and-video-delivery/"
 title = "Family photos and videos for your people, when you no longer can"
 
 [[extra.groups.items]]
-description = "Simulated. Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Documented. Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
 path = "en/connectors/release/personal-letters/"
 title = "Farewell letters that reach only the person they are for"
 

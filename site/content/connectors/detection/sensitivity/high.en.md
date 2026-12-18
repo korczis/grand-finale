@@ -63,7 +63,13 @@ path = "en/connectors/detection/status/"
 title = "Status"
 
 [[extra.breakdown.values]]
-count = 4
+count = 2
+label = "documented"
+path = "en/connectors/detection/status/documented/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 2
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 value = "simulated"
@@ -155,8 +161,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
@@ -171,8 +177,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 

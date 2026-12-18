@@ -68,24 +68,24 @@ label = "simulováno"
 path = "konektory/detekce/stav/simulovano/"
 
 [[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 
 [[extra.values]]
 count = 10
@@ -96,7 +96,7 @@ text = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor d
 value = "proposed"
 
 [[extra.values]]
-count = 1
+count = 4
 explore = "konektory/detekce/?status=documented"
 label = "popsáno"
 path = "konektory/detekce/stav/popsano/"
@@ -110,7 +110,7 @@ text = "Ukázáno na obrázku nebo v ukázce, ne jádrem. Pomáhá pochopit, ale
 value = "illustrated"
 
 [[extra.values]]
-count = 10
+count = 7
 explore = "konektory/detekce/?status=simulated"
 label = "simulováno"
 path = "konektory/detekce/stav/simulovano/"

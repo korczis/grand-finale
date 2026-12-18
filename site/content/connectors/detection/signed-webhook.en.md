@@ -117,8 +117,8 @@ role = "evidence"
 role_label = "external evidence"
 sensitivity = "low"
 sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Scheduled heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

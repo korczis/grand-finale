@@ -307,7 +307,7 @@ path = "en/connectors/detection/sms-check-in/"
 title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.groups.items]]
-description = "Simulated. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+description = "Documented. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 path = "en/connectors/release/encrypted-archive/"
 title = "An encrypted evidence archive for an editor or a lawyer"
 

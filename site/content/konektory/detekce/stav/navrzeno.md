@@ -308,13 +308,13 @@ path = "konektory/predani/stav/navrzeno/"
 title = "Konektory předání"
 
 [[extra.siblings]]
-count = 1
+count = 4
 label = "popsáno"
 path = "konektory/detekce/stav/popsano/"
 value = "documented"
 
 [[extra.siblings]]
-count = 10
+count = 7
 label = "simulováno"
 path = "konektory/detekce/stav/simulovano/"
 value = "simulated"

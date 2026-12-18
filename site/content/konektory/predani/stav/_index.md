@@ -103,7 +103,7 @@ text = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor d
 value = "proposed"
 
 [[extra.values]]
-count = 6
+count = 12
 explore = "konektory/predani/?status=documented"
 label = "popsáno"
 path = "konektory/predani/stav/popsano/"
@@ -117,7 +117,7 @@ text = "Ukázáno na obrázku nebo v ukázce, ne jádrem. Pomáhá pochopit, ale
 value = "illustrated"
 
 [[extra.values]]
-count = 9
+count = 3
 explore = "konektory/predani/?status=simulated"
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"

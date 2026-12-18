@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 168
+count = 169
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -565,7 +565,12 @@ path = "en/connectors/detection/status/proposed/"
 title = "Status: proposed · Detection connectors"
 
 [[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 10."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Detection connectors with this value: 4."
+path = "en/connectors/detection/status/documented/"
+title = "Status: documented · Detection connectors"
+
+[[extra.groups.items]]
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 7."
 path = "en/connectors/detection/status/simulated/"
 title = "Status: simulated · Detection connectors"
 
@@ -635,7 +640,7 @@ path = "en/connectors/release/role/notification/"
 title = "What it does: notification · Release connectors"
 
 [[extra.groups.items]]
-description = "Delivers content only to named recipients, encrypted for them. Release connectors with this value: 12."
+description = "Delivers content only to named recipients. Encrypting it for them is still a design. Release connectors with this value: 12."
 path = "en/connectors/release/role/private-delivery/"
 title = "What it does: private delivery · Release connectors"
 
@@ -670,12 +675,12 @@ path = "en/connectors/release/status/proposed/"
 title = "Status: proposed · Release connectors"
 
 [[extra.groups.items]]
-description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 6."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 12."
 path = "en/connectors/release/status/documented/"
 title = "Status: documented · Release connectors"
 
 [[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 9."
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 3."
 path = "en/connectors/release/status/simulated/"
 title = "Status: simulated · Release connectors"
 
@@ -705,7 +710,7 @@ path = "en/connectors/release/visibility/"
 title = "Who can see it · Release connectors"
 
 [[extra.groups.items]]
-description = "Only the people you named can see the result. The content is encrypted for them alone. Release connectors with this value: 16."
+description = "Only the people you named can see the result. Encrypting it for them is still a design. Release connectors with this value: 16."
 path = "en/connectors/release/visibility/recipients/"
 title = "Who can see it: recipients only · Release connectors"
 
@@ -760,12 +765,12 @@ path = "en/connectors/detection/trusted-friend-attestation/"
 title = "Friends you trust confirm whether they reached you"
 
 [[extra.groups.items]]
-description = "Simulated. A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
+description = "Documented. A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
 path = "en/connectors/detection/emergency-contact/"
 title = "An emergency contact in your family reports what they know"
 
 [[extra.groups.items]]
-description = "Simulated. A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
+description = "Documented. A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
 path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
 
@@ -800,7 +805,7 @@ path = "en/connectors/release/github-release-publication/"
 title = "A final GitHub release of your project, prepared in advance"
 
 [[extra.groups.items]]
-description = "Simulated. A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+description = "Documented. A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
 path = "en/connectors/release/source-code-archive/"
 title = "An encrypted source code archive for named successors"
 
@@ -840,7 +845,7 @@ path = "en/connectors/release/recovery-procedure-activation/"
 title = "Starting a recovery procedure when the administrator is gone"
 
 [[extra.groups.items]]
-description = "Simulated. Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
+description = "Documented. Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
 path = "en/connectors/release/multi-recipient-package/"
 title = "An encrypted package with a separate part for each recipient"
 
@@ -850,7 +855,7 @@ path = "en/connectors/release/private-document-handover/"
 title = "Handing your will, contracts and instructions to named people"
 
 [[extra.groups.items]]
-description = "Simulated. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+description = "Documented. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 path = "en/connectors/release/encrypted-archive/"
 title = "An encrypted evidence archive for an editor or a lawyer"
 
@@ -860,7 +865,7 @@ path = "en/connectors/release/photo-and-video-delivery/"
 title = "Family photos and videos for your people, when you no longer can"
 
 [[extra.groups.items]]
-description = "Simulated. Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
+description = "Documented. Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
 path = "en/connectors/release/personal-recording/"
 title = "A voice or video message for your people, for later"
 
@@ -900,7 +905,7 @@ path = "en/connectors/release/emergency-escalation/"
 title = "Alerting your emergency contact when you stop answering"
 
 [[extra.groups.items]]
-description = "Simulated. Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Documented. Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
 path = "en/connectors/release/personal-letters/"
 title = "Farewell letters that reach only the person they are for"
 
@@ -970,7 +975,7 @@ path = "en/connectors/release/password-manager-emergency-access/"
 title = "Password manager emergency access, with no password handed over"
 
 [[extra.groups.items]]
-description = "Simulated. Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
+description = "Documented. Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
 path = "en/connectors/release/recovery-package/"
 title = "An encrypted recovery package for your accounts"
 

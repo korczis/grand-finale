@@ -103,7 +103,7 @@ text = "Designed in words, nothing built yet. It describes what the connector wo
 value = "proposed"
 
 [[extra.values]]
-count = 6
+count = 12
 explore = "en/connectors/release/?status=documented"
 label = "documented"
 path = "en/connectors/release/status/documented/"
@@ -117,7 +117,7 @@ text = "Shown by a picture or a walkthrough, not by the engine. It helps underst
 value = "illustrated"
 
 [[extra.values]]
-count = 9
+count = 3
 explore = "en/connectors/release/?status=simulated"
 label = "simulated"
 path = "en/connectors/release/status/simulated/"

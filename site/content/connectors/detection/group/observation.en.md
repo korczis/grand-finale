@@ -64,7 +64,13 @@ path = "en/connectors/detection/status/proposed/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 4
+count = 1
+label = "documented"
+path = "en/connectors/detection/status/documented/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 3
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 value = "simulated"
@@ -163,8 +169,8 @@ role = "evidence"
 role_label = "external evidence"
 sensitivity = "low"
 sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Scheduled heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

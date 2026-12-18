@@ -63,7 +63,13 @@ path = "konektory/detekce/stav/"
 title = "Stav"
 
 [[extra.breakdown.values]]
-count = 4
+count = 2
+label = "popsáno"
+path = "konektory/detekce/stav/popsano/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 2
 label = "simulováno"
 path = "konektory/detekce/stav/simulovano/"
 value = "simulated"
@@ -155,8 +161,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nouzový kontakt z rodiny"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
@@ -171,8 +177,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nezávislý svědek"
 use_cases = ["archive-handover", "cautious-policy"]
 
