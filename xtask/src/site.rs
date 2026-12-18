@@ -1127,8 +1127,6 @@ struct Ctx<'a> {
     sims: BTreeMap<String, Sim>,
     problems: Vec<String>,
     paths: BTreeMap<String, String>,
-    /// Every rule's examples, run once, and its enforcing function and test (rule_examples.rs).
-    rule_runs: rule_examples::Runs,
 }
 
 impl Ctx<'_> {
@@ -3909,7 +3907,6 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
         sims,
         problems: Vec::new(),
         paths: BTreeMap::new(),
-        rule_runs: rule_examples::Runs::new(),
     };
     check_registry(&mut ctx);
     rule_examples::check(&mut ctx);

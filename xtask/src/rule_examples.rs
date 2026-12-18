@@ -84,15 +84,15 @@ pub struct Found {
     line: usize,
 }
 
-/// Everything this module derived for one rule.
+/// Everything this module derives for one rule. It is derived again where it is used (a page in
+/// each language, the data file) rather than kept on the context: a run takes milliseconds, and
+/// the context stays the one every module builds.
 #[derive(Default)]
 pub struct Derived {
     function: Option<Found>,
     test: Option<Found>,
     ran: Vec<Ran>,
 }
-
-pub type Runs = BTreeMap<String, Derived>;
 
 /// The 1-based line of `fn <name>` in `text`, and for a test, only one that `#[test]` marks.
 pub fn locate(text: &str, name: &str, test: bool) -> Option<usize> {
@@ -116,18 +116,16 @@ pub fn locate(text: &str, name: &str, test: bool) -> Option<usize> {
     })
 }
 
-/// Run every rule's examples and find its function and test, once, before any page shows them.
+/// Run every rule's examples and find its function and test before any page shows them, and
+/// report what the generator refuses.
 pub fn check(ctx: &mut Ctx) {
     let reg = ctx.reg;
-    let mut runs = Runs::new();
     for r in &reg.rules {
-        let (d, problems) = derive(ctx, r);
+        let (_, problems) = derive(ctx, r);
         for p in problems {
             ctx.problem(format!("registry/rules.toml: rule '{}': {p}", r.id));
         }
-        runs.insert(r.id.clone(), d);
     }
-    ctx.rule_runs = runs;
 }
 
 fn derive(ctx: &Ctx, r: &Rule) -> (Derived, Vec<String>) {
@@ -160,9 +158,9 @@ fn derive(ctx: &Ctx, r: &Rule) -> (Derived, Vec<String>) {
         )),
         None => {}
         Some(None) => problems.push("`test` is not <file>::<fn>".into()),
-        Some(Some((path, name))) if !r.tests.iter().any(|t| t == path) => {
-            problems.push(format!("test {path}::{name}: {path} is not one of its `tests`"))
-        }
+        Some(Some((path, name))) if !r.tests.iter().any(|t| t == path) => problems.push(format!(
+            "test {path}::{name}: {path} is not one of its `tests`"
+        )),
         Some(Some((path, name))) => match locate(&read(path), name, true) {
             Some(line) => {
                 d.test = Some(Found {
@@ -187,7 +185,9 @@ fn derive(ctx: &Ctx, r: &Rule) -> (Derived, Vec<String>) {
     }
     for (verdict, e) in pair {
         let Some(e) = e else {
-            problems.push(format!("`{verdict}` is missing: a rule the engine runs shows both"));
+            problems.push(format!(
+                "`{verdict}` is missing: a rule the engine runs shows both"
+            ));
             continue;
         };
         if !ctx.reg.use_cases.iter().any(|u| u.scenario == e.scenario) {
@@ -235,7 +235,10 @@ fn ran(ctx: &Ctx, verdict: &'static str, e: &Example) -> Result<Ran, String> {
             format!(
                 "the engine never writes '{}'{}; it wrote {}",
                 e.rule,
-                e.kind.as_ref().map(|k| format!(" as {k}")).unwrap_or_default(),
+                e.kind
+                    .as_ref()
+                    .map(|k| format!(" as {k}"))
+                    .unwrap_or_default(),
                 seen.join(", ")
             )
         })?;
@@ -275,7 +278,9 @@ pub fn word_problems(words: &Words) -> Vec<String> {
     for (a, b) in [("cs", "en"), ("en", "cs")] {
         for k in words.get(a).keys() {
             if !words.get(b).contains_key(k) {
-                out.push(format!("registry/rules.toml: words.{a}.{k} has no words.{b}.{k}"));
+                out.push(format!(
+                    "registry/rules.toml: words.{a}.{k} has no words.{b}.{k}"
+                ));
             }
         }
     }
@@ -333,49 +338,26 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
     let w: BTreeMap<&String, &String> = words.get(lang).iter().collect();
     extra.insert("words".into(), json!(w));
     extra.insert("proposed".into(), json!(r.status == PROPOSED));
-    let (function, test) = match ctx.rule_runs.get(&r.id) {
-        Some(d) => (d.function.clone(), d.test.clone()),
-        None => (None, None),
-    };
-    if let (Some(f), Some(t)) = (function, test) {
+    let (d, _) = derive(ctx, r);
+    if let (Some(f), Some(t)) = (&d.function, &d.test) {
         extra.insert(
             "enforced".into(),
-            json!({"function": link(ctx, &f), "test": link(ctx, &t)}),
+            json!({"function": link(ctx, f), "test": link(ctx, t)}),
         );
     }
-    // What each run gave, taken out first: finding a step needs the context mutably.
-    type Taken = (&'static str, Example, gf_engine::eval::Event, i64, Vec<String>, String, Value);
-    let runs: Vec<Taken> =
-        ctx.rule_runs
-            .get(&r.id)
-            .map(|d| {
-                d.ran
-                    .iter()
-                    .map(|x| {
-                        let t = &x.out.trace;
-                        let opened = t
-                            .cycles
-                            .first()
-                            .and_then(|c| parse_instant(&c.opened_at).ok())
-                            .unwrap_or(0);
-                        (
-                            x.verdict,
-                            x.example.clone(),
-                            t.events[x.event].clone(),
-                            opened,
-                            t.cycles.iter().map(|c| c.result.clone()).collect(),
-                            x.end.clone(),
-                            x.scenario["events"].clone(),
-                        )
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
     let mut examples = Vec::new();
-    for (n, (verdict, e, ev, opened, cycles, end, scenario_events)) in runs.into_iter().enumerate()
-    {
+    for (n, x) in d.ran.into_iter().enumerate() {
+        let (verdict, e, end) = (x.verdict, x.example, x.end);
+        let t = &x.out.trace;
+        let ev = &t.events[x.event];
+        let cycles: Vec<&String> = t.cycles.iter().map(|c| &c.result).collect();
+        let opened = t
+            .cycles
+            .first()
+            .and_then(|c| parse_instant(&c.opened_at).ok())
+            .unwrap_or(0);
         let at = parse_instant(&ev.at).unwrap_or(opened);
-        let events: Vec<Value> = scenario_events
+        let events: Vec<Value> = x.scenario["events"]
             .as_array()
             .into_iter()
             .flatten()
@@ -407,10 +389,18 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
             ));
         }
         for g in &e.with {
-            changes.push(format!("{}: {}", word(words, lang, "added"), said(words, lang, g)));
+            changes.push(format!(
+                "{}: {}",
+                word(words, lang, "added"),
+                said(words, lang, g)
+            ));
         }
         if let Some(p) = &e.policy {
-            changes.push(format!("{}: {}", word(words, lang, "policy_replaced"), p.id));
+            changes.push(format!(
+                "{}: {}",
+                word(words, lang, "policy_replaced"),
+                p.id
+            ));
         }
         if e.unsigned {
             changes.push(word(words, lang, "unsigned").into());
@@ -442,7 +432,7 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
 /// The data each rule page's engine control runs: per example the plan and the scenario the
 /// engine was given, and what it reached at build time.
 pub fn data(ctx: &Ctx, r: &Rule) -> Option<Value> {
-    let d = ctx.rule_runs.get(&r.id)?;
+    let (d, _) = derive(ctx, r);
     if d.ran.is_empty() {
         return None;
     }
@@ -483,7 +473,6 @@ mod tests {
             sims: BTreeMap::new(),
             problems: Vec::new(),
             paths: BTreeMap::new(),
-            rule_runs: Runs::new(),
         };
         let text = |l: &str| {
             format!("{l} = {{ title = \"t\", description = \"d\", trigger = \"t\", conditions = \"c\", authority = \"a\", deadline = \"d\", result = \"r\", exceptions = \"e\" }}\n")
@@ -499,12 +488,15 @@ mod tests {
     }
 
     const ACCEPTS: &str = "accepts = { scenario = \"timely-confirmation\", rule = \"evidence.accepted.deliberate_confirmation\" }\n";
-    const REFUSES: &str = "refuses = { scenario = \"forged-and-replayed\", rule = \"evidence.rejected.bad_code\" }\n";
+    const REFUSES: &str =
+        "refuses = { scenario = \"forged-and-replayed\", rule = \"evidence.rejected.bad_code\" }\n";
     const ENFORCED: &str = "function = \"check_response\"\ntest = \"crates/gf-engine/tests/semantics.rs::no_release_without_the_full_path\"\n";
 
     #[test]
     fn an_implemented_rule_with_its_function_test_and_both_runs_passes() {
-        let (ran, p) = problems_of(&format!("status = \"implemented\"\n{ENFORCED}{ACCEPTS}{REFUSES}"));
+        let (ran, p) = problems_of(&format!(
+            "status = \"implemented\"\n{ENFORCED}{ACCEPTS}{REFUSES}"
+        ));
         assert_eq!((ran, p), (2, Vec::<String>::new()));
     }
 
@@ -513,13 +505,19 @@ mod tests {
         assert_eq!(problems_of("status = \"proposed\"\n"), (0, Vec::new()));
         let (ran, p) = problems_of(&format!("status = \"proposed\"\n{ACCEPTS}"));
         assert_eq!(ran, 0);
-        assert!(p[0].contains("a proposed rule offers no example run"), "{p:?}");
+        assert!(
+            p[0].contains("a proposed rule offers no example run"),
+            "{p:?}"
+        );
     }
 
     #[test]
     fn an_implemented_rule_without_or_with_a_wrong_function_or_test_is_refused() {
         let (_, p) = problems_of(&format!("status = \"implemented\"\n{ACCEPTS}{REFUSES}"));
-        assert!(p[0].contains("needs `function`") && p[1].contains("needs `test`"), "{p:?}");
+        assert!(
+            p[0].contains("needs `function`") && p[1].contains("needs `test`"),
+            "{p:?}"
+        );
         let (_, p) = problems_of(&format!(
             "status = \"verified\"\nfunction = \"no_such_fn\"\ntest = \"crates/gf-engine/tests/semantics.rs::scenario\"\n{ACCEPTS}{REFUSES}"
         ));
@@ -543,11 +541,17 @@ mod tests {
         let (_, p) = problems_of(&format!(
             "status = \"simulated\"\n{ACCEPTS}refuses = {{ scenario = \"silent-release\", rule = \"quorum.met\" }}\n"
         ));
-        assert!(p[0].contains("no use case plays scenario 'silent-release'"), "{p:?}");
+        assert!(
+            p[0].contains("no use case plays scenario 'silent-release'"),
+            "{p:?}"
+        );
         let (_, p) = problems_of(&format!(
             "status = \"simulated\"\n{ACCEPTS}refuses = {{ scenario = \"timely-confirmation\", rule = \"quorum.met\" }}\n"
         ));
-        assert!(p[0].contains("the engine never writes 'quorum.met'"), "{p:?}");
+        assert!(
+            p[0].contains("the engine never writes 'quorum.met'"),
+            "{p:?}"
+        );
         // A change that never happens proves nothing (exceptions::run_changed).
         let (_, p) = problems_of(&format!(
             "status = \"simulated\"\n{ACCEPTS}refuses = {{ scenario = \"timely-confirmation\", rule = \"window.confirmed\", without = [{{ do = \"sos\" }}] }}\n"
@@ -561,7 +565,10 @@ mod tests {
             "status = \"simulated\"\naccepts = {{ scenario = \"timely-confirmation\", rule = \"window.confirmed\" }}\n{REFUSES}"
         ));
         assert_eq!(ran, 2);
-        assert!(p[0].contains("neither example reaches one of its own engine rules"), "{p:?}");
+        assert!(
+            p[0].contains("neither example reaches one of its own engine rules"),
+            "{p:?}"
+        );
     }
 
     const SRC: &str = "/// Doc.\npub fn enforce(x: u8) {}\nfn other() {}\n\n#[test]\nfn proves_it() {}\n\nfn helper() {}\n#[test]\n#[ignore]\nfn later<T>() {}\n";
@@ -584,8 +591,14 @@ mod tests {
 
     fn words() -> Words {
         Words {
-            cs: BTreeMap::from([("cycle".into(), "cyklus".into()), ("act_attest".into(), "svědectví přítele".into())]),
-            en: BTreeMap::from([("cycle".into(), "cycle".into()), ("act_attest".into(), "a friend's attestation".into())]),
+            cs: BTreeMap::from([
+                ("cycle".into(), "cyklus".into()),
+                ("act_attest".into(), "svědectví přítele".into()),
+            ]),
+            en: BTreeMap::from([
+                ("cycle".into(), "cycle".into()),
+                ("act_attest".into(), "a friend's attestation".into()),
+            ]),
         }
     }
 
@@ -597,8 +610,14 @@ mod tests {
             "cyklus 0 · +8d · svědectví přítele (friend: friend.ana, observation: contact)"
         );
         // A `without` filter names only what it matches; an act with no words keeps its own name.
-        assert_eq!(said(&words(), "en", &json!({"do": "attest"})), "a friend's attestation");
-        assert_eq!(said(&words(), "en", &json!({"do": "sos", "after": "1d"})), "+1d · sos");
+        assert_eq!(
+            said(&words(), "en", &json!({"do": "attest"})),
+            "a friend's attestation"
+        );
+        assert_eq!(
+            said(&words(), "en", &json!({"do": "sos", "after": "1d"})),
+            "+1d · sos"
+        );
     }
 
     #[test]
