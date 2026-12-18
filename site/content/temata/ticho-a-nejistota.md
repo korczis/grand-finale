@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 120
+count = 121
 graphs = ["gen/graph/away-for-a-while.cs.json", "gen/graph/motorcycle-ride.cs.json", "gen/graph/family-legacy.cs.json"]
 id = "silence"
 kind = "topic"
@@ -351,6 +351,11 @@ title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"
+
+[[extra.groups.items]]
+description = "Prohlížeč ti vytvoří skutečné podpisové klíče. Podepíšeš potvrzení, odpovědi přátel i odvolání a engine každý podpis ověří. Předání zůstává simulované."
+path = "simulace/vlastni-klice/"
+title = "Projdi si předání s vlastními klíči"
 
 [[extra.groups]]
 at = "funkce/"

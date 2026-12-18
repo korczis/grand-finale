@@ -65,7 +65,7 @@ is late for that window.
 
 **Verified silence.** A window that ends without confirmation while at least
 `min_healthy_channels` of the challenged channels were reported healthy and complete for the
-whole window. Only verified silence is `elapsed`; anything less is `unknown`.
+whole window. A report vouches for no moment after it was received. Only verified silence is `elapsed`; anything less is `unknown`.
 
 **Unknown.** The explicit outcome for an observation of unknown completeness, a failed policy, a
 conflict or any state the engine cannot decide. Unknown never leads to an action; with no

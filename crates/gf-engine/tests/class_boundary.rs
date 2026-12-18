@@ -92,7 +92,7 @@ fn sos(p: &Plan, seq: u64, at: i64) -> LogEntry {
     )
 }
 
-/// Every channel verified healthy and complete for the whole first window.
+/// Every channel verified healthy and complete for the whole first window, when it has ended.
 fn healthy_week() -> Vec<LogEntry> {
     ["ch.email", "ch.sms", "ch.git"]
         .iter()
@@ -100,7 +100,7 @@ fn healthy_week() -> Vec<LogEntry> {
         .map(|(i, c)| {
             entry(
                 i as u64,
-                open(),
+                open() + 7 * DAY,
                 Evidence::ChannelHealth {
                     channel: c.to_string(),
                     from: "2027-01-04T09:00:00Z".into(),

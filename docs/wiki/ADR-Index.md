@@ -20,6 +20,7 @@ The reader's version: [Architecture overview](https://korczis.github.io/grand-fi
 | [0008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md) | Unknown is not silence; node agreement rounds bound to the evidence position; partitions. | accepted for the simulation; the production protocol is a design | simulated; network protocol proposed |
 | [0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md) | Per-recipient encryption, threshold release of the content key, no operator with a publishing credential. | proposed | proposed |
 | [0010](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md) | What is reused from AlgoGlyph, Majordomus and Prismatic, at which revision and licence. | accepted | see [[Ecosystem Dependencies]] |
+| [0016](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0016-a-health-report-vouches-only-for-the-past.md) | A health report counts only up to its receive time; a window that ended waits up to an hour for true reports. | accepted | simulated |
 
 "Record state" quotes the record's own field (accepted, proposed). "Capability status" uses the five
 labels of `project.honest-status` for what the decision describes.
@@ -43,4 +44,5 @@ explains the engine's own rules at <https://korczis.github.io/grand-finale/en/ru
 | 0008 | [[Coordination and Distribution]], [[Cycle Evaluation]] |
 | 0009 | [[Actions and Recovery]], [[Threat Model]] |
 | 0010 | [[Ecosystem Dependencies]] |
+| 0016 | [[Evidence and Trust]], [[Cycle Evaluation]] |
 | 0001 to 0004 | [[Roadmap]] |

@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "en/topics/server-agreement/"
 alt_lang = "en"
-count = 84
+count = 85
 graphs = ["gen/graph/motorcycle-ride.cs.json", "gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "server-agreement"
 kind = "topic"
@@ -296,6 +296,11 @@ title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"
+
+[[extra.groups.items]]
+description = "Prohlížeč ti vytvoří skutečné podpisové klíče. Podepíšeš potvrzení, odpovědi přátel i odvolání a engine každý podpis ověří. Předání zůstává simulované."
+path = "simulace/vlastni-klice/"
+title = "Projdi si předání s vlastními klíči"
 
 [[extra.groups]]
 at = "funkce/"

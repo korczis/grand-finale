@@ -75,6 +75,8 @@ test('every case ends on the page as its recorded trace ends', async ({ page }) 
 });
 
 test('the time moves by moments, by a link, by itself and is kept in the address', async ({ page }) => {
+  // The page's own clock is held, so that playing moves only as far as the test lets it.
+  await page.clock.install();
   await page.goto(BASE + PAGES[1][1]);
   await pick(page, 'late-return');
   await expect(page).toHaveURL(/case=late-return&minute=125/);
@@ -89,8 +91,10 @@ test('the time moves by moments, by a link, by itself and is kept in the address
   await expect(clock(page)).toHaveText('12:30');
   // Playing from the end starts over and stops at the end; a second press pauses.
   const play = page.locator('[data-session-play]');
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
   await play.click();
   await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await page.clock.runFor(4 * 80);
   await expect(clock(page)).toHaveText('10:04');
   await play.click();
   await expect(play).toHaveAttribute('aria-pressed', 'false');
@@ -98,6 +102,7 @@ test('the time moves by moments, by a link, by itself and is kept in the address
   await expect(clock(page)).toHaveText('10:00');
   await page.locator('[data-session-scrub]').fill('147');
   await play.click();
+  await page.clock.runFor(10 * 80);
   await expect(clock(page)).toHaveText('12:30');
   await expect(play).toHaveAttribute('aria-pressed', 'false');
   await page.reload();

@@ -14,7 +14,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "automated-activity",
         "paused",
-        "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac489e343a8",
+        "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25",
     ),
     (
         "cancel-after-effect",
@@ -34,7 +34,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "channel-outage",
         "paused",
-        "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7",
+        "sha256:222e329e3eaf964b6de72fc96e6acfff98509632653e25c548658a8c6fc3d28f",
     ),
     (
         "conflicting-attestations",
@@ -59,7 +59,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "forged-and-replayed",
         "paused",
-        "sha256:3e4538d52f467874e74d292760612a4a47ba3cb3476f4ca33a8a08838daceeaf",
+        "sha256:9aad5c92b46fb46ce14e45b029120a9a634d1d5cd095e0a56e3755fc5ad756c7",
     ),
     (
         "forged-attestations",
@@ -89,7 +89,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "malformed-and-duplicates",
         "awaiting",
-        "sha256:872a91efa657803dff3519f73d24e69c73995ae31ec44757391462f70ee3d09b",
+        "sha256:0683f98e0f35552348765de2b79a6b02cb67abb43f862cfd13b6e95e9b03300c",
     ),
     (
         "no-agreement",

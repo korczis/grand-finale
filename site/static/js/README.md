@@ -16,6 +16,7 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 | [gf-atlas.js](gf-atlas.js) | The connector explorer: text search, facet filters and a side-by-side comparison over the items the generator wrote into #atlas-data. |
 | [gf-console.js](gf-console.js) | The console of the API page: one form per tool, generated from the same registry, calling exactly what an assistant calls. |
 | [gf-graph.js](gf-graph.js) | The one node-graph component of the site (rule project.graphs-are-responsive). |
+| [gf-keys.js](gf-keys.js) | "Try it with your own keys" (I0097, ADR 0013): the one path of a plan run with Ed25519 keys this browser makes. |
 | [gf-session.js](gf-session.js) | A recorded safety session, minute by minute (parts/session.html). |
 | [gf-sim.js](gf-sim.js) | The simulation pages' Alpine components. |
 | [gf-tools.js](gf-tools.js) | The public tools (rule project.public-data-has-an-api). |
