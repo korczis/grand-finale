@@ -84,8 +84,18 @@ test('the reader changes an example and the engine decides again', async ({ page
   await expect(box.locator('[data-rule-result]')).toBeHidden();
   const events = box.locator('[data-events-of="1"]');
   await expect(events).toBeVisible();
-  const forged = data.examples[1].scenario.events.findIndex((e) => e.tamper === 'bad_code');
-  expect(forged).toBeGreaterThanOrEqual(0);
+  // Which reply was refused is read from the run, not typed: of the events the scenario tampers
+  // with, the one without which the engine no longer writes this refusal. (`tamper` names the
+  // attack, the rule id names the refusal, so the two words differ.)
+  const refusedReplies = await page.evaluate(async (ex) => {
+    const call = await window.gfEngine();
+    const refuses = (events) => call({ op: 'simulate', plan: ex.plan, scenario: { ...ex.scenario, events } })
+      .trace.events.some((e) => e.rule === ex.expect.rule && e.kind === ex.expect.kind);
+    const all = ex.scenario.events;
+    return all.flatMap((e, i) => (e.tamper && !refuses(all.filter((_, j) => j !== i)) ? [i] : []));
+  }, data.examples[1]);
+  expect(refusedReplies).toHaveLength(1);
+  const [forged] = refusedReplies;
   await events.locator(`[data-event-n="${forged}"]`).uncheck();
   await box.locator('[data-rule-run-button]').click();
   await expect(box.locator('[data-result-differs]')).toBeVisible();
