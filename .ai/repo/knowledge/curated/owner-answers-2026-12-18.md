@@ -158,3 +158,17 @@ left one choice, AlgoGlyph's orange palette or today's blue.
 - Consequence: the site keeps its blue brand. #10 (the palette and surfaces derived from
   AlgoGlyph) is closed unmerged, and no generator recolours the site from AlgoGlyph. AlgoGlyph
   stays the source of kernels, not of colours.
+
+## Build folders of merged branches, deleted for disk space
+
+Asked through the question dialog in session 7e68c684-e863-4068-a7fb-c1a3f632390c on 2026-12-18 at
+about 07:35Z, in Czech; quoted as asked.
+
+- Question: "Na disku je 30,5 GiB volných, pod tvou hranicí 35 GiB pro stavby, takže testy Grand
+  Finale stojí. Smím smazat překladové složky `target` ve třech pracovních stromech už sloučených
+  větví: feat/bilingual-site (3,5 GB), feature/every-facet-value-is-a-route (2,1 GB) a
+  feat/simulation-story (1,0 GB)? Nejsou moje ani orchestračního sezení. Git je ignoruje, stromy
+  nemají necommitované změny a žádný proces v nich neběží."
+- Answer: "Smazat ty tři složky (Recommended)"
+- Consequence: the folder of feat/bilingual-site was deleted; the other two were already gone by
+  then. The answer covers these three folders only.
