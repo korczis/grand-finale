@@ -255,7 +255,8 @@ test.describe('phone', () => {
       await expect.poll(() => shown(page), v).toEqual([v]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), v).toBeLessThanOrEqual(390);
       const small = await page.locator(`#view-${v}`).evaluate((el) => [...el.querySelectorAll('button, select, input, a')]
-        .filter((e) => e.getClientRects().length).map((e) => [e.textContent.trim().slice(0, 30), e.getBoundingClientRect().height])
+        // A glossary term inside a sentence is text, not a control of its own.
+        .filter((e) => e.getClientRects().length && !(e.matches('a') && getComputedStyle(e).display === 'inline')).map((e) => [e.textContent.trim().slice(0, 30), e.getBoundingClientRect().height])
         .filter(([, h]) => h < 44).map(([t]) => t));
       expect(small, v).toEqual([]);
     }
