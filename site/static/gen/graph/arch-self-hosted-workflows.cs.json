@@ -1,0 +1,149 @@
+{
+  "edges": [
+    {
+      "from": "fixture",
+      "from_label": "Syntetický plán",
+      "id": "fixture->validate",
+      "outcome": "načte",
+      "to": "validate",
+      "to_label": "grand-finale validate"
+    },
+    {
+      "from": "validate",
+      "from_label": "grand-finale validate",
+      "id": "validate->sign",
+      "outcome": "platný plán",
+      "to": "sign",
+      "to_label": "grand-finale sign"
+    },
+    {
+      "from": "sign",
+      "from_label": "grand-finale sign",
+      "id": "sign->simulate",
+      "outcome": "podepsaná revize",
+      "to": "simulate",
+      "to_label": "grand-finale simulate"
+    },
+    {
+      "from": "simulate",
+      "from_label": "grand-finale simulate",
+      "id": "simulate->trace",
+      "outcome": "vydá",
+      "to": "trace",
+      "to_label": "Stopa"
+    },
+    {
+      "from": "simulate",
+      "from_label": "grand-finale simulate",
+      "id": "simulate->adapters",
+      "outcome": "jen simulované účinky",
+      "to": "adapters",
+      "to_label": "Registr adaptérů: skutečné jsou inertní"
+    },
+    {
+      "from": "scheduler",
+      "from_label": "Bezobslužný plánovač",
+      "id": "scheduler->simulate",
+      "outcome": "navrženo: spouští cykly",
+      "to": "simulate",
+      "to_label": "grand-finale simulate"
+    }
+  ],
+  "id": "arch-self-hosted-workflows",
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "fixture",
+      "kind": "contract",
+      "label": "Syntetický plán",
+      "outcomes": [
+        "fixture->validate"
+      ],
+      "source": {
+        "path": "fixtures/plans/journalist.plan.json",
+        "url": "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/journalist.plan.json"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "validate",
+      "kind": "surface",
+      "label": "grand-finale validate",
+      "outcomes": [
+        "validate->sign"
+      ],
+      "source": {
+        "path": "crates/gf-cli/src/main.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "sign",
+      "kind": "surface",
+      "label": "grand-finale sign",
+      "outcomes": [
+        "sign->simulate"
+      ],
+      "source": {
+        "path": "crates/gf-cli/src/main.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "simulate",
+      "kind": "surface",
+      "label": "grand-finale simulate",
+      "outcomes": [
+        "simulate->trace",
+        "simulate->adapters"
+      ],
+      "source": {
+        "path": "crates/gf-cli/src/main.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "trace",
+      "kind": "contract",
+      "label": "Stopa",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "adapters",
+      "kind": "component",
+      "label": "Registr adaptérů: skutečné jsou inertní",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-engine/src/adapters.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "scheduler",
+      "kind": "component",
+      "label": "Bezobslužný plánovač",
+      "outcomes": [
+        "scheduler->simulate"
+      ],
+      "source": null,
+      "status": "proposed",
+      "status_label": "navrženo"
+    }
+  ],
+  "schema": "grand-finale.graph/v1"
+}

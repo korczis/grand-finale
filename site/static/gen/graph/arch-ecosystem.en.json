@@ -1,0 +1,86 @@
+{
+  "edges": [
+    {
+      "from": "gf",
+      "from_label": "Grand Finale",
+      "id": "gf->algoglyph",
+      "outcome": "Cargo dependency",
+      "to": "algoglyph",
+      "to_label": "AlgoGlyph (Kahn's order, rev bc0e3f0)"
+    },
+    {
+      "from": "majordomus",
+      "from_label": "Majordomus (.ai layer)",
+      "id": "majordomus->gf",
+      "outcome": "supervises",
+      "to": "gf",
+      "to_label": "Grand Finale"
+    },
+    {
+      "from": "majordomus",
+      "from_label": "Majordomus (.ai layer)",
+      "id": "majordomus->rules",
+      "outcome": "enforces",
+      "to": "rules",
+      "to_label": "Project rules"
+    }
+  ],
+  "id": "arch-ecosystem",
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "gf",
+      "kind": "component",
+      "label": "Grand Finale",
+      "outcomes": [
+        "gf->algoglyph"
+      ],
+      "source": {
+        "path": "Cargo.toml",
+        "url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "algoglyph",
+      "kind": "component",
+      "label": "AlgoGlyph (Kahn's order, rev bc0e3f0)",
+      "outcomes": [],
+      "source": {
+        "path": "Cargo.toml",
+        "url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "majordomus",
+      "kind": "component",
+      "label": "Majordomus (.ai layer)",
+      "outcomes": [
+        "majordomus->gf",
+        "majordomus->rules"
+      ],
+      "source": {
+        "path": ".ai/manifest.yaml",
+        "url": "https://github.com/korczis/grand-finale/blob/main/.ai/manifest.yaml"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "rules",
+      "kind": "contract",
+      "label": "Project rules",
+      "outcomes": [],
+      "source": {
+        "path": ".ai/repo/rules/project/README.md",
+        "url": "https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/README.md"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    }
+  ],
+  "schema": "grand-finale.graph/v1"
+}

@@ -1,0 +1,172 @@
+{
+  "edges": [
+    {
+      "from": "scenario",
+      "from_label": "Scénář (scenario/v1)",
+      "id": "scenario->log",
+      "outcome": "plní",
+      "to": "log",
+      "to_label": "Log podepsaných důkazů"
+    },
+    {
+      "from": "log",
+      "from_label": "Log podepsaných důkazů",
+      "id": "log->quorum",
+      "outcome": "potvrzení přátel",
+      "to": "quorum",
+      "to_label": "Shoda přátel (kvórum)"
+    },
+    {
+      "from": "quorum",
+      "from_label": "Shoda přátel (kvórum)",
+      "id": "quorum->coord",
+      "outcome": "splněno",
+      "to": "coord",
+      "to_label": "Potvrzení serverů (k z n)"
+    },
+    {
+      "from": "coord",
+      "from_label": "Potvrzení serverů (k z n)",
+      "id": "coord->hold",
+      "outcome": "k shodných potvrzení",
+      "to": "hold",
+      "to_label": "Ochranná lhůta"
+    },
+    {
+      "from": "hold",
+      "from_label": "Ochranná lhůta",
+      "id": "hold->release",
+      "outcome": "lhůta uplynula",
+      "to": "release",
+      "to_label": "Simulovaný účinek"
+    },
+    {
+      "from": "standdown",
+      "from_label": "Podepsané odvolání",
+      "id": "standdown->hold",
+      "outcome": "vyhrává před koncem lhůty",
+      "to": "hold",
+      "to_label": "Ochranná lhůta"
+    },
+    {
+      "from": "network",
+      "from_label": "Síťový protokol serverů",
+      "id": "network->coord",
+      "outcome": "navrženo: doručí potvrzení",
+      "to": "coord",
+      "to_label": "Potvrzení serverů (k z n)"
+    }
+  ],
+  "id": "arch-distributed-coordination",
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "scenario",
+      "kind": "contract",
+      "label": "Scénář (scenario/v1)",
+      "outcomes": [
+        "scenario->log"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/sim.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/sim.rs"
+      },
+      "status": "simulated",
+      "status_label": "simulováno"
+    },
+    {
+      "id": "log",
+      "kind": "contract",
+      "label": "Log podepsaných důkazů",
+      "outcomes": [
+        "log->quorum"
+      ],
+      "source": {
+        "path": "crates/gf-model/src/evidence.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "quorum",
+      "kind": "component",
+      "label": "Shoda přátel (kvórum)",
+      "outcomes": [
+        "quorum->coord"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "coord",
+      "kind": "component",
+      "label": "Potvrzení serverů (k z n)",
+      "outcomes": [
+        "coord->hold"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "simulated",
+      "status_label": "simulováno"
+    },
+    {
+      "id": "hold",
+      "kind": "component",
+      "label": "Ochranná lhůta",
+      "outcomes": [
+        "hold->release"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "standdown",
+      "kind": "contract",
+      "label": "Podepsané odvolání",
+      "outcomes": [
+        "standdown->hold"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "release",
+      "kind": "effect",
+      "label": "Simulovaný účinek",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-engine/src/adapters.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
+      },
+      "status": "simulated",
+      "status_label": "simulováno"
+    },
+    {
+      "id": "network",
+      "kind": "component",
+      "label": "Síťový protokol serverů",
+      "outcomes": [
+        "network->coord"
+      ],
+      "source": null,
+      "status": "proposed",
+      "status_label": "navrženo"
+    }
+  ],
+  "schema": "grand-finale.graph/v1"
+}

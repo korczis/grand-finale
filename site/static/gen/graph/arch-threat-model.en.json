@@ -1,0 +1,139 @@
+{
+  "edges": [
+    {
+      "from": "forgery",
+      "from_label": "Forged reply",
+      "id": "forgery->sig",
+      "outcome": "refused by",
+      "to": "sig",
+      "to_label": "Ed25519 signature"
+    },
+    {
+      "from": "replay",
+      "from_label": "Replayed statement",
+      "id": "replay->binding",
+      "outcome": "refused by",
+      "to": "binding",
+      "to_label": "Bound to digest, cycle and nonce"
+    },
+    {
+      "from": "outage",
+      "from_label": "Channel outage",
+      "id": "outage->unknown",
+      "outcome": "leads to",
+      "to": "unknown",
+      "to_label": "Unknown pauses"
+    },
+    {
+      "from": "keyloss",
+      "from_label": "Compromised key",
+      "id": "keyloss->custody",
+      "outcome": "proposed: limited by",
+      "to": "custody",
+      "to_label": "Threshold key custody (ADR 0009)"
+    }
+  ],
+  "id": "arch-threat-model",
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "forgery",
+      "kind": "threat",
+      "label": "Forged reply",
+      "outcomes": [
+        "forgery->sig"
+      ],
+      "source": {
+        "path": "crates/gf-engine/tests/semantics.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "sig",
+      "kind": "control",
+      "label": "Ed25519 signature",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-model/src/crypto.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/crypto.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "replay",
+      "kind": "threat",
+      "label": "Replayed statement",
+      "outcomes": [
+        "replay->binding"
+      ],
+      "source": {
+        "path": "crates/gf-engine/tests/semantics.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "binding",
+      "kind": "control",
+      "label": "Bound to digest, cycle and nonce",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-model/src/evidence.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "outage",
+      "kind": "threat",
+      "label": "Channel outage",
+      "outcomes": [
+        "outage->unknown"
+      ],
+      "source": {
+        "path": "crates/gf-engine/tests/semantics.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "unknown",
+      "kind": "control",
+      "label": "Unknown pauses",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "keyloss",
+      "kind": "threat",
+      "label": "Compromised key",
+      "outcomes": [
+        "keyloss->custody"
+      ],
+      "source": null,
+      "status": "proposed",
+      "status_label": "proposed"
+    },
+    {
+      "id": "custody",
+      "kind": "control",
+      "label": "Threshold key custody (ADR 0009)",
+      "outcomes": [],
+      "source": null,
+      "status": "proposed",
+      "status_label": "proposed"
+    }
+  ],
+  "schema": "grand-finale.graph/v1"
+}

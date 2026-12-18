@@ -11,6 +11,10 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 
 **Path:** [Grand Finale](../../../README.md) / [site](../../README.md) / [static](../README.md) / gen
 
+| Folder | What it holds |
+|---|---|
+| [graph/](graph/README.md) | One graph per architecture page and language (grand-finale.graph/v1), projected by cargo xtask gen from registry/architecture.toml: each part with its status and source, each connection with its outcome. |
+
 | File | What it is |
 |---|---|
 | [audience-archive.svg](audience-archive.svg) | — |

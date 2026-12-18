@@ -1,0 +1,140 @@
+{
+  "edges": [
+    {
+      "from": "browser",
+      "from_label": "Prohlížeč",
+      "id": "browser->wasm",
+      "outcome": "volá",
+      "to": "wasm",
+      "to_label": "gf-wasm: gf_call(json)"
+    },
+    {
+      "from": "wasm",
+      "from_label": "gf-wasm: gf_call(json)",
+      "id": "wasm->eval",
+      "outcome": "stejné jádro",
+      "to": "eval",
+      "to_label": "evaluate(plán, log, teď)"
+    },
+    {
+      "from": "cli",
+      "from_label": "Příkaz grand-finale",
+      "id": "cli->eval",
+      "outcome": "stejné jádro",
+      "to": "eval",
+      "to_label": "evaluate(plán, log, teď)"
+    },
+    {
+      "from": "eval",
+      "from_label": "evaluate(plán, log, teď)",
+      "id": "eval->rhai",
+      "outcome": "ptá se",
+      "to": "rhai",
+      "to_label": "Pravidlo v Rhai (sandbox)"
+    },
+    {
+      "from": "rhai",
+      "from_label": "Pravidlo v Rhai (sandbox)",
+      "id": "rhai->eval",
+      "outcome": "navrhuje, hostitel ověří meze",
+      "to": "eval",
+      "to_label": "evaluate(plán, log, teď)"
+    },
+    {
+      "from": "eval",
+      "from_label": "evaluate(plán, log, teď)",
+      "id": "eval->trace",
+      "outcome": "vydá",
+      "to": "trace",
+      "to_label": "Stopa a její otisk"
+    }
+  ],
+  "id": "arch-rust-rhai-wasm",
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "browser",
+      "kind": "surface",
+      "label": "Prohlížeč",
+      "outcomes": [
+        "browser->wasm"
+      ],
+      "source": {
+        "path": "site/static/js/gf-sim.js",
+        "url": "https://github.com/korczis/grand-finale/blob/main/site/static/js/gf-sim.js"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "wasm",
+      "kind": "component",
+      "label": "gf-wasm: gf_call(json)",
+      "outcomes": [
+        "wasm->eval"
+      ],
+      "source": {
+        "path": "crates/gf-wasm/src/lib.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-wasm/src/lib.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "cli",
+      "kind": "surface",
+      "label": "Příkaz grand-finale",
+      "outcomes": [
+        "cli->eval"
+      ],
+      "source": {
+        "path": "crates/gf-cli/src/main.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "eval",
+      "kind": "component",
+      "label": "evaluate(plán, log, teď)",
+      "outcomes": [
+        "eval->rhai",
+        "eval->trace"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "rhai",
+      "kind": "component",
+      "label": "Pravidlo v Rhai (sandbox)",
+      "outcomes": [
+        "rhai->eval"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/policy.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "trace",
+      "kind": "contract",
+      "label": "Stopa a její otisk",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    }
+  ],
+  "schema": "grand-finale.graph/v1"
+}

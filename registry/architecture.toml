@@ -1,5 +1,7 @@
 # Technical detail pages (cs /architektura/<slug_cs>/, en /en/architecture/<slug_en>/). Each answers
-# one question. `sources` must exist; `adr` must exist under .ai/repo/adrs.
+# one question. `sources` must exist; `adr` must exist under .ai/repo/adrs. Each page draws its own
+# topology in `[[page.node]]` and `[[page.edge]]` (I0073): a node not proposed names a source
+# that exists, and no two pages share one graph.
 
 [[page]]
 id = "plan-model"
@@ -37,6 +39,98 @@ en.body = """
 The plan digest is SHA-256 over GF-CJ1 canonical JSON (an integers-only RFC 8785 profile) without `authorization` and without the editor layout `ui`.
 """
 
+[[page.node]]
+id = "plan"
+kind = "contract"
+status = "implemented"
+source = "crates/gf-model/src/plan.rs"
+cs = "Deklarovaný plán (plan/v1)"
+en = "Declared plan (plan/v1)"
+
+[[page.node]]
+id = "validate"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/validate.rs"
+cs = "Validátor a invariant S1"
+en = "Validator and invariant S1"
+
+[[page.node]]
+id = "report"
+kind = "contract"
+status = "implemented"
+source = "crates/gf-model/src/validate.rs"
+cs = "Odvozená zpráva"
+en = "Inferred report"
+
+[[page.node]]
+id = "digest"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/canonical.rs"
+cs = "Otisk GF-CJ1"
+en = "GF-CJ1 digest"
+
+[[page.node]]
+id = "auth"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/crypto.rs"
+cs = "Podpis revize (Ed25519)"
+en = "Revision signature (Ed25519)"
+
+[[page.node]]
+id = "layout"
+kind = "contract"
+status = "implemented"
+source = "crates/gf-model/src/plan.rs"
+cs = "Rozložení editoru (ui)"
+en = "Editor layout (ui)"
+
+[[page.node]]
+id = "gen"
+kind = "component"
+status = "implemented"
+source = "xtask/src/main.rs"
+cs = "cargo xtask gen"
+en = "cargo xtask gen"
+
+[[page.edge]]
+from = "plan"
+to = "validate"
+cs = "kontroluje"
+en = "checked by"
+
+[[page.edge]]
+from = "validate"
+to = "report"
+cs = "odvozuje"
+en = "infers"
+
+[[page.edge]]
+from = "plan"
+to = "digest"
+cs = "kanonizuje se"
+en = "canonicalised"
+
+[[page.edge]]
+from = "digest"
+to = "auth"
+cs = "podepisuje se"
+en = "is signed"
+
+[[page.edge]]
+from = "layout"
+to = "digest"
+cs = "vynecháno z otisku"
+en = "left out of the digest"
+
+[[page.edge]]
+from = "plan"
+to = "gen"
+cs = "generuje schémata"
+en = "schemas generated"
+
 [[page]]
 id = "rust-rhai-wasm"
 slug_cs = "rust-rhai-wasm"
@@ -64,6 +158,90 @@ Rhai (`=1.27.0`, features `no_time`, `no_float`, `only_i64`) has no registered h
 
 No native dynamic library is loaded (ADR 0005): extensions are Rhai modules pinned by the plan digest, later a versioned WASM or subprocess boundary.
 """
+
+[[page.node]]
+id = "browser"
+kind = "surface"
+status = "implemented"
+source = "site/static/js/gf-sim.js"
+cs = "Prohlížeč"
+en = "Browser"
+
+[[page.node]]
+id = "wasm"
+kind = "component"
+status = "implemented"
+source = "crates/gf-wasm/src/lib.rs"
+cs = "gf-wasm: gf_call(json)"
+en = "gf-wasm: gf_call(json)"
+
+[[page.node]]
+id = "cli"
+kind = "surface"
+status = "implemented"
+source = "crates/gf-cli/src/main.rs"
+cs = "Příkaz grand-finale"
+en = "The grand-finale command"
+
+[[page.node]]
+id = "eval"
+kind = "component"
+status = "implemented"
+source = "crates/gf-engine/src/eval.rs"
+cs = "evaluate(plán, log, teď)"
+en = "evaluate(plan, log, now)"
+
+[[page.node]]
+id = "rhai"
+kind = "component"
+status = "implemented"
+source = "crates/gf-engine/src/policy.rs"
+cs = "Pravidlo v Rhai (sandbox)"
+en = "Rhai policy (sandboxed)"
+
+[[page.node]]
+id = "trace"
+kind = "contract"
+status = "implemented"
+source = "crates/gf-engine/src/eval.rs"
+cs = "Stopa a její otisk"
+en = "Trace and its digest"
+
+[[page.edge]]
+from = "browser"
+to = "wasm"
+cs = "volá"
+en = "calls"
+
+[[page.edge]]
+from = "wasm"
+to = "eval"
+cs = "stejné jádro"
+en = "same core"
+
+[[page.edge]]
+from = "cli"
+to = "eval"
+cs = "stejné jádro"
+en = "same core"
+
+[[page.edge]]
+from = "eval"
+to = "rhai"
+cs = "ptá se"
+en = "asks"
+
+[[page.edge]]
+from = "rhai"
+to = "eval"
+cs = "navrhuje, hostitel ověří meze"
+en = "proposes; the host checks bounds"
+
+[[page.edge]]
+from = "eval"
+to = "trace"
+cs = "vydá"
+en = "emits"
 
 [[page]]
 id = "distributed-coordination"
@@ -93,6 +271,111 @@ Assumptions: nodes are either unavailable or honest with a stale view; malicious
 Public metadata (challenge times, acknowledgment counts) reveals patterns; the examples store digests only.
 """
 
+[[page.node]]
+id = "scenario"
+kind = "contract"
+status = "simulated"
+source = "crates/gf-engine/src/sim.rs"
+cs = "Scénář (scenario/v1)"
+en = "Scenario (scenario/v1)"
+
+[[page.node]]
+id = "log"
+kind = "contract"
+status = "implemented"
+source = "crates/gf-model/src/evidence.rs"
+cs = "Log podepsaných důkazů"
+en = "Signed evidence log"
+
+[[page.node]]
+id = "quorum"
+kind = "component"
+status = "implemented"
+source = "crates/gf-engine/src/eval.rs"
+cs = "Shoda přátel (kvórum)"
+en = "Friends' quorum"
+
+[[page.node]]
+id = "coord"
+kind = "component"
+status = "simulated"
+source = "crates/gf-engine/src/eval.rs"
+cs = "Potvrzení serverů (k z n)"
+en = "Coordinator acknowledgments (k of n)"
+
+[[page.node]]
+id = "hold"
+kind = "component"
+status = "implemented"
+source = "crates/gf-engine/src/eval.rs"
+cs = "Ochranná lhůta"
+en = "Hold"
+
+[[page.node]]
+id = "standdown"
+kind = "contract"
+status = "implemented"
+source = "crates/gf-engine/src/eval.rs"
+cs = "Podepsané odvolání"
+en = "Signed stand-down"
+
+[[page.node]]
+id = "release"
+kind = "effect"
+status = "simulated"
+source = "crates/gf-engine/src/adapters.rs"
+cs = "Simulovaný účinek"
+en = "Simulated effect"
+
+[[page.node]]
+id = "network"
+kind = "component"
+status = "proposed"
+cs = "Síťový protokol serverů"
+en = "Coordinator network protocol"
+
+[[page.edge]]
+from = "scenario"
+to = "log"
+cs = "plní"
+en = "fills"
+
+[[page.edge]]
+from = "log"
+to = "quorum"
+cs = "potvrzení přátel"
+en = "friends' attestations"
+
+[[page.edge]]
+from = "quorum"
+to = "coord"
+cs = "splněno"
+en = "met"
+
+[[page.edge]]
+from = "coord"
+to = "hold"
+cs = "k shodných potvrzení"
+en = "k matching acknowledgments"
+
+[[page.edge]]
+from = "hold"
+to = "release"
+cs = "lhůta uplynula"
+en = "hold elapsed"
+
+[[page.edge]]
+from = "standdown"
+to = "hold"
+cs = "vyhrává před koncem lhůty"
+en = "wins before the hold ends"
+
+[[page.edge]]
+from = "network"
+to = "coord"
+cs = "navrženo: doručí potvrzení"
+en = "proposed: carries acknowledgments"
+
 [[page]]
 id = "threat-model"
 slug_cs = "model-hrozeb"
@@ -121,6 +404,92 @@ Out of scope for this release: coercion of the principal or friends (k colluding
 The key limitation: one operator holding plaintext and a publishing credential bypasses a logical quorum, because the quorum exists only in software that operator runs. The mitigation is per-recipient encryption and threshold key release (ADR 0009), a design for now. Grand Finale guarantees nothing about anonymity or the security of a deployment.
 """
 
+[[page.node]]
+id = "forgery"
+kind = "threat"
+status = "implemented"
+source = "crates/gf-engine/tests/semantics.rs"
+cs = "Padělaná odpověď"
+en = "Forged reply"
+
+[[page.node]]
+id = "sig"
+kind = "control"
+status = "implemented"
+source = "crates/gf-model/src/crypto.rs"
+cs = "Podpis Ed25519"
+en = "Ed25519 signature"
+
+[[page.node]]
+id = "replay"
+kind = "threat"
+status = "implemented"
+source = "crates/gf-engine/tests/semantics.rs"
+cs = "Přehraný výrok"
+en = "Replayed statement"
+
+[[page.node]]
+id = "binding"
+kind = "control"
+status = "implemented"
+source = "crates/gf-model/src/evidence.rs"
+cs = "Vazba na otisk, cyklus a nonce"
+en = "Bound to digest, cycle and nonce"
+
+[[page.node]]
+id = "outage"
+kind = "threat"
+status = "implemented"
+source = "crates/gf-engine/tests/semantics.rs"
+cs = "Výpadek kanálu"
+en = "Channel outage"
+
+[[page.node]]
+id = "unknown"
+kind = "control"
+status = "implemented"
+source = "crates/gf-engine/src/eval.rs"
+cs = "Neznámý stav pozastaví"
+en = "Unknown pauses"
+
+[[page.node]]
+id = "keyloss"
+kind = "threat"
+status = "proposed"
+cs = "Kompromitovaný klíč"
+en = "Compromised key"
+
+[[page.node]]
+id = "custody"
+kind = "control"
+status = "proposed"
+cs = "Prahová úschova klíčů (ADR 0009)"
+en = "Threshold key custody (ADR 0009)"
+
+[[page.edge]]
+from = "forgery"
+to = "sig"
+cs = "odmítne"
+en = "refused by"
+
+[[page.edge]]
+from = "replay"
+to = "binding"
+cs = "odmítne"
+en = "refused by"
+
+[[page.edge]]
+from = "outage"
+to = "unknown"
+cs = "vede k"
+en = "leads to"
+
+[[page.edge]]
+from = "keyloss"
+to = "custody"
+cs = "navrženo: omezí"
+en = "proposed: limited by"
+
 [[page]]
 id = "ecosystem"
 slug_cs = "majordomus-prismatic-algoglyph"
@@ -148,6 +517,56 @@ en.body = """
 
 **Prismatic**: no public reusable contract for this domain was found (the only public package is an Elixir SDK for another API). No "powered by Prismatic" claim; the adapter boundary and the issue stay open.
 """
+
+[[page.node]]
+id = "gf"
+kind = "component"
+status = "implemented"
+source = "Cargo.toml"
+cs = "Grand Finale"
+en = "Grand Finale"
+
+[[page.node]]
+id = "algoglyph"
+kind = "component"
+status = "implemented"
+source = "Cargo.toml"
+cs = "AlgoGlyph (Kahnovo řazení, rev bc0e3f0)"
+en = "AlgoGlyph (Kahn's order, rev bc0e3f0)"
+
+[[page.node]]
+id = "majordomus"
+kind = "component"
+status = "implemented"
+source = ".ai/manifest.yaml"
+cs = "Majordomus (vrstva .ai)"
+en = "Majordomus (.ai layer)"
+
+[[page.node]]
+id = "rules"
+kind = "contract"
+status = "implemented"
+source = ".ai/repo/rules/project/README.md"
+cs = "Projektová pravidla"
+en = "Project rules"
+
+[[page.edge]]
+from = "gf"
+to = "algoglyph"
+cs = "závislost v Cargo"
+en = "Cargo dependency"
+
+[[page.edge]]
+from = "majordomus"
+to = "gf"
+cs = "dohlíží"
+en = "supervises"
+
+[[page.edge]]
+from = "majordomus"
+to = "rules"
+cs = "vynucuje"
+en = "enforces"
 
 [[page]]
 id = "self-hosted-workflows"
@@ -182,3 +601,94 @@ cargo run -p gf-cli -- check fixtures/scenarios
 
 The state directory holds an append-only log (`log.jsonl`), the ledger of executed effects (`executed.txt`), the outbox (`outbox.jsonl`) and the trace. A second run checks that the stored log is a prefix of the new one and executes only effects that have not run. Real channels and an outbound executor are not part of this public scaffold.
 """
+
+[[page.node]]
+id = "fixture"
+kind = "contract"
+status = "implemented"
+source = "fixtures/plans/journalist.plan.json"
+cs = "Syntetický plán"
+en = "Synthetic plan"
+
+[[page.node]]
+id = "validate"
+kind = "surface"
+status = "implemented"
+source = "crates/gf-cli/src/main.rs"
+cs = "grand-finale validate"
+en = "grand-finale validate"
+
+[[page.node]]
+id = "sign"
+kind = "surface"
+status = "implemented"
+source = "crates/gf-cli/src/main.rs"
+cs = "grand-finale sign"
+en = "grand-finale sign"
+
+[[page.node]]
+id = "simulate"
+kind = "surface"
+status = "implemented"
+source = "crates/gf-cli/src/main.rs"
+cs = "grand-finale simulate"
+en = "grand-finale simulate"
+
+[[page.node]]
+id = "trace"
+kind = "contract"
+status = "implemented"
+source = "crates/gf-engine/src/eval.rs"
+cs = "Stopa"
+en = "Trace"
+
+[[page.node]]
+id = "adapters"
+kind = "component"
+status = "implemented"
+source = "crates/gf-engine/src/adapters.rs"
+cs = "Registr adaptérů: skutečné jsou inertní"
+en = "Adapter registry: real ones are inert"
+
+[[page.node]]
+id = "scheduler"
+kind = "component"
+status = "proposed"
+cs = "Bezobslužný plánovač"
+en = "Unattended scheduler"
+
+[[page.edge]]
+from = "fixture"
+to = "validate"
+cs = "načte"
+en = "read by"
+
+[[page.edge]]
+from = "validate"
+to = "sign"
+cs = "platný plán"
+en = "valid plan"
+
+[[page.edge]]
+from = "sign"
+to = "simulate"
+cs = "podepsaná revize"
+en = "signed revision"
+
+[[page.edge]]
+from = "simulate"
+to = "trace"
+cs = "vydá"
+en = "emits"
+
+[[page.edge]]
+from = "simulate"
+to = "adapters"
+cs = "jen simulované účinky"
+en = "simulated effects only"
+
+[[page.edge]]
+from = "scheduler"
+to = "simulate"
+cs = "navrženo: spouští cykly"
+en = "proposed: runs cycles"

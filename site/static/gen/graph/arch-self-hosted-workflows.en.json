@@ -1,0 +1,149 @@
+{
+  "edges": [
+    {
+      "from": "fixture",
+      "from_label": "Synthetic plan",
+      "id": "fixture->validate",
+      "outcome": "read by",
+      "to": "validate",
+      "to_label": "grand-finale validate"
+    },
+    {
+      "from": "validate",
+      "from_label": "grand-finale validate",
+      "id": "validate->sign",
+      "outcome": "valid plan",
+      "to": "sign",
+      "to_label": "grand-finale sign"
+    },
+    {
+      "from": "sign",
+      "from_label": "grand-finale sign",
+      "id": "sign->simulate",
+      "outcome": "signed revision",
+      "to": "simulate",
+      "to_label": "grand-finale simulate"
+    },
+    {
+      "from": "simulate",
+      "from_label": "grand-finale simulate",
+      "id": "simulate->trace",
+      "outcome": "emits",
+      "to": "trace",
+      "to_label": "Trace"
+    },
+    {
+      "from": "simulate",
+      "from_label": "grand-finale simulate",
+      "id": "simulate->adapters",
+      "outcome": "simulated effects only",
+      "to": "adapters",
+      "to_label": "Adapter registry: real ones are inert"
+    },
+    {
+      "from": "scheduler",
+      "from_label": "Unattended scheduler",
+      "id": "scheduler->simulate",
+      "outcome": "proposed: runs cycles",
+      "to": "simulate",
+      "to_label": "grand-finale simulate"
+    }
+  ],
+  "id": "arch-self-hosted-workflows",
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "fixture",
+      "kind": "contract",
+      "label": "Synthetic plan",
+      "outcomes": [
+        "fixture->validate"
+      ],
+      "source": {
+        "path": "fixtures/plans/journalist.plan.json",
+        "url": "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/journalist.plan.json"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "validate",
+      "kind": "surface",
+      "label": "grand-finale validate",
+      "outcomes": [
+        "validate->sign"
+      ],
+      "source": {
+        "path": "crates/gf-cli/src/main.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "sign",
+      "kind": "surface",
+      "label": "grand-finale sign",
+      "outcomes": [
+        "sign->simulate"
+      ],
+      "source": {
+        "path": "crates/gf-cli/src/main.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "simulate",
+      "kind": "surface",
+      "label": "grand-finale simulate",
+      "outcomes": [
+        "simulate->trace",
+        "simulate->adapters"
+      ],
+      "source": {
+        "path": "crates/gf-cli/src/main.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "trace",
+      "kind": "contract",
+      "label": "Trace",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "adapters",
+      "kind": "component",
+      "label": "Adapter registry: real ones are inert",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-engine/src/adapters.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "scheduler",
+      "kind": "component",
+      "label": "Unattended scheduler",
+      "outcomes": [
+        "scheduler->simulate"
+      ],
+      "source": null,
+      "status": "proposed",
+      "status_label": "proposed"
+    }
+  ],
+  "schema": "grand-finale.graph/v1"
+}

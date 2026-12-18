@@ -1,0 +1,172 @@
+{
+  "edges": [
+    {
+      "from": "scenario",
+      "from_label": "Scenario (scenario/v1)",
+      "id": "scenario->log",
+      "outcome": "fills",
+      "to": "log",
+      "to_label": "Signed evidence log"
+    },
+    {
+      "from": "log",
+      "from_label": "Signed evidence log",
+      "id": "log->quorum",
+      "outcome": "friends' attestations",
+      "to": "quorum",
+      "to_label": "Friends' quorum"
+    },
+    {
+      "from": "quorum",
+      "from_label": "Friends' quorum",
+      "id": "quorum->coord",
+      "outcome": "met",
+      "to": "coord",
+      "to_label": "Coordinator acknowledgments (k of n)"
+    },
+    {
+      "from": "coord",
+      "from_label": "Coordinator acknowledgments (k of n)",
+      "id": "coord->hold",
+      "outcome": "k matching acknowledgments",
+      "to": "hold",
+      "to_label": "Hold"
+    },
+    {
+      "from": "hold",
+      "from_label": "Hold",
+      "id": "hold->release",
+      "outcome": "hold elapsed",
+      "to": "release",
+      "to_label": "Simulated effect"
+    },
+    {
+      "from": "standdown",
+      "from_label": "Signed stand-down",
+      "id": "standdown->hold",
+      "outcome": "wins before the hold ends",
+      "to": "hold",
+      "to_label": "Hold"
+    },
+    {
+      "from": "network",
+      "from_label": "Coordinator network protocol",
+      "id": "network->coord",
+      "outcome": "proposed: carries acknowledgments",
+      "to": "coord",
+      "to_label": "Coordinator acknowledgments (k of n)"
+    }
+  ],
+  "id": "arch-distributed-coordination",
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "scenario",
+      "kind": "contract",
+      "label": "Scenario (scenario/v1)",
+      "outcomes": [
+        "scenario->log"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/sim.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/sim.rs"
+      },
+      "status": "simulated",
+      "status_label": "simulated"
+    },
+    {
+      "id": "log",
+      "kind": "contract",
+      "label": "Signed evidence log",
+      "outcomes": [
+        "log->quorum"
+      ],
+      "source": {
+        "path": "crates/gf-model/src/evidence.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "quorum",
+      "kind": "component",
+      "label": "Friends' quorum",
+      "outcomes": [
+        "quorum->coord"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "coord",
+      "kind": "component",
+      "label": "Coordinator acknowledgments (k of n)",
+      "outcomes": [
+        "coord->hold"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "simulated",
+      "status_label": "simulated"
+    },
+    {
+      "id": "hold",
+      "kind": "component",
+      "label": "Hold",
+      "outcomes": [
+        "hold->release"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "standdown",
+      "kind": "contract",
+      "label": "Signed stand-down",
+      "outcomes": [
+        "standdown->hold"
+      ],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "release",
+      "kind": "effect",
+      "label": "Simulated effect",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-engine/src/adapters.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
+      },
+      "status": "simulated",
+      "status_label": "simulated"
+    },
+    {
+      "id": "network",
+      "kind": "component",
+      "label": "Coordinator network protocol",
+      "outcomes": [
+        "network->coord"
+      ],
+      "source": null,
+      "status": "proposed",
+      "status_label": "proposed"
+    }
+  ],
+  "schema": "grand-finale.graph/v1"
+}

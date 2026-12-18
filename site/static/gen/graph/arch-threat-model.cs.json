@@ -1,0 +1,139 @@
+{
+  "edges": [
+    {
+      "from": "forgery",
+      "from_label": "Padělaná odpověď",
+      "id": "forgery->sig",
+      "outcome": "odmítne",
+      "to": "sig",
+      "to_label": "Podpis Ed25519"
+    },
+    {
+      "from": "replay",
+      "from_label": "Přehraný výrok",
+      "id": "replay->binding",
+      "outcome": "odmítne",
+      "to": "binding",
+      "to_label": "Vazba na otisk, cyklus a nonce"
+    },
+    {
+      "from": "outage",
+      "from_label": "Výpadek kanálu",
+      "id": "outage->unknown",
+      "outcome": "vede k",
+      "to": "unknown",
+      "to_label": "Neznámý stav pozastaví"
+    },
+    {
+      "from": "keyloss",
+      "from_label": "Kompromitovaný klíč",
+      "id": "keyloss->custody",
+      "outcome": "navrženo: omezí",
+      "to": "custody",
+      "to_label": "Prahová úschova klíčů (ADR 0009)"
+    }
+  ],
+  "id": "arch-threat-model",
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "forgery",
+      "kind": "threat",
+      "label": "Padělaná odpověď",
+      "outcomes": [
+        "forgery->sig"
+      ],
+      "source": {
+        "path": "crates/gf-engine/tests/semantics.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "sig",
+      "kind": "control",
+      "label": "Podpis Ed25519",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-model/src/crypto.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/crypto.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "replay",
+      "kind": "threat",
+      "label": "Přehraný výrok",
+      "outcomes": [
+        "replay->binding"
+      ],
+      "source": {
+        "path": "crates/gf-engine/tests/semantics.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "binding",
+      "kind": "control",
+      "label": "Vazba na otisk, cyklus a nonce",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-model/src/evidence.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "outage",
+      "kind": "threat",
+      "label": "Výpadek kanálu",
+      "outcomes": [
+        "outage->unknown"
+      ],
+      "source": {
+        "path": "crates/gf-engine/tests/semantics.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "unknown",
+      "kind": "control",
+      "label": "Neznámý stav pozastaví",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-engine/src/eval.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+      },
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře"
+    },
+    {
+      "id": "keyloss",
+      "kind": "threat",
+      "label": "Kompromitovaný klíč",
+      "outcomes": [
+        "keyloss->custody"
+      ],
+      "source": null,
+      "status": "proposed",
+      "status_label": "navrženo"
+    },
+    {
+      "id": "custody",
+      "kind": "control",
+      "label": "Prahová úschova klíčů (ADR 0009)",
+      "outcomes": [],
+      "source": null,
+      "status": "proposed",
+      "status_label": "navrženo"
+    }
+  ],
+  "schema": "grand-finale.graph/v1"
+}

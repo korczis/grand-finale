@@ -1,0 +1,151 @@
+{
+  "edges": [
+    {
+      "from": "plan",
+      "from_label": "Declared plan (plan/v1)",
+      "id": "plan->validate",
+      "outcome": "checked by",
+      "to": "validate",
+      "to_label": "Validator and invariant S1"
+    },
+    {
+      "from": "validate",
+      "from_label": "Validator and invariant S1",
+      "id": "validate->report",
+      "outcome": "infers",
+      "to": "report",
+      "to_label": "Inferred report"
+    },
+    {
+      "from": "plan",
+      "from_label": "Declared plan (plan/v1)",
+      "id": "plan->digest",
+      "outcome": "canonicalised",
+      "to": "digest",
+      "to_label": "GF-CJ1 digest"
+    },
+    {
+      "from": "digest",
+      "from_label": "GF-CJ1 digest",
+      "id": "digest->auth",
+      "outcome": "is signed",
+      "to": "auth",
+      "to_label": "Revision signature (Ed25519)"
+    },
+    {
+      "from": "layout",
+      "from_label": "Editor layout (ui)",
+      "id": "layout->digest",
+      "outcome": "left out of the digest",
+      "to": "digest",
+      "to_label": "GF-CJ1 digest"
+    },
+    {
+      "from": "plan",
+      "from_label": "Declared plan (plan/v1)",
+      "id": "plan->gen",
+      "outcome": "schemas generated",
+      "to": "gen",
+      "to_label": "cargo xtask gen"
+    }
+  ],
+  "id": "arch-plan-model",
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "plan",
+      "kind": "contract",
+      "label": "Declared plan (plan/v1)",
+      "outcomes": [
+        "plan->validate",
+        "plan->digest",
+        "plan->gen"
+      ],
+      "source": {
+        "path": "crates/gf-model/src/plan.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/plan.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "validate",
+      "kind": "component",
+      "label": "Validator and invariant S1",
+      "outcomes": [
+        "validate->report"
+      ],
+      "source": {
+        "path": "crates/gf-model/src/validate.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "report",
+      "kind": "contract",
+      "label": "Inferred report",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-model/src/validate.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "digest",
+      "kind": "component",
+      "label": "GF-CJ1 digest",
+      "outcomes": [
+        "digest->auth"
+      ],
+      "source": {
+        "path": "crates/gf-model/src/canonical.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/canonical.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "auth",
+      "kind": "component",
+      "label": "Revision signature (Ed25519)",
+      "outcomes": [],
+      "source": {
+        "path": "crates/gf-model/src/crypto.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/crypto.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "layout",
+      "kind": "contract",
+      "label": "Editor layout (ui)",
+      "outcomes": [
+        "layout->digest"
+      ],
+      "source": {
+        "path": "crates/gf-model/src/plan.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/plan.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    },
+    {
+      "id": "gen",
+      "kind": "component",
+      "label": "cargo xtask gen",
+      "outcomes": [],
+      "source": {
+        "path": "xtask/src/main.rs",
+        "url": "https://github.com/korczis/grand-finale/blob/main/xtask/src/main.rs"
+      },
+      "status": "implemented",
+      "status_label": "implemented in the simulated core"
+    }
+  ],
+  "schema": "grand-finale.graph/v1"
+}
