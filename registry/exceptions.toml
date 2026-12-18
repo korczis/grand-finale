@@ -272,3 +272,39 @@ use_case = "maintainer-handover"
 row = "one-friend"
 without = [{ do = "attest", friend = "friend.filip" }]
 expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["quorum.unmet"] }
+
+[[run]]
+use_case = "ride-without-a-return"
+row = "back-in-time"
+with = [{ cycle = 0, after = "1h58m", do = "confirm", channel = "ch.sms" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "ride-without-a-return"
+row = "answers-late"
+with = [{ cycle = 0, after = "3h6m", do = "confirm", channel = "ch.sms" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "ride-without-a-return"
+row = "sos"
+with = [{ cycle = 0, after = "52m", do = "sos" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_safety_notice = 1 }, rules = ["sos.verified", "window.sos"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
+use_case = "ride-without-a-return"
+row = "forged-sos"
+with = [{ cycle = 0, after = "52m", do = "sos", tamper = "wrong_key" }, { cycle = 0, after = "1h58m", do = "confirm", channel = "ch.sms" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_safety_notice = 0 }, rules = ["evidence.rejected.signature_mismatch"], absent_rules = ["sos.verified"] }
+
+[[run]]
+use_case = "ride-without-a-return"
+row = "way-unverified"
+without = [{ do = "health" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["window.unknown_observation"] }
+
+[[run]]
+use_case = "ride-without-a-return"
+row = "nodes-disagree"
+coordinators = { "coord.b" = { offline_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_safety_notice = 0 }, rules = ["coordination.round_failed"] }

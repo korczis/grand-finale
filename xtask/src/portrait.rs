@@ -39,6 +39,7 @@ pub enum Wear {
     Sweater,
     Jacket,
     Parka,
+    Leathers,
     Hoodie,
     Scarf,
     Shirt,
@@ -56,6 +57,7 @@ pub enum Extra {
 pub enum Badge {
     Letter,
     Confirm,
+    Clock,
     NoSignal,
     Lock,
     Partition,
@@ -106,6 +108,16 @@ pub fn persona(motif: &str) -> Result<Persona, String> {
             W::Parka,
             E::None,
             B::Confirm,
+        ),
+        "ride" => p(
+            "#e8b48f",
+            "#5a3a1e",
+            "#3f5f7a",
+            H::Short,
+            "#27324a",
+            W::Leathers,
+            E::None,
+            B::Clock,
         ),
         "outage" => p(
             "#e3ad86",
@@ -585,6 +597,10 @@ fn wear(s: &mut String, p: &Persona) {
             w!(s, "<path d=\"M172 450 Q220 486 268 450 L262 476 Q220 508 178 476 Z\" fill=\"{}\"/><path d=\"M220 494 V630\" stroke=\"{}\" stroke-width=\"5\"/><rect x=\"214\" y=\"500\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#f8fafc\"/>", shade(p.cloth, 0.8), shade(p.cloth, 0.5));
             w!(s, "<path d=\"M128 462 C120 520 122 580 130 630 M312 462 C320 520 318 580 310 630\" fill=\"none\" stroke=\"#1d43b4\" stroke-width=\"26\"/><path d=\"M120 540 h22 M300 540 h22\" stroke=\"#dbe6ff\" stroke-width=\"6\" stroke-linecap=\"round\"/>");
         }
+        // A motorcycle jacket: the collar closed to the side and a bright band across the chest.
+        Wear::Leathers => {
+            w!(s, "<path d=\"M170 448 Q220 486 270 448 L266 478 Q220 512 174 478 Z\" fill=\"{}\"/><path d=\"M250 486 L206 630\" stroke=\"#cbd5e1\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-dasharray=\"3 5\"/><path d=\"M120 566 Q220 590 320 566 V590 Q220 614 120 590 Z\" fill=\"#f59e0b\"/><path d=\"M120 574 Q220 598 320 574\" fill=\"none\" stroke=\"#fde68a\" stroke-width=\"4\"/>", shade(p.cloth, 0.7));
+        }
         Wear::Hoodie => {
             w!(s, "<path d=\"M196 472 C192 500 190 530 190 560 M244 472 C248 500 250 530 250 560\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"190\" cy=\"564\" r=\"4\" fill=\"#e2e8f0\"/><circle cx=\"250\" cy=\"564\" r=\"4\" fill=\"#e2e8f0\"/>");
         }
@@ -622,6 +638,9 @@ fn badge(s: &mut String, b: Badge) {
         }
         Badge::Confirm => {
             let _ = writeln!(s, "<circle cx=\"75\" cy=\"52\" r=\"30\" fill=\"#047857\"/><path d=\"M60 53 l11 11 l21 -23\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>");
+        }
+        Badge::Clock => {
+            let _ = writeln!(s, "<circle cx=\"75\" cy=\"52\" r=\"30\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"5\"/><path d=\"M75 34 v18 l13 9\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>");
         }
         Badge::NoSignal => {
             for (i, h) in [14.0, 26.0, 38.0, 50.0].iter().enumerate() {
@@ -661,6 +680,7 @@ mod tests {
             "archive",
             "friend",
             "away",
+            "ride",
             "outage",
             "bundle",
             "partition",

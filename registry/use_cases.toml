@@ -27,6 +27,30 @@ cs.recipients = "Nikdo nic nedostane: plán nemá dokument, příjemce ani žád
 en.recipients = "Nobody receives anything: the plan has no document, no recipient and no effect."
 
 [[use_case]]
+id = "ride-without-a-return"
+slug_cs = "po-jizde-se-neozval"
+slug_en = "no-answer-after-a-ride"
+scenario = "ride-without-a-return"
+rules = ["unknown-is-not-silence", "node-agreement", "deliberate-confirmation"]
+features = ["regular-challenges", "separate-effect-conditions", "simulator"]
+cs.title = "Po jízdě na motorce se neozval"
+en.title = "No answer after a motorcycle ride"
+cs.description = "Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci připraví upozornění pro dva lidi, které si vybral."
+en.description = "If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose."
+cs.situation = "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala."
+en.situation = "Jonas set out on his motorcycle on Saturday. He did not answer within 3 hours whether he was back, and the way to him verifiably worked the whole time."
+cs.outcome = "Dva ze tří serverů podepíšou, že viděly totéž. Plán pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá."
+en.outcome = "Two of three nodes sign that they saw the same. The plan then records a simulated notice for his partner and a friend: contact was lost and the cause is unknown."
+cs.actors = ["Jonas (vymyšlená postava)", "Partnerka a kamarád, které si vybral", "Tři servery plánu"]
+en.actors = ["Jonas (a made-up character)", "His partner and a friend, whom he chose", "The plan's three nodes"]
+cs.inputs = ["Výzva v sobotu v deset dopoledne, na odpověď 3 hodiny", "Důkaz, že cesta k Jonasovi celou dobu fungovala", "Podpisy aspoň dvou ze tří serverů do 1 hodiny"]
+en.inputs = ["A challenge on Saturday at 10:00, 3 hours to answer", "Proof that the way to Jonas worked the whole time", "Signatures of at least two of the three nodes within 1 hour"]
+cs.exceptions = [["back-in-time", "Jonas odpoví do 3 hodin", "Cyklus se uzavře a nikdo se nic nedozví"], ["answers-late", "Jonas se ozve, když už se servery domlouvají", "Chystané upozornění se zruší"], ["sos", "Jonas cestou pošle podepsané SOS", "Upozornění se chystá hned a nečeká na konec okna"], ["forged-sos", "SOS podepíše cizí klíč", "Podpis se odmítne a upozornění nevznikne"], ["way-unverified", "Nejde ověřit, že cesta k Jonasovi fungovala", "Neznámý stav: plán se zastaví a nikoho neosloví"], ["nodes-disagree", "Shodu potvrdí jen jeden server", "Plán se zastaví a upozornění nevznikne"]]
+en.exceptions = [["back-in-time", "Jonas answers within 3 hours", "The cycle closes and nobody is told anything"], ["answers-late", "Jonas answers while the nodes are still agreeing", "The notice being prepared is cancelled"], ["sos", "Jonas sends a signed SOS on the way", "The notice is prepared at once, without waiting for the window to end"], ["forged-sos", "The SOS is signed with a stranger's key", "The signature is rejected and no notice is raised"], ["way-unverified", "The way to Jonas cannot be shown to have worked", "Unknown: the plan stops and tells nobody"], ["nodes-disagree", "Only one node confirms the agreement", "The plan stops and no notice is raised"]]
+cs.recipients = "Partnerka a kamarád by se dozvěděli jediné: kontakt se ztratil a příčina není známá. Dnes je to simulace a nic se neposílá."
+en.recipients = "His partner and a friend would learn one thing only: contact was lost and the cause is unknown. Today this is a simulation and nothing is sent."
+
+[[use_case]]
 id = "archive-handover"
 slug_cs = "predani-digitalniho-archivu"
 slug_en = "digital-archive-handover"
