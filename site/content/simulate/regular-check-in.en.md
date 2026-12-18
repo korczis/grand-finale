@@ -64,10 +64,10 @@ label = "Simulation"
 path = "en/simulate/"
 
 [extra.next]
-path = "en/simulate/digital-archive-handover/"
+path = "en/simulate/project-handover-to-successor/"
 state = "effected"
 state_label = "Handed over"
-title = "Passing a digital archive to a designated recipient"
+title = "Handing a project to a named successor"
 
 [extra.player]
 nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]

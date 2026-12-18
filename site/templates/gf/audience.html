@@ -1,10 +1,10 @@
-{#- An audience: how it helps, the story, the deciding moment, three consequences, the way into the
-    simulation and the exact rules. -#}
+{#- An audience: how it helps, the story, the deciding moment, three consequences, its plan
+    templates, the way into the simulation and the exact rules. -#}
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
 <header class="grid items-center gap-6 lg:grid-cols-2">
-  <img src="{{ base }}img/persona-{{ ex.id }}.webp" alt="" width="768" height="480" class="aspect-[4/3] w-full rounded-base border border-default object-cover" fetchpriority="high">
+  <img src="{{ base }}{{ ex.portrait }}" alt="" width="768" height="480" class="aspect-[4/3] w-full rounded-base border border-default object-cover" fetchpriority="high">
   <div>
     <p class="gf-kicker mb-3">{% if lang == "cs" %}Modelový příběh · fiktivní postava{% else %}Illustrative story · fictional character{% endif %}</p>
     <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
@@ -56,6 +56,31 @@
     {%- endfor %}
   </div>
 </section>
+
+{#- The plan templates this audience is offered (registry/templates.toml): the persona, the
+    status the plan can claim, every plan node in order with its plain text, and the way into the
+    simulation that replays the plan. #}
+{%- for t in ex.templates %}
+<section class="mt-10 rounded-base border border-default bg-neutral-primary-soft p-5 sm:p-6" id="template-{{ t.id }}" aria-labelledby="template-{{ t.id }}-h" data-template="{{ t.id }}">
+  <div class="flex flex-wrap items-center gap-2">
+    <p class="gf-kicker">{{ trans(key="template", lang=lang) }}</p>
+    <span class="inline-flex items-center rounded-base border border-default bg-neutral-primary px-2 py-0.5 text-xs font-medium text-heading" data-status="{{ t.status }}">{{ t.status_label }}</span>
+  </div>
+  <h2 id="template-{{ t.id }}-h" class="mt-2 text-2xl font-bold text-heading">{{ t.title }}</h2>
+  <p class="mt-3 max-w-3xl text-lg text-body" data-template-persona>{{ t.persona }}</p>
+  <p class="mt-3 max-w-3xl text-base text-body" data-template-status>{{ trans(key="template_status_note", lang=lang) }}</p>
+  <h3 class="mt-6 text-lg font-semibold text-heading">{{ trans(key="template_steps", lang=lang) }}</h3>
+  <ol class="mt-3 grid gap-3 md:grid-cols-2" data-template-steps>
+    {%- for s in t.steps %}
+    <li class="flex min-w-0 gap-3 rounded-base border border-default bg-neutral-primary p-4" data-node="{{ s.node }}" data-kind="{{ s.kind }}"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-softer font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><span class="min-w-0"><span class="block text-sm font-medium text-heading">{{ s.kind_name }}</span><span class="block break-words text-body">{{ s.text }}</span></span></li>
+    {%- endfor %}
+  </ol>
+  <div class="mt-5 flex flex-wrap gap-3">
+    <a href="{{ base }}{{ t.sim.path }}" class="inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium sm:text-sm" data-template-sim>{{ trans(key="template_simulate", lang=lang) }}</a>
+    <a href="{{ t.plan.url }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base text-heading hover:bg-neutral-secondary-soft sm:text-sm" data-template-plan>{{ trans(key="template_plan", lang=lang) }}</a>
+  </div>
+</section>
+{%- endfor %}
 
 {% set ltitle = trans(key="full_use_case", lang=lang) %}{% set litems = [ex.use_case] %}{% set lid = "use-case" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="also_see", lang=lang) %}{% set litems = ex.also %}{% set lid = "also" %}{% include "gf/parts/links.html" %}

@@ -19,8 +19,10 @@ lang = "cs"
 og_alt = "Co uvidí přítel, když ho požádáš o potvrzení"
 og_image = "social/cs/audience-family-friends.png"
 path = "pro-koho/rodina-a-pratele/"
+portrait = "img/persona-family-friends.webp"
 situation = "Ana dostane žádost: potvrď do tří dnů, jestli jsi Janu zastihla. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 steps = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
+templates = []
 title_tag = "Co uvidí přítel, když ho požádáš o potvrzení · Grand Finale"
 
 [[extra.academy_links]]

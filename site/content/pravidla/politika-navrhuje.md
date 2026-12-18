@@ -223,6 +223,28 @@ label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 15
 offset = "+26d"
 
+[[extra.applied]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.applied.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[[extra.applied.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 5
+offset = "+7d"
+
+[[extra.applied.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 10
+offset = "+10d"
+
 [[extra.audiences]]
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"

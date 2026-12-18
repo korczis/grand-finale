@@ -19,8 +19,10 @@ lang = "en"
 og_alt = "What a friend sees when asked to confirm"
 og_image = "social/en/audience-family-friends.png"
 path = "en/for/family-and-friends/"
+portrait = "img/persona-family-friends.webp"
 situation = "Ana receives a request: confirm within three days whether you reached Jana. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
 steps = ["Jana's window elapsed and the channels verifiably worked.", "Ana, Ben and Cyril receive a request valid for three days.", "Ana signs: I reached her (her basis stays with her; only a digest is stored).", "The cycle closes as confirmed; the next challenge comes on schedule."]
+templates = []
 title_tag = "What a friend sees when asked to confirm · Grand Finale"
 
 [[extra.academy_links]]

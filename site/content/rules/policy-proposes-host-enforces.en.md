@@ -223,6 +223,28 @@ label = "The policy proposes, the host checked bounds"
 n = 15
 offset = "+26d"
 
+[[extra.applied]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.applied.steps]]
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+
+[[extra.applied.steps]]
+label = "The policy proposes, the host checked bounds"
+n = 5
+offset = "+7d"
+
+[[extra.applied.steps]]
+label = "The policy proposes, the host checked bounds"
+n = 10
+offset = "+10d"
+
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"

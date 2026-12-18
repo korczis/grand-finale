@@ -45,10 +45,10 @@ nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "fri
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
 
 [extra.prev]
-path = "en/simulate/regular-check-in/"
-state = "awaiting"
-state_label = "Waiting"
-title = "A regular check-in: you answer and nothing happens"
+path = "en/simulate/project-handover-to-successor/"
+state = "effected"
+state_label = "Handed over"
+title = "Handing a project to a named successor"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

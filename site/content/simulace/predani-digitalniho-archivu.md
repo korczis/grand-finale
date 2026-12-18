@@ -45,10 +45,10 @@ nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "fri
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
 
 [extra.prev]
-path = "simulace/bezne-potvrzeni/"
-state = "awaiting"
-state_label = "Čeká"
-title = "Běžné potvrzení: odpovíš a nic se neděje"
+path = "simulace/predani-projektu-nastupci/"
+state = "effected"
+state_label = "Předáno"
+title = "Předání projektu jmenovanému nástupci"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

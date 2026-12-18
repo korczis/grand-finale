@@ -19,8 +19,10 @@ lang = "en"
 og_alt = "When infrastructure fails and then comes back"
 og_image = "social/en/audience-conflict-zones.png"
 path = "en/for/conflict-zones/"
+portrait = "img/persona-conflict-zones.webp"
 situation = "Amira travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
 steps = ["Server C is unreachable; server B acknowledges an older state of the evidence.", "The first round fails because the servers each see something different.", "The network recovers; the second round sees the same state on every server.", "Only agreement and the hold allow the simulated effect."]
+templates = []
 title_tag = "When infrastructure fails and then comes back · Grand Finale"
 
 [[extra.academy_links]]

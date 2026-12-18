@@ -64,10 +64,10 @@ label = "Simulace"
 path = "simulace/"
 
 [extra.next]
-path = "simulace/predani-digitalniho-archivu/"
+path = "simulace/predani-projektu-nastupci/"
 state = "effected"
 state_label = "Předáno"
-title = "Předání digitálního archivu určenému příjemci"
+title = "Předání projektu jmenovanému nástupci"
 
 [extra.player]
 nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
