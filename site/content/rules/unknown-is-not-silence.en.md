@@ -8,8 +8,11 @@ weight = 4
 [extra]
 alt = "pravidla/neznamy-stav/"
 alt_lang = "cs"
-engine_rules = ["window.unknown_observation", "window.elapsed_healthy"]
-graphs = ["gen/graph/away-for-a-while.en.json", "gen/graph/motorcycle-ride.en.json", "gen/graph/family-legacy.en.json"]
+engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
+graph_alt = "How it decides: Unknown is not silence"
+graph_focus = ""
+graph_src = "gen/graph/rule-unknown-is-not-silence.en.json"
+graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "unknown-is-not-silence"
 kind = "rule"
 lang = "en"
@@ -261,7 +264,7 @@ title = "Walking home at night: a missed check-in tells your people"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/away-for-a-while.en.json"
+graph = "gen/graph/run-trusted-person-reaches.en.json"
 id = "trusted-person-reaches"
 nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
 released = []
@@ -273,19 +276,20 @@ title = "A trusted person gets in touch"
 at = "2027-06-15T09:00:00Z"
 cycle = 0
 detail = "friend.lenka attests deliberate contact with the principal"
-edge = "window:elapsed"
+edge = "step-5:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Lenka)"
 n = 5
-node = "friends"
+node = "step-5"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -310,7 +314,7 @@ title = "Someone you trust gets in touch"
 [[extra.cases]]
 end = "effected"
 end_label = "The chosen people get a notice (simulated)"
-graph = "gen/graph/motorcycle-ride.en.json"
+graph = "gen/graph/run-ride-without-a-return.en.json"
 id = "ride-without-a-return"
 nodes = ["schedule", "challenge", "window", "notice-contact"]
 src = "gen/cases/ride-without-a-return.en.json"
@@ -321,7 +325,7 @@ title = "No answer after a motorcycle ride"
 at = "2027-06-12T13:12:00Z"
 cycle = 0
 detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
-edge = "window:elapsed"
+edge = "notice-contact.2:notice-contact.3"
 engine_rule = "effect.simulated_safety_notice"
 gate = "released"
 gate_label = "The notice went out (in the simulation only)"
@@ -330,10 +334,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 8
-node = "notice-contact"
+node = "notice-contact.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -368,7 +373,7 @@ title = "No answer after a motorcycle ride"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -379,7 +384,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -388,10 +393,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -520,7 +526,7 @@ text = "At least `min_healthy_channels` [channels](/grand-finale/en/glossary/#ch
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "Channel monitors (the simulator in this release); a report received after the window does not count."
+text = "Channel monitors (the simulator in this release). The window waits for their reports at most an hour after its end; an outage reported later still stops the [effect](/grand-finale/en/glossary/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -535,7 +541,7 @@ text = "`elapsed` ([verified silence](/grand-finale/en/glossary/#verified-silenc
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "A provider outage alone never authorizes an [effect](/grand-finale/en/glossary/#action)."
+text = "A provider outage alone never authorizes an effect. An outage reported after the effect is only recorded."
 
 [[extra.tags]]
 id = "silence"

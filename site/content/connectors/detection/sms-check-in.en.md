@@ -8,9 +8,10 @@ title = "SMS check-in: reply with the code from the challenge"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/potvrzeni-sms/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=sms-check-in,email-check-in,mobile-push,provider-health-observer"
 family = "detection"
-graph = "gen/connector-sms-check-in-en.svg"
 graph_alt = "Signal path: You and your phone → Operator and SMS gateway → Code check → Challenge and window check → The plan's rule"
+graph_src = "gen/graph/connector-sms-check-in.en.json"
 group = "channels"
 group_label = "Communication channels"
 id = "sms-check-in"
@@ -130,7 +131,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -150,7 +151,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -296,19 +297,23 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
 id = "stopping"
 path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
+
+[extra.task]
+path = "en/connectors/detection/#answer-the-challenge"
+title = "Answer the challenge"
 
 [extra.text]
 configure = ["Enter your number and confirm the test code.", "Save the number the challenges come from, so you recognise them.", "Choose how often a challenge comes and how long you have to answer.", "Add a second channel, such as email, in case the network goes down."]
@@ -382,4 +387,88 @@ id = "planned-absence"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 8
+offset = "+15d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=8#s8"
+title = "A regular check-in: you answer and nothing happens"
+watch = "Deliberate confirmation accepted"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "forged-replies"
+label = "Evidence rejected"
+n = 10
+offset = "+16d"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+step = "en/simulate/forged-replies/?step=10#s10"
+title = "Forged and replayed replies"
+watch = "Evidence rejected"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "late-reply"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+step = "en/simulate/late-reply/?step=8#s8"
+title = "A late reply stops the cycle"
+watch = "A late but valid answer stops the escalation already under way."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "evening-walk"
+label = "Simulated effect (nothing is sent)"
+n = 8
+offset = "+1h32m"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+step = "en/simulate/evening-walk-home/?step=8#s8"
+title = "An evening walk home: one notice and nothing more"
+watch = "The simulated notice to two people chosen in advance that contact is lost; no document moves."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "planned-absence"
+label = "You stand down: nothing happens"
+n = 21
+offset = "+24d12h"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+step = "en/simulate/planned-absence/?step=21#s21"
+title = "A planned absence: a stand-down ahead is not enough"
+watch = "The same stand-down, sent again during the hold, stops the plan and nothing is handed over."
 +++

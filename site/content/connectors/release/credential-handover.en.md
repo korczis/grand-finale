@@ -8,9 +8,10 @@ title = "Handing over a password to someone you trust"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/predani-prihlasovacich-udaju/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=credential-handover,password-manager-emergency-access,recovery-codes,recovery-package"
 family = "release"
-graph = "gen/connector-credential-handover-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Encrypted bundle delivery → Outcome record"
+graph_src = "gen/graph/connector-credential-handover.en.json"
 group = "secrets"
 group_label = "Keys and credentials"
 id = "credential-handover"
@@ -277,19 +278,13 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+[extra.task]
+path = "en/connectors/release/#hand-over-access-or-recovery"
+title = "Hand over access or recovery"
 
 [extra.text]
 configure = ["First check whether the service offers emergency access or delegation; if it does, use it.", "For the remaining accounts, write down the login and a short note on your own device.", "Encrypt it for the named recipient and store only the resulting bundle in the plan.", "Agree with the recipient to change the password on receipt, and rehearse a stand-down during the hold in the simulation."]
@@ -348,4 +343,46 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "confidential-bundle"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++

@@ -8,8 +8,8 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 74
-graphs = ["gen/graph/journalist.en.json"]
+count = 70
+graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "Evidence and signatures · Grand Finale"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-forged-and-replayed.en.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -34,7 +34,7 @@ title = "Someone forges your reply"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -45,8 +45,9 @@ label = "The friends' quorum is not met"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+24d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -90,7 +91,7 @@ title = "Forged and replayed replies"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-automated-activity.en.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -102,7 +103,7 @@ title = "Only automation is active"
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -113,8 +114,9 @@ label = "The friends' quorum is not met"
 n = 13
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+10d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -148,7 +150,7 @@ title = "Activity is not confirmation"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-timely-confirmation.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -160,7 +162,7 @@ title = "You reply in time"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -169,10 +171,11 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Time to reply"
+node_name = "Accepted"
 offset = "+15d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -236,35 +239,6 @@ path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.groups]]
-at = "en/simulate/"
-title = "Simulation"
-
-[[extra.groups.items]]
-description = "No answer after a motorcycle ride: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/no-answer-after-a-ride/"
-title = "Simulation: No answer after a motorcycle ride"
-
-[[extra.groups.items]]
-description = "Forged and replayed replies: 21 steps, outcome “paused”. The command line's engine, in your browser."
-path = "en/simulate/forged-replies/"
-title = "Simulation: Forged and replayed replies"
-
-[[extra.groups.items]]
-description = "Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your browser."
-path = "en/simulate/activity-is-not-proof/"
-title = "Simulation: Activity is not confirmation"
-
-[[extra.groups.items]]
-description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “waiting”. The command line's engine, in your browser."
-path = "en/simulate/regular-check-in/"
-title = "Simulation: A regular check-in: you answer and nothing happens"
-
-[[extra.groups.items]]
-description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
-path = "en/simulate/planned-absence/"
-title = "Simulation: A planned absence: a stand-down ahead is not enough"
-
-[[extra.groups]]
 at = "en/use-cases/"
 title = "Use cases"
 
@@ -287,6 +261,30 @@ title = "A regular check-in: you answer and nothing happens"
 description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
 path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups]]
+at = "en/simulate/"
+title = "Simulation"
+
+[[extra.groups.items]]
+description = "Forged and replayed replies: 21 steps, outcome “paused”. The command line's engine, in your browser."
+path = "en/simulate/forged-replies/"
+title = "Simulation: Forged and replayed replies"
+
+[[extra.groups.items]]
+description = "Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your browser."
+path = "en/simulate/activity-is-not-proof/"
+title = "Simulation: Activity is not confirmation"
+
+[[extra.groups.items]]
+description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/regular-check-in/"
+title = "Simulation: A regular check-in: you answer and nothing happens"
+
+[[extra.groups.items]]
+description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/planned-absence/"
+title = "Simulation: A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups]]
 at = "en/features/"
@@ -403,11 +401,6 @@ path = "en/connectors/detection/group/crypto/"
 title = "Group: Cryptographic proof · Detection connectors"
 
 [[extra.groups.items]]
-description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: detection connectors."
-path = "en/connectors/detection/role/"
-title = "What it does · Detection connectors"
-
-[[extra.groups.items]]
 description = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries. Detection connectors with this value: 7."
 path = "en/connectors/detection/role/transport/"
 title = "What it does: transport · Detection connectors"
@@ -421,11 +414,6 @@ title = "What it does: authentication · Detection connectors"
 description = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own. Detection connectors with this value: 3."
 path = "en/connectors/detection/role/evidence/"
 title = "What it does: external evidence · Detection connectors"
-
-[[extra.groups.items]]
-description = "Watches whether the channels and the watching itself worked. Without it, silence is only unknown. Detection connectors with this value: 2."
-path = "en/connectors/detection/role/observer/"
-title = "What it does: observation · Detection connectors"
 
 [[extra.groups.items]]
 description = "How far the connector really is. Never estimated: derived from what the engine really has, and never stated higher. Overview: detection connectors."
@@ -466,6 +454,11 @@ title = "Sensitivity: medium sensitivity · Detection connectors"
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 path = "en/connectors/detection/email-check-in/"
 title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.groups.items]]
+description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.groups.items]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
@@ -521,16 +514,6 @@ title = "An event webhook: what happens around you, not proof it is you"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
-
-[[extra.groups.items]]
-description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
-path = "en/connectors/release/secure-messenger-notice/"
-title = "A Matrix or Telegram message if you go silent"
-
-[[extra.groups.items]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
-path = "en/connectors/release/content-addressed-storage/"
-title = "Publishing to IPFS-like storage, where nothing can be deleted"
 
 [[extra.groups]]
 at = "en/about/"

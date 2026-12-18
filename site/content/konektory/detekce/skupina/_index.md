@@ -72,9 +72,9 @@ label = "Technické pozorování"
 path = "konektory/detekce/skupina/technicke-pozorovani/"
 
 [[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
 id = "silence"

@@ -8,8 +8,8 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 85
-graphs = ["gen/graph/motorcycle-ride.en.json", "gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
+count = 31
+graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "server-agreement"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "Servers must agree · Grand Finale"
 [[extra.cases]]
 end = "effected"
 end_label = "The chosen people get a notice (simulated)"
-graph = "gen/graph/motorcycle-ride.en.json"
+graph = "gen/graph/run-ride-without-a-return.en.json"
 id = "ride-without-a-return"
 nodes = ["schedule", "challenge", "window", "notice-contact"]
 src = "gen/cases/ride-without-a-return.en.json"
@@ -33,7 +33,7 @@ title = "No answer after a motorcycle ride"
 at = "2027-06-12T13:12:00Z"
 cycle = 0
 detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
-edge = "window:elapsed"
+edge = "notice-contact.2:notice-contact.3"
 engine_rule = "effect.simulated_safety_notice"
 gate = "released"
 gate_label = "The notice went out (in the simulation only)"
@@ -42,10 +42,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 8
-node = "notice-contact"
+node = "notice-contact.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -80,7 +81,7 @@ title = "No answer after a motorcycle ride"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -91,7 +92,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -100,10 +101,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -142,7 +144,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -154,19 +156,20 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -229,11 +232,6 @@ path = "en/use-cases/no-answer-after-a-ride/"
 title = "No answer after a motorcycle ride"
 
 [[extra.groups.items]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
-path = "en/use-cases/confidential-bundle-release/"
-title = "A confidential bundle and a stand-down in the hold"
-
-[[extra.groups.items]]
 description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
 path = "en/use-cases/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
@@ -248,11 +246,6 @@ description = "The check-in after a walk home is missing. Two people chosen in a
 path = "en/use-cases/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
 
-[[extra.groups.items]]
-description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
-path = "en/use-cases/"
-title = "Use cases"
-
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
@@ -261,16 +254,6 @@ title = "Simulation"
 description = "No answer after a motorcycle ride: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
 path = "en/simulate/no-answer-after-a-ride/"
 title = "Simulation: No answer after a motorcycle ride"
-
-[[extra.groups.items]]
-description = "Passing a digital archive to a designated recipient: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/digital-archive-handover/"
-title = "Simulation: Passing a digital archive to a designated recipient"
-
-[[extra.groups.items]]
-description = "A confidential bundle and a stand-down in the hold: 17 steps, outcome “waiting”. The command line's engine, in your browser."
-path = "en/simulate/confidential-bundle-release/"
-title = "Simulation: A confidential bundle and a stand-down in the hold"
 
 [[extra.groups.items]]
 description = "Recovery after a lost connection: 20 steps, outcome “simulated effect”. The command line's engine, in your browser."
@@ -283,24 +266,9 @@ path = "en/simulate/no-node-agreement/"
 title = "Simulation: Missing node agreement leads to a pause"
 
 [[extra.groups.items]]
-description = "Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/project-handover-to-successor/"
-title = "Simulation: Handing a project to a named successor"
-
-[[extra.groups.items]]
 description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
 path = "en/simulate/evening-walk-home/"
 title = "Simulation: An evening walk home: one notice and nothing more"
-
-[[extra.groups.items]]
-description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
-path = "en/simulate/"
-title = "Simulation"
-
-[[extra.groups.items]]
-description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
-path = "en/simulate/own-keys/"
-title = "Walk a handover with your own keys"
 
 [[extra.groups]]
 at = "en/features/"
@@ -343,134 +311,14 @@ at = "en/connectors/"
 title = "Connectors"
 
 [[extra.groups.items]]
-description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover, a publication. Each effect under its own rule."
-path = "en/connectors/release/"
-title = "Release connectors"
-
-[[extra.groups.items]]
 description = "Several independent nodes must reach the same conclusion. Machines agreeing is not people attesting. Detection connectors with this value: 1."
 path = "en/connectors/detection/role/agreement/"
 title = "What it does: node agreement · Detection connectors"
 
 [[extra.groups.items]]
-description = "A group says where a signal comes from or what is handed over. Connectors in one group meet the same need in different ways. Overview: release connectors."
-path = "en/connectors/release/group/"
-title = "Group · Release connectors"
-
-[[extra.groups.items]]
 description = "What tells a named person that something happened: an email, an SMS, a messenger note or a team alert. Release connectors with this value: 6."
 path = "en/connectors/release/group/messages/"
 title = "Group: Messages and notices · Release connectors"
-
-[[extra.groups.items]]
-description = "What hands files, archives, photos or recordings to named people, or opens access to them. Release connectors with this value: 6."
-path = "en/connectors/release/group/documents/"
-title = "Group: Documents and media · Release connectors"
-
-[[extra.groups.items]]
-description = "Websites, posts, documents and archives for anyone. A publication cannot be taken back, so it has the strictest conditions. Release connectors with this value: 7."
-path = "en/connectors/release/group/publication/"
-title = "Group: Publication · Release connectors"
-
-[[extra.groups.items]]
-description = "Who takes over operations, who is alerted, and what starts again without you. Release connectors with this value: 5."
-path = "en/connectors/release/group/continuity/"
-title = "Group: Continuity and operations · Release connectors"
-
-[[extra.groups.items]]
-description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: release connectors."
-path = "en/connectors/release/role/"
-title = "What it does · Release connectors"
-
-[[extra.groups.items]]
-description = "Lets someone know that something is happening. It carries nothing sensitive. Release connectors with this value: 7."
-path = "en/connectors/release/role/notification/"
-title = "What it does: notification · Release connectors"
-
-[[extra.groups.items]]
-description = "Delivers content only to named recipients, encrypted for them. Release connectors with this value: 12."
-path = "en/connectors/release/role/private-delivery/"
-title = "What it does: private delivery · Release connectors"
-
-[[extra.groups.items]]
-description = "Sends nothing: it opens access the recipient uses themselves, limited and recorded. Release connectors with this value: 3."
-path = "en/connectors/release/role/controlled-access/"
-title = "What it does: controlled access · Release connectors"
-
-[[extra.groups.items]]
-description = "Changes something in the world: a repository transfer, a started process. Often irreversible. Release connectors with this value: 4."
-path = "en/connectors/release/role/state-change/"
-title = "What it does: state change · Release connectors"
-
-[[extra.groups.items]]
-description = "Makes content available to anyone. A publication cannot be taken back. Release connectors with this value: 8."
-path = "en/connectors/release/role/public-disclosure/"
-title = "What it does: public disclosure · Release connectors"
-
-[[extra.groups.items]]
-description = "How far the connector really is. Never estimated: derived from what the engine really has, and never stated higher. Overview: release connectors."
-path = "en/connectors/release/status/"
-title = "Status · Release connectors"
-
-[[extra.groups.items]]
-description = "Designed in words, nothing built yet. It describes what the connector would do, not what it can already do. Release connectors with this value: 24."
-path = "en/connectors/release/status/proposed/"
-title = "Status: proposed · Release connectors"
-
-[[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 15."
-path = "en/connectors/release/status/simulated/"
-title = "Status: simulated · Release connectors"
-
-[[extra.groups.items]]
-description = "How much harm it would do if the signal or content reached the wrong hands. The higher it is, the stricter the conditions. Overview: release connectors."
-path = "en/connectors/release/sensitivity/"
-title = "Sensitivity · Release connectors"
-
-[[extra.groups.items]]
-description = "A leak would hurt you or the people around you. So: encryption, the smallest possible circle and strict conditions. Release connectors with this value: 21."
-path = "en/connectors/release/sensitivity/high/"
-title = "Sensitivity: high sensitivity · Release connectors"
-
-[[extra.groups.items]]
-description = "A leak would be irreversible and could endanger people or whole systems. So: the strictest conditions, the narrowest circle. Release connectors with this value: 13."
-path = "en/connectors/release/sensitivity/critical/"
-title = "Sensitivity: critical sensitivity · Release connectors"
-
-[[extra.groups.items]]
-description = "Who can see what a release produces: only the named recipients, a restricted circle, or anyone. Overview: release connectors."
-path = "en/connectors/release/visibility/"
-title = "Who can see it · Release connectors"
-
-[[extra.groups.items]]
-description = "Only the people you named can see the result. The content is encrypted for them alone. Release connectors with this value: 16."
-path = "en/connectors/release/visibility/recipients/"
-title = "Who can see it: recipients only · Release connectors"
-
-[[extra.groups.items]]
-description = "A restricted circle sees the result: a team, administrators or a service with access. Never the public. Release connectors with this value: 14."
-path = "en/connectors/release/visibility/restricted/"
-title = "Who can see it: restricted · Release connectors"
-
-[[extra.groups.items]]
-description = "Anyone can see the result. So it needs the strictest checks, and it never involves a secret. Release connectors with this value: 9."
-path = "en/connectors/release/visibility/public/"
-title = "Who can see it: public · Release connectors"
-
-[[extra.groups.items]]
-description = "Whether the effect can be undone. What cannot be undone needs stronger evidence and a longer hold. Overview: release connectors."
-path = "en/connectors/release/reversibility/"
-title = "Reversibility · Release connectors"
-
-[[extra.groups.items]]
-description = "Access or rights can be withdrawn later. What someone has already seen or downloaded does not disappear with it. Release connectors with this value: 9."
-path = "en/connectors/release/reversibility/revocable/"
-title = "Reversibility: revocable · Release connectors"
-
-[[extra.groups.items]]
-description = "Once it happens, it cannot be undone: the message is sent, the content is out. So: strict conditions and a hold. Release connectors with this value: 30."
-path = "en/connectors/release/reversibility/irreversible/"
-title = "Reversibility: irreversible · Release connectors"
 
 [[extra.groups.items]]
 description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
@@ -488,49 +336,9 @@ path = "en/connectors/detection/distributed-node-agreement/"
 title = "Independent node agreement: one failed server decides nothing"
 
 [[extra.groups.items]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
-path = "en/connectors/release/repository-visibility-change/"
-title = "Making a private repository public if you go silent"
-
-[[extra.groups.items]]
-description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
-path = "en/connectors/release/repository-transfer-to-successor/"
-title = "Transferring a repository to a successor under forge rules"
-
-[[extra.groups.items]]
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
-path = "en/connectors/release/collaborator-access-grant/"
-title = "Repository access for a trusted collaborator"
-
-[[extra.groups.items]]
-description = "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
-path = "en/connectors/release/github-release-publication/"
-title = "A final GitHub release of your project, prepared in advance"
-
-[[extra.groups.items]]
-description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
-path = "en/connectors/release/source-code-archive/"
-title = "An encrypted source code archive for named successors"
-
-[[extra.groups.items]]
-description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
-path = "en/connectors/release/github-pages-publication/"
-title = "A project page on GitHub Pages, published by your plan"
-
-[[extra.groups.items]]
 description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
 path = "en/connectors/release/domain-and-dns-handover/"
 title = "Handing a domain and its DNS to a successor, registrar's way"
-
-[[extra.groups.items]]
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
-path = "en/connectors/release/infrastructure-runbook-handover/"
-title = "A server runbook for whoever takes your infrastructure over"
-
-[[extra.groups.items]]
-description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
-path = "en/connectors/release/operational-handover/"
-title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
 description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
@@ -548,89 +356,14 @@ path = "en/connectors/release/recovery-procedure-activation/"
 title = "Starting a recovery procedure when the administrator is gone"
 
 [[extra.groups.items]]
-description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
-path = "en/connectors/release/multi-recipient-package/"
-title = "An encrypted package with a separate part for each recipient"
-
-[[extra.groups.items]]
-description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
-path = "en/connectors/release/private-document-handover/"
-title = "Handing your will, contracts and instructions to named people"
-
-[[extra.groups.items]]
-description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
-path = "en/connectors/release/encrypted-archive/"
-title = "An encrypted evidence archive for an editor or a lawyer"
-
-[[extra.groups.items]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
-path = "en/connectors/release/photo-and-video-delivery/"
-title = "Family photos and videos for your people, when you no longer can"
-
-[[extra.groups.items]]
-description = "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
-path = "en/connectors/release/personal-recording/"
-title = "A voice or video message for your people, for later"
-
-[[extra.groups.items]]
 description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
 path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
-description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
-path = "en/connectors/release/email-message/"
-title = "An automatic email to your people if you stop checking in"
-
-[[extra.groups.items]]
-description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
-path = "en/connectors/release/sms-retrieval-notice/"
-title = "An SMS that says where to collect a message securely"
-
-[[extra.groups.items]]
-description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
-path = "en/connectors/release/secure-messenger-notice/"
-title = "A Matrix or Telegram message if you go silent"
-
-[[extra.groups.items]]
-description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
-path = "en/connectors/release/team-notification/"
-title = "A Slack or Discord notice to your team when you drop out"
-
-[[extra.groups.items]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
-path = "en/connectors/release/personal-letters/"
-title = "Farewell letters that reach only the person they are for"
-
-[[extra.groups.items]]
-description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
-path = "en/connectors/release/public-evidence-archive/"
-title = "A public evidence archive with fingerprints, under strict rules"
-
-[[extra.groups.items]]
-description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
-path = "en/connectors/release/external-workflow-webhook/"
-title = "A signed event that triggers someone else's system or workflow"
-
-[[extra.groups.items]]
-description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
-path = "en/connectors/release/credential-handover/"
-title = "Handing over a password to someone you trust"
-
-[[extra.groups.items]]
 description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
 path = "en/connectors/release/api-token-handover/"
 title = "API access for your successor: a new token, not yours"
-
-[[extra.groups.items]]
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
-path = "en/connectors/release/cryptographic-key-handover/"
-title = "Handing over PGP and cryptographic keys to a successor"
-
-[[extra.groups.items]]
-description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
-path = "en/connectors/release/recovery-package/"
-title = "An encrypted recovery package for your accounts"
 
 [[extra.groups]]
 at = "en/people/"

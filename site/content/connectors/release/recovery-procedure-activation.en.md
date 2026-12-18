@@ -8,9 +8,10 @@ title = "Starting a recovery procedure when the administrator is gone"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/spusteni-postupu-obnovy/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=recovery-procedure,authorized-workflow,operational-handover,ssh-key-handover"
 family = "release"
-graph = "gen/connector-recovery-procedure-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Recovery started → Outcome record"
+graph_src = "gen/graph/connector-recovery-procedure.en.json"
 group = "continuity"
 group_label = "Continuity and operations"
 id = "recovery-procedure"
@@ -236,7 +237,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -261,11 +262,6 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
@@ -274,6 +270,15 @@ title = "Your rules and their limits"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[extra.task]
+path = "en/connectors/release/#hand-over-control-or-run-a-procedure"
+title = "Hand over control or run a procedure"
 
 [extra.text]
 configure = ["List the recovery steps and, for each, whether it can be undone.", "Put the irreversible steps last and give them a separate, stricter rule.", "Grant permission for these steps only, and agree with your successor what they do next.", "Try recovery after an outage in the simulation: delayed events are processed in the right order."]
@@ -327,4 +332,46 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "recovery-after-outage"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+11d1h"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+step = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+title = "Recovery after a lost connection"
+watch = "After a disagreement a new round runs and the servers agree."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "no-node-agreement"
+label = "The round fails"
+n = 17
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=17#s17"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
 +++

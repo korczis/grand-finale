@@ -11,7 +11,7 @@
     the URL (?case=<scenario>&step=N). Graph, timeline, explanation, rule and the run in the
     browser all show the same step of the same trace (gfCases in js/gf-sim.js). Without
     JavaScript the comparison below and the reference run carry every fact. -#}
-<div x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.reference }}')" @keydown.window="key($event)" data-cases>
+<div x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.reference }}', true)" @keydown.window="key($event)" data-cases>
 <section aria-labelledby="cases-h">
   <h2 id="cases-h" class="text-2xl font-bold text-heading"><a href="#cases-h" class="hover:text-fg-brand">{{ trans(key="how_cases_h", lang=lang) }}</a></h2>
   <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="how_cases_lead", lang=lang) }}</p>
@@ -56,6 +56,6 @@
 <section class="mt-10" aria-labelledby="ref">
   <h2 id="ref" class="mb-3 text-2xl font-bold text-heading"><a href="#ref" class="hover:text-fg-brand">{{ trans(key="how_record_h", lang=lang) }}</a></h2>
   <figure class="gf-svg mb-4 hidden overflow-hidden rounded-base border border-default sm:block" role="group" aria-label="{{ trans(key='timeline', lang=lang) }}" data-how-timeline>{#- The figure names it in the page's language; the drawing's own name is for its file. -#}{{ load_data(path="static/" ~ ex.sim.timeline, format="plain") | replace(from='role="img" aria-label="timeline ' ~ ex.sim.scenario ~ '"', to='aria-hidden="true"') | safe }}</figure>
-  <ol class="space-y-3">{% for s in ex.timeline %}{% include "gf/parts/step.html" %}{% endfor %}</ol>
+  <div data-reference>{% set t_play = false %}{% set t_ids = true %}{% include "gf/parts/timeline.html" %}</div>
 </section>
 {% endblock content %}

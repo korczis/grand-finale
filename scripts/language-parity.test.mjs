@@ -62,6 +62,13 @@ for (const [name, change, want] of [
   test(`${name} is refused`, () => assert.ok(found(change).includes(want), `${want}\n got ${found(change).join('\n     ')}`));
 }
 
+test('ids that name each other as their pair are one place, and a one-sided name is not', () => {
+  const body = (id, alt, link) => `<ul><li id="${id}" data-alt-id="${alt}">x</li></ul><a href="#${link}">x</a>`;
+  assert.deepEqual(found({ cs: body('poslat', 'send', 'poslat'), en: body('send', 'poslat', 'send') }, { exempt: {} }), []);
+  assert.deepEqual(found({ cs: body('poslat', 'send', 'poslat'), en: body('send', 'jiny', 'send') }, { exempt: {} }),
+    ['/strana/ links: only in Czech: /strana/#poslat', '/strana/ links: only in English: /strana/#send']);
+});
+
 test('code, raw data, scripts and text marked with the other language are no interface', () => {
   const quiet = '<table><tr><td><code>Play</code></td></tr></table><code>Play</code><pre>Sources</pre><details data-engineers><p>Play</p></details><span lang="en">Play</span><script>Play</script><!-- Play -->';
   assert.deepEqual(leaks(`<main>${quiet}</main>`, 'cs', foreign(TABLES, 'cs')), []);

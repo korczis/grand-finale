@@ -32,10 +32,10 @@ config = """
 """
 config_pointer = "/nodes/3"
 graph = "gen/plan-policy.svg"
-graph_alt = "Graf referenčního plánu: Eskalace a ochranná lhůta"
-graph_focus = "policy"
-graph_src = "gen/graph/journalist.cs.json"
-graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
+graph_alt = "Jak to funguje: Eskalace a ochranná lhůta"
+graph_focus = "quiet"
+graph_src = "gen/graph/feature-escalation-grace.cs.json"
+graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "escalation-grace"
 kind = "feature"
 lang = "cs"
@@ -97,7 +97,7 @@ title = "Sólo na cestách: odvolání poslané předem nestačí"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/family-legacy.cs.json"
+graph = "gen/graph/run-family-archive-handover.cs.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.cs.json"
@@ -108,7 +108,7 @@ title = "Archiv převezme určený příjemce"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "Předání proběhlo (jen v simulaci)"
@@ -117,10 +117,11 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -129,9 +130,19 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -159,7 +170,7 @@ title = "Předání digitálního archivu určenému příjemci"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -171,25 +182,31 @@ title = "Přítel tě zastihne"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
 offset = "+7d"
 
 [extra.cases.story]
@@ -208,7 +225,7 @@ title = "Potvrzení přítelem uzavře cyklus"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Zastaveno tebou"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-cancel-during-hold.cs.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -220,7 +237,7 @@ title = "Zastavíš to v ochranné lhůtě"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -229,10 +246,11 @@ kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Přijato"
 offset = "+10d12h"
+said = "Tvoje odvolání: nic se nestane"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -241,9 +259,19 @@ path = "pravidla/ochranna-lhuta-a-odvolani/"
 title = "Ochranná lhůta a odvolání"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
 
 [[extra.cases.hits]]
 label = "Tvoje odvolání: nic se nestane"
@@ -315,7 +343,7 @@ path = "zpetna-vazba/ochranna-lhuta-bezi/"
 title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
 
 [[extra.presence]]
-count = 4
+count = 9
 href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
@@ -386,6 +414,10 @@ id = "stopping"
 path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
 
+[extra.task]
+path = "funkce/#rozhodnout-kdy-zasahnout"
+title = "Rozhodnout, kdy zasáhnout"
+
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
@@ -440,5 +472,75 @@ id = "planned-absence"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "late-reply"
+label = "Pozdní platná odpověď: odvolání"
+n = 8
+offset = "+8d"
+path = "scenare/pozdni-odpoved/"
+sim = "simulace/pozdni-odpoved/"
+step = "simulace/pozdni-odpoved/?step=8#s8"
+title = "Pozdní odpověď cyklus zastaví"
+watch = "Pozdní, ale platná odpověď zastaví už zahájenou eskalaci."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "trusted-person-reaches"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 6
+offset = "+8d"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+step = "simulace/ozve-se-ti-blizky-clovek/?step=6#s6"
+title = "Ozve se ti člověk, kterému věříš"
+watch = "Sestra se ti dovolá a pod vlastní identitou to potvrdí. Cyklus končí a plán nic nepředává."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "archive-handover"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=4#s4"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Pravidlo vybralo další krok"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "friend-confirmation"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+step = "simulace/potvrzeni-pritelem/?step=4#s4"
+title = "Potvrzení přítelem uzavře cyklus"
+watch = "Pravidlo vybralo další krok"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "planned-absence"
+label = "Tvoje odvolání: nic se nestane"
+n = 21
+offset = "+24d12h"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+step = "simulace/planovana-nepritomnost/?step=21#s21"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+watch = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
 +++
 Když se neozveš, [plán](/grand-finale/slovnik/#plan) se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží [ochranná lhůta](/grand-finale/slovnik/#hold): tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.

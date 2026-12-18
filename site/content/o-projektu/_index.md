@@ -83,6 +83,11 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
@@ -91,11 +96,6 @@ title = "Vědomé potvrzení"
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
 +++
 ### Proč to vzniká
 

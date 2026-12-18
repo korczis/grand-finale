@@ -8,8 +8,8 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 121
-graphs = ["gen/graph/away-for-a-while.en.json", "gen/graph/motorcycle-ride.en.json", "gen/graph/family-legacy.en.json"]
+count = 110
+graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "Silence and doubt · Grand Finale"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/away-for-a-while.en.json"
+graph = "gen/graph/run-trusted-person-reaches.en.json"
 id = "trusted-person-reaches"
 nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
 released = []
@@ -34,19 +34,20 @@ title = "A trusted person gets in touch"
 at = "2027-06-15T09:00:00Z"
 cycle = 0
 detail = "friend.lenka attests deliberate contact with the principal"
-edge = "window:elapsed"
+edge = "step-5:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Lenka)"
 n = 5
-node = "friends"
+node = "step-5"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -71,7 +72,7 @@ title = "Someone you trust gets in touch"
 [[extra.cases]]
 end = "effected"
 end_label = "The chosen people get a notice (simulated)"
-graph = "gen/graph/motorcycle-ride.en.json"
+graph = "gen/graph/run-ride-without-a-return.en.json"
 id = "ride-without-a-return"
 nodes = ["schedule", "challenge", "window", "notice-contact"]
 src = "gen/cases/ride-without-a-return.en.json"
@@ -82,7 +83,7 @@ title = "No answer after a motorcycle ride"
 at = "2027-06-12T13:12:00Z"
 cycle = 0
 detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
-edge = "window:elapsed"
+edge = "notice-contact.2:notice-contact.3"
 engine_rule = "effect.simulated_safety_notice"
 gate = "released"
 gate_label = "The notice went out (in the simulation only)"
@@ -91,10 +92,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 8
-node = "notice-contact"
+node = "notice-contact.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -129,7 +131,7 @@ title = "No answer after a motorcycle ride"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -140,7 +142,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -149,10 +151,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -318,11 +321,6 @@ path = "en/simulate/no-answer-after-a-ride/"
 title = "Simulation: No answer after a motorcycle ride"
 
 [[extra.groups.items]]
-description = "Passing a digital archive to a designated recipient: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/digital-archive-handover/"
-title = "Simulation: Passing a digital archive to a designated recipient"
-
-[[extra.groups.items]]
 description = "A friend's confirmation closes the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
 path = "en/simulate/friend-confirmation/"
 title = "Simulation: A friend's confirmation closes the cycle"
@@ -336,11 +334,6 @@ title = "Simulation: Contact outage: unknown, not escalation"
 description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
 path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
-
-[[extra.groups.items]]
-description = "Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/project-handover-to-successor/"
-title = "Simulation: Handing a project to a named successor"
 
 [[extra.groups.items]]
 description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
@@ -717,59 +710,14 @@ path = "en/connectors/release/team-escalation/"
 title = "Alerting your team when a member stops checking in"
 
 [[extra.groups.items]]
-description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
-path = "en/connectors/release/private-document-handover/"
-title = "Handing your will, contracts and instructions to named people"
-
-[[extra.groups.items]]
 description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
 path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
-description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
-path = "en/connectors/release/email-message/"
-title = "An automatic email to your people if you stop checking in"
-
-[[extra.groups.items]]
-description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
-path = "en/connectors/release/sms-retrieval-notice/"
-title = "An SMS that says where to collect a message securely"
-
-[[extra.groups.items]]
-description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
-path = "en/connectors/release/team-notification/"
-title = "A Slack or Discord notice to your team when you drop out"
-
-[[extra.groups.items]]
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
 path = "en/connectors/release/emergency-escalation/"
 title = "Alerting your emergency contact when you stop answering"
-
-[[extra.groups.items]]
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
-path = "en/connectors/release/static-website-publication/"
-title = "A web page that goes live only when your plan allows it"
-
-[[extra.groups.items]]
-description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
-path = "en/connectors/release/blog-post-publication/"
-title = "A prepared blog or CMS post, published by your plan"
-
-[[extra.groups.items]]
-description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
-path = "en/connectors/release/social-media-post/"
-title = "A prepared social media post, published by your plan"
-
-[[extra.groups.items]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
-path = "en/connectors/release/content-addressed-storage/"
-title = "Publishing to IPFS-like storage, where nothing can be deleted"
-
-[[extra.groups.items]]
-description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
-path = "en/connectors/release/external-workflow-webhook/"
-title = "A signed event that triggers someone else's system or workflow"
 
 [[extra.groups.items]]
 description = "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."

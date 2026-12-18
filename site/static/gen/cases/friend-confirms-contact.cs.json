@@ -4,25 +4,26 @@
     "at": "2027-01-12T09:00:00Z",
     "cycle": 0,
     "detail": "friend.ana attests deliberate contact with the principal",
-    "edge": "policy:escalate",
+    "edge": "step-7:friends.2",
     "engine_rule": "attestation.contact",
     "gate": "stopped",
     "gate_label": "Ne, cyklus skončil bez předání",
     "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
     "kind": "accepted",
     "kind_label": "přijato",
-    "label": "Přítel potvrzuje: zastihl/a",
+    "label": "Přítel potvrzuje: zastihl/a (Ana)",
     "n": 7,
-    "node": "friends",
+    "node": "step-7",
     "node_kind": "attestation",
-    "node_name": "Dotaz na přátele",
+    "node_name": "Přijato",
     "offset": "+8d",
+    "said": "Přítel potvrzuje: zastihl/a",
     "then": "Přítel potvrdil kontakt, cyklus uzavřen",
     "waiting": "Čeká na další cyklus nebo důkaz"
   },
   "end": "confirmed",
   "end_label": "Cyklus se v klidu uzavře",
-  "graph": "gen/graph/journalist.cs.json",
+  "graph": "gen/graph/run-friend-confirms-contact.cs.json",
   "id": "friend-confirms-contact",
   "moments": [
     {
@@ -53,37 +54,73 @@
       "waited": "1d"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "elapsed"
-          },
-          {
-            "node": "policy",
-            "outcome": "escalate"
-          },
-          {
-            "node": "friends",
-            "outcome": "contact"
-          },
-          {
-            "node": "confirmed",
-            "outcome": "closed"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:elapsed",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "friends:contact"
+    ],
+    "graph": "gen/graph/journalist.cs.json",
+    "names": [
+      "Plán kontrol",
+      "Výzva k ozvání",
+      "Čas na odpověď",
+      "Rozhodné pravidlo",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Konec cyklu"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "policy",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "confirmed"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "policy",
+              "outcome": "escalate"
+            },
+            {
+              "node": "friends",
+              "outcome": "contact"
+            },
+            {
+              "node": "confirmed",
+              "outcome": "closed"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -102,10 +139,11 @@
       "kind_label": "cyklus",
       "label": "Začíná nový cyklus",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "Plán kontrol",
+      "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -113,7 +151,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -126,6 +164,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -133,7 +172,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.elapsed_healthy",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -150,21 +189,22 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
+      "then": "Pravidlo vybralo další krok",
       "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
     },
     {
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "policy chose route 'escalate' (missed cycles 0, activity 0)",
-      "edge": "window:elapsed",
+      "edge": "window:policy",
       "engine_rule": "rhai.policy.escalate.route",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo vybralo další krok",
       "n": 4,
       "node": "policy",
       "node_kind": "branch",
@@ -174,21 +214,22 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Pravidlo vybralo další krok",
+      "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
     },
     {
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "grace period 3d (bounds 1d..7d)",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "rhai.policy.escalate.grace_hours",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, jak dlouho čekat na přátele",
       "n": 5,
       "node": "friends",
       "node_kind": "attestation",
@@ -198,6 +239,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, jak dlouho čekat na přátele",
       "then": "Požádáni registrovaní přátelé",
       "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
     },
@@ -205,7 +247,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "registered friends asked to attest until 2027-01-14T09:00:00Z",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "attestation.escalated",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -218,26 +260,28 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+7d",
-      "then": "Přítel potvrzuje: zastihl/a",
+      "said": "Požádáni registrovaní přátelé",
+      "then": "Přítel potvrzuje: zastihl/a (Ana)",
       "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
     },
     {
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "friend.ana attests deliberate contact with the principal",
-      "edge": "policy:escalate",
+      "edge": "step-7:friends.2",
       "engine_rule": "attestation.contact",
       "gate": "stopped",
       "gate_label": "Ne, cyklus skončil bez předání",
       "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Přítel potvrzuje: zastihl/a",
+      "label": "Přítel potvrzuje: zastihl/a (Ana)",
       "n": 7,
-      "node": "friends",
+      "node": "step-7",
       "node_kind": "attestation",
-      "node_name": "Dotaz na přátele",
+      "node_name": "Přijato",
       "offset": "+8d",
+      "said": "Přítel potvrzuje: zastihl/a",
       "then": "Přítel potvrdil kontakt, cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -245,7 +289,7 @@
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "1 friend contact attestation(s) close the cycle",
-      "edge": "policy:escalate",
+      "edge": "friends:friends.2",
       "engine_rule": "attestation.contact_confirmed",
       "gate": "stopped",
       "gate_label": "Ne, cyklus skončil bez předání",
@@ -254,14 +298,15 @@
       "kind_label": "výsledek",
       "label": "Přítel potvrdil kontakt, cyklus uzavřen",
       "n": 8,
-      "node": "friends",
+      "node": "friends.2",
       "node_kind": "attestation",
-      "node_name": "Dotaz na přátele",
+      "node_name": "Odpovědi přátel",
       "offset": "+8d",
       "rule": {
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
+      "said": "Přítel potvrdil kontakt, cyklus uzavřen",
       "then": "Cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -269,7 +314,7 @@
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "cycle 0 closed as confirmed",
-      "edge": "friends:contact",
+      "edge": "friends.2:confirmed",
       "engine_rule": "cycle.confirmed",
       "gate": "stopped",
       "gate_label": "Ne, cyklus skončil bez předání",
@@ -282,6 +327,7 @@
       "node_kind": "complete",
       "node_name": "Konec cyklu",
       "offset": "+8d",
+      "said": "Cyklus uzavřen",
       "then": "Čeká na další cyklus nebo důkaz",
       "waiting": "Čeká na další cyklus nebo důkaz"
     }

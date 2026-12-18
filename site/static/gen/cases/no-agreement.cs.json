@@ -4,7 +4,7 @@
     "at": "2027-01-16T09:00:00Z",
     "cycle": 0,
     "detail": "round 1 failed: 1/2 acknowledgments by the deadline",
-    "edge": "quorum:met",
+    "edge": "release.3:release.4",
     "engine_rule": "coordination.round_failed",
     "gate": "stopped",
     "gate_label": "Ne, cyklus skončil bez předání",
@@ -12,21 +12,22 @@
     "kind": "outcome",
     "kind_label": "výsledek",
     "label": "Kolo bez shody",
-    "n": 18,
-    "node": "release",
+    "n": 17,
+    "node": "release.4",
     "node_kind": "action",
-    "node_name": "Předem schválený účinek",
+    "node_name": "Kontrola",
     "offset": "+12d",
     "rule": {
       "path": "pravidla/shoda-uzlu/",
       "title": "Shoda serverů na stejném stavu"
     },
-    "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
+    "said": "Kolo bez shody",
+    "then": "Servery se neshodly: pauza",
     "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
   },
   "end": "paused",
   "end_label": "Systém se zastaví a čeká na člověka",
-  "graph": "gen/graph/journalist.cs.json",
+  "graph": "gen/graph/run-no-agreement.cs.json",
   "id": "no-agreement",
   "moments": [
     {
@@ -51,7 +52,7 @@
       "at": "2027-01-12T09:00:00Z",
       "first": 7,
       "last": 7,
-      "name": "Přítel potvrzuje: nezastihl/a",
+      "name": "Přítel potvrzuje: nezastihl/a (Ana)",
       "offset": "+8d",
       "refused": false,
       "waited": "1d"
@@ -60,7 +61,7 @@
       "at": "2027-01-12T15:00:00Z",
       "first": 8,
       "last": 8,
-      "name": "Přítel potvrzuje: nezastihl/a",
+      "name": "Přítel potvrzuje: nezastihl/a (Ben)",
       "offset": "+8d6h",
       "refused": false,
       "waited": "6h"
@@ -68,7 +69,7 @@
     {
       "at": "2027-01-14T09:00:00Z",
       "first": 9,
-      "last": 13,
+      "last": 12,
       "name": "Shoda přátel splněna",
       "offset": "+10d",
       "refused": false,
@@ -76,17 +77,17 @@
     },
     {
       "at": "2027-01-14T10:00:00Z",
-      "first": 14,
-      "last": 14,
-      "name": "Server plánu potvrzuje stejný stav",
+      "first": 13,
+      "last": 13,
+      "name": "Server plánu potvrzuje stejný stav (server A)",
       "offset": "+10d1h",
       "refused": false,
       "waited": "1h"
     },
     {
       "at": "2027-01-15T09:00:00Z",
-      "first": 15,
-      "last": 16,
+      "first": 14,
+      "last": 15,
       "name": "Kolo bez shody",
       "offset": "+11d",
       "refused": false,
@@ -94,16 +95,16 @@
     },
     {
       "at": "2027-01-15T10:00:00Z",
-      "first": 17,
-      "last": 17,
-      "name": "Server plánu potvrzuje stejný stav",
+      "first": 16,
+      "last": 16,
+      "name": "Server plánu potvrzuje stejný stav (server A)",
       "offset": "+11d1h",
       "refused": false,
       "waited": "1h"
     },
     {
       "at": "2027-01-16T09:00:00Z",
-      "first": 18,
+      "first": 17,
       "last": 18,
       "name": "Kolo bez shody",
       "offset": "+12d",
@@ -111,41 +112,104 @@
       "waited": "23h"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "elapsed"
-          },
-          {
-            "node": "policy",
-            "outcome": "escalate"
-          },
-          {
-            "node": "friends",
-            "outcome": "collected"
-          },
-          {
-            "node": "quorum",
-            "outcome": "met"
-          },
-          {
-            "node": "release",
-            "outcome": "paused"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:elapsed",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "friends:collected",
+      "friends:collected",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met"
+    ],
+    "graph": "gen/graph/journalist.cs.json",
+    "names": [
+      "Plán kontrol",
+      "Výzva k ozvání",
+      "Čas na odpověď",
+      "Rozhodné pravidlo",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Shoda přátel",
+      "Shoda přátel",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "policy",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "quorum",
+      "quorum",
+      "release",
+      "release",
+      "release",
+      "release",
+      "release",
+      "release",
+      "release"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "policy",
+              "outcome": "escalate"
+            },
+            {
+              "node": "friends",
+              "outcome": "collected"
+            },
+            {
+              "node": "quorum",
+              "outcome": "met"
+            },
+            {
+              "node": "release",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -164,10 +228,11 @@
       "kind_label": "cyklus",
       "label": "Začíná nový cyklus",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "Plán kontrol",
+      "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -175,7 +240,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -188,6 +253,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -195,7 +261,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.elapsed_healthy",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -212,21 +278,22 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
+      "then": "Pravidlo vybralo další krok",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
     {
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "policy chose route 'escalate' (missed cycles 0, activity 0)",
-      "edge": "window:elapsed",
+      "edge": "window:policy",
       "engine_rule": "rhai.policy.escalate.route",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo vybralo další krok",
       "n": 4,
       "node": "policy",
       "node_kind": "branch",
@@ -236,21 +303,22 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Pravidlo vybralo další krok",
+      "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
     {
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "grace period 3d (bounds 1d..7d)",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "rhai.policy.escalate.grace_hours",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, jak dlouho čekat na přátele",
       "n": 5,
       "node": "friends",
       "node_kind": "attestation",
@@ -260,6 +328,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, jak dlouho čekat na přátele",
       "then": "Požádáni registrovaní přátelé",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
@@ -267,7 +336,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "registered friends asked to attest until 2027-01-14T09:00:00Z",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "attestation.escalated",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -280,54 +349,57 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+7d",
-      "then": "Přítel potvrzuje: nezastihl/a",
+      "said": "Požádáni registrovaní přátelé",
+      "then": "Přítel potvrzuje: nezastihl/a (Ana)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
     {
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "friend.ana attests no contact (basis recorded as digest only)",
-      "edge": "policy:escalate",
+      "edge": "step-7:friends.2",
       "engine_rule": "attestation.no_contact",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Přítel potvrzuje: nezastihl/a",
+      "label": "Přítel potvrzuje: nezastihl/a (Ana)",
       "n": 7,
-      "node": "friends",
+      "node": "step-7",
       "node_kind": "attestation",
-      "node_name": "Dotaz na přátele",
+      "node_name": "Přijato",
       "offset": "+8d",
       "rule": {
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
-      "then": "Přítel potvrzuje: nezastihl/a",
+      "said": "Přítel potvrzuje: nezastihl/a",
+      "then": "Přítel potvrzuje: nezastihl/a (Ben)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d6h)"
     },
     {
       "at": "2027-01-12T15:00:00Z",
       "cycle": 0,
       "detail": "friend.ben attests no contact (basis recorded as digest only)",
-      "edge": "policy:escalate",
+      "edge": "step-8:friends.2",
       "engine_rule": "attestation.no_contact",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Přítel potvrzuje: nezastihl/a",
+      "label": "Přítel potvrzuje: nezastihl/a (Ben)",
       "n": 8,
-      "node": "friends",
+      "node": "step-8",
       "node_kind": "attestation",
-      "node_name": "Dotaz na přátele",
+      "node_name": "Přijato",
       "offset": "+8d6h",
       "rule": {
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
+      "said": "Přítel potvrzuje: nezastihl/a",
       "then": "Okno přátel skončilo",
       "waiting": "Okno přátel skončilo (+10d)"
     },
@@ -335,7 +407,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "2 no-contact attestation(s), 0 conflicted",
-      "edge": "policy:escalate",
+      "edge": "friends:friends.2",
       "engine_rule": "attestation.collected",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -344,34 +416,36 @@
       "kind_label": "výsledek",
       "label": "Okno přátel skončilo",
       "n": 9,
-      "node": "friends",
+      "node": "friends.2",
       "node_kind": "attestation",
-      "node_name": "Dotaz na přátele",
+      "node_name": "Odpovědi přátel",
       "offset": "+10d",
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Okno přátel skončilo",
+      "then": "Pravidlo určilo, kolik přátel se musí shodnout",
       "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
     },
     {
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "threshold 2 of 3",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "rhai.policy.escalate.threshold",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, kolik přátel se musí shodnout",
       "n": 10,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Shoda přátel",
+      "node_name": "Potvrdil dost přátel?",
       "offset": "+10d",
       "rule": {
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, kolik přátel se musí shodnout",
       "then": "Shoda přátel splněna",
       "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
     },
@@ -379,7 +453,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "2 distinct friends of 2 required attest no contact",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "quorum.met",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -390,12 +464,13 @@
       "n": 11,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Shoda přátel",
+      "node_name": "Potvrdil dost přátel?",
       "offset": "+10d",
       "rule": {
         "path": "pravidla/shoda-pratel/",
         "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
       },
+      "said": "Shoda přátel splněna",
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
     },
@@ -403,7 +478,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z",
-      "edge": "quorum:met",
+      "edge": "quorum:release",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -414,52 +489,30 @@
       "n": 12,
       "node": "release",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Dotaz na servery",
       "offset": "+10d",
-      "then": "Servery se neshodly: pauza",
-      "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
-    },
-    {
-      "at": "2027-01-14T09:00:00Z",
-      "cycle": 0,
-      "detail": "no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)",
-      "edge": "quorum:met",
-      "engine_rule": "coordination.pause",
-      "gate": "waiting",
-      "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
-      "intervene": "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)",
-      "kind": "status",
-      "kind_label": "stav",
-      "label": "Servery se neshodly: pauza",
-      "n": 13,
-      "node": "release",
-      "node_kind": "action",
-      "node_name": "Předem schválený účinek",
-      "offset": "+10d",
-      "rule": {
-        "path": "pravidla/shoda-uzlu/",
-        "title": "Shoda serverů na stejném stavu"
-      },
-      "then": "Server plánu potvrzuje stejný stav",
+      "said": "Začíná kolo shody serverů",
+      "then": "Server plánu potvrzuje stejný stav (server A)",
       "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
     },
     {
       "at": "2027-01-14T10:00:00Z",
       "cycle": 0,
       "detail": "coord.a acknowledges (1/2)",
-      "edge": "quorum:met",
+      "edge": "step-13:release.2",
       "engine_rule": "coordination.ack",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
-      "n": 14,
-      "node": "release",
+      "label": "Server plánu potvrzuje stejný stav (server A)",
+      "n": 13,
+      "node": "step-13",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Přijato",
       "offset": "+10d1h",
+      "said": "Server plánu potvrzuje stejný stav",
       "then": "Kolo bez shody",
       "waiting": "Kolo bez shody (+11d)"
     },
@@ -467,7 +520,7 @@
       "at": "2027-01-15T09:00:00Z",
       "cycle": 0,
       "detail": "round 0 failed: 1/2 acknowledgments by the deadline",
-      "edge": "quorum:met",
+      "edge": "release:release.2",
       "engine_rule": "coordination.round_failed",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -475,15 +528,16 @@
       "kind": "outcome",
       "kind_label": "výsledek",
       "label": "Kolo bez shody",
-      "n": 15,
-      "node": "release",
+      "n": 14,
+      "node": "release.2",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Kontrola",
       "offset": "+11d",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
         "title": "Shoda serverů na stejném stavu"
       },
+      "said": "Kolo bez shody",
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+11d1h)"
     },
@@ -491,7 +545,7 @@
       "at": "2027-01-15T09:00:00Z",
       "cycle": 0,
       "detail": "round 1: coordinators must acknowledge evidence position 6 by 2027-01-16T09:00:00Z",
-      "edge": "quorum:met",
+      "edge": "release.2:release.3",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -499,31 +553,33 @@
       "kind": "request",
       "kind_label": "požadavek",
       "label": "Začíná kolo shody serverů",
-      "n": 16,
-      "node": "release",
+      "n": 15,
+      "node": "release.3",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Dotaz na servery",
       "offset": "+11d",
-      "then": "Server plánu potvrzuje stejný stav",
+      "said": "Začíná kolo shody serverů",
+      "then": "Server plánu potvrzuje stejný stav (server A)",
       "waiting": "Server plánu potvrzuje stejný stav (+11d1h)"
     },
     {
       "at": "2027-01-15T10:00:00Z",
       "cycle": 0,
       "detail": "coord.a acknowledges (1/2)",
-      "edge": "quorum:met",
+      "edge": "step-16:release.4",
       "engine_rule": "coordination.ack",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
-      "n": 17,
-      "node": "release",
+      "label": "Server plánu potvrzuje stejný stav (server A)",
+      "n": 16,
+      "node": "step-16",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Přijato",
       "offset": "+11d1h",
+      "said": "Server plánu potvrzuje stejný stav",
       "then": "Kolo bez shody",
       "waiting": "Kolo bez shody (+12d)"
     },
@@ -531,7 +587,7 @@
       "at": "2027-01-16T09:00:00Z",
       "cycle": 0,
       "detail": "round 1 failed: 1/2 acknowledgments by the deadline",
-      "edge": "quorum:met",
+      "edge": "release.3:release.4",
       "engine_rule": "coordination.round_failed",
       "gate": "stopped",
       "gate_label": "Ne, cyklus skončil bez předání",
@@ -539,15 +595,41 @@
       "kind": "outcome",
       "kind_label": "výsledek",
       "label": "Kolo bez shody",
-      "n": 18,
-      "node": "release",
+      "n": 17,
+      "node": "release.4",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Kontrola",
       "offset": "+12d",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
         "title": "Shoda serverů na stejném stavu"
       },
+      "said": "Kolo bez shody",
+      "then": "Servery se neshodly: pauza",
+      "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+    },
+    {
+      "at": "2027-01-16T09:00:00Z",
+      "cycle": 0,
+      "detail": "no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)",
+      "edge": "release.4:release.5",
+      "engine_rule": "coordination.pause",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Jen ty, novou autorizovanou revizí plánu",
+      "kind": "status",
+      "kind_label": "stav",
+      "label": "Servery se neshodly: pauza",
+      "n": 18,
+      "node": "release.5",
+      "node_kind": "action",
+      "node_name": "Pauza",
+      "offset": "+12d",
+      "rule": {
+        "path": "pravidla/shoda-uzlu/",
+        "title": "Shoda serverů na stejném stavu"
+      },
+      "said": "Servery se neshodly: pauza",
       "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     }

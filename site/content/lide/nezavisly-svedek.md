@@ -10,7 +10,9 @@ alt_lang = "en"
 catalog_key = "people"
 consequences = ["Shoda přátel, ve které je aspoň jeden nezávislý svědek, se hůř zpochybňuje.", "Když svědek podepíše „zastihl jsem“, cyklus se uzavře stejně jako u kteréhokoli přítele.", "Svědek nedostane žádný obsah: nevidí dopisy, archivy ani to, komu jsou určené."]
 example = "Marek chce, aby jeho rukopis dostal nakladatel, když se sám neozve a přátelé ho nezastihnou. Svědectví budou podepisovat sestra Lucie a soused Adam a ani jeden z nich není příjemcem. Nakladatel ve shodě přátel nefiguruje, takže nikdo nemůže tvrdit, že si výsledek odhlasoval sám."
-graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
+graph_alt = "Co tomu předchází a co následuje: Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+graph_src = "gen/graph/guide-people-independent-witness.cs.json"
+graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "independent-witness"
 kind = "entry"
 kind_path = "lide/"
@@ -30,7 +32,7 @@ trace = []
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/family-legacy.cs.json"
+graph = "gen/graph/run-family-archive-handover.cs.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.cs.json"
@@ -41,7 +43,7 @@ title = "Archiv převezme určený příjemce"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "Předání proběhlo (jen v simulaci)"
@@ -50,10 +52,11 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -67,14 +70,24 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Požádáni registrovaní přátelé"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "Okno přátel skončilo"
@@ -117,7 +130,7 @@ title = "Předání digitálního archivu určenému příjemci"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-forged-and-replayed.cs.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -129,7 +142,7 @@ title = "Někdo podvrhne tvou odpověď"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -140,8 +153,9 @@ label = "Shoda přátel nesplněna"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+24d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -152,6 +166,11 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.cases.hits]]
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 14
+offset = "+21d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 16
 offset = "+21d"
 
 [[extra.cases.hits]]
@@ -180,7 +199,7 @@ title = "Podvržená a znovu použitá odpověď"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -192,19 +211,20 @@ title = "Přítel tě zastihne"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -214,12 +234,17 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Požádáni registrovaní přátelé"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 offset = "+8d"
 

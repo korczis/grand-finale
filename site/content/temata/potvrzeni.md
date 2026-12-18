@@ -8,8 +8,8 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 70
-graphs = ["gen/graph/journalist.cs.json"]
+count = 56
+graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
 lang = "cs"
@@ -22,7 +22,7 @@ title_tag = "Vědomé potvrzení · Grand Finale"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-forged-and-replayed.cs.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -34,7 +34,7 @@ title = "Někdo podvrhne tvou odpověď"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -45,8 +45,9 @@ label = "Shoda přátel nesplněna"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+24d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -80,7 +81,7 @@ title = "Podvržená a znovu použitá odpověď"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-automated-activity.cs.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -92,7 +93,7 @@ title = "Běží jen automat"
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -103,8 +104,9 @@ label = "Shoda přátel nesplněna"
 n = 13
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+10d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -138,7 +140,7 @@ title = "Aktivita není potvrzení"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-timely-confirmation.cs.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -150,7 +152,7 @@ title = "Ozveš se včas"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -159,10 +161,11 @@ kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Čas na odpověď"
+node_name = "Přijato"
 offset = "+15d"
+said = "Vědomé potvrzení přijato"
 then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -245,11 +248,6 @@ path = "scenare/po-jizde-se-neozval/"
 title = "Po jízdě na motorce se neozval"
 
 [[extra.groups.items]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
-path = "scenare/pozdni-odpoved/"
-title = "Pozdní odpověď cyklus zastaví"
-
-[[extra.groups.items]]
 description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
 path = "scenare/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
@@ -262,16 +260,6 @@ title = "Běžné potvrzení: odpovíš a nic se neděje"
 [[extra.groups]]
 at = "simulace/"
 title = "Simulace"
-
-[[extra.groups.items]]
-description = "Po jízdě na motorce se neozval: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/po-jizde-se-neozval/"
-title = "Simulace: Po jízdě na motorce se neozval"
-
-[[extra.groups.items]]
-description = "Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/pozdni-odpoved/"
-title = "Simulace: Pozdní odpověď cyklus zastaví"
 
 [[extra.groups.items]]
 description = "Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
@@ -378,34 +366,14 @@ at = "konektory/"
 title = "Konektory"
 
 [[extra.groups.items]]
-description = "Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou potřebu různými cestami. Přehled pro konektory detekce."
-path = "konektory/detekce/skupina/"
-title = "Skupina · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Cesty, kterými se k tobě dostane výzva a od tebe odpověď: e-mail, SMS, telefon, chat. Samy nic nedokazují, jen doručují. Konektory detekce s touto hodnotou: 6."
-path = "konektory/detekce/skupina/komunikacni-kanaly/"
-title = "Skupina: Komunikační kanály · Konektory detekce"
-
-[[extra.groups.items]]
 description = "Odpověď podepsaná klíčem, který máš jen ty. Dokládá, že odpovídáš opravdu ty, a to právě na tuto výzvu. Konektory detekce s touto hodnotou: 5."
 path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 title = "Skupina: Kryptografické potvrzení · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Co hlídá okna, kanály a servery, a co z toho nesmí vyvodit. Bez pozorování je ticho jen neznámý stav. Konektory detekce s touto hodnotou: 5."
-path = "konektory/detekce/skupina/technicke-pozorovani/"
-title = "Skupina: Technické pozorování · Konektory detekce"
-
-[[extra.groups.items]]
 description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory detekce."
 path = "konektory/detekce/co-dela/"
 title = "Co dělá · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší. Konektory detekce s touto hodnotou: 7."
-path = "konektory/detekce/co-dela/prenos/"
-title = "Co dělá: přenos · Konektory detekce"
 
 [[extra.groups.items]]
 description = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu. Konektory detekce s touto hodnotou: 5."
@@ -423,29 +391,9 @@ path = "konektory/detekce/co-dela/pozorovani/"
 title = "Co dělá: pozorování · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy se neuvádí výš. Přehled pro konektory detekce."
-path = "konektory/detekce/stav/"
-title = "Stav · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí. Konektory detekce s touto hodnotou: 10."
-path = "konektory/detekce/stav/navrzeno/"
-title = "Stav: navrženo · Konektory detekce"
-
-[[extra.groups.items]]
 description = "Rozhraní je popsané a zaregistrované: jádro ví, co by konektor potřeboval, ale odmítne ho spustit. Nic neběží. Konektory detekce s touto hodnotou: 1."
 path = "konektory/detekce/stav/popsano/"
 title = "Stav: popsáno · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší citlivost, tím přísnější podmínky. Přehled pro konektory detekce."
-path = "konektory/detekce/citlivost/"
-title = "Citlivost · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Kdyby se signál dostal do cizích rukou, škoda by byla malá: neprozradí obsah ani žádné tvé tajemství. Konektory detekce s touto hodnotou: 9."
-path = "konektory/detekce/citlivost/nizka-citlivost/"
-title = "Citlivost: nízká citlivost · Konektory detekce"
 
 [[extra.groups.items]]
 description = "Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který chráníš. Konektory detekce s touto hodnotou: 6."
@@ -456,11 +404,6 @@ title = "Citlivost: střední citlivost · Konektory detekce"
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 path = "konektory/detekce/potvrzeni-e-mailem/"
 title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
-
-[[extra.groups.items]]
-description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
-path = "konektory/detekce/potvrzeni-sms/"
-title = "Potvrzení přes SMS: odpověz kódem z výzvy"
 
 [[extra.groups.items]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -493,11 +436,6 @@ path = "konektory/detekce/pristupovy-klic/"
 title = "Potvrzení přístupovým klíčem bez hesla"
 
 [[extra.groups.items]]
-description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
-path = "konektory/detekce/vyzva-podepsana-pgp/"
-title = "Potvrzení výzvy podpisem PGP klíčem"
-
-[[extra.groups.items]]
 description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
 path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
 title = "Potvrzení zprávou podepsanou klíčem peněženky"
@@ -516,11 +454,6 @@ title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 path = "konektory/detekce/pravidelny-heartbeat/"
 title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
-
-[[extra.groups.items]]
-description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
-path = "konektory/detekce/pozorovatel-okna/"
-title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
 
 [[extra.groups]]
 at = "o-projektu/"

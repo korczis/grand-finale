@@ -72,9 +72,9 @@ label = "Technical observation"
 path = "en/connectors/detection/group/observation/"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.tags]]
 id = "silence"

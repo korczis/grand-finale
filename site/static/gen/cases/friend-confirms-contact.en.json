@@ -4,25 +4,26 @@
     "at": "2027-01-12T09:00:00Z",
     "cycle": 0,
     "detail": "friend.ana attests deliberate contact with the principal",
-    "edge": "policy:escalate",
+    "edge": "step-7:friends.2",
     "engine_rule": "attestation.contact",
     "gate": "stopped",
     "gate_label": "No, the cycle ended without it",
     "intervene": "Nobody: the cycle is closed; the next comes on schedule",
     "kind": "accepted",
     "kind_label": "accepted",
-    "label": "A friend attests: contact",
+    "label": "A friend attests: contact (Ana)",
     "n": 7,
-    "node": "friends",
+    "node": "step-7",
     "node_kind": "attestation",
-    "node_name": "Friends are asked",
+    "node_name": "Accepted",
     "offset": "+8d",
+    "said": "A friend attests: contact",
     "then": "A friend confirmed contact; the cycle closes",
     "waiting": "Waiting for the next cycle or evidence"
   },
   "end": "confirmed",
   "end_label": "The cycle closes calmly",
-  "graph": "gen/graph/journalist.en.json",
+  "graph": "gen/graph/run-friend-confirms-contact.en.json",
   "id": "friend-confirms-contact",
   "moments": [
     {
@@ -53,37 +54,73 @@
       "waited": "1d"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "elapsed"
-          },
-          {
-            "node": "policy",
-            "outcome": "escalate"
-          },
-          {
-            "node": "friends",
-            "outcome": "contact"
-          },
-          {
-            "node": "confirmed",
-            "outcome": "closed"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:elapsed",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "friends:contact"
+    ],
+    "graph": "gen/graph/journalist.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "A rule decides",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "End of the cycle"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "policy",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "confirmed"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "policy",
+              "outcome": "escalate"
+            },
+            {
+              "node": "friends",
+              "outcome": "contact"
+            },
+            {
+              "node": "confirmed",
+              "outcome": "closed"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -102,10 +139,11 @@
       "kind_label": "cycle",
       "label": "A new cycle opens",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "The schedule",
+      "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -113,7 +151,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -126,6 +164,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -133,7 +172,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.elapsed_healthy",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -150,21 +189,22 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "said": "Verified silence: channels healthy all window",
+      "then": "The policy chose the next step",
       "waiting": "A friend attests: contact (+8d)"
     },
     {
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "policy chose route 'escalate' (missed cycles 0, activity 0)",
-      "edge": "window:elapsed",
+      "edge": "window:policy",
       "engine_rule": "rhai.policy.escalate.route",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy chose the next step",
       "n": 4,
       "node": "policy",
       "node_kind": "branch",
@@ -174,21 +214,22 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "said": "The policy chose the next step",
+      "then": "The policy set how long to wait for friends",
       "waiting": "A friend attests: contact (+8d)"
     },
     {
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "grace period 3d (bounds 1d..7d)",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "rhai.policy.escalate.grace_hours",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how long to wait for friends",
       "n": 5,
       "node": "friends",
       "node_kind": "attestation",
@@ -198,6 +239,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how long to wait for friends",
       "then": "Registered friends asked",
       "waiting": "A friend attests: contact (+8d)"
     },
@@ -205,7 +247,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "registered friends asked to attest until 2027-01-14T09:00:00Z",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "attestation.escalated",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -218,26 +260,28 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+7d",
-      "then": "A friend attests: contact",
+      "said": "Registered friends asked",
+      "then": "A friend attests: contact (Ana)",
       "waiting": "A friend attests: contact (+8d)"
     },
     {
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "friend.ana attests deliberate contact with the principal",
-      "edge": "policy:escalate",
+      "edge": "step-7:friends.2",
       "engine_rule": "attestation.contact",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
       "intervene": "Nobody: the cycle is closed; the next comes on schedule",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A friend attests: contact",
+      "label": "A friend attests: contact (Ana)",
       "n": 7,
-      "node": "friends",
+      "node": "step-7",
       "node_kind": "attestation",
-      "node_name": "Friends are asked",
+      "node_name": "Accepted",
       "offset": "+8d",
+      "said": "A friend attests: contact",
       "then": "A friend confirmed contact; the cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -245,7 +289,7 @@
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "1 friend contact attestation(s) close the cycle",
-      "edge": "policy:escalate",
+      "edge": "friends:friends.2",
       "engine_rule": "attestation.contact_confirmed",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -254,14 +298,15 @@
       "kind_label": "outcome",
       "label": "A friend confirmed contact; the cycle closes",
       "n": 8,
-      "node": "friends",
+      "node": "friends.2",
       "node_kind": "attestation",
-      "node_name": "Friends are asked",
+      "node_name": "The friends' replies",
       "offset": "+8d",
       "rule": {
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "A friend confirmed contact; the cycle closes",
       "then": "The cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -269,7 +314,7 @@
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "cycle 0 closed as confirmed",
-      "edge": "friends:contact",
+      "edge": "friends.2:confirmed",
       "engine_rule": "cycle.confirmed",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -282,6 +327,7 @@
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+8d",
+      "said": "The cycle closes",
       "then": "Waiting for the next cycle or evidence",
       "waiting": "Waiting for the next cycle or evidence"
     }

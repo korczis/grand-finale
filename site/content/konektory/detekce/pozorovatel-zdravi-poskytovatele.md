@@ -8,9 +8,10 @@ title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/provider-health-observer/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=provider-health-observer,monitoring-window-observer,distributed-node-observation,event-webhook"
 family = "detection"
-graph = "gen/connector-provider-health-observer-cs.svg"
 graph_alt = "Cesta signálu: Poskytovatel služby → Zkušební zpráva → Ověření podpisu pozorovatele → Kontrola pokrytí okna → Pravidlo plánu"
+graph_src = "gen/graph/connector-provider-health-observer.cs.json"
 group = "observation"
 group_label = "Technické pozorování"
 id = "provider-health-observer"
@@ -109,7 +110,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -129,7 +130,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -409,9 +410,13 @@ path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "rehearsal"
-path = "temata/zkouska-nanecisto/"
-title = "Zkouška nanečisto"
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[extra.task]
+path = "konektory/detekce/#sledovat-systemy-a-dostupnost"
+title = "Sledovat systémy a dostupnost"
 
 [extra.text]
 configure = ["Pro každý kanál výzvy vyber, jak se ověří jeho zdraví.", "Zaregistruj pozorovatele a jeho klíč.", "Nastav, jak často zkoušky běží.", "Vyzkoušej v simulaci výpadek kanálu a návrat po něm."]
@@ -457,4 +462,32 @@ id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "recovery-after-outage"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+path = "scenare/obnova-po-ztrate-spojeni/"
+sim = "simulace/obnova-po-ztrate-spojeni/"
+step = "simulace/obnova-po-ztrate-spojeni/?step=3#s3"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+watch = "Ověřené mlčení: kanály zdravé po celé okno"
 +++

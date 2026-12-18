@@ -8,9 +8,10 @@ title = "Recovery codes and backup keys for the people close to you"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/kody-pro-obnovu/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=recovery-codes,password-manager-emergency-access,credential-handover,recovery-package"
 family = "release"
-graph = "gen/connector-recovery-codes-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Encrypted codes delivery → Outcome record"
+graph_src = "gen/graph/connector-recovery-codes.en.json"
 group = "secrets"
 group_label = "Keys and credentials"
 id = "recovery-codes"
@@ -270,19 +271,18 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+[extra.task]
+path = "en/connectors/release/#hand-over-access-or-recovery"
+title = "Hand over access or recovery"
 
 [extra.text]
 configure = ["Check whether the service has a legacy or recovery contact; if it does, set it up there.", "For other accounts, generate fresh codes and encrypt them on your own device for the recipient.", "Store only the encrypted bundle in the plan, and note when to renew the codes.", "In the simulation, see a friend's attestation close the cycle with nothing handed over."]
@@ -336,4 +336,46 @@ id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "friend-confirmation"
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+step = "en/simulate/friend-confirmation/?step=8#s8"
+title = "A friend's confirmation closes the cycle"
+watch = "A friend confirms, under their own identity, that they reached you, and the cycle ends."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "confidential-bundle"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
 +++

@@ -8,8 +8,8 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 40
-graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json", "gen/graph/maintainer-founder.en.json"]
+count = 41
+graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "Safe handover · Grand Finale"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -33,7 +33,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -42,10 +42,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -84,7 +85,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-partition-recovery.en.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.en.json"
@@ -95,7 +96,7 @@ title = "The network splits and heals"
 at = "2027-01-16T10:00:00Z"
 cycle = 0
 detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.4:release.5"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -104,10 +105,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 20
-node = "release"
+node = "release.5"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+12d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -146,7 +148,7 @@ title = "Recovery after a lost connection"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/maintainer-founder.en.json"
+graph = "gen/graph/run-maintainer-handover.en.json"
 id = "maintainer-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/maintainer-handover.en.json"
@@ -157,7 +159,7 @@ title = "The named successor takes over the project"
 at = "2027-01-17T10:00:00Z"
 cycle = 0
 detail = "fx-8239ec2b24018fdb: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -166,10 +168,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+13d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -270,15 +273,6 @@ path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.groups]]
-at = "en/simulate/"
-title = "Simulation"
-
-[[extra.groups.items]]
-description = "Recovery after a lost connection: 20 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/recovery-after-lost-connection/"
-title = "Simulation: Recovery after a lost connection"
-
-[[extra.groups]]
 at = "en/features/"
 title = "Features"
 
@@ -359,6 +353,26 @@ path = "en/connectors/detection/death-record-evidence/"
 title = "Death record evidence: a careful condition for final effects"
 
 [[extra.groups.items]]
+description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.groups.items]]
+description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
+[[extra.groups.items]]
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.groups.items]]
+description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
+[[extra.groups.items]]
 description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 path = "en/connectors/release/encrypted-archive/"
 title = "An encrypted evidence archive for an editor or a lawyer"
@@ -382,20 +396,6 @@ title = "Releasing a prepared statement or document to the public"
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
 path = "en/connectors/release/cryptographic-key-handover/"
 title = "Handing over PGP and cryptographic keys to a successor"
-
-[[extra.groups]]
-at = "en/about/"
-title = "About"
-
-[[extra.groups.items]]
-description = "What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a detailed paper."
-path = "en/about/"
-title = "About"
-
-[[extra.groups.items]]
-description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
-path = "en/about/paper/"
-title = "Silence Is Not Evidence: The Design of Grand Finale"
 
 [[extra.groups]]
 at = "en/people/"

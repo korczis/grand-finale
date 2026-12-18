@@ -32,10 +32,10 @@ config = """
 """
 config_pointer = "/nodes/3"
 graph = "gen/plan-policy.svg"
-graph_alt = "Graph of the reference plan: Escalation and grace periods"
-graph_focus = "policy"
-graph_src = "gen/graph/journalist.en.json"
-graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
+graph_alt = "How it works: Escalation and grace periods"
+graph_focus = "quiet"
+graph_src = "gen/graph/feature-escalation-grace.en.json"
+graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "escalation-grace"
 kind = "feature"
 lang = "en"
@@ -97,7 +97,7 @@ title = "Travelling solo: a stand-down sent ahead is not enough"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -108,7 +108,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -117,10 +117,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -129,9 +130,19 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -159,7 +170,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -171,25 +182,31 @@ title = "A friend reaches you"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
 offset = "+7d"
 
 [extra.cases.story]
@@ -208,7 +225,7 @@ title = "A friend's confirmation closes the cycle"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -220,19 +237,20 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -241,12 +259,22 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "The principal stands down: nothing happens"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
+
+[[extra.cases.hits]]
+label = "You stand down: nothing happens"
 n = 16
 offset = "+10d12h"
 
@@ -315,7 +343,7 @@ path = "en/feedback/hold-started/"
 title = "Hold started: the last moment to stop everything"
 
 [[extra.presence]]
-count = 4
+count = 9
 href = "en/features/escalation-and-grace/#moments"
 surface = "moments"
 
@@ -386,6 +414,10 @@ id = "stopping"
 path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
 
+[extra.task]
+path = "en/features/#decide-when-to-act"
+title = "Decide when to act"
+
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
@@ -440,5 +472,75 @@ id = "planned-absence"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "late-reply"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+step = "en/simulate/late-reply/?step=8#s8"
+title = "A late reply stops the cycle"
+watch = "A late but valid answer stops the escalation already under way."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "trusted-person-reaches"
+label = "A friend confirmed contact; the cycle closes"
+n = 6
+offset = "+8d"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+step = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+title = "Someone you trust gets in touch"
+watch = "Your sister gets through to you and confirms it under her own identity. The cycle ends and the plan hands nothing over."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "archive-handover"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=4#s4"
+title = "Passing a digital archive to a designated recipient"
+watch = "The policy chose the next step"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "friend-confirmation"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+step = "en/simulate/friend-confirmation/?step=4#s4"
+title = "A friend's confirmation closes the cycle"
+watch = "The policy chose the next step"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "planned-absence"
+label = "You stand down: nothing happens"
+n = 21
+offset = "+24d12h"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+step = "en/simulate/planned-absence/?step=21#s21"
+title = "A planned absence: a stand-down ahead is not enough"
+watch = "The same stand-down, sent again during the hold, stops the plan and nothing is handed over."
 +++
 When you go quiet, the [plan](/grand-finale/en/glossary/#plan) first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a [hold](/grand-finale/en/glossary/#hold) runs, and your signed stop during it wins over everything else.

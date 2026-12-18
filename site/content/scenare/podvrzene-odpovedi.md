@@ -68,6 +68,8 @@ path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 family = "detection"
 group = "channels"
@@ -84,6 +86,8 @@ title = "Potvrzení e-mailem"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
 family = "detection"
 group = "channels"
@@ -100,38 +104,8 @@ title = "Potvrzení přes SMS"
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
-description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "telegram-bot"
-path = "konektory/detekce/telegram-bot/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Telegram bot"
-use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
-
-[[extra.connectors_detection]]
-description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "matrix-check-in"
-path = "konektory/detekce/potvrzeni-pres-matrix/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Potvrzení přes Matrix"
-use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
 family = "detection"
 group = "crypto"
@@ -148,6 +122,44 @@ title = "Podepsaný Git commit"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "telegram-bot"
+path = "konektory/detekce/telegram-bot/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Telegram bot"
+use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "matrix-check-in"
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Potvrzení přes Matrix"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
 family = "detection"
 group = "crypto"
@@ -164,6 +176,8 @@ title = "Přístupový klíč (passkey)"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
 family = "detection"
 group = "crypto"
@@ -180,6 +194,8 @@ title = "Výzva podepsaná PGP"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
 family = "detection"
 group = "crypto"
@@ -196,6 +212,8 @@ title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
 family = "detection"
 group = "crypto"
@@ -212,6 +230,8 @@ title = "Podepsaný webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
 family = "release"
 group = "secrets"
@@ -299,58 +319,551 @@ id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
-nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
-offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+[[extra.moments]]
+at = "2027-01-04T09:00:00Z"
+date = "4. 1. 2027, 9:00"
+first = 1
+gap = ""
+intervene = "Ty (kódem nebo podpisem)"
+last = 2
+name = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+refused = false
+waited = ""
 
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
 node = "schedule"
-outcome = "due"
+node_kind = "schedule"
+offset = "+0m"
+said = "Začíná nový cyklus"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Vědomé potvrzení přijato (+1d)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
 node = "challenge"
-outcome = "issued"
+node_kind = "challenge"
+offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
+then = "Vědomé potvrzení přijato"
+waiting = "Vědomé potvrzení přijato (+1d)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments]]
+at = "2027-01-05T09:00:00Z"
+date = "5. 1. 2027, 9:00"
+first = 3
+gap = "1 den bez události"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+last = 5
+name = "Cyklus uzavřen"
+offset = "+1d"
+refused = false
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-01-05T09:00:00Z"
+cycle = 0
+detail = "deliberate response on ch.git answers this cycle's challenge"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Vědomé potvrzení přijato"
+n = 3
 node = "window"
-outcome = "confirmed"
+node_kind = "window"
+offset = "+1d"
+said = "Vědomé potvrzení přijato"
+then = "Okno skončilo potvrzením"
+waiting = "Začíná nový cyklus (+14d)"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.moments.steps]]
+at = "2027-01-05T09:00:00Z"
+cycle = 0
+detail = "1 valid confirmation(s), 1 required"
+engine_rule = "window.confirmed"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Okno skončilo potvrzením"
+n = 4
+node = "window"
+node_kind = "window"
+offset = "+1d"
+said = "Okno skončilo potvrzením"
+then = "Cyklus uzavřen"
+waiting = "Začíná nový cyklus (+14d)"
+
+[extra.moments.steps.rule]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.moments.steps]]
+at = "2027-01-05T09:00:00Z"
+cycle = 0
+detail = "cycle 0 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Cyklus uzavřen"
+n = 5
 node = "confirmed"
-outcome = "closed"
+node_kind = "complete"
+offset = "+1d"
+said = "Cyklus uzavřen"
+then = "Začíná nový cyklus"
+waiting = "Začíná nový cyklus (+14d)"
 
-[[extra.player.path.cycles]]
+[[extra.moments]]
+at = "2027-01-18T09:00:00Z"
+date = "18. 1. 2027, 9:00"
+first = 6
+gap = "13 dní bez události"
+intervene = "Ty (kódem nebo podpisem)"
+last = 7
+name = "Výzva odeslána (simulovaně)"
+offset = "+14d"
+refused = false
+waited = "13d"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "cycle 1 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 6
 node = "schedule"
-outcome = "due"
+node_kind = "schedule"
+offset = "+14d"
+said = "Začíná nový cyklus"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Duplicitní záznam započten jednou (+15d)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 7
 node = "challenge"
-outcome = "issued"
+node_kind = "challenge"
+offset = "+14d"
+said = "Výzva odeslána (simulovaně)"
+then = "Duplicitní záznam započten jednou"
+waiting = "Duplicitní záznam započten jednou (+15d)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments]]
+at = "2027-01-19T09:00:00Z"
+date = "19. 1. 2027, 9:00"
+first = 8
+gap = "1 den bez události"
+intervene = ""
+last = 8
+name = "Duplicitní záznam započten jednou"
+offset = "+15d"
+refused = false
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 0
+detail = "identical to an earlier entry (response): counted once"
+engine_rule = "evidence.duplicate"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "ignored"
+kind_label = "ignorováno"
+label = "Duplicitní záznam započten jednou"
+n = 8
+node = ""
+node_kind = "schedule"
+offset = "+15d"
+said = "Duplicitní záznam započten jednou"
+then = "Důkaz odmítnut"
+waiting = "Důkaz odmítnut (+15d1h)"
+
+[extra.moments.steps.rule]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.moments]]
+at = "2027-01-19T10:00:00Z"
+date = "19. 1. 2027, 10:00"
+first = 9
+gap = "1 hodina bez události"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+last = 9
+name = "Důkaz odmítnut"
+offset = "+15d1h"
+refused = true
+waited = "1h"
+
+[[extra.moments.steps]]
+at = "2027-01-19T10:00:00Z"
+cycle = 1
+detail = "response on ch.git rejected: signature_mismatch"
+engine_rule = "evidence.rejected.signature_mismatch"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+kind = "rejected"
+kind_label = "odmítnuto"
+label = "Důkaz odmítnut"
+n = 9
 node = "window"
-outcome = "elapsed"
+node_kind = "window"
+offset = "+15d1h"
+said = "Důkaz odmítnut"
+then = "Důkaz odmítnut"
+waiting = "Důkaz odmítnut (+16d)"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.moments]]
+at = "2027-01-20T09:00:00Z"
+date = "20. 1. 2027, 9:00"
+first = 10
+gap = "23 hodin bez události"
+intervene = ""
+last = 10
+name = "Důkaz odmítnut"
+offset = "+16d"
+refused = true
+waited = "23h"
+
+[[extra.moments.steps]]
+at = "2027-01-20T09:00:00Z"
+cycle = 1
+detail = "response on ch.sms rejected: bad_code"
+engine_rule = "evidence.rejected.bad_code"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+kind = "rejected"
+kind_label = "odmítnuto"
+label = "Důkaz odmítnut"
+n = 10
+node = "window"
+node_kind = "window"
+offset = "+16d"
+said = "Důkaz odmítnut"
+then = "Důkaz odmítnut"
+waiting = "Důkaz odmítnut (+17d)"
+
+[extra.moments.steps.rule]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.moments]]
+at = "2027-01-21T09:00:00Z"
+date = "21. 1. 2027, 9:00"
+first = 11
+gap = "1 den bez události"
+intervene = ""
+last = 11
+name = "Důkaz odmítnut"
+offset = "+17d"
+refused = true
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-01-21T09:00:00Z"
+cycle = 1
+detail = "response on ch.email rejected: wrong_nonce"
+engine_rule = "evidence.rejected.wrong_nonce"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+kind = "rejected"
+kind_label = "odmítnuto"
+label = "Důkaz odmítnut"
+n = 11
+node = "window"
+node_kind = "window"
+offset = "+17d"
+said = "Důkaz odmítnut"
+then = "Důkaz odmítnut"
+waiting = "Důkaz odmítnut (+18d)"
+
+[extra.moments.steps.rule]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.moments]]
+at = "2027-01-22T09:00:00Z"
+date = "22. 1. 2027, 9:00"
+first = 12
+gap = "1 den bez události"
+intervene = ""
+last = 12
+name = "Důkaz odmítnut"
+offset = "+18d"
+refused = true
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-01-22T09:00:00Z"
+cycle = 1
+detail = "response on ch.git rejected: wrong_cycle"
+engine_rule = "evidence.rejected.wrong_cycle"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+kind = "rejected"
+kind_label = "odmítnuto"
+label = "Důkaz odmítnut"
+n = 12
+node = "window"
+node_kind = "window"
+offset = "+18d"
+said = "Důkaz odmítnut"
+then = "Důkaz odmítnut"
+waiting = "Důkaz odmítnut (+19d)"
+
+[extra.moments.steps.rule]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.moments]]
+at = "2027-01-23T09:00:00Z"
+date = "23. 1. 2027, 9:00"
+first = 13
+gap = "1 den bez události"
+intervene = ""
+last = 13
+name = "Důkaz odmítnut"
+offset = "+19d"
+refused = true
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-01-23T09:00:00Z"
+cycle = 1
+detail = "response on ch.git rejected: signature_mismatch"
+engine_rule = "evidence.rejected.signature_mismatch"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+kind = "rejected"
+kind_label = "odmítnuto"
+label = "Důkaz odmítnut"
+n = 13
+node = "window"
+node_kind = "window"
+offset = "+19d"
+said = "Důkaz odmítnut"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
+
+[extra.moments.steps.rule]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.moments]]
+at = "2027-01-25T09:00:00Z"
+date = "25. 1. 2027, 9:00"
+first = 14
+gap = "2 dny bez události"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+last = 17
+name = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+21d"
+refused = false
+waited = "2d"
+
+[[extra.moments.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
+engine_rule = "window.elapsed_healthy"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 14
+node = "window"
+node_kind = "window"
+offset = "+21d"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
+then = "Pravidlo vybralo další krok"
+waiting = "Okno přátel skončilo (+24d)"
+
+[extra.moments.steps.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.moments.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
+engine_rule = "rhai.policy.escalate.route"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo vybralo další krok"
+n = 15
 node = "policy"
-outcome = "escalate"
+node_kind = "branch"
+offset = "+21d"
+said = "Pravidlo vybralo další krok"
+then = "Pravidlo určilo, jak dlouho čekat na přátele"
+waiting = "Okno přátel skončilo (+24d)"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.moments.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "grace period 3d (bounds 1d..7d)"
+engine_rule = "rhai.policy.escalate.grace_hours"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 16
 node = "friends"
-outcome = "collected"
+node_kind = "attestation"
+offset = "+21d"
+said = "Pravidlo určilo, jak dlouho čekat na přátele"
+then = "Požádáni registrovaní přátelé"
+waiting = "Okno přátel skončilo (+24d)"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.moments.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "registered friends asked to attest until 2027-01-28T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "request"
+kind_label = "požadavek"
+label = "Požádáni registrovaní přátelé"
+n = 17
+node = "friends"
+node_kind = "attestation"
+offset = "+21d"
+said = "Požádáni registrovaní přátelé"
+then = "Okno přátel skončilo"
+waiting = "Okno přátel skončilo (+24d)"
+
+[[extra.moments]]
+at = "2027-01-28T09:00:00Z"
+date = "28. 1. 2027, 9:00"
+first = 18
+gap = "3 dny bez události"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+last = 21
+name = "Shoda přátel nesplněna"
+offset = "+24d"
+refused = false
+waited = "3d"
+
+[[extra.moments.steps]]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Okno přátel skončilo"
+n = 18
+node = "friends"
+node_kind = "attestation"
+offset = "+24d"
+said = "Okno přátel skončilo"
+then = "Pravidlo určilo, kolik přátel se musí shodnout"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.moments.steps]]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "threshold 2 of 3"
+engine_rule = "rhai.policy.escalate.threshold"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 19
 node = "quorum"
-outcome = "unmet"
+node_kind = "quorum"
+offset = "+24d"
+said = "Pravidlo určilo, kolik přátel se musí shodnout"
+then = "Shoda přátel nesplněna"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.moments.steps]]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+engine_rule = "quorum.unmet"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel nesplněna"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+offset = "+24d"
+said = "Shoda přátel nesplněna"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.moments.steps.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.moments.steps]]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "status"
+kind_label = "stav"
+label = "Plán pozastaven"
+n = 21
 node = "review"
-outcome = "paused"
+node_kind = "pause"
+offset = "+24d"
+said = "Plán pozastaven"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.player]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "step-9:window.2", "step-10:window.2", "step-11:window.2", "step-12:window.2", "step-13:window.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "step-9", "step-10", "step-11", "step-12", "step-13", "window.2", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
 
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
@@ -493,7 +1006,7 @@ scenario = "forged-and-replayed"
 [extra.sim]
 cycles = 2
 data = "sim/forged-and-replayed.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-forged-and-replayed.cs.json"
 now = "2027-01-30T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -549,6 +1062,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+1d)"
 
@@ -565,6 +1079,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
 then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+1d)"
 
@@ -581,6 +1096,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1d"
+said = "Vědomé potvrzení přijato"
 then = "Okno skončilo potvrzením"
 waiting = "Začíná nový cyklus (+14d)"
 
@@ -601,6 +1117,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+said = "Okno skončilo potvrzením"
 then = "Cyklus uzavřen"
 waiting = "Začíná nový cyklus (+14d)"
 
@@ -621,6 +1138,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+1d"
+said = "Cyklus uzavřen"
 then = "Začíná nový cyklus"
 waiting = "Začíná nový cyklus (+14d)"
 
@@ -637,6 +1155,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Duplicitní záznam započten jednou (+15d)"
 
@@ -653,6 +1172,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+said = "Výzva odeslána (simulovaně)"
 then = "Duplicitní záznam započten jednou"
 waiting = "Duplicitní záznam započten jednou (+15d)"
 
@@ -669,6 +1189,7 @@ n = 8
 node = ""
 node_kind = "schedule"
 offset = "+15d"
+said = "Duplicitní záznam započten jednou"
 then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+15d1h)"
 
@@ -689,6 +1210,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d1h"
+said = "Důkaz odmítnut"
 then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+16d)"
 
@@ -709,6 +1231,7 @@ n = 10
 node = "window"
 node_kind = "window"
 offset = "+16d"
+said = "Důkaz odmítnut"
 then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+17d)"
 
@@ -729,6 +1252,7 @@ n = 11
 node = "window"
 node_kind = "window"
 offset = "+17d"
+said = "Důkaz odmítnut"
 then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+18d)"
 
@@ -749,6 +1273,7 @@ n = 12
 node = "window"
 node_kind = "window"
 offset = "+18d"
+said = "Důkaz odmítnut"
 then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+19d)"
 
@@ -769,6 +1294,7 @@ n = 13
 node = "window"
 node_kind = "window"
 offset = "+19d"
+said = "Důkaz odmítnut"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
 
@@ -789,7 +1315,8 @@ n = 14
 node = "window"
 node_kind = "window"
 offset = "+21d"
-then = "Pravidlo navrhuje, hostitel ověřil meze"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
+then = "Pravidlo vybralo další krok"
 waiting = "Okno přátel skončilo (+24d)"
 
 [extra.steps.rule]
@@ -804,12 +1331,13 @@ engine_rule = "rhai.policy.escalate.route"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 15
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
-then = "Pravidlo navrhuje, hostitel ověřil meze"
+said = "Pravidlo vybralo další krok"
+then = "Pravidlo určilo, jak dlouho čekat na přátele"
 waiting = "Okno přátel skončilo (+24d)"
 
 [extra.steps.rule]
@@ -824,11 +1352,12 @@ engine_rule = "rhai.policy.escalate.grace_hours"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 16
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+said = "Pravidlo určilo, jak dlouho čekat na přátele"
 then = "Požádáni registrovaní přátelé"
 waiting = "Okno přátel skončilo (+24d)"
 
@@ -849,6 +1378,7 @@ n = 17
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+said = "Požádáni registrovaní přátelé"
 then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+24d)"
 
@@ -865,7 +1395,8 @@ n = 18
 node = "friends"
 node_kind = "attestation"
 offset = "+24d"
-then = "Pravidlo navrhuje, hostitel ověřil meze"
+said = "Okno přátel skončilo"
+then = "Pravidlo určilo, kolik přátel se musí shodnout"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [[extra.steps]]
@@ -876,11 +1407,12 @@ engine_rule = "rhai.policy.escalate.threshold"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "policy"
 kind_label = "politika"
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 19
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+said = "Pravidlo určilo, kolik přátel se musí shodnout"
 then = "Shoda přátel nesplněna"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -901,6 +1433,7 @@ n = 20
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -921,6 +1454,7 @@ n = 21
 node = "review"
 node_kind = "pause"
 offset = "+24d"
+said = "Plán pozastaven"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 

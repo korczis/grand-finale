@@ -4,7 +4,7 @@
     "at": "2027-01-17T10:00:00Z",
     "cycle": 0,
     "detail": "fx-8239ec2b24018fdb: simulated effect (inert)",
-    "edge": "quorum:met",
+    "edge": "release.2:release.3",
     "engine_rule": "effect.simulated_release",
     "gate": "released",
     "gate_label": "It went out (in the simulation only)",
@@ -13,20 +13,21 @@
     "kind_label": "effect intent",
     "label": "Simulated effect (nothing is sent)",
     "n": 16,
-    "node": "release",
+    "node": "release.3",
     "node_kind": "action",
-    "node_name": "A pre-approved effect",
+    "node_name": "Effect",
     "offset": "+13d1h",
     "rule": {
       "path": "en/rules/safe-path-to-an-effect/",
       "title": "A safe path to an effect"
     },
+    "said": "Simulated effect (nothing is sent)",
     "then": "The simulated effect ran; the plan has ended",
     "waiting": "The simulated effect ran; the plan has ended"
   },
   "end": "effected",
   "end_label": "The handover happens (simulated)",
-  "graph": "gen/graph/maintainer-founder.en.json",
+  "graph": "gen/graph/run-maintainer-handover.en.json",
   "id": "maintainer-handover",
   "moments": [
     {
@@ -51,7 +52,7 @@
       "at": "2027-01-12T09:00:00Z",
       "first": 7,
       "last": 7,
-      "name": "A friend attests: no contact",
+      "name": "A friend attests: no contact (Eva)",
       "offset": "+8d",
       "refused": false,
       "waited": "1d"
@@ -60,7 +61,7 @@
       "at": "2027-01-12T15:00:00Z",
       "first": 8,
       "last": 8,
-      "name": "A friend attests: no contact",
+      "name": "A friend attests: no contact (Filip)",
       "offset": "+8d6h",
       "refused": false,
       "waited": "6h"
@@ -93,41 +94,98 @@
       "waited": "3d"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "elapsed"
-          },
-          {
-            "node": "policy",
-            "outcome": "escalate"
-          },
-          {
-            "node": "friends",
-            "outcome": "collected"
-          },
-          {
-            "node": "quorum",
-            "outcome": "met"
-          },
-          {
-            "node": "release",
-            "outcome": "effected"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:elapsed",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "friends:collected",
+      "friends:collected",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met"
+    ],
+    "graph": "gen/graph/maintainer-founder.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "A rule decides",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends agree",
+      "Friends agree",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "policy",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "quorum",
+      "quorum",
+      "release",
+      "release",
+      "release",
+      "release",
+      "release"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "policy",
+              "outcome": "escalate"
+            },
+            {
+              "node": "friends",
+              "outcome": "collected"
+            },
+            {
+              "node": "quorum",
+              "outcome": "met"
+            },
+            {
+              "node": "release",
+              "outcome": "effected"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:0312184e415cb3733066e68af0ba9f9319ee3b82ec87a577cc4175af381147fb",
   "released": [
@@ -161,10 +219,11 @@
       "kind_label": "cycle",
       "label": "A new cycle opens",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "The schedule",
+      "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -172,7 +231,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -185,6 +244,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -192,7 +252,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.elapsed_healthy",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -209,21 +269,22 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "said": "Verified silence: channels healthy all window",
+      "then": "The policy chose the next step",
       "waiting": "A friend attests: no contact (+8d)"
     },
     {
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "policy chose route 'escalate' (missed cycles 0, activity 0)",
-      "edge": "window:elapsed",
+      "edge": "window:policy",
       "engine_rule": "rhai.policy.escalate.route",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy chose the next step",
       "n": 4,
       "node": "policy",
       "node_kind": "branch",
@@ -233,21 +294,22 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "said": "The policy chose the next step",
+      "then": "The policy set how long to wait for friends",
       "waiting": "A friend attests: no contact (+8d)"
     },
     {
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "grace period 3d (bounds 1d..7d)",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "rhai.policy.escalate.grace_hours",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how long to wait for friends",
       "n": 5,
       "node": "friends",
       "node_kind": "attestation",
@@ -257,6 +319,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how long to wait for friends",
       "then": "Registered friends asked",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -264,7 +327,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "registered friends asked to attest until 2027-01-14T09:00:00Z",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "attestation.escalated",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -277,54 +340,57 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+7d",
-      "then": "A friend attests: no contact",
+      "said": "Registered friends asked",
+      "then": "A friend attests: no contact (Eva)",
       "waiting": "A friend attests: no contact (+8d)"
     },
     {
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "friend.eva attests no contact (basis recorded as digest only)",
-      "edge": "policy:escalate",
+      "edge": "step-7:friends.2",
       "engine_rule": "attestation.no_contact",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A friend attests: no contact",
+      "label": "A friend attests: no contact (Eva)",
       "n": 7,
-      "node": "friends",
+      "node": "step-7",
       "node_kind": "attestation",
-      "node_name": "Friends are asked",
+      "node_name": "Accepted",
       "offset": "+8d",
       "rule": {
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
-      "then": "A friend attests: no contact",
+      "said": "A friend attests: no contact",
+      "then": "A friend attests: no contact (Filip)",
       "waiting": "A friend attests: no contact (+8d6h)"
     },
     {
       "at": "2027-01-12T15:00:00Z",
       "cycle": 0,
       "detail": "friend.filip attests no contact (basis recorded as digest only)",
-      "edge": "policy:escalate",
+      "edge": "step-8:friends.2",
       "engine_rule": "attestation.no_contact",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A friend attests: no contact",
+      "label": "A friend attests: no contact (Filip)",
       "n": 8,
-      "node": "friends",
+      "node": "step-8",
       "node_kind": "attestation",
-      "node_name": "Friends are asked",
+      "node_name": "Accepted",
       "offset": "+8d6h",
       "rule": {
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "A friend attests: no contact",
       "then": "The friends' window ends",
       "waiting": "The friends' window ends (+10d)"
     },
@@ -332,7 +398,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "2 no-contact attestation(s), 0 conflicted",
-      "edge": "policy:escalate",
+      "edge": "friends:friends.2",
       "engine_rule": "attestation.collected",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -341,34 +407,36 @@
       "kind_label": "outcome",
       "label": "The friends' window ends",
       "n": 9,
-      "node": "friends",
+      "node": "friends.2",
       "node_kind": "attestation",
-      "node_name": "Friends are asked",
+      "node_name": "The friends' replies",
       "offset": "+10d",
-      "then": "The policy proposes, the host checked bounds",
+      "said": "The friends' window ends",
+      "then": "The policy set how many friends must agree",
       "waiting": "A node acknowledges the same state (+10d1h)"
     },
     {
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "threshold 2 of 3",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "rhai.policy.escalate.threshold",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
       "intervene": "You (late reply or stand-down) and the servers (acknowledge or hold)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how many friends must agree",
       "n": 10,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Friends agree",
+      "node_name": "Did enough friends confirm?",
       "offset": "+10d",
       "rule": {
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how many friends must agree",
       "then": "The friends' quorum is met",
       "waiting": "A node acknowledges the same state (+10d1h)"
     },
@@ -376,7 +444,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "2 distinct friends of 2 required attest no contact",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "quorum.met",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -387,12 +455,13 @@
       "n": 11,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Friends agree",
+      "node_name": "Did enough friends confirm?",
       "offset": "+10d",
       "rule": {
         "path": "en/rules/friends-quorum/",
         "title": "Friends' quorum: at least as many friends as the plan asks"
       },
+      "said": "The friends' quorum is met",
       "then": "A node-agreement round opens",
       "waiting": "A node acknowledges the same state (+10d1h)"
     },
@@ -400,7 +469,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z",
-      "edge": "quorum:met",
+      "edge": "quorum:release",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -411,48 +480,51 @@
       "n": 12,
       "node": "release",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Servers are asked",
       "offset": "+10d",
-      "then": "A node acknowledges the same state",
+      "said": "A node-agreement round opens",
+      "then": "A node acknowledges the same state (server A)",
       "waiting": "A node acknowledges the same state (+10d1h)"
     },
     {
       "at": "2027-01-14T10:00:00Z",
       "cycle": 0,
       "detail": "coord.a acknowledges (1/2)",
-      "edge": "quorum:met",
+      "edge": "step-13:release.2",
       "engine_rule": "coordination.ack",
       "gate": "holding",
       "gate_label": "Not yet: the servers agreed and the hold is running",
       "intervene": "You (late reply or stand-down until the hold ends)",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A node acknowledges the same state",
+      "label": "A node acknowledges the same state (server A)",
       "n": 13,
-      "node": "release",
+      "node": "step-13",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Accepted",
       "offset": "+10d1h",
-      "then": "A node acknowledges the same state",
+      "said": "A node acknowledges the same state",
+      "then": "A node acknowledges the same state (server B)",
       "waiting": "Simulated effect (nothing is sent) (+13d1h)"
     },
     {
       "at": "2027-01-14T10:00:00Z",
       "cycle": 0,
       "detail": "coord.b acknowledges (2/2)",
-      "edge": "quorum:met",
+      "edge": "step-14:release.2",
       "engine_rule": "coordination.ack",
       "gate": "holding",
       "gate_label": "Not yet: the servers agreed and the hold is running",
       "intervene": "You (late reply or stand-down until the hold ends)",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A node acknowledges the same state",
+      "label": "A node acknowledges the same state (server B)",
       "n": 14,
-      "node": "release",
+      "node": "step-14",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Accepted",
       "offset": "+10d1h",
+      "said": "A node acknowledges the same state",
       "then": "The plan's nodes agree; the hold runs",
       "waiting": "Simulated effect (nothing is sent) (+13d1h)"
     },
@@ -460,7 +532,7 @@
       "at": "2027-01-14T10:00:00Z",
       "cycle": 0,
       "detail": "coordinators agree; hold until 2027-01-17T10:00:00Z",
-      "edge": "quorum:met",
+      "edge": "release:release.2",
       "engine_rule": "coordination.agreed",
       "gate": "holding",
       "gate_label": "Not yet: the servers agreed and the hold is running",
@@ -469,14 +541,15 @@
       "kind_label": "outcome",
       "label": "The plan's nodes agree; the hold runs",
       "n": 15,
-      "node": "release",
+      "node": "release.2",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Check",
       "offset": "+10d1h",
       "rule": {
         "path": "en/rules/node-agreement/",
         "title": "Node agreement on the same state"
       },
+      "said": "The plan's nodes agree; the hold runs",
       "then": "Simulated effect (nothing is sent)",
       "waiting": "Simulated effect (nothing is sent) (+13d1h)"
     },
@@ -484,7 +557,7 @@
       "at": "2027-01-17T10:00:00Z",
       "cycle": 0,
       "detail": "fx-8239ec2b24018fdb: simulated effect (inert)",
-      "edge": "quorum:met",
+      "edge": "release.2:release.3",
       "engine_rule": "effect.simulated_release",
       "gate": "released",
       "gate_label": "It went out (in the simulation only)",
@@ -493,14 +566,15 @@
       "kind_label": "effect intent",
       "label": "Simulated effect (nothing is sent)",
       "n": 16,
-      "node": "release",
+      "node": "release.3",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Effect",
       "offset": "+13d1h",
       "rule": {
         "path": "en/rules/safe-path-to-an-effect/",
         "title": "A safe path to an effect"
       },
+      "said": "Simulated effect (nothing is sent)",
       "then": "The simulated effect ran; the plan has ended",
       "waiting": "The simulated effect ran; the plan has ended"
     }

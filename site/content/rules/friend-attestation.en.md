@@ -9,7 +9,10 @@ weight = 5
 alt = "pravidla/atestace-pritele/"
 alt_lang = "cs"
 engine_rules = ["attestation.contact_confirmed", "attestation.no_contact", "attestation.conflicting", "evidence.rejected.not_registered_friend"]
-graphs = ["gen/graph/away-for-a-while.en.json", "gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
+graph_alt = "How it decides: A friend attests under their own identity"
+graph_focus = ""
+graph_src = "gen/graph/rule-friend-attestation.en.json"
+graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "friend-attestation"
 kind = "rule"
 lang = "en"
@@ -51,12 +54,12 @@ sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -80,12 +83,12 @@ sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -97,12 +100,12 @@ sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -114,12 +117,12 @@ sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -131,7 +134,7 @@ sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+7d2h"
 
@@ -143,12 +146,12 @@ sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 12
 offset = "+22d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 13
 offset = "+22d6h"
 
@@ -160,12 +163,12 @@ sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Eva)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Filip)"
 n = 8
 offset = "+8d6h"
 
@@ -177,12 +180,12 @@ sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 12
 offset = "+22d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 13
 offset = "+22d6h"
 
@@ -203,7 +206,7 @@ title = "What a friend sees when asked to confirm"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/away-for-a-while.en.json"
+graph = "gen/graph/run-trusted-person-reaches.en.json"
 id = "trusted-person-reaches"
 nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
 released = []
@@ -215,19 +218,20 @@ title = "A trusted person gets in touch"
 at = "2027-06-15T09:00:00Z"
 cycle = 0
 detail = "friend.lenka attests deliberate contact with the principal"
-edge = "window:elapsed"
+edge = "step-5:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Lenka)"
 n = 5
-node = "friends"
+node = "step-5"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -252,7 +256,7 @@ title = "Someone you trust gets in touch"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -263,7 +267,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -272,10 +276,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -284,9 +289,14 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -314,7 +324,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -326,19 +336,20 @@ title = "A friend reaches you"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 

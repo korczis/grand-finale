@@ -28,6 +28,169 @@ path = "en/"
 label = "Simulation"
 path = "en/simulate/"
 
+[[extra.moments]]
+at = "2027-06-07T09:00:00Z"
+date = "7 Jun 2027, 9:00"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.moments.steps]]
+at = "2027-06-07T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Verified silence: channels healthy all window (+7d)"
+
+[[extra.moments.steps]]
+at = "2027-06-07T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+7d)"
+
+[[extra.moments]]
+at = "2027-06-14T09:00:00Z"
+date = "14 Jun 2027, 9:00"
+first = 3
+gap = "7 days with no event"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+last = 4
+name = "Verified silence: channels healthy all window"
+offset = "+7d"
+refused = false
+waited = "7d"
+
+[[extra.moments.steps]]
+at = "2027-06-14T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d"
+said = "Verified silence: channels healthy all window"
+then = "Registered friends asked"
+waiting = "A friend attests: contact (+8d)"
+
+[extra.moments.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.moments.steps]]
+at = "2027-06-14T09:00:00Z"
+cycle = 0
+detail = "registered friends asked to attest until 2027-06-17T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "request"
+kind_label = "request"
+label = "Registered friends asked"
+n = 4
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Registered friends asked"
+then = "A friend attests: contact (Lenka)"
+waiting = "A friend attests: contact (+8d)"
+
+[[extra.moments]]
+at = "2027-06-15T09:00:00Z"
+date = "15 Jun 2027, 9:00"
+first = 5
+gap = "1 day with no event"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+last = 7
+name = "The cycle closes"
+offset = "+8d"
+refused = false
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "friend.lenka attests deliberate contact with the principal"
+engine_rule = "attestation.contact"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: contact (Lenka)"
+n = 5
+node = "friends"
+node_kind = "attestation"
+offset = "+8d"
+said = "A friend attests: contact"
+then = "A friend confirmed contact; the cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[[extra.moments.steps]]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "1 friend contact attestation(s) close the cycle"
+engine_rule = "attestation.contact_confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "A friend confirmed contact; the cycle closes"
+n = 6
+node = "friends"
+node_kind = "attestation"
+offset = "+8d"
+said = "A friend confirmed contact; the cycle closes"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.moments.steps.rule]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.moments.steps]]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "cycle 0 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The cycle closes"
+n = 7
+node = "confirmed"
+node_kind = "complete"
+offset = "+8d"
+said = "The cycle closes"
+then = "Waiting for the next cycle or evidence"
+waiting = "Waiting for the next cycle or evidence"
+
 [extra.next]
 path = "en/simulate/no-answer-after-a-ride/"
 state = "effected"
@@ -35,31 +198,9 @@ state_label = "People told"
 title = "No answer after a motorcycle ride"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "window:elapsed", "window:elapsed", "friends:contact"]
-nodes = ["schedule", "challenge", "window", "friends", "friends", "friends", "confirmed"]
+edges = ["", "", "challenge:window", "window:friends", "step-5:friends.2", "friends:friends.2", "friends.2:confirmed"]
+nodes = ["challenge", "challenge", "window", "friends", "step-5", "friends.2", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+8d", "+8d", "+8d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "contact"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
 
 [extra.prev]
 path = "en/simulate/evening-walk-home/"
@@ -84,7 +225,7 @@ title = "Unknown is not silence"
 [extra.sim]
 cycles = 1
 data = "sim/trusted-person-reaches.json"
-graph = "gen/graph/away-for-a-while.en.json"
+graph = "gen/graph/run-trusted-person-reaches.en.json"
 now = "2027-06-20T09:00:00Z"
 plan = "away-for-a-while"
 plan_digest = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
@@ -130,6 +271,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -146,6 +288,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -162,6 +305,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Verified silence: channels healthy all window"
 then = "Registered friends asked"
 waiting = "A friend attests: contact (+8d)"
 
@@ -182,7 +326,8 @@ n = 4
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
-then = "A friend attests: contact"
+said = "Registered friends asked"
+then = "A friend attests: contact (Lenka)"
 waiting = "A friend attests: contact (+8d)"
 
 [[extra.steps]]
@@ -193,11 +338,12 @@ engine_rule = "attestation.contact"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Lenka)"
 n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -214,6 +360,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "A friend confirmed contact; the cycle closes"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -234,6 +381,7 @@ n = 7
 node = "confirmed"
 node_kind = "complete"
 offset = "+8d"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 

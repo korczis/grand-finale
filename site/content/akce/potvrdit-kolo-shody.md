@@ -11,7 +11,9 @@ catalog_key = "actions"
 consequences = ["Dostatek shodných potvrzení otevře ochrannou lhůtu, ve které autor plánu ještě může všechno odvolat.", "Jiný pohled nebo hlas „počkat“ kolo shodí; bez shody ve všech kolech se plán pozastaví.", "Potvrzení se nedá použít pro jiný cyklus, akci ani kolo."]
 example = "Po shodě přátel Petry se otevře kolo pro akci „předat archiv“. Dva ze tří simulovaných koordinátorů podepíšou stejnou pozici důkazů, práh je splněný a začne dvoudenní ochranná lhůta."
 faq = []
-graphs = ["gen/graph/journalist.cs.json"]
+graph_alt = "Co tomu předchází a co následuje: Potvrdit kolo shody: koordinátor podepíše, co vidí"
+graph_src = "gen/graph/guide-actions-acknowledge-round.cs.json"
+graphs = ["gen/graph/run-no-agreement.cs.json"]
 id = "acknowledge-round"
 kind = "entry"
 kind_path = "akce/"
@@ -29,19 +31,19 @@ title_tag = "Potvrdit kolo shody: koordinátor podepíše, co vidí · Grand Fin
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-no-agreement.cs.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
-start = 14
+start = 13
 title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -49,12 +51,13 @@ intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Kontrola"
 offset = "+12d"
-then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+said = "Kolo bez shody"
+then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.cases.decided.rule]
@@ -62,8 +65,8 @@ path = "pravidla/shoda-uzlu/"
 title = "Shoda serverů na stejném stavu"
 
 [[extra.cases.hits]]
-label = "Server plánu potvrzuje stejný stav"
-n = 14
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
 offset = "+10d1h"
 
 [extra.cases.story]

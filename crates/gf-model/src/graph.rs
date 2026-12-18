@@ -13,10 +13,32 @@ use serde_json::{json, Value};
 /// The contract name every projection file carries.
 pub const SCHEMA: &str = "grand-finale.graph/v1";
 
+/// The outcomes a reader gets in words (`outcome_<id>`): every outcome of every node kind and the
+/// routes the reference policies choose. A route the principal named keeps the principal's name.
+pub const WORDED: [&str; 13] = [
+    "due",
+    "issued",
+    "unknown",
+    "confirmed",
+    "elapsed",
+    "sos",
+    "contact",
+    "collected",
+    "met",
+    "unmet",
+    "escalate",
+    "recheck",
+    "review",
+];
+
 /// One plan projected for one language. `ui` reads the language's strings: `nodename_<kind>` and
-/// `node_<kind>` name and describe a kind, `graph_sub_*` and `unit_*` word a node's parameters
+/// `node_<kind>` name and describe a kind, `outcome_<id>` words an outcome, `graph_sub_*` and `unit_*` word a node's parameters
 /// (see [`sub`]); `source` is the plan file the projection was read from.
 pub fn project(plan: &Plan, digest: &str, source: &str, ui: impl Fn(&str) -> String) -> Value {
+    let said = |outcome: &str| match WORDED.contains(&outcome) {
+        true => ui(&format!("outcome_{outcome}")),
+        false => outcome.to_string(),
+    };
     let nodes: Vec<Value> = plan
         .nodes
         .iter()
@@ -53,6 +75,7 @@ pub fn project(plan: &Plan, digest: &str, source: &str, ui: impl Fn(&str) -> Str
                 "status": status,
                 "terminal": info.terminal,
                 "outcomes": n.spec.outcomes(),
+                "outcome_names": n.spec.outcomes().iter().map(|o| said(o)).collect::<Vec<_>>(),
                 "unwired": open,
                 "source": format!("{source}#/nodes/{i}"),
             })
@@ -68,7 +91,7 @@ pub fn project(plan: &Plan, digest: &str, source: &str, ui: impl Fn(&str) -> Str
                 .map(|n| ui(&format!("nodename_{}", n.spec.kind())))
                 .unwrap_or_default();
             json!({"id": edge_id(&e.from, &e.on), "from": e.from, "to": e.to, "outcome": e.on,
-                   "to_label": to_label})
+                   "outcome_name": said(&e.on), "to_label": to_label})
         })
         .collect();
     json!({
@@ -179,6 +202,22 @@ pub fn sub(spec: &NodeSpec, plan: &Plan, ui: &impl Fn(&str) -> String) -> String
     }
 }
 
+/// A length of time in words, largest unit first, units of zero left out: `1 day 18 hours`.
+/// `ui` reads `unit_day`, `unit_hour` and `unit_minute`.
+pub fn lasting(secs: i64, ui: impl Fn(&str) -> String) -> String {
+    let parts = [
+        (secs / 86_400, "unit_day"),
+        (secs % 86_400 / 3_600, "unit_hour"),
+        (secs % 3_600 / 60, "unit_minute"),
+    ];
+    parts
+        .iter()
+        .filter(|(n, _)| *n > 0)
+        .map(|(n, unit)| count(*n, &ui(unit)))
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 /// `n` with its noun: `forms` is `one|few|many` (1; 2 to 4; anything else).
 pub(crate) fn count(n: i64, forms: &str) -> String {
     let f: Vec<&str> = forms.split('|').collect();
@@ -208,6 +247,42 @@ mod tests {
         let text =
             std::fs::read_to_string(root.join("fixtures/plans/journalist.plan.json")).unwrap();
         serde_json::from_str(&text).unwrap()
+    }
+
+    #[test]
+    fn a_length_of_time_is_said_in_its_units() {
+        let ui = |k: &str| match k {
+            "unit_day" => "den|dny|dní".to_string(),
+            "unit_hour" => "hodina|hodiny|hodin".to_string(),
+            _ => "minuta|minuty|minut".to_string(),
+        };
+        assert_eq!(lasting(7 * 86_400, ui), "7 dní");
+        assert_eq!(lasting(86_400 + 18 * 3_600, ui), "1 den 18 hodin");
+        assert_eq!(lasting(3_600 + 120, ui), "1 hodina 2 minuty");
+        assert_eq!(lasting(0, ui), "");
+    }
+
+    /// A reader never meets an engine id for an outcome the engine itself defines; a route the
+    /// principal named is theirs and stays as they wrote it.
+    #[test]
+    fn outcomes_are_worded_and_a_plan_s_own_route_keeps_its_name() {
+        let mut plan = reference();
+        let words = |k: &str| format!("w:{k}");
+        let g = project(&plan, "d", "s", words);
+        for (n, node) in g["nodes"].as_array().unwrap().iter().zip(&plan.nodes) {
+            let ids = node.spec.outcomes();
+            let named: Vec<String> = ids.iter().map(|o| format!("w:outcome_{o}")).collect();
+            assert_eq!(n["outcome_names"], json!(named), "{}", node.id);
+        }
+        for e in g["edges"].as_array().unwrap() {
+            let id = e["outcome"].as_str().unwrap();
+            assert_eq!(e["outcome_name"], format!("w:outcome_{id}"));
+        }
+        plan.edges[0].on = "my-route".into();
+        assert_eq!(
+            project(&plan, "d", "s", words)["edges"][0]["outcome_name"],
+            "my-route"
+        );
     }
 
     #[test]

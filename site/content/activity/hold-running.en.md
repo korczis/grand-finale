@@ -10,7 +10,9 @@ alt_lang = "cs"
 catalog_key = "activity"
 consequences = ["A stand-down during the hold beats your friends' attestations and the coordinators' agreement.", "After the hold ends, the simulated effect happens and a later stand-down no longer changes it.", "Each effect has its own hold and its own conditions."]
 example = "Jana's plan reaches a 48-hour hold. After 40 hours Jana returns from an expedition and signs a stand-down. The trace records it, the cycle stops, and no effect happens."
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: The hold is running: the last moment to stop everything"
+graph_src = "gen/graph/guide-activity-hold-running.en.json"
+graphs = ["gen/graph/run-cancel-during-hold.en.json"]
 id = "hold-running"
 kind = "entry"
 kind_path = "en/activity/"
@@ -28,7 +30,7 @@ title_tag = "The hold is running: the last moment to stop everything"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -40,19 +42,20 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -66,7 +69,7 @@ n = 15
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 offset = "+10d12h"
 
@@ -226,7 +229,7 @@ title = "Safe handover"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 
 [[extra.trace]]
 id = "coordination.agreed"

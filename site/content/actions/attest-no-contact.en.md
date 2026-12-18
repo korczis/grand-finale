@@ -10,7 +10,9 @@ alt_lang = "cs"
 catalog_key = "actions"
 consequences = ["The attestation counts once towards the friends' quorum; another signature from the same friend adds nothing.", "Only k distinct no-contact attestations meet the quorum; then the coordinators still have to agree on the action.", "Nobody concludes anything about the author's life from it: the plan only knows that nobody reached them."]
 example = """Marek receives a request from Petra's plan. He calls her twice and stops by her flat, but reaches nobody. He signs "no contact" and keeps his notes on his phone. A second friend, Eva, signs the same, and the quorum of two is met."""
-graphs = ["gen/graph/family-legacy.en.json"]
+graph_alt = "What comes before and after: Attest no contact: a friend signs that they could not reach"
+graph_src = "gen/graph/guide-actions-attest-no-contact.en.json"
+graphs = ["gen/graph/run-family-archive-handover.en.json"]
 id = "attest-no-contact"
 kind = "entry"
 kind_path = "en/actions/"
@@ -28,7 +30,7 @@ title_tag = "Attest no contact: a friend signs that they could not reach"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -39,7 +41,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -48,10 +50,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -60,9 +63,14 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "The friends' quorum is met"

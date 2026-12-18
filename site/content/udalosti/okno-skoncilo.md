@@ -10,7 +10,9 @@ alt_lang = "en"
 catalog_key = "activity"
 consequences = ["Potvrzené okno ukončí starosti tohoto cyklu.", "Ověřené mlčení otevře další krok, nejčastěji dotaz na tvé přátele.", "Neznámý stav plán bezpečně zastaví a nic nespustí."]
 example = "Ondřej má na odpověď sedm dní. Sedmý den o půlnoci simulace zjistí, že odpověď nepřišla a e-mail byl celou dobu doloženě v pořádku. Stopa zapíše ověřené mlčení a plán požádá dva Ondřejovy přátele o svědectví."
-graphs = ["gen/graph/journalist-cautious.cs.json", "gen/graph/journalist.cs.json"]
+graph_alt = "Co tomu předchází a co následuje: Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+graph_src = "gen/graph/guide-activity-window-closed.cs.json"
+graphs = ["gen/graph/run-cautious-policy.cs.json", "gen/graph/run-channel-outage.cs.json"]
 id = "window-closed"
 kind = "entry"
 kind_path = "udalosti/"
@@ -28,7 +30,7 @@ title_tag = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist-cautious.cs.json"
+graph = "gen/graph/run-cautious-policy.cs.json"
 id = "cautious-policy"
 nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
 released = []
@@ -40,7 +42,7 @@ title = "Opatrnější pravidlo plán zastaví"
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -51,8 +53,9 @@ label = "Shoda přátel nesplněna"
 n = 16
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+26d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -66,9 +69,19 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 10
+offset = "+21d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 15
+offset = "+26d"
 
 [[extra.cases.hits]]
 label = "Plán pozastaven"
@@ -91,7 +104,7 @@ title = "Stejné mlčení, opatrnější pravidlo"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-channel-outage.cs.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -103,7 +116,7 @@ title = "Vypadne poskytovatel spojení"
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -116,6 +129,7 @@ node = "window"
 node_kind = "window"
 node_name = "Čas na odpověď"
 offset = "+7d1h"
+said = "Neznámý stav: pozorování neúplné"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -291,6 +305,10 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.trace]]
+id = ".route"
+label = "Pravidlo vybralo další krok"
 
 [[extra.trace]]
 id = "pause."

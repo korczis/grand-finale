@@ -11,7 +11,9 @@ catalog_key = "activity"
 consequences = ["Jediné platné „zastihl/a jsem“ cyklus uzavře bez dalších kroků.", "Svědectví „nezastihl/a“ se sčítají a teprve jejich dostatek může vést dál.", "Rozporné svědectví se nepočítá a shodu přátel dovede do neznámého stavu."]
 example = "Petra se neozvala a plán požádá Evu, Marka a Janu. Marek jí zavolá, zastihne ji a podepíše „zastihl jsem“. Cyklus se uzavře a na dalších svědectvích už nezáleží."
 faq = []
-graphs = ["gen/graph/journalist.cs.json"]
+graph_alt = "Co tomu předchází a co následuje: Svědectví přítele: zastihl tě, nebo nezastihl?"
+graph_src = "gen/graph/guide-activity-attestation-received.cs.json"
+graphs = ["gen/graph/run-friend-confirms-contact.cs.json"]
 id = "attestation-received"
 kind = "entry"
 kind_path = "udalosti/"
@@ -29,33 +31,39 @@ title_tag = "Svědectví přítele: zastihl tě, nebo nezastihl? · Grand Finale
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
 src = "gen/cases/friend-confirms-contact.cs.json"
-start = 6
+start = 5
 title = "Přítel tě zastihne"
 
 [extra.cases.decided]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
 
 [[extra.cases.hits]]
 label = "Požádáni registrovaní přátelé"
@@ -63,7 +71,7 @@ n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 offset = "+8d"
 
@@ -203,6 +211,10 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.trace]]
+id = ".grace_hours"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 
 [[extra.trace]]
 id = "attestation.collected"

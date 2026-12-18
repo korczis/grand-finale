@@ -8,8 +8,8 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 70
-graphs = ["gen/graph/journalist.en.json"]
+count = 56
+graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "Deliberate confirmation · Grand Finale"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-forged-and-replayed.en.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -34,7 +34,7 @@ title = "Someone forges your reply"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -45,8 +45,9 @@ label = "The friends' quorum is not met"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+24d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -80,7 +81,7 @@ title = "Forged and replayed replies"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-automated-activity.en.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -92,7 +93,7 @@ title = "Only automation is active"
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -103,8 +104,9 @@ label = "The friends' quorum is not met"
 n = 13
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+10d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -138,7 +140,7 @@ title = "Activity is not confirmation"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-timely-confirmation.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -150,7 +152,7 @@ title = "You reply in time"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -159,10 +161,11 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Time to reply"
+node_name = "Accepted"
 offset = "+15d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -245,11 +248,6 @@ path = "en/use-cases/no-answer-after-a-ride/"
 title = "No answer after a motorcycle ride"
 
 [[extra.groups.items]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
-path = "en/use-cases/late-reply/"
-title = "A late reply stops the cycle"
-
-[[extra.groups.items]]
 description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
 path = "en/use-cases/activity-is-not-proof/"
 title = "Activity is not confirmation"
@@ -262,16 +260,6 @@ title = "A regular check-in: you answer and nothing happens"
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
-
-[[extra.groups.items]]
-description = "No answer after a motorcycle ride: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/no-answer-after-a-ride/"
-title = "Simulation: No answer after a motorcycle ride"
-
-[[extra.groups.items]]
-description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
-path = "en/simulate/late-reply/"
-title = "Simulation: A late reply stops the cycle"
 
 [[extra.groups.items]]
 description = "Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your browser."
@@ -378,34 +366,14 @@ at = "en/connectors/"
 title = "Connectors"
 
 [[extra.groups.items]]
-description = "A group says where a signal comes from or what is handed over. Connectors in one group meet the same need in different ways. Overview: detection connectors."
-path = "en/connectors/detection/group/"
-title = "Group · Detection connectors"
-
-[[extra.groups.items]]
-description = "The ways a challenge reaches you and your answer comes back: email, SMS, phone, chat. They prove nothing; they only carry. Detection connectors with this value: 6."
-path = "en/connectors/detection/group/channels/"
-title = "Group: Communication channels · Detection connectors"
-
-[[extra.groups.items]]
 description = "A reply signed with a key only you hold. It shows that it really is you, answering this very challenge. Detection connectors with this value: 5."
 path = "en/connectors/detection/group/crypto/"
 title = "Group: Cryptographic proof · Detection connectors"
 
 [[extra.groups.items]]
-description = "What watches the windows, the channels and the servers, and what it may not conclude. Without it, silence is only unknown. Detection connectors with this value: 5."
-path = "en/connectors/detection/group/observation/"
-title = "Group: Technical observation · Detection connectors"
-
-[[extra.groups.items]]
 description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: detection connectors."
 path = "en/connectors/detection/role/"
 title = "What it does · Detection connectors"
-
-[[extra.groups.items]]
-description = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries. Detection connectors with this value: 7."
-path = "en/connectors/detection/role/transport/"
-title = "What it does: transport · Detection connectors"
 
 [[extra.groups.items]]
 description = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge. Detection connectors with this value: 5."
@@ -423,29 +391,9 @@ path = "en/connectors/detection/role/observer/"
 title = "What it does: observation · Detection connectors"
 
 [[extra.groups.items]]
-description = "How far the connector really is. Never estimated: derived from what the engine really has, and never stated higher. Overview: detection connectors."
-path = "en/connectors/detection/status/"
-title = "Status · Detection connectors"
-
-[[extra.groups.items]]
-description = "Designed in words, nothing built yet. It describes what the connector would do, not what it can already do. Detection connectors with this value: 10."
-path = "en/connectors/detection/status/proposed/"
-title = "Status: proposed · Detection connectors"
-
-[[extra.groups.items]]
 description = "Its contract is written and registered: the engine knows what it would need, but refuses to construct it. Nothing runs. Detection connectors with this value: 1."
 path = "en/connectors/detection/status/documented/"
 title = "Status: documented · Detection connectors"
-
-[[extra.groups.items]]
-description = "How much harm it would do if the signal or content reached the wrong hands. The higher it is, the stricter the conditions. Overview: detection connectors."
-path = "en/connectors/detection/sensitivity/"
-title = "Sensitivity · Detection connectors"
-
-[[extra.groups.items]]
-description = "If the signal reached the wrong hands, little harm would follow: it reveals no content and no secret of yours. Detection connectors with this value: 9."
-path = "en/connectors/detection/sensitivity/low/"
-title = "Sensitivity: low sensitivity · Detection connectors"
 
 [[extra.groups.items]]
 description = "A leak would reveal something about your habits or contacts, but not the content you protect. Detection connectors with this value: 6."
@@ -456,11 +404,6 @@ title = "Sensitivity: medium sensitivity · Detection connectors"
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 path = "en/connectors/detection/email-check-in/"
 title = "Email check-in: answer the challenge, not just open it"
-
-[[extra.groups.items]]
-description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
-path = "en/connectors/detection/sms-check-in/"
-title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.groups.items]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
@@ -493,11 +436,6 @@ path = "en/connectors/detection/passkey-check-in/"
 title = "Checking in with a passkey, no password"
 
 [[extra.groups.items]]
-description = "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
-path = "en/connectors/detection/pgp-signed-challenge/"
-title = "Signing the challenge with your PGP key"
-
-[[extra.groups.items]]
 description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
 path = "en/connectors/detection/blockchain-signed-message/"
 title = "Checking in with a message signed by your wallet key"
@@ -516,11 +454,6 @@ title = "An event webhook: what happens around you, not proof it is you"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
-
-[[extra.groups.items]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
-path = "en/connectors/detection/check-in-window-observer/"
-title = "A window observer: when silence is a miss, and when it is unknown"
 
 [[extra.groups]]
 at = "en/about/"

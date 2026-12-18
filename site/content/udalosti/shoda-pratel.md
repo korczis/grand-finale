@@ -11,7 +11,9 @@ catalog_key = "activity"
 consequences = ["Jen splněná shoda otevírá cestu k předání dokumentu, a to ještě přes kolo shody koordinátorů.", "Nesplněná shoda ani rozpor nic nepovolí.", "Navržené snížení prahu plán odmítne a zapíše porušení pravidla."]
 example = "Adam chce, aby se shodli dva ze tří přátel. Nezastihnou ho Lucie ani Ondřej a oba podepíšou „nezastihl/a jsem“. Stopa zapíše splněnou shodu, dva ze dvou potřebných, a plán otevře kolo shody koordinátorů."
 faq = []
-graphs = ["gen/graph/journalist-cautious.cs.json"]
+graph_alt = "Co tomu předchází a co následuje: Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+graph_src = "gen/graph/guide-activity-quorum-evaluated.cs.json"
+graphs = ["gen/graph/run-cautious-policy.cs.json"]
 id = "quorum-evaluated"
 kind = "entry"
 kind_path = "udalosti/"
@@ -29,7 +31,7 @@ title_tag = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist-cautious.cs.json"
+graph = "gen/graph/run-cautious-policy.cs.json"
 id = "cautious-policy"
 nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
 released = []
@@ -41,7 +43,7 @@ title = "Opatrnější pravidlo plán zastaví"
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -52,8 +54,9 @@ label = "Shoda přátel nesplněna"
 n = 16
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+26d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -62,9 +65,19 @@ path = "pravidla/shoda-pratel/"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 10
+offset = "+21d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 15
+offset = "+26d"
 
 [[extra.cases.hits]]
 label = "Shoda přátel nesplněna"
@@ -224,6 +237,10 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.trace]]
+id = ".threshold"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 
 [[extra.trace]]
 id = "quorum.conflict"

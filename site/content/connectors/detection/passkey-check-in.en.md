@@ -8,9 +8,10 @@ title = "Checking in with a passkey, no password"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/pristupovy-klic/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=passkey-webauthn,mobile-push,pgp-signed-challenge,git-signed-commit"
 family = "detection"
-graph = "gen/connector-passkey-webauthn-en.svg"
 graph_alt = "Signal path: You and your passkey → The plan's page → Signature and address check → Challenge and window check → The plan's rule"
+graph_src = "gen/graph/connector-passkey-webauthn.en.json"
 group = "crypto"
 group_label = "Cryptographic proof"
 id = "passkey-webauthn"
@@ -175,6 +176,10 @@ id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
 
+[extra.task]
+path = "en/connectors/detection/#confirm-with-a-signature"
+title = "Confirm with a signature"
+
 [extra.text]
 configure = ["Create a passkey on the plan's page and name it.", "Add a second key on another device or a security key as a backup.", "Choose how often a challenge comes and how long you have to answer.", "Set the channel that reminds you of a challenge, such as email."]
 demo = "No simulation covers this connector yet. How the host refuses a signature by someone else's key and an old signature for a past challenge is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
@@ -226,4 +231,46 @@ id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "forged-replies"
+label = "Evidence rejected"
+n = 11
+offset = "+17d"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+step = "en/simulate/forged-replies/?step=11#s11"
+title = "Forged and replayed replies"
+watch = "A reply carrying another challenge's code is rejected and closes nothing."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "late-reply"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+step = "en/simulate/late-reply/?step=8#s8"
+title = "A late reply stops the cycle"
+watch = "A late but valid answer stops the escalation already under way."
 +++

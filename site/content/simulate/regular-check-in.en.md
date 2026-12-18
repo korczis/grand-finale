@@ -63,6 +63,240 @@ path = "en/"
 label = "Simulation"
 path = "en/simulate/"
 
+[[extra.moments]]
+at = "2027-01-04T09:00:00Z"
+date = "4 Jan 2027, 9:00"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Deliberate confirmation accepted (+2d)"
+
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Deliberate confirmation accepted"
+waiting = "Deliberate confirmation accepted (+2d)"
+
+[[extra.moments]]
+at = "2027-01-06T09:00:00Z"
+date = "6 Jan 2027, 9:00"
+first = 3
+gap = "2 days with no event"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+last = 5
+name = "The cycle closes"
+offset = "+2d"
+refused = false
+waited = "2d"
+
+[[extra.moments.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "deliberate response on ch.git answers this cycle's challenge"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "Deliberate confirmation accepted"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+2d"
+said = "Deliberate confirmation accepted"
+then = "The window ends confirmed"
+waiting = "A new cycle opens (+14d)"
+
+[extra.moments.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.moments.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "1 valid confirmation(s), 1 required"
+engine_rule = "window.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The window ends confirmed"
+n = 4
+node = "window"
+node_kind = "window"
+offset = "+2d"
+said = "The window ends confirmed"
+then = "The cycle closes"
+waiting = "A new cycle opens (+14d)"
+
+[extra.moments.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.moments.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "cycle 0 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The cycle closes"
+n = 5
+node = "confirmed"
+node_kind = "complete"
+offset = "+2d"
+said = "The cycle closes"
+then = "A new cycle opens"
+waiting = "A new cycle opens (+14d)"
+
+[[extra.moments]]
+at = "2027-01-18T09:00:00Z"
+date = "18 Jan 2027, 9:00"
+first = 6
+gap = "12 days with no event"
+intervene = "You (with the code or a signature)"
+last = 7
+name = "Challenge issued (simulated)"
+offset = "+14d"
+refused = false
+waited = "12d"
+
+[[extra.moments.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "cycle 1 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 6
+node = "schedule"
+node_kind = "schedule"
+offset = "+14d"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Deliberate confirmation accepted (+15d)"
+
+[[extra.moments.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 7
+node = "challenge"
+node_kind = "challenge"
+offset = "+14d"
+said = "Challenge issued (simulated)"
+then = "Deliberate confirmation accepted"
+waiting = "Deliberate confirmation accepted (+15d)"
+
+[[extra.moments]]
+at = "2027-01-19T09:00:00Z"
+date = "19 Jan 2027, 9:00"
+first = 8
+gap = "1 day with no event"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+last = 10
+name = "The cycle closes"
+offset = "+15d"
+refused = false
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "deliberate response on ch.sms answers this cycle's challenge"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "Deliberate confirmation accepted"
+n = 8
+node = "window"
+node_kind = "window"
+offset = "+15d"
+said = "Deliberate confirmation accepted"
+then = "The window ends confirmed"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.moments.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.moments.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "1 valid confirmation(s), 1 required"
+engine_rule = "window.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The window ends confirmed"
+n = 9
+node = "window"
+node_kind = "window"
+offset = "+15d"
+said = "The window ends confirmed"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.moments.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.moments.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "cycle 1 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The cycle closes"
+n = 10
+node = "confirmed"
+node_kind = "complete"
+offset = "+15d"
+said = "The cycle closes"
+then = "Waiting for the next cycle or evidence"
+waiting = "Waiting for the next cycle or evidence"
+
 [extra.next]
 path = "en/simulate/project-handover-to-successor/"
 state = "effected"
@@ -70,45 +304,9 @@ state_label = "Handed over"
 title = "Handing a project to a named successor"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed"]
-nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "challenge.2:window.2", "window.2:confirmed.2"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "window.2", "confirmed.2"]
 offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
 
 [extra.prev]
 path = "en/simulate/cautious-policy/"
@@ -133,7 +331,7 @@ title = "Evidence is bound to plan, cycle, purpose and challenge"
 [extra.sim]
 cycles = 2
 data = "sim/timely-confirmation.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-timely-confirmation.en.json"
 now = "2027-01-24T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -179,6 +377,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+2d)"
 
@@ -195,6 +394,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+2d)"
 
@@ -211,6 +411,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+2d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "A new cycle opens (+14d)"
 
@@ -231,6 +432,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+2d"
+said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
@@ -251,6 +453,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+2d"
+said = "The cycle closes"
 then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
@@ -267,6 +470,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+15d)"
 
@@ -283,6 +487,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+15d)"
 
@@ -299,6 +504,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+15d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -319,6 +525,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d"
+said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -339,6 +546,7 @@ n = 10
 node = "confirmed"
 node_kind = "complete"
 offset = "+15d"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
