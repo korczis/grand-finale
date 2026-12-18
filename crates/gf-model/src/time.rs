@@ -13,6 +13,10 @@ pub const MINUTE: i64 = 60;
 pub const HOUR: i64 = 3600;
 pub const DAY: i64 = 86_400;
 
+/// How long after its end a window waits for the reports that cover its whole span. A true report
+/// about the whole window cannot arrive before the window ends.
+pub const HEALTH_SETTLE: Instant = HOUR;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TimeError(pub String);
 

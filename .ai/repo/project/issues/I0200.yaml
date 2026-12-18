@@ -1,0 +1,31 @@
+id: I0200
+milestone: M001
+title: "The editor says in plain sentences what the plan will do, before it is simulated"
+slug: plan-in-words
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Above the Simulate button the editor says when the challenge comes, what counts as an answer, who can step in and when, what an outage does and what may be handed over. The sentences are composed from the typed plan by the engine, follow every edit and are the same on the command line."
+why: "The owner's brief of 2026-12-18: before the simulation, show an overview in natural language that says when the challenge comes, what a valid answer is, who can step in and when, and what happens on an outage, and that updates with the changes in the editor."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-wasm/"
+  - "crates/gf-cli/"
+  - "registry/site.toml"
+  - "site/"
+  - "tests/e2e/"
+depends_on: [I0197]
+acceptance_criteria:
+  - "Every plan template answers all five questions in Czech and English, with no gap in a sentence"
+  - "An edit changes the sentence it is about, the page marks it, and the sentence leads to its step"
+  - "A plan with mistakes is described as it stands and promises nothing about uncertainty"
+  - "grand-finale describe prints the same sentences as the editor for the same plan"
+  - "No change to the plan contract, its digest, the evaluator or the fixtures"
+validation:
+  - "cargo test -p gf-model -p gf-wasm"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

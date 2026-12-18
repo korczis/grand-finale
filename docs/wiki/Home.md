@@ -26,7 +26,7 @@ and verify all of it from source.
 | Simulator and WASM: `grand-finale.scenario/v1`, `gf_call` ABI, the browser editor | `sim.rs`, `crates/gf-wasm`, `site/static/js/gf-sim.js` | [[WASM and Browser Editor]] |
 | JSON API, the public tools, WebMCP and the MCP server | `registry/tools.toml`, `xtask/src/api.rs`, `scripts/mcp-server.mjs` | [[API and Tools]] |
 | Adapter traits and registry | `crates/gf-engine/src/adapters.rs` | [[Adapter Authoring]] |
-| CLI: `grand-finale validate, digest, sign, simulate, evaluate, check` | `crates/gf-cli` | [[Build and Verify]] |
+| CLI: `grand-finale validate, describe, digest, sign, simulate, evaluate, check` | `crates/gf-cli` | [[Build and Verify]] |
 | Threats, mitigations, limits, with the rule id and test for each | all of the above | [[Threat Model]] |
 | Tests, fixture scenarios, CI, reproducing a trace digest | `crates/gf-engine/tests`, `fixtures/`, `.github/workflows/ci.yml` | [[Testing and Reproduction]] |
 | Decision records | `docs/adr/`, `.ai/repo/adrs/` | [[ADR Index]] |
