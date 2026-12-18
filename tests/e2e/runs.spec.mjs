@@ -40,13 +40,13 @@ const still = async (page) => {
   return last;
 };
 
-test('no two simulations draw the same flowchart', async ({ page }) => {
+test('no two simulations draw the same flowchart', () => {
   expect(SIMULATIONS.length).toBeGreaterThan(2);
   const srcs = new Set();
   const pictures = new Set();
   for (const url of SIMULATIONS) {
-    await page.goto(url);
-    const src = await page.locator('#player [data-graph]').evaluate((f) => f.getAttribute('x-data').match(/gfGraph\('([^']+)'/)[1]);
+    const html = siteText(`${url.slice(BASE.length)}index.html`);
+    const src = html.slice(html.indexOf('id="player"')).match(/gfGraph\('([^']+)'/)[1];
     const g = json(src);
     srcs.add(src);
     pictures.add(JSON.stringify([g.nodes.map((n) => [n.kind, n.sub]), g.edges.map((e) => [e.from_label, e.outcome, e.to_label])]));
