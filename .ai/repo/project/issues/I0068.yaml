@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T19:18:08Z
+started_at: 2026-12-18T19:17:53Z
+started_event: sha256:efeb40e6b18147e9b8880b1d3a8ced7827265dfaf6b4a1d917e2f74b510e8f91
+verified_at: 2026-12-18T19:17:59Z
+verified_event: sha256:b37dc76405ed5fb50b880a8fa624e1b4dcdffb94380a8b28dbdd76782fc7657d
+completed_at: 2026-12-18T19:18:08Z
+completed_event: sha256:6d08d38fbe80c9dc293c998a03a7f6e48f1a6b7c52b67560a2a2f3e8b7354e02
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50361509990) on a6a5814e: graph.spec.mjs:19 fits 390px, no sideways scroll, nodes apart: jak-to-funguje/ (and 14 more); graph.spec.mjs:132 the page keeps its wheel; Ctrl + wheel, buttons, keys and a drag zoom and pan; graph.spec.mjs:169 two fingers pinch and pan; one finger is left to the page; graph.spec.mjs:252 the engine trace marks the path it took and survives a re-layout; weight.spec.mjs:20 first load stays light: en/ (and 19 more); weight.spec.mjs:39 the walk holds a page that draws a graph and pages that do not"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50361509990"
+    commit: a6a5814e603cd6d4640a952fce1fe5c249460a71
+    recorded_at: 2026-12-18T19:18:04Z

@@ -19,4 +19,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T19:27:57Z
+started_at: 2026-12-18T19:27:39Z
+started_event: sha256:27112827ff81bfea2e6592d999562fbead343c746fa89cc24983c9a2f5a384a0
+verified_at: 2026-12-18T19:27:46Z
+verified_event: sha256:76d5e20cdf99ed7a2e76f6394ab79f8084ef9458dab150e2c429e0edd32a9f9b
+completed_at: 2026-12-18T19:27:57Z
+completed_event: sha256:0299d9de1b41ff312f71dba609bbf68295b70fb721a664e4a23109b5db87a334
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50361509990) on a6a5814e: audience-view.spec.mjs:10 every page declares whom it is for and which view it is. The rule .ai/repo/rules/project/presentation-doctrine.v1.md is active and blocking, its table names a gf.* check for each of the twelve lines, line 4 uses the seven labels of project.honest-status, and majordomus doctor ends with 0 failures. The browser test is the check of its first line; the checks of the other lines land with I0043 to I0050"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50361509990"
+    commit: a6a5814e603cd6d4640a952fce1fe5c249460a71
+    recorded_at: 2026-12-18T19:27:53Z

@@ -20,4 +20,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production in light and dark"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T19:18:25Z
+started_at: 2026-12-18T19:18:16Z
+started_event: sha256:bb704ca628b265ae27b9ac1f15eb44be9f3f07bfbc6b6dbf6a1f6907d0b7d904
+verified_at: 2026-12-18T19:18:20Z
+verified_event: sha256:30f77357f813cbdf3ae5b2724a1950b33d94065d0cc69a1dd910b66918940d97
+completed_at: 2026-12-18T19:18:25Z
+completed_event: sha256:2a7765dc818e7e602b07eb9511c103f25b1296a50c3052b57d3033378e0d0b4c
+evidence:
+  - covers: "the served commit and a real-browser check on production in light and dark"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50361509990) on a6a5814e: api.spec.mjs:35 api cs: every kind has its count and its list, and the files exist (and 1 more); api.spec.mjs:186 an entry leads to its document; api.spec.mjs:196 every connector page links its document and its schema, and both exist. The footer that links both files has the same words in light and dark; api.spec.mjs reads both files of every connector in both languages"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50361509990"
+    commit: a6a5814e603cd6d4640a952fce1fe5c249460a71
+    recorded_at: 2026-12-18T19:18:23Z
