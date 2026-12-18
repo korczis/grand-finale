@@ -175,6 +175,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-forged-and-replayed.svg](timeline-forged-and-replayed.svg) | — |
 | [timeline-forged-attestations.svg](timeline-forged-attestations.svg) | — |
 | [timeline-friend-confirms-contact.svg](timeline-friend-confirms-contact.svg) | — |
+| [timeline-friends-disagree.svg](timeline-friends-disagree.svg) | — |
 | [timeline-late-confirmation.svg](timeline-late-confirmation.svg) | — |
 | [timeline-maintainer-handover.svg](timeline-maintainer-handover.svg) | — |
 | [timeline-malformed-and-duplicates.svg](timeline-malformed-and-duplicates.svg) | — |

@@ -162,11 +162,9 @@ fn gate(sim: &Sim, i: usize) -> &'static str {
     if past.iter().filter(same).any(|x| x.kind == "intent") {
         return "released";
     }
-    let closed = past
-        .iter()
-        .filter(same)
-        .any(|x| x.rule.starts_with("cycle.") || x.rule.starts_with("pause."));
-    if closed {
+    let mine: Vec<&Event> = past.iter().filter(same).collect();
+    let closed = mine.iter().any(|x| x.rule.starts_with("cycle."));
+    if closed || super::paused(&sim.trace.events, &mine) {
         return "stopped";
     }
     let action = |x: &Event| super::node_kind(&sim.plan, x.node.as_deref()) == Some("action");
@@ -177,26 +175,44 @@ fn gate(sim: &Sim, i: usize) -> &'static str {
     }
 }
 
+/// How much an event says about the instant it belongs to: an effect, then a decision, then
+/// evidence, then a request.
+fn weight(kind: &str) -> usize {
+    [
+        "request", "accepted", "rejected", "status", "outcome", "intent",
+    ]
+    .iter()
+    .position(|k| *k == kind)
+    .map_or(0, |i| i + 1)
+}
+
 /// The timeline: the steps that share an instant are one moment. A moment says which steps it
-/// holds, how long the plan waited for it and whether evidence was refused in it.
+/// holds, how long the plan waited for it, whether evidence was refused in it, and is named by what
+/// was decided in it (never by a node: its steps can stand on several).
 fn moments(sim: &Sim, steps: &[Value]) -> Vec<Value> {
     let mut out: Vec<Value> = Vec::new();
     let mut last = sim.opened;
+    let mut best = 0;
     for (i, e) in sim.trace.events.iter().enumerate() {
         let n = i + 1;
         let refused = e.kind == "rejected";
+        let says = weight(&e.kind);
         if let Some(m) = out.last_mut().filter(|m| m["at"] == json!(e.at)) {
             m["last"] = json!(n);
             m["refused"] = json!(m["refused"] == json!(true) || refused);
-            m["name"] = steps[i]["node_name"].clone();
+            if says >= best {
+                m["name"] = steps[i]["label"].clone();
+                best = says;
+            }
             continue;
         }
         let at = gf_model::time::parse_instant(&e.at).unwrap_or(last);
         out.push(json!({
             "at": e.at, "offset": offset(sim, &e.at), "first": n, "last": n, "refused": refused,
             "waited": if at > last { gf_model::time::format_span(at - last) } else { String::new() },
-            "name": steps[i]["node_name"],
+            "name": steps[i]["label"],
         }));
+        best = says;
         last = at;
     }
     out
@@ -285,7 +301,12 @@ mod tests {
     #[test]
     fn moments_cover_every_step_once_and_flag_refused_evidence() {
         let s = sim("forged-and-replayed");
-        let steps = vec![json!({"node_name": "x"}); s.trace.events.len()];
+        let steps: Vec<Value> = s
+            .trace
+            .events
+            .iter()
+            .map(|e| json!({"label": e.rule}))
+            .collect();
         let m = moments(&s, &steps);
         let mut next = 1;
         for x in &m {
@@ -295,5 +316,71 @@ mod tests {
         assert_eq!(next as usize, s.trace.events.len() + 1);
         assert!(m.iter().any(|x| x["refused"] == json!(true)));
         assert_eq!(m[0]["waited"], "");
+    }
+    #[test]
+    fn a_moment_is_named_by_what_was_decided_in_it() {
+        let s = sim("silent-release");
+        let steps: Vec<Value> = s
+            .trace
+            .events
+            .iter()
+            .map(|e| json!({"label": e.rule}))
+            .collect();
+        let names: Vec<String> = moments(&s, &steps)
+            .iter()
+            .map(|m| m["name"].as_str().unwrap().to_string())
+            .collect();
+        assert_eq!(names.first().unwrap(), "challenge.issued");
+        assert!(names.contains(&"window.elapsed_healthy".to_string()));
+        assert!(names.contains(&"coordination.agreed".to_string()));
+        assert_eq!(names.last().unwrap(), "effect.simulated_release");
+    }
+
+    #[test]
+    fn nobody_is_offered_what_can_no_longer_work() {
+        for id in [
+            "silent-release",
+            "partition-recovery",
+            "cancel-after-effect",
+            "cancel-during-hold",
+            "no-agreement",
+            "channel-outage",
+            "timely-confirmation",
+            "late-confirmation",
+            "friends-disagree",
+            "conflicting-attestations",
+        ] {
+            let s = sim(id);
+            for i in 0..s.trace.events.len() {
+                let (g, who) = (gate(&s, i), super::super::who_can(&s, i));
+                match g {
+                    "released" => assert_eq!(who, "after_effected", "{id} step {}", i + 1),
+                    "stopped" => assert!(
+                        who == "complete" || who == "after_paused",
+                        "{id} step {}: {who}",
+                        i + 1
+                    ),
+                    _ => assert!(
+                        // A step of the instant that closes the cycle already knows it.
+                        !who.starts_with("after_effected")
+                            || s.trace.events[i..]
+                                .iter()
+                                .any(|x| x.kind == "intent" && x.at == s.trace.events[i].at),
+                        "{id} step {}: {who} while {g}",
+                        i + 1
+                    ),
+                }
+            }
+            let last = s.trace.events.len() - 1;
+            assert_ne!(gate(&s, last), "waiting", "{id} ends waiting");
+        }
+        let s = sim("silent-release");
+        let agreed = s
+            .trace
+            .events
+            .iter()
+            .position(|e| e.rule == "coordination.agreed")
+            .unwrap();
+        assert_eq!(super::super::who_can(&s, agreed), "hold");
     }
 }

@@ -55,6 +55,11 @@
       nodes,
       edges: [],
       offsets,
+      labels: [],
+      loading: false,
+      adjusted: false,
+      missed: null,
+      copied: '',
       step: 1,
       playing: false,
       timer: null,
@@ -75,18 +80,40 @@
         url.searchParams.set('step', String(n));
         url.hash = `s${n}`;
       },
-      go(n) {
-        if (n < 1 || n > this.total) return;
-        this.step = n;
+      /** What other components ask of the player: a step from the graph's full screen (`gf:go`).
+       * They ask by an event, because a component nested in this one that called `go` itself would
+       * run it against its own `mark` and `now`. */
+      hear() {
+        window.addEventListener('gf:go', (ev) => this.go(this.step + ev.detail.by));
+      },
+      /** The step an address asks for: a whole number inside the run, else the nearest one, and
+       * then the reader is told (`adjusted`) and the address is put right. */
+      ask(text) {
+        const n = Number(text);
+        this.step = Math.min(Math.max(1, Math.trunc(n) || 1), this.total);
+        if (text === null || this.step === n) return;
+        this.adjusted = true;
+        this.write();
+      },
+      write() {
         const url = new URL(location.href);
-        this.address(url, n);
+        this.address(url, this.step);
         history.replaceState(null, '', url);
+      },
+      go(n) {
+        if (this.loading || n < 1 || n > this.total) return;
+        this.step = n;
+        this.missed = null;
+        this.adjusted = false;
+        this.copied = '';
+        this.write();
         this.mark();
         this.focus(true);
       },
       /** The next step on `node` after the current one (wrapping to the start); a node the
        * trace never reached moves nothing. */
       seek(node) {
+        if (!node) return false;
         const after = this.nodes.findIndex((x, i) => i >= this.step && x === node);
         const i = after >= 0 ? after : this.nodes.indexOf(node);
         if (i < 0) return false;
@@ -129,11 +156,14 @@
         this.playing = false;
       },
       /** ← and → move a step, the space bar plays and pauses; never while typing, inside the
-       * graph (its arrows pan) or over a control that the space bar already presses. */
+       * graph (its arrows pan), over a control that the space bar already presses, in a region
+       * that scrolls by these keys, or while the player is out of sight. */
       key(ev) {
         const t = ev.target;
-        if (ev.altKey || ev.ctrlKey || ev.metaKey || t.isContentEditable) return;
-        if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph]')) return;
+        if (!this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || t.isContentEditable) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph], [role=region][tabindex]')) return;
+        const box = this.$refs.player.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > innerHeight) return;
         if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
           ev.preventDefault();
           this.go(this.step + (ev.key === 'ArrowRight' ? 1 : -1));
@@ -143,6 +173,7 @@
         }
       },
       async run() {
+        if (this.loading) return;
         const run = ++this.runs;
         this.busy = true;
         this.error = '';
@@ -172,8 +203,9 @@
       init() {
         const q = new URLSearchParams(location.search).get('step');
         const h = /^#s(\d+)$/.exec(location.hash);
-        const n = Number(q || (h && h[1]) || 1);
-        this.step = Math.min(Math.max(1, n || 1), total);
+        this.labels = [...document.querySelectorAll('[data-step-label]')].map((x) => x.textContent);
+        this.ask(q || (h && h[1]));
+        this.hear();
         // Both ways: a node chosen in the graph moves to the next step on it.
         window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
         this.$nextTick(() => {
@@ -193,21 +225,28 @@
       id: first,
       chosen: null,
       failed: '',
-      missed: null,
       init() {
+        this.hear();
         window.addEventListener('gf:node', (ev) => this.node(ev.detail.node));
-        // Back and forward; a plain in-page anchor fires it too and leaves the situation alone.
+        // Back and forward; a plain in-page anchor fires it too, names the view already shown and
+        // leaves it alone.
         window.addEventListener('popstate', () => {
-          if ((new URLSearchParams(location.search).get('case') || first) !== this.id) this.restore(true);
+          const q = new URLSearchParams(location.search);
+          const other = (q.get('case') || first) !== this.id;
+          if (other || Number(q.get('step') || 1) !== this.step) this.restore(other);
         });
         const q = new URLSearchParams(location.search);
         this.restore(q.has('case') || q.has('step'));
       },
-      /** The situation and step the address names; an unknown one is the first. */
-      restore(show) {
+      /** The situation and step the address names; an unknown situation is the first one. */
+      async restore(show) {
         const q = new URLSearchParams(location.search);
         const id = q.get('case');
-        return this.open(cases.some((c) => c.id === id) ? id : first, Number(q.get('step')) || 1, show);
+        const known = id === null || cases.some((c) => c.id === id);
+        await this.open(known && id ? id : first, q.get('step'), show);
+        if (known || !this.ready) return;
+        this.adjusted = true;
+        this.write();
       },
       address(url, n) {
         url.searchParams.set('case', this.id);
@@ -223,14 +262,18 @@
         url.searchParams.set('step', '1');
         url.hash = '';
         history.pushState(null, '', url);
-        await this.open(id, 1, true);
+        await this.open(id, '1', true);
         if (playing && this.ready) this.play();
       },
-      async open(id, n, show) {
+      async open(id, step, show) {
         this.id = id;
         this.failed = '';
         this.missed = null;
-        // The path drawn for the situation before no longer holds, nor does its proof.
+        this.adjusted = false;
+        this.copied = '';
+        // Until the new situation is here nothing can be stepped or checked: the steps and the
+        // data on the page still belong to the one before. Its drawn path and its proof go at once.
+        this.loading = true;
         this.runs += 1;
         this.busy = false;
         this.digest = '';
@@ -245,14 +288,34 @@
           this.nodes = c.steps.map((s) => s.node);
           this.edges = c.steps.map((s) => s.edge);
           this.offsets = c.steps.map((s) => s.offset);
-          this.step = Math.min(Math.max(1, n), this.total);
+          this.labels = c.steps.map((s) => s.label);
+          this.loading = false;
           this.ready = true;
+          this.ask(step);
           this.mark();
           if (show) this.$nextTick(() => this.focus(false, true));
         } catch (e) {
           if (this.id !== id) return;
+          this.loading = false;
           this.ready = false;
           this.failed = String(e.message || e);
+          // The graph must not keep a place of the situation before.
+          window.dispatchEvent(new CustomEvent('gf:step', { detail: { n: 0, node: '', edge: '' } }));
+        }
+      },
+      /** Bring the current moment's chip into the strip: on every step, and when the strip gets its
+       * size (a hidden one cannot be scrolled, and nothing says when the player is revealed). */
+      strip() {
+        const chip = this.$refs.strip.querySelector('[aria-current=step]')?.closest('li');
+        if (chip) this.$refs.strip.scrollLeft = chip.offsetLeft - 96;
+      },
+      /** Copy the address of this view; where the browser refuses, say where to find it. */
+      async share() {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          this.copied = 'yes';
+        } catch {
+          this.copied = 'no';
         }
       },
       /** The step shown now; an empty one until the situation is loaded. */
@@ -262,7 +325,7 @@
       /** A node was chosen in the graph: go to its step, or say which situations reach it. */
       node(id) {
         this.missed = null;
-        if (!this.ready || this.seek(id)) return;
+        if (!id || !this.ready || this.seek(id)) return;
         this.missed = this.cases.filter((c) => c.nodes.includes(id));
       },
     }));

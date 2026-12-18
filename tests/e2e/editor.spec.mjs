@@ -217,11 +217,15 @@ test('the graph follows the plan, leads to a field and keeps the last readable v
   const now = () => figure.evaluate((f) => f.querySelector('[x-ref=canvas]').__gf.cy.nodes('.now').map((n) => n.id()));
   await expect.poll(now).toEqual(['window']);
 
-  // An edit redraws the step, its text and the open inspector, and drops the older path.
+  // A simulation moves the drawing to where the cycle ended, which ends the reader's choice.
   await page.locator('[data-editor=simulate]').click();
   await expect(figure).toHaveAttribute('data-traced', /\d+/);
+  await expect(figure.locator('[data-graph-inspector]')).toBeHidden();
+
+  // An edit redraws the step, its text and the open inspector, and drops the older path.
+  await text.getByRole('button', { name: /7 days to answer/ }).click();
   await page.locator('[data-field="window.duration"]').fill('9d');
-  await page.locator('[data-field="window.duration"]').press('Tab');
+  await page.locator('[data-field="window.duration"]').press('Enter');
   await expect(text).toContainText('9 days to answer');
   await expect(figure.locator('[data-graph-inspector]')).toContainText('9 days to answer');
   await expect(figure).not.toHaveAttribute('data-traced', /.*/);
@@ -230,6 +234,7 @@ test('the graph follows the plan, leads to a field and keeps the last readable v
   // finding names the field just edited, the drawing stays and the page says so.
   const threshold = page.locator('[data-field="quorum.threshold"]');
   await threshold.fill('1.5');
+  await expect(figure.locator('[data-graph-inspector]'), 'the reader went to another step').toBeHidden();
   await threshold.press('Tab');
   await expect(page.locator('[data-issue=schema]')).toContainText('How many friends must confirm they could not reach you');
   await expect(page.locator('[data-editor=stale]')).toContainText('The engine cannot read the plan');

@@ -263,6 +263,7 @@
       home: 1,
       from: null,
       pinch: null,
+      finger: { x: 0, y: 0, swiped: false },
       hintTimer: null,
       init() {
         this.fig = this.$el;
@@ -299,10 +300,14 @@
           // to the one Cytoscape hands its events.
           cy.__v_skip = true;
           this.cy = cy;
-          this.cy.on('tap', 'node.node', (ev) => this.pick(ev.target.id(), false));
-          this.cy.on('tap', (ev) => ev.target === ev.cy && this.select(null, false));
+          const chosen = (act) => (ev) => !this.finger.swiped && act(ev);
+          this.cy.on('tap', 'node.node', chosen((ev) => this.pick(ev.target.id(), false)));
+          this.cy.on('tap', chosen((ev) => ev.target === ev.cy && this.pick('', false)));
           this.$refs.canvas.__gf = this;
           await this.draw();
+          // The player shows its bar only once its situation is loaded, which can be later.
+          const bar = this.bar();
+          if (bar) this.ro.observe(bar);
           if (focus) this.select(focus, false);
         } catch (e) {
           this.state = 'error';
@@ -355,8 +360,8 @@
         const scale = Math.min(1, width / laid.width);
         let h = this.full ? window.innerHeight - 72 : Math.max(220, Math.ceil(laid.height * scale) + 4);
         // On a phone or tablet the drawing takes about half the screen, so the narration beside
-        // it stays in view.
-        if (max && !this.full) h = Math.min(h, innerWidth < 1024 ? Math.max(220, Math.round(innerHeight / 2)) : max);
+        // it stays in view, and never reaches under the bar of the player it stands in.
+        if (max && !this.full) h = Math.min(h, innerWidth < 1024 ? Math.max(220, Math.min(Math.round(innerHeight / 2), this.room())) : max);
         this.$refs.canvas.style.height = `${h}px`;
         const sel = this.selected && this.selected.id;
         const els = elements(this.graph, laid, dir, size);
@@ -372,6 +377,19 @@
         if (this.now) this.mark(this.now, this.via);
         this.fig.dataset.dir = dir;
         this.fig.dataset.scale = this.cy.zoom().toFixed(2);
+      },
+      /** The controls of the player this drawing stands in; null outside of one. */
+      bar() {
+        return this.fig.closest('#player')?.querySelector('[data-scrubber]') ?? null;
+      },
+      /** The height left for the canvas between the top of its player, where a deep link and every
+       * step bring the page, and the player's bar at the bottom of the screen. */
+      room() {
+        const player = this.fig.closest('#player');
+        const bar = this.bar();
+        if (!bar) return Infinity;
+        const above = this.$refs.canvas.getBoundingClientRect().top - player.getBoundingClientRect().top;
+        return Math.floor(innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - above - bar.offsetHeight - 8);
       },
       /** The whole drawing; one taller than the canvas (a height limit) fits the width and
        * starts at the top, the current step then keeps itself in view. */
@@ -413,8 +431,16 @@
       /** Two fingers pinch and pan; one finger is left to the page unless in full screen. */
       touch(ev) {
         const t = ev.touches;
+        if (ev.type === 'touchstart') this.finger = { x: t[0].clientX, y: t[0].clientY, swiped: false };
         if (t.length !== 2) {
           this.pinch = null;
+          // Cytoscape listens on the window and holds the page still when a finger starts on a
+          // card. Outside full screen it does not hear one finger move, so the page scrolls from
+          // anywhere; the tap it then reports at the end is a swipe, not a choice.
+          if (ev.type === 'touchmove' && !this.full) {
+            ev.stopPropagation();
+            if (Math.hypot(t[0].clientX - this.finger.x, t[0].clientY - this.finger.y) > 8) this.finger.swiped = true;
+          }
           return;
         }
         ev.preventDefault();
@@ -456,6 +482,10 @@
       toggleFull() {
         this.full = !this.full;
         document.documentElement.classList.toggle('overflow-hidden', this.full);
+        // Full screen covers the page, so nothing behind it can be reached by keyboard.
+        for (let el = this.fig; el !== document.body; el = el.parentElement) {
+          for (const x of el.parentElement.children) if (x !== el) x.inert = this.full;
+        }
         this.cy.userZoomingEnabled(this.full);
         this.cy.userPanningEnabled(this.full);
         this.$nextTick(() => this.draw());
@@ -481,7 +511,8 @@
       /** A reader chose a node (a tap, the text version, the inspector): select it and say so,
        * so a simulation on the page can move to the step on it. */
       pick(id, center) {
-        this.select(id, center);
+        // Without the drawing the text version still moves the simulation.
+        if (this.cy) this.select(id, center);
         window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id } }));
       },
       /** Mark the node the simulation's current step is on and the edge that led to it, and bring
@@ -492,6 +523,8 @@
         if (!this.cy) return;
         this.cy.elements('.now').removeClass('now');
         if (edge) this.cy.$id(edge).addClass('now');
+        // The inspector explains the node the reader chose; a step elsewhere ends that choice.
+        if (this.selected && this.selected.id !== node) this.select('', false);
         const n = node && this.cy.$id(node);
         if (!n || n.empty()) return;
         n.addClass('now');

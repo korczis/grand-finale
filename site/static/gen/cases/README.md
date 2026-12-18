@@ -15,30 +15,32 @@ description: "The situations of the how-it-works page: every engine run on the r
 |---|---|
 | [automated-activity.cs.json](automated-activity.cs.json) | Běží jen automat |
 | [automated-activity.en.json](automated-activity.en.json) | Only automation is active |
-| [cancel-after-effect.cs.json](cancel-after-effect.cs.json) | Zastavíš to až po předání |
-| [cancel-after-effect.en.json](cancel-after-effect.en.json) | You stop it after the handover |
+| [cancel-after-effect.cs.json](cancel-after-effect.cs.json) | Zkusíš to zastavit až po předání |
+| [cancel-after-effect.en.json](cancel-after-effect.en.json) | You try to stop it after the handover |
 | [cancel-during-hold.cs.json](cancel-during-hold.cs.json) | Zastavíš to v ochranné lhůtě |
 | [cancel-during-hold.en.json](cancel-during-hold.en.json) | You stop it during the hold |
-| [channel-outage.cs.json](channel-outage.cs.json) | Vypadne operátor |
+| [channel-outage.cs.json](channel-outage.cs.json) | Vypadne poskytovatel spojení |
 | [channel-outage.en.json](channel-outage.en.json) | A provider goes down |
-| [conflicting-attestations.cs.json](conflicting-attestations.cs.json) | Přátelé si odporují |
-| [conflicting-attestations.en.json](conflicting-attestations.en.json) | Friends contradict each other |
+| [conflicting-attestations.cs.json](conflicting-attestations.cs.json) | Přítel si protiřečí |
+| [conflicting-attestations.en.json](conflicting-attestations.en.json) | A friend contradicts themselves |
 | [forged-and-replayed.cs.json](forged-and-replayed.cs.json) | Někdo podvrhne tvou odpověď |
 | [forged-and-replayed.en.json](forged-and-replayed.en.json) | Someone forges your reply |
 | [forged-attestations.cs.json](forged-attestations.cs.json) | Někdo se vydává za přátele |
 | [forged-attestations.en.json](forged-attestations.en.json) | Someone poses as your friends |
 | [friend-confirms-contact.cs.json](friend-confirms-contact.cs.json) | Přítel tě zastihne |
 | [friend-confirms-contact.en.json](friend-confirms-contact.en.json) | A friend reaches you |
+| [friends-disagree.cs.json](friends-disagree.cs.json) | Přátelé se neshodnou |
+| [friends-disagree.en.json](friends-disagree.en.json) | Friends disagree |
 | [late-confirmation.cs.json](late-confirmation.cs.json) | Odpovíš pozdě |
 | [late-confirmation.en.json](late-confirmation.en.json) | You reply late |
 | [malformed-and-duplicates.cs.json](malformed-and-duplicates.cs.json) | Přijde poškozená a zdvojená zpráva |
 | [malformed-and-duplicates.en.json](malformed-and-duplicates.en.json) | A damaged message and a duplicate arrive |
-| [no-agreement.cs.json](no-agreement.cs.json) | Servery se neshodnou |
-| [no-agreement.en.json](no-agreement.en.json) | The servers do not agree |
+| [no-agreement.cs.json](no-agreement.cs.json) | Servery neodpoví včas |
+| [no-agreement.en.json](no-agreement.en.json) | The servers do not answer in time |
 | [partition-recovery.cs.json](partition-recovery.cs.json) | Síť se rozdělí a zase spojí |
 | [partition-recovery.en.json](partition-recovery.en.json) | The network splits and heals |
-| [silent-release.cs.json](silent-release.cs.json) | Nikdo tě nezastihne |
-| [silent-release.en.json](silent-release.en.json) | Nobody can reach you |
+| [silent-release.cs.json](silent-release.cs.json) | Dva přátelé tě nezastihnou |
+| [silent-release.en.json](silent-release.en.json) | Two friends cannot reach you |
 | [timely-confirmation.cs.json](timely-confirmation.cs.json) | Ozveš se včas |
 | [timely-confirmation.en.json](timely-confirmation.en.json) | You reply in time |
 
