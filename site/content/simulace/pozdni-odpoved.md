@@ -307,6 +307,14 @@ title = "Nedosažená shoda serverů vede na pauzu"
 path = "pro-koho/rodinna-firma/"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
 
+[[extra.read_in]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.read_in]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"

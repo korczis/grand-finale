@@ -37,6 +37,97 @@ view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[extra.article]
+characters = 4564
+checklist = ["Vyber člověka, který je u tebe do hodiny, ne toho, kdo tě má nejradši.", "Dej mu náhradní klíč nebo číslo na někoho, kdo ho má.", "Řekni mu, od které chvíle má volat 112 a přestat hledat sám.", "Nastav si nouzový kontakt na zamčené obrazovce telefonu.", "Po rozchodu, hádce nebo stěhování nejdřív uprav plán, potom všechno ostatní."]
+minutes = 5
+outside = ["https://www.bkb.cz/pomoc-obetem/", "https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.article.links]]
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.article.links]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "simulace/potvrzeni-pritelem/"
+title = "Simulace: Potvrzení přítelem uzavře cyklus"
+
+[[extra.article.links]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.questions]]
+a = "Ať zavolá. Dispečer se zeptá na to podstatné a poradí, co dál. Kontakt nemusí nic dokazovat a nemá čekat na plán. Pomůže, když zná tvoji adresu, patro a ví, kdo má klíč."
+q = "Co když se kontakt ke mně nedostane a neví, jestli volat 112?"
+
+[[extra.article.questions]]
+a = "Z textu samotného ne. Domluvte si, že kontakt nejdřív zavolá tobě na číslo, které už má, a potom zajde jen k tobě domů. Když ho zpráva posílá na jiné místo nebo chce peníze, pravá není."
+q = "Dá se poznat, že zprávu poslal plán, a ne podvodník?"
+
+[[extra.article.questions]]
+a = "Plán polohu nezná a nepotřebuje. Jestli ji s někým sdílíš, je to dohoda mezi vámi dvěma. Měj na paměti, že sdílení běží pořád, kdežto upozornění odejde jen tehdy, když neodpovíš."
+q = "Mám kontaktu dát i přístup k poloze telefonu?"
+
+[[extra.article.sections]]
+body = """
+Zpráva je jen začátek. Pro Marka ten večer vypadá takhle: přečte si, že se Lea neozývá, obuje se a jde k jejím dveřím. Zazvoní. Nic. A teď teprve přijde otázka, na kterou v žádné zprávě není místo. Má klíč? Smí dovnitř? Komu volat, když uvnitř hraje rádio a nikdo neotvírá?
+
+Odpovědi musí mít dřív, než zazvoní telefon. Lea mu je může říct za pár minut u kávy. „Klíč je u domovnice. Když neotevřu, odemkni a zavolej na mě ode dveří. Když tam budu a nebude mi dobře, volej rovnou 112.“ Tím mu dala to nejcennější: svolení nerozpakovat se.
+
+Špatně vybraný kontakt to zjistí až ve chvíli, kdy zprávu čte. Dcera na druhém konci republiky by se bála stejně, jen by neměla co dělat. Může být v [plánu](/grand-finale/slovnik/#plan) taky, zpráva odejde všem najednou, ale aspoň jeden z vybraných lidí má mít blízko ke dveřím. Jak to vypadá u někoho, kdo si hlídá i svůj klid, líčí stránka pro ty, kdo [žijí sami](/grand-finale/pro-koho/ziju-sam/)."""
+id = "article-day"
+title = "Marek stojí u dveří a zvoní podruhé"
+
+[[extra.article.sections]]
+body = """
+Simulace zná dvě podoby téhle prosby a snadno se spletou. V první se plán ptá [přátel](/grand-finale/slovnik/#friend). Ana má 3 dny na to, aby Janu sehnala, a její [podpis „zastihla jsem ji“](/grand-finale/akce/atestovat-kontakt/) [cyklus](/grand-finale/slovnik/#cycle) zavře. Plán na ni čeká a něco s její odpovědí udělá. Cena je příprava: Ana potřebuje vlastní klíč a musí vědět, co podepisuje.
+
+Ve druhé podobě jde jen o upozornění. Mai se na cestě domů do 90 minut neozve a [sestra se spolubydlící dostanou zprávu](/grand-finale/scenare/vecerni-cesta-domu/). Nic nepodepisují a plán po nich nic nechce. Je to rychlé, ale jednosměrné. Nemá ani [ochrannou lhůtu](/grand-finale/slovnik/#hold), protože ta patří k předání. Mai tu může na poslední chvíli odpovědět jen do doby, než se shodnou servery, a v jejím běhu to trvalo 2 minuty.
+
+Ptej se tedy, co má být potom. Když na odpovědi závisí další krok, třeba předání archivu, patří ten člověk mezi [přátele, kteří podepisují](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). Když má prostě zvednout telefon a jít, stačí upozornění. Text si u něj zatím nenapíšeš: simulované upozornění říká jen to, že se kontakt nepodařilo navázat a důvod není známý."""
+id = "article-choose"
+title = "Má ti odpovědět, nebo jen vyběhnout?"
+
+[[extra.article.sections]]
+body = """
+Před dvěma lety byl nouzovým kontaktem partner a dávalo to smysl. Dnes je to bývalý partner, který nechce slyšet ne. V plánu ale pořád stojí jeho jméno. Jednou večer se ti vybije telefon a on dostane zprávu, že se s tebou nedaří spojit. Někdo, komu se vyhýbáš, má najednou důvod stát u tvých dveří a pocit, že je to jeho povinnost. Tady nehrozí planý poplach. Hrozí skutečné setkání, a zpráva, která ho spustila, zpátky vzít nejde.
+
+Plán to nemůže poznat. Nic neví o rozchodech, hádkách ani o soudních zákazech. Poznáš to ty, a to v den, kdy se vztah změní. Jméno v plánu patří na stejný seznam jako výměna zámku. [Novou verzi podepiš](/grand-finale/akce/upravit-plan/) ten samý den. A jestli se někoho bojíš, obrať se na [Bílý kruh bezpečí](https://www.bkb.cz/pomoc-obetem/), který v Česku pomáhá obětem trestných činů, ne na plán.
+
+Mírnější varianta téhož se stává každé léto: Marek je u moře. Zprávu si přečte na pláži a může leda volat. U upozornění plán na jeho odpověď nečeká, náhradníka nehledá a po odeslání končí. Proto měj v plánu dva lidi, kteří nejezdí na dovolenou spolu."""
+id = "article-trouble"
+title = "Kontakt, který už kontaktem být nemá"
+
+[[extra.article.sections]]
+body = """
+Tahle verze nikomu nezavolá ani nenapíše, upozornění jen simuluje. Nejlepší náhradu máš v kapse. Většina telefonů umí ukázat nouzový kontakt na zamčené obrazovce, takže ho najde i cizí člověk, který tě potká, když ti nebude dobře. Nastavení zabere chvilku. Když jde o vážnou věc, volá se [tísňová linka 112](https://digital-strategy.ec.europa.eu/en/policies/112) a na žádnou zprávu se nečeká.
+
+Pak zajdi za svým Markem s náhradním klíčem a vyzkoušejte si to naostro: zavolej mu, ať se přijde podívat. Zjistíte, že klíč jde ztuha, že nezná kód od domu nebo že zvonek už rok nefunguje. Nic z toho by nevyřešil sebelepší plán.
+
+Potom si vedle sebe pusť dva běhy. V prvním [Ana Janu zastihne](/grand-finale/simulace/potvrzeni-pritelem/) a stačí jeden podpis. Ve druhém spadne SMS brána, plán nemá dost ověřených cest a [nikoho neosloví](/grand-finale/scenare/vypadek-kontaktu/). Právě ten druhý ukaž svému kontaktu. Ať ví, že když od plánu nic nepřišlo, [neznamená to, že je všechno v pořádku](/grand-finale/pravidla/neznamy-stav/)."""
+id = "article-today"
+title = "Co funguje ještě dnes večer"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
@@ -347,6 +438,10 @@ use_cases = ["cautious-policy", "archive-handover"]
 path = "pro-koho/motorkari/"
 title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
 [[extra.related]]
 description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
 family = "release"
@@ -388,7 +483,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -444,32 +539,22 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.simulated_by]]
-kind = "typ účinku"
-ref = "effect.simulated_notify"
+kind = "uzel plánu"
+ref = "node.attestation"
 
 [[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
 [extra.task]
 path = "konektory/predani/#upozornit-cloveka-nebo-tym"
 title = "Upozornit člověka nebo tým"
 
 [extra.text]
-configure = ["Zeptej se kontaktu, jestli roli přijímá, a vysvětli mu, co zpráva znamená a co ne.", "Napiš klidnou zprávu: že se neozýváš, jak tě zkusit zastihnout a jak dát plánu vědět výsledek.", "Zvol, po kolika zmeškaných cyklech se má eskalovat a jak dlouhou má kontakt lhůtu.", "Vyzkoušej si v simulaci, jak potvrzení přítele cyklus uzavře."]
+configure = ["Zeptej se kontaktu, jestli roli přijímá, a vysvětli mu, co zpráva znamená a co ne.", "Domluv se s kontaktem předem, jak tě zkusí zastihnout a jak dá plánu vědět výsledek; vlastní text do žádosti dnes napsat nejde.", "Zvol, po kolika zmeškaných cyklech se má eskalovat a jak dlouhou má kontakt lhůtu.", "Vyzkoušej si v simulaci, jak potvrzení přítele cyklus uzavře."]
 demo = "Simulace potvrzení přítelem ukáže eskalaci: okno vyprší na zdravých kanálech, přítelkyně Ana podepíše, že tě zastihla, a cyklus se uzavře bez jakéhokoli předání. Simulace výpadku kontaktu ukáže, že bez ověřeného mlčení se nikdo neburcuje."
-failure = "Když se zprávu nepodaří doručit, hostitel to zapíše a plán pokračuje podle svého pravidla, třeba dalším kontaktem. Když kontakt v lhůtě nic neoznámí, není to důkaz ničeho; plán se řídí dalšími podmínkami, ne domněnkou."
+failure = "Když se zprávu nepodaří doručit, hostitel to zapíše a plán čeká na ostatní přátele, které oslovil zároveň. Když kontakt v lhůtě nic neoznámí, není to důkaz ničeho; plán se řídí dalšími podmínkami, ne domněnkou."
 inputs = ["ověřené mlčení na zdravých kanálech", "předem napsaná zpráva a nouzový kontakt"]
 interacts = "Navazuje na kanály, které tě zkoušely zastihnout, a předchází každému předání. Podepsané potvrzení kontaktu je svědectví, ne povolení: rozhoduje plán."
 name = "Nouzová eskalace"
@@ -482,7 +567,7 @@ retention = "Deník účinků uchová identifikátor účinku, kontakt, čas ode
 story = "Lea žije sama a pracuje na volné noze, takže by si týden jejího mlčení nikdo nevšiml. Jako nouzový kontakt určila souseda Marka a předem mu vysvětlila, co zpráva znamená. Když Lea s chřipkou prospí dva dny a nereaguje na výzvy, plán napíše Markovi, ať zazvoní. Marek ji najde v posteli s čajem a podepíše, že ji zastihl. Cyklus se uzavře a nikomu dalšímu nic neodejde."
 story_title = "Soused se podívá"
 threats = "Zbytečný poplach vyděsí lidi, kteří tě mají rádi, proto ji spouští jen ověřené mlčení, nikdy výpadek kanálu. Zpráva nesmí prozradit víc, než kontakt potřebuje: kde jsi, s kým a co máš v plánu dál, do ní nepatří. Kdo zprávu podvrhne jménem plánu, může někoho vylákat; kontakt má vědět, jak pravou zprávu pozná. Odeslanou nejde vzít zpět."
-timing = "Kontakt má lhůtu, aby tě zkusil zastihnout. Jeho podepsané potvrzení, že tě zastihl, cyklus uzavře a nic dalšího se nestane. Odeslaná zpráva zůstane u něj; když se ozveš sám, plán mu může poslat uklidňující zprávu."
+timing = "Kontakt má lhůtu, aby tě zkusil zastihnout. Jeho podepsané potvrzení, že tě zastihl, cyklus uzavře a nic dalšího se nestane. Odeslaná zpráva zůstane u něj. Když se ozveš sám, plán mu to neoznámí: napiš mu hned ty."
 valid = "Spustí ji jen ověřené mlčení: výzva vypršela bez odpovědi a kanály byly po celé okno prokazatelně zdravé. Když je stav kanálů neznámý, plán se pozastaví a nikoho neburcuje. Opatrnější plán počká i na druhý zmeškaný cyklus."
 visibility_note = "Zprávu čte jen nouzový kontakt. Nic dalšího se nepředává a nic se nezveřejňuje."
 what = "Dřív než se cokoli předá, plán napíše člověku, kterého jsi určil jako nouzový kontakt: neozýváš se, zkus ho zastihnout. Je to prosba o pomoc, ne oznámení, že se ti něco stalo. Mlčení neznamená nedosažitelnost a nedosažitelnost neznamená neštěstí."

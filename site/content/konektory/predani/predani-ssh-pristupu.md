@@ -38,6 +38,93 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[extra.article]
+characters = 4427
+checklist = ["Rozhodni, jestli nástupce nemůže mít účet s omezenými právy už dnes.", "Přečtěte si při setkání otisk jeho klíče i otisky serverů.", "Nech ho přihlásit se z jeho počítače a z jeho sítě, zatímco sedíš vedle.", "Zapiš, odkud se na servery smí, kdo platí účet u poskytovatele a co čeká na heslo po restartu.", "Starý klíč odeber teprve potom, co se nový opravdu přihlásil."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
+[[extra.article.links]]
+path = "architektura/model-hrozeb/"
+title = "Model hrozeb a soukromí"
+
+[[extra.article.links]]
+path = "simulace/vypadek-kontaktu/"
+title = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.article.links]]
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.article.questions]]
+a = "Protože ze záznamů nepoznáš, kdo se přihlásil, a když jeden člověk odejde, musíš klíč měnit všem. S vlastními klíči smažeš jediný řádek a ostatní si toho nevšimnou. Totéž platí o klíčích v plánu: [každý má svůj](/grand-finale/akce/zaregistrovat-klic/)."
+q = "Proč nemít jeden společný klíč pro celý tým?"
+
+[[extra.article.questions]]
+a = "Ano. Klíč bez hesla otevře servery každému, kdo si na chvíli půjčí její notebook. Heslo ať si nechá jen pro sebe, ani Ondra ho nepotřebuje. Když ho zapomene, vytvoří nový klíč a Ondra podepíše novou verzi plánu."
+q = "Má mít Evin klíč heslo?"
+
+[[extra.article.sections]]
+body = """
+V redakci se o serverech nemluví. Články se otvírají, pošta chodí a Ondra občas napíše, že v noci bude restart. Kolegyně Eva to s příkazovou řádkou umí, ale k jeho strojům se nikdy nepřihlásila. Kdyby měla zasáhnout dnes odpoledne, nevěděla by, na jakou adresu se připojit ani pod jakým jménem.
+
+Samotný klíč je přitom nejkratší část práce. Eva si vytvoří dvojici, soukromou půlku si nechá a Ondrovi dá veřejnou. Je to řádek textu. V [podepsaném plánu](/grand-finale/pravidla/autorizovana-revize/) může ležet libovolně dlouho, protože soukromou půlku z něj nikdo nezjistí.
+
+Teprve za tím řádkem začíná to podstatné: co s ním Eva smí. Účet, který umí jen restartovat web, je něco jiného než účet, který na stroji může všechno. Ondra to rozhoduje teď, v klidu. Kdyby to nechal otevřené, rozhodl by za něj ten, kdo bude mít zrovna naspěch. A ve spěchu dostane každý všechno."""
+id = "article-day"
+title = "Jeden řádek textu, který zatím nic neotvírá"
+
+[[extra.article.sections]]
+body = """
+Zní to jako rýpnutí, ale je to ta nejužitečnější otázka. Komu chceš jednou svěřit všechny servery, ten může mít malý účet už dnes. Eva se naučí, kde co je, a Ondra uvidí, kdy se přihlásila. [Plán](/grand-finale/slovnik/#plan) k tomu není potřeba. Cena je jeden živý klíč navíc, o který se musí někdo starat.
+
+Čekat má smysl, když přístup dřív mít nemá, třeba kvůli poště celé redakce. Pak ale platíš jinde. Kdo má klíč ve správnou chvíli přidat, musí na server sám smět. Plán by tak držel moc, kterou jsi Evě právě odepřel. Připrav proto účet předem a nech plánu jen poslední drobný krok.
+
+OpenSSH ti přitom pomůže. U klíče jde omezit, odkud a k čemu smí sloužit, a přístup lze vydat i jako certifikát, který sám vyprší. Dočasný správce tak nezůstane správcem jen proto, že se na něj zapomnělo. Pro placenou službu, kam se přes SSH nechodí, je tu [předání API tokenu](/grand-finale/konektory/predani/predani-api-tokenu/). A co má Eva uvnitř udělat, jí žádný klíč neřekne. To patří do [provozního předání](/grand-finale/konektory/predani/provozni-predani/)."""
+id = "article-choose"
+title = "Proč jí ten přístup nedáš hned?"
+
+[[extra.article.sections]]
+body = """
+Eva má všechno, co jí předání slíbilo. Klíč na serveru je, adresu zná, a spojení přesto skončí bez jediného slova. Ondra kdysi povolil přihlášení jen ze své domácí adresy a dávno na to zapomněl. Podobně zaskočí heslo pro správcovské příkazy, které nikdo nezapsal, nebo disk, který po restartu čeká na heslo u konzole. Klíč funguje a člověk je přesto venku.
+
+Ze seznamu to nepoznáš, jen z pokusu na jejím počítači a v její síti. Při prvním přihlášení se navíc program zeptá na otisk serveru. Když ho Eva nemá s čím porovnat, potvrdí cokoli, i podvržený stroj.
+
+A teď to vážnější. Kdo má na serveru plná práva, přečte poštu, rozepsané texty i zprávy lidí, kteří se redakci svěřili. Odebraným klíčem už se podruhé nepřihlásí. Co si zkopíroval, to mu ale zůstane, a mohl si nechat i jiný vchod. Tuhle mez popisuje [model hrozeb](/grand-finale/architektura/model-hrozeb/) otevřeně. Jestli Eva k takovým datům smí, nerozhoduje Ondra ani plán, ale redakce, její smlouvy a právník."""
+id = "article-trouble"
+title = "Klíč sedí, síť nepustí"
+
+[[extra.article.sections]]
+body = """
+Eva se ze svého počítače přihlásí na jeden server a zjistí, jestli běží web. To je ta snadná půlka. Potom ať zkusí, co její účet umět nemá: vypsat složku s poštou redakce nebo přidat dalšího uživatele. Když to projde, dostala víc, než Ondra zamýšlel, a seznam práv se musí opravit. Nakonec účet nechte, nebo zavřete, podle toho, jak jste se rozhodli.
+
+Plán za vás dnes klíč nepřidá. Tahle verze jen simuluje rozhodování a tenhle krok v ní chybí i nanečisto. Užitečný je ale [výpadek, který potkal Tomáše](/grand-finale/simulace/vypadek-kontaktu/). SMS brána spadla po 2 dnech, o cestě přes Git nebyly zprávy a plán se zastavil. Kdyby na něm visel Evin přístup, nedostala by ho. [Novou verzi plánu](/grand-finale/akce/upravit-plan/) navíc může podepsat jen Ondra. Co redakce potřebuje každý den, musí mít zařízené jinak.
+
+Nakonec najděte účet u poskytovatele. Server, který nikdo nezaplatí, zmizí i se všemi klíči. Druhý kontakt pro faktury přidáte hned. Další slabá místa vlastního provozu shrnuje stránka pro ty, kdo si [servery spravují sami](/grand-finale/pro-koho/integratori/)."""
+id = "article-today"
+title = "Zkuste i to, co Evin klíč dovolit nemá"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -386,19 +473,9 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
 
 [extra.task]
 path = "konektory/predani/#predat-pristup-nebo-obnovu"
@@ -407,7 +484,7 @@ title = "Předat přístup nebo obnovu"
 [extra.text]
 configure = ["Sepiš servery, které nástupce převezme, a jaká práva na nich bude potřebovat.", "Ověř s nástupcem otisk jeho veřejného klíče a zaregistruj ho v plánu.", "Připrav na serverech účet nebo záznam, který plán jen aktivuje.", "V simulaci výpadku kanálu si ověř, že ticho na nefunkčním kanálu nic nespustí."]
 demo = "Simulace výpadku kontaktu ukáže, že ticho na kanálu, o kterém není prokázáno, že funguje, skončí stavem neznámo a žádný přístup se nepřidá."
-failure = "Když server není dosažitelný, aktivace se zapíše jako nedokončená a zkusí se znovu; přidání téhož klíče podruhé nic nezmění. Bez dostatečných důkazů se nic nepřidá."
+failure = "Když server není dosažitelný, aktivace se zapíše jako nedokončená. Opakovat ji dnešní verze neumí; pozdější pokus by neškodil, protože přidání téhož klíče podruhé nic nezmění. Bez dostatečných důkazů se nic nepřidá."
 inputs = ["ověřený veřejný klíč nástupce", "seznam serverů a práv", "rozhodnutí plánu"]
 interacts = "Bývá součástí provozního předání a postupu obnovy. Tokeny k API se předávají zvlášť, každý pod vlastním pravidlem."
 name = "Předání SSH přístupu"
@@ -417,7 +494,7 @@ payload = ["Přístup na vyjmenované servery pro veřejný klíč nástupce.", 
 permissions = ["Ověřený veřejný klíč nástupce, zaregistrovaný v plánu.", "Na serverech: připravený, zatím neaktivní záznam pro jeho klíč, nebo účet s omezenými právy.", "Žádný soukromý klíč v plánu, v repozitáři ani na webu."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Aktivace klíče nástupce", "Záznam výsledku"]
 retention = "Deník zapíše otisk přidaného veřejného klíče, servery a čas. Soukromé klíče nikdo neukládá."
-story = "Ondra sám drží servery malé redakce. Do plánu zaregistruje veřejný klíč kolegyně Evy, jehož otisk si s ní přečetl u kávy. Když Ondrovi jednou vypadne domácí připojení na celý víkend, plán ví, že jeho kanál nefungoval, a nic nespustí. Evin klíč zůstane neaktivní a v pondělí Ondra cyklus potvrdí."
+story = "Ondra sám drží servery malé redakce. Do plánu zaregistruje veřejný klíč kolegyně Evy, jehož otisk si s ní přečetl u kávy. Když Ondrovi jednou vypadne domácí připojení na celý víkend, plán to nepozná, ale okno je delší než víkend a nic se nespustí. Evin klíč zůstane neaktivní a v pondělí Ondra cyklus potvrdí."
 story_title = "Server se otevře jinému klíči"
 threats = "Kdo zná tvůj soukromý klíč, je pro server tebou; proto se nepředává a nástupce dostane vlastní. Podvržený veřejný klíč by otevřel servery cizímu člověku, a proto ho ověř s nástupcem osobně. Přístup nástupce má mít jen ta práva, která potřebuje. Kdyby přece jen musel jít tvůj klíč, šifruje se pro nástupce na tvém zařízení a po předání se na všech serverech odebere a nahradí."
 timing = "Nástupce se přihlásí svým klíčem a převezme správu podle provozního předání. Pak tvůj klíč ze serverů odebere, takže přístup zůstane jen jemu a dalším, které sám určí."

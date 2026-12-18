@@ -1,0 +1,105 @@
+# Passkey: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Otevři v telefonu seznam uložených otisků a smaž ty, které nejsou tvoje.",
+  "Zjisti, jestli se tvoje přístupové klíče synchronizují, a do kterého účtu.",
+  "Projdi sdílené trezory ve správci hesel a podívej se, kdo do nich ještě vidí.",
+  "Přihlas se přístupovým klíčem na cizím počítači, dokud o nic nejde.",
+  "Ulož si stránky, kterým věříš, do záložek, abys na ně nechodil z e-mailu.",
+]
+en.checklist = [
+  "Open the list of stored fingerprints on your phone and delete those that are not yours.",
+  "Find out whether your passkeys are synced, and into which account.",
+  "Go through the shared vaults in your password manager and see who can still look in.",
+  "Sign in with a passkey on somebody else's computer while nothing depends on it.",
+  "Bookmark the pages you trust, so that you do not go to them from an e-mail.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Připomínka, ve které není na co kliknout"
+en.title = "A reminder with nothing to click"
+cs.body = """
+Eva má v mobilu záložku a v pondělí jí pípne krátká zpráva: plán se ptá. Žádný odkaz, žádný kód. Večer otevře záložku, přiloží prst a může si jít udělat čaj. Opsat nemusí nic, a tak se nemá ani kde splést.
+
+Ta prázdná připomínka je na celé věci nejlepší. Zpráva s kódem je sama o sobě cenná, protože kdo si ji přečte, může odpovědět. Tady by cizí čtenář zjistil jen to, že se má Eva ozvat. A když si zvykne chodit jen přes záložku, může každý odkaz v poště klidně ignorovat, pravý i falešný.
+
+Horší je víkend u rodičů, kde je jen starý počítač. I tam to může jít: na obrazovce se ukáže QR kód, Eva na něj namíří telefon a podepíše v telefonu. Oba přístroje k tomu ale potřebují Bluetooth, a když ho počítač nemá, odpoví rovnou z telefonu. Ten u sebe mít musí. Klíč je věc, i když vypadá jako funkce. [Odpověď na běžnou výzvu](use_case:regular-check-in) tak trvá chvilku, jen nesmíš zapomenout doma to jediné, co umí podepsat.
+"""
+en.body = """
+Eva has a bookmark on her phone, and on Monday it beeps with a short message: the plan is asking. No link, no code. In the evening she opens the bookmark, puts her finger on the sensor and can go and make tea. There is nothing to copy, so there is nothing to get wrong.
+
+That empty reminder is the best part of it. A message with a code is valuable in itself, because whoever reads it can answer. Here a stranger would learn only that Eva is due to answer. And once she is used to going only through the bookmark, she can ignore every link in her mail, real or fake.
+
+A weekend at her parents' is harder, with nothing but an old computer. It may work there too: a QR code appears on the screen, Eva points her phone at it and signs on the phone. But both devices need Bluetooth for that, and if the computer has none, she answers straight from the phone. That she must have with her. A key is a thing, even when it looks like a feature. So the [answer to an ordinary check-in](use_case:regular-check-in) takes a moment, as long as you do not leave at home the only object that can sign it.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Smí se tvůj klíč kopírovat?"
+en.title = "May your key be copied?"
+cs.body = """
+Za slovem „přístupový klíč“ se skrývají dvě dost různé věci. Synchronizovaný klíč se s tebou stěhuje do nového telefonu a ztráta přístroje ho nezničí. Platíš tím, že skutečným klíčem je teď účet, přes který se kopíruje. Klíč v hardwarovém tokenu nezkopíruje nikdo. Ani ty, když ho utopíš.
+
+U jiných služeb se to řeší druhým tokenem v šuplíku. Tady to zatím nejde, protože plán zná jediný tvůj klíč. Kdo chce token, potřebuje vedle něj cestu s kódem, třeba [e-mail](connector:email-check-in). Tím si ale zase otevře dvířka, která chtěl tokenem zavřít. Pro rodinu proto dává větší smysl synchronizovaný klíč a pořádně zamčený účet. Token si nech pro případ, že se bojíš někoho, kdo umí účty přebírat.
+
+Nehledáš spíš něco, co se ti samo připomene? Pak je blíž [oznámení v aplikaci](connector:mobile-push). A když nechceš záviset na žádné stránce, protože ti ji může někdo zablokovat, poslouží [podpis přes PGP](connector:pgp-signed-challenge), který projde kudykoli. Všechny tři jsou zatím jen návrhy, takže se dá rozhodovat v klidu.
+"""
+en.body = """
+The word "passkey" covers two rather different things. A synced key moves with you to a new phone, and losing the device does not destroy it. The price is that the real key is now the account it is copied through. A key in a hardware token cannot be copied by anybody. Not by you either, once you have dropped it in a lake.
+
+With other services the answer is a second token in a drawer. Here that is not possible yet, because the plan knows a single key of yours. If you want a token, you need a way with a code beside it, such as [e-mail](connector:email-check-in). But that opens the very door the token was meant to close. So for a family a synced key and a well locked account make more sense. Keep the token for the case that you fear somebody who knows how to take accounts over.
+
+Are you really looking for something that reminds you by itself? Then a [notification in an app](connector:mobile-push) is closer. And if you do not want to depend on any page, because somebody could block it for you, a [PGP signature](connector:pgp-signed-challenge) travels by any route. All three are only proposals so far, so you can decide at leisure.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Cizí prst na tvém tabletu"
+en.title = "Somebody else's finger on your tablet"
+cs.body = """
+Doma leží tablet, do kterého sis kdysi uložil otisk. Pak ho tam přidalo dítě, aby si mohlo pustit pohádku, a nakonec i babička. Zařízení od té chvíle ví jen to, že ho odemkl někdo, koho zná. Nerozlišuje kdo. Kdyby v něm byl přístupový klíč k plánu, odpověděl by za tebe každý z nich, a ještě v dobré víře, že zavírá otravné okno.
+
+Méně nápadný je sdílený trezor hesel. Pár ho založí kvůli streamování a účtu za elektřinu, uloží do něj všechno a po rozchodu si rozdělí knihy, ale trezor zůstane. Bývalý partner tak může držet kopii klíče, o které už nevíš. Plán [pozná platný podpis](rule:evidence-binding), ne ruku, která ho vytvořila. A platný podpis ho umí umlčet i po termínu, dokud neskončí ochranná lhůta.
+
+Jak si toho všimnout? Žádná zpráva o chybě se neukáže, protože k chybě nedošlo. Najdeš jen odpověď, na kterou si nevzpomínáš. Když se to stane, nestačí změnit heslo. Je potřeba [nová verze plánu](guide:revise-plan) s klíčem, který se nikdy nesdílel.
+"""
+en.body = """
+There is a tablet at home on which you once stored your fingerprint. Then a child added theirs to watch cartoons, and in the end so did Grandma. Since then the device knows only that somebody it recognises has unlocked it. It does not care who. If it held the passkey to your plan, any of them could answer for you, and in the honest belief that they were closing an annoying window.
+
+A shared password vault is less conspicuous. A couple sets it up for streaming and the electricity bill and puts everything into it. When they part they divide the books, but the vault stays. A former partner may thus hold a copy of the key you no longer know about. The plan [recognises a valid signature](rule:evidence-binding), not the hand that made it. And a valid signature can silence it even past the deadline, until the hold ends.
+
+How would you notice? No error appears, because there was none. All you find is an answer you do not remember. When that happens, changing a password is not enough. You need a [new version of the plan](guide:revise-plan) with a key that has never been shared.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Nanečisto u vlastní pošty"
+en.title = "A dry run with your own mailbox"
+cs.body = """
+Stránka, která by přístupový klíč k plánu žádala, neexistuje. Tahle verze jen simuluje jiné cesty a tuhle ani nanečisto. Kdyby tě někdo jménem plánu vyzval, ať si klíč vytvoříš, zavři to.
+
+Přístupové klíče samotné ale fungují už dnes a leckterá poštovní služba je nabízí. Založ si jeden tam a hned ho podrob zkoušce. Přihlas se s ním na počítači u kamaráda. Podívej se, ve kterém účtu leží a čím se ten účet obnovuje. Možná zjistíš, že to nejmodernější přihlášení nakonec visí na starém e-mailu se slabým heslem. Oprava toho jediného místa ti pomůže víc než nový token.
+
+Proč nestačí jen tak ledajaký podpis, uvidíš na [pokusech odpovědět za Petru](simulation:forged-replies). Platný klíč nad starou výzvou v nich neuspěje a cizí klíč taky ne. Krátká lekce o tom, [co je potvrzení a co jen stopa](lesson:confirmation-is-evidence), to doplní bez techniky. A jestli chceš podobnou věc vysvětlit rodičům, začni radši stránkou pro [rodinu a přátele](audience:family-friends) než slovem kryptografie.
+"""
+en.body = """
+There is no page that asks for a passkey to a plan. This version only simulates other ways, and this one not even as a rehearsal. If somebody writing in the plan's name asks you to create a passkey, close it.
+
+Passkeys themselves work today, though, and many a mail service offers them. Create one there and put it to the test at once. Sign in with it on a friend's computer. See which account it lives in and how that account is recovered. You may find that the most modern sign-in hangs in the end on an old e-mail address with a weak password. Mending that one spot helps you more than a new token.
+
+Why not just any signature will do, you can see in the [attempts to answer for Petra](simulation:forged-replies). A genuine key over an old check-in fails there, and so does a foreign key. A short lesson on [what is a confirmation and what is only a trace](lesson:confirmation-is-evidence) adds the rest without technology. And if you want to explain something like this to your parents, start with the page for [family and friends](audience:family-friends) rather than with the word cryptography.
+"""
+
+[[question]]
+cs.q = "Je otisk prstu bezpečnější než PIN?"
+en.q = "Is a fingerprint safer than a PIN?"
+cs.a = "Pro plán je to totéž, protože vidí jen to, že zařízení někoho ověřilo. Rozdíl je doma. PIN může někdo odkoukat a otisk může přidat každý, kdo PIN zná. Hlídej proto hlavně PIN a občas zkontroluj seznam otisků."
+en.a = "To the plan it is the same, because it sees only that the device verified somebody. The difference is at home. A PIN can be watched over your shoulder, and whoever knows the PIN can add a fingerprint. So guard the PIN above all and check the list of fingerprints now and then."
+
+[[question]]
+cs.q = "Co když prohlížeč přístupový klíč nenabídne?"
+en.q = "What if the browser does not offer my passkey?"
+cs.a = "Ber to jako varování, ne jako závadu, kterou je třeba obejít. Nejdřív zkontroluj adresu a otevři stránku ze záložky. Teprve když nepomůže ani to, hledej příčinu v zařízení, třeba ve vypnuté synchronizaci. Heslo ani kód na takovou stránku nepiš."
+en.a = "Treat it as a warning, not as a fault to be worked around. First check the address and open the page from your bookmark. Only if that does not help, look for the cause in the device, such as syncing that is switched off. Do not type a password or a code into such a page."

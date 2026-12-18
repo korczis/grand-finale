@@ -58,6 +58,7 @@ characters = 8238
 checklist = ["Write down how long a silence is still normal for you. Set the window by that, not by what the newsroom would like.", "Choose three people who can find you by something other than your phone, and ask them whether they will do it.", "Agree with the newsroom who decides when the plan stops and waits for a person.", "List what the editor should receive, and cross out everything that could put a source at risk.", "Play the gateway outage in the simulation, and then an ordinary cycle in which the answer arrives in time.", "Save the contact for journalists in trouble before you leave."]
 minutes = 8
 outside = ["https://cpj.org/emergency-response/how-to-get-help/", "https://ssd.eff.org/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/unknown-is-not-silence/"
@@ -638,7 +639,7 @@ status = "simulated"
 title = "Regular check-ins"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -685,6 +686,14 @@ title = "When infrastructure fails and then comes back"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.read_in]]
+path = "en/connectors/release/cryptographic-key-handover/"
+title = "Handing over PGP and cryptographic keys to a successor"
 
 [[extra.related_audiences]]
 description = "Shares: Activity is not confirmation · Contact outage: unknown, not escalation · Neither activity nor a link fetch is a confirmation · Evidence verification · Regular check-ins"

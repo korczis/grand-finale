@@ -33,6 +33,105 @@ status_label = "proposed"
 title_tag = "An event webhook: what happens around you, not proof it is you"
 view = "reference"
 
+[extra.article]
+characters = 5422
+checklist = ["List the messages your systems send by themselves and note beside each who caused it.", "Cross out those from which a stranger could tell when nobody is at home.", "For the rest, write what would happen differently if somebody read them.", "Find the latest report of a backup and check that the reports have not stopped coming.", "Agree with your friends that only a call or a meeting counts as having reached you."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
+
+[[extra.article.links]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.article.links]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
+
+[[extra.article.links]]
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.article.links]]
+path = "en/actions/attest-contact/"
+title = "Attest contact: a friend's signature closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/simulate/activity-is-not-proof/"
+title = "Simulation: Activity is not confirmation"
+
+[[extra.article.links]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.questions]]
+a = "Once the window has ended it cannot, and that is intended. If switching on the kitchen light were enough, anyone with a key to the flat could stop it. Only a cautious rule stops because of an event in a missed window, before it asks the friends. What stops it is your signed [stand-down](/grand-finale/en/glossary/#stand-down) or a valid answer to the check-in, either of them until the [hold](/grand-finale/en/glossary/#hold) ends."
+q = "Can an event at least stop a plan that is already heading for a handover?"
+
+[[extra.article.questions]]
+a = "Send the time, but bear in mind that the plan orders events by the moment it receives them. Leave the place out unless you have a definite reason. The log is not edited afterwards, so a detail you once let into it will stay there."
+q = "Should I send the time and place of an event too?"
+
+[[extra.article.questions]]
+a = "Not from the plan itself. A friend gets only a request with a deadline and signs whether they reached you. They get to the log only if they also look after your server, or if somebody forwards them a piece of it. So it is better when the machines and the attesting are not in the hands of the same person."
+q = "Will the friends the plan asks see the events too?"
+
+[[extra.article.sections]]
+body = """
+Tuesday, 7:40, door. Tuesday, 17:55, door. Wednesday, 2:10, backup done. That is what an ordinary week at Marek's would look like if his home and his server sent events to the [plan](/grand-finale/en/glossary/#plan). Dull at first sight. But try to read it as somebody who does not know Marek. Soon you know when he leaves, when he comes back, and that he did not sleep at home on Thursday.
+
+Under the usual rule none of those lines has any [effect](/grand-finale/en/glossary/#action) on the plan. They close no [cycle](/grand-finale/en/glossary/#cycle), set off no question to [friends](/grand-finale/en/glossary/#friend) and delay nothing. Under a cautious rule it is different: a single line in a missed [window](/grand-finale/en/glossary/#window) is enough for the plan to stop and not ask the friends. All of them then stay in a log from which nothing is deleted. [Recorded activity](/grand-finale/en/activity/activity-ignored/) is exactly this: the plan knows that something happened and does not take it for an answer.
+
+From this follows unusual advice. Do not send what you have, send what you will one day really want to read. A report that the backup ran will be useful some time. Movement in the hall is useful to nobody, except to somebody who should not have read it. Besides, the fewer events there are, the sooner you spot the one that matters."""
+id = "article-day"
+title = "A diary written by the flat"
+
+[[extra.article.sections]]
+body = """
+This pair of questions needs an answer before you paste a webhook address anywhere. If the answer is "nobody" and "nothing", save yourself the work. An event after which nobody lifts a finger only makes the pile bigger.
+
+If the plan is supposed to do something after it, you picked the wrong tool. An answer that counts can be sent by a [signed webhook](/grand-finale/en/connectors/detection/signed-webhook/), and only when you trigger it yourself. If you want to know whether a machine is still running, a [regular signal](/grand-finale/en/connectors/detection/scheduled-heartbeat/) is more exact: a missing line means something there, whereas an event that never came simply did not happen. And if you want to know whether your mail was working, you need an [observer of the provider](/grand-finale/en/connectors/detection/provider-health-observer/).
+
+The generic webhook is left with one honest role: context for a person who asks later what was going on. The price is privacy. The log is also seen by [whoever runs the plan](/grand-finale/en/people/operator/), and from it they would know more about your household than the neighbours do."""
+id = "article-choose"
+title = "Who will read it, and what will they do then?"
+
+[[extra.article.sections]]
+body = """
+Marek did not answer and the plan asked his friends. One of them looks after Marek's server, so he reads the log. On Tuesday somebody opened the door and switched off the kitchen light. He is relieved and rings the others. Cyril, who had just failed to get through to Marek, signs that he is in touch. After all, Marek is at home.
+
+But it was the neighbour who opened the door, coming to water the plants. And in the sample plan a [single signature saying you were reached](/grand-finale/en/actions/attest-contact/) [closes the cycle](/grand-finale/en/glossary/#complete). The plan itself refused to take the event as evidence, yet it came back by a detour through a person, signed and valid. No checking of signatures helps against that.
+
+One word gives it away. Whoever says "he must be fine, because" has not reached Marek, they have only guessed. Friends are to sign for a call or a meeting. Agree on that beforehand, and whoever can see the log should not read it out to the others. What it looks like when a friend [really gets through on the phone](/grand-finale/en/use-cases/friend-confirmation/) is shown by another story."""
+id = "article-trouble"
+title = "The door opened, so he must be at home"
+
+[[extra.article.sections]]
+body = """
+The plan has no address for events yet, and even in the simulation it accepts nothing from outside. But you probably have a similar pile in your own mail: backups, logins, a camera, the washing machine. Take it as a practice log.
+
+Sort the reports by who caused them. On one side there will be you, on the other a machine, and somewhere between them a visitor. Then look for what is missing. A backup report that stopped coming back in spring is a more important find than all the logins together. Silence among machines does not report itself. Note down at once who will see to the backup, or in half a year you will be surprised a second time.
+
+The [simulation with automated activity](/grand-finale/en/simulate/activity-is-not-proof/) then shows you how much weight such [traces](/grand-finale/en/glossary/#trace) have for the plan. A commit, a post and a payment end up in the record, and the window closes without an answer. Those who collect data from instruments for a living and need to tell themselves from the station will find the same trouble on the page for [researchers](/grand-finale/en/for/field-researchers/). And the rule itself, [why activity does not count](/grand-finale/en/rules/activity-is-not-confirmation/), fits on one screen."""
+id = "article-today"
+title = "Sort the reports you already get"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -233,22 +332,12 @@ id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
 [extra.task]
 path = "en/connectors/detection/#watch-systems-and-availability"
 title = "Watch systems and availability"
 
 [extra.text]
-configure = ["Choose which systems send events, and which ones.", "Paste the webhook address into their settings.", "Decide whether events only go to the log or also count as channel health reports."]
+configure = ["Choose which systems send events, and which ones.", "Paste the webhook address into their settings.", "Expect an event to stay in the log only; whether a channel works may be reported by a registered observer alone."]
 demo = "The activity-is-not-proof simulation shows the plan recording automated activity without confirming the cycle with it."
 failure = "When events stop arriving, the plan concludes nothing about you: a server, a network or just the automation may have failed. It records the gap and waits for a signed answer or other evidence."
 inputs = ["an event from your system at the registered address"]

@@ -1,0 +1,196 @@
+# The list of all use cases: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Řekni si, jaký konec bys chtěl vidět a kterému se chceš vyhnout.",
+  "Vyber jeden scénář z každé z těch dvou hromádek, ne víc.",
+  "Než si scénář pustíš, napiš na papír, jak podle tebe skončí.",
+  "Najdi krok, po kterém už se konec nezměnil, a řekni si, kdo ho udělal.",
+  "Přečti si v tabulce odchylek, co by stačilo změnit.",
+  "Ukaž ten scénář člověku, který by v něm hrál roli přítele.",
+]
+en.checklist = [
+  "Decide which ending you would like to see and which one you want to avoid.",
+  "Pick one scenario from each of those two piles, no more.",
+  "Before you play it, write down on paper how you think it will end.",
+  "Find the step after which the ending no longer changed, and say who took it.",
+  "Read in the table of variations what it would have taken to change it.",
+  "Show the scenario to the person who would play the friend in it.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Začni od konce"
+en.title = "Start from the ending"
+cs.body = """
+Detektivku by ti konec zkazil. Tady pomůže nejvíc. Plán totiž umí skončit jen třemi způsoby. Cyklus se zavře a život jde dál. Plán se zastaví a čeká na člověka. Nebo proběhne účinek, tady vždycky jen v simulaci. Zeptej se tedy: který z těch konců chci vidět a kterého se bojím?
+
+Podle jmen se tu hledá špatně. Klára vystupuje v několika příbězích a pokaždé jde o něco jiného. Jednou odpoví včas, jindy pozdě a jindy plán odvolá moc brzy. Tomáš zase narazí na výpadek, na vlastní automaty a nakonec na přísné pravidlo, které si sám zvolil. Postavy jsou vymyšlené. Jsou tu od toho, aby bylo vidět, koho se které rozhodnutí týká.
+
+Jestli chceš začít u sebe, a ne u děje, otevři radši stránku [pro koho to je](page:list-audiences). Ta vychází z toho, jak žiješ. Tahle vychází z jediné chvíle, ve které se něco láme: nepřišla odpověď, vypadla brána, přítel nepodepsal. Kdo se ptá „a co když“, je tu správně.
+"""
+en.body = """
+An ending spoils a detective story. Here it helps more than anything. A plan can end in only three ways. The cycle closes and life goes on. The plan stops and waits for a person. Or an effect takes place, and here that is only ever a simulated one. So ask yourself: which of those endings do I want to see, and which one do I fear?
+
+Names are a poor guide on this page. Klára appears in several stories, and each is about something else. Once she answers in time, once late, and once she calls the plan off too early. Tomáš runs into an outage, then into his own automatic tools, and finally into a strict rule he chose himself. The characters are made up. They are here to show whom each decision touches.
+
+If you would rather start from yourself than from a plot, open the page on [who it is for](page:list-audiences). That one begins with the way you live. This one begins with the single moment when things turn: no answer came, a gateway failed, a friend did not sign. If your question starts with "what if", you are in the right place.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Tři konce a kdo za ně může"
+en.title = "Three endings and who brought them about"
+cs.body = """
+**Cyklus se zavře a nikdo nic nedostane.** Tyhle běhy se liší tím, kdo je zavřel a jak pozdě:
+
+- [Klára prostě odpoví](use_case:regular-check-in). Nejnudnější ze všech a nejlepší měřítko pro ostatní.
+- [Klára odpoví až po termínu](use_case:late-reply), když už se plán ptá přátel.
+- [Sestra Lenka se dovolá Kláře](use_case:trusted-person-reaches) v plánu, který nemá co předat.
+- [Ana podepíše, že zastihla Janu](use_case:friend-confirmation). Tady měl plán co předat, a přesto skončil.
+- [Petra předání odvolá](use_case:confidential-bundle), když už chyběl jen kus ochranné lhůty.
+- [Klára plán odvolá ještě před túrou](use_case:planned-absence) a musí to udělat podruhé.
+
+**Plán se zastaví.** Pauza je pokaždé stejná, důvod nikdy:
+
+- [Cesty k Tomášovi nejde ověřit](use_case:contact-outage), a tak se plán nikoho ani nezeptá.
+- [Vítovi zůstane jediný server](use_case:no-node-agreement) a ten sám rozhodnout nesmí.
+- [Za Petru odpovídá někdo cizí](use_case:forged-replies) a plán mu nevěří.
+- [Za Tomáše běží jen automaty](use_case:activity-not-proof).
+- [Tomášovi chybí třetí podpis](use_case:cautious-policy), protože chtěl souhlas všech.
+
+**Účinek v simulaci proběhne.** Tady si všímej, co všechno musí platit předtím:
+
+- [Janin bratr dostane archiv](use_case:archive-handover), první celá cesta, kterou má smysl projít.
+- [Markův nástupce dostane návod](use_case:maintainer-handover), ale žádná práva k projektu.
+- [Amiřiny servery se shodnou napodruhé](use_case:recovery-after-outage), když se síť zase spojí.
+- [Dva Maini blízcí dostanou upozornění](use_case:evening-walk). Přátel se plán neptá a ochranná lhůta tu není.
+- [Jonas se do jedné nevrátí z vyjížďky](use_case:ride-without-a-return) a o upozornění rozhodne sedm minut mezi dvěma podpisy.
+
+Nejvíc prozradí dvojice. Jana a Petra projdou stejným ověřením a rozdíl udělá jediný podpis na konci. Vítovi i Amiře se nepovede první kolo serverů, jenže Amiře se síť vrátí. Pozor na Petřiny podvrhy a Tomášovy automaty. Plán se tam nezastavil kvůli nim, jen je nezapočítal. Zastavil se, protože nepodepsal žádný přítel. Kdyby dva přátelé podepsali, že se s nimi nespojili, běh by pokračoval k serverům i s hromadou podvrhů za zády.
+
+Poučná je i dvojice Klára a Klára. Pozdní odpověď platila, předčasné odvolání ne. Dřív tedy neznamená bezpečněji: plán počítá jen to, co patří k cyklu, který už běží.
+"""
+en.body = """
+**The cycle closes and nobody receives anything.** These runs differ in who closed them and how late:
+
+- [Klára simply answers](use_case:regular-check-in). The dullest of all, and the best yardstick for the rest.
+- [Klára answers after the deadline](use_case:late-reply), when the plan is already asking her friends.
+- [Lenka gets her sister on the phone](use_case:trusted-person-reaches) in a plan that has nothing to hand over.
+- [Ana signs that she reached Jana](use_case:friend-confirmation). This plan did have something to hand over, and still it ended.
+- [Petra calls the handover off](use_case:confidential-bundle) when only a part of the hold was left.
+- [Klára calls the plan off before her hike](use_case:planned-absence) and has to do it a second time.
+
+**The plan stops.** The pause is the same each time, the reason never is:
+
+- [The ways to Tomáš cannot be verified](use_case:contact-outage), so the plan does not even ask anyone.
+- [Vít is left with a single server](use_case:no-node-agreement), and that one may not decide alone.
+- [A stranger answers for Petra](use_case:forged-replies) and the plan does not believe them.
+- [Only automatic tools speak for Tomáš](use_case:activity-not-proof).
+- [Tomáš lacks the third signature](use_case:cautious-policy), because he wanted everyone to agree.
+
+**An effect takes place in the simulation.** Here, look at all that must hold first:
+
+- [Jana's brother gets the archive](use_case:archive-handover), the first complete path worth walking.
+- [Marek's successor gets a set of instructions](use_case:maintainer-handover), but no rights to the project.
+- [Amira's servers agree at the second attempt](use_case:recovery-after-outage), once the network is whole again.
+- [Two people close to Mai get a notice](use_case:evening-walk). The plan asks no friends and there is no hold.
+- [Jonas is not back from his ride by one](use_case:ride-without-a-return), and seven minutes between two signatures decide about the notice.
+
+Pairs tell you the most. Jana and Petra pass the same checks, and one signature at the end makes all the difference. For Vít and Amira alike the first round of servers fails, but Amira gets her network back. Be careful with Petra's forgeries and Tomáš's automatic tools. They are not what stopped the plan, it merely did not count them. It stopped because no friend signed. Had two friends signed that they could not make contact, the run would have gone on to the servers, forgeries and all.
+
+The two Kláras teach something too. The late answer counted, the early stand-down did not. So earlier does not mean safer: the plan counts only what belongs to a cycle that is already running.
+"""
+
+[[section]]
+id = "shared"
+cs.title = "Stejná kostra pod různými příběhy"
+en.title = "One frame under different stories"
+cs.body = """
+Žádný z těch konců nikdo nenapsal od stolu. Autor zadal jen plán a události: v kolik přišla odpověď, kdy spadla brána, kdo podepsal. Závěr z toho spočítal [simulátor s vlastním časem](feature:simulator). Když scénář přehraješ desetkrát, dopadne desetkrát stejně. Proto se na něm dá ukázat, co způsobila jedna změna.
+
+Všechny běhy se také drží stejného pořadí a nikdy ho nepřeskočí. Nejdřív otázka, potom [okno na odpověď](guide:window-closed) a po něm kontrola, jestli k tobě vedla cesta. Až pak přijdou na řadu jiní lidé a servery. Díky tomu na každé stránce poznáš místo, kde se běh odchýlil od toho, který už znáš.
+
+A ještě něco je společné, i když to tak na první pohled nevypadá. Příjemce po celou dobu nic netuší. Jana může svůj plán měsíce potvrzovat a bratr se od něj nic nedozví. Kdybys čekal, že se lidé z plánu navzájem uvidí, hledej radši v [roli příjemce](guide:recipient), co přesně se k němu kdy dostane.
+
+Žádný scénář nakonec neřekne, proč někdo mlčel. Ty to jako čtenář víš, protože ti to prozradil příběh. Plán to nevěděl ani v jednom z nich. Zkus si při čtení zakrýt první odstavec a dívat se jen na záznam událostí. Najednou vidíš totéž co on: časy, podpisy a jednu odpověď, která chybí. Je toho překvapivě málo. Právě proto se tak často zastaví a čeká na někoho, kdo toho ví víc.
+"""
+en.body = """
+Nobody sat down and wrote these endings. The author entered only a plan and some events: when an answer came, when a gateway failed, who signed. The conclusion was computed by a [simulator with a clock of its own](feature:simulator). Play a scenario ten times and it will end the same way ten times. That is what lets it show you what a single change has caused.
+
+All the runs also keep the same order and never skip a step. First the question, then [the window for an answer](guide:window-closed), and after it a check that there was a working way to you. Only then do other people and servers get their turn. So on every page you can spot the place where the run parted from the one you already know.
+
+They share one more thing, though it is easy to miss. The recipient suspects nothing the whole time. Jana may confirm her plan for months and her brother will not hear about it from the plan. If you expected the people in a plan to see one another, look up the [part a recipient plays](guide:recipient) and what exactly reaches them, and when.
+
+And no scenario ever says why somebody was silent. As a reader you know, because the story told you. The plan did not know in any of them. As you read, try covering the first paragraph and looking only at the record of events. Suddenly you see what the plan sees: times, signatures and one answer that is missing. It is surprisingly little. That is exactly why it stops so often and waits for someone who knows more.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Na co scénář odpovědět neumí"
+en.title = "What a scenario cannot answer"
+cs.body = """
+Scénář ti neřekne, jak pravděpodobné něco je. Že je tu víc běhů s poruchou než těch obyčejných, neznamená, že se to kazí častěji. Vybrali jsme je, protože se na nich něco pozná. Neukáže ti ani, jak se zachovají tvoji přátelé. Ana tu podepíše vždycky, když jí to scénář předepíše. Tvůj kamarád může mít zrovna vybitý telefon.
+
+Neřekne ti ani nic o úřadech a firmách. V Markově běhu dostane nástupce návod, ale projekt samotný zůstane, kde byl. Jestli spravuješ kód na GitHubu, vyřeš si nástupce přímo tam, v nastavení [pokračování účtu na GitHubu](out:github-successor). To funguje už dnes a žádný scénář to nenahradí.
+
+A hlavně: nehledej tu pomoc pro chvíli, která právě běží. Plány na téhle stránce jen simulují a opravdu nikomu nic nepošlou. Když jde o zdraví nebo o bezpečí, volej [linku 112](out:emergency-112). Čtení o Maině cestě domů ti na ulici nepomůže.
+
+Pokud tě žádný konec neuspokojil, možná nehledáš scénář, ale vlastní pravidlo. Co si v plánu smíš změnit a co ne, popisuje téma [tvoje pravidla a meze](topic:own-rules). Přísnost si nastavíš sám, základní pojistky zůstanou.
+"""
+en.body = """
+A scenario will not tell you how likely something is. There are more runs with a fault here than ordinary ones, but that does not mean faults are more common. We chose them because they teach something. Nor will they show how your own friends would act. Ana signs here whenever the scenario tells her to. Your friend may have a flat battery just then.
+
+It tells you nothing about authorities or companies either. In Marek's run the successor gets instructions, but the project itself stays where it was. If you look after code on GitHub, name a successor right there, in the settings for [keeping a GitHub account going](out:github-successor). That works today, and no scenario can replace it.
+
+Above all, do not look here for help with something happening right now. The plans on this page only simulate and really send nothing to anyone. When health or safety is at stake, ring [the number 112](out:emergency-112). Reading about Mai's way home will not help you in the street.
+
+If none of the endings satisfied you, perhaps you are not looking for a scenario but for a rule of your own. What you may change in a plan, and what you may not, is described in the topic of [your rules and their limits](topic:own-rules). How strict to be is up to you, the basic safeguards stay.
+"""
+
+[[section]]
+id = "start"
+cs.title = "Tip před spuštěním"
+en.title = "Place your bet before you press play"
+cs.body = """
+Vyber si jeden běh a zkus uhodnout konec, než ho pustíš. Dobrý první kandidát je [Petřino odvolání v simulaci](simulation:confidential-bundle), protože tam se dá konec snadno splést. Napiš si jednu větu: co se stane a kdo o tom rozhodne. Potom krokuj. Kde ses spletl, tam máš o plánu jinou představu, než jak doopravdy funguje. Je dobré to zjistit tady.
+
+Potom scénář trochu pokaz. Na každé stránce je tabulka odchylek: co kdyby podepsal jen jeden přítel, co kdyby odvolání přišlo pozdě. Vezmi si tu, která by potkala nejspíš tebe. Jestli zapomínáš na termíny, je to pozdní odpověď. Jestli jezdíš tam, kde není signál, bude to výpadek.
+
+Až budeš vědět, který konec je tvůj, otevři ho rovnou ze stránky scénáře v editoru a vyměň jména za vymyšlená podle sebe. Pomůže ti lekce o tom, [jak plán nejdřív procvičit](lesson:rehearse-then-review). Nepiš do něj nic skutečného, ani omylem.
+
+Nakonec se vrať k tomu nejnudnějšímu běhu. Tak by měl vypadat skoro každý tvůj cyklus. Kdyby tě i ten obtěžoval, je lepší změnit, jak často se plán ptá, než doufat, že si zvykneš.
+"""
+en.body = """
+Choose one run and try to guess its ending before you play it. A good first candidate is [Petra's stand-down in the simulation](simulation:confidential-bundle), because its ending is easy to get wrong. Write down one sentence: what will happen and who will decide it. Then go step by step. Wherever you were wrong, your idea of the plan differs from the way it works. Better to find that out here.
+
+Next, spoil the scenario a little. Every page has a table of variations: what if only one friend signed, what if the stand-down came too late. Take the one most likely to happen to you. If you tend to forget deadlines, that is the late answer. If you travel where there is no signal, it will be the outage.
+
+Once you know which ending is yours, open it in the editor straight from the scenario's page and swap the names for made-up ones that fit you. The lesson on [rehearsing a plan first](lesson:rehearse-then-review) will help. Put nothing real into it, not even by accident.
+
+Finally, go back to the dullest run. Nearly all your cycles should look like that. If even that one bothered you, it is better to change how often the plan asks than to hope you will get used to it.
+"""
+
+[[question]]
+cs.q = "Čím se scénář liší od simulace?"
+en.q = "How does a scenario differ from a simulation?"
+cs.a = "Je to tentýž běh ve dvou podobách. Stránka scénáře ho vypráví a vysvětluje, proč to tak dopadlo. [Stránka simulací](page:list-simulate) ho nechá přehrát po krocích, takže se můžeš kdykoli zastavit a podívat se, co plán v tu chvíli věděl."
+en.a = "It is the same run in two forms. A scenario's page tells it and explains why it ended that way. [The simulations](page:list-simulate) let you play it step by step, so you can stop at any moment and see what the plan knew just then."
+
+[[question]]
+cs.q = "Proč tak málo scénářů končí předáním?"
+en.q = "Why do so few scenarios end in a handover?"
+cs.a = "Protože předání má jen jednu cestu a všechny ostatní vedou jinam. Hlídá to pravidlo o [bezpečné cestě k účinku](rule:safe-path-to-action). Je to záměr: v pochybnosti se má plán zastavit, a ne něco poslat."
+en.a = "Because a handover has only one path and all the others lead elsewhere. The rule on [a safe path to an effect](rule:safe-path-to-action) sees to that. It is on purpose: when in doubt, a plan should stop rather than send something."
+
+[[question]]
+cs.q = "Může se jeden plán chovat podle víc scénářů?"
+en.q = "Can one plan behave like several of these scenarios?"
+cs.a = "Ano, a většinou to tak je. Běžná odpověď, pozdní odpověď, výpadek, podvrhy i Petřino odvolání běží nad jedním a týmž vzorovým plánem. Liší se jen to, co se během cyklu stalo. Scénář si tedy nevybíráš místo plánu, vybíráš si, co na něm vyzkoušíš."
+en.a = "Yes, and mostly that is how it is. The ordinary answer, the late one, the outage, the forgeries and Petra's stand-down all run on one and the same sample plan. Only what happened during the cycle differs. So you do not pick a scenario instead of a plan, you pick what to test on it."
+
+[[question]]
+cs.q = "Který scénář ukázat rodině jako první?"
+en.q = "Which scenario should I show my family first?"
+cs.a = "Ten, ve kterém se nic nestane. Když začneš předáním archivu, budou mluvit o archivu a o tobě, ne o plánu. Po klidném běhu jim ukaž ten s Anou a hned i to, [co udělá podpis, že tě někdo zastihl](guide:attest-contact). Je to jediná věc, kterou po nich nejspíš budeš chtít, a trvá pár minut. Teprve když se začnou ptát sami, otevřete spolu něco složitějšího."
+en.a = "The one in which nothing happens. If you begin with the archive handover, they will talk about the archive and about you, not about the plan. After the quiet run, show them the one with Ana, and straight away [what a signature that someone reached you does](guide:attest-contact). It is probably the only thing you will ever ask of them, and it takes a few minutes. Open something more complicated together only once they start asking."

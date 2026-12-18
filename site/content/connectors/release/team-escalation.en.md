@@ -37,6 +37,93 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 
+[extra.article]
+characters = 5017
+checklist = ["Choose one person who starts acting on the message, and one who stands in for them.", 'Write a message of five lines, and make the first one "do not pass this on".', "Strike out guesses, your friends' names and any reason why you might be quiet.", "Let a colleague read the text and ask what they would do first.", "Agree on the second message too: who tells the team that you are back, and how."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.article.links]]
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
+
+[[extra.article.links]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
+[[extra.article.questions]]
+a = "Tell you about it and then let the other recipients know, and nobody else. The plan does not read their reply and will not take the message back. That is why it helps to have settled who writes the second, shorter one: he has been in touch, it is dealt with, no more questions please."
+q = "What should a colleague do who meets me after that message?"
+
+[[extra.article.questions]]
+a = "No. Your friends signed an answer to the plan, not a statement for your workplace. If their names were there, the whole company would start ringing them. It is enough to give a single contact person who knows about it and has agreed."
+q = "Should the message say who could not reach me?"
+
+[[extra.article.sections]]
+body = """
+In an office an empty chair can be seen. In a team where everyone works from somewhere else, a missing person looks just like one who is finally concentrating. On Monday he does not answer a question, on Tuesday somebody excuses him because he is probably on leave. On Thursday it turns out that a job has been lying untouched.
+
+Such a team does not lack concern, it lacks an agreement on who should ask. Everybody noticed something, and everybody assumed the manager knew. An alert from the [plan](/grand-finale/en/glossary/#plan) would turn this into one clear thing for one person.
+
+It might read like this: "Do not pass this on. Vít has not answered his plan and his [friends](/grand-finale/en/glossary/#friend) could not reach him. We do not know why and draw no conclusion from it. Please take over his shift and ring Eva, who is in touch with the family." It should [hold](/grand-finale/en/glossary/#hold) nothing more. The [notice for Mai's sister](/grand-finale/en/use-cases/evening-walk-home/) rests on the same restraint, only it is meant for home and not for work. In an ordinary week the team sees neither, and Vít simply answers."""
+id = "article-day"
+title = "In a remote team nobody notices the silence"
+
+[[extra.article.sections]]
+body = """
+Choose the recipients by that. A colleague who can take over a shift, ring the family or move a deadline belongs on the list. One who would only be frightened does not. If the whole [channel](/grand-finale/en/glossary/#channel) needs to know, there is [a message to a shared channel](/grand-finale/en/connectors/release/team-notification/). But that gets to everyone who happens to be in it, the contractor included. And if somebody should pick up the phone and look for you, that is not a job for the team but [a plea to your emergency contact](/grand-finale/en/connectors/release/emergency-escalation/).
+
+Do not expect the team to be the first to know. In today's version the plan may send a text of your own only after the same road as a document. In the sample plan that means 7 days of silence, the signatures of two of the three friends and agreement of the servers. Then the hold still has to run. Only a private notice with fixed wording, like Mai's, does without friends.
+
+Besides, [one cycle does one thing at most](/grand-finale/en/features/separate-effect-conditions/). Alerting the team and later handing over operations cannot be done in a single plan today, you need two. For a service that fails at night this is no use at all, that is what monitoring is for."""
+id = "article-choose"
+title = "Which of them can act straight away?"
+
+[[extra.article.sections]]
+body = """
+The message goes to three people. One of them is worried about you, so they send it to a group and ask whether anybody knows anything. From there somebody takes a photo of it. By evening a customer knows, and the next day your teenage daughter asks why a stranger is writing about it online.
+
+None of them meant any harm. And you may be sitting on a train with no signal, or dealing with something that is yours alone: a treatment, a separation, an interview elsewhere. When you return the whole company is talking about you, and it cannot be undone. You can stop the message until [the hold ends](/grand-finale/en/rules/hold-and-stand-down/). What people add to it in their own minds is beyond your reach.
+
+So test the text on the worst reader. Imagine it printed out next to the lift: does it give away where you are, whom you talk to or what is probably going on? Then shorten it. Anyone working in places where such a sentence might endanger somebody should also read the page about [areas where connections fail](/grand-finale/en/for/conflict-zones/). There every extra word is a risk for people who know nothing of the plan."""
+id = "article-trouble"
+title = "A colleague forwards it, meaning well"
+
+[[extra.article.sections]]
+body = """
+Today the plan sends nothing to any team tool, it only simulates. But you can write the text and try it out with an ordinary e-mail. Put "rehearsal, nothing is wrong" in the subject and send it to the person who should act. Then ask them three things: what do you do now, whom do you tell, and what is missing for you? Their answers will improve the message more than an hour of thinking.
+
+The same conversation settles ordinary illness too. Agree by when each of you shows up in the morning, who asks if somebody does not, and when you ring their home. That does not wait for a plan, and a plan could never do it fast enough.
+
+Finally go through [the run with the family archive](/grand-finale/en/simulate/digital-archive-handover/) together, and in place of the handover picture your message. Notice how long the road to it is. How much will the team find out by itself before that? If it is nearly everything, you need no alert, and the agreement about mornings is enough. How to prepare such a rehearsal properly is described in the lesson on [practising a plan](/grand-finale/en/academy/rehearse-and-review/)."""
+id = "article-today"
+title = "Send the message yourself, marked as a rehearsal"
+
 [[extra.audiences]]
 description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
@@ -187,6 +274,14 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
+
 [[extra.related]]
 description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
 family = "release"
@@ -268,35 +363,25 @@ kind = "effect type"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#alert-a-person-or-a-team"
 title = "Alert a person or a team"
 
 [extra.text]
-configure = ["Write a short message: what is known, what is not, who the contact person is and what to do.", "Choose who in the team receives it, and verify their contacts.", "Set the rule so the message goes before any handover.", "In the simulation, see that nothing goes without the coordinators' agreement."]
+configure = ["Write a short message: what is known, what is not, who the contact person is and what to do.", "Choose who in the team receives it, and verify their contacts.", "Put the alert in a plan of its own with a shorter window, so that it can go before any handover.", "In the simulation, see that nothing goes without the coordinators' agreement."]
 demo = "The archive handover simulation shows the effect starting only after silence, friends' attestations, the coordinators' agreement and the hold. The simulator models notifying recipients with a message; in the sample plan the effect is a document release, and an alert would take the same path."
-failure = "Without the coordinators' agreement or with incomplete evidence nothing is sent. A failed delivery is retried without a second record, so the team never gets the same message twice."
+failure = "Without the coordinators' agreement or with incomplete evidence nothing is sent. Today's version does not retry a failed delivery, so check the team's contacts from time to time."
 inputs = ["a message for the team, written in advance", "the list of recipients", "the plan's decision"]
-interacts = "It often comes before an operational handover, and the other effects run under their own rules. A family emergency contact is a separate channel with a different message."
+interacts = "It is often meant to come before an operational handover; today that takes two plans, because one cycle carries out a single effect. A family emergency contact is a separate channel with a different message."
 name = "Team escalation"
 not_built = "Real sending into team tools does not exist yet: the simulation only records who the message would go to."
 outputs = ["a (simulated) team alert", "an entry in the effect ledger"]
@@ -308,7 +393,7 @@ story = "Jana is a reporter filing from a region where the connection often drop
 story_title = "The message the newsroom was waiting for"
 threats = "An alert cannot be taken back, and a mistaken one scares the team for nothing; so the hold and the stand-down apply here too. The message must not reveal a location, contacts or sources, because that could endanger you or others. A colleague's reply to it, or the message being read, is no confirmation that you are fine. Sending it twice would confuse the team, which is why the effect ledger records the alert once."
 timing = "The team receives the alert and follows the prepared procedure: the contact person checks what is going on and decides on the next steps. A later handover or publication has its own, stricter rules."
-valid = "This effect's own rule, usually milder than for a handover: proven silence, the coordinators' agreement and a short hold. The team can hear before a successor does, because an alert releases nothing by itself."
+valid = "The same conditions as for a handover: proven silence, friends' signatures, the coordinators' agreement and a hold. If the team should hear before a successor does, it needs a plan of its own with a shorter window."
 visibility_note = "Restricted to named team members. Nothing is published, and the message does not reveal where you are."
 what = "A newsroom, a small company or a humanitarian team needs to know that a member has gone quiet, before it starts guessing. The plan sends the team a message you wrote in advance: what is known, what is not, and who the contact person is now. The message reveals nothing, hands nothing over and starts nothing."
 who = "Named people in your team, or a group set in advance: an editor, a shift lead, a crisis coordinator."

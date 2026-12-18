@@ -291,6 +291,26 @@ title = "Passing a digital archive to a designated recipient"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
+[[extra.read_in]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.read_in]]
+path = "en/connectors/detection/emergency-contact/"
+title = "An emergency contact in your family reports what they know"
+
+[[extra.read_in]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-codes/"
+title = "Recovery codes and backup keys for the people close to you"
+
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
 id = "friend-attestation"

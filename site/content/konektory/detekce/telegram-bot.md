@@ -33,6 +33,97 @@ status_label = "navrženo"
 title_tag = "Potvrzení přes Telegram bota · Grand Finale"
 view = "reference"
 
+[extra.article]
+characters = 4401
+checklist = ["Projdi si v Telegramu seznam přihlášených zařízení a odhlas všechna, která nepoznáváš.", "Zapni heslo pro dvoufázové ověření a ulož si ho jinam než do zpráv v Telegramu.", "Podívej se, po jak dlouhé nečinnosti se tvůj účet sám smaže, a porovnej to se svými cestami.", "Vyber druhou cestu, která nestojí na stejném telefonním čísle.", "Domluv se s rodinou, kde se najdete, kdyby Telegram u jednoho z vás přestal jít."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.article.links]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.article.links]]
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.article.links]]
+path = "simulace/podvrzene-odpovedi/"
+title = "Simulace: Podvržená a znovu použitá odpověď"
+
+[[extra.article.links]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.article.questions]]
+a = "Ze svého účtu ne, i kdyby znal kód. Takový návrh počítá jen s tvým zaregistrovaným účtem. Z tvého odemčeného telefonu by to ale šlo, a plán by nic nepoznal. Proto telefon zamykej a výzvu nepřeposílej do skupiny ani ze žertu."
+q = "Může za mě odpovědět někdo z rodinné skupiny?"
+
+[[extra.article.questions]]
+a = "Telegram umí účet převést na nové číslo, udělej to dřív, než staré zrušíš. Číslo může časem dostat někdo jiný. Jestli máš v plánu i SMS, změní se ti naráz obě cesty, takže je zkontroluj společně."
+q = "Co když si změním telefonní číslo?"
+
+[[extra.article.sections]]
+body = """
+Tomáš si píše s rodinou celý týden. Řeší třeba, kdo vyzvedne babičku, nebo posílá fotku psa. Kdyby se někdo z příbuzných zeptal, jestli je Tomáš v pořádku, odpověď je jasná: vždyť před chvílí psal. [Plán](/grand-finale/slovnik/#plan) o ničem z toho neví. Bot vidí jen to, co mu Tomáš napíše, a [běžný provoz na účtu](/grand-finale/pravidla/aktivita-neni-potvrzeni/) by stejně nepočítal.
+
+Pro Tomáše to znamená jednu zprávu navíc. Opíše kód a jde dál, z mobilu nebo z počítače, protože Telegram má na obou. Na odpověď má ve vzorovém plánu 7 dní, spěchat tedy nemusí.
+
+Potíž přijde nenápadně. Konverzace s botem se ozve jednou za čas, a tak klesne pod rodinu, fotbal a skupinu domu. Brzy je mimo obrazovku. Stačí si ji připnout nahoru a neztlumit ji spolu s ostatními. Je to maličkost, jenže bez ní se z nejpohodlnější cesty stane ta, na kterou se zapomíná nejsnáz."""
+id = "article-day"
+title = "Bot mezi rodinou a fotbalovou skupinou"
+
+[[extra.article.sections]]
+body = """
+Nabízí se dvojice Telegram a [SMS](/grand-finale/konektory/detekce/potvrzeni-sms/). Vypadá jako dvě různé cesty, jenže účet v Telegramu patří k telefonnímu číslu. Kdo číslo získá, čte tvoje esemesky a může se zkusit přihlásit i do Telegramu. Zastaví ho jen heslo pro dvoufázové ověření. Bez něj máš jednu cestu ve dvou kabátech. Lepším partnerem je [e-mail](/grand-finale/konektory/detekce/potvrzeni-e-mailem/), pokud se do něj dostaneš i bez kódu z SMS.
+
+[Matrix](/grand-finale/konektory/detekce/potvrzeni-pres-matrix/) ti dá šifrovanou místnost a vlastní server, pokud o něj stojíš. Zaplatíš za to nastavováním a tím, že tam nejspíš budeš mít jen bota. Telegram nechce nic, protože ho už otevíráš. Cena je jinde: provozovatel ví, že se pravidelně ozýváš nějakému plánu, a kdy.
+
+Rozhoduj se tedy podle toho, co by vadilo. Kdo jen chce, aby se rodina nebála, zůstane u Telegramu a nic tím nezkazí. Komu by uškodilo už to, že má takový plán, ten ho do Telegramu dávat nemá. A jako jediná cesta se nehodí nikomu, protože o tom, kde Telegram poběží, nerozhoduješ ty."""
+id = "article-choose"
+title = "Telegram a SMS stojí na jednom čísle"
+
+[[extra.article.sections]]
+body = """
+Představ si, že přijedeš do země, kde Telegram přes noc zablokovali. Doma běží dál a plán, který si jeho stav ověřuje odtamtud, uvidí všechno v pořádku. O tvé síti neví. Ticho se začne počítat, i když ses k [výzvě](/grand-finale/slovnik/#challenge) neměl jak dostat. Chrání tě jen zkouška vedená z místa, kde opravdu jsi, nebo druhá cesta. Když ověřených cest zbude málo, plán se [zastaví a čeká na člověka](/grand-finale/scenare/vypadek-kontaktu/). Po příjezdu proto pošli rodině jednu zprávu přes Telegram a jednu druhou cestou. Když projde jen jedna, víš hned první den, na kterou se spolehnout, a ne až po konci [okna](/grand-finale/slovnik/#window).
+
+Jiná past je převzatý účet. Stará přeposlaná zpráva neprojde, cizí kód také ne. Kdo je ale přihlášený jako ty, čte aktuální kód a odpoví jím správně. Plán nepozná rozdíl, protože [ověřuje kód, ne člověka](/grand-finale/pravidla/vazba-dukazu/). Všimneš si toho v seznamu přihlášených zařízení a podle přečtené výzvy, kterou jsi neotevřel.
+
+Pozor i na dvojníky. Bot s podobným jménem a stejným obrázkem se vyrobí snadno. Konverzaci proto otevírej z připnutého místa, nikdy z odkazu, který ti někdo poslal. Co všechno může zkusit [ten, kdo chce plán zablokovat](/grand-finale/lide/protivnik/), má vlastní stránku."""
+id = "article-trouble"
+title = "Jinde funguje, u tebe ne"
+
+[[extra.article.sections]]
+body = """
+Bot plánu zatím není a výzvu by ti neposlal ani nanečisto. Dnešní verze simuluje jen e-mail, SMS a Git. Kdyby ti tedy v Telegramu psal někdo jménem tohoto projektu, nevěř mu. Nereaguj, žádný kód mu neposílej a konverzaci zavři.
+
+Zato účet si můžeš uklidit hned. Najdi v nastavení, po jaké době nečinnosti se sám smaže. Kdo odjíždí nadlouho, o něj může přijít právě ve chvíli, kdy ho bude chtít použít. A zkus si představit, že ráno Telegram nejde: víš zpaměti aspoň jedno číslo někoho z rodiny? Napiš si ho na papír do peněženky.
+
+Pak si pusť [šest pokusů odpovědět za Petru](/grand-finale/simulace/podvrzene-odpovedi/). Jeden je přesně Tomášův omyl, tedy stará odpověď poslaná znovu. Uvidíš, že plán u každého zapíše důvod a žádný nezapočítá. Komu jde o kraje, kde služby padají častěji, tomu víc řekne stránka pro lidi [tam, kde vypadává spojení](/grand-finale/pro-koho/konfliktni-oblasti/)."""
+id = "article-today"
+title = "Úklid v účtu, který se vyplatí i bez plánu"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
@@ -248,11 +339,6 @@ id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
 
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
 [extra.task]
 path = "konektory/detekce/#odpovedet-na-vyzvu"
 title = "Odpovědět na výzvu"
@@ -260,7 +346,7 @@ title = "Odpovědět na výzvu"
 [extra.text]
 configure = ["Otevři konverzaci s botem plánu a spáruj ji kódem z nastavení.", "Zapni si v Telegramu heslo pro dvoufázové ověření.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Přidej druhý kanál pro případ, že Telegram přestane být dostupný."]
 demo = "Tento kanál zatím simulace nepokrývá. Že zkopírovaná stará zpráva neprojde, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
-failure = "Když Telegram nefunguje nebo je v tvé síti blokovaný a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Odpověď po zavření okna se zapíše jako pozdní. Zpráva z jiného účtu nebo bez kódu se odmítne."
+failure = "Když Telegram nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Když je blokovaný jen v tvé síti, pozorovatel to vidět nemusí a ticho se počítá. Kód poslaný botovi až po konci okna už cyklus nepotvrdí. Dokud běží ochranná lhůta, může ho ale ještě zastavit. Zpráva z jiného účtu nebo bez kódu se odmítne."
 inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje zpráva botovi s tímto kódem"]
 interacts = "Hodí se vedle e-mailu nebo SMS ve stejném okně. Pro citlivější situace je lepší Matrix nebo podepsaná odpověď, protože Telegram vidí, co botovi píšeš."
 name = "Telegram bot"

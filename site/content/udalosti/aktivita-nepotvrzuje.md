@@ -113,6 +113,18 @@ title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
 path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.read_in]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
@@ -191,7 +203,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

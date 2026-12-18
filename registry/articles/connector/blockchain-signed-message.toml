@@ -1,0 +1,105 @@
+# Signed blockchain message: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Najdi svou adresu ve veřejném prohlížeči blockchainu a čti ji očima cizího člověka.",
+  "Sepiš, kdo tvoji hlavní adresu zná, třeba proto, že ti na ni někdy poslal peníze.",
+  "Vymysli, odkud by nová adresa dostala drobné na poplatky, aniž by tě prozradila.",
+  "Zjisti, co přesně tvoje peněženka ukáže na displeji, než něco podepíše.",
+  "Měj v plánu i cestu, která nestojí na kryptoměnách.",
+]
+en.checklist = [
+  "Find your address in a public blockchain explorer and read it through a stranger's eyes.",
+  "List who knows your main address, for instance because they once sent money to it.",
+  "Work out where a new address would get small change for fees without giving you away.",
+  "Find out what exactly your wallet shows on its display before it signs anything.",
+  "Have a way in the plan that does not rest on cryptocurrency.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Drobné na poplatek a pohled na displej"
+en.title = "Small change for a fee and a look at the display"
+cs.body = """
+Tomáš má hardwarovou peněženku v zásuvce pod tiskárnou. Když se plán zeptá, vytáhne ji, připojí, na malém displeji si přečte, co podepisuje, a potvrdí to tlačítkem. Pak zpráva čeká, až si ji síť vezme. Jednou je to za okamžik, jindy se mezitím stihne navečeřet. Okno má ve vzorovém plánu 7 dní, takže i pomalý večer se do něj vejde.
+
+Dvě drobnosti ho přesto můžou zaskočit. Na adrese musí ležet trochu peněz, jinak není z čeho zaplatit zápis. A poplatek se mění: co loni stačilo na deset odpovědí, nemusí letos stačit na tři. Prázdná adresa neumí odpovědět ani s tím nejlepším klíčem.
+
+Displej si přitom zaslouží víc pozornosti než cena. Podpis v peněžence může znamenat „jsem tu“, ale i souhlas s převodem peněz. Kdo odklepává bez čtení, osvojí si zvyk, na který podvodníci čekají. [Vědomá odpověď](rule:deliberate-confirmation) je tady i obrana vlastního účtu.
+"""
+en.body = """
+Tomáš keeps a hardware wallet in the drawer under the printer. When the plan asks, he takes it out, plugs it in, reads on the small display what he is signing and confirms it with a button. Then the message waits for the network to pick it up. Sometimes that takes a moment, sometimes he can have dinner meanwhile. The window in the sample plan is 7 days, so even a slow evening fits in.
+
+Two small things can still catch him out. There has to be a little money at the address, or there is nothing to pay for the entry with. And the fee changes: what was enough for ten answers last year may not cover three this year. An empty address cannot answer, however good its key.
+
+The display deserves more attention than the price, though. A signature in a wallet may mean "I am here", but it may also approve a transfer of money. If you tap without reading, you pick up the very habit that fraudsters wait for. Here a [deliberate answer](rule:deliberate-confirmation) also defends your own account.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Kdo by ti chtěl vypnout ostatní cesty?"
+en.title = "Who would want to switch off your other ways?"
+cs.body = """
+Zkus na to odpovědět konkrétně, jménem nebo aspoň funkcí. Jestli tě nikdo takový nenapadá, blockchain nepotřebuješ. Jeho jediná opravdová výhoda je, že nemá provozovatele, kterému by šlo zavolat a nechat tě odstřihnout. Všechno ostatní na něm je nevýhoda: poplatky, čekání a hlavně to, že se zápis nedá vzít zpátky.
+
+Stejně silný důkaz dá [podpis přes PGP](connector:pgp-signed-challenge). Je zadarmo, pošleš ho kudykoli a nikde po něm nezůstane veřejná stopa. Obyčejný [e-mail](connector:email-check-in) sice někdo provozuje, ale vypadne spíš na hodiny než navždy. A pozor na častý omyl: když ti doma nejde internet, nedostaneš se ani na blockchain. Chrání před vypnutím služby, ne před vypnutím tvého připojení.
+
+Kdo tedy zbývá? Člověk, který peněženku používá každý týden, umí s poplatky a má důvod počítat s tím, že mu někdo zavře účty. Pro něj je to rozumná záloha. Pro všechny ostatní je to spíš zajímavá hračka než cesta, na které má stát plán.
+"""
+en.body = """
+Try to answer that in concrete terms, with a name or at least a role. If nobody comes to mind, you do not need a blockchain. Its only real advantage is that it has no operator whom somebody could ring up to have you cut off. Everything else about it is a drawback: the fees, the waiting, and above all that an entry cannot be taken back.
+
+A [PGP signature](connector:pgp-signed-challenge) gives proof just as strong. It costs nothing, you can send it by any route, and it leaves no public trace. Ordinary [e-mail](connector:email-check-in) does have an operator, but it tends to fail for hours rather than for good. And beware of a common mistake: when your internet at home is down, you cannot get to the blockchain either. It protects you from a service being switched off, not from your connection being switched off.
+
+So who is left? Somebody who uses a wallet every week, knows their way around fees and has reason to expect that their accounts may be closed. For them it is a sensible reserve. For everybody else it is more of an interesting toy than a way for a plan to stand on.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Prozradí tě první vklad"
+en.title = "The first deposit gives you away"
+cs.body = """
+Tomáš chce být opatrný. Založí si novou adresu, kterou nikde nezveřejní, a bude z ní jen odpovídat. Potom na ni pošle trochu peněz na poplatky. Ze své hlavní peněženky, odkud taky. Tím obě adresy spojil převodem, který si může najít kdokoli, a žádným dalším krokem to neodčiní.
+
+Komu na tom záleží? Třeba někomu, kdo Tomášovi jednou zaplatil za práci, a zná proto jeho hlavní adresu. Odtud dojde k té druhé a najde na ní zápis za zápisem v pravidelném rytmu. Nemusí rozumět obsahu. Stačí mu vidět, že poslední zápis chybí. O Tomášově mlčení se tak může dozvědět cizí člověk dřív než přátelé, kterých se plán teprve zeptá.
+
+Zjistíš to, jen když si cestu projdeš sám, od hlavní adresy ven. Pokud vede až k odpovědím, dá se už jen zmírnit škoda: vzít jinou cestu a [podepsat novou verzi plánu](guide:revise-plan). Minulé zápisy zůstanou, kde jsou. Proto se tahle otázka řeší před prvním vkladem, ne po něm. Co z takových stop umí vyčíst protivník, shrnuje [model hrozeb](architecture:threat-model).
+"""
+en.body = """
+Tomáš wants to be careful. He sets up a new address, publishes it nowhere, and means to use it for answers only. Then he sends it a little money for the fees. From his main wallet, where else. With that he has joined the two addresses by a transfer anyone can look up, and no later step undoes it.
+
+Who would care? Perhaps somebody who once paid Tomáš for a job and so knows his main address. From there they get to the other one, and find entry after entry in a steady rhythm. They need not understand the content. It is enough to see that the latest entry is missing. So a stranger may learn of Tomáš's silence before his friends do, whom the plan has yet to ask.
+
+You find out only by walking the path yourself, from the main address outwards. If it leads to the answers, all you can do is limit the harm: take another way and [sign a new version of the plan](guide:revise-plan). The past entries stay where they are. That is why this question belongs before the first deposit and not after it. What an adversary can read from such traces is summed up in the [threat model](architecture:threat-model).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Podívej se na sebe zvenku"
+en.title = "Look at yourself from outside"
+cs.body = """
+Blockchain plán nesleduje a odpověď, která by po něm přišla, zatím ani nesimuluje. Nikam proto nic neposílej a nezakládej adresu kvůli plánu. Nejužitečnější pokus je zadarmo: otevři veřejný prohlížeč, zadej svou dosavadní adresu a zkus z ní poznat sám sebe. Kdy býváš vzhůru? Kdy chodí výplata? Kolikrát ses odmlčel? Pokud tě to znejistí, máš odpověď i na otázku, jestli tudy posílat potvrzení. Provozovatel prohlížeče ale může vidět, odkud se kdo na kterou adresu ptá. Máš-li důvod se skrývat, adresu do něj nepiš.
+
+Pak si pusť [týden, kdy za Tomáše běžely jen automaty](simulation:activity-not-proof). Po 4 dnech v něm proběhne transakce, plán ji zapíše a nic z ní nevyvodí. Platba odešla, a přesto se nikdo neozval. Proč je to správně, říká pravidlo, že [aktivita není potvrzení](rule:activity-is-not-confirmation).
+
+Jestli tě na blockchainu láká hlavně nezávislost na cizí firmě, nemusíš kvůli ní nic zveřejňovat. Podobnou otázku řeší [lidé, kteří si služby provozují sami](audience:self-hosters), a jejich odpovědi se obejdou bez peněženky.
+"""
+en.body = """
+The plan does not watch any blockchain, and an answer sent over one is not even simulated yet. So send nothing anywhere, and set up no address for the plan's sake. The most useful experiment is free: open a public explorer, enter the address you already have and try to recognise yourself in it. When are you usually awake? When does your pay come in? How often have you gone quiet? If that makes you uneasy, you also have your answer on whether to send check-ins this way. But whoever runs the explorer may see where a question about an address comes from. If you have a reason to hide, do not enter yours.
+
+Then play the [week in which only machines ran for Tomáš](simulation:activity-not-proof). After 4 days a transaction takes place, and the plan writes it down and concludes nothing from it. The payment went out, and still nobody had answered. Why that is right is stated by the rule that [activity is not a confirmation](rule:activity-is-not-confirmation).
+
+If what draws you to a blockchain is mainly independence from somebody else's company, you need not make anything public for it. [People who run their own services](audience:self-hosters) face a similar question, and their answers do without a wallet.
+"""
+
+[[question]]
+cs.q = "Může za mě odpovídat peněženka vedená u burzy?"
+en.q = "Can a wallet held at an exchange answer for me?"
+cs.a = "Sotva. U takového účtu drží klíč burza, ty máš jen přihlášení. Podpis by tedy nevytvořil tvůj klíč, ale její, a navíc by o všem rozhodovala firma, které ses chtěl vyhnout. Potřebuješ peněženku, jejíž klíč máš v ruce ty."
+en.a = "Hardly. With such an account the exchange holds the key and you only have a login. So the signature would not be made by your key but by theirs, and a company you wanted to avoid would decide everything. You need a wallet whose key is in your own hands."
+
+[[question]]
+cs.q = "Co když odpověď uvízne ve frontě až do konce okna?"
+en.q = "What if my answer is stuck in the queue until the window ends?"
+cs.a = "Pak okno nepotvrdí, i když jsi ji odeslal včas. Až ji plán přijme, může cyklus ještě zastavit, pokud neskončila ochranná lhůta. Nespoléhej na to a nečekej na ni naprázdno: když zápis dlouho visí, odpověz druhou cestou."
+en.a = "Then it does not confirm the window, even though you sent it in time. Once the plan receives it, it can still stop the cycle, as long as the hold has not ended. Do not rely on that or sit waiting for it: if the entry hangs for long, answer by your second way."

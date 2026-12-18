@@ -1,0 +1,107 @@
+# Recovery package: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš první stránku bez tajemství: co nechat běžet, co zaplatit a komu zavolat.",
+  "Ke každému účtu připiš, na jaké číslo nebo e-mail chodí kód.",
+  "Vyškrtni vše, co jde vyřešit druhým správcem nebo nouzovým přístupem.",
+  "Zeptej se těch, jejichž data nebo hesla by v balíčku byla, jestli s tím souhlasí.",
+  "Nech příjemce číst návod nahlas a doplň místa, kde zaváhá.",
+  "Zařiď zvlášť věci, které nesmějí čekat na žádný plán.",
+]
+en.checklist = [
+  "Write a first page with no secrets: what to keep running, what to pay and whom to ring.",
+  "Next to each account, note which number or e-mail its code goes to.",
+  "Cross out everything a second administrator or emergency access can solve.",
+  "Ask the people whose data or passwords would be in the package whether they agree.",
+  "Let the recipient read the instructions aloud and fill in the places where they hesitate.",
+  "Arrange separately the things that must not wait for any plan.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Co Marek ví a Lea ne"
+en.title = "What Marek knows and Lea does not"
+cs.body = """
+Lea najde poslepu pojistku od auta i náhradní klíče. Netuší ale, že fotky dětí leží na počítači ve skříni pod schody a že rodinná pošta stojí na doméně, kterou je potřeba jednou za čas zaplatit. Marek to nikdy netajil. Jen mu to přišlo tak samozřejmé, že ho nenapadlo o tom mluvit.
+
+Kdyby teď sepisoval balíček, začal by hesly. Lea by otevřela dlouhý seznam a nevěděla by, který řádek je první. Dobrý balíček proto začíná jednou stránkou obyčejných vět: tohle nech běžet, tohle zaplať, tomuhle člověku zavolej. Hesla přijdou až za ní.
+
+Většina té stránky není tajná. Můžete si ji přečíst spolu u kuchyňského stolu a polovina otázek se vyřeší na místě. Lekce o tom, [co si rozhodnout ještě před plánem](lesson:plan-before-an-absence), k tomu dává dobré otázky. Zašifrovat pak zbývá jen to, co by cizímu člověku opravdu něco otevřelo.
+"""
+en.body = """
+Lea can find the car insurance and the spare keys with her eyes shut. But she has no idea that the children's photos lie on a computer in the cupboard under the stairs, or that the family mail rests on a domain that has to be paid for now and then. Marek never made a secret of it. It simply seemed so obvious to him that it did not occur to him to mention it.
+
+If he were to write the package now, he would begin with the passwords. Lea would open a long list and not know which line comes first. So a good package begins with one page of plain sentences: keep this running, pay that, ring this person. The passwords come after it.
+
+Most of that page is not secret. You can read it together at the kitchen table, and half the questions are settled on the spot. The lesson on [what to decide before you make a plan](lesson:plan-before-an-absence) gives you good questions for it. What is left to encrypt is only what would really open something for a stranger.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Má jeden člověk opravdu dostat všechno?"
+en.title = "Should one person really get everything?"
+cs.body = """
+Marek dal dohromady rodinné účty i domácí server, protože obojí spravuje on. Lea z toho ale potřebuje jen první půlku. Projdi řádek po řádku a ptej se, jestli by ho ten člověk uměl použít a jestli by o něj vůbec stál. Když vycházejí různá jména, nepatří to do jedné obálky. O server se může postarat kamarád, který mu rozumí, a na to je [balíček rozdělený podle lidí](connector:multi-recipient-package).
+
+Jeden balíček má svoje výhody. Stačí k němu jeden klíč a jedno předání a udržuješ jediné místo. Platíš tím, že kdo ho otevře, vidí úplně všechno. Dva balíčky prozradí každému méně, ale lidé se musí domluvit, kdo začne. Napiš jim to, jinak budou oba zdvořile čekat.
+
+Nejlepší balíček je tenký. Když hesla drží správce hesel s [nouzovým přístupem](connector:password-manager-emergency-access), smrskne se z mnoha stránek na pár řádků. Čím méně v něm je, tím méně toho unikne a tím méně věcí zastará.
+"""
+en.body = """
+Marek put the family accounts and the home server together, because he looks after both. But Lea needs only the first half. Go line by line and ask whether that person could use it, and whether they would want it at all. When different names come out, the lines do not belong in one envelope. A friend who understands the server can take care of it, and for that there is [a package divided by person](connector:multi-recipient-package).
+
+A single package has its advantages. There is one key, one handover and only one place to maintain. You pay in that whoever opens it sees absolutely everything. Two packages reveal less to each person, but the people have to agree who begins. Write that down for them, or both will politely wait.
+
+The best package is a thin one. When a password manager with [emergency access](connector:password-manager-emergency-access) holds the passwords, it shrinks from many pages to a few lines. The less there is in it, the less can leak and the less goes out of date.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Nejdřív zrušila telefon"
+en.title = "First she cancelled the phone"
+cs.body = """
+Lea má všechno, co potřebuje, a začne rozumně: zruší věci, které stojí peníze. První je Markův mobilní tarif. Druhý den se chce přihlásit k poště a služba pošle kód na číslo, které už neexistuje. Stejně to dopadne u pojišťovny a v obchodech. Hesla jsou správná a nepomůže jí ani jedno.
+
+Je to chyba pořadí a poznáš ji předem. Napiš si ke každému účtu, kam mu chodí kód. Pokud se na mnoha řádcích opakuje jedno číslo, patří nahoru velkým písmem, že se ruší až jako poslední. Totéž platí pro hlavní e-mail.
+
+Na domácím serveru navíc nebydlí jen Marek. Sourozenci na něm mají zálohy a děti svoje fotky. Když ho Lea vypne a disk smaže, přijdou o ně všichni a žádný balíček to nevrátí. A pozor na oprávnění. [Příjemce](guide:recipient) dostává jen obsah, ne právo jednat za tebe. U banky, úřadů a placených služeb rozhodují jejich podmínky, u majetku zákon a [notář](out:czech-notaries).
+"""
+en.body = """
+Lea has everything she needs and begins sensibly: she cancels the things that cost money. The first is Marek's mobile contract. The next day she wants to sign in to the mail, and the service sends a code to a number that no longer exists. It goes the same way with the insurance company and the shops. The passwords are right, and not one of them helps her.
+
+This is a mistake of order, and you can see it coming. Next to each account, write where its code goes. If one number repeats on many lines, put at the top in large letters that it is cancelled last of all. The same holds for the main e-mail.
+
+Besides, Marek is not the only one who lives on the home server. His brothers and sisters have backups there, and the children their photos. If Lea switches it off and wipes the disk, they all lose them, and no package brings them back. And mind the question of authority. [A recipient](guide:recipient) gets only the content, not the right to act for you. At a bank, an office or a paid service their terms decide, and for property the law and [a notary](out:czech-notaries).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Balíček, ve kterém nic tajného není"
+en.title = "A package with nothing secret in it"
+cs.body = """
+Z celé skupiny hesel a klíčů má v plánu základ jen tenhle konektor. I on se ale jen simuluje: předává se vymyšlený dokument, šifrování chybí a skutečná hesla sem nepatří. Pusť si dva běhy za sebou. V jednom [Petra předání zastaví](simulation:confidential-bundle), ve druhém [archiv odejde k Janinu bratrovi](use_case:archive-handover). Až k ochranné lhůtě vypadají stejně. Rozdíl je jediný podpis během 24 hodin.
+
+Potom sestav balíček nanečisto. Napiš do něj všechno kromě tajemství a dej ho Lee. Ať nahlas říká, co by udělala nejdřív a co potom, a ty mlč. Kde zaváhá, chybí věta. Hesla zatím nech tam, kde jsou.
+
+Nakonec si polož nepříjemnou otázku: co když balíček neodejde nikdy? Plán se v nejistotě raději zastaví a ze [zastaveného plánu](guide:plan-paused) nedostane nikdo nic. Platba za doménu ani topení ovládané na dálku proto nesmějí čekat jen v něm. Dej k nim druhý přístup už teď. Kde začít s účty a archivem rodiny, popisuje stránka o [digitálním odkazu](audience:digital-legacy).
+"""
+en.body = """
+Of the whole group of passwords and keys, only this connector has a foundation in the plan. But it too is only simulated: a made-up document is handed over, the encryption is missing, and real passwords do not belong here. Play two runs one after the other. In one [Petra stops the handover](simulation:confidential-bundle), in the other [the archive goes to Jana's brother](use_case:archive-handover). Up to the hold they look the same. The difference is a single signature within 24 hours.
+
+Then put together a practice package. Write everything into it except the secrets, and give it to Lea. Let her say aloud what she would do first and what after that, and keep quiet yourself. Where she hesitates, a sentence is missing. Leave the passwords where they are for now.
+
+Finally, ask yourself an awkward question: what if the package never leaves? When in doubt the plan would rather stop, and nobody gets anything from [a stopped plan](guide:plan-paused). So the payment for the domain, or heating controlled from afar, must not wait in it alone. Give someone a second way in now. Where to start with a family's accounts and archive is described on the page about [a digital legacy](audience:digital-legacy).
+"""
+
+[[question]]
+cs.q = "Co když Lea ztratí svůj klíč dřív, než balíček dostane?"
+en.q = "What if Lea loses her key before she gets the package?"
+cs.a = "Pak ho neotevře a nepomůže jí ani provozovatel plánu. Dokud jsi u toho, oprava je snadná: zašifruješ obsah pro její nový klíč a podepíšeš [novou verzi plánu](guide:revise-plan). Proto jí občas pošli zkušební soubor a zeptej se, jestli se otevřel."
+en.a = "Then she cannot open it, and whoever runs the plan cannot help her either. While you are there, the repair is easy: you encrypt the content for her new key and sign [a new version of the plan](guide:revise-plan). So send her a trial file now and then and ask whether it opened."
+
+[[question]]
+cs.q = "Můžu do balíčku přidat i hesla rodičů, kterým s účty pomáhám?"
+en.q = "Can I add the passwords of my parents, whom I help with their accounts?"
+cs.a = "Jen když o tom vědí a souhlasí s tím, kdo je uvidí. Půjčili je tobě, ne tvé ženě ani kamarádovi. Lepší je vyřešit to s nimi u nich: ať si vyberou vlastní kontakt a ty z toho svého seznamu vypadneš."
+en.a = "Only if they know and agree with who will see them. They lent them to you, not to your wife or a friend. It is better to settle it with them and on their side: let them choose a contact of their own, and those lines drop off your list."

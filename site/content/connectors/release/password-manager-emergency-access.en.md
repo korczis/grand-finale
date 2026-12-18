@@ -38,6 +38,93 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 
+[extra.article]
+characters = 5154
+checklist = ["Think of the longest time you could not get to your mail, and set the wait longer than that.", "Check that your contact is really confirmed, not only invited.", "Let your contact ask once, find the message about the request and deny it.", "Take your employer's passwords out of the vault, and those somebody only lent you.", "Write a note in the vault on what to pay, what to cancel and whom to ring.", "Give your contact a card saying when to begin and whom to ring beforehand."]
+minutes = 5
+outside = ["https://www.nkcr.cz/", "https://bitwarden.com/help/emergency-access/"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/features/trusted-contacts/"
+title = "Trusted contacts"
+
+[[extra.article.links]]
+path = "en/connectors/release/personal-letters/"
+title = "Farewell letters that reach only the person they are for"
+
+[[extra.article.links]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.article.links]]
+path = "en/simulate/cautious-policy/"
+title = "Simulation: The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/features/rhai-policies/"
+title = "Your own plan rules"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
+[[extra.article.questions]]
+a = "Remove them in the password manager first, because there they can ask at once. Changing the plan does not shut the vault. Then sign [a new version of the plan](/grand-finale/en/actions/revise-a-plan/) with somebody else. And if they have been in the vault before, change the passwords that matter to you."
+q = "What if I split up or fall out with my emergency contact?"
+
+[[extra.article.questions]]
+a = "She can, and the plan will not warn you about it. But it is better if the person who gets into the vault does not help decide that it opens. Among your friends, choose at least one [independent witness](/grand-finale/en/people/independent-witness/) who gains nothing from it."
+q = "Can Eva also sign that she could not reach me?"
+
+[[extra.article.sections]]
+body = """
+Eva is looking through the settings in the app, taps the wrong thing and asks for access to her brother's vault. Tomáš gets an e-mail. He laughs, denies the request, and in the evening they talk it over on the phone. No harm was done, and without meaning to they have both checked that it works.
+
+Now move the same mistake to a week when Tomáš is in the mountains with no signal. The password manager sends the same e-mail and starts counting. Whether anyone has read it, it does not know and does not ask. When the time he set runs out and nobody has said no, the vault opens.
+
+This is a difference that is easily missed. A password manager takes your silence for consent. The [plan](/grand-finale/en/glossary/#plan) takes it for a question: it counts silence only when [the ways to you verifiably worked](/grand-finale/en/rules/unknown-is-not-silence/), and then it still asks [the friends you chose](/grand-finale/en/features/trusted-contacts/). The two can be combined. Just do not think that the plan's caution guards the vault as well. Nothing stops Eva from asking without it."""
+id = "article-day"
+title = "His sister asks by mistake"
+
+[[extra.article.sections]]
+body = """
+Take the longest time in recent years when you could not get to your mail: a hospital, a voyage, a holiday without a computer. The wait in the password manager should be longer. A short one is convenient for your sister and treacherous for you. A long one means that the hosting and the insurance have to wait too, because their passwords are inside. What cannot wait, arrange outside the vault, perhaps with a second sign-in to the family account.
+
+Then find out what your contact actually gets. In some managers they can only look at the passwords, in others they take the vault over and set a master password of their own. For a family the first, milder option is often enough.
+
+And do you need a plan for this at all? If you can tell Eva in one sentence when to ask, and she will keep to it, you do not. A plan makes sense when you do not want to leave it to her guess. All the more so if she would agonise over whether the time has come. Whatever it should tell her besides the prompt itself is best written in [a personal letter](/grand-finale/en/connectors/release/personal-letters/)."""
+id = "article-choose"
+title = "How long might you be unable to say no?"
+
+[[extra.article.sections]]
+body = """
+Tomáš invited his sister, she accepted and both put it out of their minds. But some managers have a third step: Tomáš still has to confirm her account. Until he does, Eva is not a contact, only a person with an accepted invitation. It comes to light when she wants to ask and has nowhere to do it. Anyone who has closed their account in the meantime, or forgotten their own master password, ends up the same way.
+
+The only reliable check is a practice request. Eva asks, Tomáš waits until he is notified, and denies it. Notice where the message went. If it was to a mailbox you never open, the wait will run without you. And bear in mind that a denial covers only that one request. Anyone you no longer trust has to be removed from your contacts.
+
+Nor are the things in the vault all yours. There is often a password for work, access to a client, perhaps even your mother's mail. Those people did not choose Eva. New passwords shut the accounts, but not what she has already seen. So company sign-ins belong in a company vault, as the page for [a family business](/grand-finale/en/for/family-business/) also advises. And seeing the password to a bank does not mean being allowed to sign in there. That is decided by the contract with the bank, a power of attorney or [a notary](https://www.nkcr.cz/)."""
+id = "article-trouble"
+title = "The invitation nobody finished"
+
+[[extra.article.sections]]
+body = """
+You need not wait for us. Emergency access already exists in the password managers themselves, for example in [Bitwarden](https://bitwarden.com/help/emergency-access/). Check whether your subscription includes it and what account the other person needs. All that is missing is what the plan is meant to do one day, the prompt for Eva. For now a card stands in for it: after how long a silence to begin, whom to ring beforehand, and where in the vault to find your note. There is no password on it.
+
+This version of the plan only simulates and writes to nobody. But it shows you how caution behaves. [Tomáš's stricter rule](/grand-finale/en/simulate/cautious-policy/) lets the first missed [cycle](/grand-finale/en/glossary/#cycle) pass. After the second it gives his [friends](/grand-finale/en/glossary/#friend) 5 days and wants a signature from all three. Cyril did not sign, and the plan stopped. So Eva would get no prompt, even if she should.
+
+Decide whether that suits you. Stricter [rules of your own](/grand-finale/en/features/rhai-policies/) mean fewer false alarms and more times when nothing happens. With the card in her hand Eva would at least know what to do next."""
+id = "article-today"
+title = "This one you can do tonight"
+
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
@@ -202,6 +289,14 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/domain-and-dns-handover/"
+title = "Handing a domain and its DNS to a successor, registrar's way"
+
+[[extra.read_in]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
 [[extra.related]]
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
 family = "release"
@@ -263,6 +358,11 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
@@ -272,11 +372,6 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
 [extra.task]
 path = "en/connectors/release/#hand-over-access-or-recovery"
 title = "Hand over access or recovery"
@@ -284,7 +379,7 @@ title = "Hand over access or recovery"
 [extra.text]
 configure = ["In your password manager, set an emergency contact and a waiting period, say one week.", "In the plan, register the same contact and a short message on what to do.", "Set the effect's rule so the message goes only after friends' attestations and the hold.", "In the simulation, see a cautious policy pause the plan when things are unclear."]
 demo = "The cautious policy simulation shows the plan choosing the cautious route in an unclear situation and not prompting your contact."
-failure = "When the message does not reach your contact, it is retried; a repeated message hands nothing over, it only reminds. If your contact asks early and you are fine, you simply deny the request in the password manager."
+failure = "When the message does not reach your contact, today's version does not send it again; so agree that they get in touch themselves after a longer silence. If your contact asks early and you are fine, you simply deny the request in the password manager."
 inputs = ["an emergency contact set up in the password manager", "a message for that contact", "the plan's decision"]
 interacts = "It comes before credential handover and recovery codes; those remain only for accounts outside the manager. It often goes together with personal letters that explain what to find in the vault."
 name = "Password manager emergency access"
@@ -294,7 +389,7 @@ payload = ["A message telling your emergency contact it is time to request acces
 permissions = ["In the password manager: an emergency contact with a waiting period.", "For the plan: only a way to send your contact a message.", "The plan needs no access to the vault."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Emergency contact prompted", "Outcome record"]
 retention = "The log records that and when your contact was prompted. The plan knows and stores nothing about the vault, the passwords or what your contact did in the manager."
-story = "Tomáš keeps every password in a password manager, where his sister Eva is his emergency contact with a one-week waiting period. The plan holds only a message telling Eva when to ask. When Tomáš misses a cycle on a channel never proven healthy, the cautious policy pauses the plan. Eva receives no prompt, and the vault stays shut."
+story = "Tomáš keeps every password in a password manager, where his sister Eva is his emergency contact with a one-week waiting period. The plan holds only a message telling Eva when to ask. When Tomáš once does not answer and nothing proves that the ways to him worked, the window ends as unknown and the plan pauses. Eva receives no prompt, and the vault stays shut."
 story_title = "Two waits instead of one"
 threats = "This is the recommended route, because the password never leaves the vault and the plan never has it. The risk is an early request: two waits guard against it, the plan's hold and the manager's waiting period, during which you deny the request. Your contact may be pressured; so the message carries nothing secret. After taking over, your successor should change the passwords of important accounts."
 timing = "Your contact requests access in the password manager. After a waiting period nobody denied, they open the vault, take over what is needed and change the passwords of important accounts."

@@ -292,6 +292,30 @@ count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
 surface = "docs"
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+
+[[extra.read_in]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.read_in]]
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
+[[extra.read_in]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"

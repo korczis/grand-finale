@@ -38,6 +38,95 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[extra.article]
+characters = 4439
+checklist = ["Zeptej se, jestli bys odkaz vyvěsil na nástěnku. Když ne, zašifruj nejdřív soubor.", "Založ zvláštní klíč, který smí jen číst vybrané objekty, a vyzkoušej, že nic jiného neumí.", "Podepiš odkaz, stáhni přes něj soubor z cizí sítě a obnov z něj zálohu.", "Zkus ten samý odkaz znovu po vypršení a poznamenej si, jak chyba vypadá.", "Napiš nástupci, jak se záloha obnovuje, a řekni lidem na serveru, kdo by to dělal."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.article.links]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.article.links]]
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.article.links]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "simulace/obnova-po-ztrate-spojeni/"
+title = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.links]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.article.questions]]
+a = "Od plánu ne. Předáním končí a další odkaz už nevydá. Nastav platnost tak, aby příjemce stihl i druhý pokus, nebo se domluvte, kdo z lidí mu může podepsat nový. Když soubor pod zámkem nikoho neohrozí, delší platnost nevadí."
+q = "Můžu si nechat poslat nový odkaz, když starý vyprší?"
+
+[[extra.article.questions]]
+a = "Jen když má úložiště zapnuté záznamy o přístupech, a i tam uvidíš nanejvýš adresu a čas, ne člověka. Zapni je dřív, než cokoli předáš. Stažení tím nezabráníš, ale dozvíš se, že je na co se ptát."
+q = "Poznám, že odkaz použil někdo jiný než Eva?"
+
+[[extra.article.sections]]
+body = """
+Eva dostane odkaz po práci. Klikne a prohlížeč začne stahovat. Pak zaklapne notebook, spojení se přeruší a ráno má na disku kus souboru. Odkaz ještě platí, tak to zkusí znovu, tentokrát z počítače, který neusíná. Teprve potom přijde na řadu klíč k záloze, místo na disku a samotná obnova. Stahování je z celé práce ta nejkratší část.
+
+Ondra tomu může předem dost pomoci. Zálohy se mu ukládají každou noc pod jménem s datem. Kdyby [plán](/grand-finale/slovnik/#plan) jmenoval jeden konkrétní soubor, dostane Eva poštu z toho dne, ne tu včerejší. Lepší je stálé jméno, pod kterým vždy leží poslední dobrá záloha, a vedle ní krátký soubor s návodem.
+
+Odkaz sám totiž neřekne nic. Je to dlouhá adresa plná znaků. K čemu je, v jakém pořadí postupovat a koho se ptát, to musí stát [v příručce k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/), kterou Eva četla dřív, než ji potřebovala."""
+id = "article-day"
+title = "Evin večer s cizí zálohou"
+
+[[extra.article.sections]]
+body = """
+Podepsaný odkaz je jako lístek do šatny. Vydají na něj komukoli, kdo ho přinese. Zeptej se tedy, co by se stalo, kdyby ho našel cizí člověk.
+
+„Nic, stáhl by změť znaků.“ Pak je soubor zamčený sám o sobě, odkaz je jen doprava a tenhle způsob se hodí výborně. Klíč ať jde jinudy, nejlíp tak, jak počítá návrh [šifrovaného archivu](/grand-finale/konektory/predani/sifrovany-archiv/). Platíš prací navíc: zamknout, vyzkoušet odemčení, hlídat klíč.
+
+„Přečetl by si cizí poštu.“ Pak odkaz neposílej, ani s krátkou platností. Krátká platnost jen zmenší dobu, po kterou se může něco stát. Lidem s účtem u stejné služby dej raději [přístup ke složce](/grand-finale/konektory/predani/delegace-cloudoveho-disku/), tam aspoň někdo kontroluje, kdo přišel.
+
+„Ať si to klidně stáhne každý.“ Pak nepotřebuješ podpis ani plán. Data, která mají být veřejná, zveřejni teď, dokud u toho můžeš odpovídat na dotazy. U výzkumných souborů o tom víc řekne stránka [pro vědce](/grand-finale/pro-koho/vyzkumnici-v-terenu/)."""
+id = "article-choose"
+title = "Vyvěsil bys ten odkaz na nástěnku?"
+
+[[extra.article.sections]]
+body = """
+Na odkazu stojí, že platí 7 dní. Eva ho otevře druhý den a úložiště odmítne. Nikdo přitom nic nezrušil. Odkaz byl podepsaný dočasnými přihlašovacími údaji, jaké dnes servery běžně dostávají, a ty přestaly platit ještě téhož večera. Odkaz nikdy nepřežije to, čím byl podepsán. Pro delší platnost je potřeba stálý klíč, a ten je zase lákavější kořist. Proto ať smí jediné: číst vybrané soubory.
+
+Druhá past je, že podpis vzniká výpočtem u tebe a úložiště se při něm nikdo na nic neptá. Běžné nástroje tak klidně podepíšou odkaz na soubor, který už smazalo pravidlo pro úklid starých záloh. Podle návrhu má proto hostitel nejdřív ověřit, že tam soubor je. Když to děláš ručně, ověř to ty.
+
+Pozor i na chat. Řada aplikací si poslaný odkaz sama otevře, aby ukázala náhled, a adresa tak projde rukama někoho dalšího. Nakonec mysli na lidi, o které jde. V záloze je pošta Ondrových [přátel](/grand-finale/slovnik/#friend). Eva by po obnově mohla číst všechno a oni o ní možná ani nevědí. Jednou stažená kopie se přitom nedá přivolat zpět. Má to být [vědomá volba příjemce](/grand-finale/lide/prijemce/), ne vedlejší [účinek](/grand-finale/slovnik/#action) zálohování."""
+id = "article-trouble"
+title = "Odkaz, který přestal platit předčasně"
+
+[[extra.article.sections]]
+body = """
+Žádný odkaz ti tenhle projekt nevydá, ani nanečisto. Konektor je návrh. V simulaci si můžeš pustit [předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a po něm třeba [servery, které se rozešly](/grand-finale/simulace/obnova-po-ztrate-spojeni/), abys viděl, co všechno by vydání odkazu předcházelo.
+
+Celou technickou část ale vyzkoušíš sám, protože podepsané odkazy patří k běžné výbavě úložišť kompatibilních s S3. Založ klíč, který má jen právo číst vybrané objekty. Vezmi starou zálohu bez cizích dat, zašifruj ji a podepiš k ní odkaz s krátkou platností. Pak ho pošli svému nástupci a jdi uvařit čaj. Neraď mu. Když zálohu obnoví, máš vyzkoušenou zálohu i člověka. Když ne, víš přesně, kterou větu v návodu doplnit.
+
+Nakonec klíč zneplatni a zkus odkaz ještě jednou. Uvidíš, že přestaly fungovat všechny odkazy, které jím byly podepsané, ne jen ten jeden. Proto měj pro každého příjemce vlastní klíč. A jestli servery provozuješ sám, patří k tomu i stránka [pro lidi s vlastním hostingem](/grand-finale/pro-koho/integratori/)."""
+id = "article-today"
+title = "Generálka bez plánu"
+
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
@@ -211,6 +300,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
 [[extra.related]]
 description = "Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke čtení k vybrané složce. Přístup jde odvolat. Zatím jen návrh."
 family = "release"
@@ -252,7 +345,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -282,6 +375,11 @@ path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
 id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
@@ -293,7 +391,7 @@ title = "Předat přístup nebo obnovu"
 [extra.text]
 configure = ["Vyber soubory, nejlépe předem zašifrované pro jejich příjemce.", "Vytvoř přístupový klíč jen pro čtení těchto souborů a ulož ho na hostitele plánu.", "Zvol dobu platnosti odkazů; čím kratší, tím menší riziko, ale příjemce musí stihnout stahovat.", "Rozhodni, jak se příjemci odkazy dozví; ideálně kanálem, který nevidí nikdo třetí."]
 demo = "Simulace předání archivu ukáže řetězec podmínek, který by musel splnit i tento účinek. Vydání podepsaného odkazu sama nesimuluje: simuluje předání syntetického dokumentu."
-failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán může podle svého pravidla vydat nový. Neshoda serverů znamená, že se žádný odkaz nevydá."
+failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán nový nevydá: účinkem skončil. Platnost proto nastav raději delší. Neshoda serverů znamená, že se žádný odkaz nevydá."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "vybrané soubory, příjemci a doba platnosti"]
 interacts = "Velký šifrovaný archiv může ležet právě tady a klíč k němu se předá jinou cestou. Oznámení s odkazem nese e-mail nebo messenger. Pro lidi s účtem u cloudového disku se hodí spíš delegace složky."
 name = "Přístup k objektovému úložišti"

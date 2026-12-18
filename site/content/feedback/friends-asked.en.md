@@ -110,6 +110,18 @@ id = "unknown-state"
 path = "en/feedback/unknown-state/"
 title = "Unknown state: the plan does not know, so it stops"
 
+[[extra.read_in]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

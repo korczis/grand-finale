@@ -545,6 +545,18 @@ title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
 path = "otazky/#friends"
 title = "Co přátelé vidí a co potvrzují?"
 
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.read_in]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

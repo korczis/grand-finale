@@ -1,0 +1,111 @@
+# Generic event webhook: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vypiš zprávy, které tvoje systémy posílají samy, a ke každé připiš, kdo ji způsobil.",
+  "Škrtni ty, podle kterých by cizí člověk poznal, kdy není nikdo doma.",
+  "U zbylých napiš, co by se stalo jinak, kdyby je někdo přečetl.",
+  "Najdi poslední hlášení o záloze a podívej se, jestli nepřestalo chodit.",
+  "Domluv se s přáteli, že za zastižení platí jen hovor nebo setkání.",
+]
+en.checklist = [
+  "List the messages your systems send by themselves and note beside each who caused it.",
+  "Cross out those from which a stranger could tell when nobody is at home.",
+  "For the rest, write what would happen differently if somebody read them.",
+  "Find the latest report of a backup and check that the reports have not stopped coming.",
+  "Agree with your friends that only a call or a meeting counts as having reached you.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Deník, který píše byt"
+en.title = "A diary written by the flat"
+cs.body = """
+Úterý, 7:40, dveře. Úterý, 17:55, dveře. Středa, 2:10, záloha hotová. Takhle by vypadal obyčejný týden u Marka, kdyby jeho dům a server posílaly plánu události. Na první pohled nuda. Zkus ho ale číst jako někdo, kdo Marka nezná. Za chvíli víš, kdy odchází, kdy se vrací a že ve čtvrtek nespal doma.
+
+S obvyklým pravidlem na plán žádný z těch řádků nepůsobí. Nezavře cyklus, nespustí dotaz na přátele a nic neoddálí. S opatrným pravidlem je to jinak: jediný řádek ve zmeškaném okně stačí, aby se plán zastavil a přátel se nezeptal. Všechny pak zůstanou v deníku, ze kterého se nemaže. [Zaznamenaná aktivita](guide:activity-ignored) je přesně tohle: plán ví, že se něco stalo, a nebere to jako odpověď.
+
+Z toho plyne nezvyklé doporučení. Neposílej, co máš, ale co budeš jednou opravdu chtít číst. Hlášení, že záloha proběhla, jednou poslouží. Pohyb v předsíni neposlouží nikomu kromě toho, kdo si ho neměl přečíst. A čím méně událostí bude, tím dřív v nich uvidíš tu, na které záleží.
+"""
+en.body = """
+Tuesday, 7:40, door. Tuesday, 17:55, door. Wednesday, 2:10, backup done. That is what an ordinary week at Marek's would look like if his home and his server sent events to the plan. Dull at first sight. But try to read it as somebody who does not know Marek. Soon you know when he leaves, when he comes back, and that he did not sleep at home on Thursday.
+
+Under the usual rule none of those lines has any effect on the plan. They close no cycle, set off no question to friends and delay nothing. Under a cautious rule it is different: a single line in a missed window is enough for the plan to stop and not ask the friends. All of them then stay in a log from which nothing is deleted. [Recorded activity](guide:activity-ignored) is exactly this: the plan knows that something happened and does not take it for an answer.
+
+From this follows unusual advice. Do not send what you have, send what you will one day really want to read. A report that the backup ran will be useful some time. Movement in the hall is useful to nobody, except to somebody who should not have read it. Besides, the fewer events there are, the sooner you spot the one that matters.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Kdo to bude číst a co potom udělá?"
+en.title = "Who will read it, and what will they do then?"
+cs.body = """
+Na tuhle dvojici otázek musí být odpověď dřív, než kamkoli vložíš adresu webhooku. Pokud zní „nikdo a nic“, ušetři si práci. Událost, po které nikdo nehne prstem, jen zvětšuje hromadu.
+
+Když má po ní něco udělat plán, sáhl jsi vedle. Odpověď, která se počítá, umí poslat [podepsaný webhook](connector:signed-webhook), a to jen tehdy, když ho spustíš ty. Když tě zajímá, jestli stroj ještě žije, je přesnější [pravidelný signál](connector:scheduled-heartbeat): jeho chybějící řádek něco znamená, kdežto událost, která nepřišla, prostě nenastala. A chceš-li vědět, jestli k tobě fungovala pošta, potřebuješ [pozorovatele poskytovatele](connector:provider-health-observer).
+
+Obecnému webhooku zbývá jedna poctivá role: souvislosti pro člověka, který se později ptá, co se dělo. Cenou je soukromí. Deník vidí i ten, [kdo plán provozuje](guide:operator), a ten by z něj o tvé domácnosti věděl víc než sousedi.
+"""
+en.body = """
+This pair of questions needs an answer before you paste a webhook address anywhere. If the answer is "nobody" and "nothing", save yourself the work. An event after which nobody lifts a finger only makes the pile bigger.
+
+If the plan is supposed to do something after it, you picked the wrong tool. An answer that counts can be sent by a [signed webhook](connector:signed-webhook), and only when you trigger it yourself. If you want to know whether a machine is still running, a [regular signal](connector:scheduled-heartbeat) is more exact: a missing line means something there, whereas an event that never came simply did not happen. And if you want to know whether your mail was working, you need an [observer of the provider](connector:provider-health-observer).
+
+The generic webhook is left with one honest role: context for a person who asks later what was going on. The price is privacy. The log is also seen by [whoever runs the plan](guide:operator), and from it they would know more about your household than the neighbours do.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Dveře se otevřely, takže je doma"
+en.title = "The door opened, so he must be at home"
+cs.body = """
+Marek neodpověděl a plán se zeptal přátel. Jeden z nich má na starosti Markův server, takže si deník přečte. V úterý někdo otevřel dveře a zhasl v kuchyni. Uleví se mu a zavolá to ostatním. Cyril, který se Markovi zrovna nemohl dovolat, podepíše, že je v kontaktu. Vždyť Marek je přece doma.
+
+Dveře ale otevřela sousedka, která chodí zalévat kytky. A [jediný podpis o zastižení](guide:attest-contact) ve vzorovém plánu cyklus zavře. Plán sám událost odmítl brát jako důkaz, jenže ona se k němu vrátila oklikou přes člověka, podepsaná a platná. Proti tomu žádná kontrola podpisu nepomůže.
+
+Poznáš to podle jediného slova. Kdo řekne „určitě je v pořádku, protože“, ten Marka nezastihl, ten si ho dopočítal. Přátelé mají podepisovat hovor nebo setkání. Domluvte se na tom dopředu, a kdo vidí do deníku, ať z něj ostatním nepředčítá. Jak vypadá, když přítel [opravdu zvedne telefon](use_case:friend-confirmation), ukazuje jiný příběh.
+"""
+en.body = """
+Marek did not answer and the plan asked his friends. One of them looks after Marek's server, so he reads the log. On Tuesday somebody opened the door and switched off the kitchen light. He is relieved and rings the others. Cyril, who had just failed to get through to Marek, signs that he is in touch. After all, Marek is at home.
+
+But it was the neighbour who opened the door, coming to water the plants. And in the sample plan a [single signature saying you were reached](guide:attest-contact) closes the cycle. The plan itself refused to take the event as evidence, yet it came back by a detour through a person, signed and valid. No checking of signatures helps against that.
+
+One word gives it away. Whoever says "he must be fine, because" has not reached Marek, they have only guessed. Friends are to sign for a call or a meeting. Agree on that beforehand, and whoever can see the log should not read it out to the others. What it looks like when a friend [really gets through on the phone](use_case:friend-confirmation) is shown by another story.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Přeber hlášení, která už dostáváš"
+en.title = "Sort the reports you already get"
+cs.body = """
+Plán zatím žádnou adresu pro události nemá, a ani v simulaci nepřijímá nic zvenčí. Podobnou hromádku ale nejspíš máš ve vlastní poště: zálohy, přihlášení, kamera, pračka. Vezmi si ji jako cvičný deník.
+
+Seřaď hlášení podle toho, kdo je způsobil. Na jedné straně budeš ty, na druhé stroj a někde mezi nimi návštěva. Pak hledej to, co chybí. Hlášení o záloze, které přestalo chodit už na jaře, je důležitější nález než všechna přihlášení dohromady. Ticho ve strojích se totiž nehlásí samo. Zapiš si k němu hned, kdo se o zálohu postará, jinak se za půl roku budeš divit podruhé.
+
+V [simulaci s automatickou aktivitou](simulation:activity-not-proof) pak uvidíš, kolik váhy mají takové stopy pro plán. Commit, příspěvek i platba skončí v záznamu a okno se zavře bez odpovědi. Kdo sbírá data z přístrojů profesionálně a potřebuje oddělit sebe od stanice, najde podobnou potíž na stránce pro [výzkumníky](audience:researchers). A samotné pravidlo, [proč se aktivita nepočítá](rule:activity-is-not-confirmation), se vejde na jednu obrazovku.
+"""
+en.body = """
+The plan has no address for events yet, and even in the simulation it accepts nothing from outside. But you probably have a similar pile in your own mail: backups, logins, a camera, the washing machine. Take it as a practice log.
+
+Sort the reports by who caused them. On one side there will be you, on the other a machine, and somewhere between them a visitor. Then look for what is missing. A backup report that stopped coming back in spring is a more important find than all the logins together. Silence among machines does not report itself. Note down at once who will see to the backup, or in half a year you will be surprised a second time.
+
+The [simulation with automated activity](simulation:activity-not-proof) then shows you how much weight such traces have for the plan. A commit, a post and a payment end up in the record, and the window closes without an answer. Those who collect data from instruments for a living and need to tell themselves from the station will find the same trouble on the page for [researchers](audience:researchers). And the rule itself, [why activity does not count](rule:activity-is-not-confirmation), fits on one screen.
+"""
+
+[[question]]
+cs.q = "Může událost aspoň zastavit plán, který už běží k předání?"
+en.q = "Can an event at least stop a plan that is already heading for a handover?"
+cs.a = "Jakmile okno skončilo, nemůže, a je to záměr. Kdyby stačilo rozsvítit v kuchyni, zastavil by ho kdokoli s klíčem od bytu. Jen opatrné pravidlo se kvůli události ve zmeškaném okně zastaví, ještě než se zeptá přátel. Zastavit ho umí tvoje podepsané odvolání nebo platná odpověď na výzvu, obojí do konce ochranné lhůty."
+en.a = "Once the window has ended it cannot, and that is intended. If switching on the kitchen light were enough, anyone with a key to the flat could stop it. Only a cautious rule stops because of an event in a missed window, before it asks the friends. What stops it is your signed stand-down or a valid answer to the check-in, either of them until the hold ends."
+
+[[question]]
+cs.q = "Mám posílat i čas a místo události?"
+en.q = "Should I send the time and place of an event too?"
+cs.a = "Čas pošli, ale počítej s tím, že plán řadí události podle okamžiku přijetí. Místo vynech, pokud nemáš konkrétní důvod. Deník se neupravuje zpětně, takže podrobnost, kterou do něj jednou pustíš, v něm už zůstane."
+en.a = "Send the time, but bear in mind that the plan orders events by the moment it receives them. Leave the place out unless you have a definite reason. The log is not edited afterwards, so a detail you once let into it will stay there."
+
+[[question]]
+cs.q = "Uvidí události i přátelé, kterých se plán ptá?"
+en.q = "Will the friends the plan asks see the events too?"
+cs.a = "Ze samotného plánu ne. Přítel dostane jen žádost s termínem a podepisuje, jestli tě zastihl. K deníku se dostane jedině tehdy, když ti zároveň spravuje server, nebo když mu z něj někdo něco přepošle. Proto je lepší, když o stroje a o svědectví nepečuje tentýž člověk."
+en.a = "Not from the plan itself. A friend gets only a request with a deadline and signs whether they reached you. They get to the log only if they also look after your server, or if somebody forwards them a piece of it. So it is better when the machines and the attesting are not in the hands of the same person."

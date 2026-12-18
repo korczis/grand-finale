@@ -109,6 +109,14 @@ id = "friends-asked"
 path = "en/feedback/friends-asked/"
 title = "Friends asked: try to reach them and sign the result"
 
+[[extra.read_in]]
+path = "en/connectors/detection/emergency-contact/"
+title = "An emergency contact in your family reports what they know"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-release-publication/"
+title = "A final GitHub release of your project, prepared in advance"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

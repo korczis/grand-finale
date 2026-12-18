@@ -247,7 +247,7 @@ sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -292,6 +292,38 @@ title = "Důkaz odmítnut: záznam, který plán nepočítá"
 [[extra.questions]]
 path = "otazky/#activity"
 title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
+
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.read_in]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.read_in]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.read_in]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.read_in]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.read_in]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

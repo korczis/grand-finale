@@ -16,6 +16,174 @@ readers = ["everyone"]
 title_tag = "Konektory · Grand Finale"
 view = "overview"
 
+[extra.article]
+characters = 7260
+checklist = ["Rozděl papír na dvě půlky: vlevo, kudy se ozvu já, vpravo, co má kdo dostat.", "Začni vlevo. Bez jedné spolehlivé cesty k tobě je pravá půlka k ničemu.", "Ke každé věci vpravo napiš jedno jméno. Kde jméno chybí, věc škrtni.", "Podtrhni člověka, který je v obou půlkách, a rozmysli si, jestli tam má být dvakrát.", "U každého vybraného konektoru si na kartě přečti jeho stav.", "Co jde vyřídit dnes u služby samotné, vyřiď tam a z papíru to vymaž."]
+minutes = 7
+outside = []
+title = "Jak si vybrat"
+
+[[extra.article.links]]
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.article.links]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.article.links]]
+path = "konektory/predani/nouzova-eskalace/"
+title = "Upozornění nouzovému kontaktu, že se neozýváš"
+
+[[extra.article.links]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.article.links]]
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+
+[[extra.article.links]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+
+[[extra.article.links]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.article.links]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.article.links]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.article.links]]
+path = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Simulace: Ozve se ti člověk, kterému věříš"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.article.links]]
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.article.links]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
+
+[[extra.article.links]]
+path = "architektura/model-hrozeb/"
+title = "Model hrozeb a soukromí"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.questions]]
+a = "Ne. Stejná služba ano, stejný konektor ne. I když používáš jednu schránku na odpovědi i na vzkazy, jsou to pro plán dvě různé věci s jinými právy. Ta první smí nést tvůj hlas, ta druhá jen doručit hotový text."
+q = "Může být jeden konektor v obou rodinách?"
+
+[[extra.article.questions]]
+a = "Vlevo dva až tři způsoby odpovědi a pár lidí. Vpravo jeden, nebo žádný. Dnešní plán jednoho [cyklu](/grand-finale/slovnik/#cycle) stejně vede k jedinému [účinku](/grand-finale/slovnik/#action), víc různých s [vlastními podmínkami](/grand-finale/funkce/samostatne-podminky-ucinku/) je zatím jen návrh."
+q = "Kolik konektorů potřebuju na začátek?"
+
+[[extra.article.questions]]
+a = "Hledej podle role, ne podle značky. Nová služba skoro vždycky dělá něco, co už tu popsané je: nese odpověď, podepisuje, upozorňuje, nebo otevírá přístup. Pravidla té role platí pro ni také, hlavně to, co se za odpověď nepočítá a co po předání nejde vzít zpátky."
+q = "Co když služba, kterou chci, v seznamu není?"
+
+[[extra.article.sections]]
+body = """
+Konektor je přípojka mezi [plánem](/grand-finale/slovnik/#plan) a světem. Na webu jich uvidíš desítky a spousta z nich má známé jméno: e-mail, SMS, Matrix, Git. Podle značky se ale vybírat nedá. Pomůže jiná otázka: **mluví v tu chvíli někdo k plánu, nebo plán k někomu?**
+
+Když někdo mluví k plánu, jsi u detekce. Ty odpovídáš na otázku, [přítel](/grand-finale/slovnik/#friend) podepisuje, že tě zastihl, hlídač hlásí, že pošta běží. Plán poslouchá a sbírá. Když mluví plán, jsi u předání. Něco říká, dává nebo otevírá určenému člověku.
+
+Ta hranice není jen pořádek v nabídce. Nic z levé strany totiž samo nespustí nic na pravé. Mezi oběma rodinami stojí vždycky plán s vlastními podmínkami a k předání vede [jediná povolená cesta](/grand-finale/temata/bezpecne-predani/). Kdyby konektor směl rozhodovat sám, stačilo by jedno rozbité zařízení a archiv by byl venku.
+
+Obě strany se liší i tím, kolik stojí omyl. Když špatně vybereš vlevo, plán se nejspíš zbytečně zastaví nebo někoho vyruší. Když špatně vybereš vpravo, dostane něco člověk, který to mít neměl, a to už se napravuje těžko. Vlevo proto klidně zkoušej a měň. Vpravo začni málem a přidávej pomalu.
+
+Na obou stranách dnes platí stejné omezení. Všechno je jen simulace s vymyšlenými daty a žádná skutečná přípojka se nespustí."""
+id = "article-why"
+title = "Kdo tu mluví a kdo poslouchá"
+
+[[extra.article.sections]]
+body = """
+Nejlíp rozdíl poznáš na věcech, které jsou v obou rodinách. Jmenují se podobně a dělají opak.
+
+- **E-mail.** Jednou je to [tvoje odpověď z poštovní schránky](/grand-finale/konektory/detekce/potvrzeni-e-mailem/), podruhé [dopředu napsaný vzkaz pro sestru](/grand-finale/konektory/predani/e-mailova-zprava/). Do první schránky chodíš ty, do druhé ona.
+- **Nouzový kontakt.** V detekci tenhle člověk [podepisuje, že se s tebou spojil](/grand-finale/konektory/detekce/nouzovy-kontakt/). V předání mu plán teprve [píše, ať tě zkusí sehnat](/grand-finale/konektory/predani/nouzova-eskalace/). Potřebuješ nejspíš oboje a pokaždé s ním musíš mluvit o něčem jiném.
+- **Git.** Podepsaný commit je [odpověď vývojáře na výzvu](/grand-finale/konektory/detekce/podepsany-git-commit/). [Kopie zdrojového kódu pro nástupce](/grand-finale/konektory/predani/archiv-zdrojoveho-kodu/) je něco, co po něm má zůstat.
+- **Webhook.** Jeden je [tlačítko, kterým odpovíš](/grand-finale/konektory/detekce/podepsany-webhook/), druhý [vzkaz do cizího systému](/grand-finale/konektory/predani/webhook-externiho-workflow/). Ani jeden zatím neexistuje, ani v simulaci.
+
+Uvnitř rodin se pak dělí podle potřeby. Detekce má čtyři skupiny: běžné [kanály](/grand-finale/slovnik/#channel), podpisy vlastním klíčem, lidé s dokumenty a technický dohled. První dvě jsou o tobě, třetí o tvých blízkých a čtvrtá o strojích okolo. Podrobně je srovnává [přehled detekce](/grand-finale/konektory/detekce/).
+
+Předání má skupin šest: zprávy, dokumenty a média, klíče a přístupy, kód a infrastrukturu, zveřejnění a provoz. Neliší se technikou, ale tím, kolik po nich zůstane na příjemci. Zprávu si stačí přečíst, firmu musí někdo vést. Rozcestí mezi nimi popisuje [přehled předání](/grand-finale/konektory/predani/)."""
+id = "article-choose"
+title = "Dvojníci, které si lidé pletou"
+
+[[extra.article.sections]]
+body = """
+Dobrá kombinace začíná otázkou, kolik vážnosti chceš vpravo, a podle toho volí přísnost vlevo. Tři příklady z tohohle webu:
+
+- **Jen ať se někdo ozve.** Klára má dvě cesty pro odpověď a tři blízké. Vpravo nemá nic a plánu to nevadí. Podívej se, [jak běží plán bez předání](/grand-finale/simulace/ozve-se-ti-blizky-clovek/).
+- **Jeden archiv pro jednoho člověka.** Jana má tři cesty, tři přátele a jediného příjemce. Když je vpravo něco, co nejde vzít zpátky, vyplatí se vlevo víc svědků.
+- **Návod pro nástupce.** Marek může odpovídat i podpisem v Gitu a předává [popis provozu, ve kterém nejsou hesla](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/). Přístupy řeší jinde.
+
+Některé kombinace jen vypadají bezpečněji. Nejčastější je stejný účet na obou stranách. Odpovídáš podpisem u služby, kde leží i projekt, který chceš předat? Pak ti zablokovaný účet vezme hlas i věc najednou. Podobně nic nezískáš, když dáš příteli, který má podepisovat, zároveň jediný balík. Plán ti to nezakáže. Jen už nepoznáš, jestli mluví jako svědek, nebo jako člověk, který na něco čeká. Pomůže [svědek, který z plánu nic nemá](/grand-finale/lide/nezavisly-svedek/).
+
+Úplně se vyhni jedné věci: nepředávej klíč, kterým plánu odpovídáš. Kdo ho má, může mluvit za tebe, a tím rozbije obě půlky naráz. Nástupce potřebuje vlastní."""
+id = "article-together"
+title = "Levá a pravá půlka musí sedět k sobě"
+
+[[extra.article.sections]]
+body = """
+Nejčastější chyba vzniká při rychlém listování. Karta vypadá hotově, má příběh i obrázek, a čtenář si z ní odnese, že věc funguje. Proto má každá karta štítek se stavem a ten čti jako první.
+
+**Simulováno** znamená, že konektor opravdu hraje v některém běhu na tomhle webu, s vymyšlenými daty. Patří sem odpověď e-mailem, SMS a podepsaným commitem, [potvrzení](/grand-finale/slovnik/#confirmation) od přátel, hlídání cest, [shoda serverů](/grand-finale/slovnik/#node-agreement) a předání vymyšleného dokumentu. **Popsáno** znamená, že simulace zná jeho základ, ale příklad ho buď nepoužívá celý, nebo mu chybí skutečný nosič. Tak jsou na tom třeba zprávy příjemcům nebo šifrovaný archiv. **Navrženo** je jen text. Nic za ním není, ani v simulaci. Dnes to platí pro celé zveřejnění, pro [přístupové klíče místo hesel](/grand-finale/konektory/detekce/pristupovy-klic/), pro Telegram, Matrix i Slack jako cestu k odpovědi a pro skoro všechno kolem hesel a přístupů.
+
+Štítky nikdo nevyplňuje podle dojmu. Odvozují se z toho, co simulátor skutečně umí, takže se s novou verzí změní samy. Pro úplnou představu, co na obou koncích chybí, si přečti [co plán ustojí a co ne](/grand-finale/architektura/model-hrozeb/).
+
+Druhá chyba je tišší. Lidé začnou vpravo, u dopisů a hesel, protože právě ta část jim nedá spát. Levou půlku pak odbydou jednou adresou, kterou čtou jednou za čas. Jenže právě vlevo se rozhodne, jestli se plán zeptá přátel kvůli tobě, nebo kvůli zapomenuté schránce.
+
+Třetí chyba se ukáže až časem. Obě půlky stárnou, každá jinak. Vlevo se mění čísla a adresy, vpravo obsah: zrušené pojištění, nový nájemník, heslo z minulého léta. Po každé takové změně je potřeba [plán upravit a podepsat znovu](/grand-finale/akce/upravit-plan/). Vyber si tedy jen tolik konektorů, kolik jich opravdu budeš udržovat."""
+id = "article-trouble"
+title = "Seznam přání není seznam funkcí"
+
+[[extra.article.sections]]
+body = """
+Nevybírej teď konektory, vybírej lidi a zvyky. Do levého sloupce napiš, kde tě dnes opravdu někdo najde: zprávy, pošta, práce. Do pravého to, co by po tobě někomu chybělo, a hned vedle jeho jméno. Bývá to kratší seznam, než čekáš. Často v něm zůstanou dvě věci a jedna z nich je obyčejný vzkaz.
+
+Potom si pusť jeden celý běh a sleduj, kde se strany potkají. Dobře je to vidět na [předání Janina archivu](/grand-finale/scenare/predani-digitalniho-archivu/): dlouho se pracuje jen vlevo a pravá strana přijde na řadu jednou, úplně na konci. Jak se přitom k otázce dostane odpověď, vysvětluje krátký popis [pravidelných výzev](/grand-finale/funkce/pravidelne-vyzvy/).
+
+Teprve potom otevři karty konektorů, které ti na papíře vyšly. Porovnej je mezi sebou přímo v přehledu, zaškrtnout jich můžeš i několik. U každé se ptej na tři věci: kdo to bude muset umět, co se stane, když to selže, a jaký má štítek. Návrh si klidně poznamenej, ale plán na něm zatím nestav.
+
+Když ti vpravo nezůstane nic, není to neúspěch. Znamená to, že potřebuješ jen někoho, kdo si všimne, že se neozýváš. To je menší plán, stojí tě míň pozornosti a rodině ho vysvětlíš u večeře."""
+id = "article-start"
+title = "Dva sloupce na jeden papír"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -95,17 +263,22 @@ label = "Kontinuita a provoz"
 path = "konektory/predani/skupina/kontinuita-a-provoz/"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 +++

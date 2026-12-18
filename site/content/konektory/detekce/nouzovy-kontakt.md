@@ -32,6 +32,93 @@ status_label = "popsáno"
 title_tag = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
 view = "reference"
 
+[extra.article]
+characters = 4593
+checklist = ["Napiš na kartičku do peněženky jméno a číslo člověka, kterému mají cizí lidé zavolat.", "Zkontroluj, že jde nouzový kontakt najít i v zamčeném telefonu.", "Řekni svému kontaktu, že „nezastihla jsem ho“ není totéž co „vím, že leží v nemocnici“.", "Dej mu čísla na ostatní přátele z plánu, ať jim může hned zavolat.", "Urči druhého člověka, který nebydlí s tebou."]
+minutes = 5
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.article.links]]
+path = "konektory/predani/nouzova-eskalace/"
+title = "Upozornění nouzovému kontaktu, že se neozýváš"
+
+[[extra.article.links]]
+path = "zpetna-vazba/shoda-pratel/"
+title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
+
+[[extra.article.links]]
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.article.links]]
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.article.links]]
+path = "simulace/potvrzeni-pritelem/"
+title = "Simulace: Potvrzení přítelem uzavře cyklus"
+
+[[extra.article.links]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.article.questions]]
+a = "Když jsi při vědomí a požádáš ji o to, je to pořád tvoje odpověď, jen jejíma rukama. Když o tom nevíš, ať to nedělá. Má vlastní klíč a vlastní větu, kterou může podepsat podle pravdy, a záznam pak ukáže, kdo to byl."
+q = "Smí za mě sestra u lůžka opsat kód z mého telefonu?"
+
+[[extra.article.questions]]
+a = "Může, jen ať není jediný. Kdo s tebou bydlí, sedí s tebou i v autě a na stejném letišti. Vedle něj si napiš ještě někoho na jiné adrese, kdo má klíče od bytu a komu by tvoje domácnost zavolala jako první."
+q = "Má to být člověk, se kterým bydlím?"
+
+[[extra.article.sections]]
+body = """
+Nouzový kontakt už máš, a možná hned několik. Píšeš ho do dotazníku v nové práci, na přihlášku dítěte na tábor, do formuláře před operací. Většinou tam uvedeš stejné jméno a dotyčný se o tom nikdy nedozví. Funguje to, protože po něm nikdo nic nechce. Jen mu jednou možná zazvoní telefon.
+
+V [plánu](/grand-finale/slovnik/#plan) je to obráceně. Tady se ptá plán a odpovídá tvůj člověk, navíc vlastním klíčem. Z kolonky ve formuláři se stává úkol. Proto si s ním sedni a řekni mu to celé: že o tobě v běžném týdnu neuslyší vůbec nic, a kdyby ses neozval ve svém [okně](/grand-finale/slovnik/#window), dostane otázku a pár dní na odpověď.
+
+Jak takový den vypadá v klidné podobě, ukazuje Lenka. Její [sestra Klára je v horách](/grand-finale/scenare/ozve-se-ti-blizky-clovek/) a [výzvu](/grand-finale/slovnik/#challenge) zmeškala. Lenka prostě zavolá, dovolá se a podepíše to. Nemusí nic vysvětlovat ani nikoho svolávat. A hlavně nemusí o Kláře nic prozrazovat, plán se ptá jen na to, jestli spolu mluvily."""
+id = "article-day"
+title = "Kolonka, kterou vyplňuješ bez přemýšlení"
+
+[[extra.article.sections]]
+body = """
+[Přítele](/grand-finale/slovnik/#friend) si do plánu vybíráš podle toho, jak umí hledat. U nouzového kontaktu rozhoduje něco jiného: dozví se to sám, bez hledání? Sestra, jejíž číslo máš v peněžence, bude vědět o zlomené noze dřív než plán. Kamarád, se kterým si píšeš každý den, možná až za týden, protože jeho nikdo cizí neobvolává.
+
+Nehledej tedy nejbližšího člověka, ale toho, ke komu zpráva skutečně poteče. Někdy je to partnerka, jindy máma, jindy spolubydlící, který otevírá dveře. Nemocnice navíc nemusí každému říct všechno. Záleží na tom, koho jí uvedeš ty sám, a na pravidlech tam, kde zrovna jsi.
+
+Cena je v blízkosti. Takový člověk s tebou často bydlí, jezdí na dovolenou a někdy má i něco zdědit. Proto ho doplň [přáteli, kteří hledají jinudy](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). A pozor na podobné jméno: [nouzová eskalace](/grand-finale/konektory/predani/nouzova-eskalace/) je opačný směr. Tam plán tvému člověku píše prosbu, tady od něj čeká podpis."""
+id = "article-choose"
+title = "Komu by volali, kdybys nemohl mluvit?"
+
+[[extra.article.sections]]
+body = """
+Z nemocnice zavolají tvé sestře: přivezli jsme ho, teď je na sále, mluvit nemůže. O chvíli později jí přijde žádost plánu, jestli tě zastihla. Je poctivá. Nemluvila s tebou ani tě neviděla, a tak podepíše, že ne. Jenže tenhle podpis se počítá mezi ty, které [plán posouvají k předání](/grand-finale/zpetna-vazba/shoda-pratel/). Člověk, který jediný ví, že není proč pokračovat, právě přispěl k opaku.
+
+Dnešní simulace zná jen dvě odpovědi, zastihl a nezastihl. Pro „je v nemocnici“ v ní místo není. Domluvte se proto, že v takové chvíli sestra nepodepíše nic, zavolá ostatním přátelům z plánu, ať také počkají, a přijede. Bez toho volání mohou „nezastihl“ podepsat oni, a ve vzorovém plánu stačí dva podpisy i bez ní. Jakmile tě sama uvidí, smí podle pravdy [potvrdit, že tě zastihla](/grand-finale/akce/atestovat-kontakt/), a [cyklus](/grand-finale/slovnik/#cycle) skončí.
+
+Musí to ale stihnout do konce okna přátel, v ukázkovém plánu za 3 dny. Kdyby už předtím podepsala, že ne, ať teď podepíše i pravdu: cyklus se tím nezavře, ale plán pozná rozpor a zastaví se, takže se nic nepředá. Potom už její podpis nic nezmění a zbýváš jen ty. Ať ti tedy přinese telefon. Kód z výzvy stačí [až do konce ochranné lhůty](/grand-finale/temata/kdy-jde-vse-zastavit/), i když jsi ho měl poslat dávno. Tu větu o nepodepisování jí řekni teď. V čekárně ji už nikdo nevymyslí."""
+id = "article-trouble"
+title = "Ví o tobě nejvíc a podepíše to špatně"
+
+[[extra.article.sections]]
+body = """
+Tahle verze nikomu nic nepošle, je to jen simulace. Nejužitečnější část nouzového kontaktu ale žádný plán nepotřebuje. Vezmi papírek velikosti vizitky, napiš na něj jméno a číslo a dej ho do peněženky. Mobil bývá vybitý nebo rozbitý právě ve chvíli, kdy ho někdo chce prohledat.
+
+Potom zkus svůj zamčený telefon. Většina jich umí nouzový kontakt ukázat i bez odemčení, jen ho tam musí někdo předem vyplnit. Dej telefon kamarádovi a popros ho, ať číslo najde. Když se mu to nepodaří, nenajde ho ani sanitka. A připomeň doma, že při úrazu se volá nejdřív [tísňová linka 112](https://digital-strategy.ec.europa.eu/en/policies/112), mimo Evropu tamní číslo, a teprve pak rodina.
+
+Nakonec si se svým člověkem pusťte [podpis, kterým Ana zavře cyklus](/grand-finale/simulace/potvrzeni-pritelem/). Zeptej se ho, co by udělal, kdyby o tobě věděl, ale ještě s tebou nemluvil. Jestli odpoví „podepíšu, že ne“, právě jste našli svou nejdůležitější domluvu. Další otázky k téhle roli najdete na stránce o tom, [co po příteli plán chce](/grand-finale/pro-koho/rodina-a-pratele/)."""
+id = "article-today"
+title = "Kartička, zamčený displej a jedna věta"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
@@ -559,6 +646,10 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
 [[extra.related]]
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
 family = "detection"
@@ -662,6 +753,11 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [extra.task]
 path = "konektory/detekce/#dolozit-stav-clovekem-nebo-dokumentem"
 title = "Doložit stav člověkem nebo dokumentem"
@@ -679,10 +775,10 @@ payload = []
 permissions = ["Veřejný klíč nouzového kontaktu zaregistrovaný v plánu.", "Souhlas kontaktu, že bude na výzvy odpovídat.", "Kanál, kterým k němu výzva dojde."]
 pipeline = ["Tvůj nouzový kontakt", "Jeho kanál", "Ověření podpisu", "Kontrola výzvy a role", "Pravidlo plánu"]
 retention = "Hostitel zapíše, co kontakt podepsal, výsledek ověření a čas přijetí do neměnného deníku. Lékařské podrobnosti tam nepatří; stačí krátké sdělení."
-story = "Tomáš si zlomí nohu a týden leží v nemocnici s vybitým telefonem. Plán se po zmeškané výzvě zeptá Evy, jeho nouzového kontaktu. Eva podepíše krátké sdělení: je v nemocnici, mluvila jsem s ním dnes ráno. Plán cyklus uzavře a nic dalšího nedělá. Až Tomáš dobije telefon, uvidí v deníku, co Eva napsala."
+story = "Tomáš si zlomí nohu a týden leží v nemocnici s vybitým telefonem. Plán se po zmeškané výzvě zeptá Evy, jeho nouzového kontaktu. Eva podepíše krátké sdělení: je v nemocnici, mluvila jsem s ním dnes ráno. Plán cyklus uzavře a nic dalšího nedělá. Až Tomáš dobije telefon, uvidí v deníku, že ho Eva podpisem potvrdila; její slova tam nejsou, jen otisk."
 story_title = "Eva odpoví za Tomáše"
 threats = "Nouzový kontakt bývá zároveň obdarovaný, a tak může mít zájem na výsledku. Proto jeho slovo samo nikdy nestačí k tomu, aby plán pokročil k účinkům: na to je potřeba shoda dalších lidí nebo nezávislý svědek. Kdo ukradne kontaktu klíč, může podepsat za něj. Nemocnice neznamená nezpůsobilost a ta neznamená smrt; plán tyhle stavy nesmí slévat."
-timing = "Kontakt dostane výzvu po zavřeném okně bez tvé odpovědi, nebo kdykoli sám uzná za vhodné něco nahlásit. Počítá se čas přijetí na hostiteli."
+timing = "Kontakt dostane výzvu po zavřeném okně bez tvé odpovědi, a odpovědět může, dokud běží lhůta pro přátele. Počítá se čas přijetí na hostiteli."
 valid = "Platí jen odpověď podepsaná klíčem kontaktu, kterého jsi zaregistroval předem, vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas přijetí na hostiteli. Zpráva, že jsi v pořádku nebo se ozval, může cyklus uzavřít; zpráva o nemoci nebo nehodě může plán jen zpozdit nebo zpřísnit, nikdy nic spustit."
 what = "Nouzový kontakt je člověk, který o tobě ví nejdřív: partner, sourozenec, rodič. Zaregistruješ ho v plánu jako svědka a on může na výzvu podepsat, co ví. Třeba že jsi v nemocnici a nemůžeš odpovídat, nebo že ses mu včera ozval. Plán to zapíše jako důkaz a podle svých pravidel může zpomalit nebo cyklus uzavřít."
 who = "Pro každého, kdo má doma člověka, který by se o nemoci nebo nehodě dozvěděl jako první. Hodí se zvlášť tam, kde plán chrání rodinné dokumenty nebo vzpomínky."

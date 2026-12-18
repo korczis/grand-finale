@@ -47,6 +47,7 @@ characters = 9058
 checklist = ["Before you promise anything to anyone, talk your situation over with a lawyer who knows whistleblowing.", "Write down in one sentence what the handover should achieve. Whatever does not serve that sentence stays out of the bundle.", "Decide whether the editor and the lawyer should get the same thing. If not, today's plan is not enough.", "Imagine a week without your phone and work out what you would sign a stand-down with.", "Play Petra's stand-down in the simulation, then see on the scenario's page what becomes of one signed with a stranger's key.", "Use only made-up names and made-up document titles in a rehearsal."]
 minutes = 9
 outside = ["https://oznamovatel.justice.cz/", "https://www.transparency.cz/", "https://securedrop.org/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/academy/recipient-and-control/"
@@ -422,7 +423,7 @@ status = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -481,6 +482,10 @@ title = "A journalist in the field: a gateway outage is not silence"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
 
 [[extra.related_audiences]]
 description = "Shares: Forged and replayed replies · The hold and the stand-down · Only an authorized plan revision runs · Separate conditions per effect"

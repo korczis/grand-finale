@@ -495,6 +495,58 @@ title = "Contact outage: unknown, not escalation"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
+[[extra.read_in]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/release/repository-visibility-change/"
+title = "Making a private repository public if you go silent"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-release-publication/"
+title = "A final GitHub release of your project, prepared in advance"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-pages-publication/"
+title = "A project page on GitHub Pages, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.read_in]]
+path = "en/connectors/release/secure-messenger-notice/"
+title = "A Matrix or Telegram message if you go silent"
+
+[[extra.read_in]]
+path = "en/connectors/release/static-website-publication/"
+title = "A web page that goes live only when your plan allows it"
+
+[[extra.read_in]]
+path = "en/connectors/release/social-media-post/"
+title = "A prepared social media post, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/credential-handover/"
+title = "Handing over a password to someone you trust"
+
+[[extra.read_in]]
+path = "en/connectors/release/cryptographic-key-handover/"
+title = "Handing over PGP and cryptographic keys to a successor"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"

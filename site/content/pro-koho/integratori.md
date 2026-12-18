@@ -53,6 +53,7 @@ characters = 7798
 checklist = ["Pusť si simulaci s vypnutými servery a u každého kroku si řekni, jestli bys rozhodl stejně.", "Sepiš, co mají tvoje servery společné: proud, poskytovatele, účet, zálohu klíčů i noc, kdy se aktualizují.", "Zeptej se jednoho správce mimo firmu, jestli by u sebe jednou nechal běžet třetí server.", "Zkus vlastní pravidlo hlavně na případech, kdy má všechno zůstat stát.", "Poznamenej si, co na tvých strojích skončí samo, když se o ně delší dobu nikdo nepostará.", "Nastav nouzový přístup k heslům. Na žádný plán kvůli tomu čekat nemusíš."]
 minutes = 7
 outside = ["https://bitwarden.com/help/emergency-access/", "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/shoda-uzlu/"
@@ -92,7 +93,7 @@ title = "Model hrozeb a soukromí"
 
 [[extra.article.links]]
 path = "konektory/detekce/pravidelny-heartbeat/"
-title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
 
 [[extra.article.links]]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -837,6 +838,10 @@ view = "decisions"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
 
 [[extra.related_audiences]]
 description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda serverů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"

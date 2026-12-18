@@ -1,0 +1,105 @@
+# Repository visibility change: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vypiš jména a e-maily všech autorů, které historie repozitáře obsahuje.",
+  "Změň každé heslo a klíč, které v ní kdy byly, i když už jsou smazané.",
+  "Projdi hlášení chyb a výpisy ze sestavení, ne jen soubory s kódem.",
+  "Zeptej se lidí, kteří v záznamech jsou, jestli jim zveřejnění nevadí.",
+  "Zvaž nový veřejný repozitář bez historie, dokud ho můžeš založit a zkontrolovat osobně.",
+]
+en.checklist = [
+  "List the names and e-mail addresses of every author the history holds.",
+  "Change every password and key that was ever in it, even those already deleted.",
+  "Go through the bug reports and build logs, not only the files with code.",
+  "Ask the people who appear in the records whether they mind them going public.",
+  "Consider a new public repository without the history while you can still set it up and check it in person.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Co si píšeš za zavřenými dveřmi"
+en.title = "What you write behind closed doors"
+cs.body = """
+Soukromý repozitář svádí k upřímnosti. Marek si ke commitu poznamená, že obchází nesmysl, na kterém trvala kolegyně. Uživatel mu pošle výpis z programu, aby ukázal chybu, a ve výpisu je jméno jeho zákazníka. Marek chybu opraví, poděkuje a na výpis zapomene. Nic z toho nevypadá jako tajemství. Je to obyčejný pracovní týden.
+
+Plán by ty dveře jednou otevřel dokořán, i s roky, které si už nikdo nepamatuje. Nejvíc by to odnesli lidé, kteří o žádném plánu nevědí: kolegyně, uživatel a jeho zákazník. Marka by se zeptat nemohli a u stažených kopií by neměli ani koho prosit o smazání.
+
+Od chvíle, kdy repozitář do plánu přidáš, do něj proto piš, jako by ho četl kdokoli. Co patří všem a co jen jednomu člověku, pomůže rozhodnout lekce o [příjemci a hranicích předání](lesson:recipient-and-control).
+"""
+en.body = """
+A private repository tempts you to be frank. Marek adds a remark to a commit that he is working around some nonsense a colleague insisted on. A user sends him the program's output to show a bug, and the output has the name of the user's customer in it. Marek fixes the bug, says thank you and forgets about the output. None of it looks like a secret. It is an ordinary working week.
+
+The plan would one day throw that door wide open, along with years nobody remembers any more. The ones to pay for it would be people who know of no plan: the colleague, the user and the customer. They could not ask Marek, and for copies already downloaded there would be nobody to ask for a deletion.
+
+So from the moment you add a repository to the plan, write in it as if anyone were reading. The lesson on [who should receive what](lesson:recipient-and-control) helps you settle what belongs to everyone and what to one person only.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Musí to vidět všichni, nebo stačí, že to někdo má?"
+en.title = "Must everyone see it, or is it enough that someone has it?"
+cs.body = """
+Představ si den po zveřejnění a člověka, který s kódem začne něco dělat. Jestli ho umíš pojmenovat, veřejnost nepotřebuješ. Stačí mu [převod repozitáře](connector:repository-succession) nebo [zašifrovaná kopie kódu](connector:source-archive). Obojí jde k němu a nikomu dalšímu nic neotevírá. Zveřejnění má smysl, když takového člověka nemáš, nebo když si má knihovnu umět opravit každý, kdo na ní stojí.
+
+Za to platíš tím, že si čtenáře nevybíráš. Veřejný kód se také sám neudržuje. Když Marek nikde nenapíše, že za projektem už nikdo nestojí, lidé mu budou dál posílat chyby a čekat. Vzkaz na [stránce projektu](connector:pages-publication) jim ušetří víc času než samotný kód.
+
+Na třetí možnost se zapomíná. Založ nový repozitář, vlož do něj jen dnešní podobu souborů a zveřejni ho hned, bez plánu. Přijdeš o záznam, proč je co napsané. Ten ale můžeš nechat nástupci soukromě.
+"""
+en.body = """
+Picture the day after it goes public, and the person who starts doing something with the code. If you can name them, you do not need the public. A [transfer of the repository](connector:repository-succession) or an [encrypted copy of the code](connector:source-archive) is enough. Both go to that person and open nothing to anybody else. Going public makes sense when you have no such person, or when everyone who relies on the library should be able to repair it for themselves.
+
+The price is that you do not choose your readers. Nor does public code look after itself. If Marek writes nowhere that nobody stands behind the project any more, people will go on sending him bugs and waiting. A note on the [project's page](connector:pages-publication) saves them more time than the code alone.
+
+A third option tends to be forgotten. Start a new repository, put only today's state of the files in it, and publish it now, without a plan. You lose the record of why things are written as they are. But that can be left to a successor in private.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Smazané heslo, které pořád platí"
+en.title = "A deleted password that still works"
+cs.body = """
+Marek našel v historii staré heslo a odstranil ho. Udělal dobře, jen to nemusí stačit. Přepsal svou kopii a tu na forge. Původní commit ale může dál ležet na disku kolegyně, v něčí odbočce nebo u staré žádosti o začlenění. Kdo zná jeho označení, může se k němu někdy dostat i potom. Jistotu dá jen změna hesla tam, kde platí. Pak je jedno, kdo to staré najde.
+
+Druhé překvapení neleží v souborech. Veřejné se můžou stát i diskuse a výpisy z automatického sestavení. V takovém výpisu bývá adresa vnitřního serveru nebo cesta, která nese jméno klienta. Kontrola samotného kódu to mine.
+
+Včas si toho všimne spíš cizí oko. Požádej někoho, kdo na projektu nedělal, aby v repozitáři hledal skutečné lidi. A po čase to zopakujte, protože zveřejnit se má i to, co přibylo po první kontrole. Zastavit to jde jen [do konce ochranné lhůty](rule:hold-and-stand-down).
+"""
+en.body = """
+Marek found an old password in the history and removed it. He did well, but it may not be enough. He rewrote his own copy and the one on the forge. The original commit can still sit on his colleague's disk, in somebody's fork or under an old pull request. Whoever knows its identifier can sometimes get to it even afterwards. Only changing the password where it is used makes you sure. After that it does not matter who finds the old one.
+
+The second surprise is not in the files. Discussions and the logs of automated builds can become public too. Such a log often holds the address of an internal server, or a path that carries a client's name. A check of the code alone misses it.
+
+A stranger's eye is more likely to notice in time. Ask someone who never worked on the project to look for real people in the repository. Repeat it after a while, because what was added after the first check would go public too. It can be stopped only [until the hold ends](rule:hold-and-stand-down).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Hledej v tom, co už v souborech není"
+en.title = "Search what the files no longer show"
+cs.body = """
+Dnešní verze žádný repozitář nezveřejní a tenhle krok ani nesimuluje. Vyzkoušet si můžeš to podstatné okolo: [zastavení během ochranné lhůty](simulation:confidential-bundle). V ukázce na ni připadá 24 hodin. U kroku, který nejde vrátit, by ti to nejspíš bylo málo. A místo obvyklých dvou podpisů můžeš chtít [souhlas všech přátel](use_case:cautious-policy).
+
+Pak si stáhni repozitář s celou historií do prázdné složky. Příkaz `git log --all --format='%an %ae %cn %ce'` vypíše jména a adresy autorů i těch, kdo jejich změny uložili. Další jména bývají přímo v popisech změn. Příkaz `git log --all -p -S 'heslo'` najde změny, které to slovo přidaly nebo ubraly. Zopakuj ho se jménem klienta, s adresou serveru a se vším, co by cizí člověk hledal první.
+
+Nálezy rozděl na tři hromádky: co změnit, koho se zeptat a co nechat být. Když prostřední hromádka roste, je to dobrý důvod pro nový repozitář bez historie.
+"""
+en.body = """
+Today's version makes no repository public and does not even simulate this step. What you can try is the part that matters around it: [stopping things during the hold](simulation:confidential-bundle). The hold in the sample leaves 24 hours to think. For a step that cannot be undone you would probably find that too little. And instead of the usual two signatures you can ask for [the agreement of all the friends](use_case:cautious-policy).
+
+Then download the repository with its whole history into an empty folder. The command `git log --all --format='%an %ae %cn %ce'` prints the names and addresses of the authors and of those who committed their changes. More names often stand in the commit messages themselves. The command `git log --all -p -S 'password'` finds the changes that added or removed that word. Repeat it with a client's name, a server's address and everything a stranger would look for first.
+
+Sort what you find into three piles: what to change, whom to ask and what to leave. If the middle pile keeps growing, that is a good reason for a new repository without the history.
+"""
+
+[[question]]
+cs.q = "Co když v repozitáři psali i jiní?"
+en.q = "What if other people wrote code in the repository too?"
+cs.a = "Zeptej se jich, než plán podepíšeš. Že směli do soukromého repozitáře, neznamená, že souhlasí se zveřejněním. Když kód vznikl v práci, může do toho mluvit i zaměstnavatel. Plán to za tebe neověří, a čí souhlas nemáš, toho část ve veřejné verzi být nemá."
+en.a = "Ask them before you sign the plan. Being let into a private repository does not mean they agree to it going public. If the code was written at work, the employer may have a say as well. The plan does not check this for you, and a part whose author has not agreed should not be in the public version."
+
+[[question]]
+cs.q = "Můžu jedním plánem kód nejdřív předat a později zveřejnit?"
+en.q = "Can one plan hand the code over first and publish it later?"
+cs.a = "Dnes ne. Cyklus má jediný účinek a [samostatné podmínky pro další kroky](feature:separate-effect-conditions) jsou zatím návrh. Začni tím, co nadělá méně škody, tedy soukromým předáním. Nástupce pak může repozitář projít a zveřejnit ho sám, až bude vědět, co v něm je."
+en.a = "Not today. A cycle has a single effect, and [separate conditions for further steps](feature:separate-effect-conditions) are still a proposal. Start with what does less harm, which is the private handover. The successor can then go through the repository and publish it themselves once they know what is in it."

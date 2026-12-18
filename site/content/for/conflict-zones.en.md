@@ -54,6 +54,7 @@ characters = 8745
 checklist = ["Ask your organisation who watches the convoy's regular reports and what they do after the first one missed.", "Choose friends who do not travel with you and have a connection even when your region has none.", "Draw what the plan's nodes stand on: power, network, building, provider. Whatever they share is the weak spot.", "Agree with your family who will bring them news, and that a stopped plan is not news in itself.", "Go through what your field reports say about local people, and take out what could give them away.", "Play the recovery in the simulation, then settle what you will do if the nodes do not agree the second time either."]
 minutes = 9
 outside = ["https://gisf.ngo/", "https://drozd.mzv.gov.cz/", "https://www.icrc.org/en/what-we-do/reconnecting-families"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/unknown-is-not-silence/"
@@ -470,6 +471,10 @@ view = "story"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/release/content-addressed-storage/"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
 
 [[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"

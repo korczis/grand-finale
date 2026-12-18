@@ -33,6 +33,11 @@ no list of exceptions.
   that leads nowhere, or a duration, a share or a hold that the plan and its run do not have; that
   judge is the one of the short stories (`xtask/src/stories.rs`). `site/front-matter.schema.json`
   refuses a page written around the generator.
+- **Promises.** A text that promises a retry, a fallback way or a warning about a failure is
+  refused, because the engine has none of them (`promises` in `xtask/src/stories.rs`). The same
+  check reads the connectors' own pages, where 2026-12-18 found about thirty such sentences. Two
+  effects in one cycle are another false promise, and no list of phrases catches it: the reviewer
+  looks for it.
 - **Length is what a reader gets.** The skeleton bounds the article, and the article together with
   the page's own running text. A connector, which already explains itself, needs a shorter article
   than a scenario.

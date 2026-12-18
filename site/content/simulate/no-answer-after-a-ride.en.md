@@ -243,6 +243,10 @@ title = "Someone you trust gets in touch"
 path = "en/for/motorcycle-riders/"
 title = "Riding alone: people you chose learn you did not check in"
 
+[[extra.read_in]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

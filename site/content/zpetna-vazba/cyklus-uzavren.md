@@ -163,6 +163,14 @@ title = "Potvrzení přijetí: tvoje odpověď platí"
 path = "pro-koho/ziju-sam/"
 title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
+[[extra.read_in]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.read_in]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
