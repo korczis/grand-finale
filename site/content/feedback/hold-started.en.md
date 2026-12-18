@@ -13,7 +13,7 @@ example = "“Petra, the coordinators agree. A hold runs until Tuesday 12:00. If
 faq = []
 graph_alt = "What comes before and after: Hold started: the last moment to stop everything"
 graph_src = "gen/graph/guide-feedback-hold-started.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-late-confirmation.en.json"]
 id = "hold-started"
 kind = "entry"
 kind_path = "en/feedback/"
@@ -31,7 +31,7 @@ title_tag = "Hold started: the last moment to stop everything · Grand Finale"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -43,18 +43,18 @@ title = "You reply late"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -75,7 +75,7 @@ state_label = "Waiting"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -189,7 +189,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -226,7 +226,7 @@ title = "Node agreement on the same state"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 
 [[extra.trace]]
 id = "coordination.agreed"

@@ -9,20 +9,23 @@ weight = 5
 actors = ["Servery A, B, C (simulované)", "Přátelé", "Příjemci"]
 alt = "en/use-cases/recovery-after-lost-connection/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/partition-recovery.scenario.json --json"
+editor = "simulace/"
 id = "recovery-after-outage"
 inputs = ["Server C mimo provoz v kole 0", "Server B se zastaralým pohledem v kole 0"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo…"
 og_image = "social/cs/use-case-recovery-after-outage.png"
-outcome = "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem."
+outcome = "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po [ochranné lhůtě](/grand-finale/slovnik/#hold) proběhne [simulovaný účinek](/grand-finale/slovnik/#simulated-effect) se stejným identifikátorem."
 path = "scenare/obnova-po-ztrate-spojeni/"
 recipients = "Příjemci dostanou syntetický dokument až po shodě a ochranné lhůtě."
 sim_path = "simulace/obnova-po-ztrate-spojeni/"
 situation = "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená."
-table = [["Běžný průběh", "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená.", "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem."], ["Výjimka", "Neshoda i v posledním kole", "Pauza"], ["Výjimka", "Odvolání během kol", "Akce zrušena"]]
+table = [["Běžný průběh", "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená.", "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem.", ["Dojde k předání (simulace)"]], ["Výjimka", "Neshoda i v posledním kole", "Pauza", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odvolání během kol, i po neshodě serverů", "Akce zrušena", ["Zastaveno včas, nic neodejde"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 title_tag = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -31,7 +34,7 @@ path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -287,6 +290,11 @@ id = "coordination-round"
 path = "udalosti/kolo-shody-uzlu/"
 title = "Kolo shody koordinátorů: všichni musí vidět totéž"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3", "step-17:release.4", "step-18:release.4", "release.3:release.4", "release.4:release.5"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3", "step-17", "step-18", "release.4", "release.5"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
+
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
@@ -301,10 +309,128 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Amira se neozvala a přátelé ji nezastihli. Jenže právě teď se rozpadla síť mezi servery jejího plánu. První kolo skončí bez shody. Rozhodne až druhé, když se spojení obnoví."
+name = "Amira"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Pauza"
+when = "Neshoda i v posledním kole"
+
+[[extra.sheet.else]]
+then = "Akce zrušena"
+when = "Odvolání během kol, i po neshodě serverů"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu vidí jiný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Kolo bez shody"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+11d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+12d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Amira, vymyšlená postava, jezdí s humanitárním konvojem. Její zprávy mají dostat redaktor a právník, kdyby se dlouho neozvala. V kraji, kde padá proud i spojení, ale nesmí o tak vážné věci rozhodnout jeden server, který zrovna vidí jen část pravdy."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Plán má tři nezávislé servery. Každý sám přepočítá, co se stalo, a podepíše, co vidí. Shoda platí, jen když dva podpisy mluví o stejném stavu důkazů. Na každé kolo je 1 den a kola jsou dvě. Kdyby se servery neshodly ani podruhé, plán se zastaví a počká na člověka."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Po 7 dnech ticha podepsali Ana a Ben, že Amiru nezastihli. V prvním kole potvrdil stav jen jeden server. Druhý ukázal starší pohled, třetí neodpověděl. Kolo skončilo bez shody a nic se nestalo. Ve druhém kole se do 1 hodiny shodly dva servery. Uplynula ochranná lhůta 24 hodin a proběhl simulovaný účinek, právě jednou."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Shoda serverů říká jen to, že vidí stejné důkazy. Neříká nic o tom, jak se má Amira. Plán ji v terénu nechrání, nevolá pomoc a nikoho nevaruje. Zpráva, která by přišla až po předání, se zapíše jako pozdní a nic nevrátí."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+scenario = "partition-recovery"
+
 [extra.sim]
 cycles = 1
 data = "sim/partition-recovery.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-partition-recovery.cs.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -360,7 +486,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -392,7 +518,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -412,7 +538,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "Ty (platnou odpovědí na výzvu cyklu)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -432,7 +558,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -452,7 +578,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
@@ -468,7 +594,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
@@ -488,7 +614,7 @@ at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.ben attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
@@ -508,7 +634,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno přátel skončilo"
@@ -524,7 +650,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "Ty (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -544,7 +670,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "Ty (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Shoda přátel splněna"
@@ -564,7 +690,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Začíná kolo shody serverů"
@@ -580,7 +706,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
@@ -596,7 +722,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledged position 4, the host holds 5: views differ"
 engine_rule = "coordination.disagreement"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Server plánu vidí jiný stav"
@@ -616,7 +742,7 @@ at = "2027-01-15T09:00:00Z"
 cycle = 0
 detail = "round 0 failed: coord.b saw a different evidence position"
 engine_rule = "coordination.round_failed"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
@@ -636,7 +762,7 @@ at = "2027-01-15T09:00:00Z"
 cycle = 0
 detail = "round 1: coordinators must acknowledge evidence position 7 by 2027-01-16T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Začíná kolo shody serverů"
@@ -652,7 +778,7 @@ at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
@@ -668,7 +794,7 @@ at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
 engine_rule = "coordination.ack"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
@@ -684,7 +810,7 @@ at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-16T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Servery plánu se shodly, běží ochranná lhůta"
@@ -718,4 +844,10 @@ waiting = "Simulovaný účinek proběhl, plán skončil"
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
+
+[extra.story]
+name = "Amira"
+paragraph = "Amiřin plán běží na třech serverech a pokračovat smí, jen když dva vidí totéž. V prvním kole jeden server mlčel a druhý pracoval se starším stavem důkazů. Zbyl jediný platný hlas, a to nestačí. Kolo po 1 dni skončilo a začalo nové. Síť už fungovala, dva servery se shodly a začala ochranná lhůta 24 hodin. Odvolání nepřišlo, a tak v simulaci dostali redaktor a právník vymyšlený dokument, každý jednou."
+perex = "Amira se neozvala a přátelé ji nezastihli. Jenže právě teď se rozpadla síť mezi servery jejího plánu. První kolo skončí bez shody. Rozhodne až druhé, když se spojení obnoví."
+sentence = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 +++

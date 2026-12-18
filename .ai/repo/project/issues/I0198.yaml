@@ -6,7 +6,7 @@ priority: p1
 profile: implementation
 parallel_safe: true
 objective: "A visitor who arrives with a question finds the feature or connector, sees its condition, opens the scenario on the step that shows it, and returns to where they were."
-why: "The owner's brief of 2026-12-18 on the sidebar and the connector catalogue, and the owner's words the same day: one flowchart repeats everywhere and each page should have at least one of its own."
+why: "The owner's brief of 2026-12-18 on the sidebar and the connector catalogue, and the owner's words the same day: one flowchart repeats everywhere and each page should have at least one of its own; every simulation must be unique with its own flowchart, and the rules and tests must prevent a repeat."
 scope:
   - "registry/"
   - "xtask/src/"
@@ -17,6 +17,7 @@ acceptance_criteria:
   - "Sidebar, catalogue tree, search index, task groups and links to a simulation step are derived from the registry; a new connector needs no template change, and a test proves it"
   - "The generator refuses an unknown, doubled or forgotten id, a moment no run records and an entity without a diagram"
   - "Every feature, rule, connector and guide page draws its own diagram; no two of them share one"
+  - "Every simulation draws the flowchart of its own run, whole, with the evidence that entered each decision; the generator refuses two runs with one picture, a diagram two pages share and a plan graph outside the pages about the plan"
   - "A link to a simulation says whether the run uses the item, only shows its rule, or stands in for something not built"
   - "Search answers Czech with and without diacritics and English words, grouped by kind and direction, and answers the three questions of the brief with their pages"
   - "Catalogue filters, sort and comparison live in the URL and follow Back and Forward"

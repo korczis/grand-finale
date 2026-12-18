@@ -12,7 +12,7 @@ consequences = ["One confirmed contact closes the cycle, and the next challenge 
 example = """Tomáš receives a request: confirm within three days whether you reached Petra. He calls the landline at the cottage where Petra's mobile often has no signal, and she picks up. Tomáš signs "I reached her" and the cycle closes with no effect at all."""
 graph_alt = "What comes before and after: Trusted friend: signs whether they reached you"
 graph_src = "gen/graph/guide-people-trusted-friend.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-friend"
 kind = "entry"
 kind_path = "en/people/"
@@ -30,8 +30,8 @@ title_tag = "Trusted friend: signs whether they reached you · Grand Finale"
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
-graph = "gen/graph/journalist.en.json"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -43,18 +43,18 @@ title = "A friend reaches you"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: contact"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -71,7 +71,7 @@ state_label = "Waiting"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
@@ -206,7 +206,7 @@ key = "audiences"
 title = "Who it is for"
 
 [[extra.related.items]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
@@ -217,7 +217,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"

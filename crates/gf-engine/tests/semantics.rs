@@ -6,7 +6,7 @@ use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Stor
 use gf_engine::eval::{evaluate, evaluate_with, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
 use gf_model::time::{parse_instant, parse_span, DAY, HOUR};
-use gf_model::validate::{parse_and_validate, validate, AuthState};
+use gf_model::validate::{parse_and_validate, validate, AuthState, Issue};
 use gf_model::*;
 use proptest::prelude::*;
 use std::path::PathBuf;
@@ -233,6 +233,105 @@ fn static_invariant_s1_refuses_unsafe_graphs() {
     assert!(validate(&p).errors.iter().any(|e| e.code == "cycle"));
 }
 
+/// Confirmations are counted once per channel, so a plan that asks for more of them than its
+/// challenge has channels could never be confirmed; the validator refuses it.
+#[test]
+fn confirmations_never_exceed_the_channels_that_can_carry_them() {
+    for (channels, needed, ok) in [(3, 3, true), (2, 2, true), (2, 3, false), (1, 2, false)] {
+        let mut p = plan("journalist");
+        for n in &mut p.nodes {
+            match &mut n.spec {
+                NodeSpec::Challenge { channels: c, .. } => c.truncate(channels),
+                NodeSpec::Window {
+                    required_confirmations,
+                    min_healthy_channels,
+                    ..
+                } => {
+                    *required_confirmations = needed;
+                    *min_healthy_channels = 1;
+                }
+                _ => {}
+            }
+        }
+        let r = validate(&p);
+        let found = r.errors.iter().find(|e| e.code == "bad_confirmations");
+        assert_eq!(
+            found.is_none(),
+            ok,
+            "{needed} of {channels}: {:?}",
+            r.errors
+        );
+        if let Some(e) = found {
+            assert_eq!(e.message, format!("1..={channels}"));
+        }
+    }
+}
+
+/// A quorum counts the attestation it names and a window waits for the challenge it names. A plan
+/// in which a route passes another step instead is valid and can never hand anything over, so the
+/// validator warns; a step that is gone is told apart from a step of the wrong kind.
+#[test]
+fn a_reference_to_a_step_that_a_route_does_not_pass_is_reported() {
+    for s in all_scenarios() {
+        let r = validate(&plan(&s.plan));
+        let skipped = |w: &&Issue| w.code == "reference_not_passed";
+        assert_eq!(r.warnings.iter().find(skipped), None, "{}", s.plan);
+    }
+    for (from, to, named, at) in [
+        ("schedule", "window", "challenge", "spec.challenge"),
+        ("policy", "quorum", "friends", "spec.attestation"),
+    ] {
+        // The same step under another name, with every connection to it moved there.
+        let mut p = plan("journalist");
+        let mut copy = p.node(named).unwrap().clone();
+        copy.id = format!("{named}-2");
+        p.nodes.push(copy);
+        for e in p.edges.clone().iter().filter(|e| e.from == named) {
+            p.edges.push(Edge {
+                from: format!("{named}-2"),
+                ..e.clone()
+            });
+        }
+        for e in p
+            .edges
+            .iter_mut()
+            .filter(|e| e.from == from && e.to == named)
+        {
+            e.to = format!("{named}-2");
+        }
+        let r = validate(&p);
+        assert!(r.errors.is_empty(), "{:?}", r.errors);
+        let w = r.warnings.iter().find(|w| w.code == "reference_not_passed");
+        let w = w.unwrap_or_else(|| panic!("{named}: {:?}", r.warnings));
+        assert!(w.path.ends_with(at), "{}", w.path);
+        assert!(w.message.contains(&format!("'{named}'")), "{}", w.message);
+
+        let rename = |to: &str| {
+            let mut p = plan("journalist");
+            for n in &mut p.nodes {
+                match &mut n.spec {
+                    NodeSpec::Window { challenge: r, .. } if at == "spec.challenge" => {
+                        *r = to.into()
+                    }
+                    NodeSpec::Quorum { attestation: r, .. } if at == "spec.attestation" => {
+                        *r = to.into()
+                    }
+                    _ => {}
+                }
+            }
+            let errors = validate(&p).errors;
+            errors
+                .into_iter()
+                .find(|e| e.path.ends_with(at))
+                .map(|e| e.code)
+        };
+        assert_eq!(rename("nobody").as_deref(), Some("missing_reference"));
+        assert_eq!(rename("release").as_deref(), Some("bad_reference"));
+        assert_eq!(rename(named), None);
+        assert!(p.node(to).is_some());
+    }
+}
+
 #[test]
 fn runtime_invariant_r1_holds_even_if_validation_is_bypassed() {
     let mut p = plan("journalist");
@@ -346,7 +445,10 @@ fn cancellation_versus_decision_ordering() {
         s.events.push(SimEvent {
             cycle: 0,
             after: gf_model::time::format_span(after),
-            act: Act::Cancel { tamper: None },
+            act: Act::Cancel {
+                of_cycle: None,
+                tamper: None,
+            },
             repeat: 1,
         });
         s.until = "20d".into();
@@ -361,6 +463,95 @@ fn cancellation_versus_decision_ordering() {
             assert!(rules(&r.trace).contains(&"cancel.after_effect"));
         }
     }
+}
+
+/// I0196: a stand-down sent before its cycle opens stops nothing yet, and must not make the engine
+/// drop the same one when it arrives again in time. Votes sent twice still count once.
+#[test]
+fn an_early_stand_down_does_not_swallow_the_same_one_in_time() {
+    let p = plan("journalist");
+    let s = scenario("early-stand-down");
+    let held = run(&p, &s);
+    assert_eq!(held.trace.cycles[1].result, "cancelled");
+    // Without the second copy the early one alone stops nothing: the same plan releases.
+    let mut alone = s.clone();
+    alone
+        .events
+        .retain(|e| !(e.cycle == 1 && matches!(e.act, Act::Cancel { .. })));
+    assert_eq!(run(&p, &alone).trace.cycles[1].result, "effected");
+    // A friend's attestation delivered twice is still one voice.
+    let mut one_friend = alone.clone();
+    one_friend
+        .events
+        .retain(|e| !matches!(&e.act, Act::Attest { friend, .. } if friend == "friend.ben"));
+    for e in &mut one_friend.events {
+        if matches!(e.act, Act::Attest { .. }) {
+            e.repeat = 2;
+        }
+    }
+    let t = run(&p, &one_friend).trace;
+    assert!(rules(&t).contains(&"evidence.duplicate"));
+    assert_eq!(t.cycles[1].result, "paused");
+    assert!(t.intents.iter().all(|i| i.kind != "simulated_release"));
+}
+
+/// Asking again for fewer friends after a quorum failed is the author's choice, and the validator
+/// says what it costs; asking again for as many is not reported.
+#[test]
+fn a_weaker_quorum_behind_a_failed_one_is_reported() {
+    let base = plan("journalist");
+    let quorum = base
+        .nodes
+        .iter()
+        .find(|n| matches!(n.spec, NodeSpec::Quorum { .. }))
+        .unwrap()
+        .clone();
+    let found = |threshold: u32| {
+        let mut p = base.clone();
+        let mut again = quorum.clone();
+        again.id = "quorum_again".into();
+        if let NodeSpec::Quorum { threshold: t, .. } = &mut again.spec {
+            *t = threshold;
+        }
+        let out: Vec<Edge> = p
+            .edges
+            .iter()
+            .filter(|e| e.from == quorum.id)
+            .cloned()
+            .collect();
+        for mut e in out {
+            e.from = again.id.clone();
+            p.edges.push(e);
+        }
+        for e in &mut p.edges {
+            if e.from == quorum.id && e.on == "unmet" {
+                e.to = again.id.clone();
+            }
+        }
+        p.nodes.push(again);
+        let r = validate(&p);
+        assert!(r.ok, "{:?}", r.errors);
+        r.warnings
+            .iter()
+            .filter(|w| w.code == "weaker_quorum")
+            .map(|w| w.message.clone())
+            .collect::<Vec<_>>()
+    };
+    let NodeSpec::Quorum { threshold, .. } = quorum.spec else {
+        unreachable!()
+    };
+    assert_eq!(threshold, 2);
+    let weaker = found(1);
+    assert_eq!(weaker.len(), 1);
+    assert!(
+        weaker[0].contains(&format!("'{}'", quorum.id)),
+        "{weaker:?}"
+    );
+    assert!(found(2).is_empty());
+    assert!(validate(&base)
+        .warnings
+        .iter()
+        .all(|w| w.code != "weaker_quorum"));
 }
 
 /// The promise of every page and of the README: the principal stops the plan at any moment before

@@ -8,8 +8,7 @@ weight = 4
 [extra]
 alt = "akademie/duveryhodni-lide/"
 alt_lang = "cs"
-answer = "No. Node agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person."
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-no-agreement.en.json"]
 id = "trusted-people"
 kind = "academy-lesson"
 lang = "en"
@@ -21,23 +20,23 @@ prompt = "Two servers agree, but no friend has attested to contact. Does machine
 title_tag = "What the people you trust can confirm · Grand Finale"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
-graph = "gen/graph/journalist.en.json"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -48,18 +47,18 @@ title = "A friend reaches you"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: contact"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -71,7 +70,7 @@ state_label = "Waiting"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
@@ -80,31 +79,31 @@ title = "A friend's confirmation closes the cycle"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-no-agreement.en.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.en.json"
-title = "The servers do not agree"
+title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Waits for the servers to agree and for the hold; nothing has left"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Check"
 offset = "+12d"
-then = "Paused: waiting for a person and a new authorized revision"
+then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.cases.decided.rule]
@@ -118,11 +117,26 @@ state_label = "Paused"
 title = "Missing node agreement leads to a pause"
 
 [extra.cases.use_case]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.choices]]
+right = false
+text = "Yes, two servers outweigh one friend."
+why = "The two are not added up. A server has never seen you, only the same entry in the log as the other server."
+
+[[extra.choices]]
+right = true
+text = "No, nothing replaces the friends' testimony."
+why = "Node agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person. When none of the three friends attests anything in the simulation, the plan stops before it asks the servers at all."
+
+[[extra.choices]]
+right = false
+text = "Yes, if the servers belong to the friends."
+why = "Who owns a server changes nothing. Testimony is signed by a person who actually tried to reach you."
 
 [[extra.connectors]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
@@ -284,6 +298,14 @@ id = "unknown-is-a-state"
 minutes = 5
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Activity is not confirmation"
+label = "The friends' quorum is not met"
+offset = "+10d"
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Activity is not confirmation"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

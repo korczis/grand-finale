@@ -12,7 +12,7 @@ consequences = ["The window ends confirmed, and in an ordinary plan the cycle cl
 example = "Tomáš gets a challenge on Tuesday and answers on Wednesday morning with the code from the SMS. The trace records a deliberate confirmation, the window ends confirmed and the cycle closes. If he sends the same answer again by mistake, it counts once."
 graph_alt = "What comes before and after: Response received: your deliberate answer to the challenge"
 graph_src = "gen/graph/guide-activity-response-received.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-timely-confirmation.en.json", "gen/graph/run-forged-and-replayed.en.json"]
 id = "response-received"
 kind = "entry"
 kind_path = "en/activity/"
@@ -29,8 +29,8 @@ title_tag = "Response received: your deliberate answer to the challenge"
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
-graph = "gen/graph/journalist.en.json"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-timely-confirmation.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -42,18 +42,18 @@ title = "You reply in time"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (with a code or signature until the window ends)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Time to reply"
+node_name = "Accepted"
 offset = "+15d"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
@@ -74,7 +74,7 @@ state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
@@ -83,7 +83,7 @@ title = "A regular check-in: you answer and nothing happens"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-forged-and-replayed.en.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -95,18 +95,18 @@ title = "Someone forges your reply"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+24d"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -132,7 +132,7 @@ state_label = "Paused"
 title = "Forged and replayed replies"
 
 [extra.cases.use_case]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -237,14 +237,14 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
 [[extra.related.items]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"

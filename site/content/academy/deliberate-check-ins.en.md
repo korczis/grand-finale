@@ -8,8 +8,7 @@ weight = 2
 [extra]
 alt = "akademie/vedome-potvrzeni/"
 alt_lang = "cs"
-answer = "No. It does not prove a deliberate reply from an authorized person to this particular challenge and cycle."
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-timely-confirmation.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-forged-and-replayed.en.json"]
 id = "confirmation-is-evidence"
 kind = "academy-lesson"
 lang = "en"
@@ -21,14 +20,14 @@ prompt = "A scheduled social media post appears during the waiting window. Does 
 title_tag = "A check-in is more than online activity · Grand Finale"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -36,8 +35,8 @@ title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
-graph = "gen/graph/journalist.en.json"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-timely-confirmation.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -48,18 +47,18 @@ title = "You reply in time"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (with a code or signature until the window ends)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Time to reply"
+node_name = "Accepted"
 offset = "+15d"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
@@ -75,7 +74,7 @@ state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
@@ -84,7 +83,7 @@ title = "A regular check-in: you answer and nothing happens"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-automated-activity.en.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -95,18 +94,18 @@ title = "Only automation is active"
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
 n = 13
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+10d"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -122,7 +121,7 @@ state_label = "Paused"
 title = "Activity is not confirmation"
 
 [extra.cases.use_case]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
@@ -131,7 +130,7 @@ title = "Activity is not confirmation"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-forged-and-replayed.en.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -142,18 +141,18 @@ title = "Someone forges your reply"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+24d"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -169,11 +168,26 @@ state_label = "Paused"
 title = "Forged and replayed replies"
 
 [extra.cases.use_case]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[[extra.choices]]
+right = false
+text = "Yes, the post proves you are fine."
+why = "The post may have been scheduled weeks ahead. It shows nothing about who wrote it or when."
+
+[[extra.choices]]
+right = false
+text = "Yes, but only if the account is yours."
+why = "Your own account is not enough. The post does not answer this cycle's challenge, and anyone with access to the account could have sent it."
+
+[[extra.choices]]
+right = true
+text = "No, it does not answer this cycle's challenge."
+why = "It does not prove a deliberate reply from an authorized person to this particular challenge and cycle. The engine records such activity and keeps waiting."
 
 [[extra.connectors]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -328,6 +342,14 @@ id = "plan-before-an-absence"
 minutes = 4
 path = "en/academy/plan-ahead/"
 title = "Make your decisions before you make a plan"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Activity is not confirmation"
+label = "Activity recorded, confirms nothing"
+offset = "+1d"
+path = "en/simulate/activity-is-not-proof/?step=4#s4"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Activity is not confirmation"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

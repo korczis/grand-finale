@@ -12,7 +12,7 @@ consequences = ["Jedno potvrzené setkání cyklus uzavře a další výzva při
 example = "Tomáš dostane žádost: do tří dnů potvrď, jestli jsi zastihl Petru. Zavolá na pevnou linku chaty, kde Petra bývá bez signálu, a Petra to zvedne. Tomáš podepíše „zastihl jsem ji“ a cyklus se uzavře bez jakéhokoli účinku."
 graph_alt = "Co tomu předchází a co následuje: Důvěryhodný přítel: podepíše, jestli tě zastihl"
 graph_src = "gen/graph/guide-people-trusted-friend.cs.json"
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-friend"
 kind = "entry"
 kind_path = "lide/"
@@ -31,7 +31,7 @@ title_tag = "Důvěryhodný přítel: podepíše, jestli tě zastihl · Grand Fi
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -43,18 +43,18 @@ title = "Přítel tě zastihne"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: zastihl/a"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
@@ -71,7 +71,7 @@ state_label = "Čeká"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
@@ -206,7 +206,7 @@ key = "audiences"
 title = "Pro koho"
 
 [[extra.related.items]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
@@ -217,7 +217,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"

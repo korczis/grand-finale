@@ -12,7 +12,7 @@ consequences = ["You are the only one who writes and changes the plan; every new
 example = "Petra sets a challenge every 14 days with seven days to answer. When she is in the mountains and misses one, the plan asks her two friends. Petra comes back, confirms late, and the cycle closes with no effect at all."
 graph_alt = "What comes before and after: The plan's author (you): writes it and can stop any cycle"
 graph_src = "gen/graph/guide-people-principal.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-timely-confirmation.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-late-confirmation.en.json"]
 id = "principal"
 kind = "entry"
 kind_path = "en/people/"
@@ -31,8 +31,8 @@ trace = []
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
-graph = "gen/graph/journalist.en.json"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-timely-confirmation.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -44,18 +44,18 @@ title = "You reply in time"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (with a code or signature until the window ends)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Time to reply"
+node_name = "Accepted"
 offset = "+15d"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
@@ -91,7 +91,7 @@ state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
@@ -100,7 +100,7 @@ title = "A regular check-in: you answer and nothing happens"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-automated-activity.en.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -112,18 +112,18 @@ title = "Only automation is active"
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
 n = 13
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+10d"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -149,7 +149,7 @@ state_label = "Paused"
 title = "Activity is not confirmation"
 
 [extra.cases.use_case]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
@@ -158,7 +158,7 @@ title = "Activity is not confirmation"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -170,18 +170,18 @@ title = "You reply late"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -212,7 +212,7 @@ state_label = "Waiting"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -411,18 +411,18 @@ key = "audiences"
 title = "Who it is for"
 
 [[extra.related.items]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.related.items]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.related]]
 key = "features"

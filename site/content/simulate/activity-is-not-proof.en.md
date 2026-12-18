@@ -70,39 +70,9 @@ state_label = "Paused"
 title = "The same silence, a more cautious rule"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
-nodes = ["schedule", "challenge", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+edges = ["", "", "step-3:window", "step-4:window", "step-5:window", "step-6:window", "challenge:window", "window:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "step-3", "step-4", "step-5", "step-6", "window", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "unmet"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
 
 [extra.prev]
 path = "en/simulate/forged-replies/"
@@ -120,7 +90,7 @@ title = "Neither activity nor a link fetch is a confirmation"
 [extra.sim]
 cycles = 1
 data = "sim/automated-activity.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-automated-activity.en.json"
 now = "2027-01-16T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -157,7 +127,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -173,7 +143,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -189,7 +159,7 @@ at = "2027-01-04T12:00:00Z"
 cycle = 0
 detail = "a link fetch on ch.email is automated, not deliberate"
 engine_rule = "evidence.rejected.automated_link_fetch"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -209,7 +179,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "activity (git_commit) does not answer a challenge"
 engine_rule = "evidence.ignored.activity_is_not_confirmation"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "ignored"
 kind_label = "ignored"
 label = "Activity recorded, confirms nothing"
@@ -229,7 +199,7 @@ at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "activity (scheduled_social_post) does not answer a challenge"
 engine_rule = "evidence.ignored.activity_is_not_confirmation"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "ignored"
 kind_label = "ignored"
 label = "Activity recorded, confirms nothing"
@@ -249,7 +219,7 @@ at = "2027-01-08T09:00:00Z"
 cycle = 0
 detail = "activity (chain_transaction) does not answer a challenge"
 engine_rule = "evidence.ignored.activity_is_not_confirmation"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "ignored"
 kind_label = "ignored"
 label = "Activity recorded, confirms nothing"
@@ -269,7 +239,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -289,7 +259,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 3)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -309,7 +279,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -329,7 +299,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -345,7 +315,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' window ends"
@@ -361,7 +331,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -381,7 +351,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
 engine_rule = "quorum.unmet"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
@@ -401,7 +371,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
 engine_rule = "pause.declared"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "status"
 kind_label = "status"
 label = "The plan pauses"
@@ -417,14 +387,14 @@ outcome = "Activity is recorded and ignored, the scanner's link fetch is rejecte
 situation = "Routine automated activity happens during the window, but the principal does not deliberately answer."
 
 [extra.story.audience]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [extra.use_case]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"

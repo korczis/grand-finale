@@ -19,4 +19,18 @@ validation:
 evidence_required:
   - "the merged pull request and its green CI"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T06:34:02Z
+started_at: 2026-12-18T06:33:58Z
+started_event: sha256:cb4685359cf49cebf9c3952be42da99c8714ce5b903a1be5c6be3fa4215f8253
+verified_at: 2026-12-18T06:34:00Z
+verified_event: sha256:30f985b87aa967fac870a92e732d3e37928ad327912650e605fa8cd087823ce6
+completed_at: 2026-12-18T06:34:02Z
+completed_event: sha256:1dc4d78204a895a4c8736fdfc62607794273febfcce0a16ba3d130f0440b4e23
+evidence:
+  - covers: "the merged pull request and its green CI"
+    type: ci
+    command: "cargo test --workspace --locked (workflow ci on the merge commit)"
+    result: "PR #82 merged as 24fcad87d7d42fb3e215b106dbaf05ef24a03f05; ci run 50225664046 green on it; tests the_walk_home_has_the_ten_cases, every_scenario_replays_to_its_recorded_trace, an_uncertain_state_is_never_shown_as_arrival_or_danger pass; production serves 24fcad87d7d42fb3e215b106dbaf05ef24a03f05"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50225664046"
+    commit: 24fcad87d7d42fb3e215b106dbaf05ef24a03f05
+    recorded_at: 2026-12-18T06:33:57Z

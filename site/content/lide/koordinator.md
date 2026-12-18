@@ -12,7 +12,7 @@ consequences = ["Předání dokumentu potřebuje oba souhlasy zvlášť: shodu p
 example = "Ondřej, Lucie a Adam provozují každý jednoho koordinátora a plán chce dva shodné souhlasy ze tří. V prvním kole je Lucin koordinátor nedostupný a Adamův vidí o jeden důkaz méně, takže kolo padne. Ve druhém kole už Adamův koordinátor dohnal zbytek, dva souhlasy se shodují a začne ochranná lhůta."
 graph_alt = "Co tomu předchází a co následuje: Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 graph_src = "gen/graph/guide-people-coordinator.cs.json"
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-no-agreement.cs.json"]
 id = "coordinator"
 kind = "entry"
 kind_path = "lide/"
@@ -31,32 +31,32 @@ title_tag = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-no-agreement.cs.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
-start = 15
-title = "Servery se neshodnou"
+start = 14
+title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Čeká na shodu serverů a ochrannou lhůtu, zatím nic neodešlo"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Kontrola"
 offset = "+12d"
-then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.cases.decided.rule]
@@ -65,7 +65,7 @@ title = "Shoda serverů na stejném stavu"
 
 [[extra.cases.hits]]
 label = "Kolo bez shody"
-n = 15
+n = 14
 offset = "+11d"
 
 [extra.cases.story]
@@ -75,7 +75,7 @@ state_label = "Pozastaveno"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [extra.cases.use_case]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
@@ -181,7 +181,7 @@ key = "audiences"
 title = "Pro koho"
 
 [[extra.related.items]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -192,7 +192,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"

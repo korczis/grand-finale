@@ -12,7 +12,7 @@ consequences = ["Okno skončí potvrzením, cyklus se uzavře a počítadlo zme�
 example = "Jana dostane v pondělí ráno výzvu a ve středu večer na ni odpoví kódem z e-mailu. Okno skončí potvrzením, cyklus se uzavře a další výzva přijde čtrnáct dní po té pondělní."
 graph_alt = "Co tomu předchází a co následuje: Potvrdit výzvu: vědomě říct, že jsi v pořádku"
 graph_src = "gen/graph/guide-actions-confirm-check-in.cs.json"
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-timely-confirmation.cs.json"]
 id = "confirm-check-in"
 kind = "entry"
 kind_path = "akce/"
@@ -30,7 +30,7 @@ title_tag = "Potvrdit výzvu: vědomě říct, že jsi v pořádku · Grand Fina
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-timely-confirmation.cs.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -42,18 +42,18 @@ title = "Ozveš se včas"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Čas na odpověď"
+node_name = "Přijato"
 offset = "+15d"
 then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
@@ -79,7 +79,7 @@ state_label = "Čeká"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
@@ -209,14 +209,14 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.related.items]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"

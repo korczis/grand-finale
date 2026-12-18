@@ -12,7 +12,7 @@ consequences = ["Nic se nepředá a nikdo nic nedostane.", "Plán stojí, dokud 
 example = "„Petro, výzvu pro cyklus 7 jsme poslali SMS, ale nemáme potvrzené, že SMS fungovaly celý týden. Tvoje mlčení se proto nepočítá. Plán je pozastavený a nic se neděje. Až se ti to bude hodit, podepiš novou verzi plánu, třeba s druhým kanálem.“"
 graph_alt = "Co tomu předchází a co následuje: Neznámý stav: plán neví, a proto se zastaví"
 graph_src = "gen/graph/guide-feedback-unknown-state.cs.json"
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-channel-outage.cs.json"]
 id = "unknown-state"
 kind = "entry"
 kind_path = "zpetna-vazba/"
@@ -30,22 +30,22 @@ title_tag = "Neznámý stav: plán neví, a proto se zastaví · Grand Finale"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-channel-outage.cs.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
 src = "gen/cases/channel-outage.cs.json"
 start = 3
-title = "Vypadne operátor"
+title = "Vypadne poskytovatel spojení"
 
 [extra.cases.decided]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -79,7 +79,7 @@ state_label = "Pozastaveno"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [extra.cases.use_case]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
@@ -198,14 +198,14 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.related.items]]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"

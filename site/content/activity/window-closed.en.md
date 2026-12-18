@@ -12,7 +12,7 @@ consequences = ["A confirmed window ends this cycle's concerns.", "Verified sile
 example = "Ondřej has seven days to answer. At midnight on the seventh day the simulation finds no answer and proof that his email worked the whole time. The trace records verified silence, and the plan asks two of Ondřej's friends to attest."
 graph_alt = "What comes before and after: The window closes: confirmed, verified silence, or unknown"
 graph_src = "gen/graph/guide-activity-window-closed.en.json"
-graphs = ["gen/graph/journalist-cautious.en.json", "gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-cautious-policy.en.json", "gen/graph/run-channel-outage.en.json"]
 id = "window-closed"
 kind = "entry"
 kind_path = "en/activity/"
@@ -30,7 +30,7 @@ title_tag = "The window closes: confirmed, verified silence, or unknown"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist-cautious.en.json"
+graph = "gen/graph/run-cautious-policy.en.json"
 id = "cautious-policy"
 nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
 released = []
@@ -42,18 +42,18 @@ title = "A more cautious rule stops the plan"
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
 n = 16
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+26d"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -84,7 +84,7 @@ state_label = "Paused"
 title = "The same silence, a more cautious rule"
 
 [extra.cases.use_case]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -93,7 +93,7 @@ title = "The same silence, a more cautious rule"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-channel-outage.en.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -105,11 +105,11 @@ title = "A provider goes down"
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "Unknown: the observation is incomplete"
@@ -142,7 +142,7 @@ state_label = "Paused"
 title = "Contact outage: unknown, not escalation"
 
 [extra.cases.use_case]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
@@ -248,14 +248,14 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.related.items]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"

@@ -76,27 +76,9 @@ state_label = "Čeká"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
-nodes = ["schedule", "challenge", "window", "review"]
+edges = ["", "", "challenge:window", "window:review"]
+nodes = ["challenge", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "unknown"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
 
 [extra.prev]
 path = "simulace/potvrzeni-pritelem/"
@@ -114,7 +96,7 @@ title = "Neznámý stav není mlčení"
 [extra.sim]
 cycles = 1
 data = "sim/channel-outage.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-channel-outage.cs.json"
 now = "2027-01-12T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -141,7 +123,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -209,14 +191,14 @@ outcome = "Pozorování je neznámé a plán se pozastaví k lidské kontrole. P
 situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
 
 [extra.story.audience]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [extra.use_case]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"

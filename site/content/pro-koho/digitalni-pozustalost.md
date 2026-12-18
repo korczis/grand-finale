@@ -21,9 +21,9 @@ og_alt = "Digitální pozůstalost, kterou máš pod kontrolou – Karta Grand F
 og_image = "social/cs/audience-digital-legacy.png"
 path = "pro-koho/digitalni-pozustalost/"
 portrait = "img/persona-digital-legacy.webp"
-situation = "Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."
 steps = ["Každých 14 dní Janě přijde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Jana sedm dní neodpoví, ačkoli všechny tři cesty k ní prokazatelně fungovaly.", "Plán se zeptá tří jejích přátel; dva ze tří potvrdí, že ji nezastihli.", "Shodnou se dva ze tří serverů, uplyne 24hodinová ochranná lhůta a archiv dostane bratr (zatím jen v simulaci)."]
 title_tag = "Digitální pozůstalost, kterou máš pod kontrolou · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
@@ -38,7 +38,7 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.also]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -568,7 +568,121 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
 
+[extra.sheet]
+else_title = "Co se může stát"
+lead = "Jana roky třídí rodinný archiv a ví, kdo ho má jednou dostat. Nechce ale, aby se něco pohnulo jen proto, že je chvíli ticho. Plán se nejdřív zeptá jí, pak přátel a do konce ochranné lhůty má poslední slovo ona."
+name = "Jana"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Cyklus se uzavře a nic se neodešle."
+when = "Po platném potvrzení"
+
+[[extra.sheet.else]]
+then = "Když nejde ověřit, že cesty k Janě fungovaly, stav je neznámý: plán se pozastaví a čeká na člověka."
+when = "Při neznámém stavu"
+
+[[extra.sheet.else]]
+then = "Když platí všechny podmínky, dostane archiv bratr, a to právě jednou (zatím v simulaci). Dopis tento plán nepředá nikomu: jeho jediný účinek je archiv. Samostatné podmínky pro dopis jsou zatím jen navržené."
+when = "Když jsou splněné podmínky účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Rozhodneš dopředu, kdo co dostane a co musí platit, než se cokoli pohne. Jakékoli tvé platné potvrzení cyklus uzavře, i pozdní, dokud neskončí ochranná lhůta."]
+title = "Jak plán pomáhá"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Každých 14 dní Janě přijde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Jana sedm dní neodpoví, ačkoli všechny tři cesty k ní prokazatelně fungovaly.", "Plán se zeptá tří jejích přátel; dva ze tří potvrdí, že ji nezastihli.", "Shodnou se dva ze tří serverů, uplyne 24hodinová ochranná lhůta a archiv dostane bratr (zatím jen v simulaci)."]
+title = "Krok za krokem"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["Rozhoduje konec 24hodinové ochranné lhůty: do té chvíle Jana vše zastaví podepsaným odvoláním nebo platnou, byť pozdní odpovědí."]
+title = "Rozhodující okamžik"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale není závěť: nepřevádí vlastnictví ani dědická práva a nenahradí notáře ani dědické řízení."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+scenario = "family-archive-handover"
+
+[extra.story]
+name = "Jana"
+paragraph = "Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."
+perex = "Jana roky třídí rodinný archiv a ví, kdo ho má jednou dostat. Nechce ale, aby se něco pohnulo jen proto, že je chvíli ticho. Plán se nejdřív zeptá jí, pak přátel a do konce ochranné lhůty má poslední slovo ona."
+sentence = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
+
 [[extra.templates]]
+editor = "simulace/?template=family-archive-handover#editor"
 id = "family-legacy"
 persona = "Jana (vymyšlená postava) připravuje rodinný archiv pro bratra a osobní dopis pro dceru. Chce předem rozhodnout, kdo co dostane a co musí platit, než se cokoli pohne."
 status = "simulated"
@@ -645,7 +759,7 @@ node = "missed"
 text = "Cyklus se uzavře jako zmeškaný a plán to zkusí znovu v dalším cyklu."
 
 [extra.use_case]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"

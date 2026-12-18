@@ -13,7 +13,7 @@ example = "„Petro, tři ze tvých čtyř přátel podepsali, že tě tento tý
 faq = []
 graph_alt = "Co tomu předchází a co následuje: Shoda přátel: dost lidí tě nezastihlo, nic víc"
 graph_src = "gen/graph/guide-feedback-quorum-reached.cs.json"
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-no-agreement.cs.json"]
 id = "quorum-reached"
 kind = "entry"
 kind_path = "zpetna-vazba/"
@@ -31,32 +31,32 @@ title_tag = "Shoda přátel: dost lidí tě nezastihlo, nic víc · Grand Finale
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-no-agreement.cs.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
 start = 11
-title = "Servery se neshodnou"
+title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Čeká na shodu serverů a ochrannou lhůtu, zatím nic neodešlo"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Kontrola"
 offset = "+12d"
-then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.cases.decided.rule]
@@ -80,7 +80,7 @@ state_label = "Pozastaveno"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [extra.cases.use_case]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
@@ -202,14 +202,14 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.related.items]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
@@ -239,7 +239,7 @@ label = "Začíná kolo shody serverů"
 
 [[extra.trace]]
 id = "quorum.conflict"
-label = "Rozpor mezi přáteli"
+label = "Potvrzení si odporují, shodu nelze určit"
 
 [[extra.trace]]
 id = "quorum.met"

@@ -36,21 +36,21 @@ path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
@@ -956,21 +956,21 @@ id = "q2"
 q = "Musím provozovat vlastní servery?"
 
 [[extra.use_cases]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.use_cases]]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -982,11 +982,11 @@ coverage_label = "Běh to skutečně používá"
 coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
 id = "no-node-agreement"
 label = "Kolo bez shody"
-n = 18
+n = 17
 offset = "+12d"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-step = "simulace/nedosazena-shoda-uzlu/?step=18#s18"
+step = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
 title = "Nedosažená shoda serverů vede na pauzu"
 watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
 

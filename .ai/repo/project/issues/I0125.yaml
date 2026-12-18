@@ -17,4 +17,18 @@ validation:
 evidence_required:
   - "the merged pull request and its green CI"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T06:31:26Z
+started_at: 2026-12-18T06:31:08Z
+started_event: sha256:1b2cd073a87a1f3d2757408bad656deafc7ef9f105099e848ba0c76ea3176666
+verified_at: 2026-12-18T06:31:17Z
+verified_event: sha256:2d2e6286788339e736256ab8f6fa9b51f6fb8d14f739d7082482fd59a14c2100
+completed_at: 2026-12-18T06:31:26Z
+completed_event: sha256:cf11efe4d84b7458e99be30b48aeb9a03ae7d2fbf174cd704a653c8a40fe4edb
+evidence:
+  - covers: "the merged pull request and its green CI"
+    type: ci
+    command: "cargo test --workspace --locked (workflow ci on the merge commit)"
+    result: "PR #82 merged as 24fcad87d7d42fb3e215b106dbaf05ef24a03f05; ci run 50225664046 green on it; tests sin_and_cos_match_the_reference_table, inverse_functions_match_the_reference_table and distance_is_zero_to_itself_symmetric_and_obeys_the_triangle_inequality pass; production serves 24fcad87d7d42fb3e215b106dbaf05ef24a03f05"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50225664046"
+    commit: 24fcad87d7d42fb3e215b106dbaf05ef24a03f05
+    recorded_at: 2026-12-18T06:29:48Z

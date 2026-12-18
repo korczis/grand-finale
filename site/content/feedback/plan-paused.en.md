@@ -12,7 +12,7 @@ consequences = ["While the plan is paused, no effect is prepared and your friend
 example = "“Petra, your plan is paused: revision 4 does not carry your valid signature. Nothing is happening and nothing will be released. When you want to continue, review the changes and sign them.”"
 graph_alt = "What comes before and after: Plan paused: a safe stop with a stated reason"
 graph_src = "gen/graph/guide-feedback-plan-paused.en.json"
-graphs = ["gen/graph/journalist.en.json", "gen/graph/journalist-cautious.en.json"]
+graphs = ["gen/graph/run-no-agreement.en.json", "gen/graph/run-cautious-policy.en.json"]
 id = "plan-paused"
 kind = "entry"
 kind_path = "en/feedback/"
@@ -30,32 +30,32 @@ title_tag = "Plan paused: a safe stop with a stated reason · Grand Finale"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-no-agreement.en.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.en.json"
-start = 13
-title = "The servers do not agree"
+start = 18
+title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Waits for the servers to agree and for the hold; nothing has left"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Check"
 offset = "+12d"
-then = "Paused: waiting for a person and a new authorized revision"
+then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.cases.decided.rule]
@@ -64,8 +64,8 @@ title = "Node agreement on the same state"
 
 [[extra.cases.hits]]
 label = "No node agreement: pause"
-n = 13
-offset = "+10d"
+n = 18
+offset = "+12d"
 
 [extra.cases.story]
 path = "en/simulate/no-node-agreement/"
@@ -74,7 +74,7 @@ state_label = "Paused"
 title = "Missing node agreement leads to a pause"
 
 [extra.cases.use_case]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
@@ -83,7 +83,7 @@ title = "Missing node agreement leads to a pause"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist-cautious.en.json"
+graph = "gen/graph/run-cautious-policy.en.json"
 id = "cautious-policy"
 nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
 released = []
@@ -95,18 +95,18 @@ title = "A more cautious rule stops the plan"
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
 n = 16
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+26d"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -127,7 +127,7 @@ state_label = "Paused"
 title = "The same silence, a more cautious rule"
 
 [extra.cases.use_case]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -265,21 +265,21 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.related.items]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.related.items]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"

@@ -41,39 +41,9 @@ state_label = "Čeká"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.player.path.cycles.path]]
-node = "release"
-outcome = "effected"
 
 [extra.prev]
 path = "simulace/predani-projektu-nastupci/"
@@ -119,7 +89,7 @@ title = "Bezpečná cesta k účinku"
 [extra.sim]
 cycles = 1
 data = "sim/family-archive-handover.json"
-graph = "gen/graph/family-legacy.cs.json"
+graph = "gen/graph/run-family-archive-handover.cs.json"
 now = "2027-01-16T09:00:00Z"
 plan = "family-legacy"
 plan_digest = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"
@@ -175,7 +145,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -207,7 +177,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -227,7 +197,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "Ty (platnou odpovědí na výzvu cyklu)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -247,7 +217,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -267,7 +237,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
@@ -283,7 +253,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
@@ -303,7 +273,7 @@ at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.ben attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
@@ -323,7 +293,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno přátel skončilo"
@@ -339,7 +309,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "Ty (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -359,7 +329,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "Ty (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Shoda přátel splněna"
@@ -379,7 +349,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Začíná kolo shody serverů"
@@ -395,7 +365,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
@@ -411,7 +381,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
 engine_rule = "coordination.ack"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
@@ -427,7 +397,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Servery plánu se shodly, běží ochranná lhůta"
@@ -467,14 +437,14 @@ outcome = "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě j
 situation = "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala."
 
 [extra.story.audience]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [extra.use_case]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"

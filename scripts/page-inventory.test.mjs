@@ -88,6 +88,10 @@ test('typed relations skip the crumbs and links out, and are named by their fiel
 test('broken: relations, links, fragments, cards and pages that lead nowhere', () => {
   assert.deepEqual(findings(on('a', 'cs', (s) => { s.extra.rules = [{ path: 'gone/' }]; })).filter((f) => f.class === 'broken'),
     [{ class: 'broken', lang: 'cs', detail: 'relation rules -> gone/' }]);
+  // A relation may name a moment on its page; only the page has to be there.
+  const step = (to) => findings(on('a', 'cs', (s) => { s.extra.proof = { path: `${to}?step=4#s4` }; })).filter((f) => f.class === 'broken').map((f) => f.detail);
+  assert.deepEqual(step(pathOf('b', 'cs')), []);
+  assert.deepEqual(step('gone/'), ['relation proof -> gone/?step=4#s4']);
   const links = `<a href="${SITE}gone/">x</a><a href="#nope">x</a><a href="#yes">x</a><p id="yes"></p><a href="http://[bad">x</a><a>x</a><a href="https://other.test/">x</a><a href="${SITE}card.png">x</a>`;
   assert.deepEqual(findings(on('a', 'cs', (s) => { s.main += links; })).map((f) => f.detail),
     [`link ${SITE}gone/`, 'fragment #nope', 'link http://[bad']);

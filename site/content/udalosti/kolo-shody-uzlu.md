@@ -12,7 +12,7 @@ consequences = ["Bez dost shodných potvrzení se plán pozastaví a k účinku 
 example = "Tomáš má tři koordinátory a plán chce dvě potvrzení. V prvním kole jeden z nich po výpadku sítě vidí starší pozici deníku a kolo selže. Ve druhém kole už mají všichni stejný stav, dva potvrdí a začne ochranná lhůta."
 graph_alt = "Co tomu předchází a co následuje: Kolo shody koordinátorů: všichni musí vidět totéž"
 graph_src = "gen/graph/guide-activity-coordination-round.cs.json"
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-no-agreement.cs.json", "gen/graph/run-partition-recovery.cs.json"]
 id = "coordination-round"
 kind = "entry"
 kind_path = "udalosti/"
@@ -30,32 +30,32 @@ title_tag = "Kolo shody koordinátorů: všichni musí vidět totéž · Grand F
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-no-agreement.cs.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
 start = 12
-title = "Servery se neshodnou"
+title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Čeká na shodu serverů a ochrannou lhůtu, zatím nic neodešlo"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Kontrola"
 offset = "+12d"
-then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.cases.decided.rule]
@@ -68,19 +68,19 @@ n = 12
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "Servery se neshodly: pauza"
-n = 13
-offset = "+10d"
-
-[[extra.cases.hits]]
 label = "Server plánu potvrzuje stejný stav"
-n = 14
+n = 13
 offset = "+10d1h"
 
 [[extra.cases.hits]]
 label = "Kolo bez shody"
-n = 15
+n = 14
 offset = "+11d"
+
+[[extra.cases.hits]]
+label = "Servery se neshodly: pauza"
+n = 18
+offset = "+12d"
 
 [extra.cases.story]
 path = "simulace/nedosazena-shoda-uzlu/"
@@ -89,7 +89,7 @@ state_label = "Pozastaveno"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [extra.cases.use_case]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
@@ -98,7 +98,7 @@ title = "Nedosažená shoda serverů vede na pauzu"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-partition-recovery.cs.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.cs.json"
@@ -109,18 +109,18 @@ title = "Síť se rozdělí a zase spojí"
 at = "2027-01-16T10:00:00Z"
 cycle = 0
 detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.4:release.5"
 engine_rule = "effect.simulated_release"
 gate = "released"
-gate_label = "Simulovaný účinek proběhl"
+gate_label = "Předání proběhlo (jen v simulaci)"
 intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
 kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 20
-node = "release"
+node = "release.5"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+12d1h"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
@@ -171,7 +171,7 @@ state_label = "Předáno"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [extra.cases.use_case]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
@@ -276,14 +276,14 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.related.items]]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"

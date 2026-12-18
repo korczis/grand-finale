@@ -51,7 +51,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then two separate paths: a letter to one recipient, a sealed archive to another."
@@ -61,27 +61,27 @@ situation = "Jana, a made-up character, is sorting family photographs and writin
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Illustration: a phone with a question mark and a friend who answers with a signed confirmation that she reached you."
 path = "en/for/family-and-friends/"
 portrait = "img/persona-family-friends.webp"
-situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
+situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana calls her and reaches her. She knows what she confirms, whom it is about, and that her signature counts for this cycle only."
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
 path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
-situation = "Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."
-title = "A journalist off the grid: an outage is not silence"
+situation = "Tomáš, a made-up character, is on assignment far from the newsroom. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false alarm would mean his friends start looking for him and his editor and lawyer receive his dossier, and all that only because a gateway broke."
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Illustration: a sealed envelope with a lock, the hold and a single designated recipient."
@@ -91,33 +91,33 @@ situation = "Petra, a made-up character, prepared a confidential bundle of docum
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 path = "en/for/conflict-zones/"
 portrait = "img/persona-conflict-zones.webp"
-situation = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
+situation = "Amira, a made-up character, travels with a humanitarian convoy. The ways to reach her verifiably worked for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
 path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
-situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines one day. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
 path = "en/for/maintainers-and-founders/"
 portrait = "gen/persona-successor.svg"
-situation = "Marek maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
+situation = "Marek, a made-up character, maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
 title = "A project that is not left without a maintainer"
 
 [[extra.connector_families]]
@@ -143,20 +143,52 @@ label = "Try the simulation"
 path = "en/simulate/"
 
 [[extra.promises]]
+id = "silence-is-not-death"
 text = "A missed reply is only a state. If the ways to reach you cannot be shown to have worked, the plan waits."
 title = "Silence is not death"
 
+[extra.promises.link]
+description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
+id = "unknown-is-not-silence"
+path = "en/rules/unknown-is-not-silence/"
+status = "implemented"
+title = "Unknown is not silence"
+
 [[extra.promises]]
+id = "each-effect-has-its-rule"
 text = "A letter, an archive and an access grant each have their own conditions and their own recipients."
 title = "Each effect has its own rule"
 
+[extra.promises.link]
+description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+id = "separate-effect-conditions"
+path = "en/features/separate-effect-conditions/"
+status = "proposed"
+title = "Separate conditions per effect"
+
 [[extra.promises]]
+id = "your-stop-wins"
 text = "Before any effect a hold runs. Your signed stop during it always counts."
 title = "Your stop wins"
 
+[extra.promises.link]
+description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
+id = "hold-and-stand-down"
+path = "en/rules/hold-and-stand-down/"
+status = "implemented"
+title = "The hold and the stand-down"
+
 [[extra.promises]]
+id = "try-everything-first"
 text = "Walk every decision in the simulation and see why, step by step."
 title = "Try everything first"
+
+[extra.promises.link]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
 
 [[extra.sections]]
 description = "One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and what the runtime guards."
@@ -228,7 +260,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -244,7 +276,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -264,7 +296,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -280,7 +312,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is met"
@@ -300,7 +332,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The plan's nodes agree; the hold runs"

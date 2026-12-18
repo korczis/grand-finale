@@ -1,0 +1,26 @@
+id: I0188
+milestone: M001
+title: "A server round opens at its time, and a refused stand-down in it is recorded"
+slug: round-opens-at-its-time
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "After a server disagreed or voted hold, the engine waits for the round's deadline before it opens the next round, and a stand-down with a bad signature received in a round leaves a rejection in the trace."
+why: "Follows I0186 (PR #84), which changes the same loop. Two notes of the second review on 2026-12-18, both older than I0186 and both on the safe side. Read in eval.rs, not yet reproduced: action() goes on to the next round although its opening lies in the future and fixes its evidence position from today's log, so evidence that arrives before the real opening makes the servers disagree without cause; and the round's loop reads only a valid stand-down, so a refused one is invisible to a reader of the trace, while the same one in the hold is recorded."
+scope:
+  - "crates/gf-engine/"
+  - "formal/"
+depends_on: []
+acceptance_criteria:
+  - "A test evaluates a disputed round before its deadline and sees the action pending, with no request for a round that has not opened"
+  - "Evidence received between the dispute and the next opening does not make the servers disagree"
+  - "A stand-down with a bad signature in a round leaves evidence.rejected.signature_mismatch"
+  - "The change lists every fixture digest it changes"
+validation:
+  - "cargo test"
+  - "cargo xtask gen --check"
+  - "python3 formal/check.py"
+evidence_required:
+  - "the merge commit and the list of changed digests"
+created_at: 2026-12-18
+updated_at: 2026-12-18

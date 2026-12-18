@@ -70,27 +70,9 @@ state_label = "Paused"
 title = "Forged and replayed replies"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", ""]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
 
 [extra.prev]
 path = "en/simulate/no-node-agreement/"
@@ -115,7 +97,7 @@ title = "A deliberate confirmation closes the cycle"
 [extra.sim]
 cycles = 1
 data = "sim/late-confirmation.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -152,7 +134,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -168,7 +150,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -184,7 +166,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -204,7 +186,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -224,7 +206,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -244,7 +226,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -260,7 +242,7 @@ at = "2027-01-11T11:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -280,7 +262,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
 engine_rule = "evidence.accepted.late_confirmation"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
@@ -300,7 +282,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "cycle 0 stood down by the principal"
 engine_rule = "cycle.stood_down"
-intervene = "The principal (by answering the challenge)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "outcome"
 kind_label = "outcome"
 label = "The cycle closes"
@@ -316,14 +298,14 @@ outcome = "The cycle is stood down; no release starts."
 situation = "The window ended as verified silence and friends were asked. A day later a signed reply arrives."
 
 [extra.story.audience]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [extra.use_case]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"

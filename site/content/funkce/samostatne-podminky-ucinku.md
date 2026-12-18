@@ -70,21 +70,21 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -154,28 +154,28 @@ path = "funkce/#urcit-co-se-stane"
 title = "Určit, co se stane"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
 id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
@@ -237,4 +237,4 @@ step = "simulace/predani-projektu-nastupci/?step=16#s16"
 title = "Předání projektu jmenovanému nástupci"
 watch = "Simulované předání provozní příručky jmenovanému nástupci; nic se neodešle."
 +++
-Uzel `action` nese účinek, vlastní práh shody serverů, počet kol a ochrannou lhůtu. Graf jednoho cyklu dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v plánu práce.
+Uzel `action` nese [účinek](/grand-finale/slovnik/#action), vlastní práh [shody serverů](/grand-finale/slovnik/#node-agreement), počet kol a [ochrannou lhůtu](/grand-finale/slovnik/#hold). Graf jednoho [cyklu](/grand-finale/slovnik/#cycle) dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v [plánu](/grand-finale/slovnik/#plan) práce.

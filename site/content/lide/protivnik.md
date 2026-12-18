@@ -12,7 +12,7 @@ consequences = ["Podvržené, přehrané a cizí důkazy se odmítnou s konkrét
 example = "Někdo ukradne Tomášův telefon i s klíčem a k Petřině žádosti podepíše „nezastihl jsem“. Plán chce dva různé přátele, takže jeden hlas nestačí. Jana mezitím Petru zastihne a podepíše „zastihl jsem“; cyklus se uzavře a ukradený podpis nic nezmění."
 graph_alt = "Co tomu předchází a co následuje: Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 graph_src = "gen/graph/guide-people-adversary.cs.json"
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-channel-outage.cs.json"]
 id = "adversary"
 kind = "entry"
 kind_path = "lide/"
@@ -31,7 +31,7 @@ title_tag = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-forged-and-replayed.cs.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -43,10 +43,10 @@ title = "Někdo podvrhne tvou odpověď"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -54,7 +54,7 @@ label = "Shoda přátel nesplněna"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+24d"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -75,7 +75,7 @@ state_label = "Pozastaveno"
 title = "Podvržená a znovu použitá odpověď"
 
 [extra.cases.use_case]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
@@ -84,22 +84,22 @@ title = "Podvržená a znovu použitá odpověď"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-channel-outage.cs.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
 src = "gen/cases/channel-outage.cs.json"
 start = 3
-title = "Vypadne operátor"
+title = "Vypadne poskytovatel spojení"
 
 [extra.cases.decided]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -128,7 +128,7 @@ state_label = "Pozastaveno"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [extra.cases.use_case]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
@@ -235,14 +235,14 @@ key = "audiences"
 title = "Pro koho"
 
 [[extra.related.items]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.related.items]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
@@ -253,14 +253,14 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.related.items]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"

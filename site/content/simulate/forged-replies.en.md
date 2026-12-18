@@ -76,57 +76,9 @@ state_label = "Paused"
 title = "Activity is not confirmation"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
-nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "step-9:window.2", "step-10:window.2", "step-11:window.2", "step-12:window.2", "step-13:window.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "step-9", "step-10", "step-11", "step-12", "step-13", "window.2", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "unmet"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
 
 [extra.prev]
 path = "en/simulate/late-reply/"
@@ -151,7 +103,7 @@ title = "A deliberate confirmation closes the cycle"
 [extra.sim]
 cycles = 2
 data = "sim/forged-and-replayed.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-forged-and-replayed.en.json"
 now = "2027-01-30T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -198,7 +150,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -214,7 +166,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -230,7 +182,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
@@ -250,7 +202,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "outcome"
 kind_label = "outcome"
 label = "The window ends confirmed"
@@ -286,7 +238,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -302,7 +254,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -318,7 +270,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 0
 detail = "identical to an earlier entry (response): counted once"
 engine_rule = "evidence.duplicate"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "ignored"
 kind_label = "ignored"
 label = "Duplicate entry counted once"
@@ -338,7 +290,7 @@ at = "2027-01-19T10:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: signature_mismatch"
 engine_rule = "evidence.rejected.signature_mismatch"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -358,7 +310,7 @@ at = "2027-01-20T09:00:00Z"
 cycle = 1
 detail = "response on ch.sms rejected: bad_code"
 engine_rule = "evidence.rejected.bad_code"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -378,7 +330,7 @@ at = "2027-01-21T09:00:00Z"
 cycle = 1
 detail = "response on ch.email rejected: wrong_nonce"
 engine_rule = "evidence.rejected.wrong_nonce"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -398,7 +350,7 @@ at = "2027-01-22T09:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: wrong_cycle"
 engine_rule = "evidence.rejected.wrong_cycle"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -418,7 +370,7 @@ at = "2027-01-23T09:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: signature_mismatch"
 engine_rule = "evidence.rejected.signature_mismatch"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -438,7 +390,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -458,7 +410,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -478,7 +430,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -498,7 +450,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "registered friends asked to attest until 2027-01-28T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -514,7 +466,7 @@ at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' window ends"
@@ -530,7 +482,7 @@ at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -550,7 +502,7 @@ at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
 engine_rule = "quorum.unmet"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
@@ -570,7 +522,7 @@ at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
 engine_rule = "pause.declared"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "status"
 kind_label = "status"
 label = "The plan pauses"
@@ -586,14 +538,14 @@ outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as sil
 situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
 
 [extra.story.audience]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [extra.use_case]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"

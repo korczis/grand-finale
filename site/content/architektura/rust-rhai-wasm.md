@@ -190,8 +190,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 path = "crates/gf-wasm/src/lib.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-wasm/src/lib.rs"
 +++
-Hodnotitel `evaluate(plán, log, teď)` je čistá funkce: žádné hodiny, náhoda ani I/O. CLI i prohlížeč volají stejný kód; prohlížeč přes jediný vstup `gf_call(json) -> json` nad surovým C ABI (vzor z AlgoGlyphu, bez wasm-bindgen). Testy porovnávají otisk rozhodovací stopy obou cest.
+Hodnotitel `evaluate(plán, log, teď)` je čistá funkce: žádné hodiny, náhoda ani I/O. CLI i prohlížeč volají stejný kód; prohlížeč přes jediný vstup `gf_call(json) -> json` nad surovým C ABI (vzor z AlgoGlyphu, bez wasm-bindgen). Testy porovnávají otisk [rozhodovací stopy](/grand-finale/slovnik/#trace) obou cest.
 
 Rhai (`=1.27.0`, funkce `no_time`, `no_float`, `only_i64`) nemá registrovanou žádnou hostitelskou funkci, nemá `eval` ani importy a má limity operací, hloubky a velikostí. Každá chyba je neurčitý výsledek.
 
-Nativní dynamické knihovny se nenačítají (ADR 0005): rozšíření jsou Rhai moduly připnuté otiskem plánu, později verzované WASM nebo podprocesové rozhraní.
+Nativní dynamické knihovny se nenačítají (ADR 0005): rozšíření jsou Rhai moduly připnuté [otiskem plánu](/grand-finale/slovnik/#plan-digest), později verzované WASM nebo podprocesové rozhraní.

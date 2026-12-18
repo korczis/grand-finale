@@ -9,20 +9,23 @@ weight = 5
 actors = ["Nodes A, B, C (simulated)", "Friends", "Recipients"]
 alt = "scenare/obnova-po-ztrate-spojeni/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/partition-recovery.scenario.json --json"
+editor = "en/simulate/"
 id = "recovery-after-outage"
 inputs = ["Node C offline in round 0", "Node B with a stale view in round 0"]
 kind = "use_case"
 lang = "en"
 og_alt = "Recovery after a lost connection – A Grand Finale card illustrating the made-up people the page is for: A divided network: one node unreachable, another with an older view. The round fails; after…"
 og_image = "social/en/use-case-recovery-after-outage.png"
-outcome = "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id."
+outcome = "Round 0 fails on disagreement, round 1 agrees, and after the [hold](/grand-finale/en/glossary/#hold) the [simulated effect](/grand-finale/en/glossary/#simulated-effect) runs under the same [effect](/grand-finale/en/glossary/#action) id."
 path = "en/use-cases/recovery-after-lost-connection/"
 recipients = "Recipients receive the synthetic document only after agreement and the hold."
 sim_path = "en/simulate/recovery-after-lost-connection/"
 situation = "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered."
-table = [["Normal course", "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered.", "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id."], ["Exception", "Disagreement in the last round too", "Pause"], ["Exception", "A stand-down during the rounds", "Action cancelled"]]
+table = [["Normal course", "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered.", "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id.", ["The handover happens (simulated)"]], ["Exception", "Disagreement in the last round too", "Pause", ["The system stops and waits for a person"]], ["Exception", "A stand-down during the rounds, also after the servers disagreed", "Action cancelled", ["Stopped in time, nothing goes out"]]]
 timeline_alt = "Timeline (derived from the simulation): Recovery after a lost connection"
 title_tag = "Recovery after a lost connection · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -31,7 +34,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -287,6 +290,11 @@ id = "coordination-round"
 path = "en/activity/coordination-round/"
 title = "A coordinators' round: each confirms the same state"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3", "step-17:release.4", "step-18:release.4", "release.3:release.4", "release.4:release.5"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3", "step-17", "step-18", "release.4", "release.5"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
+
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"
@@ -301,10 +309,128 @@ path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Amira has not been in touch and her friends could not reach her. But right now the network between the nodes of her plan has split. The first round ends with no agreement. Only the second decides, once the link is back."
+name = "Amira"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Pause"
+when = "Disagreement in the last round too"
+
+[[extra.sheet.else]]
+then = "Action cancelled"
+when = "A stand-down during the rounds, also after the servers disagreed"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node sees a different state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+11d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+12d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Amira, a made-up character, travels with an aid convoy. If she were out of touch for long, an editor and a lawyer should get her reports. But where power and links keep failing, something this serious must not be decided by one node that sees only a part of the truth."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The plan has three independent nodes. Each works out for itself what happened and signs what it sees. They agree only when two signatures speak of the same state of the evidence. Each round has 1 day and there are two rounds. If the nodes did not agree the second time either, the plan would stop and wait for a person."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["After 7 days of silence Ana and Ben signed that they could not reach Amira. In the first round only one node confirmed the state. The second showed an older view and the third did not answer. The round ended with no agreement and nothing happened. In the second round two nodes agreed within 1 hour. The hold of 24 hours passed and the simulated effect took place, exactly once."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Nodes that agree say only that they see the same evidence. They say nothing about how Amira is. The plan does not protect her in the field, does not call for help and warns nobody. A message that came after the handover would be written down as late and would take nothing back."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+scenario = "partition-recovery"
+
 [extra.sim]
 cycles = 1
 data = "sim/partition-recovery.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-partition-recovery.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -360,7 +486,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -376,7 +502,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -392,7 +518,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -412,7 +538,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -432,7 +558,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -452,7 +578,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -468,7 +594,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -488,7 +614,7 @@ at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.ben attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -508,7 +634,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' window ends"
@@ -524,7 +650,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -544,7 +670,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is met"
@@ -564,7 +690,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
 kind_label = "request"
 label = "A node-agreement round opens"
@@ -580,7 +706,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
@@ -596,7 +722,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledged position 4, the host holds 5: views differ"
 engine_rule = "coordination.disagreement"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "rejected"
 kind_label = "rejected"
 label = "A node sees a different state"
@@ -616,7 +742,7 @@ at = "2027-01-15T09:00:00Z"
 cycle = 0
 detail = "round 0 failed: coord.b saw a different evidence position"
 engine_rule = "coordination.round_failed"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
@@ -636,7 +762,7 @@ at = "2027-01-15T09:00:00Z"
 cycle = 0
 detail = "round 1: coordinators must acknowledge evidence position 7 by 2027-01-16T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
 kind_label = "request"
 label = "A node-agreement round opens"
@@ -652,7 +778,7 @@ at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
@@ -668,7 +794,7 @@ at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
 engine_rule = "coordination.ack"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
@@ -684,7 +810,7 @@ at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-16T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The plan's nodes agree; the hold runs"
@@ -718,4 +844,10 @@ waiting = "The simulated effect ran; the plan has ended"
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.story]
+name = "Amira"
+paragraph = "Amira's plan runs on three nodes and may go on only when two of them see the same thing. In the first round one node was silent and another worked with an older state of the evidence. One valid vote was left, and that is not enough. The round ended after 1 day and a new one began. The network was back, two nodes agreed and a hold of 24 hours started. No stand-down came, so in the simulation the editor and the lawyer received a made-up document, once each."
+perex = "Amira has not been in touch and her friends could not reach her. But right now the network between the nodes of her plan has split. The first round ends with no agreement. Only the second decides, once the link is back."
+sentence = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 +++

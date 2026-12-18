@@ -12,7 +12,7 @@ consequences = ["In this release nobody receives anything: the record in the sim
 example = "The simulation shows what Eva would read: “Hi Eva, Petra prepared an archive of family photos for you and decided we should hand it to you if she stopped answering her challenges and her friends could not reach her. That has happened. It does not mean we know what is going on with her.” Below it: nothing was sent."
 graph_alt = "What comes before and after: Simulated effect: what would happen, but did not"
 graph_src = "gen/graph/guide-feedback-effect-simulated.en.json"
-graphs = ["gen/graph/family-legacy.en.json"]
+graphs = ["gen/graph/run-family-archive-handover.en.json"]
 id = "effect-simulated"
 kind = "entry"
 kind_path = "en/feedback/"
@@ -30,7 +30,7 @@ title_tag = "Simulated effect: what would happen, but did not · Grand Finale"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -41,18 +41,18 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
-gate_label = "The simulated effect ran"
+gate_label = "It went out (in the simulation only)"
 intervene = "Nobody: the effect ran and history is not rewritten"
 kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
@@ -83,7 +83,7 @@ state_label = "Handed over"
 title = "Passing a digital archive to a designated recipient"
 
 [extra.cases.use_case]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -167,14 +167,14 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.related.items]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

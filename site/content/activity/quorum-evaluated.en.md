@@ -13,7 +13,7 @@ example = "Adam wants two of his three friends to agree. Neither Lucie nor Ondř
 faq = []
 graph_alt = "What comes before and after: The friends' quorum is evaluated: met, unmet, or in conflict"
 graph_src = "gen/graph/guide-activity-quorum-evaluated.en.json"
-graphs = ["gen/graph/journalist-cautious.en.json"]
+graphs = ["gen/graph/run-cautious-policy.en.json"]
 id = "quorum-evaluated"
 kind = "entry"
 kind_path = "en/activity/"
@@ -31,7 +31,7 @@ title_tag = "The friends' quorum is evaluated: met, unmet, or in conflict"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist-cautious.en.json"
+graph = "gen/graph/run-cautious-policy.en.json"
 id = "cautious-policy"
 nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
 released = []
@@ -43,18 +43,18 @@ title = "A more cautious rule stops the plan"
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
 n = 16
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+26d"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -80,7 +80,7 @@ state_label = "Paused"
 title = "The same silence, a more cautious rule"
 
 [extra.cases.use_case]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -175,7 +175,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -219,7 +219,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.trace]]
 id = "quorum.conflict"
-label = "Conflict among friends"
+label = "The attestations conflict; the quorum cannot be decided"
 
 [[extra.trace]]
 id = "quorum.met"

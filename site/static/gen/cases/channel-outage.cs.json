@@ -4,10 +4,10 @@
     "at": "2027-01-11T09:00:00Z",
     "cycle": 0,
     "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
-    "edge": "challenge:issued",
+    "edge": "challenge:window",
     "engine_rule": "window.unknown_observation",
-    "gate": "shut",
-    "gate_label": "Nic nesmí odejít",
+    "gate": "stopped",
+    "gate_label": "Ne, cyklus skončil bez předání",
     "intervene": "Jen ty, novou autorizovanou revizí plánu",
     "kind": "outcome",
     "kind_label": "výsledek",
@@ -26,14 +26,14 @@
   },
   "end": "paused",
   "end_label": "Systém se zastaví a čeká na člověka",
-  "graph": "gen/graph/journalist.cs.json",
+  "graph": "gen/graph/run-channel-outage.cs.json",
   "id": "channel-outage",
   "moments": [
     {
       "at": "2027-01-04T09:00:00Z",
       "first": 1,
       "last": 2,
-      "name": "Výzva k ozvání",
+      "name": "Výzva odeslána (simulovaně)",
       "offset": "+0m",
       "refused": false,
       "waited": ""
@@ -42,35 +42,56 @@
       "at": "2027-01-11T09:00:00Z",
       "first": 3,
       "last": 4,
-      "name": "Pauza",
+      "name": "Neznámý stav: pozorování neúplné",
       "offset": "+7d",
       "refused": false,
       "waited": "7d"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "unknown"
-          },
-          {
-            "node": "review",
-            "outcome": "paused"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:unknown"
+    ],
+    "graph": "gen/graph/journalist.cs.json",
+    "names": [
+      "Plán kontrol",
+      "Výzva k ozvání",
+      "Čas na odpověď",
+      "Pauza"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "review"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "unknown"
+            },
+            {
+              "node": "review",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -83,15 +104,15 @@
       "edge": "",
       "engine_rule": "schedule.due",
       "gate": "shut",
-      "gate_label": "Nic nesmí odejít",
-      "intervene": "Ty (odpovědí na výzvu)",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (kódem nebo podpisem)",
       "kind": "cycle",
       "kind_label": "cyklus",
       "label": "Začíná nový cyklus",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "Plán kontrol",
+      "node_name": "Výzva k ozvání",
       "offset": "+0m",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Neznámý stav: pozorování neúplné (+7d)"
@@ -100,10 +121,10 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
-      "gate_label": "Nic nesmí odejít",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
       "intervene": "Ty (kódem nebo podpisem)",
       "kind": "request",
       "kind_label": "požadavek",
@@ -120,10 +141,10 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.unknown_observation",
-      "gate": "shut",
-      "gate_label": "Nic nesmí odejít",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
       "intervene": "Jen ty, novou autorizovanou revizí plánu",
       "kind": "outcome",
       "kind_label": "výsledek",
@@ -144,10 +165,10 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "Uncertain observation: wait for the principal or a new authorized revision",
-      "edge": "window:unknown",
+      "edge": "window:review",
       "engine_rule": "pause.declared",
       "gate": "stopped",
-      "gate_label": "Cyklus skončil bez předání",
+      "gate_label": "Ne, cyklus skončil bez předání",
       "intervene": "Jen ty, novou autorizovanou revizí plánu",
       "kind": "status",
       "kind_label": "stav",
@@ -167,6 +188,6 @@
     "state_label": "Pozastaveno",
     "title": "Výpadek kontaktu: neznámý stav místo eskalace"
   },
-  "title": "Vypadne operátor",
+  "title": "Vypadne poskytovatel spojení",
   "trace_digest": "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
 }

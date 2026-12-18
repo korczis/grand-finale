@@ -12,7 +12,7 @@ consequences = ["Dokud plán stojí, žádný účinek se nepřipravuje a přát
 example = "„Petro, tvůj plán je pozastavený: revize 4 nemá tvůj platný podpis. Nic se neděje a nic se nepředá. Až budeš chtít pokračovat, zkontroluj změny a podepiš je.“"
 graph_alt = "Co tomu předchází a co následuje: Plán pozastaven: bezpečné zastavení s důvodem"
 graph_src = "gen/graph/guide-feedback-plan-paused.cs.json"
-graphs = ["gen/graph/journalist.cs.json", "gen/graph/journalist-cautious.cs.json"]
+graphs = ["gen/graph/run-no-agreement.cs.json", "gen/graph/run-cautious-policy.cs.json"]
 id = "plan-paused"
 kind = "entry"
 kind_path = "zpetna-vazba/"
@@ -30,32 +30,32 @@ title_tag = "Plán pozastaven: bezpečné zastavení s důvodem · Grand Finale"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-no-agreement.cs.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
-start = 13
-title = "Servery se neshodnou"
+start = 18
+title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Čeká na shodu serverů a ochrannou lhůtu, zatím nic neodešlo"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Kontrola"
 offset = "+12d"
-then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.cases.decided.rule]
@@ -64,8 +64,8 @@ title = "Shoda serverů na stejném stavu"
 
 [[extra.cases.hits]]
 label = "Servery se neshodly: pauza"
-n = 13
-offset = "+10d"
+n = 18
+offset = "+12d"
 
 [extra.cases.story]
 path = "simulace/nedosazena-shoda-uzlu/"
@@ -74,7 +74,7 @@ state_label = "Pozastaveno"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [extra.cases.use_case]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
@@ -83,7 +83,7 @@ title = "Nedosažená shoda serverů vede na pauzu"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist-cautious.cs.json"
+graph = "gen/graph/run-cautious-policy.cs.json"
 id = "cautious-policy"
 nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
 released = []
@@ -95,10 +95,10 @@ title = "Opatrnější pravidlo plán zastaví"
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -106,7 +106,7 @@ label = "Shoda přátel nesplněna"
 n = 16
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+26d"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -127,7 +127,7 @@ state_label = "Pozastaveno"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [extra.cases.use_case]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
@@ -265,21 +265,21 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.related.items]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.related.items]]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"

@@ -9,20 +9,23 @@ weight = 10
 actors = ["Principal", "Friends", "The plan's rule"]
 alt = "scenare/opatrna-politika/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/cautious-policy.scenario.json --json"
+editor = "en/simulate/"
 id = "cautious-policy"
-inputs = ["Verified silence in two cycles", "Two no-contact attestations"]
+inputs = ["[Verified silence](/grand-finale/en/glossary/#verified-silence) in two [cycles](/grand-finale/en/glossary/#cycle)", "Two no-contact [attestations](/grand-finale/en/glossary/#attestation)"]
 kind = "use_case"
 lang = "en"
 og_alt = "The same silence, a more cautious rule – A Grand Finale card illustrating the made-up people the page is for: A more cautious rule: friends are asked only after the second missed cycle, and all of…"
 og_image = "social/en/use-case-cautious-policy.png"
-outcome = "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses."
+outcome = "Cycle 0 only re-checks; cycle 1 needs all three [friends](/grand-finale/en/glossary/#friend); two are not enough and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/cautious-policy/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/cautious-policy/"
 situation = "The same verified silence as in the archive handover, but the plan uses policy.cautious."
-table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses."], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause"]]
+table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "The same silence, a more cautious rule · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
@@ -31,7 +34,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -642,6 +645,11 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:missed", "missed:challenge.2", "missed:challenge.2", "challenge.2:window.2", "window.2:policy.2", "policy.2:friends", "policy.2:friends", "step-12:friends.2", "step-13:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "window", "policy", "missed", "challenge.2", "challenge.2", "window.2", "policy.2", "friends", "friends", "step-12", "step-13", "friends.2", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
+
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 id = "policy-proposes-host-enforces"
@@ -656,10 +664,109 @@ path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "The same steps, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
+name = "Tomáš"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "The host refuses, pause"
+when = "The policy proposes a lower threshold"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+22d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+22d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+26d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is not met"
+offset = "+26d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The plan pauses"
+offset = "+26d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, a made-up character, goes on long trips and misses a challenge now and then. He does not want to trouble his friends after every delay. And when it comes to a serious decision, a majority should not be enough. He wants everyone he chose to agree."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The steps stayed the same and the rule changed, so Tomáš had to sign the plan again. After a first missed cycle another challenge is tried. After a second one the plan asks the friends, gives them 5 days and waits for all three signatures. If there is only activity instead of an answer, such as a commit, the plan stops and waits for a person. The rule only proposes. The plan guards the limits: a rule may raise the number of signatures but never lower it."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The first 7 days passed with no answer and the cycle closed as missed. Nobody else heard about it. The second cycle went the same way and the friends got a request. Ana signed after 1 day, Ben 6 hours later. Cyril did not answer within 5 days. The third signature was missing, the nodes were not asked and the plan stopped."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["A stricter rule has its price. If one friend does not answer, the plan stops even when a handover would be right. Nobody can decide for Tomáš what suits him. But he can play both rules in advance and compare them."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:fe5a4b3a9e78d5bfd631822b07c124b7fd721b922621bd8e64c054d6cf15adb5"
+scenario = "cautious-policy"
+
 [extra.sim]
 cycles = 2
 data = "sim/cautious-policy.json"
-graph = "gen/graph/journalist-cautious.en.json"
+graph = "gen/graph/run-cautious-policy.en.json"
 now = "2027-01-31T09:00:00Z"
 plan = "journalist-cautious"
 plan_digest = "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73"
@@ -706,7 +813,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -722,7 +829,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -738,7 +845,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -758,7 +865,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'recheck' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.cautious.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -794,7 +901,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -810,7 +917,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -826,7 +933,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -846,7 +953,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "policy chose route 'escalate' (missed cycles 1, activity 0)"
 engine_rule = "rhai.policy.cautious.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -866,7 +973,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "grace period 5d (bounds 1d..7d)"
 engine_rule = "rhai.policy.cautious.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -886,7 +993,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "registered friends asked to attest until 2027-01-30T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -902,7 +1009,7 @@ at = "2027-01-26T09:00:00Z"
 cycle = 1
 detail = "friend.ana attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -922,7 +1029,7 @@ at = "2027-01-26T15:00:00Z"
 cycle = 1
 detail = "friend.ben attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -942,7 +1049,7 @@ at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' window ends"
@@ -958,7 +1065,7 @@ at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "threshold 3 of 3"
 engine_rule = "rhai.policy.cautious.threshold"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -978,7 +1085,7 @@ at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
 engine_rule = "quorum.unmet"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
@@ -998,7 +1105,7 @@ at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
 engine_rule = "pause.declared"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "status"
 kind_label = "status"
 label = "The plan pauses"
@@ -1008,4 +1115,10 @@ node_kind = "pause"
 offset = "+26d"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.story]
+name = "Tomáš"
+paragraph = "Tomáš missed the first challenge, and the plan only closed the cycle and tried again. After 14 days a second challenge went out and again there was no answer. Only now did his friends get a request, with 5 days to sign. Ana and Ben signed that they could not reach Tomáš, and Cyril signed nothing. With the usual rule two signatures would do. Here it takes three, so the plan stopped and waits for a person."
+perex = "The same steps, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
+sentence = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 +++

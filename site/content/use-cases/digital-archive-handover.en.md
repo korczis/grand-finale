@@ -9,20 +9,23 @@ weight = 1
 actors = ["Jana (a made-up character)", "Her friends Ana, Ben and Cyril", "Three independent nodes (simulated)", "Recipient: Jana's brother"]
 alt = "scenare/predani-digitalniho-archivu/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/family-archive-handover.scenario.json --json"
+editor = "en/simulate/"
 id = "archive-handover"
-inputs = ["A challenge every 14 days, 7 days to answer", "Proof that every channel worked the whole time", """Two friends' signed "I could not reach her"""", "Two of three nodes agreeing in the first round"]
+inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that every [channel](/grand-finale/en/glossary/#channel) worked the whole time", """Two [friends](/grand-finale/en/glossary/#friend)' signed "I could not reach her"""", "Two of three nodes agreeing in the first round"]
 kind = "use_case"
 lang = "en"
 og_alt = "Passing a digital archive to a designated recipient – A Grand Finale card illustrating the made-up people the page is for: The whole path from a challenge to a family archive reaching its one…"
 og_image = "social/en/use-case-archive-handover.png"
-outcome = "The (made-up) family archive goes to Jana's brother alone, exactly once. The plan lists the letter for her daughter, but no step of it hands the letter over."
+outcome = "The (made-up) family archive goes to Jana's brother alone, exactly once. The [plan](/grand-finale/en/glossary/#plan) lists the letter for her daughter, but no step of it hands the letter over."
 path = "en/use-cases/digital-archive-handover/"
 recipients = "Only Jana's brother receives the archive (simulated). Her daughter gets nothing from this plan: no step of it hands the letter over, and separate conditions for the letter are only proposed so far. Nobody else receives anything."
 sim_path = "en/simulate/digital-archive-handover/"
 situation = "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her."
-table = [["Normal course", "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her.", "The (made-up) family archive goes to Jana's brother alone, exactly once. The plan lists the letter for her daughter, but no step of it hands the letter over."], ["Exception", "Jana answers any time before the hold ends", "The cycle closes, nothing is released"], ["Exception", "One channel cannot be shown to have worked", "Unknown, the plan waits"], ["Exception", "Only one friend confirms", "The friends do not agree, the plan waits"]]
+table = [["Normal course", "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her.", "The (made-up) family archive goes to Jana's brother alone, exactly once. The plan lists the letter for her daughter, but no step of it hands the letter over.", ["The handover happens (simulated)"]], ["Exception", "Jana answers any time before the hold ends", "The cycle closes, nothing is released", ["The cycle closes calmly", "Stopped in time, nothing goes out"]], ["Exception", "Two of the three channels cannot be shown to have worked", "Unknown, the plan waits", ["The system stops and waits for a person"]], ["Exception", "Only one friend confirms", "Too few confirmations, the plan waits", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
 title_tag = "Passing a digital archive to a designated recipient"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -31,7 +34,7 @@ path = "en/academy/plan-ahead/"
 title = "Make your decisions before you make a plan"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
@@ -992,6 +995,11 @@ id = "effect-simulated"
 path = "en/feedback/effect-simulated/"
 title = "Simulated effect: what would happen, but did not"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"
@@ -1027,10 +1035,112 @@ path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Jana wants her brother, and nobody else, to have the family photographs one day. But silence alone means nothing. So the plan first checks that the ways to reach her worked, asks her friends and then waits one more day."
+name = "Jana"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "The cycle closes, nothing is released"
+when = "Jana answers any time before the hold ends"
+
+[[extra.sheet.else]]
+then = "Unknown, the plan waits"
+when = "Two of the three channels cannot be shown to have worked"
+
+[[extra.sheet.else]]
+then = "Too few confirmations, the plan waits"
+when = "Only one friend confirms"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Jana, a made-up character, has spent years sorting family photographs, recordings and letters. She knows who should have them one day: her brother and nobody else. She fears two things. That the archive ends up locked behind a password nobody knows. And that someone gets it by mistake, only because she was quiet for a while."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["A challenge comes every 14 days in three ways, and Jana has 7 days to answer. If she does not, the plan may ask three friends. It goes on only if two of them sign that they could not reach her, and if two of the three nodes agree on the same state. Last comes a hold of 24 hours. Until it ends, Jana has the final word."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The challenge went out and nobody answered it for 7 days. The ways to reach Jana worked the whole time, so this was verified silence and not an outage. Ana signed that she could not reach Jana, and 6 hours later Ben signed the same. Cyril did not reply and did not have to. When the friends' window closed, two nodes agreed. Then 24 hours passed with no stand-down, and Jana's brother received the archive, exactly once."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan does not know why Jana is silent and claims nothing about it. It is not a will: it moves no property and no right to inherit. A letter for her daughter is in the plan, but no step of it hands the letter over."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+scenario = "family-archive-handover"
+
 [extra.sim]
 cycles = 1
 data = "sim/family-archive-handover.json"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 now = "2027-01-16T09:00:00Z"
 plan = "family-legacy"
 plan_digest = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"
@@ -1086,7 +1196,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -1102,7 +1212,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -1118,7 +1228,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -1138,7 +1248,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -1158,7 +1268,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -1178,7 +1288,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -1194,7 +1304,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -1214,7 +1324,7 @@ at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.ben attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -1234,7 +1344,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' window ends"
@@ -1250,7 +1360,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -1270,7 +1380,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is met"
@@ -1290,7 +1400,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
 kind_label = "request"
 label = "A node-agreement round opens"
@@ -1306,7 +1416,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
@@ -1322,7 +1432,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
 engine_rule = "coordination.ack"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
@@ -1338,7 +1448,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The plan's nodes agree; the hold runs"
@@ -1372,4 +1482,10 @@ waiting = "The simulated effect ran; the plan has ended"
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.story]
+name = "Jana"
+paragraph = "The plan sent Jana a challenge by e-mail, SMS and in a Git repository. She did not answer for seven days, although all three ways worked. So the plan asked Ana, Ben and Cyril. Ana and Ben signed that they could not reach her. After three days the friends' window closed and two of the three nodes confirmed the same state. Then a hold of 24 hours ran, in which one signature from Jana would have stopped everything. She did not write, so her brother received the archive. The archive is made up and all of this was only simulated."
+perex = "Jana wants her brother, and nobody else, to have the family photographs one day. But silence alone means nothing. So the plan first checks that the ways to reach her worked, asks her friends and then waits one more day."
+sentence = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 +++

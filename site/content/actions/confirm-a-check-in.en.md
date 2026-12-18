@@ -12,7 +12,7 @@ consequences = ["The window ends confirmed, the cycle closes and the missed coun
 example = "Jana receives a challenge on Monday morning and answers it on Wednesday evening with the code from the email. The window ends confirmed, the cycle closes, and the next challenge comes fourteen days after Monday's."
 graph_alt = "What comes before and after: Confirm a check-in: say deliberately that you are fine"
 graph_src = "gen/graph/guide-actions-confirm-check-in.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-timely-confirmation.en.json"]
 id = "confirm-check-in"
 kind = "entry"
 kind_path = "en/actions/"
@@ -29,8 +29,8 @@ title_tag = "Confirm a check-in: say deliberately that you are fine"
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
-graph = "gen/graph/journalist.en.json"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-timely-confirmation.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -42,18 +42,18 @@ title = "You reply in time"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (with a code or signature until the window ends)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Time to reply"
+node_name = "Accepted"
 offset = "+15d"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
@@ -79,7 +79,7 @@ state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
@@ -209,14 +209,14 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
 [[extra.related.items]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"

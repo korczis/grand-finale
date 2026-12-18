@@ -12,7 +12,7 @@ consequences = ["Odmítnutý záznam se nezapočítá do okna, shody přátel an
 example = "„Marku, tvoje odpověď z 3. března se nepočítá: patří k výzvě cyklu 11, ale otevřený je cyklus 12. Odpověz prosím na novou výzvu, a to do pátku 18:00.“"
 graph_alt = "Co tomu předchází a co následuje: Vysvětlené odmítnutí: proč se důkaz nepočítá"
 graph_src = "gen/graph/guide-feedback-refusal-explained.cs.json"
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json"]
 id = "refusal-explained"
 kind = "entry"
 kind_path = "zpetna-vazba/"
@@ -30,7 +30,7 @@ title_tag = "Vysvětlené odmítnutí: proč se důkaz nepočítá · Grand Fina
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-forged-and-replayed.cs.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -42,10 +42,10 @@ title = "Někdo podvrhne tvou odpověď"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -53,7 +53,7 @@ label = "Shoda přátel nesplněna"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+24d"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -79,7 +79,7 @@ state_label = "Pozastaveno"
 title = "Podvržená a znovu použitá odpověď"
 
 [extra.cases.use_case]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
@@ -88,7 +88,7 @@ title = "Podvržená a znovu použitá odpověď"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-automated-activity.cs.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -100,10 +100,10 @@ title = "Běží jen automat"
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -111,7 +111,7 @@ label = "Shoda přátel nesplněna"
 n = 13
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+10d"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -137,7 +137,7 @@ state_label = "Pozastaveno"
 title = "Aktivita není potvrzení"
 
 [extra.cases.use_case]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
@@ -276,14 +276,14 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.related.items]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"

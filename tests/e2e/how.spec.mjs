@@ -2,12 +2,16 @@
 // situation, a moment, a step or a node of the graph moves all of them together; what the page
 // shows is checked against the engine's own trace, never against typed numbers.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, expect, ROOT, test } from './fixtures.mjs';
 
 const PAGES = [['cs', 'jak-to-funguje/'], ['en', 'en/how-it-works/']];
-const kase = (id, lang) => JSON.parse(readFileSync(path.join(ROOT, `site/static/gen/cases/${id}.${lang}.json`), 'utf8'));
+// A situation as this page shows it: on the graph of the whole plan, not on its own flowchart.
+const kase = (id, lang) => {
+  const c = JSON.parse(readFileSync(path.join(ROOT, `site/static/gen/cases/${id}.${lang}.json`), 'utf8'));
+  return { ...c, ...c.plan, steps: c.steps.map((s, i) => ({ ...s, node: c.plan.nodes[i], edge: c.plan.edges[i], node_name: c.plan.names[i] })) };
+};
 const graph = (page) => page.evaluate(() => {
   const g = document.querySelector('[data-graph-canvas]').__gf;
   return { node: g.cy.nodes('.now').map((n) => n.id()), edge: g.cy.edges('.now').map((e) => e.id()), traced: g.fig.dataset.traced || '' };
@@ -27,16 +31,22 @@ const inView = (page) => page.evaluate(() => {
 // The situations the mission names for this page, by the scenario that proves each.
 const MISSION = {
   'timely-confirmation': 'confirmed', 'late-confirmation': 'cancelled', 'forged-and-replayed': 'paused',
-  'channel-outage': 'paused', 'friend-confirms-contact': 'confirmed', 'conflicting-attestations': 'paused',
-  'no-agreement': 'paused', 'cancel-during-hold': 'cancelled', 'partition-recovery': 'effected',
+  'channel-outage': 'paused', 'friend-confirms-contact': 'confirmed', 'friends-disagree': 'confirmed', 'conflicting-attestations': 'paused',
+  'no-agreement': 'paused', 'cancel-during-hold': 'cancelled', 'early-stand-down': 'cancelled', 'partition-recovery': 'effected',
 };
 
-// One test per situation: the runner's time limit then bounds a situation, not their number.
+const REFERENCE = 'journalist';
+const ON_PLAN = readdirSync(path.join(ROOT, 'fixtures/scenarios')).filter((f) => f.endsWith('.scenario.json'))
+  .map((f) => JSON.parse(readFileSync(path.join(ROOT, 'fixtures/scenarios', f), 'utf8')))
+  .filter((s) => s.plan === REFERENCE).map((s) => s.id).sort();
+
+// One test per situation, so they run side by side. Each starts at the situation before it, so the
+// change from one to the next is played too.
 for (const [lang, url] of PAGES) {
-  for (const [id, end] of Object.entries(MISSION)) {
-    test(`a situation plays in step: graph, timeline, explanation and rule (${lang}, ${id})`, async ({ page }) => {
+  Object.entries(MISSION).forEach(([id, end], i, all) => {
+    test(`${id} plays in step: graph, timeline, explanation and rule (${lang})`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 1000 });
-      await page.goto(BASE + url);
+      await page.goto(`${BASE}${url}?case=${all.at(i - 1)[0]}`);
       await ready(page);
       const c = kase(id, lang);
       expect(c.end, id).toBe(end);
@@ -45,6 +55,7 @@ for (const [lang, url] of PAGES) {
       await expect(page.locator(`[data-case="${id}"]`)).toHaveAttribute('aria-current', 'true');
       for (const s of c.steps) {
         await expect(page.locator('[data-now]')).toHaveText(s.label);
+        await expect(page.locator('[data-now-node]')).toHaveText(s.node_name);
         await expect(page.locator('[data-gate]')).toHaveAttribute('data-gate', s.gate);
         await expect(page.locator('[data-gate]')).toContainText(s.gate_label);
         await expect(page.locator('[data-intervene]')).toHaveText(s.intervene);
@@ -59,7 +70,7 @@ for (const [lang, url] of PAGES) {
       expect(new URL(page.url()).searchParams.get('case')).toBe(id);
       expect(page.consoleErrors).toEqual([]);
     });
-  }
+  });
 }
 
 test('a handover is shown only after friends and servers agreed and the hold ended', async () => {
@@ -137,10 +148,34 @@ test.describe('one select', () => {
     await expect(page.locator('[data-case-title]')).toHaveText(c.title);
     await page.evaluate(() => { location.hash = 'kinds'; });
     await expect(page.locator('[data-case-title]')).toHaveText(c.title);
-    await page.goto(`${BASE}jak-to-funguje/?case=no-such-case&step=999`);
+    // The step that differs from the address comes back too (HOW-07).
+    await page.goto(`${BASE}jak-to-funguje/?case=forged-and-replayed&step=10`);
     await ready(page);
-    const first = kase('silent-release', 'cs');
-    await expect(page.locator('[data-now]')).toHaveText(first.steps.at(-1).label);
+    await page.locator('[data-case-select]').evaluate((el) => el.dispatchEvent(new Event('change')));
+    await expect(page.locator('[data-now]')).toHaveText(c.steps[0].label);
+    await page.goBack();
+    await expect(page.locator('[data-now]')).toHaveText(c.steps[9].label);
+    await expect(page.locator('[data-adjusted]')).toHaveCount(0);
+  });
+
+  test('an address that names nothing here shows the nearest view, says so and is put right', async ({ page }) => {
+    const first = kase('silent-release', 'en');
+    const timely = kase('timely-confirmation', 'en');
+    for (const [query, c, n] of [
+      ['case=no-such-case&step=999', first, first.steps.length], ['case=no-such-case', first, 1],
+      ['case=timely-confirmation&step=2.5', timely, 2], ['case=timely-confirmation&step=-3', timely, 1],
+      ['case=timely-confirmation&step=abc', timely, 1],
+    ]) {
+      await page.goto(`${BASE}en/how-it-works/?${query}`);
+      await ready(page);
+      await expect(page.locator('[data-now]'), query).toHaveText(c.steps[n - 1].label);
+      await expect(page.locator('[data-adjusted]'), query).toBeVisible();
+      await expect(page, query).toHaveURL(new RegExp(`case=${c.id}&step=${n}$`));
+      await page.keyboard.press('ArrowRight');
+      await expect(page.locator('[data-now]'), query).toHaveText(c.steps[Math.min(n, c.steps.length - 1)].label);
+    }
+    await expect(page.locator('[data-adjusted]')).toHaveCount(0);
+    expect(page.consoleErrors).toEqual([]);
   });
 
   test('play runs on through a change of situation, at the chosen pace', async ({ page }) => {
@@ -164,15 +199,131 @@ test.describe('one select', () => {
     await ready(page);
     const pick = page.locator('[data-case-select]');
     await pick.selectOption('channel-outage');
-    await expect(page.locator('[data-case-error]')).toContainText('503');
+    await expect(page.locator('[role=alert] [data-case-error]')).toContainText('503');
     await expect(page.locator('[data-scrubber]')).toBeHidden();
+    expect((await graph(page)).node, 'the graph keeps no place of the situation before').toEqual([]);
+    const asked = page.url();
+    await page.keyboard.press('ArrowRight');
+    expect(page.url(), 'a hidden player does not step').toBe(asked);
+    await page.locator('[data-graph-full]').click();
+    for (const b of await page.locator('[data-full-steps] button').all()) await expect(b).toBeDisabled();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('gf:go', { detail: { by: 1 } })));
+    expect(page.url(), 'nor does its full screen').toBe(asked);
+    await page.keyboard.press('Escape');
+    await page.unroute('**/gen/cases/channel-outage.en.json');
+    await page.locator('[data-retry]').click();
+    await expect(page.locator('[data-case-title]')).toHaveText(kase('channel-outage', 'en').title);
     await pick.selectOption('no-agreement');
     await pick.selectOption('late-confirmation');
-    await expect(page.locator('[data-case-error]')).toBeHidden();
+    await expect(page.locator('[data-case-error]')).toHaveCount(0);
     await page.waitForTimeout(1000);
     await expect(page.locator('[data-case-title]')).toHaveText(kase('late-confirmation', 'en').title);
   });
 
+
+  test('while a situation loads, nothing of the one before can be stepped or proved', async ({ page }) => {
+    let release;
+    const held = new Promise((ok) => { release = ok; });
+    await page.route('**/gen/cases/channel-outage.en.json', async (r) => { await held; await r.fallback(); });
+    await page.goto(`${BASE}en/how-it-works/?case=silent-release&step=5`);
+    await ready(page);
+    await page.locator('[data-case-select]').selectOption('channel-outage');
+    await expect(page.locator('[data-run]')).toBeDisabled();
+    await expect(page.locator('#player')).toHaveAttribute('aria-busy', 'true');
+    const asked = page.url();
+    await page.evaluate(() => document.activeElement.blur());
+    await page.keyboard.press('ArrowRight');
+    expect(page.url()).toBe(asked);
+    // Play is asked for before the data is here: no digest of the situation before may appear.
+    await page.locator('[data-play-small]').click();
+    release();
+    const c = kase('channel-outage', 'en');
+    await expect(page.locator('[data-case-title]')).toHaveText(c.title);
+    await page.locator('[data-run]').click();
+    await expect(page.locator('body')).toHaveAttribute('data-sim-digest', c.trace_digest);
+    await expect(page.locator('[data-match=true]')).toBeVisible();
+  });
+
+  test('keys move the player only where the reader is looking at it', async ({ page }) => {
+    await page.setViewportSize({ width: 700, height: 800 });
+    await page.goto(`${BASE}en/how-it-works/?case=silent-release&step=3`);
+    await ready(page);
+    const step = () => new URL(page.url()).searchParams.get('step');
+    await page.locator('[data-compare] [role=region]').focus();
+    await page.keyboard.press('ArrowRight');
+    expect(await step(), 'the table scrolls by the arrows').toBe('3');
+    await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, document.body.scrollHeight); });
+    await page.keyboard.press('Space');
+    await expect(page.locator('[data-play-small]')).toHaveAttribute('aria-label', 'Play');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.keyboard.press('ArrowRight');
+    expect(await step()).toBe('4');
+  });
+
+  test('full screen keeps the steps and closes the page behind it', async ({ page }) => {
+    await page.goto(`${BASE}en/how-it-works/?case=silent-release&step=3`);
+    await ready(page);
+    const c = kase('silent-release', 'en');
+    await page.locator('[data-graph-full]').click();
+    const fig = page.locator('[data-graph]');
+    await expect(fig).toHaveAttribute('role', 'dialog');
+    expect(await page.locator('[data-scrubber]').evaluate((el) => el.inert || !!el.closest('[inert]'))).toBe(true);
+    const bar = page.locator('[data-full-steps]');
+    await bar.getByRole('button', { name: 'Next step' }).click();
+    await expect(bar).toContainText(c.steps[3].label);
+    // The drawing is laid out again for the screen; the mark returns with it.
+    await expect.poll(async () => (await graph(page)).node).toEqual([c.steps[3].node]);
+    await bar.getByRole('button', { name: 'Previous step' }).click();
+    await expect(bar).toContainText(c.steps[2].label);
+    await bar.getByRole('button', { name: 'Next step' }).focus();
+    await page.keyboard.press('Escape');
+    await expect(bar).toBeHidden();
+    await expect(page.locator('[data-graph-full]'), 'the focus returns to what opened it').toBeFocused();
+    expect(await page.locator('[inert]').count()).toBe(0);
+    await expect(page.locator('[data-now]')).toHaveText(c.steps[2].label);
+  });
+
+  test('in full screen a node the situation never reaches stays explained', async ({ page }) => {
+    await page.goto(`${BASE}en/how-it-works/?case=timely-confirmation`);
+    await ready(page);
+    await page.locator('[data-graph-full]').click();
+    await page.locator('[data-graph-text] summary').click();
+    await page.locator('[data-graph-text] button', { hasText: 'Friends agree' }).click();
+    await expect(page.locator('[data-graph-inspector]')).toBeVisible();
+    // The inspector takes room from the canvas, which lays the drawing out again.
+    await page.waitForTimeout(600);
+    await expect(page.locator('[data-graph-inspector]')).toBeVisible();
+    expect(await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.selected.id)).toBe('quorum');
+  });
+
+  test('the inspector lets go when the step moves elsewhere, and the text version works without the drawing', async ({ page, context }) => {
+    await page.goto(`${BASE}en/how-it-works/?case=silent-release`);
+    await ready(page);
+    await page.locator('[data-graph-text] summary').click();
+    await page.locator('[data-graph-text] button', { hasText: 'Friends agree' }).click();
+    await expect(page.locator('[data-graph-inspector]')).toBeVisible();
+    for (let i = 0; i < 4; i++) await page.getByRole('group', { name: 'Simulation controls' }).getByRole('button', { name: 'Next step' }).click();
+    await expect(page.locator('[data-graph-inspector]')).toBeHidden();
+    await context.route('**/vendor/cytoscape*', (r) => r.fulfill({ status: 503, body: '' }));
+    await page.goto(`${BASE}en/how-it-works/?case=silent-release`);
+    await expect(page.locator('[data-graph-error]')).toBeVisible();
+    await page.locator('[data-graph-text] summary').click();
+    await page.locator('[data-graph-text] button', { hasText: 'Friends agree' }).click();
+    const c = kase('silent-release', 'en');
+    await expect(page.locator('[data-now]')).toHaveText(c.steps.find((s) => s.node === 'quorum').label);
+  });
+
+  test('the view is shared by a copied link, or the reader is told where the link is', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(`${BASE}en/how-it-works/?case=late-confirmation&step=4`);
+    await ready(page);
+    await page.locator('[data-share]').click();
+    await expect(page.locator('[data-copied]')).toContainText('copied');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+    await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('denied')); });
+    await page.locator('[data-share]').click();
+    await expect(page.locator('[data-copied]')).toContainText('address');
+  });
 });
 
 test.describe('phone', () => {
@@ -187,6 +338,21 @@ test.describe('phone', () => {
       .filter(([, r]) => r.height < 44 || r.width < 44).map(([t]) => t));
     expect(small).toEqual([]);
     await expect.poll(() => inView(page)).toBe(true);
+    // What happens now is said in the bar that stays on screen (HOW-15).
+    const now = page.locator('[data-bar-now]');
+    await expect(now).toContainText(kase('friend-confirms-contact', 'cs').steps[5].label);
+    await expect(now).toBeInViewport();
+    // The bar never covers the drawing, and the timeline strip shows the moment it is at, also
+    // on a small phone and at the end of a long run.
+    for (const [query, size] of [['case=friend-confirms-contact&step=6', [390, 844]], ['case=no-agreement&step=18', [390, 844]], ['case=no-agreement&step=18', [375, 667]], ['case=no-agreement&step=18', [844, 390]]]) {
+      await page.setViewportSize({ width: size[0], height: size[1] });
+      await page.goto(`${BASE}jak-to-funguje/?${query}`);
+      await ready(page);
+      const box = (q) => page.locator(q).evaluate((el) => { const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }; });
+      await expect.poll(async () => (await box('[data-graph-canvas]')).bottom - (await box('[data-scrubber]')).top, `${query} ${size}`).toBeLessThanOrEqual(0);
+      await expect.poll(async () => { const c = await box('[data-moment][aria-current=step]'); return c.left >= 0 && c.right <= size[0]; }, `${query} ${size}`).toBe(true);
+      await expect.poll(() => inView(page), `${query} ${size}`).toBe(true);
+    }
   });
 });
 
@@ -196,7 +362,8 @@ test.describe('no JavaScript', () => {
     for (const [lang, url] of PAGES) {
       await page.goto(BASE + url);
       const rows = page.locator('[data-compare-row]');
-      await expect(rows).toHaveCount(14);
+      // Every situation the engine plays on the plan this page explains.
+      expect((await rows.evaluateAll((all) => all.map((r) => r.dataset.compareRow))).sort()).toEqual(ON_PLAN);
       for (const id of Object.keys(MISSION)) {
         const c = kase(id, lang);
         const row = page.locator(`[data-compare-row="${id}"]`);

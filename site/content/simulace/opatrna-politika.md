@@ -41,61 +41,9 @@ state_label = "Čeká"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:recheck", "", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
-nodes = ["schedule", "challenge", "window", "policy", "missed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "review"]
+edges = ["", "", "challenge:window", "window:policy", "policy:missed", "missed:challenge.2", "missed:challenge.2", "challenge.2:window.2", "window.2:policy.2", "policy.2:friends", "policy.2:friends", "step-12:friends.2", "step-13:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "window", "policy", "missed", "challenge.2", "challenge.2", "window.2", "policy.2", "friends", "friends", "step-12", "step-13", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "recheck"
-
-[[extra.player.path.cycles.path]]
-node = "missed"
-outcome = "closed"
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "unmet"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
 
 [extra.prev]
 path = "simulace/aktivita-neni-potvrzeni/"
@@ -120,7 +68,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [extra.sim]
 cycles = 2
 data = "sim/cautious-policy.json"
-graph = "gen/graph/journalist-cautious.cs.json"
+graph = "gen/graph/run-cautious-policy.cs.json"
 now = "2027-01-31T09:00:00Z"
 plan = "journalist-cautious"
 plan_digest = "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73"
@@ -167,7 +115,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -199,7 +147,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -219,7 +167,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'recheck' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.cautious.route"
-intervene = "Ty (platnou odpovědí na výzvu cyklu)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -255,7 +203,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -287,7 +235,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -307,7 +255,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "policy chose route 'escalate' (missed cycles 1, activity 0)"
 engine_rule = "rhai.policy.cautious.route"
-intervene = "Ty (platnou odpovědí na výzvu cyklu)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -327,7 +275,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "grace period 5d (bounds 1d..7d)"
 engine_rule = "rhai.policy.cautious.grace_hours"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -347,7 +295,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "registered friends asked to attest until 2027-01-30T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
@@ -363,7 +311,7 @@ at = "2027-01-26T09:00:00Z"
 cycle = 1
 detail = "friend.ana attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
@@ -383,7 +331,7 @@ at = "2027-01-26T15:00:00Z"
 cycle = 1
 detail = "friend.ben attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
@@ -475,14 +423,14 @@ outcome = "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří p�
 situation = "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
 
 [extra.story.audience]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [extra.use_case]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"

@@ -8,8 +8,7 @@ weight = 4
 [extra]
 alt = "en/academy/trusted-people/"
 alt_lang = "en"
-answer = "Ne. Shoda serverů řeší koordinaci. Svědectví přítele je samostatný důkaz od oprávněné osoby."
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-no-agreement.cs.json"]
 id = "trusted-people"
 kind = "academy-lesson"
 lang = "cs"
@@ -21,23 +20,23 @@ prompt = "Dva servery se shodují, ale žádný přítel nepotvrdil kontakt. Je 
 title_tag = "Co mohou potvrdit lidé, kterým věříš · Grand Finale"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -48,18 +47,18 @@ title = "Přítel tě zastihne"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: zastihl/a"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
@@ -71,7 +70,7 @@ state_label = "Čeká"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
@@ -80,31 +79,31 @@ title = "Potvrzení přítelem uzavře cyklus"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-no-agreement.cs.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
-title = "Servery se neshodnou"
+title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Čeká na shodu serverů a ochrannou lhůtu, zatím nic neodešlo"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Kontrola"
 offset = "+12d"
-then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.cases.decided.rule]
@@ -118,11 +117,26 @@ state_label = "Pozastaveno"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [extra.cases.use_case]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.choices]]
+right = false
+text = "Ano, dva servery jsou víc než jeden přítel."
+why = "Počty se nesčítají. Server nikdy neviděl tebe, jen stejný zápis v deníku jako druhý server."
+
+[[extra.choices]]
+right = true
+text = "Ne, svědectví přátel nic nenahradí."
+why = "Shoda serverů řeší koordinaci. Svědectví přítele je samostatný důkaz od oprávněné osoby. Když v simulaci nikdo ze tří přátel nic nedosvědčí, plán se zastaví dřív, než se serverů vůbec zeptá."
+
+[[extra.choices]]
+right = false
+text = "Ano, pokud servery patří přátelům."
+why = "Komu server patří, nic nemění. Svědectví podepisuje člověk, který se ti skutečně pokusil ozvat."
 
 [[extra.connectors]]
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
@@ -284,6 +298,14 @@ id = "unknown-is-a-state"
 minutes = 5
 path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
+label = "Shoda přátel nesplněna"
+offset = "+10d"
+path = "simulace/aktivita-neni-potvrzeni/?step=13#s13"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Aktivita není potvrzení"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

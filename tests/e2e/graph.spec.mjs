@@ -155,6 +155,7 @@ test('full screen frees every gesture, lays out for the screen and closes on Esc
   await page.locator('[data-graph-full]').click();
   await expect(page.locator('[data-graph]')).toHaveAttribute('data-dir', 'RIGHT');
   expect((await view(page)).full).toBe(true);
+  await expect(page.locator('[data-graph]')).toHaveAttribute('aria-label', await page.locator('[data-graph] figcaption').textContent());
   const box = await page.locator('[data-graph-canvas]').boundingBox();
   const z = (await view(page)).zoom;
   await page.locator('[data-graph-canvas]').dispatchEvent('wheel', { deltaY: 200, clientX: box.x + 100, clientY: box.y + 100 });
@@ -207,7 +208,7 @@ test('a feature page opens with the part the engine decides selected', async ({ 
 
 test('the engine trace marks the path it took and survives a re-layout', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${BASE}simulace/predani-digitalniho-archivu/`);
+  await page.goto(`${BASE}jak-to-funguje/`);
   await ready(page);
   await page.locator('[data-run]').click();
   await expect(page.locator('[data-graph]')).toHaveAttribute('data-traced', /\d+/);
@@ -260,4 +261,37 @@ test('a Czech page draws and lists every node in Czech', async ({ page }) => {
   expect(texts).toContain('Čas na odpověď\n7 dní na odpověď');
   for (const t of texts) expect(t, 'no English second line').not.toMatch(/\b(days?|friends?|answer|challenge|policy|Every)\b/);
   await expect(page.locator('[data-graph-text] li').first()).toContainText('Plán kontrol: jednou za 14 dní');
+});
+
+// Finding GRAPH-TOUCH-01: Cytoscape held the page still when a finger started on a card, and the
+// cards cover most of the drawing.
+test.describe('one finger', () => {
+  test.use({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
+  test('scrolls the page from a card too, and a tap still chooses the card', async ({ page }) => {
+    await page.goto(`${BASE}jak-to-funguje/`);
+    await ready(page);
+    await page.locator('[data-graph-canvas]').evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    const card = () => page.evaluate(() => {
+      const el = document.querySelector('[data-graph-canvas]');
+      const r = el.getBoundingClientRect();
+      const n = el.__gf.cy.nodes('.node').filter((x) => { const y = r.top + x.renderedPosition().y; return y > Math.max(r.top, 200) && y < Math.min(r.bottom, 600); })[0];
+      const p = n.renderedPosition();
+      return { x: r.left + p.x, y: r.top + p.y, id: n.id() };
+    });
+    const chosen = () => page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.selected?.id ?? null);
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+    const at = await card();
+    const before = await page.evaluate(() => scrollY);
+    await touch('touchStart', [{ x: at.x, y: at.y }]);
+    for (let i = 1; i <= 16; i++) await touch('touchMove', [{ x: at.x, y: at.y - i * 10 }]);
+    await touch('touchEnd', []);
+    await expect.poll(() => page.evaluate((y) => scrollY - y, before)).toBeGreaterThan(100);
+    expect(await chosen(), 'a swipe chooses nothing').toBeNull();
+    // Wait until the fling has settled, so that the tap lands on the card it was aimed at.
+    await page.waitForFunction(() => { const y = scrollY; return new Promise((ok) => { setTimeout(() => ok(scrollY === y), 150); }); });
+    const to = await card();
+    await page.touchscreen.tap(to.x, to.y);
+    await expect.poll(chosen).toBe(to.id);
+  });
 });

@@ -41,7 +41,7 @@ graph_src = "gen/graph/feature-evidence-verification.en.json"
 id = "evidence-verification"
 kind = "feature"
 lang = "en"
-limits = "Watching the health of real channels is still only proposed."
+limits = "Watching the health of real [channels](/grand-finale/en/glossary/#channel) is still only proposed."
 og_alt = "Evidence verification – A Grand Finale card illustrating the made-up people the page is for: Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account…"
 og_image = "social/en/feature-evidence-verification.png"
 path = "en/features/evidence-verification/"
@@ -62,14 +62,14 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -178,28 +178,28 @@ path = "en/features/#decide-when-to-act"
 title = "Decide when to act"
 
 [[extra.use_cases]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.use_cases]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
 [[extra.use_cases]]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
 [[extra.use_cases]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
@@ -261,4 +261,4 @@ step = "en/simulate/regular-check-in/?step=3#s3"
 title = "A regular check-in: you answer and nothing happens"
 watch = "A valid answer to the challenge is accepted and closes the cycle."
 +++
-Every reply is signed and points at one specific challenge, so nobody can copy it into another cycle or someone else's plan. By email or SMS you answer with a code derived from the challenge. A reply's time is the moment the plan received it; a date the sender writes is never used.
+Every reply is signed and points at one specific [challenge](/grand-finale/en/glossary/#challenge), so nobody can copy it into another [cycle](/grand-finale/en/glossary/#cycle) or someone else's [plan](/grand-finale/en/glossary/#plan). By email or SMS you answer with a code derived from the challenge. A reply's time is the moment the plan received it; a date the sender writes is never used.

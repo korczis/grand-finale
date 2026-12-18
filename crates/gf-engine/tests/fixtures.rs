@@ -42,6 +42,11 @@ const TRACES: &[(&str, &str, &str)] = &[
         "sha256:ac49ba14fae9fd703cbbfccd6257b9ae273403bb762fa421fb15045998af46bf",
     ),
     (
+        "early-stand-down",
+        "awaiting",
+        "sha256:a2c4aeb6a7d6d75b7b663e14c9380ab9c11a13f0165c024a84e61602370bd077",
+    ),
+    (
         "family-archive-handover",
         "effected",
         "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9",
@@ -60,6 +65,11 @@ const TRACES: &[(&str, &str, &str)] = &[
         "friend-confirms-contact",
         "awaiting",
         "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8",
+    ),
+    (
+        "friends-disagree",
+        "awaiting",
+        "sha256:0fb24368dc89188082d2e1482988d8362a38e3181f64aaa4ee338fa915fcd50a",
     ),
     (
         "late-confirmation",

@@ -12,7 +12,7 @@ consequences = ["Jsi jediný, kdo plán píše a mění; každou novou verzi mus
 example = "Petra nastaví výzvu každých 14 dní a sedm dní na odpověď. Když je na horách a zmešká jednu výzvu, plán se zeptá jejích dvou přátel. Petra se vrátí, výzvu potvrdí pozdě a cyklus se uzavře bez jakéhokoli účinku."
 graph_alt = "Co tomu předchází a co následuje: Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 graph_src = "gen/graph/guide-people-principal.cs.json"
-graphs = ["gen/graph/journalist.cs.json"]
+graphs = ["gen/graph/run-timely-confirmation.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-late-confirmation.cs.json"]
 id = "principal"
 kind = "entry"
 kind_path = "lide/"
@@ -32,7 +32,7 @@ trace = []
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-timely-confirmation.cs.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -44,18 +44,18 @@ title = "Ozveš se včas"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Čas na odpověď"
+node_name = "Přijato"
 offset = "+15d"
 then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
@@ -91,7 +91,7 @@ state_label = "Čeká"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
@@ -100,7 +100,7 @@ title = "Běžné potvrzení: odpovíš a nic se neděje"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-automated-activity.cs.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -112,10 +112,10 @@ title = "Běží jen automat"
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -123,7 +123,7 @@ label = "Shoda přátel nesplněna"
 n = 13
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+10d"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -149,7 +149,7 @@ state_label = "Pozastaveno"
 title = "Aktivita není potvrzení"
 
 [extra.cases.use_case]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
@@ -158,7 +158,7 @@ title = "Aktivita není potvrzení"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Zastaveno tebou"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-late-confirmation.cs.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -170,18 +170,18 @@ title = "Odpovíš pozdě"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Pozdní platná odpověď: odvolání"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
@@ -212,7 +212,7 @@ state_label = "Čeká"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.cases.use_case]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -411,18 +411,18 @@ key = "audiences"
 title = "Pro koho"
 
 [[extra.related.items]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.related.items]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.related]]
 key = "features"

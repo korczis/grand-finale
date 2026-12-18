@@ -13,7 +13,7 @@ example = "“Petra, three of your four friends signed that they could not reach
 faq = []
 graph_alt = "What comes before and after: Quorum reached: enough people could not reach you, nothing more"
 graph_src = "gen/graph/guide-feedback-quorum-reached.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-no-agreement.en.json"]
 id = "quorum-reached"
 kind = "entry"
 kind_path = "en/feedback/"
@@ -31,32 +31,32 @@ title_tag = "Quorum reached: enough people could not reach you, nothing more"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-no-agreement.en.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.en.json"
 start = 11
-title = "The servers do not agree"
+title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Waits for the servers to agree and for the hold; nothing has left"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Check"
 offset = "+12d"
-then = "Paused: waiting for a person and a new authorized revision"
+then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.cases.decided.rule]
@@ -80,7 +80,7 @@ state_label = "Paused"
 title = "Missing node agreement leads to a pause"
 
 [extra.cases.use_case]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
@@ -202,14 +202,14 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.related.items]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
@@ -239,7 +239,7 @@ label = "A node-agreement round opens"
 
 [[extra.trace]]
 id = "quorum.conflict"
-label = "Conflict among friends"
+label = "The attestations conflict; the quorum cannot be decided"
 
 [[extra.trace]]
 id = "quorum.met"

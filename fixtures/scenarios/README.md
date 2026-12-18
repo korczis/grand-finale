@@ -19,10 +19,12 @@ Simulator scenarios (grand-finale.scenario/v1): each one plays a situation and s
 | [cautious-policy.scenario.json](cautious-policy.scenario.json) | Same silence, cautious policy |
 | [channel-outage.scenario.json](channel-outage.scenario.json) | Channel outage: unknown, not silence |
 | [conflicting-attestations.scenario.json](conflicting-attestations.scenario.json) | Conflicting attestations |
+| [early-stand-down.scenario.json](early-stand-down.scenario.json) | A stand-down sent early and again during the hold |
 | [family-archive-handover.scenario.json](family-archive-handover.scenario.json) | A family archive reaches the brother after verified silence |
 | [forged-and-replayed.scenario.json](forged-and-replayed.scenario.json) | Forged and replayed responses |
 | [forged-attestations.scenario.json](forged-attestations.scenario.json) | Forged attestations |
 | [friend-confirms-contact.scenario.json](friend-confirms-contact.scenario.json) | A friend confirms contact |
+| [friends-disagree.scenario.json](friends-disagree.scenario.json) | Friends disagree |
 | [late-confirmation.scenario.json](late-confirmation.scenario.json) | A late confirmation stands the cycle down |
 | [maintainer-handover.scenario.json](maintainer-handover.scenario.json) | A handover runbook reaches the named successor after verified silence |
 | [malformed-and-duplicates.scenario.json](malformed-and-duplicates.scenario.json) | Malformed input and duplicates |

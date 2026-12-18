@@ -12,7 +12,7 @@ consequences = ["V tomto vydání nikdo nic nedostane: zápis v simulaci je jedi
 example = "Simulace ukáže, co by si přečetla Eva: „Ahoj Evo, Petra pro tebe připravila archiv rodinných fotek a určila, že ti ho předáme, když se neozve na své výzvy a její přátelé ji nezastihnou. To nastalo. Neznamená to, že víme, co se s ní děje.“ Pod zprávou stojí: nic se neodeslalo."
 graph_alt = "Co tomu předchází a co následuje: Simulovaný účinek: co by se stalo, ale nestalo"
 graph_src = "gen/graph/guide-feedback-effect-simulated.cs.json"
-graphs = ["gen/graph/family-legacy.cs.json"]
+graphs = ["gen/graph/run-family-archive-handover.cs.json"]
 id = "effect-simulated"
 kind = "entry"
 kind_path = "zpetna-vazba/"
@@ -30,7 +30,7 @@ title_tag = "Simulovaný účinek: co by se stalo, ale nestalo · Grand Finale"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/family-legacy.cs.json"
+graph = "gen/graph/run-family-archive-handover.cs.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.cs.json"
@@ -41,18 +41,18 @@ title = "Archiv převezme určený příjemce"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
-gate_label = "Simulovaný účinek proběhl"
+gate_label = "Předání proběhlo (jen v simulaci)"
 intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
 kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+11d1h"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
@@ -83,7 +83,7 @@ state_label = "Předáno"
 title = "Předání digitálního archivu určenému příjemci"
 
 [extra.cases.use_case]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -167,14 +167,14 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.related.items]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"

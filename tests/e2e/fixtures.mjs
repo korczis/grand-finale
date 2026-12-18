@@ -78,6 +78,8 @@ export const test = base.extend({
         page[name] = async (...args) => { await flush(true); return original(...args); };
       }
     }
+    // A click or a key that navigates drops the counts too: a test keeps them before it.
+    page.keepCoverage = () => (cover ? flush(true) : undefined);
     page.consoleErrors = errors;
     await use(page);
     if (cover) {

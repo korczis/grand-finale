@@ -9,20 +9,23 @@ weight = 2
 actors = ["Autor plánu (vymyšlený)", "Přítelkyně Ana"]
 alt = "en/use-cases/friend-confirmation/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/friend-confirms-contact.scenario.json --json"
+editor = "simulace/"
 id = "friend-confirmation"
-inputs = ["Hlášení zdraví kanálů", "Podepsané potvrzení „zastihla jsem ho“ vázané na plán, cyklus a výzvu přátelům"]
+inputs = ["Hlášení [zdraví kanálů](/grand-finale/slovnik/#channel-health)", "Podepsané [potvrzení](/grand-finale/slovnik/#confirmation) „zastihla jsem ho“ vázané na [plán](/grand-finale/slovnik/#plan), [cyklus](/grand-finale/slovnik/#cycle) a [výzvu](/grand-finale/slovnik/#challenge) [přátelům](/grand-finale/slovnik/#friend)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Potvrzení přítelem uzavře cyklus – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora…"
 og_image = "social/cs/use-case-friend-confirmation.png"
-outcome = "Cyklus se uzavře jako potvrzený; žádný účinek, další výzva podle plánu."
+outcome = "[Cyklus se uzavře](/grand-finale/slovnik/#complete) jako potvrzený; žádný [účinek](/grand-finale/slovnik/#action), další výzva podle plánu."
 path = "scenare/potvrzeni-pritelem/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/potvrzeni-pritelem/"
 situation = "Okno vyprší bez odpovědi, kanály byly zdravé. Ana během okna přátel podepíše, že autora plánu zastihla."
-table = [["Běžný průběh", "Okno vyprší bez odpovědi, kanály byly zdravé. Ana během okna přátel podepíše, že autora plánu zastihla.", "Cyklus se uzavře jako potvrzený; žádný účinek, další výzva podle plánu."], ["Výjimka", "Potvrzení pro jinou revizi plánu", "Odmítnuto"], ["Výjimka", "Potvrzení po konci okna přátel", "Nepočítá se"], ["Výjimka", "Stejný přítel potvrdí obojí", "Zdržení a označení, pauza"]]
+table = [["Běžný průběh", "Okno vyprší bez odpovědi, kanály byly zdravé. Ana během okna přátel podepíše, že autora plánu zastihla.", "Cyklus se uzavře jako potvrzený; žádný účinek, další výzva podle plánu.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Potvrzení pro jinou revizi plánu", "Odmítnuto", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrzení po konci okna přátel", "Nepočítá se", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Stejný přítel podepíše „nezastihla“ a pak „zastihla“", "Zdržení a označení, pauza", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Stejný přítel podepíše „zastihla“ a pak „nezastihla“", "Cyklus je potvrzený hned, druhý podpis nic nezmění", ["Cyklus se v klidu uzavře"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Potvrzení přítelem uzavře cyklus"
 title_tag = "Potvrzení přítelem uzavře cyklus · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
@@ -31,7 +34,7 @@ path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
@@ -236,6 +239,11 @@ id = "attestation-received"
 path = "udalosti/svedectvi-pritele/"
 title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "friends:friends.2", "friends.2:confirmed"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "friends.2", "confirmed"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"
@@ -250,10 +258,91 @@ path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana jí ale zavolá a zastihne ji. Stačí její jediný podpis a nic dalšího se nestane."
+name = "Ana"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Odmítnuto"
+when = "Potvrzení pro jinou revizi plánu"
+
+[[extra.sheet.else]]
+then = "Nepočítá se"
+when = "Potvrzení po konci okna přátel"
+
+[[extra.sheet.else]]
+then = "Zdržení a označení, pauza"
+when = "Stejný přítel podepíše „nezastihla“ a pak „zastihla“"
+
+[[extra.sheet.else]]
+then = "Cyklus je potvrzený hned, druhý podpis nic nezmění"
+when = "Stejný přítel podepíše „zastihla“ a pak „nezastihla“"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: zastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Ana, vymyšlená postava, je Janina kamarádka. Jednoho dne jí přijde žádost, aby potvrdila, jestli Janu zastihla. Nechce hádat a nechce nic pokazit. Potřebuje vědět, co přesně podepisuje, co tím říká o Janě a co se stane potom. Janě zase záleží na tom, aby obyčejné zpoždění nespustilo víc, než je nutné."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Jana si vybrala tři přátele a každý má vlastní klíč. Plán se jich smí zeptat až po 7 dnech ověřeného ticha a na odpověď jim dává 3 dny. Jediný podpis „zastihla jsem ji“ cyklus zavře. K pokračování by naopak musely přijít dva podpisy, že ji nezastihli. Ana tak sama nic nespustí, ale sama může všechno zastavit."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Okno na odpověď skončilo a plán oslovil všechny tři přátele. Ana Janě zavolala a druhý den podepsala, že ji zastihla. Plán její podpis ověřil: patřil registrované přítelkyni, tomuto plánu a této žádosti. Cyklus se proto zavřel jako potvrzený. Serverů se plán už neptal, ochranná lhůta se nespustila a nikdo nic nedostal."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Podpis říká jen to, že Ana Janu zastihla. Neříká, jak se Janě daří, a plán to z něj nevyvozuje. Platí pro jediný cyklus a jedinou žádost. A jestli Ana mluví pravdu, to za ni žádný program neověří."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+scenario = "friend-confirms-contact"
+
 [extra.sim]
 cycles = 1
 data = "sim/friend-confirms-contact.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -290,7 +379,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -322,7 +411,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -342,7 +431,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "Ty (platnou odpovědí na výzvu cyklu)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -362,7 +451,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -382,7 +471,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
@@ -398,7 +487,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
 engine_rule = "attestation.contact"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: zastihl/a"
@@ -414,7 +503,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "1 friend contact attestation(s) close the cycle"
 engine_rule = "attestation.contact_confirmed"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Přítel potvrdil kontakt, cyklus uzavřen"
@@ -444,4 +533,10 @@ node_kind = "complete"
 offset = "+8d"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.story]
+name = "Ana"
+paragraph = "Jana nestihla odpovědět do 7 dní a cesty k ní přitom fungovaly. Plán proto požádal o potvrzení Anu, Bena a Cyrila. Ana se s Janou spojila a druhý den podepsala, že ji zastihla. Důvod si nechala pro sebe, plán drží jen jeho otisk. Cyklus se hned zavřel. Ben a Cyril už odpovídat nemuseli, nikdo nic nedostal a další výzva přijde podle plánu."
+perex = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana jí ale zavolá a zastihne ji. Stačí její jediný podpis a nic dalšího se nestane."
+sentence = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 +++

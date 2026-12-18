@@ -10,21 +10,24 @@ actors = ["Ty (vymyšlený autor plánu)"]
 alt = "en/use-cases/regular-check-in/"
 alt_lang = "en"
 audiences = []
+cli = "grand-finale simulate fixtures/scenarios/timely-confirmation.scenario.json --json"
 connectors_release = []
+editor = "simulace/"
 id = "regular-check-in"
-inputs = ["Výzva každých 14 dní, okno 7 dní", "Odpověď vázaná na plán, cyklus a výzvu"]
+inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, [okno](/grand-finale/slovnik/#window) 7 dní", "Odpověď vázaná na [plán](/grand-finale/slovnik/#plan), [cyklus](/grand-finale/slovnik/#cycle) a výzvu"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Běžné potvrzení: odpovíš a nic se neděje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a…"
 og_image = "social/cs/use-case-regular-check-in.png"
-outcome = "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
+outcome = "Okno skončí [potvrzením](/grand-finale/slovnik/#confirmation), [cyklus se uzavře](/grand-finale/slovnik/#complete), [přátelé](/grand-finale/slovnik/#friend) se nic nedozví a nic se neodešle."
 path = "scenare/bezne-potvrzeni/"
 recipients = "Nikdo nic nedostane; přátelé ani příjemci se o cyklu nedozví."
 sim_path = "simulace/bezne-potvrzeni/"
 situation = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
-table = [["Běžný průběh", "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy.", "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."], ["Výjimka", "Odpověď na starou výzvu", "Odmítnuta, okno běží dál"], ["Výjimka", "Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál"]]
+table = [["Běžný průběh", "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy.", "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Odpověď na starou výzvu", "Nepočítá se, okno běží dál", ["Cyklus běží dál"]], ["Výjimka", "Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál", ["Cyklus běží dál"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Běžné potvrzení: odpovíš a nic se neděje"
 title_tag = "Běžné potvrzení: odpovíš a nic se neděje · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -336,6 +339,11 @@ id = "response-received"
 path = "udalosti/odpoved-prijata/"
 title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
 
+[extra.player]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "challenge.2:window.2", "window.2:confirmed.2"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "window.2", "confirmed.2"]
+offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
+
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
 id = "deliberate-confirmation"
@@ -350,10 +358,98 @@ path = "pravidla/vazba-dukazu/"
 status = "implemented"
 title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Takhle vypadá skoro každý cyklus. Kláře přijde výzva, ona na ni během pár dní odpoví a tím to končí. Přátelé o ničem nevědí a nic se neodesílá."
+name = "Klára"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Nepočítá se, okno běží dál"
+when = "Odpověď na starou výzvu"
+
+[[extra.sheet.else]]
+then = "Nepotvrzuje, okno běží dál"
+when = "Jen aktivita (commit bez podpisu výzvy)"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Vědomé potvrzení přijato"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno skončilo potvrzením"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Vědomé potvrzení přijato"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno skončilo potvrzením"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Klára, vymyšlená postava, chce mít plán pro případ, že se dlouho neozve. Nechce ale, aby ji stál víc než pár vteřin. A nechce, aby přátelé dostávali zprávy pokaždé, když má plno práce."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Výzva přijde každých 14 dní třemi cestami a Klára má 7 dní na odpověď. Stačí jedna platná odpověď kteroukoli cestou: podpis jejím klíčem, nebo kód, který ve výzvě přišel. Každá výzva je nová, takže stará odpověď na ni nepasuje."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Na první výzvu odpověděla Klára po 2 dnech podepsaným commitem. Plán podpis ověřil a cyklus zavřel jako potvrzený. Druhá výzva odešla přesně podle plánu. Klára na ni odepsala kódem z SMS, tentokrát za 1 den. I tento cyklus se zavřel. Další začne zase ve svém termínu."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Odpověď říká jen to, že Klára na tuto výzvu vědomě reagovala. O zbytku dnů do další výzvy plán nic neví. A protože jde o simulaci, žádný e-mail ani SMS zatím nikomu nepřijde."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+scenario = "timely-confirmation"
+
 [extra.sim]
 cycles = 2
 data = "sim/timely-confirmation.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-timely-confirmation.cs.json"
 now = "2027-01-24T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -390,7 +486,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -422,7 +518,7 @@ at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
@@ -442,7 +538,7 @@ at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno skončilo potvrzením"
@@ -478,7 +574,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -510,7 +606,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
@@ -530,7 +626,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno skončilo potvrzením"
@@ -560,4 +656,10 @@ node_kind = "complete"
 offset = "+15d"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.story]
+name = "Klára"
+paragraph = "Plán poslal Kláře výzvu e-mailem, SMS a do Git repozitáře. Po 2 dnech na ni odpověděla podepsaným commitem. Plán ověřil, že odpověď patří k této výzvě, a cyklus zavřel. Za 14 dní od první výzvy odešla další a Klára na ni za 1 den odpověděla kódem z SMS. Přátel se plán neptal, servery zůstaly v klidu a nikdo nic nedostal."
+perex = "Takhle vypadá skoro každý cyklus. Kláře přijde výzva, ona na ni během pár dní odpoví a tím to končí. Přátelé o ničem nevědí a nic se neodesílá."
+sentence = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 +++

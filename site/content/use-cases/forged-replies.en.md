@@ -9,20 +9,23 @@ weight = 8
 actors = ["Principal", "Attacker (synthetic)"]
 alt = "scenare/podvrzene-odpovedi/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/forged-and-replayed.scenario.json --json"
+editor = "en/simulate/"
 id = "forged-replies"
-inputs = ["A replayed cycle-0 reply", "A signature by a foreign key", "A wrong code", "A wrong nonce, cycle and revision"]
+inputs = ["A replayed cycle-0 reply", "A signature by a foreign key", "A wrong code", "A wrong nonce, [cycle](/grand-finale/en/glossary/#cycle) and [revision](/grand-finale/en/glossary/#plan-revision)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Forged and replayed replies – A Grand Finale card illustrating the made-up people the page is for: An attacker replays an old reply, signs with a foreign key, guesses a code and answers another…"
 og_image = "social/en/use-case-forged-replies.png"
-outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses."
+outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a [friends' quorum](/grand-finale/en/glossary/#quorum) and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/forged-replies/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/forged-replies/"
 situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
-table = [["Normal course", "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive.", "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses."], ["Exception", "The same reply delivered twice", "Counted once"]]
+table = [["Normal course", "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive.", "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The same reply delivered twice", "Counted once", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
 title_tag = "Forged and replayed replies · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -37,21 +40,21 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
@@ -309,6 +312,11 @@ id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
 
+[extra.player]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "step-9:window.2", "step-10:window.2", "step-11:window.2", "step-12:window.2", "step-13:window.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "step-9", "step-10", "step-11", "step-12", "step-13", "window.2", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
 id = "evidence-binding"
@@ -323,10 +331,134 @@ path = "en/rules/deliberate-confirmation/"
 status = "implemented"
 title = "A deliberate confirmation closes the cycle"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Petra answered properly a while ago. But in the next cycle only forgeries arrive: an old answer, a stranger's signature, a guessed code. The plan sorts them out one by one and writes down why."
+name = "Petra"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Counted once"
+when = "The same reply delivered twice"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Deliberate confirmation accepted"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The window ends confirmed"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Duplicate entry counted once"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+15d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+16d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+17d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+18d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+19d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is not met"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The plan pauses"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["""Petra, a made-up character, knows that someone could pretend to be her. A false "I am fine" would silence the whole plan just when she needs it. So she wants to know how the plan tells her answer from a stranger's."""]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Every challenge is different. A valid answer must belong to this one, to this cycle and to this version of the plan. And it must carry a signature with Petra's key, or the right code from the challenge. The sender's name and the tone of the message play no part. A copy of an old answer counts only once, and only where it belongs."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The forgeries came within 5 days. The plan saw the repeated answer as a second delivery. It rejected the other five: a stranger's key, a wrong code, another challenge, another cycle, another version of the plan. For the stranger's key and the other version it wrote down that the signature does not fit. So the window ended with no valid answer. The friends had 3 days and nobody signed. With no agreement among the friends, the plan stopped."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan judges a signature and a code, not a person. It does not know who sent the forgeries and it pursues nobody. Anyone who got hold of Petra's key, or could read the code in her e-mail or SMS, could answer in her place. So she has to look after the key and the mailbox and, if in doubt, issue a new version of the plan."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:3e4538d52f467874e74d292760612a4a47ba3cb3476f4ca33a8a08838daceeaf"
+scenario = "forged-and-replayed"
+
 [extra.sim]
 cycles = 2
 data = "sim/forged-and-replayed.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-forged-and-replayed.en.json"
 now = "2027-01-30T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -373,7 +505,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -389,7 +521,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -405,7 +537,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
@@ -425,7 +557,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "outcome"
 kind_label = "outcome"
 label = "The window ends confirmed"
@@ -461,7 +593,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -477,7 +609,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -493,7 +625,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 0
 detail = "identical to an earlier entry (response): counted once"
 engine_rule = "evidence.duplicate"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "ignored"
 kind_label = "ignored"
 label = "Duplicate entry counted once"
@@ -513,7 +645,7 @@ at = "2027-01-19T10:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: signature_mismatch"
 engine_rule = "evidence.rejected.signature_mismatch"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -533,7 +665,7 @@ at = "2027-01-20T09:00:00Z"
 cycle = 1
 detail = "response on ch.sms rejected: bad_code"
 engine_rule = "evidence.rejected.bad_code"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -553,7 +685,7 @@ at = "2027-01-21T09:00:00Z"
 cycle = 1
 detail = "response on ch.email rejected: wrong_nonce"
 engine_rule = "evidence.rejected.wrong_nonce"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -573,7 +705,7 @@ at = "2027-01-22T09:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: wrong_cycle"
 engine_rule = "evidence.rejected.wrong_cycle"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -593,7 +725,7 @@ at = "2027-01-23T09:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: signature_mismatch"
 engine_rule = "evidence.rejected.signature_mismatch"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (with a code, a signature or a stand-down until the window ends)"
 kind = "rejected"
 kind_label = "rejected"
 label = "Evidence rejected"
@@ -613,7 +745,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -633,7 +765,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -653,7 +785,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -673,7 +805,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "registered friends asked to attest until 2027-01-28T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -689,7 +821,7 @@ at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' window ends"
@@ -705,7 +837,7 @@ at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -725,7 +857,7 @@ at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
 engine_rule = "quorum.unmet"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
@@ -745,7 +877,7 @@ at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
 engine_rule = "pause.declared"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "status"
 kind_label = "status"
 label = "The plan pauses"
@@ -755,4 +887,10 @@ node_kind = "pause"
 offset = "+24d"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.story]
+name = "Petra"
+paragraph = "Petra confirmed the first challenge with a signature after only 1 day. The next cycle began after 14 days, and this time somebody else wrote. They repeated her old answer, signed with a stranger's key, guessed a code and aimed at another challenge, another cycle and another version of the plan. None of it passed. The window ended as silence, the friends signed nothing within 3 days and the plan stopped. Nobody received anything."
+perex = "Petra answered properly a while ago. But in the next cycle only forgeries arrive: an old answer, a stranger's signature, a guessed code. The plan sorts them out one by one and writes down why."
+sentence = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 +++

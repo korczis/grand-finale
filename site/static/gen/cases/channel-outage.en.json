@@ -4,11 +4,11 @@
     "at": "2027-01-11T09:00:00Z",
     "cycle": 0,
     "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
-    "edge": "challenge:issued",
+    "edge": "challenge:window",
     "engine_rule": "window.unknown_observation",
-    "gate": "shut",
-    "gate_label": "Nothing may leave",
-    "intervene": "Only the principal, with a new authorized plan revision",
+    "gate": "stopped",
+    "gate_label": "No, the cycle ended without it",
+    "intervene": "Only you, with a new authorized plan revision",
     "kind": "outcome",
     "kind_label": "outcome",
     "label": "Unknown: the observation is incomplete",
@@ -26,14 +26,14 @@
   },
   "end": "paused",
   "end_label": "The system stops and waits for a person",
-  "graph": "gen/graph/journalist.en.json",
+  "graph": "gen/graph/run-channel-outage.en.json",
   "id": "channel-outage",
   "moments": [
     {
       "at": "2027-01-04T09:00:00Z",
       "first": 1,
       "last": 2,
-      "name": "A check-in request",
+      "name": "Challenge issued (simulated)",
       "offset": "+0m",
       "refused": false,
       "waited": ""
@@ -42,35 +42,56 @@
       "at": "2027-01-11T09:00:00Z",
       "first": 3,
       "last": 4,
-      "name": "Pause",
+      "name": "Unknown: the observation is incomplete",
       "offset": "+7d",
       "refused": false,
       "waited": "7d"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "unknown"
-          },
-          {
-            "node": "review",
-            "outcome": "paused"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:unknown"
+    ],
+    "graph": "gen/graph/journalist.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "Pause"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "review"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "unknown"
+            },
+            {
+              "node": "review",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -83,15 +104,15 @@
       "edge": "",
       "engine_rule": "schedule.due",
       "gate": "shut",
-      "gate_label": "Nothing may leave",
-      "intervene": "The principal (by answering the challenge)",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
       "kind": "cycle",
       "kind_label": "cycle",
       "label": "A new cycle opens",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "The schedule",
+      "node_name": "A check-in request",
       "offset": "+0m",
       "then": "Challenge issued (simulated)",
       "waiting": "Unknown: the observation is incomplete (+7d)"
@@ -100,11 +121,11 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
-      "gate_label": "Nothing may leave",
-      "intervene": "The principal (with the code or a signature)",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
       "kind": "request",
       "kind_label": "request",
       "label": "Challenge issued (simulated)",
@@ -120,11 +141,11 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.unknown_observation",
-      "gate": "shut",
-      "gate_label": "Nothing may leave",
-      "intervene": "Only the principal, with a new authorized plan revision",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
       "kind": "outcome",
       "kind_label": "outcome",
       "label": "Unknown: the observation is incomplete",
@@ -144,11 +165,11 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "Uncertain observation: wait for the principal or a new authorized revision",
-      "edge": "window:unknown",
+      "edge": "window:review",
       "engine_rule": "pause.declared",
       "gate": "stopped",
-      "gate_label": "The cycle ended without a handover",
-      "intervene": "Only the principal, with a new authorized plan revision",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
       "kind": "status",
       "kind_label": "status",
       "label": "The plan pauses",

@@ -34,7 +34,7 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
@@ -61,11 +61,11 @@ n = 6
 offset = "+4d"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -149,7 +149,7 @@ text = "Kdykoli."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Aktivita `ignored`, otevření odkazu `rejected`; počet je vstupem politiky (opatrná politika pošle rozpor na lidskou kontrolu)."
+text = "Aktivita `ignored`, otevření odkazu `rejected`; počet je vstupem [politiky](/grand-finale/slovnik/#policy) (opatrná politika pošle rozpor na lidskou kontrolu)."
 
 [[extra.table]]
 key = "exceptions"
@@ -165,7 +165,7 @@ path = "fixtures/scenarios/automated-activity.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
 
 [[extra.use_cases]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"

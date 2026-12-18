@@ -9,24 +9,27 @@ weight = 12
 actors = ["Marek, jediný správce (vymyšlená postava)", "Strážci: Eva (spolusprávkyně), Filip (přispěvatel), Gita (přítelkyně)", "Tři nezávislé servery (simulované)", "Příjemce: jmenovaný nástupce"]
 alt = "en/use-cases/project-handover-to-successor/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.json --json"
 connectors_detection = []
+editor = "simulace/"
 id = "maintainer-handover"
-inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná potvrzení „nezastihl/a jsem ho“", "Souhlas dvou ze tří serverů, pak 72 hodin ochranné lhůty"]
+inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná [potvrzení](/grand-finale/slovnik/#confirmation) „nezastihl/a jsem ho“", "Souhlas dvou ze tří serverů, pak 72 hodin [ochranné lhůty](/grand-finale/slovnik/#hold)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze…"
 og_image = "social/cs/use-case-maintainer-handover.png"
-outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo."
+outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní [plán](/grand-finale/slovnik/#plan) a vlastní pravidlo."
 path = "scenare/predani-projektu-nastupci/"
 recipients = "Předávací postup dostane jen jmenovaný nástupce (v simulaci). Repozitář, registr balíčků ani nasazení se nemění: převod podle pravidel forge je samostatný krok, který dnes nic neprovede."
 sim_path = "simulace/predani-projektu-nastupci/"
 situation = "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval."
-table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo."], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá"], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá"], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká"]]
+table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo.", ["Dojde k předání (simulace)"]], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá", ["Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenovanému nástupci"
 title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -156,6 +159,11 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
@@ -191,10 +199,112 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Na Markově knihovně stojí desítky dalších projektů a jen on ji umí vydat. Když se odmlčí, má ji převzít člověk, kterého vybral sám. Plán mu předá postup, ale až po ověření a po 3 dnech na odvolání."
+name = "Marek"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Cyklus se uzavře, nic se nepředá"
+when = "Marek se ozve kdykoli před koncem ochranné lhůty"
+
+[[extra.sheet.else]]
+then = "Odmítnuto, nic se nezapočítá"
+when = "Někdo pošle podvrženou odpověď nebo potvrzení"
+
+[[extra.sheet.else]]
+then = "Kvórum nevzniklo, plán počká"
+when = "Potvrdí jen jeden strážce"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+13d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Marek, vymyšlená postava, sám spravuje knihovnu, kterou používají desítky projektů. Jen on má práva k repozitáři, registru balíčků i nasazení. Když se odmlčí, vydání se zastaví. A hrozí i něco horšího: o převzetí si řekne někdo, kdo se za nástupce jen vydává."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Marek předem určil jednoho nástupce a tři strážce: Evu, Filipa a Gitu. Plán čeká na 7 dní ověřeného ticha, na podpisy dvou strážců a na shodu dvou ze tří serverů. Ochranná lhůta trvá 72 hodin, protože předání projektu zasáhne mnoho lidí a zaslouží si víc času na rozmyšlenou."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Eva podepsala, že Marka nezastihla, a po 6 hodinách totéž podepsal Filip. Gita se neozvala a nebylo to potřeba. Když okno strážců skončilo, servery se do 1 hodiny shodly. Uplynulo 72 hodin bez odvolání a předávací postup dostal jen jmenovaný nástupce, právě jednou. Nikdo jiný nic nedostal."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Plán předá postup, ne práva. Převod repozitáře, práva v registru a klíče k nasazení jsou samostatné kroky a tato verze je neprovede. Řídí se pravidly služeb, kde projekt žije. Jak dobrý postup bude, záleží na tom, co do něj Marek napíše."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+scenario = "maintainer-handover"
+
 [extra.sim]
 cycles = 1
 data = "sim/maintainer-handover.json"
-graph = "gen/graph/maintainer-founder.cs.json"
+graph = "gen/graph/run-maintainer-handover.cs.json"
 now = "2027-01-17T21:00:00Z"
 plan = "maintainer-founder"
 plan_digest = "sha256:0312184e415cb3733066e68af0ba9f9319ee3b82ec87a577cc4175af381147fb"
@@ -250,7 +360,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -282,7 +392,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -302,7 +412,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "Ty (platnou odpovědí na výzvu cyklu)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -322,7 +432,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -342,7 +452,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
@@ -358,7 +468,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.eva attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
@@ -378,7 +488,7 @@ at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.filip attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
@@ -398,7 +508,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno přátel skončilo"
@@ -414,7 +524,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "Ty (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -434,7 +544,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "Ty (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Shoda přátel splněna"
@@ -454,7 +564,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Začíná kolo shody serverů"
@@ -470,7 +580,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
@@ -486,7 +596,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
 engine_rule = "coordination.ack"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "accepted"
 kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
@@ -502,7 +612,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-17T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Servery plánu se shodly, běží ochranná lhůta"
@@ -536,4 +646,10 @@ waiting = "Simulovaný účinek proběhl, plán skončil"
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
+
+[extra.story]
+name = "Marek"
+paragraph = "Marek 7 dní neodpověděl a cesty k němu fungovaly. Plán se zeptal Evy, Filipa a Gity. Eva a Filip podepsali, že ho nezastihli. Dva ze tří serverů se shodly a začala ochranná lhůta, tady delší: 72 hodin. Marek mohl po celou dobu všechno zastavit. Neozval se, a tak nástupce dostal předávací postup, který Marek napsal předem. Repozitář, registr balíčků i nasazení zůstaly beze změny a všechno proběhlo jen v simulaci."
+perex = "Na Markově knihovně stojí desítky dalších projektů a jen on ji umí vydat. Když se odmlčí, má ji převzít člověk, kterého vybral sám. Plán mu předá postup, ale až po ověření a po 3 dnech na odvolání."
+sentence = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
 +++

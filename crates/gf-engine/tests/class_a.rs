@@ -131,6 +131,33 @@ fn a_verified_sos_raises_a_notice_without_a_friend_quorum() {
     assert!(!n.reason.contains("accident"));
 }
 
+/// I0196: an SOS sent before its cycle opens must not make the engine drop the same one in time.
+#[test]
+fn an_early_sos_does_not_swallow_the_same_one_in_time() {
+    let p = with_sos();
+    let mut events = healthy_week();
+    events.push(json!({"cycle": 0, "after": "2d", "do": "sos"}));
+    let expect = json!({"state": "effected", "intents": only_a_notice()});
+    let r = scenario(&p, "5d", events, expect);
+    let mut log = r.log.clone();
+    let mut early = log
+        .iter()
+        .find(|e| matches!(e.evidence, Evidence::Sos { .. }))
+        .unwrap()
+        .clone();
+    // Received long before the plan's first cycle.
+    early.at = "2000-01-01T00:00:00Z".into();
+    log.insert(0, early);
+    for (i, e) in log.iter_mut().enumerate() {
+        e.seq = i as u64;
+    }
+    let now = gf_model::time::parse_instant(&r.trace.now).unwrap();
+    let t = gf_engine::eval::evaluate(&p, &log, now);
+    let heard = |t: &gf_engine::eval::Trace| t.events.iter().any(|e| e.rule == "sos.verified");
+    assert!(heard(&r.trace) && heard(&t));
+    assert!(t.events.iter().all(|e| e.rule != "evidence.duplicate"));
+}
+
 #[test]
 fn a_missed_check_in_raises_only_a_lost_contact_notice() {
     let r = scenario(

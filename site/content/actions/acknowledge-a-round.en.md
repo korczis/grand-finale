@@ -13,7 +13,7 @@ example = """After Petra's friends reach their quorum, a round opens for the act
 faq = []
 graph_alt = "What comes before and after: Acknowledge a round: a coordinator signs what it sees"
 graph_src = "gen/graph/guide-actions-acknowledge-round.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-no-agreement.en.json"]
 id = "acknowledge-round"
 kind = "entry"
 kind_path = "en/actions/"
@@ -31,32 +31,32 @@ title_tag = "Acknowledge a round: a coordinator signs what it sees"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-no-agreement.en.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.en.json"
-start = 14
-title = "The servers do not agree"
+start = 13
+title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Waits for the servers to agree and for the hold; nothing has left"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Check"
 offset = "+12d"
-then = "Paused: waiting for a person and a new authorized revision"
+then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.cases.decided.rule]
@@ -65,7 +65,7 @@ title = "Node agreement on the same state"
 
 [[extra.cases.hits]]
 label = "A node acknowledges the same state"
-n = 14
+n = 13
 offset = "+10d1h"
 
 [extra.cases.story]
@@ -75,7 +75,7 @@ state_label = "Paused"
 title = "Missing node agreement leads to a pause"
 
 [extra.cases.use_case]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
@@ -167,7 +167,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"

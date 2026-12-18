@@ -41,14 +41,14 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -106,7 +106,7 @@ path = "en/features/#choose-what-happens"
 title = "Choose what happens"
 
 [[extra.use_cases]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -117,7 +117,7 @@ coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
 coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
 id = "confidential-bundle"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 offset = "+10d12h"
 path = "en/use-cases/confidential-bundle-release/"
@@ -126,4 +126,4 @@ step = "en/simulate/confidential-bundle-release/?step=16#s16"
 title = "A confidential bundle and a stand-down in the hold"
 watch = "The author stands the plan down during the hold and nothing is handed over."
 +++
-A k-of-n quorum exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among friends or independent nodes, an operator without a publishing credential (ADR 0009).
+A k-of-n [quorum](/grand-finale/en/glossary/#quorum) exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among [friends](/grand-finale/en/glossary/#friend) or independent nodes, an operator without a publishing credential (ADR 0009).

@@ -39,14 +39,14 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -134,28 +134,28 @@ path = "en/features/#try-it-and-run-it"
 title = "Try it and run it"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.use_cases]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
@@ -195,11 +195,11 @@ coverage_label = "The run really uses it"
 coverage_text = "The step that opens is the work of this very part of the plan."
 id = "no-node-agreement"
 label = "The round fails"
-n = 18
+n = 17
 offset = "+12d"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
-step = "en/simulate/no-node-agreement/?step=18#s18"
+step = "en/simulate/no-node-agreement/?step=17#s17"
 title = "Missing node agreement leads to a pause"
 watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
 
@@ -217,4 +217,4 @@ step = "en/simulate/project-handover-to-successor/?step=15#s15"
 title = "Handing a project to a named successor"
 watch = "The plan's nodes agree; the hold runs"
 +++
-The simulator answers only what the runtime actually published (challenges, escalations, rounds), signs with the published test keys and orders entries by receive time. The evaluator is a pure function `evaluate(plan, log, now)`.
+The simulator answers only what the runtime actually published ([challenges](/grand-finale/en/glossary/#challenge), escalations, rounds), signs with the published [test keys](/grand-finale/en/glossary/#test-key) and orders entries by receive time. The evaluator is a pure function `evaluate(plan, log, now)`.

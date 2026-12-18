@@ -12,7 +12,7 @@ consequences = ["The release of a document needs both agreements separately: the
 example = "Ondřej, Lucie and Adam each run a coordinator, and the plan needs two matching acknowledgments out of three. In the first round Lucie's coordinator is unreachable and Adam's sees one entry fewer, so the round fails. By the second round Adam's coordinator has caught up, two acknowledgments match, and the hold begins."
 graph_alt = "What comes before and after: Coordinator (a plan server): checks that everyone sees the same"
 graph_src = "gen/graph/guide-people-coordinator.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-no-agreement.en.json"]
 id = "coordinator"
 kind = "entry"
 kind_path = "en/people/"
@@ -31,32 +31,32 @@ title_tag = "Coordinator (a plan server): checks that everyone sees the same"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-no-agreement.en.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.en.json"
-start = 15
-title = "The servers do not agree"
+start = 14
+title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Waits for the servers to agree and for the hold; nothing has left"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Check"
 offset = "+12d"
-then = "Paused: waiting for a person and a new authorized revision"
+then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.cases.decided.rule]
@@ -65,7 +65,7 @@ title = "Node agreement on the same state"
 
 [[extra.cases.hits]]
 label = "The round fails"
-n = 15
+n = 14
 offset = "+11d"
 
 [extra.cases.story]
@@ -75,7 +75,7 @@ state_label = "Paused"
 title = "Missing node agreement leads to a pause"
 
 [extra.cases.use_case]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
@@ -181,7 +181,7 @@ key = "audiences"
 title = "Who it is for"
 
 [[extra.related.items]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -192,7 +192,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"

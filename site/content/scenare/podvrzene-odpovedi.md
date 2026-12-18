@@ -9,20 +9,23 @@ weight = 8
 actors = ["Autor plánu", "Útočník (vymyšlený)"]
 alt = "en/use-cases/forged-replies/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/forged-and-replayed.scenario.json --json"
+editor = "simulace/"
 id = "forged-replies"
-inputs = ["Zopakovaná odpověď z cyklu 0", "Podpis cizím klíčem", "Chybný kód", "Chybná výzva, cyklus a revize"]
+inputs = ["Zopakovaná odpověď z [cyklu](/grand-finale/slovnik/#cycle) 0", "Podpis cizím klíčem", "Chybný kód", "Chybná [výzva](/grand-finale/slovnik/#challenge), cyklus a [revize](/grand-finale/slovnik/#plan-revision)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Podvržená a znovu použitá odpověď – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu…"
 og_image = "social/cs/use-case-forged-replies.png"
-outcome = "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví."
+outcome = "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez [shody přátel](/grand-finale/slovnik/#quorum) a [plán](/grand-finale/slovnik/#plan) se pozastaví."
 path = "scenare/podvrzene-odpovedi/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/podvrzene-odpovedi/"
 situation = "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy."
-table = [["Běžný průběh", "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy.", "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví."], ["Výjimka", "Duplicitní doručení stejné odpovědi", "Počítá se jednou"]]
+table = [["Běžný průběh", "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy.", "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Duplicitní doručení stejné odpovědi", "Počítá se jednou", ["Cyklus se v klidu uzavře"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Podvržená a znovu použitá odpověď"
 title_tag = "Podvržená a znovu použitá odpověď · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -37,21 +40,21 @@ path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -309,6 +312,11 @@ id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
+[extra.player]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "step-9:window.2", "step-10:window.2", "step-11:window.2", "step-12:window.2", "step-13:window.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "step-9", "step-10", "step-11", "step-12", "step-13", "window.2", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
 id = "evidence-binding"
@@ -323,10 +331,134 @@ path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
 title = "Vědomé potvrzení uzavře cyklus"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Petra nedávno odpověděla správně. V dalším cyklu už ale přicházejí jen podvrhy: stará odpověď, cizí podpis, uhodnutý kód. Plán je jeden po druhém vyřadí a u každého zapíše proč."
+name = "Petra"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Počítá se jednou"
+when = "Duplicitní doručení stejné odpovědi"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Vědomé potvrzení přijato"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno skončilo potvrzením"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Duplicitní záznam započten jednou"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+15d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+16d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+17d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+18d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+19d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel nesplněna"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Plán pozastaven"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Petra, vymyšlená postava, ví, že by se za ni mohl někdo vydávat. Falešná odpověď „jsem v pořádku“ by umlčela celý plán právě ve chvíli, kdy ho potřebuje. Proto chce vědět, podle čeho plán pozná její odpověď od cizí."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Každá výzva je jiná. Platná odpověď musí patřit právě k ní, k tomuto cyklu a k této verzi plánu. A musí nést podpis Petřiným klíčem, nebo správný kód z výzvy. Jméno odesílatele ani tón zprávy nehrají roli. Kopie staré odpovědi se počítá jen jednou, a to tam, kam patří."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Podvrhy chodily během 5 dnů. Zopakovanou odpověď plán poznal jako dvojí doručení. Dalších pět pokusů odmítl: cizí klíč, špatný kód, jiná výzva, jiný cyklus, jiná verze plánu. U cizího klíče i jiné verze zapsal, že podpis nesedí. Okno proto skončilo bez platné odpovědi. Přátelé dostali 3 dny a nepodepsal nikdo. Bez shody přátel se plán zastavil."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Plán posuzuje podpis a kód, ne člověka. Neví, kdo podvrhy poslal, a nikoho nestíhá. Kdo by získal Petřin klíč nebo četl kód v jejím e-mailu či SMS, uměl by odpovědět místo ní. O klíč i schránku se proto musí starat ona a při podezření vydat novou verzi plánu."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:3e4538d52f467874e74d292760612a4a47ba3cb3476f4ca33a8a08838daceeaf"
+scenario = "forged-and-replayed"
+
 [extra.sim]
 cycles = 2
 data = "sim/forged-and-replayed.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-forged-and-replayed.cs.json"
 now = "2027-01-30T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -373,7 +505,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -405,7 +537,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
@@ -425,7 +557,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno skončilo potvrzením"
@@ -461,7 +593,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -493,7 +625,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 0
 detail = "identical to an earlier entry (response): counted once"
 engine_rule = "evidence.duplicate"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "ignored"
 kind_label = "ignorováno"
 label = "Duplicitní záznam započten jednou"
@@ -513,7 +645,7 @@ at = "2027-01-19T10:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: signature_mismatch"
 engine_rule = "evidence.rejected.signature_mismatch"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -533,7 +665,7 @@ at = "2027-01-20T09:00:00Z"
 cycle = 1
 detail = "response on ch.sms rejected: bad_code"
 engine_rule = "evidence.rejected.bad_code"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -553,7 +685,7 @@ at = "2027-01-21T09:00:00Z"
 cycle = 1
 detail = "response on ch.email rejected: wrong_nonce"
 engine_rule = "evidence.rejected.wrong_nonce"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -573,7 +705,7 @@ at = "2027-01-22T09:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: wrong_cycle"
 engine_rule = "evidence.rejected.wrong_cycle"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -593,7 +725,7 @@ at = "2027-01-23T09:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: signature_mismatch"
 engine_rule = "evidence.rejected.signature_mismatch"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -613,7 +745,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -633,7 +765,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "Ty (platnou odpovědí na výzvu cyklu)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -653,7 +785,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -673,7 +805,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "registered friends asked to attest until 2027-01-28T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
@@ -755,4 +887,10 @@ node_kind = "pause"
 offset = "+24d"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.story]
+name = "Petra"
+paragraph = "První výzvu Petra potvrdila podpisem už po 1 dni. Další cyklus začal po 14 dnech a tentokrát se ozval někdo jiný. Zopakoval její starou odpověď, podepsal se cizím klíčem, hádal kód a mířil na jinou výzvu, jiný cyklus i jinou verzi plánu. Nic z toho neprošlo. Okno skončilo jako ticho, přátelé během 3 dnů nic nepodepsali a plán se zastavil. Nikdo nic nedostal."
+perex = "Petra nedávno odpověděla správně. V dalším cyklu už ale přicházejí jen podvrhy: stará odpověď, cizí podpis, uhodnutý kód. Plán je jeden po druhém vyřadí a u každého zapíše proč."
+sentence = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 +++

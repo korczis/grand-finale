@@ -76,57 +76,9 @@ state_label = "Pozastaveno"
 title = "Aktivita není potvrzení"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
-nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "step-9:window.2", "step-10:window.2", "step-11:window.2", "step-12:window.2", "step-13:window.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "step-9", "step-10", "step-11", "step-12", "step-13", "window.2", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "unmet"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
 
 [extra.prev]
 path = "simulace/pozdni-odpoved/"
@@ -151,7 +103,7 @@ title = "Vědomé potvrzení uzavře cyklus"
 [extra.sim]
 cycles = 2
 data = "sim/forged-and-replayed.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-forged-and-replayed.cs.json"
 now = "2027-01-30T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -198,7 +150,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -230,7 +182,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
@@ -250,7 +202,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno skončilo potvrzením"
@@ -286,7 +238,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -318,7 +270,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 0
 detail = "identical to an earlier entry (response): counted once"
 engine_rule = "evidence.duplicate"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "ignored"
 kind_label = "ignorováno"
 label = "Duplicitní záznam započten jednou"
@@ -338,7 +290,7 @@ at = "2027-01-19T10:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: signature_mismatch"
 engine_rule = "evidence.rejected.signature_mismatch"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -358,7 +310,7 @@ at = "2027-01-20T09:00:00Z"
 cycle = 1
 detail = "response on ch.sms rejected: bad_code"
 engine_rule = "evidence.rejected.bad_code"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -378,7 +330,7 @@ at = "2027-01-21T09:00:00Z"
 cycle = 1
 detail = "response on ch.email rejected: wrong_nonce"
 engine_rule = "evidence.rejected.wrong_nonce"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -398,7 +350,7 @@ at = "2027-01-22T09:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: wrong_cycle"
 engine_rule = "evidence.rejected.wrong_cycle"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -418,7 +370,7 @@ at = "2027-01-23T09:00:00Z"
 cycle = 1
 detail = "response on ch.git rejected: signature_mismatch"
 engine_rule = "evidence.rejected.signature_mismatch"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -438,7 +390,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -458,7 +410,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "Ty (platnou odpovědí na výzvu cyklu)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -478,7 +430,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -498,7 +450,7 @@ at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "registered friends asked to attest until 2027-01-28T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
@@ -586,14 +538,14 @@ outcome = "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí
 situation = "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy."
 
 [extra.story.audience]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [extra.use_case]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"

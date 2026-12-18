@@ -9,21 +9,24 @@ weight = 4
 actors = ["Principal (synthetic)", "Friends", "Nodes A, B, C", "Recipients: an editor and a lawyer (synthetic)"]
 alt = "scenare/predani-duverneho-balicku/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/cancel-during-hold.scenario.json --json"
 connectors_detection = []
+editor = "en/simulate/"
 id = "confidential-bundle"
-inputs = ["Verified silence and the friends' quorum", "Node agreement", "A signed stand-down during the hold"]
+inputs = ["[Verified silence](/grand-finale/en/glossary/#verified-silence) and the [friends' quorum](/grand-finale/en/glossary/#quorum)", "[Node agreement](/grand-finale/en/glossary/#node-agreement)", "A signed [stand-down](/grand-finale/en/glossary/#stand-down) during the [hold](/grand-finale/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "A confidential bundle and a stand-down in the hold – A Grand Finale card illustrating the made-up people the page is for: Who may decide the handover of a confidential bundle, and how a signed…"
 og_image = "social/en/use-case-confidential-bundle.png"
-outcome = "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."
+outcome = "The stand-down wins; the [cycle closes](/grand-finale/en/glossary/#complete) with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."
 path = "en/use-cases/confidential-bundle-release/"
 recipients = "The recipients receive nothing."
 sim_path = "en/simulate/confidential-bundle-release/"
 situation = "Every condition holds and a 24-hour hold is running. The principal signs a stand-down."
-table = [["Normal course", "Every condition holds and a 24-hour hold is running. The principal signs a stand-down.", "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."], ["Exception", "A stand-down signed with another key", "Rejected, the handover continues"], ["Exception", "A stand-down after the handover", "Recorded as late; history is not rewritten"]]
+table = [["Normal course", "Every condition holds and a 24-hour hold is running. The principal signs a stand-down.", "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated.", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down signed with another key", "Rejected, the handover continues", ["The handover happens (simulated)"]], ["Exception", "A stand-down after the handover", "Recorded as late; history is not rewritten", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
 title_tag = "A confidential bundle and a stand-down in the hold · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
@@ -32,7 +35,7 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -679,6 +682,11 @@ id = "stand-down-received"
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "step-16:release.3", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"
@@ -700,10 +708,113 @@ path = "en/rules/authorized-revision/"
 status = "implemented"
 title = "Only an authorized plan revision runs"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Petra was away for more than ten days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
+name = "Petra"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Rejected, the handover continues"
+when = "A stand-down signed with another key"
+
+[[extra.sheet.else]]
+then = "Recorded as late; history is not rewritten"
+when = "A stand-down after the handover"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "You stand down: nothing happens"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Petra, a made-up character, prepared a confidential bundle for an editor and a lawyer. She chose both herself. Then she ended up in hospital without a phone and answered nobody. The worst outcome would be the bundle leaving when she is already back and wants to decide about it herself."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The plan waits for 7 days of verified silence, for the signatures of two of three friends and for two of three nodes to agree. Even then it does not act at once. First comes a hold of 24 hours. If a stand-down signed with Petra's key arrives during it, the stand-down always wins. It does not matter how many conditions were already met."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Ana and Ben signed that they could not reach Petra. When the friends' window ended, two nodes confirmed the same state and the hold began. Then 11 hours passed and a stand-down arrived. The plan checked that Petra's key had signed it, wrote it down and closed the cycle. There was no handover. The next challenge comes at its usual time."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["A stand-down must arrive before the hold ends. After a handover it is only written down and takes nothing back. Handing over an encrypted bundle is only proposed so far, and the simulation works with a made-up document. The plan does not protect Petra's anonymity and does not replace legal advice."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+scenario = "cancel-during-hold"
+
 [extra.sim]
 cycles = 1
 data = "sim/cancel-during-hold.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -740,7 +851,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -756,7 +867,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -772,7 +883,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -792,7 +903,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -812,7 +923,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -832,7 +943,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -848,7 +959,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -868,7 +979,7 @@ at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.ben attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -888,7 +999,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' window ends"
@@ -904,7 +1015,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -924,7 +1035,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is met"
@@ -944,7 +1055,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
 kind_label = "request"
 label = "A node-agreement round opens"
@@ -960,7 +1071,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
@@ -969,14 +1080,14 @@ node = "release"
 node_kind = "action"
 offset = "+10d1h"
 then = "A node acknowledges the same state"
-waiting = "The principal stands down: nothing happens (+10d12h)"
+waiting = "You stand down: nothing happens (+10d12h)"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
 engine_rule = "coordination.ack"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
@@ -985,14 +1096,14 @@ node = "release"
 node_kind = "action"
 offset = "+10d1h"
 then = "The plan's nodes agree; the hold runs"
-waiting = "The principal stands down: nothing happens (+10d12h)"
+waiting = "You stand down: nothing happens (+10d12h)"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The plan's nodes agree; the hold runs"
@@ -1000,8 +1111,8 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
-then = "The principal stands down: nothing happens"
-waiting = "The principal stands down: nothing happens (+10d12h)"
+then = "You stand down: nothing happens"
+waiting = "You stand down: nothing happens (+10d12h)"
 
 [extra.steps.rule]
 path = "en/rules/node-agreement/"
@@ -1012,10 +1123,10 @@ at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
 engine_rule = "cancel.stand_down"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 node = "release"
 node_kind = "action"
@@ -1032,7 +1143,7 @@ at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "cycle 0 stood down by the principal"
 engine_rule = "cycle.stood_down"
-intervene = "The principal (by answering the challenge)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "outcome"
 kind_label = "outcome"
 label = "The cycle closes"
@@ -1042,4 +1153,10 @@ node_kind = "schedule"
 offset = "+10d12h"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+name = "Petra"
+paragraph = "Petra did not answer for 7 days and two friends signed that they could not reach her. The nodes agreed as well, and a hold of 24 hours began. After 11 hours Petra got to her key. She is well and wants to decide about the bundle herself. She signed a stand-down, the plan accepted it and closed the cycle. Neither the editor nor the lawyer received anything, and Petra did not have to explain herself to anyone."
+perex = "Petra was away for more than ten days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
+sentence = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 +++

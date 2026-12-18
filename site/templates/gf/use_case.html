@@ -1,49 +1,120 @@
-{#- A use case: situation, actors and inputs, the timeline derived from its simulation, the decision
-    table, consequences for recipients, the simulation and the rules. -#}
+{#- A scenario in switchable views (project.presentation-doctrine line 2, I0046): story, A4 sheet, flow,
+    timeline, decisions, audit, legal and developer are projections of one engine run, kept in the
+    URL as ?view=. One gfSim holds the step, so every view shows the same one. Without JavaScript
+    all views follow each other on the page. -#}
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
-<header class="mb-8">
-  <p class="mb-3">{% set sv = ex.sim.state %}{% set svl = ex.sim.state_label %}{% include "gf/parts/state.html" %}</p>
+{%- set total = ex.steps | length %}
+<div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }}, {{ ex.player.edges | json_encode() }})" @keydown.window="key($event)">
+<div x-data="gfViews({{ ex.views | json_encode() }})" data-scenario-views>
+<header class="mb-6">
+  <p class="mb-3 flex flex-wrap items-center gap-2">{% set sv = ex.sim.state %}{% set svl = ex.sim.state_label %}{% include "gf/parts/state.html" %}<span class="inline-flex items-center gap-2 rounded-base bg-neutral-secondary-medium px-3 py-1 text-sm font-medium text-heading" data-ribbon><span aria-hidden="true">◇</span>{{ trans(key="story_ribbon", lang=lang) }}</span></p>
   <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
-  <a href="{{ base }}{{ ex.sim_path }}" class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ trans(key="open_simulation", lang=lang) }}<span class="rounded-base bg-neutral-primary px-1.5 py-0.5 text-xs text-heading">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
+  <p class="mt-3 max-w-3xl text-lg text-body" data-perex>{{ ex.story.perex }}</p>
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button type="button" @click="playing ? pause() : show('flow', () => play())" x-cloak x-show="ready" class="inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-play><span aria-hidden="true" x-text="playing ? '❚❚' : '▶'">▶</span><span x-text="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'">{{ trans(key="story_play", lang=lang) }}</span></button>
+    <a href="{{ base }}{{ ex.sim_path }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft">{{ trans(key="open_simulation", lang=lang) }}</a>
+    <a href="{{ base }}{{ ex.editor }}?template={{ ex.sim.scenario }}#editor" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-open-editor>{{ trans(key="story_open_editor", lang=lang) }} →</a>
+  </div>
 </header>
 
-<div class="grid gap-6 md:grid-cols-2">
-  <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="sit"><h2 id="sit" class="font-semibold text-heading">{{ trans(key="situation", lang=lang) }}</h2><p class="mt-2 text-body">{{ ex.situation }}</p></section>
-  <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="out"><h2 id="out" class="font-semibold text-heading">{{ trans(key="outcome", lang=lang) }}</h2><p class="mt-2 text-body">{{ ex.outcome }}</p></section>
-  <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="act"><h2 id="act" class="font-semibold text-heading">{{ trans(key="actors", lang=lang) }}</h2><ul class="mt-2 list-disc ps-5 text-body">{% for a in ex.actors %}<li>{{ a }}</li>{% endfor %}</ul></section>
-  <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="inp"><h2 id="inp" class="font-semibold text-heading">{{ trans(key="inputs", lang=lang) }}</h2><ul class="mt-2 list-disc ps-5 text-body">{% for a in ex.inputs %}<li>{{ a }}</li>{% endfor %}</ul></section>
-</div>
+{% include "gf/parts/views.html" %}
+<p class="mt-3 text-sm text-body-subtle" data-source>{{ trans(key="views_source", lang=lang) }} <code class="break-all" title="{{ ex.sim.trace_digest }}">{{ ex.sim.trace_digest | truncate(length=19, end="…") }}</code></p>
+<p class="mt-2 text-sm text-fg-danger-strong" role="status" x-cloak x-show="error" data-view-error>{{ trans(key="sim_error", lang=lang) }}: <span x-text="error"></span></p>
 
-<section class="mt-10" aria-labelledby="tl">
-  <h2 id="tl" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="timeline", lang=lang) }}</h2>
-  <img src="{{ base }}{{ ex.sim.timeline }}" alt="{{ ex.timeline_alt }}" width="960" height="200" loading="lazy" class="w-full rounded-base border border-default">
-  <ol class="mt-4 space-y-1 text-base sm:text-sm">
+<section id="view-story" data-view="story" x-show="view === 'story'" :role="'tabpanel'" aria-labelledby="view-story-h" class="mt-6">
+  <h2 id="view-story-h" class="text-2xl font-bold text-heading">{{ trans(key="view_story", lang=lang) }}</h2>
+  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-body" data-paragraph>{{ ex.story.paragraph }}</p>
+  <p class="mt-4"><a href="#view-a4" @click.prevent="look('a4')" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-open-a4>{{ trans(key="story_open_a4", lang=lang) }} →</a></p>
+  <div class="mt-6 grid gap-6 md:grid-cols-2">
+    <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="sit"><h3 id="sit" class="font-semibold text-heading">{{ trans(key="situation", lang=lang) }}</h3><p class="mt-2 text-body">{{ ex.situation }}</p></section>
+    <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="out"><h3 id="out" class="font-semibold text-heading">{{ trans(key="outcome", lang=lang) }}</h3><p class="mt-2 text-body">{{ ex.outcome | markdown(inline=true) | safe }}</p></section>
+    <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="act"><h3 id="act" class="font-semibold text-heading">{{ trans(key="actors", lang=lang) }}</h3><ul class="mt-2 list-disc ps-5 text-body">{% for a in ex.actors %}<li>{{ a }}</li>{% endfor %}</ul></section>
+    <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="inp"><h3 id="inp" class="font-semibold text-heading">{{ trans(key="inputs", lang=lang) }}</h3><ul class="mt-2 list-disc ps-5 text-body">{% for a in ex.inputs %}<li>{{ a | markdown(inline=true) | safe }}</li>{% endfor %}</ul></section>
+  </div>
+  <h3 id="rc" class="mt-8 text-xl font-bold text-heading">{{ trans(key="recipients", lang=lang) }}</h3>
+  <p class="mt-3 max-w-3xl text-body">{{ ex.recipients }}</p>
+</section>
+
+{% include "gf/parts/view_a4.html" %}
+
+<section id="view-flow" data-view="flow" x-show="view === 'flow'" x-cloak :role="'tabpanel'" aria-labelledby="view-flow-h" class="mt-6">
+  <h2 id="view-flow-h" class="text-2xl font-bold text-heading">{{ trans(key="view_flow", lang=lang) }}</h2>
+  <div id="player">{% include "gf/parts/run_player.html" %}</div>
+</section>
+
+<section id="view-timeline" data-view="timeline" x-show="view === 'timeline'" x-cloak :role="'tabpanel'" aria-labelledby="view-timeline-h" class="mt-6">
+  <h2 id="view-timeline-h" class="text-2xl font-bold text-heading">{{ trans(key="view_timeline", lang=lang) }}</h2>
+  <img src="{{ base }}{{ ex.sim.timeline }}" alt="{{ ex.timeline_alt }}" width="960" height="200" loading="lazy" class="mt-4 w-full rounded-base border border-default">
+  <p class="mt-3 text-base text-body">{{ trans(key="view_timeline_lead", lang=lang) }}</p>
+  <ol class="mt-3 space-y-1 text-base sm:text-sm" data-timeline>
     {%- for s in ex.steps %}
-    <li><a href="{{ base }}{{ ex.sim_path }}?step={{ s.n }}#s{{ s.n }}" class="flex min-h-11 flex-wrap items-center gap-x-3 rounded-base px-2 hover:bg-neutral-secondary-soft"><span class="w-8 font-mono font-bold text-fg-brand">{{ s.n }}</span><span class="w-20 font-mono text-body">{{ s.offset }}</span><span class="text-heading">{{ s.label }}</span></a></li>
+    <li><a href="#s{{ s.n }}" @click.prevent="show('flow', () => go({{ s.n }}))" :aria-current="step === {{ s.n }} ? 'step' : false" class="flex min-h-11 flex-wrap items-center gap-x-3 rounded-base px-2 hover:bg-neutral-secondary-soft" :class="step === {{ s.n }} && 'bg-neutral-secondary-medium'" data-at="{{ s.at }}"><span class="w-8 font-mono font-bold text-fg-brand">{{ s.n }}</span><span class="w-20 font-mono text-body">{{ s.offset }}</span><span class="text-heading">{{ s.label }}</span></a></li>
     {%- endfor %}
   </ol>
 </section>
 
-<section class="mt-10" aria-labelledby="dt">
-  <h2 id="dt" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="decision_table", lang=lang) }}</h2>
-  <div class="overflow-x-auto rounded-base border border-default">
+<section id="view-decisions" data-view="decisions" x-show="view === 'decisions'" x-cloak :role="'tabpanel'" aria-labelledby="view-decisions-h" class="mt-6">
+  <h2 id="view-decisions-h" class="text-2xl font-bold text-heading">{{ trans(key="view_decisions", lang=lang) }}</h2>
+  <p class="mt-3 max-w-3xl text-base text-body">{{ trans(key="view_decisions_lead", lang=lang) }}</p>
+  <div class="mt-4 overflow-x-auto rounded-base border border-default">
     <table class="w-full text-left text-base sm:text-sm text-body">
-      <thead class="bg-neutral-secondary-soft text-xs uppercase text-heading"><tr><th scope="col" class="px-4 py-3"></th><th scope="col" class="px-4 py-3">{{ trans(key="condition", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="result", lang=lang) }}</th></tr></thead>
+      <thead class="bg-neutral-secondary-soft text-xs uppercase text-heading"><tr><th scope="col" class="px-4 py-3"></th><th scope="col" class="px-4 py-3">{{ trans(key="condition", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="result", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="view_decisions_end", lang=lang) }}</th></tr></thead>
       <tbody>
         {%- for row in ex.table %}
-        <tr class="border-t border-default bg-neutral-primary"><th scope="row" class="px-4 py-3 font-medium text-heading">{{ row[0] }}</th><td class="px-4 py-3">{{ row[1] }}</td><td class="px-4 py-3">{{ row[2] }}</td></tr>
+        <tr class="border-t border-default bg-neutral-primary" data-row><th scope="row" class="px-4 py-3 font-medium text-heading">{{ row[0] }}</th><td class="px-4 py-3">{{ row[1] }}</td><td class="px-4 py-3">{{ row[2] }}</td><td class="px-4 py-3" data-engine-end>{{ row[3] | join(sep=" / ") }}</td></tr>
         {%- endfor %}
       </tbody>
     </table>
   </div>
+  <h3 class="mt-8 text-xl font-bold text-heading">{{ trans(key="view_decided_h", lang=lang) }}</h3>
+  <ul class="mt-3 divide-y divide-default rounded-base border border-default bg-neutral-primary" data-decided>
+    {%- for s in ex.steps %}{% if s.rule is defined %}
+    <li class="flex flex-wrap items-center gap-x-3 px-4"><span class="w-20 font-mono text-sm text-body">{{ s.offset }}</span><span class="min-w-0 flex-1 text-base text-heading">{{ s.label }}</span><a href="{{ base }}{{ s.rule.path }}" class="inline-flex min-h-11 items-center text-sm text-fg-brand hover:underline">{{ s.rule.title }} →</a></li>
+    {%- endif %}{% endfor %}
+  </ul>
 </section>
 
-<section class="mt-10" aria-labelledby="rc">
-  <h2 id="rc" class="text-2xl font-bold text-heading">{{ trans(key="recipients", lang=lang) }}</h2>
-  <p class="mt-3 max-w-3xl text-body">{{ ex.recipients }}</p>
+<section id="view-audit" data-view="audit" x-show="view === 'audit'" x-cloak :role="'tabpanel'" aria-labelledby="view-audit-h" class="mt-6">
+  <h2 id="view-audit-h" class="text-2xl font-bold text-heading">{{ trans(key="view_audit", lang=lang) }}</h2>
+  <p class="mt-3 max-w-3xl text-base text-body">{{ trans(key="view_audit_lead", lang=lang) }}</p>
+  {%- if ex.record is defined %}<p class="mt-2 max-w-3xl text-base text-body" data-record-note>{{ trans(key="view_audit_order", lang=lang) }}</p>{% endif %}
+  <ol class="mt-4 space-y-2" aria-labelledby="view-audit-h">
+    {%- for s in ex.record | default(value=ex.steps) %}{% include "gf/parts/step.html" %}{% endfor %}
+  </ol>
+</section>
+
+<section id="view-legal" data-view="legal" x-show="view === 'legal'" x-cloak :role="'tabpanel'" aria-labelledby="view-legal-h" class="mt-6">
+  <h2 id="view-legal-h" class="text-2xl font-bold text-heading">{{ trans(key="view_legal", lang=lang) }}</h2>
+  <p class="mt-3 max-w-3xl text-base text-body">{{ trans(key="legal_lead", lang=lang) }}</p>
+  <div class="mt-4 grid gap-6 md:grid-cols-2">
+    <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="legal-shows"><h3 id="legal-shows" class="font-semibold text-heading">{{ trans(key="legal_shows_h", lang=lang) }}</h3>
+      <ul class="mt-2 list-disc space-y-1 ps-5 text-body" data-legal-shows>
+        {%- for s in ex.steps %}{% if s.kind == "accepted" %}<li><span class="font-mono text-sm">{{ s.offset }}</span> {{ s.label }}</li>{% endif %}{% endfor %}
+        {%- for i in ex.sim.released %}<li><span class="font-mono text-sm">{{ i.offset }}</span> {{ i.kind_label }}: {{ i.recipient_labels | join(sep=", ") }}</li>{% endfor %}
+        {%- if ex.sim.released | length == 0 %}<li>{{ trans(key="legal_nothing", lang=lang) }}</li>{% endif %}
+      </ul></section>
+    <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="legal-not"><h3 id="legal-not" class="font-semibold text-heading">{{ trans(key="legal_not_h", lang=lang) }}</h3>
+      <ul class="mt-2 list-disc space-y-1 ps-5 text-body" data-legal-not>
+        <li>{{ trans(key="legal_not_silence", lang=lang) }}</li>
+        <li>{{ trans(key="legal_not_attestation", lang=lang) }}</li>
+        <li>{{ trans(key="legal_not_transfer", lang=lang) }}</li>
+        <li>{{ trans(key="legal_not_native", lang=lang) }}</li>
+      </ul></section>
+  </div>
+  <p class="mt-4 max-w-3xl rounded-base border border-default bg-neutral-primary-soft p-4 text-base text-heading" data-legal-advice>{{ trans(key="legal_advice", lang=lang) }}</p>
+</section>
+
+<section id="view-developer" data-view="developer" x-show="view === 'developer'" x-cloak :role="'tabpanel'" aria-labelledby="view-developer-h" class="mt-6">
+  <h2 id="view-developer-h" class="text-2xl font-bold text-heading">{{ trans(key="view_developer", lang=lang) }}</h2>
+  <p class="mt-3 max-w-3xl text-base text-body">{{ trans(key="story_verify_lead", lang=lang) }}</p>
+  {% include "gf/parts/proof.html" %}
+  {% include "gf/parts/facts.html" %}
+  <ul class="mt-4 flex flex-wrap gap-2 text-sm" data-files>
+    <li><a href="{{ base }}{{ ex.sim.data }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-fg-brand hover:bg-neutral-secondary-soft" data-input>{{ trans(key="story_input", lang=lang) }}</a></li>
+    <li><a href="{{ base }}{{ ex.sim.graph }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-fg-brand hover:bg-neutral-secondary-soft">{{ trans(key="view_graph_json", lang=lang) }}</a></li>
+  </ul>
 </section>
 
 {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}
@@ -51,4 +122,6 @@
 {% if ex.connectors_detection is defined %}{% set ltitle = trans(key="c_connectors_detection", lang=lang) %}{% set litems = ex.connectors_detection %}{% set lid = "connectors-detection" %}{% include "gf/parts/links.html" %}{% endif %}
 {% if ex.connectors_release is defined %}{% set ltitle = trans(key="c_connectors_release", lang=lang) %}{% set litems = ex.connectors_release %}{% set lid = "connectors-release" %}{% include "gf/parts/links.html" %}{% endif %}
 {% set ltitle = trans(key="related_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "audiences" %}{% include "gf/parts/links.html" %}
+</div>
+</div>
 {% endblock content %}

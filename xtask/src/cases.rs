@@ -81,7 +81,7 @@ pub fn path_taken(t: &Trace) -> Value {
 }
 
 /// The result of the last cycle the trace holds.
-fn ending(t: &Trace) -> String {
+pub fn ending(t: &Trace) -> String {
     t.cycles
         .last()
         .map(|c| c.result.clone())
@@ -98,6 +98,9 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
     // An event on no node (a stand-down closing the cycle, a duplicate) happens while the plan
     // stands where the step before it left it, so the graph keeps that place.
     let (mut node, mut edge) = (String::new(), String::new());
+    let run = super::runs::of(ctx, scenario, &st, lang);
+    let (mut plan_nodes, mut plan_edges) = (Vec::new(), Vec::new());
+    let mut plan_names: Vec<String> = Vec::new();
     for (i, v) in st.iter_mut().enumerate() {
         if let Some(n) = &events[i].node {
             node = n.clone();
@@ -105,10 +108,14 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
         }
         let kind = super::node_kind(&sim.plan, Some(&node)).unwrap_or("schedule");
         let gate = gate(sim, i);
-        v["node"] = json!(node);
+        plan_nodes.push(node.clone());
+        plan_edges.push(edge.clone());
+        v["node"] = json!(run.nodes[i]);
         v["node_kind"] = json!(kind);
-        v["node_name"] = json!(reg.ui(lang, &format!("nodename_{kind}")));
-        v["edge"] = json!(edge);
+        // A step names its place on the drawing it is shown on: the run's here, the plan's below.
+        v["node_name"] = json!(run.name(i));
+        plan_names.push(reg.ui(lang, &format!("nodename_{kind}")));
+        v["edge"] = json!(run.edges[i]);
         v["gate"] = json!(gate);
         v["gate_label"] = json!(reg.ui(lang, &format!("gate_{gate}")));
     }
@@ -121,8 +128,13 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
         "end": end,
         "end_label": reg.ui(lang, &format!("case_end_{end}")),
         "data": summary["data"],
-        "graph": graph_src(sim, lang),
-        "path": path_taken(&sim.trace),
+        // The run's own flowchart; its steps name the nodes and edges of this one.
+        "graph": super::runs::src(scenario, lang),
+        // The same steps on the graph of the whole plan, for the page that explains the plan.
+        "plan": {
+            "graph": graph_src(sim, lang), "path": path_taken(&sim.trace),
+            "nodes": plan_nodes, "edges": plan_edges, "names": plan_names,
+        },
         "plan_digest": summary["plan_digest"],
         "trace_digest": summary["trace_digest"],
         "released": summary["released"],
@@ -155,11 +167,11 @@ fn decided(events: &[Event], end: &str) -> Option<usize> {
 }
 
 /// What the page itself carries of a case: enough to choose it, compare it and know which nodes
-/// it reaches, without its steps.
+/// of the plan it reaches, without its steps.
 pub fn summary(case: &Value, lang: &str) -> Value {
-    let steps = case["steps"].as_array().expect("project() wrote steps");
+    let on_plan = case["plan"]["nodes"].as_array();
     let mut nodes: Vec<&str> = Vec::new();
-    for n in steps.iter().filter_map(|s| s["node"].as_str()) {
+    for n in on_plan.into_iter().flatten().filter_map(Value::as_str) {
         if !n.is_empty() && !nodes.contains(&n) {
             nodes.push(n);
         }
@@ -188,55 +200,68 @@ pub fn entered_by(t: &Trace, e: &Event) -> String {
         None => c.path.len().checked_sub(1),
     };
     before
-        .map(|i| crate::graph::edge_id(&c.path[i].node, &c.path[i].outcome))
+        .map(|i| gf_model::graph::edge_id(&c.path[i].node, &c.path[i].outcome))
         .unwrap_or_default()
 }
 
-/// What an effect is allowed to do at step `i`: `shut` (nothing may leave), `waiting` (the
-/// action is reached, agreement and the hold are still ahead), `released` (the simulated effect
-/// is in the trace) or `stopped` (the cycle closed without it).
+/// What an effect is allowed to do after step `i`: `shut` (nothing may leave), `waiting` (the
+/// action is reached, agreement and the hold are still ahead), `holding` (the servers agreed, the
+/// hold runs), `released` (the simulated effect is in the trace) or `stopped` (the cycle closed
+/// without it).
 fn gate(sim: &Sim, i: usize) -> &'static str {
-    let e = &sim.trace.events[i];
-    let same = |x: &&Event| x.cycle == e.cycle;
-    let past = &sim.trace.events[..=i];
-    if past.iter().filter(same).any(|x| x.kind == "intent") {
-        return "released";
-    }
-    let closed = past
-        .iter()
-        .filter(same)
-        .any(|x| x.rule.starts_with("cycle.") || x.rule.starts_with("pause."));
-    if closed {
-        return "stopped";
-    }
-    let action = |x: &Event| super::node_kind(&sim.plan, x.node.as_deref()) == Some("action");
-    if past.iter().filter(same).any(action) {
+    let past = super::so_far(&sim.trace.events, i);
+    let seen = |f: &dyn Fn(&Event) -> bool| past.iter().any(|x| f(x));
+    if seen(&|x| x.kind == "intent" && x.rule.starts_with("effect.")) {
+        "released"
+    } else if seen(&|x| x.rule.starts_with("cycle.")) || super::paused(&past) {
+        "stopped"
+    } else if seen(&|x| x.rule == "coordination.agreed") {
+        "holding"
+    } else if seen(&|x| super::node_kind(&sim.plan, x.node.as_deref()) == Some("action")) {
         "waiting"
     } else {
         "shut"
     }
 }
 
+/// How much an event says about the instant it belongs to: an effect, then a decision, then
+/// evidence, then a request.
+fn weight(kind: &str) -> usize {
+    [
+        "request", "accepted", "rejected", "status", "outcome", "intent",
+    ]
+    .iter()
+    .position(|k| *k == kind)
+    .map_or(0, |i| i + 1)
+}
+
 /// The timeline: the steps that share an instant are one moment. A moment says which steps it
-/// holds, how long the plan waited for it and whether evidence was refused in it.
+/// holds, how long the plan waited for it, whether evidence was refused in it, and is named by what
+/// was decided in it (never by a node: its steps can stand on several).
 fn moments(sim: &Sim, steps: &[Value]) -> Vec<Value> {
     let mut out: Vec<Value> = Vec::new();
     let mut last = sim.opened;
+    let mut best = 0;
     for (i, e) in sim.trace.events.iter().enumerate() {
         let n = i + 1;
         let refused = e.kind == "rejected";
+        let says = weight(&e.kind);
         if let Some(m) = out.last_mut().filter(|m| m["at"] == json!(e.at)) {
             m["last"] = json!(n);
             m["refused"] = json!(m["refused"] == json!(true) || refused);
-            m["name"] = steps[i]["node_name"].clone();
+            if says >= best {
+                m["name"] = steps[i]["label"].clone();
+                best = says;
+            }
             continue;
         }
         let at = gf_model::time::parse_instant(&e.at).unwrap_or(last);
         out.push(json!({
             "at": e.at, "offset": offset(sim, &e.at), "first": n, "last": n, "refused": refused,
             "waited": if at > last { gf_model::time::format_span(at - last) } else { String::new() },
-            "name": steps[i]["node_name"],
+            "name": steps[i]["label"],
         }));
+        best = says;
         last = at;
     }
     out
@@ -263,21 +288,21 @@ mod tests {
     fn an_effect_is_released_only_after_the_wait_and_a_closed_cycle_stays_closed() {
         assert_eq!(
             gates(&sim("silent-release")),
-            ["shut", "waiting", "released"]
+            ["shut", "waiting", "holding", "released"]
         );
         assert_eq!(
             gates(&sim("partition-recovery")),
-            ["shut", "waiting", "released"]
+            ["shut", "waiting", "holding", "released"]
         );
         assert_eq!(
             gates(&sim("cancel-during-hold")),
-            ["shut", "waiting", "stopped"]
+            ["shut", "waiting", "holding", "stopped"]
         );
         assert_eq!(gates(&sim("channel-outage")), ["shut", "stopped"]);
         // A stand-down after the effect is recorded and does not rewrite it.
         assert_eq!(
             gates(&sim("cancel-after-effect")),
-            ["shut", "waiting", "released"]
+            ["shut", "waiting", "holding", "released"]
         );
         // The next cycle starts shut again.
         assert_eq!(
@@ -298,7 +323,8 @@ mod tests {
                     continue;
                 }
                 let known = s.plan.edges.iter().any(|p| {
-                    crate::graph::edge_id(&p.from, &p.on) == edge && Some(&p.to) == e.node.as_ref()
+                    gf_model::graph::edge_id(&p.from, &p.on) == edge
+                        && Some(&p.to) == e.node.as_ref()
                 });
                 assert!(known, "{id}: {edge} does not lead to {:?}", e.node);
             }
@@ -352,7 +378,12 @@ mod tests {
     #[test]
     fn moments_cover_every_step_once_and_flag_refused_evidence() {
         let s = sim("forged-and-replayed");
-        let steps = vec![json!({"node_name": "x"}); s.trace.events.len()];
+        let steps: Vec<Value> = s
+            .trace
+            .events
+            .iter()
+            .map(|e| json!({"label": e.rule}))
+            .collect();
         let m = moments(&s, &steps);
         let mut next = 1;
         for x in &m {
@@ -362,5 +393,70 @@ mod tests {
         assert_eq!(next as usize, s.trace.events.len() + 1);
         assert!(m.iter().any(|x| x["refused"] == json!(true)));
         assert_eq!(m[0]["waited"], "");
+    }
+    #[test]
+    fn a_moment_is_named_by_what_was_decided_in_it() {
+        let s = sim("silent-release");
+        let steps: Vec<Value> = s
+            .trace
+            .events
+            .iter()
+            .map(|e| json!({"label": e.rule}))
+            .collect();
+        let names: Vec<String> = moments(&s, &steps)
+            .iter()
+            .map(|m| m["name"].as_str().unwrap().to_string())
+            .collect();
+        assert_eq!(names.first().unwrap(), "challenge.issued");
+        assert!(names.contains(&"window.elapsed_healthy".to_string()));
+        assert!(names.contains(&"coordination.agreed".to_string()));
+        assert_eq!(names.last().unwrap(), "effect.simulated_release");
+    }
+
+    #[test]
+    fn nobody_is_offered_what_can_no_longer_work() {
+        for id in [
+            "silent-release",
+            "partition-recovery",
+            "cancel-after-effect",
+            "cancel-during-hold",
+            "early-stand-down",
+            "no-agreement",
+            "channel-outage",
+            "timely-confirmation",
+            "late-confirmation",
+            "friends-disagree",
+            "conflicting-attestations",
+            "malformed-and-duplicates",
+            "forged-and-replayed",
+            "automated-activity",
+        ] {
+            let s = sim(id);
+            for i in 0..s.trace.events.len() {
+                let (g, who) = (gate(&s, i), super::super::who_can(&s, i));
+                let name = format!("{id} step {}: {who} while {g}", i + 1);
+                match g {
+                    "released" => assert_eq!(who, "after_effected", "{name}"),
+                    "stopped" => assert!(who == "complete" || who == "after_paused", "{name}"),
+                    "holding" => assert_eq!(who, "hold", "{name}"),
+                    _ => assert!(!who.starts_with("after_") && who != "complete", "{name}"),
+                }
+                // Steps of one instant of one cycle never contradict each other.
+                let next = s.trace.events.get(i + 1);
+                if next.is_some_and(|n| n.at == s.trace.events[i].at && n.cycle.is_none()) {
+                    assert_eq!(who, super::super::who_can(&s, i + 1), "{name}");
+                }
+            }
+            let last = s.trace.events.len() - 1;
+            assert_ne!(gate(&s, last), "waiting", "{id} ends waiting");
+        }
+        let s = sim("silent-release");
+        let agreed = s
+            .trace
+            .events
+            .iter()
+            .position(|e| e.rule == "coordination.agreed")
+            .unwrap();
+        assert_eq!(super::super::who_can(&s, agreed), "hold");
     }
 }

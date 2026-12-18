@@ -82,6 +82,22 @@ fn issue(code: &str, path: impl Into<String>, message: impl Into<String>) -> Iss
     }
 }
 
+/// Whether a route leads from `start` to `goal` that does not pass `skipped`.
+fn reaches_without(plan: &Plan, start: &str, goal: &str, skipped: &str) -> bool {
+    let mut seen = BTreeSet::from([skipped]);
+    let mut open = vec![start];
+    while let Some(id) = open.pop() {
+        if !seen.insert(id) {
+            continue;
+        }
+        if id == goal {
+            return true;
+        }
+        open.extend(plan.edges.iter().filter(|e| e.from == id).map(|e| &*e.to));
+    }
+    false
+}
+
 pub fn valid_id(s: &str) -> bool {
     let b = s.as_bytes();
     !b.is_empty()
@@ -420,8 +436,13 @@ pub fn validate(plan: &Plan) -> Report {
                 min_healthy_channels,
             } => {
                 span(duration, p("duration"), HOUR, 90 * DAY, &mut errors);
+                // Confirmations are counted per channel, so more than the challenge uses could
+                // never be given and every cycle would end in silence.
+                let mut most = 3;
                 match plan.node(challenge).map(|c| &c.spec) {
                     Some(NodeSpec::Challenge { channels, .. }) => {
+                        let distinct: BTreeSet<&String> = channels.iter().collect();
+                        most = distinct.len().clamp(1, 3);
                         if *min_healthy_channels == 0
                             || *min_healthy_channels as usize > channels.len()
                         {
@@ -432,17 +453,22 @@ pub fn validate(plan: &Plan) -> Report {
                             ));
                         }
                     }
-                    _ => errors.push(issue(
+                    Some(_) => errors.push(issue(
                         "bad_reference",
                         p("challenge"),
                         format!("'{challenge}' is not a challenge node"),
                     )),
+                    None => errors.push(issue(
+                        "missing_reference",
+                        p("challenge"),
+                        format!("there is no node '{challenge}'"),
+                    )),
                 }
-                if *required_confirmations == 0 || *required_confirmations > 3 {
+                if *required_confirmations == 0 || *required_confirmations as usize > most {
                     errors.push(issue(
                         "bad_confirmations",
                         p("required_confirmations"),
-                        "1..=3",
+                        format!("1..={most}"),
                     ));
                 }
             }
@@ -527,10 +553,15 @@ pub fn validate(plan: &Plan) -> Report {
                             ));
                         }
                     }
-                    _ => errors.push(issue(
+                    Some(_) => errors.push(issue(
                         "bad_reference",
                         p("attestation"),
                         format!("'{attestation}' is not an attestation node"),
+                    )),
+                    None => errors.push(issue(
+                        "missing_reference",
+                        p("attestation"),
+                        format!("there is no node '{attestation}'"),
                     )),
                 }
                 if let Some(c) = raise {
@@ -749,6 +780,39 @@ pub fn validate(plan: &Plan) -> Report {
         )),
     }
 
+    // A quorum that failed and is then asked again for fewer friends: allowed, but the first
+    // threshold no longer protects the action, so the author is told.
+    if errors.iter().all(|e| e.code != "cycle") {
+        let threshold = |id: &str| match plan.node(id).map(|n| &n.spec) {
+            Some(NodeSpec::Quorum { threshold, .. }) => Some(*threshold),
+            _ => None,
+        };
+        for (i, n) in plan.nodes.iter().enumerate() {
+            let Some(asked) = threshold(&n.id) else {
+                continue;
+            };
+            let stricter = plan.nodes.iter().find_map(|q| {
+                let first = threshold(&q.id).filter(|t| *t > asked)?;
+                after(plan, &q.id, "unmet")
+                    .contains(n.id.as_str())
+                    .then_some((&q.id, first))
+            });
+            let releases = after(plan, &n.id, "met").iter().any(|id| {
+                matches!(
+                    plan.node(id).map(|n| &n.spec),
+                    Some(NodeSpec::Action { .. })
+                )
+            });
+            if let (Some((q, first)), true) = (stricter, releases) {
+                warnings.push(issue(
+                    "weaker_quorum",
+                    format!("nodes[{i}].spec.threshold"),
+                    format!("when '{q}' is not met with {first}, this quorum settles for {asked}"),
+                ));
+            }
+        }
+    }
+
     // Reachability and the static safety invariant S1 (only on an acyclic graph).
     if errors.iter().all(|e| e.code != "cycle") && schedules.len() == 1 {
         let start = schedules[0].id.as_str();
@@ -773,6 +837,22 @@ pub fn validate(plan: &Plan) -> Report {
                 for (f, count) in &here {
                     *entry.entry(f | add).or_default() += count;
                 }
+            }
+        }
+        // A window waits for its challenge and a quorum counts its attestation. On a route that
+        // does not pass the step they name, there is nothing to wait for or to count.
+        for (i, n) in plan.nodes.iter().enumerate() {
+            let (field, named) = match &n.spec {
+                NodeSpec::Window { challenge, .. } => ("challenge", challenge),
+                NodeSpec::Quorum { attestation, .. } => ("attestation", attestation),
+                _ => continue,
+            };
+            if plan.node(named).is_some() && reaches_without(plan, start, &n.id, named) {
+                warnings.push(issue(
+                    "reference_not_passed",
+                    format!("nodes[{i}].spec.{field}"),
+                    format!("a route leads here without passing '{named}'"),
+                ));
             }
         }
         for n in &plan.nodes {
@@ -849,6 +929,28 @@ pub fn validate(plan: &Plan) -> Report {
         warnings,
         inferred,
     }
+}
+
+/// Every step a plan can reach once `node` ends with the outcome `on`.
+fn after<'p>(plan: &'p Plan, node: &str, on: &str) -> BTreeSet<&'p str> {
+    let mut reached = BTreeSet::new();
+    let mut next: Vec<&str> = plan
+        .edges
+        .iter()
+        .filter(|e| e.from == node && e.on == on)
+        .map(|e| e.to.as_str())
+        .collect();
+    while let Some(id) = next.pop() {
+        if reached.insert(id) {
+            next.extend(
+                plan.edges
+                    .iter()
+                    .filter(|e| e.from == id)
+                    .map(|e| e.to.as_str()),
+            );
+        }
+    }
+    reached
 }
 
 /// Why a schedule-to-action path with these flags may not reach `effect` (S1 and S1a), if it may

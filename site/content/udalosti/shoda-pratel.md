@@ -13,7 +13,7 @@ example = "Adam chce, aby se shodli dva ze tří přátel. Nezastihnou ho Lucie 
 faq = []
 graph_alt = "Co tomu předchází a co následuje: Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 graph_src = "gen/graph/guide-activity-quorum-evaluated.cs.json"
-graphs = ["gen/graph/journalist-cautious.cs.json"]
+graphs = ["gen/graph/run-cautious-policy.cs.json"]
 id = "quorum-evaluated"
 kind = "entry"
 kind_path = "udalosti/"
@@ -31,7 +31,7 @@ title_tag = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist-cautious.cs.json"
+graph = "gen/graph/run-cautious-policy.cs.json"
 id = "cautious-policy"
 nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
 released = []
@@ -43,10 +43,10 @@ title = "Opatrnější pravidlo plán zastaví"
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -54,7 +54,7 @@ label = "Shoda přátel nesplněna"
 n = 16
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+26d"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -80,7 +80,7 @@ state_label = "Pozastaveno"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [extra.cases.use_case]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
@@ -175,7 +175,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
@@ -219,7 +219,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.trace]]
 id = "quorum.conflict"
-label = "Rozpor mezi přáteli"
+label = "Potvrzení si odporují, shodu nelze určit"
 
 [[extra.trace]]
 id = "quorum.met"

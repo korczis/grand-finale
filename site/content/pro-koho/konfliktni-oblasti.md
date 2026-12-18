@@ -21,10 +21,10 @@ og_alt = "Když vypadne infrastruktura a pak se obnoví – Karta Grand Finale s
 og_image = "social/cs/audience-conflict-zones.png"
 path = "pro-koho/konfliktni-oblasti/"
 portrait = "img/persona-conflict-zones.webp"
-situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
 steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo do svého termínu selže, protože servery vidí každý něco jiného.", "Síť se obnoví; ve druhém kole vidí dva ze tří serverů stejný stav a shodnou se.", "Uplyne 24hodinová ochranná lhůta bez odvolání a proběhne simulovaný účinek."]
 templates = []
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -33,14 +33,14 @@ path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
 [[extra.also]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.also]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -359,8 +359,141 @@ path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
 
+[extra.sheet]
+else_title = "Co se může stát"
+lead = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned a dá jim ještě jedno kolo. Když se v něm dva ze tří serverů shodnou, pokračuje. Když ne, zastaví se."
+name = "Amira"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Platná odpověď od Amiry nebo její odvolání kdykoli do konce ochranné lhůty akci zastaví, i když dorazí pozdě."
+when = "Po platném potvrzení"
+
+[[extra.sheet.else]]
+then = "Když se servery neshodnou ani v posledním kole, plán se pozastaví."
+when = "Při neznámém stavu"
+
+[[extra.sheet.else]]
+then = "Účinek nastane až po shodě a ochranné lhůtě. V tomto scénáři od Amiry žádná zpráva nepřijde. Zpráva, která by dorazila až po účinku, se jen zaznamená jako pozdní: účinek platí a historie se nepřepisuje."
+when = "Když jsou splněné podmínky účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu vidí jiný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Kolo bez shody"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+11d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+12d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Amira, vymyšlená postava, jezdí s humanitárním konvojem. Cesty k ní po celé okno prokazatelně fungovaly, ona ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Když servery vidí každý něco jiného, nic se nezamete pod koberec: kolo selže, plán čeká a po obnově rozhodne nové kolo nad stejným, ověřitelným stavem."]
+title = "Jak plán pomáhá"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo do svého termínu selže, protože servery vidí každý něco jiného.", "Síť se obnoví; ve druhém kole vidí dva ze tří serverů stejný stav a shodnou se.", "Uplyne 24hodinová ochranná lhůta bez odvolání a proběhne simulovaný účinek."]
+title = "Krok za krokem"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["Rozhoduje, zda se aspoň dva ze tří Amiřiných serverů shodnou na stejném plánu, cyklu, účinku, kole, stavu důkazů a termínu."]
+title = "Rozhodující okamžik"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale tě v terénu nechrání: nevolá pomoc, nikoho nevaruje v reálném čase a o tvé bezpečnosti nic neví."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+scenario = "partition-recovery"
+
+[extra.story]
+name = "Amira"
+paragraph = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Cesty k ní po celé okno prokazatelně fungovaly, ona ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
+perex = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned a dá jim ještě jedno kolo. Když se v něm dva ze tří serverů shodnou, pokračuje. Když ne, zastaví se."
+sentence = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
+
 [extra.use_case]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"

@@ -9,20 +9,23 @@ weight = 3
 actors = ["Principal (synthetic)", "Channel monitors (simulated)"]
 alt = "scenare/vypadek-kontaktu/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/channel-outage.scenario.json --json"
+editor = "en/simulate/"
 id = "contact-outage"
-inputs = ["E-mail healthy for the whole window", "SMS healthy for 2 days, then down", "Git: no reports"]
+inputs = ["E-mail healthy for the whole [window](/grand-finale/en/glossary/#window)", "SMS healthy for 2 days, then down", "Git: no reports"]
 kind = "use_case"
 lang = "en"
 og_alt = "Contact outage: unknown, not escalation – A Grand Finale card illustrating the made-up people the page is for: What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is…"
 og_image = "social/en/use-case-contact-outage.png"
-outcome = "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released."
+outcome = "The observation is [unknown](/grand-finale/en/glossary/#unknown) and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause) for human review. [Friends](/grand-finale/en/glossary/#friend) are not asked; nothing is released."
 path = "en/use-cases/contact-outage/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/contact-outage/"
 situation = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
-table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released."], ["Exception", "The principal answers by e-mail", "Confirmed"], ["Exception", "All channels healthy, no answer", "Verified silence, escalation"]]
+table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released.", ["The system stops and waits for a person"]], ["Exception", "The principal answers by e-mail", "Confirmed", ["The cycle closes calmly"]], ["Exception", "All channels healthy, no answer", "Verified silence, escalation", ["The cycle keeps running"]]]
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
 title_tag = "Contact outage: unknown, not escalation · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -37,11 +40,11 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.connectors_detection]]
 coverage = "direct"
@@ -386,6 +389,11 @@ id = "window-closed"
 path = "en/activity/window-closed/"
 title = "The window closes: confirmed, verified silence, or unknown"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:review"]
+nodes = ["challenge", "challenge", "window", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d"]
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"
@@ -393,10 +401,68 @@ path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
 title = "Unknown is not silence"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Tomáš is on assignment and does not answer. But the SMS gateway went down and nobody knows anything about the Git channel. So the plan does not say that Tomáš is silent. It says that it does not know."
+name = "Tomáš"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Confirmed"
+when = "The principal answers by e-mail"
+
+[[extra.sheet.else]]
+then = "Verified silence, escalation"
+when = "All channels healthy, no answer"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Unknown: the observation is incomplete"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The plan pauses"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, a made-up character, is reporting from a region with a weak signal. For a serious case he has material ready for an editor and a lawyer. A false alarm would hurt him: his friends would start to look for him, and his work would leave before it is finished. And all that only because a gateway broke."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["A challenge comes every 14 days and there are 7 days to answer. Silence counts only when at least two of the three ways verifiably worked the whole time. Otherwise the plan must not go on. It does not ask the friends, it does not look for another reason and it hands nothing over. It stops instead."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["For the first 2 days all was well. Then the SMS gateway went down. The monitor of the Git channel said nothing the whole time, and a missing report does not count as good news. When the window ended, only e-mail was verified. The plan wrote down an unknown state and stopped. The friends got no request and the material stayed where it was."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["A pause is not protection. The plan does not look for Tomáš, warns nobody and knows nothing about his safety. It does not start again by itself: it waits for a person and a newly signed version of the plan. Anyone who needs help in the field needs another tool."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+scenario = "channel-outage"
+
 [extra.sim]
 cycles = 1
 data = "sim/channel-outage.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-channel-outage.en.json"
 now = "2027-01-12T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -423,7 +489,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -439,7 +505,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -455,7 +521,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.unknown_observation"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "Unknown: the observation is incomplete"
@@ -475,7 +541,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
 engine_rule = "pause.declared"
-intervene = "Only the principal, with a new authorized plan revision"
+intervene = "Only you, with a new authorized plan revision"
 kind = "status"
 kind_label = "status"
 label = "The plan pauses"
@@ -485,4 +551,10 @@ node_kind = "pause"
 offset = "+7d"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.story]
+name = "Tomáš"
+paragraph = "The challenge went to Tomáš in three ways. E-mail worked for all 7 days. The SMS gateway went down after 2 days, and not one report came about the Git channel. The plan wants at least two verified ways, and here there was only one. No answer came, but nobody can say whether the challenge could be read at all. So the state is unknown. The plan stopped, did not ask his friends and handed nothing to anyone."
+perex = "Tomáš is on assignment and does not answer. But the SMS gateway went down and nobody knows anything about the Git channel. So the plan does not say that Tomáš is silent. It says that it does not know."
+sentence = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 +++

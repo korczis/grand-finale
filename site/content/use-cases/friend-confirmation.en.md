@@ -9,20 +9,23 @@ weight = 2
 actors = ["Principal (synthetic)", "Friend Ana"]
 alt = "scenare/potvrzeni-pritelem/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/friend-confirms-contact.scenario.json --json"
+editor = "en/simulate/"
 id = "friend-confirmation"
-inputs = ["Channel health reports", "A signed contact attestation bound to the plan, cycle and the friends' challenge"]
+inputs = ["[Channel health](/grand-finale/en/glossary/#channel-health) reports", "A signed contact [attestation](/grand-finale/en/glossary/#attestation) bound to the [plan](/grand-finale/en/glossary/#plan), [cycle](/grand-finale/en/glossary/#cycle) and the [friends](/grand-finale/en/glossary/#friend)' [challenge](/grand-finale/en/glossary/#challenge)"]
 kind = "use_case"
 lang = "en"
 og_alt = "A friend's confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: How a trusted contact check-in works: after the window elapses, a friend attests she…"
 og_image = "social/en/use-case-friend-confirmation.png"
-outcome = "The cycle closes as confirmed; no effect; the next challenge on schedule."
+outcome = "The [cycle closes](/grand-finale/en/glossary/#complete) as confirmed; no [effect](/grand-finale/en/glossary/#action); the next challenge on [schedule](/grand-finale/en/glossary/#schedule)."
 path = "en/use-cases/friend-confirmation/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/friend-confirmation/"
 situation = "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal."
-table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule."], ["Exception", "Attestation for another plan revision", "Rejected"], ["Exception", "Attestation after the friends' window", "Not counted"], ["Exception", "The same friend attests both ways", "Abstention and a flag, pause"]]
+table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule.", ["The cycle closes calmly"]], ["Exception", "Attestation for another plan revision", "Rejected", ["The system stops and waits for a person"]], ["Exception", "Attestation after the friends' window", "Not counted", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "not reached" and then "reached"', "Abstention and a flag, pause", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "reached" and then "not reached"', "The cycle is confirmed at once, the second signature changes nothing", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): A friend's confirmation closes the cycle"
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
@@ -31,7 +34,7 @@ path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
@@ -236,6 +239,11 @@ id = "attestation-received"
 path = "en/activity/attestation-received/"
 title = "A friend's attestation: did they reach you or not?"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "friends:friends.2", "friends.2:confirmed"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "friends.2", "confirmed"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
 id = "friend-attestation"
@@ -250,10 +258,91 @@ path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
 title = "Unknown is not silence"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Jana did not answer the challenge, so the plan turned to her friends. But Ana calls her and reaches her. One signature from Ana is enough, and nothing else happens."
+name = "Ana"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Rejected"
+when = "Attestation for another plan revision"
+
+[[extra.sheet.else]]
+then = "Not counted"
+when = "Attestation after the friends' window"
+
+[[extra.sheet.else]]
+then = "Abstention and a flag, pause"
+when = 'The same friend signs "not reached" and then "reached"'
+
+[[extra.sheet.else]]
+then = "The cycle is confirmed at once, the second signature changes nothing"
+when = 'The same friend signs "reached" and then "not reached"'
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend confirmed contact; the cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Ana, a made-up character, is Jana's friend. One day she is asked to confirm whether she has reached Jana. She does not want to guess, and she does not want to spoil anything. She needs to know what she signs, what it says about Jana and what comes next. Jana, for her part, wants a plain delay to set off no more than it must."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ['Jana chose three friends and each has their own key. The plan may ask them only after 7 days of verified silence, and it gives them 3 days to answer. A single signature saying "I reached her" closes the cycle. To go on, it would need two signatures saying they could not reach her. So Ana alone can set nothing off, but she alone can stop it all.']
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The time to answer ended and the plan wrote to all three friends. Ana called Jana and signed the next day that she had reached her. The plan checked her signature: it belonged to a registered friend, to this plan and to this request. So the cycle closed as confirmed. The nodes were not asked, the hold never began and nobody received anything."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The signature says only that Ana reached Jana. It does not say how Jana is, and the plan does not read that into it. It counts for one cycle and one request. And whether Ana tells the truth is something no program can check for her."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+scenario = "friend-confirms-contact"
+
 [extra.sim]
 cycles = 1
 data = "sim/friend-confirms-contact.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -290,7 +379,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -306,7 +395,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -322,7 +411,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -342,7 +431,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -362,7 +451,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -382,7 +471,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -398,7 +487,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
 engine_rule = "attestation.contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: contact"
@@ -414,7 +503,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "1 friend contact attestation(s) close the cycle"
 engine_rule = "attestation.contact_confirmed"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "outcome"
 kind_label = "outcome"
 label = "A friend confirmed contact; the cycle closes"
@@ -444,4 +533,10 @@ node_kind = "complete"
 offset = "+8d"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+name = "Ana"
+paragraph = "Jana did not manage to answer within 7 days, although the ways to reach her worked. So the plan asked Ana, Ben and Cyril to confirm. Ana got in touch with Jana and signed the next day that she had reached her. She kept her reason to herself; the plan holds only its digest. The cycle closed at once. Ben and Cyril no longer had to answer, nobody received anything, and the next challenge comes on schedule."
+perex = "Jana did not answer the challenge, so the plan turned to her friends. But Ana calls her and reaches her. One signature from Ana is enough, and nothing else happens."
+sentence = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 +++

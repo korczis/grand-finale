@@ -33,7 +33,7 @@ status_label = "implemented in the simulated core"
 title_tag = "Your own plan rules · Grand Finale"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -93,7 +93,7 @@ path = "en/features/#decide-when-to-act"
 title = "Decide when to act"
 
 [[extra.use_cases]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -113,4 +113,4 @@ step = "en/simulate/cautious-policy/?step=4#s4"
 title = "The same silence, a more cautious rule"
 watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++
-Your rule only proposes what comes next; the plan decides what may happen. A rule cannot send anything, read from the internet or look at a clock, and when it fails the plan treats that as unknown and waits. The rule is part of the signed plan, so nobody can swap it quietly.
+Your rule only proposes what comes next; the [plan](/grand-finale/en/glossary/#plan) decides what may happen. A rule cannot send anything, read from the internet or look at a clock, and when it fails the plan treats that as [unknown](/grand-finale/en/glossary/#unknown) and waits. The rule is part of the signed plan, so nobody can swap it quietly.

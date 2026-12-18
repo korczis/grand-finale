@@ -1,0 +1,177 @@
+{
+  "edges": [
+    {
+      "from": "step-1",
+      "from_label": "Stejná zpráva o stavu kanálu přišla dvakrát, počítá se jednou",
+      "id": "step-1:challenge",
+      "outcome": "+0m",
+      "to": "challenge",
+      "to_label": "Novinář na reportáži: Výzva odeslána (simulovaně)"
+    },
+    {
+      "from": "step-4",
+      "from_label": "poškozená zpráva",
+      "id": "step-4:window",
+      "outcome": "+1h",
+      "to": "window",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "step-5",
+      "from_label": "Stejná odpověď přišla dvakrát, počítá se jednou",
+      "id": "step-5:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "step-6",
+      "from_label": "E-mail: Vědomé potvrzení přijato",
+      "id": "step-6:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "challenge",
+      "from_label": "Novinář na reportáži: Výzva odeslána (simulovaně)",
+      "id": "challenge:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "window",
+      "from_label": "Okno skončilo potvrzením",
+      "id": "window:confirmed",
+      "outcome": "+1d",
+      "to": "confirmed",
+      "to_label": "Cyklus se v klidu uzavřel"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "step-1",
+      "kind": "pause",
+      "kind_name": "Nepočítá se",
+      "kind_text": "Záznam, který plán vidí, ale neodpovídá jím na výzvu.",
+      "label": "Stejná zpráva o stavu kanálu přišla dvakrát, počítá se jednou",
+      "outcomes": [
+        "+0m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Stejná zpráva o stavu kanálu přišla dvakrát, počítá se jednou",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Novinář na reportáži: Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Novinář na reportáži: Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-4",
+      "kind": "threat",
+      "kind_name": "Odmítnuto",
+      "kind_text": "Důkaz, který neprošel kontrolou. Nic nemění.",
+      "label": "poškozená zpráva",
+      "outcomes": [
+        "+1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "poškozená zpráva",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-5",
+      "kind": "pause",
+      "kind_name": "Nepočítá se",
+      "kind_text": "Záznam, který plán vidí, ale neodpovídá jím na výzvu.",
+      "label": "Stejná odpověď přišla dvakrát, počítá se jednou",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Stejná odpověď přišla dvakrát, počítá se jednou",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-6",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "E-mail: Vědomé potvrzení přijato",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "E-mail: Vědomé potvrzení přijato",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Okno skončilo potvrzením",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Okno skončilo potvrzením",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cyklus se v klidu uzavřel",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Cyklus se v klidu uzavřel",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-malformed-and-duplicates",
+  "schema": "grand-finale.graph/v1"
+}

@@ -65,8 +65,8 @@ path = "en/architecture/"
 path = ".ai/repo/adrs/0009-threshold-custody.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md"
 +++
-Implemented: evidence bound to plan, cycle, purpose and challenge; refusal of replays, duplicates, foreign keys and unregistered people; an unknown state instead of assumed silence; a safe path to an effect; a stand-down during the hold.
+Implemented: evidence bound to [plan](/grand-finale/en/glossary/#plan), [cycle](/grand-finale/en/glossary/#cycle), purpose and [challenge](/grand-finale/en/glossary/#challenge); refusal of replays, duplicates, foreign keys and unregistered people; an [unknown](/grand-finale/en/glossary/#unknown) state instead of assumed silence; a safe path to an [effect](/grand-finale/en/glossary/#action); a [stand-down](/grand-finale/en/glossary/#stand-down) during the [hold](/grand-finale/en/glossary/#hold).
 
-Out of scope for this release: coercion of the principal or friends (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real channels and protection of timing patterns in production.
+Out of scope for this release: coercion of the [principal](/grand-finale/en/glossary/#principal) or [friends](/grand-finale/en/glossary/#friend) (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real [channels](/grand-finale/en/glossary/#channel) and protection of timing patterns in production.
 
-The key limitation: one operator holding plaintext and a publishing credential bypasses a logical quorum, because the quorum exists only in software that operator runs. The mitigation is per-recipient encryption and threshold key release (ADR 0009), a design for now. Grand Finale guarantees nothing about anonymity or the security of a deployment.
+The key limitation: one operator holding plaintext and a publishing credential bypasses a logical [quorum](/grand-finale/en/glossary/#quorum), because the quorum exists only in software that operator runs. The mitigation is per-recipient encryption and threshold key release (ADR 0009), a design for now. Grand Finale guarantees nothing about anonymity or the security of a deployment.

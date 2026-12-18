@@ -12,7 +12,7 @@ consequences = ["Without healthy reports covering the whole window, the window e
 example = "Adam's mail server reports incomplete delivery from Wednesday to Friday. The window of Adam's challenge ends on Friday with no answer. The trace records unknown, not silence, and the plan stops instead of asking Adam's friends."
 graph_alt = "What comes before and after: Channel health recorded: could you be reached at all?"
 graph_src = "gen/graph/guide-activity-channel-health-recorded.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-channel-outage.en.json"]
 id = "channel-health-recorded"
 kind = "entry"
 kind_path = "en/activity/"
@@ -30,7 +30,7 @@ title_tag = "Channel health recorded: could you be reached at all?"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-channel-outage.en.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -42,11 +42,11 @@ title = "A provider goes down"
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "Unknown: the observation is incomplete"
@@ -74,7 +74,7 @@ state_label = "Paused"
 title = "Contact outage: unknown, not escalation"
 
 [extra.cases.use_case]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
@@ -167,7 +167,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"

@@ -27,7 +27,7 @@
 </details>
 <section class="mt-8 rounded-base border-s-4 border-warning bg-neutral-primary p-5" aria-labelledby="lim">
   <h2 id="lim" class="font-semibold text-heading">{{ trans(key="limits", lang=lang) }}</h2>
-  <p class="mt-1 text-body">{{ ex.limits }}</p>
+  <p class="mt-1 text-body">{{ ex.limits | markdown(inline=true) | safe }}</p>
 </section>
 {% set ltitle = trans(key="scenario_connectors", lang=lang) %}{% set litems = config.extra.atlas.feature_connectors[ex.id] %}{% set lkey = lang ~ "_connectors" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-connectors" %}{% include "gf/parts/links.html" %}{% set lindex = false %}
 {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}

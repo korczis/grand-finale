@@ -1,6 +1,7 @@
 // Relations derived from the registry, walked both ways: a FAQ answer links the rules and features
 // that answer it and each of those pages links the question back; an architecture page links the
-// rules it enforces and the other technical questions. Nothing here is typed per page.
+// rules it enforces and the other technical questions. Nothing here is typed per page. A term an
+// answer links to the glossary is not a source; tests/e2e/glossary.spec.mjs walks those.
 import { BASE, expect, sitemapUrls, test } from './fixtures.mjs';
 
 const urls = sitemapUrls();
@@ -17,7 +18,7 @@ for (const faq of faqs) {
     const back = new Map();
     for (let i = 0; i < n; i += 1) {
       const id = await items.nth(i).getAttribute('id');
-      const hrefs = await items.nth(i).locator('dd a').evaluateAll((as) => as.map((a) => a.href));
+      const hrefs = await items.nth(i).locator('dd[data-faq-sources] a').evaluateAll((as) => as.map((a) => a.href));
       expect(hrefs.length, `#${id}`).toBeGreaterThan(0);
       for (const h of hrefs) {
         expect(listed.has(h), `#${id} -> ${h}`).toBe(true);

@@ -26,7 +26,7 @@ path = "en/rules/"
 
 [[extra.facts]]
 label = "situations to play"
-n = 17
+n = 19
 path = "en/how-it-works/"
 
 [[extra.facts]]

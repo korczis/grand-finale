@@ -33,7 +33,7 @@ status_label = "implementováno v simulovaném jádře"
 title_tag = "Vlastní pravidla plánu · Grand Finale"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -93,7 +93,7 @@ path = "funkce/#rozhodnout-kdy-zasahnout"
 title = "Rozhodnout, kdy zasáhnout"
 
 [[extra.use_cases]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
@@ -113,4 +113,4 @@ step = "simulace/opatrna-politika/?step=4#s4"
 title = "Stejné mlčení, opatrnější pravidlo"
 watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++
-Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje plán. Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako neznámý stav a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.
+Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje [plán](/grand-finale/slovnik/#plan). Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako [neznámý stav](/grand-finale/slovnik/#unknown) a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.

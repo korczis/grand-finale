@@ -7,7 +7,7 @@
 
 use super::{
     connectors, faq_citing, route, slug, status_label, steps, topology, ArchEdge, ArchNode, Ctx,
-    Kind, Page, Registry, Sim, Texts, LANGS,
+    Kind, Page, Registry, Sim, Texts, UseCase, LANGS,
 };
 use crate::util::Out;
 use serde::Deserialize;
@@ -511,6 +511,12 @@ pub fn kind_keys(kind: &str) -> [String; 2] {
 /// (a channel, a check, you) than the component has colours for.
 pub fn accent(kind: &str) -> &str {
     match kind {
+        "accepted" => "complete",
+        "rejected" | "conflict" => "threat",
+        "ignored" => "pause",
+        "late" | "replies" => "attestation",
+        "round" => "component",
+        "count" => "quorum",
         "activity" | "you" => "surface",
         "channel" | "stage" => "component",
         "check" | "input" => "branch",
@@ -1128,6 +1134,15 @@ fn sidebar(reg: &Registry, pages: &[Page], lang: &str) -> Value {
                     })
                     .map(|c| c.get(lang).name.clone())
             })
+            // Under "Simulations" a simulation needs only its scenario's name.
+            .or_else(|| {
+                let at = |u: &&UseCase| {
+                    p.path == route(p.kind, lang, Some(slug(lang, &u.slug_cs, &u.slug_en)))
+                };
+                let mut all = reg.use_cases.iter();
+                let u = (p.kind == Kind::Simulation).then(|| all.find(at))??;
+                Some(u.get(lang).title.clone())
+            })
             .unwrap_or_else(|| p.title.clone());
         json!({"title": name, "path": p.path})
     };
@@ -1452,15 +1467,6 @@ fn moment_diagram(ctx: &mut Ctx, p: &Page) -> Diagram {
                 path.push(s);
             }
         }
-        // The engine records the pause after failed rounds with the time the rounds began, so it
-        // stands before them in the trace; a reader meets it where it belongs, at the end.
-        if let Some(i) = path
-            .iter()
-            .position(|s| s["engine_rule"] == "coordination.pause")
-        {
-            let pause = path.remove(i);
-            path.push(pause);
-        }
         let start = case["start"].as_u64();
         let at = (0..path.len())
             .filter(|i| path[*i]["n"].as_u64() <= start)
@@ -1479,12 +1485,7 @@ fn moment_diagram(ctx: &mut Ctx, p: &Page) -> Diagram {
                 d.node.push(n);
             }
             if !last.is_empty() {
-                let words = if rule == "coordination.pause" {
-                    reg.ui(lang, "diagram_then")
-                } else {
-                    s["offset"].as_str().unwrap_or_default().to_string()
-                };
-                link(&mut d, &last, &id, &words);
+                link(&mut d, &last, &id, s["offset"].as_str().unwrap_or_default());
             }
             if s["n"] == path[at]["n"] {
                 link(&mut d, "page", &id, &reg.ui(lang, "diagram_here"));
@@ -1689,7 +1690,7 @@ mod tests {
         p.extra.insert("id".into(), json!("example"));
         p.extra.insert(
             "cases".into(),
-            json!([{"id": "no-agreement", "start": 18, "end": "paused", "end_label": "x"},
+            json!([{"id": "no-agreement", "start": 17, "end": "paused", "end_label": "x"},
                    {"id": "family-archive-handover", "start": 16, "end": "effected", "end_label": "y"},
                    {"id": "timely-confirmation", "start": 3, "end": "confirmed", "end_label": "z"}]),
         );
@@ -1857,7 +1858,7 @@ mod tests {
         );
         assert_eq!(
             of("distributed-node-observation", "no-node-agreement"),
-            (Coverage::Direct, 18)
+            (Coverage::Direct, 17)
         );
         assert!(!shows(
             "channel.email.simulated",

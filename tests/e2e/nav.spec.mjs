@@ -189,6 +189,11 @@ test('the finder: diacritics, synonyms, directions and a way on from nothing', a
   // Nothing: how to go on, and clearing returns to the suggestions.
   await page.locator('#site-search').fill('qqqqzzzz');
   await expect(page.locator('[data-find-none]')).toBeVisible();
+  // Enter with nothing found goes nowhere and keeps the words.
+  const here = page.url();
+  await page.locator('#site-search').press('Enter');
+  await expect(page.locator('[data-find-none]')).toBeVisible();
+  expect(page.url()).toBe(here);
   await page.locator('[data-find-none] button').click();
   await expect(page.locator('[data-try]').first()).toBeVisible();
   await page.locator('[data-try]').first().click();
@@ -241,6 +246,7 @@ test('the finder by keyboard: down, up, open, and back to where it was', async (
   await page.keyboard.press('Enter');
   await page.keyboard.press('ArrowDown');
   const href = await page.locator('[data-hit]').first().getAttribute('href');
+  await page.keepCoverage();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(href);
 });
@@ -326,6 +332,7 @@ test('the catalogue tree answers to the keys of a tree', async ({ page }) => {
   await expect(folder).toHaveAttribute('aria-expanded', 'false');
   await folder.click();
   await first.focus();
+  await page.keepCoverage();
   await page.keyboard.press(' ');
   await expect(page).toHaveURL(BASE + leaves('cs', 'connectors_detection')[0].path);
   expect(page.consoleErrors).toEqual([]);

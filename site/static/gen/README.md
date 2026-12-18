@@ -59,10 +59,12 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-cautious-policy.svg](timeline-cautious-policy.svg) | — |
 | [timeline-channel-outage.svg](timeline-channel-outage.svg) | — |
 | [timeline-conflicting-attestations.svg](timeline-conflicting-attestations.svg) | — |
+| [timeline-early-stand-down.svg](timeline-early-stand-down.svg) | — |
 | [timeline-family-archive-handover.svg](timeline-family-archive-handover.svg) | — |
 | [timeline-forged-and-replayed.svg](timeline-forged-and-replayed.svg) | — |
 | [timeline-forged-attestations.svg](timeline-forged-attestations.svg) | — |
 | [timeline-friend-confirms-contact.svg](timeline-friend-confirms-contact.svg) | — |
+| [timeline-friends-disagree.svg](timeline-friends-disagree.svg) | — |
 | [timeline-late-confirmation.svg](timeline-late-confirmation.svg) | — |
 | [timeline-maintainer-handover.svg](timeline-maintainer-handover.svg) | — |
 | [timeline-malformed-and-duplicates.svg](timeline-malformed-and-duplicates.svg) | — |
@@ -70,5 +72,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-partition-recovery.svg](timeline-partition-recovery.svg) | — |
 | [timeline-silent-release.svg](timeline-silent-release.svg) | — |
 | [timeline-timely-confirmation.svg](timeline-timely-confirmation.svg) | — |
+| [words.cs.json](words.cs.json) | — |
+| [words.en.json](words.en.json) | — |
 
 <!-- readme-index:end -->

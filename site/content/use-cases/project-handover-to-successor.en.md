@@ -9,24 +9,27 @@ weight = 12
 actors = ["Marek, the sole maintainer (a made-up character)", "Trusted contacts: Eva (co-maintainer), Filip (contributor), Gita (friend)", "Three independent servers (simulated)", "Recipient: the named successor"]
 alt = "scenare/predani-projektu-nastupci/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.json --json"
 connectors_detection = []
+editor = "en/simulate/"
 id = "maintainer-handover"
-inputs = ["A challenge every 14 days, 7 days to answer", "Proof that every channel worked the whole time", 'Two signed "I could not reach him" attestations', "Two of three servers agreeing, then a 72-hour hold"]
+inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that every [channel](/grand-finale/en/glossary/#channel) worked the whole time", 'Two signed "I could not reach him" [attestations](/grand-finale/en/glossary/#attestation)', "Two of three servers agreeing, then a 72-hour [hold](/grand-finale/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Handing a project to a named successor – A Grand Finale card illustrating the made-up people the page is for: The whole path from a challenge to a successor's handover runbook: verified silence, two…"
 og_image = "social/en/use-case-maintainer-handover.png"
-outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule."
+outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own [plan](/grand-finale/en/glossary/#plan) and its own rule."
 path = "en/use-cases/project-handover-to-successor/"
 recipients = "Only the named successor receives the handover runbook (simulated). The repository, the package registry and the deploys stay unchanged: a transfer under the forge's rules is a separate step that nothing performs today."
 sim_path = "en/simulate/project-handover-to-successor/"
 situation = "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch."
-table = [["Normal course", "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch.", "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule."], ["Exception", "Marek answers any time before the hold ends", "The cycle closes, nothing is handed over"], ["Exception", "Someone sends a forged reply or attestation", "Rejected, nothing counts"], ["Exception", "Only one trusted contact confirms", "No quorum, the plan waits"]]
+table = [["Normal course", "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch.", "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule.", ["The handover happens (simulated)"]], ["Exception", "Marek answers any time before the hold ends", "The cycle closes, nothing is handed over", ["The cycle closes calmly", "Stopped in time, nothing goes out"]], ["Exception", "Someone sends a forged reply or attestation", "Rejected, nothing counts", ["The handover happens (simulated)", "The system stops and waits for a person"]], ["Exception", "Only one trusted contact confirms", "No quorum, the plan waits", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Handing a project to a named successor"
 title_tag = "Handing a project to a named successor · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
@@ -156,6 +159,11 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"
@@ -191,10 +199,112 @@ path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Dozens of other projects rest on Marek's library, and only he can release it. If he falls silent, a person he chose himself should take over. The plan hands over a runbook, but only after checks and 3 days for a stand-down."
+name = "Marek"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "The cycle closes, nothing is handed over"
+when = "Marek answers any time before the hold ends"
+
+[[extra.sheet.else]]
+then = "Rejected, nothing counts"
+when = "Someone sends a forged reply or attestation"
+
+[[extra.sheet.else]]
+then = "No quorum, the plan waits"
+when = "Only one trusted contact confirms"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+13d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Marek, a made-up character, alone looks after a library that dozens of projects use. Only he has the rights to the repository, the package registry and the deployment. If he falls silent, releases stop. And something worse could happen: someone who only pretends to be the successor asks to take over."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Marek named one successor and three trusted contacts in advance: Eva, Filip and Gita. The plan waits for 7 days of verified silence, for the signatures of two contacts and for two of three nodes to agree. The hold takes 72 hours, because handing over a project touches many people and deserves more time to think."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Eva signed that she could not reach Marek, and 6 hours later Filip signed the same. Gita did not reply and did not have to. When the contacts' window ended, the nodes agreed within 1 hour. Then 72 hours passed with no stand-down, and only the named successor received the runbook, exactly once. Nobody else received anything."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan hands over a runbook, not rights. Moving the repository, the registry rights and the deployment keys are separate steps, and this version does not take them. They follow the rules of the services where the project lives. How good the runbook is depends on what Marek writes into it."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+scenario = "maintainer-handover"
+
 [extra.sim]
 cycles = 1
 data = "sim/maintainer-handover.json"
-graph = "gen/graph/maintainer-founder.en.json"
+graph = "gen/graph/run-maintainer-handover.en.json"
 now = "2027-01-17T21:00:00Z"
 plan = "maintainer-founder"
 plan_digest = "sha256:0312184e415cb3733066e68af0ba9f9319ee3b82ec87a577cc4175af381147fb"
@@ -250,7 +360,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "The principal (by answering the challenge)"
+intervene = "You (with the code or a signature)"
 kind = "cycle"
 kind_label = "cycle"
 label = "A new cycle opens"
@@ -266,7 +376,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -282,7 +392,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -302,7 +412,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "The principal (with a valid reply to the cycle's challenge)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -322,7 +432,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -342,7 +452,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -358,7 +468,7 @@ at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.eva attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -378,7 +488,7 @@ at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.filip attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: no contact"
@@ -398,7 +508,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' window ends"
@@ -414,7 +524,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "policy"
 kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
@@ -434,7 +544,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is met"
@@ -454,7 +564,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "request"
 kind_label = "request"
 label = "A node-agreement round opens"
@@ -470,7 +580,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
@@ -486,7 +596,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
 engine_rule = "coordination.ack"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
 label = "A node acknowledges the same state"
@@ -502,7 +612,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-17T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The plan's nodes agree; the hold runs"
@@ -536,4 +646,10 @@ waiting = "The simulated effect ran; the plan has ended"
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.story]
+name = "Marek"
+paragraph = "Marek did not answer for 7 days and the ways to reach him worked. The plan asked Eva, Filip and Gita. Eva and Filip signed that they could not reach him. Two of the three nodes agreed and the hold began, a longer one here: 72 hours. Marek could have stopped it all at any time. He did not write, so the successor received the runbook Marek had written in advance. The repository, the package registry and the deployment stayed as they were, and all of this was only simulated."
+perex = "Dozens of other projects rest on Marek's library, and only he can release it. If he falls silent, a person he chose himself should take over. The plan hands over a runbook, but only after checks and 3 days for a stand-down."
+sentence = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 +++

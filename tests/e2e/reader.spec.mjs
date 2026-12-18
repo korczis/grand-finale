@@ -21,6 +21,21 @@ test.describe('phone', () => {
       expect(small).toEqual([]);
     });
   }
+  test('a page chosen in the phone drawer closes it, a new tab does not', async ({ page }) => {
+    await page.goto(BASE);
+    const drawer = page.locator('#sidebar');
+    await page.locator('[data-drawer-toggle=sidebar]').click();
+    await expect(drawer).toHaveAttribute('aria-modal', 'true');
+    // The click is seen by the drawer without leaving the page, which would drop its coverage.
+    await page.evaluate(() => window.addEventListener('click', (e) => e.preventDefault(), { capture: true }));
+    const link = drawer.locator('li a').first();
+    await link.click({ modifiers: ['Shift'] });
+    await expect(drawer).toHaveAttribute('aria-modal', 'true');
+    await link.click();
+    await expect(drawer).not.toHaveAttribute('aria-modal', 'true');
+    await expect(page.locator('[drawer-backdrop]')).toHaveCount(0);
+  });
+
   test('phone drawer keeps focus inside and closes with Escape, close, backdrop and resize', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(`${BASE}en/`);
@@ -228,9 +243,9 @@ test('the stories end honestly: what happens to late messages, the letter, and w
   await page.goto(`${BASE}pro-koho/digitalni-pozustalost/`);
   await expect(page.locator('[data-consequence=effect]')).toContainText('Dopis tento plán nepředá nikomu');
   await expect(page.locator('[data-own-limit]')).toContainText('není závěť');
-  // Journalists: the stakes of a false escalation are stated.
+  // Journalists: the stakes of a false alarm are stated.
   await page.goto(`${BASE}en/for/journalists/`);
-  await expect(page.locator('#story ~ p').first()).toContainText('A false escalation would mean');
+  await expect(page.locator('#story ~ p').first()).toContainText('A false alarm would mean');
   // Whistleblowers: Petra's stand-down has its motive, and the story never calls the handover a release.
   await page.goto(`${BASE}en/for/whistleblowers/`);
   await expect(page.locator('#story ~ p').first()).toContainText('wants to decide about the handover herself');
@@ -269,10 +284,10 @@ test('a code window copies its code and says so', async ({ page }) => {
   await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
   const copy = page.locator('main figure:not([data-graph]) button').first();
   await copy.click();
-  await expect(copy).toHaveText('Copied');
+  await expect(copy).toHaveText('Zkopírováno');
   const code = await page.locator('main figure pre').first().innerText();
   expect(await page.evaluate(() => window.__copied)).toBe(code);
-  await expect(copy).toHaveText('Copy', { timeout: 4000 });
+  await expect(copy).toHaveText('Kopírovat', { timeout: 4000 });
 });
 
 test('a refused clipboard says so and selects the code', async ({ page }) => {
@@ -282,7 +297,7 @@ test('a refused clipboard says so and selects the code', async ({ page }) => {
   await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
   const copy = page.locator('main figure:not([data-graph]) button').first();
   await copy.click();
-  await expect(copy).toHaveText('Copy failed: selected');
+  await expect(copy).toHaveText('Nešlo zkopírovat: označeno');
   const code = await page.locator('main figure pre').first().innerText();
   expect((await page.evaluate(() => String(getSelection()))).trim()).toBe(code.trim());
 });
@@ -393,3 +408,36 @@ test('persona illustrations have a dark twin that the dark theme shows', async (
   await page.evaluate(() => { document.documentElement.classList.add('dark'); });
   await expect(page.locator('main img[data-dark-twin]')).toBeVisible();
 });
+
+// Every code window keeps its own dark surface whatever classes its template gave it: the text is
+// measured as painted, in both themes, and its copy button speaks the page's language.
+for (const [lang, url, copy] of [
+  ['cs', 'simulace/predani-digitalniho-archivu/', 'Kopírovat'],
+  ['en', 'en/simulate/digital-archive-handover/', 'Copy'],
+  ['cs', 'funkce/simulator/', 'Kopírovat'],
+  ['cs', 'simulace/', 'Kopírovat'],
+]) {
+  test(`code windows are readable in both themes (${url})`, async ({ page }) => {
+    await page.goto(BASE + url);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('main pre').first()).toBeAttached();
+    await expect(page.locator('main figure figcaption button').first()).toHaveText(copy);
+    for (const dark of [false, true]) {
+      const ratios = await page.evaluate((on) => {
+        document.documentElement.classList.toggle('dark', on);
+        const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const rgba = (css) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = css; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+        const part = (x) => (x / 255 <= 0.03928 ? x / 255 / 12.92 : ((x / 255 + 0.055) / 1.055) ** 2.4);
+        const lum = ([r, g, b]) => 0.2126 * part(r) + 0.7152 * part(g) + 0.0722 * part(b);
+        return [...document.querySelectorAll('main pre')].map((pre) => {
+          const code = pre.querySelector('code') || pre;
+          let el = code;
+          while (rgba(getComputedStyle(el).backgroundColor)[3] < 255) el = el.parentElement;
+          const [hi, lo] = [lum(rgba(getComputedStyle(code).color)), lum(rgba(getComputedStyle(el).backgroundColor))].sort((a, b) => b - a);
+          return (hi + 0.05) / (lo + 0.05);
+        });
+      }, dark);
+      for (const ratio of ratios) expect(ratio, dark ? 'dark' : 'light').toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}

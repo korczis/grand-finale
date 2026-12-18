@@ -35,7 +35,7 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -52,7 +52,7 @@ n = 4
 offset = "+1d"
 
 [[extra.applied]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
@@ -173,12 +173,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "A reply delivered on a channel during the window."
+text = "A reply delivered on a [channel](/grand-finale/en/glossary/#channel) during the [window](/grand-finale/en/glossary/#window)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "The channel was challenged; the verifier is the principal; cycle, nonce, purpose and expiry match; the code or Ed25519 signature verifies."
+text = "The channel was challenged; the [verifier](/grand-finale/en/glossary/#verifier) is the [principal](/grand-finale/en/glossary/#principal); [cycle](/grand-finale/en/glossary/#cycle), nonce, purpose and expiry match; the code or Ed25519 signature verifies."
 
 [[extra.table]]
 key = "authority"
@@ -188,12 +188,12 @@ text = "Only the principal (their registered key or channel)."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The end of the window `[start, end)`; later it only counts as a stand-down."
+text = "The end of the window `[start, end)`; later it only counts as a [stand-down](/grand-finale/en/glossary/#stand-down)."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "The window ends with `confirmed`; the cycle closes."
+text = "The window ends with `confirmed`; the [cycle closes](/grand-finale/en/glossary/#complete)."
 
 [[extra.table]]
 key = "exceptions"
@@ -209,21 +209,21 @@ path = "fixtures/scenarios/timely-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
 
 [[extra.use_cases]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
 [[extra.use_cases]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
 [[extra.use_cases]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"

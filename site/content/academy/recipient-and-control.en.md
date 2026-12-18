@@ -8,8 +8,7 @@ weight = 5
 [extra]
 alt = "akademie/prijemce-a-kontrola/"
 alt_lang = "cs"
-answer = "No. A valid cancellation during the hold stops the handover. After real delivery, not every consequence can be automatically reversed."
-graphs = ["gen/graph/journalist.en.json"]
+graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json"]
 id = "recipient-and-control"
 kind = "academy-lesson"
 lang = "en"
@@ -21,14 +20,14 @@ prompt = "Checks have passed, but a valid cancellation arrives during the hold. 
 title_tag = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -37,7 +36,7 @@ title = "A confidential bundle with its own handover conditions"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -48,18 +47,18 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
-gate = "waiting"
-gate_label = "Waits for the servers to agree and for the hold; nothing has left"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -75,7 +74,7 @@ state_label = "Waiting"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -84,7 +83,7 @@ title = "A confidential bundle and a stand-down in the hold"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -95,18 +94,18 @@ title = "You reply late"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -122,11 +121,26 @@ state_label = "Waiting"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.choices]]
+right = false
+text = "Yes, the checks have already passed."
+why = "The hold exists precisely so that the plan can still be stopped after every check."
+
+[[extra.choices]]
+right = false
+text = "Only if the friends agree with the cancellation."
+why = "A cancellation needs only your valid signature for this cycle. Neither friends nor servers approve it."
+
+[[extra.choices]]
+right = true
+text = "No, a valid cancellation stops the handover."
+why = "A cancellation during the hold closes the cycle and nothing leaves. After real delivery, not every consequence can be automatically reversed."
 
 [[extra.connectors]]
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
@@ -295,6 +309,14 @@ id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
+label = "You stand down: nothing happens"
+offset = "+10d12h"
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+timeline = "gen/timeline-cancel-during-hold.svg"
+title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
