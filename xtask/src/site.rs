@@ -3743,7 +3743,7 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     connectors::check(&mut ctx);
     catalog::check(&mut ctx);
     templates::check(&mut ctx)?;
-    for p in nav::problems(&reg.nav, &reg, &ctx.sims) {
+    for p in nav::problems(&reg.nav, reg, &ctx.sims) {
         ctx.problem(p);
     }
     if !ctx.problems.is_empty() {
