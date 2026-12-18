@@ -11,7 +11,7 @@ alt_lang = "cs"
 graph = "gen/plan.svg"
 graph_src = "gen/graph/journalist.en.json"
 graphs = ["gen/graph/journalist.en.json"]
-intro = "A plan is the graph of one cycle. The scheduler repeats it; the runtime evaluates it over a log of signed evidence and produces intents only, it never sends anything by itself."
+intro = "A [plan](/grand-finale/en/glossary/#plan) is the graph of one [cycle](/grand-finale/en/glossary/#cycle). The scheduler repeats it; the runtime evaluates it over a [log of signed evidence](/grand-finale/en/glossary/#evidence-log) and produces [intents](/grand-finale/en/glossary/#intent) only, it never sends anything by itself."
 kind = "how"
 lang = "en"
 model_path = "en/architecture/plan-model/"
@@ -241,6 +241,46 @@ path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
 state_label = "Waiting"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.en.json"
+title = "You send the stand-down early, then again in time"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 21
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+24d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[extra.cases.story]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.cases]]
 end = "paused"
@@ -792,6 +832,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-silent-release.svg"
 trace_digest = "sha256:52b226d0b56466db1291bc2dff8389ae260972b54241f36114d8e463f650ffa8"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -832,6 +873,16 @@ offset = "+11d1h"
 reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
 recipient_labels = ["the editor", "the lawyer"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"

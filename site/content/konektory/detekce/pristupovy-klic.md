@@ -36,11 +36,18 @@ path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -158,6 +165,16 @@ status_label = "simulováno"
 title = "Potvrzení e-mailem"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
 [extra.text]
 configure = ["Na stránce plánu vytvoř přístupový klíč a pojmenuj ho.", "Přidej druhý klíč na jiném zařízení nebo bezpečnostním klíči jako zálohu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Nastav kanál, kterým ti připomenutí výzvy přijde, třeba e-mail."]
 demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne podpis cizím klíčem i starý podpis na minulou výzvu, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
@@ -190,21 +207,21 @@ id = "q2"
 q = "Vidí plán můj otisk prstu?"
 
 [[extra.use_cases]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.use_cases]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.use_cases]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"

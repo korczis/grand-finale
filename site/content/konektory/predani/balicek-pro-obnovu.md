@@ -40,21 +40,21 @@ status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -130,7 +130,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
@@ -320,6 +320,26 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.text]
 configure = ["Projdi účty a u každého použij nouzový přístup nebo delegaci, pokud je služba nabízí.", "Zbytek sepiš na svém zařízení: hesla, kódy pro obnovu, klíče a návod.", "Zašifruj balíček pro jmenované příjemce a do plánu ulož jen výsledek.", "Nastav si připomínku, kdy balíček obnovit, a v simulaci vyzkoušej odvolání během ochranné lhůty."]
 demo = "Simulace důvěrného balíčku ukáže celou cestu: ticho, potvrzení přátel, shodu koordinátorů a ochrannou lhůtu, během které tvé podepsané odvolání předání zruší. Balíček je syntetický dokument bez jakéhokoli tajemství."
@@ -358,28 +378,28 @@ id = "q3"
 q = "Co když balíček zastará?"
 
 [[extra.use_cases]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.use_cases]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"

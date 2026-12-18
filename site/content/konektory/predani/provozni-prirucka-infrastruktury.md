@@ -40,14 +40,14 @@ status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -123,7 +123,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.other_family]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -267,7 +267,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
@@ -401,6 +401,26 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [extra.text]
 configure = ["Sepiš služby, servery, domény, zálohy a účty, na kterých závisí.", "U každé napiš, jak ji bezpečně vypnout nebo předat a co se stane, když se nic neudělá.", "Hesla a klíče jen jmenuj; předej je zvlášť přes nouzový přístup nebo balíček obnovy.", "Zaregistruj klíče příjemců a ověř je s nimi přímo.", "Dej si připomínku, abys příručku pravidelně kontroloval, a vyzkoušej předání v simulaci."]
 demo = "Simulace předání archivu projde celou cestou: ticho na zdravých kanálech, potvrzení přátel, kvorum, zadržení a nakonec simulované doručení syntetického dokumentu jmenovaným příjemcům."
@@ -434,21 +454,21 @@ id = "q2"
 q = "Udělá plán kroky na serverech sám?"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"

@@ -35,14 +35,14 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -260,6 +260,21 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
 [extra.text]
 configure = ["List the recovery steps and, for each, whether it can be undone.", "Put the irreversible steps last and give them a separate, stricter rule.", "Grant permission for these steps only, and agree with your successor what they do next.", "Try recovery after an outage in the simulation: delayed events are processed in the right order."]
 demo = "The recovery after outage simulation shows that when the network heals, delayed events are processed in the order they were received, and the decision rests on them alone, not on what anyone assumed during the outage."
@@ -293,21 +308,21 @@ id = "q2"
 q = "Why does a failed procedure not retry by itself?"
 
 [[extra.use_cases]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.use_cases]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.use_cases]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"

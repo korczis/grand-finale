@@ -10,7 +10,7 @@ alt = "pro-koho/spravci-a-zakladatele/"
 alt_lang = "cs"
 at_risk = false
 decision = "The end of the 72-hour hold decides. Until then Marek stops everything with a signed stand-down or a valid, even late, reply."
-helps = "You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts confirming, the plan's servers agreeing and a hold. Silence alone proves nothing. Taking over a project can itself be an attack, so no single voice can start it. A single voice can stop it, though: once one trusted contact confirms having reached Marek, the cycle closes and nothing is handed over."
+helps = "You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts signing, the nodes agreeing and a hold. Silence alone proves nothing. Taking over a project can itself be an attack, so no single voice can start it. A single voice can stop it, though: once one trusted contact confirms having reached Marek, the cycle closes and nothing is handed over."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
@@ -20,20 +20,20 @@ limit = "Grand Finale does not transfer a repository, registry rights or deploy 
 og_alt = "A project that is not left without a maintainer – A Grand Finale card illustrating the made-up people the page is for: Name a successor for your repository, package registry and deploys in advance…"
 og_image = "social/en/audience-maintainers-founders.png"
 path = "en/for/maintainers-and-founders/"
-portrait = "gen/persona-successor.svg"
-situation = "Marek maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
-steps = ["Every 14 days a challenge reaches Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
+portrait = "img/persona-maintainers-founders.webp"
+steps = ["Every 14 days a challenge goes out to Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
 title_tag = "A project that is not left without a maintainer · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.also]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
 [[extra.also]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
@@ -69,7 +69,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_release]]
 description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
@@ -249,11 +249,11 @@ path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.related_audiences]]
-description = "Shares: The hold and the stand-down · Separate conditions per effect"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
+description = "Shares: Handing a project to a named successor · The hold and the stand-down · Trusted contacts"
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
 
 [[extra.rules]]
 description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
@@ -275,6 +275,139 @@ id = "authorized-revision"
 path = "en/rules/authorized-revision/"
 status = "implemented"
 title = "Only an authorized plan revision runs"
+
+[extra.sheet]
+else_title = "What can happen"
+lead = "Dozens of projects depend on Marek's library and only he holds the rights to it. So he names a successor in advance. The plan asks Marek first, then his trusted contacts, and finally leaves Marek another 72 hours to stop it."
+name = "Marek"
+source = "The times and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "The cycle closes and nothing is handed over."
+when = "After a valid confirmation"
+
+[[extra.sheet.else]]
+then = "If at least two of the three ways to reach Marek cannot be shown to have worked, the state is unknown: the plan pauses and waits for a person."
+when = "When the state is unknown"
+
+[[extra.sheet.else]]
+then = "Once every condition holds, the successor receives the handover runbook exactly once (simulated for now). A repository transfer, registry rights and deploy keys are separate steps that nothing performs today."
+when = "When the effect's conditions hold"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+13d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Marek, a made-up character, maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts signing, the nodes agreeing and a hold. Silence alone proves nothing. Taking over a project can itself be an attack, so no single voice can start it. A single voice can stop it, though: once one trusted contact confirms having reached Marek, the cycle closes and nothing is handed over."]
+title = "How the plan helps"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Every 14 days a challenge goes out to Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
+title = "Step by step"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["The end of the 72-hour hold decides. Until then Marek stops everything with a signed stand-down or a valid, even late, reply."]
+title = "The deciding moment"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale does not transfer a repository, registry rights or deploy keys today; it only simulates the handover."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+scenario = "maintainer-handover"
+
+[extra.story]
+name = "Marek"
+paragraph = "Marek, a made-up character, maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
+perex = "Dozens of projects depend on Marek's library and only he holds the rights to it. So he names a successor in advance. The plan asks Marek first, then his trusted contacts, and finally leaves Marek another 72 hours to stop it."
+sentence = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.templates]]
 editor = "en/simulate/?template=maintainer-handover#editor"
@@ -354,7 +487,7 @@ node = "missed"
 text = "The cycle closes as missed and the plan tries again next cycle."
 
 [extra.use_case]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"

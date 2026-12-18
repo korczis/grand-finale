@@ -89,7 +89,7 @@ state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
@@ -147,7 +147,7 @@ state_label = "Paused"
 title = "Activity is not confirmation"
 
 [extra.cases.use_case]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
@@ -210,7 +210,7 @@ state_label = "Waiting"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -409,18 +409,18 @@ key = "audiences"
 title = "Who it is for"
 
 [[extra.related.items]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.related.items]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.related]]
 key = "features"
@@ -457,6 +457,26 @@ id = "hold-and-stand-down"
 path = "en/rules/hold-and-stand-down/"
 status = "implemented"
 title = "The hold and the stand-down"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 +++
 You decide in advance how often the plan sends you a challenge, how long you have to answer, which friends it asks when you stay silent, and what must hold before anything is released. Every effect, a letter to your family or an archive for an editor, has its own rule.
 

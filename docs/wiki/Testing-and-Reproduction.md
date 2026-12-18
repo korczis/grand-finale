@@ -44,6 +44,7 @@ counts, and rule ids that must or must not appear.
 | `late-confirmation` | awaiting | A late valid reply during escalation stands the cycle down. |
 | `malformed-and-duplicates` | awaiting | Garbage is never interpreted; duplicates count once. |
 | `cancel-during-hold` | awaiting | A stand-down during the hold wins; nothing is released. |
+| `early-stand-down` | awaiting | A copy sent before its cycle does not swallow the stand-down that arrives in time. |
 | `automated-activity` | paused | Commits, posts and a link fetch confirm nothing. |
 | `channel-outage` | paused | An outage is `unknown`, not silence. |
 | `conflicting-attestations` | paused | A friend who changes their answer abstains; the quorum is indeterminate. |
@@ -53,6 +54,7 @@ counts, and rule ids that must or must not appear.
 | `cautious-policy` | paused | A different Rhai policy changes behaviour without recompiling. |
 | `silent-release` | effected | The full path ends in the simulated release. |
 | `partition-recovery` | effected | A stale view fails round 0; round 1 agrees after the partition heals. |
+| `evening-walk-missed` | effected | A missed check-in on a class A plan raises one safety notice: no quorum, no document. |
 | `cancel-after-effect` | effected | A forged stand-down is rejected; the genuine one after the effect is recorded late. |
 
 ## The Rust tests

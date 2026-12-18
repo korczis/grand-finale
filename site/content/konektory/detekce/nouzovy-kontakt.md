@@ -29,18 +29,39 @@ status_label = "simulováno"
 title_tag = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.audiences]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.audiences]]
+description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.audiences]]
+description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -310,7 +331,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -548,7 +569,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.related]]
 description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
@@ -598,7 +619,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -621,6 +642,21 @@ use_cases = ["cautious-policy", "archive-handover"]
 [[extra.simulated_by]]
 kind = "typ důkazu"
 ref = "evidence.attestation"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [extra.text]
 configure = ["Domluv se s kontaktem, co od něj čekáš a co ne.", "Zaregistruj jeho veřejný klíč.", "Rozhodni, co plán udělá, když kontakt nahlásí nemoc nebo nehodu: počkat, prodloužit lhůtu, zeptat se dalších.", "Vyzkoušej v simulaci, jak kontakt potvrdí, že se ti ozval."]
@@ -654,14 +690,14 @@ id = "q2"
 q = "Co když je kontakt zároveň dědic?"
 
 [[extra.use_cases]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.use_cases]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"

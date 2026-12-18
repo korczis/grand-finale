@@ -35,14 +35,14 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -228,6 +228,21 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.text]
 configure = ["Describe the one step the workflow takes, and what about it is irreversible.", "Grant permission in your system for that step only.", "Make the rule stricter: a higher threshold of attestations and coordinators, a longer hold.", "In the simulation, see that nothing starts without the coordinators' agreement."]
 demo = "The no node agreement simulation shows that without agreement nothing starts and the plan stays where it is."
@@ -261,21 +276,21 @@ id = "q2"
 q = "Can the workflow do more than I authorized?"
 
 [[extra.use_cases]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.use_cases]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.use_cases]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

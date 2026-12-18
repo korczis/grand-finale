@@ -8,7 +8,6 @@ weight = 3
 [extra]
 alt = "en/academy/silence-and-uncertainty/"
 alt_lang = "en"
-answer = "Ne. Pozorování může být neúplné. Výchozí bezpečná reakce je označit stav jako neznámý a počkat."
 graphs = ["gen/graph/journalist.cs.json"]
 id = "unknown-is-a-state"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "SMS brána byla mimo provoz a nikdo neodpověděl. Je důvod zahájit 
 title_tag = "Ticho není důkaz: co když vypadne spojení? · Grand Finale"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -75,7 +74,7 @@ state_label = "Pozastaveno"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [extra.cases.use_case]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
@@ -131,11 +130,26 @@ state_label = "Předáno"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [extra.cases.use_case]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.choices]]
+right = true
+text = "Ne, plán se zastaví a počká."
+why = "Pozorování může být neúplné. Když není ověřeno dost kanálů, engine označí stav jako neznámý a pozastaví se."
+
+[[extra.choices]]
+right = false
+text = "Ano, lhůta na odpověď uplynula."
+why = "Uplynulá lhůta sama nic neříká. Odpověď mohla být odeslána a nedorazit právě kvůli výpadku."
+
+[[extra.choices]]
+right = false
+text = "Ano, výpadek brány je varovný signál."
+why = "Výpadek vypovídá o bráně, ne o člověku. Neznámé pozorování není totéž co ověřené ticho."
 
 [[extra.connectors]]
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
@@ -347,6 +361,14 @@ minutes = 4
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
+label = "Neznámý stav: pozorování neúplné"
+offset = "+7d"
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+timeline = "gen/timeline-channel-outage.svg"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
@@ -360,6 +382,11 @@ id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
 title = "Shoda serverů na stejném stavu"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 +++
 ## Neznámý stav
 

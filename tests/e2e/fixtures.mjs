@@ -66,7 +66,7 @@ export const test = base.extend({
     // V8 keeps one document's counts: a navigation or reload drops them. So coverage is taken per
     // load: stopped and kept before every goto and reload, then restarted.
     const kept = [];
-    const mine = (e) => /\/js\/(gf-sim|gf-atlas|gf-graph|site)\.js/.test(e.url);
+    const mine = (e) => /\/js\/(gf-sim|gf-atlas|gf-graph|gf-wasm|gf-tools|gf-webmcp|gf-console|site)\.js/.test(e.url);
     const flush = async (restart) => {
       kept.push(...(await page.coverage.stopJSCoverage()).filter(mine));
       if (restart) await page.coverage.startJSCoverage({ resetOnNavigation: false });

@@ -73,7 +73,7 @@ state_label = "Waiting"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -173,14 +173,14 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.related.items]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -214,6 +214,26 @@ id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.trace]]
 id = "cycle."

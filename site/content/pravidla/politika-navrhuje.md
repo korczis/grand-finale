@@ -9,6 +9,7 @@ weight = 10
 alt = "en/rules/policy-proposes-host-enforces/"
 alt_lang = "en"
 engine_rules = ["rhai."]
+graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "policy-proposes-host-enforces"
 kind = "rule"
 lang = "cs"
@@ -31,7 +32,7 @@ path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 
 [[extra.applied]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -53,7 +54,7 @@ n = 10
 offset = "+10d"
 
 [[extra.applied]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
@@ -70,7 +71,7 @@ n = 5
 offset = "+7d"
 
 [[extra.applied]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
@@ -92,7 +93,7 @@ n = 10
 offset = "+10d"
 
 [[extra.applied]]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
@@ -114,7 +115,7 @@ n = 10
 offset = "+10d"
 
 [[extra.applied]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
@@ -136,7 +137,7 @@ n = 10
 offset = "+10d"
 
 [[extra.applied]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -153,7 +154,7 @@ n = 5
 offset = "+7d"
 
 [[extra.applied]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
@@ -175,7 +176,7 @@ n = 19
 offset = "+24d"
 
 [[extra.applied]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
@@ -197,7 +198,7 @@ n = 12
 offset = "+10d"
 
 [[extra.applied]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
@@ -224,7 +225,7 @@ n = 15
 offset = "+26d"
 
 [[extra.applied]]
-description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
 id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
@@ -245,12 +246,198 @@ label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 offset = "+10d"
 
+[[extra.applied]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.applied.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 9
+offset = "+21d"
+
+[[extra.applied.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 10
+offset = "+21d"
+
+[[extra.applied.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 15
+offset = "+24d"
+
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/family-legacy.cs.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.cs.json"
+start = 4
+title = "Archiv převezme určený příjemce"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "Předání proběhlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.cases.decided.rule]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.cases.hits]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["bratr"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "simulace/predani-digitalniho-archivu/"
+state = "effected"
+state_label = "Předáno"
+title = "Předání digitálního archivu určenému příjemci"
+
+[extra.cases.use_case]
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
+id = "archive-handover"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/journalist.cs.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.cs.json"
+start = 4
+title = "Přítel tě zastihne"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "policy:escalate"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a"
+n = 7
+node = "friends"
+node_kind = "attestation"
+node_name = "Dotaz na přátele"
+offset = "+8d"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[extra.cases.story]
+path = "simulace/potvrzeni-pritelem/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.cases.use_case]
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+id = "friend-confirmation"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/journalist.cs.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.cs.json"
+start = 4
+title = "Zastavíš to v ochranné lhůtě"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+10d12h"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.cases.hits]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[extra.cases.story]
+path = "simulace/predani-duverneho-balicku/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.cases.use_case]
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
+id = "confidential-bundle"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -322,7 +509,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Uzel větvení, eskalace nebo shody s voláním politiky."
+text = "Uzel [větvení](/grand-finale/slovnik/#branch), [eskalace](/grand-finale/slovnik/#escalation) nebo shody s voláním [politiky](/grand-finale/slovnik/#policy)."
 
 [[extra.table]]
 key = "conditions"
@@ -332,7 +519,7 @@ text = "Odpověď je deklarovaná cesta, hodnota v mezích uzlu nebo vyšší pr
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Zdroj politiky je připnutý otiskem plánu; změna vyžaduje novou autorizovanou revizi."
+text = "Zdroj politiky je připnutý [otiskem plánu](/grand-finale/slovnik/#plan-digest); změna vyžaduje novou [autorizovanou revizi](/grand-finale/slovnik/#authorization)."
 
 [[extra.table]]
 key = "deadline"
@@ -342,12 +529,17 @@ text = "Při vyhodnocení uzlu."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Platný návrh se použije; jinak `unknown` a pauza."
+text = "Platný návrh se použije; jinak `unknown` a [pauza](/grand-finale/slovnik/#pause)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
 text = "Žádné."
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
@@ -358,7 +550,7 @@ path = "fixtures/scenarios/cautious-policy.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
 
 [[extra.use_cases]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"

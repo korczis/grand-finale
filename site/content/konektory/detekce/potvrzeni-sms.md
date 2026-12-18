@@ -41,25 +41,46 @@ status = "inert"
 summary = "Real SMS. Inert: delivery receipts are not yet a verified observation."
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.audiences]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.audiences]]
+description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.audiences]]
+description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -149,7 +170,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -269,6 +290,26 @@ ref = "channel.sms.simulated"
 kind = "typ důkazu"
 ref = "evidence.response"
 
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [extra.text]
 configure = ["Zadej číslo a potvrď zkušební kód.", "Ulož si číslo, ze kterého výzvy chodí, abys je poznal.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Přidej druhý kanál, třeba e-mail, pro případ výpadku sítě."]
 demo = "Simulace výpadku kontaktu ukáže SMS bránu, která po dvou dnech přestane fungovat. Okno pak nevyprší jako mlčení, ale jako neznámý stav, plán se zastaví a nikdo nic nedostane."
@@ -301,30 +342,44 @@ id = "q2"
 q = "Co když nebudu mít signál?"
 
 [[extra.use_cases]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.use_cases]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.use_cases]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.use_cases]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[[extra.use_cases]]
+description = "Mai se po cestě domů neozve a její sestra a spolubydlící dostanou jedno upozornění, nic víc."
+id = "evening-walk"
+path = "scenare/vecerni-cesta-domu/"
+sim = "simulace/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.use_cases]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 +++

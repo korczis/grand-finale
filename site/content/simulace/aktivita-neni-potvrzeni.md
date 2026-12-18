@@ -55,6 +55,12 @@ state = "awaiting"
 state_label = "Čeká"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
+[[extra.counter]]
+path = "simulace/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -131,6 +137,7 @@ state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 timeline = "gen/timeline-automated-activity.svg"
 trace_digest = "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac489e343a8"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -417,14 +424,29 @@ outcome = "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odm�
 situation = "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
 
 [extra.story.audience]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [extra.use_case]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"

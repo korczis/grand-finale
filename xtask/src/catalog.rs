@@ -442,20 +442,9 @@ fn situations(ctx: &mut Ctx, e: &Entry, lang: &str) -> Vec<Value> {
             }
         }
     }
+    let ids: Vec<String> = ids.into_iter().cloned().collect();
     for rules in recorded(&reg.catalog, e) {
-        let mut out: Vec<Value> = Vec::new();
-        for id in &ids {
-            let scenario = ctx.use_case(id).expect("checked").scenario.clone();
-            let hits = moments(&steps(ctx, &scenario, lang), |rule| reg.names(rule, &rules));
-            if hits.is_empty() || out.len() == MAX_SITUATIONS {
-                continue;
-            }
-            let mut case = cases::summary(&cases::project(ctx, &scenario, lang), lang);
-            case["use_case"] = ctx.link_use_case(id, lang);
-            case["start"] = hits[0]["n"].clone();
-            case["hits"] = json!(hits);
-            out.push(case);
-        }
+        let out = playing(ctx, &ids, lang, |rule| reg.names(rule, &rules));
         if !out.is_empty() {
             return out;
         }
@@ -465,6 +454,30 @@ fn situations(ctx: &mut Ctx, e: &Entry, lang: &str) -> Vec<Value> {
         e.id
     ));
     Vec::new()
+}
+
+/// The first few of these use cases whose run records a rule that `is` wanted, each opened on its
+/// first such moment: what a page's player offers.
+pub fn playing(
+    ctx: &mut Ctx,
+    use_cases: &[String],
+    lang: &str,
+    is: impl Fn(&str) -> bool,
+) -> Vec<Value> {
+    let mut out: Vec<Value> = Vec::new();
+    for id in use_cases {
+        let scenario = ctx.use_case(id).expect("checked").scenario.clone();
+        let hits = moments(&steps(ctx, &scenario, lang), &is);
+        if hits.is_empty() || out.len() == MAX_SITUATIONS {
+            continue;
+        }
+        let mut case = cases::summary(&cases::project(ctx, &scenario, lang), lang);
+        case["use_case"] = ctx.link_use_case(id, lang);
+        case["start"] = hits[0]["n"].clone();
+        case["hits"] = json!(hits);
+        out.push(case);
+    }
+    out
 }
 
 /// The steps of a run whose engine rule `is` wanted. A run repeats a step every cycle, so only

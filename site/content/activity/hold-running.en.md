@@ -77,7 +77,7 @@ state_label = "Waiting"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -190,7 +190,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -213,6 +213,16 @@ id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.trace]]
 id = "cancel.stand_down"

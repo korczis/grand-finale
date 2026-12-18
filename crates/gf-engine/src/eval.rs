@@ -619,6 +619,9 @@ impl<'p> Ev<'p> {
                     let mut confirmed_at = None;
                     let mut sos_at = None;
                     let (mut activity, mut rejected) = (0i64, 0i64);
+                    // Ingest keeps every copy of an SOS, so a refused one delivered again is told
+                    // apart here: a policy reads how many refusals a window saw.
+                    let mut refused_sos: Vec<&Evidence> = Vec::new();
                     for i in self.entries_in(ws, we) {
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
                         if let Some(r) = self.cancel_valid(k, ev) {
@@ -659,7 +662,17 @@ impl<'p> Ev<'p> {
                                     "a verified SOS, but this plan routes no SOS from this window",
                                     Some(seq),
                                 ),
+                                Err(_) if refused_sos.contains(&ev) => self.ev(
+                                    at,
+                                    Some(k),
+                                    Some(&node),
+                                    "ignored",
+                                    "evidence.duplicate",
+                                    "identical to a refused SOS of this window: counted once",
+                                    Some(seq),
+                                ),
                                 Err(code) => {
+                                    refused_sos.push(ev);
                                     rejected += 1;
                                     self.ev(
                                         at,
@@ -1821,7 +1834,13 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
             let key =
                 to_canonical(&serde_json::to_value(&e.evidence).expect("evidence serializes"))
                     .unwrap_or_default();
-            if !seen.insert(key) {
+            // A stand-down and an SOS are never counted: the first one read in an open cycle acts.
+            // So a repeat is not a duplicate. The earlier copy may have come before its cycle
+            // opened, where nothing reads it, and dropping this one would leave the release
+            // running or the call for help unheard.
+            let repeated = !seen.insert(key);
+            let acts_once = matches!(e.evidence, Evidence::Cancel { .. } | Evidence::Sos { .. });
+            if repeated && !acts_once {
                 ev.ev(
                     at,
                     None,

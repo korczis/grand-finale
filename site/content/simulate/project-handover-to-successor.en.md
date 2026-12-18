@@ -29,10 +29,10 @@ label = "Simulation"
 path = "en/simulate/"
 
 [extra.next]
-path = "en/simulate/digital-archive-handover/"
-state = "effected"
-state_label = "Handed over"
-title = "Passing a digital archive to a designated recipient"
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
 
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
@@ -123,6 +123,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-maintainer-handover.svg"
 trace_digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -461,14 +462,34 @@ outcome = "The (made-up) handover runbook goes to the named successor alone, exa
 situation = "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch."
 
 [extra.story.audience]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.use_case]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"

@@ -61,6 +61,12 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.counter]]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -162,6 +168,7 @@ state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-forged-and-replayed.svg"
 trace_digest = "sha256:3e4538d52f467874e74d292760612a4a47ba3cb3476f4ca33a8a08838daceeaf"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -586,14 +593,19 @@ outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as sil
 situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
 
 [extra.story.audience]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
 [extra.use_case]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"

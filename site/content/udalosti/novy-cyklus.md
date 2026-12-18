@@ -77,7 +77,7 @@ state_label = "Čeká"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
@@ -166,7 +166,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
@@ -200,6 +200,26 @@ id = "authorized-revision"
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.trace]]
 id = "cycle."

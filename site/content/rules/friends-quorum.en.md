@@ -9,6 +9,7 @@ weight = 6
 alt = "pravidla/shoda-pratel/"
 alt_lang = "cs"
 engine_rules = ["quorum.met", "quorum.unmet", "quorum.conflict"]
+graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "quorum-of-friends"
 kind = "rule"
 lang = "en"
@@ -31,7 +32,7 @@ path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -43,7 +44,7 @@ n = 11
 offset = "+10d"
 
 [[extra.applied]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -55,7 +56,7 @@ n = 11
 offset = "+10d"
 
 [[extra.applied]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
@@ -67,7 +68,7 @@ n = 11
 offset = "+10d"
 
 [[extra.applied]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
@@ -79,7 +80,7 @@ n = 11
 offset = "+10d"
 
 [[extra.applied]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -91,7 +92,7 @@ n = 20
 offset = "+24d"
 
 [[extra.applied]]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
@@ -103,7 +104,7 @@ n = 13
 offset = "+10d"
 
 [[extra.applied]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -115,7 +116,7 @@ n = 16
 offset = "+26d"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
@@ -126,19 +127,222 @@ label = "The friends' quorum is met"
 n = 11
 offset = "+10d"
 
+[[extra.applied]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.applied.steps]]
+label = "The friends' quorum is met"
+n = 16
+offset = "+24d"
+
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/family-legacy.en.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.en.json"
+start = 11
+title = "The designated recipient gets the archive"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "It went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+11d1h"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.hits]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the brother"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "en/simulate/digital-archive-handover/"
+state = "effected"
+state_label = "Handed over"
+title = "Passing a digital archive to a designated recipient"
+
+[extra.cases.use_case]
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+id = "archive-handover"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.en.json"
+start = 11
+title = "You stop it during the hold"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+10d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[extra.cases.story]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[extra.cases.use_case]
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
+id = "confidential-bundle"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/journalist.en.json"
+id = "partition-recovery"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/partition-recovery.en.json"
+start = 11
+title = "The network splits and heals"
+
+[extra.cases.decided]
+at = "2027-01-16T10:00:00Z"
+cycle = 0
+detail = "fx-49137fa79de930ac: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "It went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 20
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+12d1h"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.hits]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.cases.released]]
+at = "2027-01-16T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+12d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[extra.cases.story]
+path = "en/simulate/recovery-after-lost-connection/"
+state = "effected"
+state_label = "Handed over"
+title = "Recovery after a lost connection"
+
+[extra.cases.use_case]
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
+id = "recovery-after-outage"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
 
 [[extra.crumbs]]
 label = "Home"
@@ -233,7 +437,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "The end of the friends' window."
+text = "The end of the [friends](/grand-finale/en/glossary/#friend)' [window](/grand-finale/en/glossary/#window)."
 
 [[extra.table]]
 key = "conditions"
@@ -243,7 +447,7 @@ text = "Distinct keys with `no_contact` ≥ threshold; no conflict."
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "The friends; the plan sets the threshold, a policy may raise it."
+text = "The friends; the [plan](/grand-finale/en/glossary/#plan) sets the threshold, a [policy](/grand-finale/en/glossary/#policy) may raise it."
 
 [[extra.table]]
 key = "deadline"
@@ -253,12 +457,17 @@ text = "The end of the friends' window."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`met`, `unmet` (pause) or `unknown` (pause)."
+text = "`met`, `unmet` ([pause](/grand-finale/en/glossary/#pause)) or `unknown` (pause)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "A missing quorum never authorizes an effect."
+text = "A missing [quorum](/grand-finale/en/glossary/#quorum) never authorizes an [effect](/grand-finale/en/glossary/#action)."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [[extra.tests]]
 path = "fixtures/scenarios/silent-release.scenario.json"
@@ -269,21 +478,21 @@ path = "fixtures/scenarios/cautious-policy.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"

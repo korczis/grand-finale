@@ -21,6 +21,7 @@ graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Vlastní pravidla plánu"
 graph_focus = ""
 graph_src = "gen/graph/journalist.cs.json"
+graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "rhai-policies"
 kind = "feature"
 lang = "cs"
@@ -33,11 +34,175 @@ status_label = "implementováno v simulovaném jádře"
 title_tag = "Vlastní pravidla plánu · Grand Finale"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/family-legacy.cs.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.cs.json"
+start = 4
+title = "Archiv převezme určený příjemce"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "Předání proběhlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.cases.decided.rule]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.cases.hits]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["bratr"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "simulace/predani-digitalniho-archivu/"
+state = "effected"
+state_label = "Předáno"
+title = "Předání digitálního archivu určenému příjemci"
+
+[extra.cases.use_case]
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
+id = "archive-handover"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/journalist.cs.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.cs.json"
+start = 4
+title = "Přítel tě zastihne"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "policy:escalate"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a"
+n = 7
+node = "friends"
+node_kind = "attestation"
+node_name = "Dotaz na přátele"
+offset = "+8d"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[extra.cases.story]
+path = "simulace/potvrzeni-pritelem/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.cases.use_case]
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+id = "friend-confirmation"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/journalist.cs.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.cs.json"
+start = 4
+title = "Zastavíš to v ochranné lhůtě"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+10d12h"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.cases.hits]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[extra.cases.story]
+path = "simulace/predani-duverneho-balicku/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.cases.use_case]
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
+id = "confidential-bundle"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -77,6 +242,41 @@ id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 
+[[extra.presence]]
+count = 3
+href = "funkce/rhai-politiky/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 1
+href = "funkce/rhai-politiky/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 1
+href = "funkce/rhai-politiky/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 2
+href = "funkce/rhai-politiky/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 1
+href = "funkce/rhai-politiky/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/rhai-policies.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
@@ -88,11 +288,24 @@ path = "pravidla/politika-navrhuje/"
 status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
 
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
 [[extra.use_cases]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 +++
-Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje plán. Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako neznámý stav a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.
+Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje [plán](/grand-finale/slovnik/#plan). Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako [neznámý stav](/grand-finale/slovnik/#unknown) a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.

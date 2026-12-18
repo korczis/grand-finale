@@ -78,7 +78,7 @@ state_label = "Paused"
 title = "The same silence, a more cautious rule"
 
 [extra.cases.use_case]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -173,7 +173,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -214,6 +214,16 @@ id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.trace]]
 id = "quorum.conflict"

@@ -19,86 +19,115 @@ label = "Domů"
 path = ""
 
 [[extra.items]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 path = "scenare/predani-digitalniho-archivu/"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.items]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 path = "scenare/potvrzeni-pritelem/"
 state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.items]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 path = "scenare/vypadek-kontaktu/"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.items]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 path = "scenare/predani-duverneho-balicku/"
 state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.items]]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 path = "scenare/obnova-po-ztrate-spojeni/"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.items]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 path = "scenare/nedosazena-shoda-uzlu/"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.items]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 path = "scenare/pozdni-odpoved/"
 state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.items]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 path = "scenare/podvrzene-odpovedi/"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.items]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 path = "scenare/aktivita-neni-potvrzeni/"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 title = "Aktivita není potvrzení"
 
 [[extra.items]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 path = "scenare/opatrna-politika/"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.items]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 path = "scenare/bezne-potvrzeni/"
 state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.items]]
-description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
 path = "scenare/predani-projektu-nastupci/"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.items]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+path = "scenare/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká na další cyklus nebo důkaz"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items]]
+description = "Mai se po cestě domů neozve a její sestra a spolubydlící dostanou jedno upozornění, nic víc."
+path = "scenare/vecerni-cesta-domu/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 +++

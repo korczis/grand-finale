@@ -1,6 +1,6 @@
 // The simulation pages' Alpine components. The engine is the Rust core compiled to WASM
-// (crates/gf-wasm, raw C ABI: gf_alloc, gf_free, gf_call returning (ptr << 32) | len); it is
-// fetched only when a reader runs a simulation or opens the editor (load on use).
+// (crates/gf-wasm, called through gf-wasm.js); it is fetched only when a reader runs a simulation
+// or opens the editor (load on use).
 (() => {
   const base = () => document.body.dataset.base || '/';
   let engine = null;
@@ -10,24 +10,8 @@
     engine = (async () => {
       const res = await fetch(`${base()}wasm/gf_wasm.wasm`);
       if (!res.ok) throw new Error(`gf_wasm.wasm: HTTP ${res.status}`);
-      const { instance } = await WebAssembly.instantiate(await res.arrayBuffer(), {});
-      const x = instance.exports;
-      const enc = new TextEncoder();
-      const dec = new TextDecoder();
-      return (request) => {
-        const bytes = enc.encode(JSON.stringify(request));
-        const ptr = x.gf_alloc(bytes.length);
-        new Uint8Array(x.memory.buffer, ptr, bytes.length).set(bytes);
-        const packed = BigInt.asUintN(64, BigInt(x.gf_call(ptr, bytes.length)));
-        x.gf_free(ptr, bytes.length);
-        const outPtr = Number(packed >> 32n);
-        const outLen = Number(packed & 0xffffffffn);
-        const text = dec.decode(new Uint8Array(x.memory.buffer, outPtr, outLen).slice());
-        x.gf_free(outPtr, outLen);
-        const reply = JSON.parse(text);
-        if (!reply.ok) throw new Error(reply.error);
-        return reply.result;
-      };
+      const [{ engineFrom }, bytes] = await Promise.all([import(`${base()}js/gf-wasm.js`), res.arrayBuffer()]);
+      return engineFrom(bytes);
     })();
     // A failed load is forgotten, so the next run fetches the engine again.
     engine.catch(() => { engine = null; });
@@ -121,10 +105,17 @@
         this.go(i + 1);
         return true;
       },
+      /** Where the current step is shown: the player, or the step's line in a view that shows the
+       * timeline or the record instead; null where no view on the page shows a step. */
+      place() {
+        const line = document.querySelector('[data-timeline] [aria-current=step]');
+        return [document.getElementById('player'), line, document.getElementById(`s${this.step}`)]
+          .find((x) => x && x.getClientRects().length > 0) ?? null;
+      },
       /** Keep the player in view: stepping moves the page only when the player is off screen;
        * playing (`start`) brings it to the top. */
       focus(smooth, start = false) {
-        const el = this.$refs.player || document.getElementById(`s${this.step}`);
+        const el = this.place();
         if (!el) return;
         const r = el.getBoundingClientRect();
         if (start ? r.top >= 0 && r.top < 120 : r.top < innerHeight - 120 && r.bottom > 120) return;
@@ -160,10 +151,10 @@
        * that scrolls by these keys, or while the player is out of sight. */
       key(ev) {
         const t = ev.target;
-        if (!this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || t.isContentEditable) return;
+        if (!this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || t.isContentEditable) return;
         if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph], [role=region][tabindex]')) return;
-        const box = this.$refs.player.getBoundingClientRect();
-        if (box.bottom < 0 || box.top > innerHeight) return;
+        const box = this.place()?.getBoundingClientRect();
+        if (!box || box.bottom < 0 || box.top > innerHeight) return;
         if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
           ev.preventDefault();
           this.go(this.step + (ev.key === 'ArrowRight' ? 1 : -1));
@@ -203,18 +194,78 @@
       ...player(data, total, nodes, offsets),
       edges,
       init() {
-        const q = new URLSearchParams(location.search).get('step');
-        const h = /^#s(\d+)$/.exec(location.hash);
+        const asked = () => new URLSearchParams(location.search).get('step') ?? (/^#s(\d+)$/.exec(location.hash) || [])[1] ?? null;
         this.labels = [...document.querySelectorAll('[data-step-label]')].map((x) => x.textContent);
-        this.ask(q || (h && h[1]));
+        this.ask(asked());
         this.hear();
+        // Back and forward bring the step of that address, not only its view.
+        window.addEventListener('popstate', () => {
+          this.pause();
+          this.ask(asked());
+          this.mark();
+        });
         // Both ways: a node chosen in the graph moves to the next step on it.
         window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
         this.$nextTick(() => {
           window.dispatchEvent(new CustomEvent('gf:trace', { detail: path }));
           this.mark();
-          if (q || h) this.focus(false);
+          if (asked()) this.focus(false);
         });
+      },
+    }));
+
+    // A scenario's switchable views (?view=<id>, rule project.presentation-doctrine line 2): the
+    // first one is the default and needs no parameter. An in-page anchor that lives inside a view
+    // opens it, so a link to a step or a heading is never a link to something hidden.
+    Alpine.data('gfViews', (views) => ({
+      views,
+      view: views[0],
+      init() {
+        this.restore();
+        window.addEventListener('popstate', () => this.restore());
+        // A link to a step opens on it. The simulation around this component looked for it before
+        // any view was chosen, so it is done here once the view is on the page.
+        if (this.stepped()) this.$nextTick(() => this.focus(false));
+      },
+      /** The address names a step, and this page has the view that plays steps. */
+      stepped() {
+        return views.includes('flow') && new URLSearchParams(location.search).has('step');
+      },
+      restore() {
+        const url = new URL(location.href);
+        const asked = url.searchParams.get('view');
+        // A step with no view is shown where steps are played; a view nobody knows leaves the address.
+        const start = this.stepped() ? 'flow' : views[0];
+        const at = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+        const holder = at && at.closest('[data-view]');
+        this.view = views.includes(asked) ? asked : holder && start !== 'flow' ? holder.dataset.view : start;
+        if (asked === null || views.includes(asked)) return;
+        url.searchParams.delete('view');
+        history.replaceState(null, '', url);
+      },
+      /** A reader chose a view: it gets its own entry in the browser's history. */
+      look(id) {
+        if (id === this.view) return;
+        this.view = id;
+        const url = new URL(location.href);
+        url.searchParams.set('view', id);
+        history.pushState(null, '', url);
+      },
+      /** Show a view, then act on it: Alpine reveals it in the next frame, and only then can the
+       * page move to it. */
+      show(id, act) {
+        this.look(id);
+        this.$nextTick(() => requestAnimationFrame(() => act()));
+      },
+      /** Arrows, Home and End move between the tabs and never reach the player. */
+      tab(ev) {
+        const i = views.indexOf(this.view);
+        const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: views.length - 1 }[ev.key];
+        if (n === undefined || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        this.look(views[(n + views.length) % views.length]);
+        this.$refs.tabs.querySelector(`[data-tab="${this.view}"]`).focus();
       },
     }));
 
@@ -348,7 +399,9 @@
     // The plan editor: edit, validate, re-sign with the public test key, save, reload, export,
     // import and simulate, all through the same engine.
     const KEY = 'grand-finale.editor.plan/v1';
-    const SKIP = new Set(['type', 'challenge', 'attestation', 'purpose', 'first']);
+    const SKIP = new Set(['type', 'purpose', 'first']);
+    // Fields that name another step; each is called after the kind of step it names.
+    const REFS = new Set(['challenge', 'attestation']);
     Alpine.data('gfEditor', (siteBase, branches) => ({
       plan: null,
       report: null,
@@ -413,7 +466,16 @@
       fields(n) {
         const v = (k) => n.spec[k];
         const listOfText = (k) => Array.isArray(v(k)) && v(k).every((x) => typeof x === 'string');
-        return Object.keys(n.spec).filter((k) => !SKIP.has(k) && (['string', 'number'].includes(typeof v(k)) || listOfText(k)));
+        return Object.keys(n.spec).filter((k) => !SKIP.has(k) && (['string', 'number'].includes(typeof v(k)) || listOfText(k)))
+          // The step's own values come first, the steps it relies on after them.
+          .sort((a, b) => REFS.has(a) - REFS.has(b));
+      },
+      /** The steps a field may name, and the one it does name when that is gone; null for a field
+       * that names no step. */
+      named(n, f) {
+        if (!REFS.has(f)) return null;
+        const ids = this.plan.nodes.filter((x) => x.spec.type === f).map((x) => x.id);
+        return [...new Set([n.spec[f], ...ids])].map((id) => ({ id, gone: !ids.includes(id) }));
       },
       shown(n, f) {
         return Array.isArray(n.spec[f]) ? n.spec[f].join(', ') : n.spec[f];
@@ -489,9 +551,19 @@
         const a = this.report.authorization;
         this.auth = a.reason ? `${a.state}: ${a.reason}` : a.state;
         this.trouble = this.report.digest ? '' : 'plan';
+        // The same findings in the drawing, at the step and the outcome they are about.
+        const at = (kind) => (e) => ({ kind, node: e.node, outcome: e.field.startsWith('on:') ? e.field.slice(3) : '', text: e.text });
+        window.dispatchEvent(new CustomEvent('gf:found', {
+          detail: [...this.warnings.map(at('warn')), ...this.issues.map(at('bad'))].filter((f) => f.node),
+        }));
         if (this.trouble) return;
         try {
-          this.drawing = call({ op: 'project', plan: this.plan, words: this.words });
+          const drawing = call({ op: 'project', plan: this.plan, words: this.words });
+          // Two steps that read the same, such as a step and its copy, are told apart by their ids.
+          const read = (n) => `${n.kind}: ${n.sub}`;
+          const all = drawing.nodes.map(read);
+          drawing.nodes.filter((n, i) => all.indexOf(all[i]) !== all.lastIndexOf(all[i])).forEach((n) => { n.sub += ` (${n.id})`; });
+          this.drawing = drawing;
           window.dispatchEvent(new CustomEvent('gf:graph', { detail: this.drawing }));
         } catch (e) {
           this.trouble = 'load';
@@ -506,6 +578,9 @@
       async travel(from, to) {
         to.push(JSON.stringify(this.plan));
         this.plan = JSON.parse(from.pop());
+        // A button with nothing left to do loses the focus; the one that takes it back has it then.
+        const back = this.$root.querySelector(`[data-editor=${from === this.past ? 'redo' : 'undo'}]`);
+        if (!from.length) this.$nextTick(() => back.focus());
         await this.check();
       },
       /** The outcomes of a step, each with the step that follows: those its kind has, then those
@@ -542,8 +617,9 @@
         const id = `${stem}-${k}`;
         nodes.splice(i + 1, 0, { ...JSON.parse(JSON.stringify(nodes[i])), id });
         edges.push(...edges.filter((e) => e.from === from).map((e) => ({ ...e, from: id })));
-        await this.check();
+        // The focus moves now: the reader may be in another field by the time the engine answers.
         this.$nextTick(() => this.goTo(id));
+        await this.check();
       },
       /** Take a step away with every connection from it and to it; what the plan then lacks, the
        * validator says. The way back is at hand: the focus goes to undo. */
@@ -553,8 +629,8 @@
         this.remember();
         const [{ id }] = this.plan.nodes.splice(i, 1);
         this.plan.edges = this.plan.edges.filter((e) => e.from !== id && e.to !== id);
-        await this.check();
         this.$nextTick(() => undo.focus());
+        await this.check();
       },
       async edit(i, f, value) {
         this.remember();

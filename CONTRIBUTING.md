@@ -78,6 +78,27 @@ or config file starts with a comment whose first sentence says what it is for.
 The illustrations are generated the same way: `node scripts/illustrations.mjs` writes them and
 `node scripts/illustrations.mjs --check` fails when one would change.
 
+## Add a scenario and its story
+
+A scenario page is generated from four files, and `cargo xtask gen` refuses a gap between them:
+
+1. `fixtures/scenarios/<name>.scenario.json`: the events the engine runs.
+2. `registry/use_cases.toml`: the page's facts in Czech and English. Each row of `exceptions`
+   starts with an id that both languages share.
+3. `registry/exceptions.toml`: at least one engine run for every exception. Write the run so that
+   it would fail if the sentence were false.
+4. `registry/stories.toml`: the story in four lengths, for one made-up, named person. The
+   sentence goes on cards, the lead under the title, the paragraph into the story view, and the
+   four parts (`stakes`, `setup`, `course`, `limit`) onto a sheet that prints on one A4 page.
+
+A story reads at LIX 40 or less and states only durations that its plan or its run has. The hold
+and every "two of three" are compared with the plan itself, a challenge is sent and never said to
+have arrived, and an effect is called simulated. It never
+says why someone is silent. The sheet's timeline, exceptions and source line are derived.
+
+An audience in `registry/audiences.toml` tells its own story of the same run. Write its `sentence`
+and `perex`; the paragraph is its `situation`, and its sheet is composed from the other fields.
+
 ## Hooks
 
 Enable the repository's hooks once per clone:

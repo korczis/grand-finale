@@ -9,29 +9,39 @@ weight = 12
 actors = ["Marek, the sole maintainer (a made-up character)", "Trusted contacts: Eva (co-maintainer), Filip (contributor), Gita (friend)", "Three independent servers (simulated)", "Recipient: the named successor"]
 alt = "scenare/predani-projektu-nastupci/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.json --json"
 connectors_detection = []
 connectors_release = []
+editor = "en/simulate/"
 id = "maintainer-handover"
-inputs = ["A challenge every 14 days, 7 days to answer", "Proof that every channel worked the whole time", 'Two signed "I could not reach him" attestations', "Two of three servers agreeing, then a 72-hour hold"]
+inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that every [channel](/grand-finale/en/glossary/#channel) worked the whole time", 'Two signed "I could not reach him" [attestations](/grand-finale/en/glossary/#attestation)', "Two of three servers agreeing, then a 72-hour [hold](/grand-finale/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "Handing a project to a named successor – A Grand Finale card illustrating the made-up people the page is for: The whole path from a challenge to a successor's handover runbook: verified silence, two…"
 og_image = "social/en/use-case-maintainer-handover.png"
-outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule."
+outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own [plan](/grand-finale/en/glossary/#plan) and its own rule."
 path = "en/use-cases/project-handover-to-successor/"
 recipients = "Only the named successor receives the handover runbook (simulated). The repository, the package registry and the deploys stay unchanged: a transfer under the forge's rules is a separate step that nothing performs today."
 sim_path = "en/simulate/project-handover-to-successor/"
 situation = "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch."
-table = [["Normal course", "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch.", "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule."], ["Exception", "Marek answers any time before the hold ends", "The cycle closes, nothing is handed over"], ["Exception", "Someone sends a forged reply or attestation", "Rejected, nothing counts"], ["Exception", "Only one trusted contact confirms", "No quorum, the plan waits"]]
+table = [["Normal course", "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch.", "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule.", ["The handover happens (simulated)"]], ["Exception", "Marek answers any time before the hold ends", "The cycle closes, nothing is handed over", ["The cycle closes calmly", "Stopped in time, nothing goes out"]], ["Exception", "Someone sends a forged reply or attestation", "Rejected, nothing counts", ["The handover happens (simulated)", "The system stops and waits for a person"]], ["Exception", "Only one trusted contact confirms", "No quorum, the plan waits", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Handing a project to a named successor"
 title_tag = "Handing a project to a named successor · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[[extra.audiences]]
+description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
 
 [[extra.crumbs]]
 label = "Home"
@@ -69,6 +79,41 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "effected"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"
@@ -104,6 +149,108 @@ path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Dozens of other projects rest on Marek's library, and only he can release it. If he falls silent, a person he chose himself should take over. The plan hands over a runbook, but only after checks and 3 days for a stand-down."
+name = "Marek"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "The cycle closes, nothing is handed over"
+when = "Marek answers any time before the hold ends"
+
+[[extra.sheet.else]]
+then = "Rejected, nothing counts"
+when = "Someone sends a forged reply or attestation"
+
+[[extra.sheet.else]]
+then = "No quorum, the plan waits"
+when = "Only one trusted contact confirms"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+13d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Marek, a made-up character, alone looks after a library that dozens of projects use. Only he has the rights to the repository, the package registry and the deployment. If he falls silent, releases stop. And something worse could happen: someone who only pretends to be the successor asks to take over."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Marek named one successor and three trusted contacts in advance: Eva, Filip and Gita. The plan waits for 7 days of verified silence, for the signatures of two contacts and for two of three nodes to agree. The hold takes 72 hours, because handing over a project touches many people and deserves more time to think."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Eva signed that she could not reach Marek, and 6 hours later Filip signed the same. Gita did not reply and did not have to. When the contacts' window ended, the nodes agreed within 1 hour. Then 72 hours passed with no stand-down, and only the named successor received the runbook, exactly once. Nobody else received anything."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan hands over a runbook, not rights. Moving the repository, the registry rights and the deployment keys are separate steps, and this version does not take them. They follow the rules of the services where the project lives. How good the runbook is depends on what Marek writes into it."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+scenario = "maintainer-handover"
+
 [extra.sim]
 cycles = 1
 data = "sim/maintainer-handover.json"
@@ -117,6 +264,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-maintainer-handover.svg"
 trace_digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -449,4 +597,30 @@ waiting = "The simulated effect ran; the plan has ended"
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.story]
+name = "Marek"
+paragraph = "Marek did not answer for 7 days and the ways to reach him worked. The plan asked Eva, Filip and Gita. Eva and Filip signed that they could not reach him. Two of the three nodes agreed and the hold began, a longer one here: 72 hours. Marek could have stopped it all at any time. He did not write, so the successor received the runbook Marek had written in advance. The repository, the package registry and the deployment stayed as they were, and all of this was only simulated."
+perex = "Dozens of other projects rest on Marek's library, and only he can release it. If he falls silent, a person he chose himself should take over. The plan hands over a runbook, but only after checks and 3 days for a stand-down."
+sentence = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++

@@ -25,6 +25,10 @@ description: "The situations of the how-it-works page: every engine run on the r
 | [channel-outage.en.json](channel-outage.en.json) | A provider goes down |
 | [conflicting-attestations.cs.json](conflicting-attestations.cs.json) | Přítel si protiřečí |
 | [conflicting-attestations.en.json](conflicting-attestations.en.json) | A friend contradicts themselves |
+| [early-stand-down.cs.json](early-stand-down.cs.json) | Odvolání pošleš předem a pak znovu včas |
+| [early-stand-down.en.json](early-stand-down.en.json) | You send the stand-down early, then again in time |
+| [evening-walk-missed.cs.json](evening-walk-missed.cs.json) | Po cestě domů se neozveš a blízcí dostanou upozornění |
+| [evening-walk-missed.en.json](evening-walk-missed.en.json) | You do not check in after a walk home, and your people get a notice |
 | [family-archive-handover.cs.json](family-archive-handover.cs.json) | Archiv převezme určený příjemce |
 | [family-archive-handover.en.json](family-archive-handover.en.json) | The designated recipient gets the archive |
 | [forged-and-replayed.cs.json](forged-and-replayed.cs.json) | Někdo podvrhne tvou odpověď |

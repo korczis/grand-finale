@@ -122,6 +122,26 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.
 [[extra.sources]]
 path = "crates/gf-engine/src/adapters.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 +++
 ```sh
 cargo run -p gf-cli -- validate fixtures/plans/journalist.plan.json
@@ -130,4 +150,4 @@ cargo run -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json 
 cargo run -p gf-cli -- check fixtures/scenarios
 ```
 
-The state directory holds an append-only log (`log.jsonl`), the ledger of executed effects (`executed.txt`), the outbox (`outbox.jsonl`) and the trace. A second run checks that the stored log is a prefix of the new one and executes only effects that have not run. Real channels and an outbound executor are not part of this public scaffold.
+The state directory holds an append-only log (`log.jsonl`), the ledger of executed [effects](/grand-finale/en/glossary/#action) (`executed.txt`), the outbox (`outbox.jsonl`) and the [trace](/grand-finale/en/glossary/#trace). A second run checks that the stored log is a prefix of the new one and executes only effects that have not run. Real [channels](/grand-finale/en/glossary/#channel) and an outbound executor are not part of this public scaffold.

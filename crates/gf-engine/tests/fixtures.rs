@@ -42,6 +42,16 @@ const TRACES: &[(&str, &str, &str)] = &[
         "sha256:ac49ba14fae9fd703cbbfccd6257b9ae273403bb762fa421fb15045998af46bf",
     ),
     (
+        "early-stand-down",
+        "awaiting",
+        "sha256:a2c4aeb6a7d6d75b7b663e14c9380ab9c11a13f0165c024a84e61602370bd077",
+    ),
+    (
+        "evening-walk-missed",
+        "effected",
+        "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f",
+    ),
+    (
         "family-archive-handover",
         "effected",
         "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9",
@@ -105,6 +115,10 @@ const TRACES: &[(&str, &str, &str)] = &[
 
 /// (plan, digest the principal signed).
 const PLANS: &[(&str, &str)] = &[
+    (
+        "evening-walk",
+        "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd6077f0",
+    ),
     (
         "family-legacy",
         "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c",
@@ -203,7 +217,7 @@ fn every_existing_effect_stays_class_c() {
         assert!(e.class().guarded());
     }
     // the Safety Session plans came after effect classes; safety_plans.rs holds them to class A
-    let safety = ["motorcycle-ride", "walk-home"];
+    let safety = ["evening-walk", "motorcycle-ride", "walk-home"];
     for (id, _) in PLANS.iter().filter(|(id, _)| !safety.contains(id)) {
         for n in &plan(id).nodes {
             if let NodeSpec::Action { effect, .. } = &n.spec {

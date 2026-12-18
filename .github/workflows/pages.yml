@@ -77,8 +77,8 @@ jobs:
       - name: Wiki sync and readme-index self-test (hermetic, no network)
         run: bash scripts/wiki-sync.test.sh
 
-      - name: Link-graph gate and page inventory self-tests
-        run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs
+      - name: Link-graph, page inventory and language-parity gate self-tests
+        run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs
 
       - name: Build and gate the site
         run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"

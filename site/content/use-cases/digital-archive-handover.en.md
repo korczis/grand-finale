@@ -9,20 +9,23 @@ weight = 1
 actors = ["Jana (a made-up character)", "Her friends Ana, Ben and Cyril", "Three independent nodes (simulated)", "Recipient: Jana's brother"]
 alt = "scenare/predani-digitalniho-archivu/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/family-archive-handover.scenario.json --json"
+editor = "en/simulate/"
 id = "archive-handover"
-inputs = ["A challenge every 14 days, 7 days to answer", "Proof that every channel worked the whole time", """Two friends' signed "I could not reach her"""", "Two of three nodes agreeing in the first round"]
+inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that every [channel](/grand-finale/en/glossary/#channel) worked the whole time", """Two [friends](/grand-finale/en/glossary/#friend)' signed "I could not reach her"""", "Two of three nodes agreeing in the first round"]
 kind = "use_case"
 lang = "en"
 og_alt = "Passing a digital archive to a designated recipient – A Grand Finale card illustrating the made-up people the page is for: The whole path from a challenge to a family archive reaching its one…"
 og_image = "social/en/use-case-archive-handover.png"
-outcome = "The (made-up) family archive goes to Jana's brother alone, exactly once. The plan lists the letter for her daughter, but no step of it hands the letter over."
+outcome = "The (made-up) family archive goes to Jana's brother alone, exactly once. The [plan](/grand-finale/en/glossary/#plan) lists the letter for her daughter, but no step of it hands the letter over."
 path = "en/use-cases/digital-archive-handover/"
 recipients = "Only Jana's brother receives the archive (simulated). Her daughter gets nothing from this plan: no step of it hands the letter over, and separate conditions for the letter are only proposed so far. Nobody else receives anything."
 sim_path = "en/simulate/digital-archive-handover/"
 situation = "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her."
-table = [["Normal course", "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her.", "The (made-up) family archive goes to Jana's brother alone, exactly once. The plan lists the letter for her daughter, but no step of it hands the letter over."], ["Exception", "Jana answers any time before the hold ends", "The cycle closes, nothing is released"], ["Exception", "One channel cannot be shown to have worked", "Unknown, the plan waits"], ["Exception", "Only one friend confirms", "The friends do not agree, the plan waits"]]
+table = [["Normal course", "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her.", "The (made-up) family archive goes to Jana's brother alone, exactly once. The plan lists the letter for her daughter, but no step of it hands the letter over.", ["The handover happens (simulated)"]], ["Exception", "Jana answers any time before the hold ends", "The cycle closes, nothing is released", ["The cycle closes calmly", "Stopped in time, nothing goes out"]], ["Exception", "Two of the three channels cannot be shown to have worked", "Unknown, the plan waits", ["The system stops and waits for a person"]], ["Exception", "Only one friend confirms", "Too few confirmations, the plan waits", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
 title_tag = "Passing a digital archive to a designated recipient"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -31,7 +34,7 @@ path = "en/academy/plan-ahead/"
 title = "Make your decisions before you make a plan"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
@@ -67,7 +70,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
@@ -910,6 +913,41 @@ id = "effect-simulated"
 path = "en/feedback/effect-simulated/"
 title = "Simulated effect: what would happen, but did not"
 
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "effected"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"
@@ -945,6 +983,108 @@ path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Jana wants her brother, and nobody else, to have the family photographs one day. But silence alone means nothing. So the plan first checks that the ways to reach her worked, asks her friends and then waits one more day."
+name = "Jana"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "The cycle closes, nothing is released"
+when = "Jana answers any time before the hold ends"
+
+[[extra.sheet.else]]
+then = "Unknown, the plan waits"
+when = "Two of the three channels cannot be shown to have worked"
+
+[[extra.sheet.else]]
+then = "Too few confirmations, the plan waits"
+when = "Only one friend confirms"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Jana, a made-up character, has spent years sorting family photographs, recordings and letters. She knows who should have them one day: her brother and nobody else. She fears two things. That the archive ends up locked behind a password nobody knows. And that someone gets it by mistake, only because she was quiet for a while."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["A challenge comes every 14 days in three ways, and Jana has 7 days to answer. If she does not, the plan may ask three friends. It goes on only if two of them sign that they could not reach her, and if two of the three nodes agree on the same state. Last comes a hold of 24 hours. Until it ends, Jana has the final word."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The challenge went out and nobody answered it for 7 days. The ways to reach Jana worked the whole time, so this was verified silence and not an outage. Ana signed that she could not reach Jana, and 6 hours later Ben signed the same. Cyril did not reply and did not have to. When the friends' window closed, two nodes agreed. Then 24 hours passed with no stand-down, and Jana's brother received the archive, exactly once."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan does not know why Jana is silent and claims nothing about it. It is not a will: it moves no property and no right to inherit. A letter for her daughter is in the plan, but no step of it hands the letter over."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+scenario = "family-archive-handover"
+
 [extra.sim]
 cycles = 1
 data = "sim/family-archive-handover.json"
@@ -958,6 +1098,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-family-archive-handover.svg"
 trace_digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -1290,4 +1431,30 @@ waiting = "The simulated effect ran; the plan has ended"
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.story]
+name = "Jana"
+paragraph = "The plan sent Jana a challenge by e-mail, SMS and in a Git repository. She did not answer for seven days, although all three ways worked. So the plan asked Ana, Ben and Cyril. Ana and Ben signed that they could not reach her. After three days the friends' window closed and two of the three nodes confirmed the same state. Then a hold of 24 hours ran, in which one signature from Jana would have stopped everything. She did not write, so her brother received the archive. The archive is made up and all of this was only simulated."
+perex = "Jana wants her brother, and nobody else, to have the family photographs one day. But silence alone means nothing. So the plan first checks that the ways to reach her worked, asks her friends and then waits one more day."
+sentence = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 +++

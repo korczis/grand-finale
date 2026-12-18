@@ -44,6 +44,9 @@
         <p class="mt-0.5 text-sm text-body-subtle">{{ trans(key="graph_plan_label", lang=lang) }}: <span x-text="selected.label" data-plan-label></span></p>
         {%- endif %}
         <p class="mt-1 text-base text-body" x-text="selected.kind_text"></p>
+        {%- if g_live is defined and g_live %}
+        <template x-for="(f, k) in about(selected.id)" :key="k"><p class="mt-2 text-base text-heading" :data-found="f.kind"><span class="font-semibold" x-text="f.kind === 'bad' ? '{{ trans(key='graph_found_bad', lang=lang) }}' : '{{ trans(key='graph_found_warn', lang=lang) }}'"></span>: <span x-text="f.text"></span></p></template>
+        {%- endif %}
         <ul class="mt-2 flex flex-wrap gap-2" x-show="selected.out.length">
           <template x-for="e in selected.out" :key="e.id"><li><button type="button" @click="pick(e.to, true)" class="inline-flex min-h-11 items-center gap-1 rounded-base border border-default px-3 text-base sm:text-sm text-heading hover:bg-neutral-secondary-soft"><code class="text-body" x-text="e.outcome"></code> → <span x-text="e.label"></span></button></li></template>
         </ul>
@@ -59,6 +62,7 @@
     {%- if g_live is defined and g_live %}
     <template x-if="graph"><ol class="mt-2 space-y-2 text-base text-body" data-graph-live>
       <template x-for="n in graph.nodes" :key="n.id"><li><button type="button" @click="pick(n.id, true)" class="inline-flex min-h-11 items-center text-start font-semibold text-heading hover:text-fg-brand" x-text="`${n.kind_name}: ${n.sub}`"></button>
+        <template x-for="(f, k) in about(n.id)" :key="k"><p class="text-base text-heading" :data-found="f.kind"><span class="font-semibold" x-text="f.kind === 'bad' ? '{{ trans(key='graph_found_bad', lang=lang) }}' : '{{ trans(key='graph_found_warn', lang=lang) }}'"></span>: <span x-text="f.text"></span></p></template>
         <ul class="ms-4 list-disc"><template x-for="e in graph.edges.filter((x) => x.from === n.id)" :key="e.id"><li><code x-text="e.outcome"></code> → <span x-text="e.to_label"></span></li></template></ul></li></template>
     </ol></template>
     {%- endif %}

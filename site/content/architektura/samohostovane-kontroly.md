@@ -122,6 +122,26 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.
 [[extra.sources]]
 path = "crates/gf-engine/src/adapters.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 +++
 ```sh
 cargo run -p gf-cli -- validate fixtures/plans/journalist.plan.json
@@ -130,4 +150,4 @@ cargo run -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json 
 cargo run -p gf-cli -- check fixtures/scenarios
 ```
 
-Adresář stavu drží log jen pro připojování (`log.jsonl`), knihu provedených účinků (`executed.txt`), schránku (`outbox.jsonl`) a stopu. Druhý běh ověří, že uložený log je prefixem nového, a provede jen účinky, které ještě neproběhly. Skutečné kanály a odchozí vykonavatel v tomto veřejném základu nejsou.
+Adresář stavu drží log jen pro připojování (`log.jsonl`), knihu provedených [účinků](/grand-finale/slovnik/#action) (`executed.txt`), schránku (`outbox.jsonl`) a [stopu](/grand-finale/slovnik/#trace). Druhý běh ověří, že uložený log je prefixem nového, a provede jen účinky, které ještě neproběhly. Skutečné [kanály](/grand-finale/slovnik/#channel) a odchozí vykonavatel v tomto veřejném základu nejsou.

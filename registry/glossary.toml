@@ -1,0 +1,403 @@
+# The glossary: each term once, in both languages. The generator links a term at its first use on
+# a technical page (`forms` are the word forms it looks for, longest first), writes the glossary
+# page and docs/cs/slovnik.md, and refuses a term no page uses and a form or definition used twice.
+
+[[term]]
+id = "principal"
+group = "people"
+cs.name = "principál"
+en.name = "principal"
+cs.definition = "Člověk, kterému plán patří: předem rozhodl, co se má stát, a jen on smí plán autorizovat, potvrzovat výzvy a odvolat účinek."
+en.definition = "The person the plan belongs to: they decided beforehand what should happen, and only they may authorize the plan, confirm challenges and stand an effect down."
+cs.forms = ["principál", "principála", "principálovi", "principálem", "autor plánu", "autora plánu", "autorem plánu"]
+en.forms = ["principal", "principal's"]
+
+[[term]]
+id = "friend"
+group = "people"
+cs.name = "přítel, důvěryhodný kontakt"
+en.name = "friend, trusted contact"
+cs.definition = "Registrovaná osoba s vlastním klíčem, kterou se plán zeptá, zda principála zastihla, když se principál neozve."
+en.definition = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
+cs.forms = ["přítel", "přítele", "přátelé", "přátel", "přátelům"]
+en.forms = ["friend", "friends", "friend's"]
+
+[[term]]
+id = "verifier"
+group = "people"
+cs.name = "ověřovatel"
+en.name = "verifier"
+cs.definition = "Kdokoli, jehož podepsaná prohlášení plán přijímá (principál, přítel, koordinátor), vždy s registrovaným veřejným klíčem a rolí."
+en.definition = "Anyone whose signed statements the plan accepts (principal, friend, coordinator), always with a registered public key and a role."
+cs.forms = ["ověřovatel", "ověřovatele", "ověřovatelé", "ověřovatelů"]
+en.forms = ["verifier", "verifiers"]
+
+[[term]]
+id = "coordinator"
+group = "people"
+cs.name = "koordinátor"
+en.name = "coordinator"
+cs.definition = "Nezávislý uzel, který potvrzuje, že vidí stejný stav plánu, než smí účinek pokračovat; v této verzi je simulovaný."
+en.definition = "An independent node that confirms it sees the same plan state before an effect may continue; simulated in this version."
+cs.forms = ["koordinátor", "koordinátora", "koordinátoři", "koordinátorů"]
+en.forms = ["coordinator", "coordinators"]
+
+[[term]]
+id = "plan"
+group = "plan"
+cs.name = "plán"
+en.name = "plan"
+cs.definition = "Typovaný acyklický graf jednoho cyklu (`grand-finale.plan/v1`), který říká, kdy se ověřuje, koho se systém ptá, jak se důkazy ověřují a co se za jakých podmínek smí stát."
+en.definition = "A typed acyclic graph of one cycle (`grand-finale.plan/v1`) that says when to check, whom to ask, how evidence is verified and what may happen under which conditions."
+cs.forms = ["plán", "plánu", "plánem", "plány"]
+en.forms = ["plan", "plans", "plan's"]
+
+[[term]]
+id = "scenario"
+group = "plan"
+cs.name = "scénář"
+en.name = "scenario"
+cs.definition = "Popis situace v čase (`grand-finale.scenario/v1`), kterým simulátor přehraje plán se syntetickými událostmi a ověří očekávaný výsledek."
+en.definition = "A situation described in time (`grand-finale.scenario/v1`) with which the simulator replays a plan on synthetic events and checks the expected result."
+cs.forms = ["scénář", "scénáře", "scénáři", "scénářů"]
+en.forms = ["scenario", "scenarios"]
+
+[[term]]
+id = "plan-revision"
+group = "plan"
+cs.name = "revize plánu"
+en.name = "plan revision"
+cs.definition = "Konkrétní verze plánu; běžet smí jen revize, kterou principál autorizoval."
+en.definition = "One particular version of the plan; only a revision the principal authorized may run."
+cs.forms = ["revize plánu", "revizi plánu", "revize", "revizi"]
+en.forms = ["plan revision", "revision", "revisions"]
+
+[[term]]
+id = "plan-digest"
+group = "plan"
+cs.name = "otisk plánu"
+en.name = "plan digest"
+cs.definition = "SHA-256 kanonické podoby plánu bez autorizace a bez rozložení v editoru, tedy přesně to, co principál podepsal."
+en.definition = "SHA-256 of the canonical plan without its authorization and without the editor layout, which is exactly what the principal signed."
+cs.forms = ["otisk plánu", "otisku plánu", "otiskem plánu"]
+en.forms = ["plan digest", "plan's digest"]
+
+[[term]]
+id = "authorization"
+group = "plan"
+cs.name = "autorizace"
+en.name = "authorization"
+cs.definition = "Podpis principála nad otiskem plánu; jakákoli změna obsahu ho zneplatní a plán se pozastaví."
+en.definition = "The principal's signature over the plan digest; any change of the content voids it and the plan pauses."
+cs.forms = ["autorizace", "autorizaci", "autorizací", "autorizovaná revize", "autorizovanou revizi", "neautorizovaná revize"]
+en.forms = ["authorization", "authorized revision", "unauthorized revision"]
+
+[[term]]
+id = "canonical-json"
+group = "plan"
+cs.name = "kanonický JSON GF-CJ1"
+en.name = "GF-CJ1 canonical JSON"
+cs.definition = "Jednoznačný zápis JSON, nad kterým se počítají otisky a podpisy, aby stejný obsah dal vždy stejné bajty."
+en.definition = "The one unambiguous way to write the JSON that digests and signatures are computed over, so that the same content always gives the same bytes."
+cs.forms = ["kanonickým json gf-cj1", "kanonický json gf-cj1", "gf-cj1"]
+en.forms = ["gf-cj1 canonical json", "gf-cj1"]
+
+[[term]]
+id = "policy"
+group = "plan"
+cs.name = "politika"
+en.name = "policy"
+cs.definition = "Skript v jazyce Rhai, který navrhuje cestu nebo hodnotu v mezích uzlu; rozhoduje a vynucuje vždy Rust hostitel."
+en.definition = "A script in the Rhai language that proposes a route or a value within the bounds of its node; the Rust host always decides and enforces."
+cs.forms = ["politika", "politiky", "politice", "politiku", "politikou", "politik"]
+en.forms = ["policy", "policies"]
+
+[[term]]
+id = "validator"
+group = "plan"
+cs.name = "validátor"
+en.name = "validator"
+cs.definition = "Statická kontrola plánu před spuštěním, která mimo jiné odmítne plán porušující invariant S1."
+en.definition = "A static check of the plan before it runs; among other things it refuses a plan that breaks invariant S1."
+cs.forms = ["validátor", "validátoru", "validátorem"]
+en.forms = ["validator"]
+
+[[term]]
+id = "cycle"
+group = "cycle"
+cs.name = "cyklus"
+en.name = "cycle"
+cs.definition = "Jedno opakování plánu od výzvy po uzavření; opakování nese uzel `schedule`, nikdy hrana grafu."
+en.definition = "One repetition of the plan from the challenge to its close; the `schedule` node carries the repetition, never an edge of the graph."
+cs.forms = ["cyklus", "cyklu", "cyklem", "cykly", "cyklů"]
+en.forms = ["cycle", "cycles", "cycle's"]
+
+[[term]]
+id = "schedule"
+group = "cycle"
+cs.name = "plánovač"
+en.name = "schedule"
+cs.definition = "Vstupní uzel každého cyklu, podle kterého je cyklus *k* na řadě v čase `first + k * every`."
+en.definition = "The entry node of every cycle, by which cycle *k* is due at `first + k * every`."
+cs.forms = ["plánovač", "plánovače", "plánovači"]
+en.forms = ["schedule"]
+
+[[term]]
+id = "challenge"
+group = "cycle"
+cs.name = "výzva"
+en.name = "challenge"
+cs.definition = "Čerstvá žádost o potvrzení s vlastním jednorázovým kódem (nonce), vázaná na plán, cyklus a účel, takže stará odpověď neplatí."
+en.definition = "A fresh request for confirmation with its own one-time code (nonce), bound to the plan, the cycle and the purpose, so that an old answer does not count."
+cs.forms = ["výzva", "výzvy", "výzvě", "výzvu", "výzvou", "výzev"]
+en.forms = ["challenge", "challenges"]
+
+[[term]]
+id = "window"
+group = "cycle"
+cs.name = "okno"
+en.name = "window"
+cs.definition = "Doba, po kterou plán čeká na vědomé potvrzení principála."
+en.definition = "The time for which the plan waits for the principal's deliberate confirmation."
+cs.forms = ["okno", "okna", "okně", "oknem"]
+en.forms = ["window", "windows"]
+
+[[term]]
+id = "confirmation"
+group = "cycle"
+cs.name = "potvrzení"
+en.name = "confirmation"
+cs.definition = "Vědomá podepsaná odpověď principála na čerstvou výzvu doručená v okně; aktivita ani otevření odkazu potvrzením nejsou."
+en.definition = "The principal's deliberate signed answer to a fresh challenge, received within the window; neither activity nor an opened link is one."
+cs.forms = ["potvrzení", "potvrzením"]
+en.forms = ["confirmation", "confirmations"]
+
+[[term]]
+id = "branch"
+group = "cycle"
+cs.name = "větvení"
+en.name = "branch"
+cs.definition = "Uzel, ve kterém politika vybere jednu z deklarovaných cest."
+en.definition = "A node in which a policy picks one of the declared routes."
+cs.forms = ["větvení"]
+en.forms = ["branch", "branches"]
+
+[[term]]
+id = "attestation"
+group = "cycle"
+cs.name = "atestace"
+en.name = "attestation"
+cs.definition = "Podepsané prohlášení přítele, zda principála zastihl (`contact`) nebo ne (`no_contact`), vázané na plán, cyklus a výzvu."
+en.definition = "A friend's signed statement that they reached the principal (`contact`) or did not (`no_contact`), bound to the plan, the cycle and the challenge."
+cs.forms = ["atestace", "atestaci", "atestací", "svědectví"]
+en.forms = ["attestation", "attestations"]
+
+[[term]]
+id = "action"
+group = "cycle"
+cs.name = "akce, účinek"
+en.name = "action, effect"
+cs.definition = "Předem autorizovaný krok plánu (zpráva, předání, zveřejnění), který má vlastní podmínky a v této verzi je vždy simulovaný."
+en.definition = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
+cs.forms = ["účinek", "účinku", "účinky", "účinkem", "účinků"]
+en.forms = ["effect", "effects", "action", "actions"]
+
+[[term]]
+id = "pause"
+group = "cycle"
+cs.name = "pauza"
+en.name = "pause"
+cs.definition = "Bezpečné zastavení plánu, dokud principál neautorizuje novou revizi."
+en.definition = "A safe stop of the plan until the principal authorizes a new revision."
+cs.forms = ["pauza", "pauzy", "pauzu", "pauze"]
+en.forms = ["pause", "pauses"]
+
+[[term]]
+id = "complete"
+group = "cycle"
+cs.name = "uzavření cyklu"
+en.name = "complete"
+cs.definition = "Konec cyklu: `confirmed` vynuluje počítadlo zmeškání, `missed` ho zvýší."
+en.definition = "The end of a cycle: `confirmed` resets the count of missed cycles, `missed` raises it."
+cs.forms = ["uzavření cyklu", "cyklus se uzavře"]
+en.forms = ["cycle closes", "closes the cycle", "close of the cycle"]
+
+[[term]]
+id = "loss-of-contact"
+group = "states"
+cs.name = "ztráta kontaktu"
+en.name = "loss of contact"
+cs.definition = "Stav scénáře, kdy plán nedostal platné potvrzení; vede k eskalaci nebo k pauze a nikdy není prohlášením o smrti."
+en.definition = "The state in which the plan received no valid confirmation; it leads to escalation or to a pause and is never a statement about death."
+cs.forms = ["ztráta kontaktu", "ztráty kontaktu", "ztrátu kontaktu", "ztrátě kontaktu"]
+en.forms = ["loss of contact"]
+
+[[term]]
+id = "verified-silence"
+group = "states"
+cs.name = "ověřené mlčení"
+en.name = "verified silence (`elapsed`)"
+cs.definition = "Okno skončilo bez potvrzení a všechny požadované kanály byly po celé okno prokazatelně zdravé a úplné."
+en.definition = "The window ended without a confirmation, and every required channel was shown to be healthy and complete for the whole window."
+cs.forms = ["ověřené mlčení", "ověřeného mlčení", "ověřeným mlčením", "ověřené ticho", "ověřeným tichem"]
+en.forms = ["verified silence"]
+
+[[term]]
+id = "unknown"
+group = "states"
+cs.name = "neznámý stav"
+en.name = "unknown (`unknown`)"
+cs.definition = "Výsledek, kdy nelze doložit, že pozorování bylo úplné (nebo politika selhala); neznámý stav plán pozastaví a nikdy nevede k účinku."
+en.definition = "The result when it cannot be shown that the observation was complete, or a policy failed; it pauses the plan and never leads to an effect."
+cs.forms = ["neznámý stav", "neznámého stavu", "neznámým stavem", "stav je neznámý", "neznámý", "neznámé"]
+en.forms = ["unknown"]
+
+[[term]]
+id = "channel-health"
+group = "states"
+cs.name = "zdraví kanálu"
+en.name = "channel health"
+cs.definition = "Hlášení, zda kanál po dané období doručoval zdravě a úplně; bez něj se mlčení nepočítá."
+en.definition = "A report whether a channel delivered healthily and completely over a period; without it silence does not count."
+cs.forms = ["zdraví kanálu", "zdraví kanálů"]
+en.forms = ["channel health", "health report", "health reports"]
+
+[[term]]
+id = "escalation"
+group = "states"
+cs.name = "eskalace"
+en.name = "escalation"
+cs.definition = "Přechod od mlčení principála k dotazu na registrované přátele."
+en.definition = "The step from the principal's silence to asking the registered friends."
+cs.forms = ["eskalace", "eskalaci", "eskalací"]
+en.forms = ["escalation"]
+
+[[term]]
+id = "quorum"
+group = "states"
+cs.name = "shoda přátel"
+en.name = "friends' quorum (`quorum`)"
+cs.definition = "Splněna (`met`), když aspoň *k* různých přátel s různými klíči atestuje, že principála nezastihli."
+en.definition = "Met (`met`) when at least *k* different friends with different keys attest that they did not reach the principal."
+cs.forms = ["shoda přátel", "shody přátel", "shodu přátel", "shodě přátel", "shodou přátel", "kvorum", "kvóra", "kvora"]
+en.forms = ["friends' quorum", "quorum"]
+
+[[term]]
+id = "node-agreement"
+group = "states"
+cs.name = "shoda uzlů (serverů)"
+en.name = "node agreement"
+cs.definition = "Nezávislí koordinátoři podepíšou stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín; bez shody nastává pauza."
+en.definition = "Independent coordinators sign the same plan revision, cycle, action, round, evidence position and deadline; without agreement the plan pauses."
+cs.forms = ["shoda uzlů", "shody uzlů", "shodu uzlů", "shodě uzlů", "shodou uzlů", "shoda serverů", "shody serverů", "shodu serverů", "shodě serverů", "shodou serverů"]
+en.forms = ["node agreement"]
+
+[[term]]
+id = "hold"
+group = "states"
+cs.name = "ochranná lhůta"
+en.name = "hold (grace period)"
+cs.definition = "Čas mezi shodou a účinkem, během kterého může principál účinek ještě zrušit."
+en.definition = "The time between the agreement and the effect in which the principal can still cancel it."
+cs.forms = ["ochranná lhůta", "ochranné lhůty", "ochranné lhůtě", "ochrannou lhůtu", "ochrannou lhůtou"]
+en.forms = ["hold", "grace period"]
+
+[[term]]
+id = "stand-down"
+group = "states"
+cs.name = "odvolání"
+en.name = "stand-down"
+cs.definition = "Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená."
+en.definition = "The principal's signed statement that cancels the effect when it arrives before the hold ends; a later one is only recorded."
+cs.forms = ["odvolání", "odvoláním"]
+en.forms = ["stand-down", "stands the cycle down", "stand down"]
+
+[[term]]
+id = "invariants"
+group = "states"
+cs.name = "invarianty S1 a R1"
+en.name = "safety invariants S1 and R1"
+cs.definition = "Každá cesta k akci projde ověřeným mlčením a splněnou shodou přátel a nikdy neznámým stavem: S1 to kontroluje validátor staticky, R1 runtime na skutečné cestě (v rozhodovací stopě jako `invariant.r1`)."
+en.definition = "Every path to an action passes verified silence and a met friends' quorum and never an unknown state: the validator checks S1 statically, the runtime checks R1 on the path taken (`invariant.r1` in the trace)."
+cs.forms = ["invariant s1", "invariantu s1", "invariant r1", "invariant", "invarianty"]
+en.forms = ["invariant s1", "invariant r1", "invariant", "invariants"]
+
+[[term]]
+id = "evidence-log"
+group = "running"
+cs.name = "log důkazů"
+en.name = "evidence log"
+cs.definition = "Jen připisovaný záznam podepsaných důkazů, ve kterém pozici a čas přijetí přiděluje hostitel, nikdy odesílatel."
+en.definition = "An append-only record of signed evidence in which the host, never the sender, assigns the position and the time of receipt."
+cs.forms = ["log důkazů", "logu důkazů", "deník důkazů", "deníku důkazů", "deník", "deníku", "deníkem"]
+en.forms = ["evidence log", "log of signed evidence"]
+
+[[term]]
+id = "channel"
+group = "running"
+cs.name = "kanál"
+en.name = "channel"
+cs.definition = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
+en.definition = "The way challenges and answers travel (e-mail, SMS, Git and others); every channel is simulated in this version."
+cs.forms = ["kanál", "kanálu", "kanálem", "kanály", "kanálů", "kanálech"]
+en.forms = ["channel", "channels"]
+
+[[term]]
+id = "trace"
+group = "running"
+cs.name = "rozhodovací stopa"
+en.name = "trace"
+cs.definition = "Deterministický výstup vyhodnocení: co by systém udělal a proč, se svým otiskem."
+en.definition = "The deterministic output of an evaluation: what the system would do and why, with a digest of its own."
+cs.forms = ["rozhodovací stopa", "rozhodovací stopy", "rozhodovací stopě", "stopa", "stopy", "stopě", "stopu"]
+en.forms = ["trace", "traces"]
+
+[[term]]
+id = "intent"
+group = "running"
+cs.name = "záměr"
+en.name = "intent"
+cs.definition = "Účinek, který by vyhodnocení spustilo; jádro záměry jen vytváří a samo nic neodesílá."
+en.definition = "An effect the evaluation would start; the engine only creates intents and sends nothing itself."
+cs.forms = ["záměr", "záměru", "záměry", "záměrů"]
+en.forms = ["intent", "intents"]
+
+[[term]]
+id = "adapter"
+group = "running"
+cs.name = "adaptér"
+en.name = "adapter"
+cs.definition = "Typovaná hranice mezi jádrem a okolím (hodiny, důkazy, úložiště, koordinace, akce)."
+en.definition = "A typed boundary between the engine and its surroundings (clock, evidence, storage, coordination, actions)."
+cs.forms = ["adaptér", "adaptéru", "adaptéry", "adaptérů"]
+en.forms = ["adapter", "adapters"]
+
+[[term]]
+id = "inert-adapter"
+group = "running"
+cs.name = "neaktivní adaptér"
+en.name = "inert adapter"
+cs.definition = "Skutečný adaptér registrovaný jen jako popis toho, co by potřeboval; odmítne se vytvořit, takže skutečný účinek nevznikne."
+en.definition = "A real adapter registered only as a description of what it would need; it refuses to be constructed, so no real effect can arise."
+cs.forms = ["neaktivní adaptér", "neaktivní adaptéry", "neaktivních adaptérů"]
+en.forms = ["inert adapter", "inert adapters"]
+
+[[term]]
+id = "simulated-effect"
+group = "running"
+cs.name = "simulovaný účinek"
+en.name = "simulated effect"
+cs.definition = "Účinek zapsaný do lokální schránky (`effect.simulated_release`, `effect.simulated_notify`), který neopustí proces."
+en.definition = "An effect written to a local outbox (`effect.simulated_release`, `effect.simulated_notify`) that never leaves the process."
+cs.forms = ["simulovaný účinek", "simulované účinky", "simulovaného účinku", "simulovaných účinků"]
+en.forms = ["simulated effect", "simulated effects"]
+
+[[term]]
+id = "test-key"
+group = "running"
+cs.name = "testovací klíč"
+en.name = "test key"
+cs.definition = "Veřejně odvoditelný klíč, kterým podepisují fixtures a simulátor; neplatí pro žádnou službu a skutečný plán ho nesmí použít."
+en.definition = "A publicly derivable key the fixtures and the simulator sign with; no service accepts it and a real plan may not use it."
+cs.forms = ["testovací klíč", "testovací klíče", "testovacím klíčem", "testovacích klíčů", "testovacími klíči"]
+en.forms = ["test key", "test keys"]

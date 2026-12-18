@@ -60,27 +60,76 @@
     }
   });
 
-  // The sidebar is a Flowbite drawer on phones and, where it says data-persistent="lg", a rail
-  // from lg up on every page. Flowbite marks it
-  // aria-hidden on init and leaves that on a visible rail (axe aria-hidden-focus): on a rail drop
-  // aria-hidden and inert; a closed drawer is inert. Each attribute is
-  // written only when its value changes, or the observer would fire on its own writes forever.
+  // Flowbite owns the drawer and backdrop. The shell keeps keyboard focus and the
+  // accessibility state in sync when the same drawer becomes a persistent desktop rail.
   document.addEventListener('DOMContentLoaded', () => {
     const drawer = document.getElementById('sidebar');
-    if (!drawer) return;
+    const toggle = document.querySelector('[data-drawer-toggle="sidebar"]');
+    const close = drawer.querySelector('[data-drawer-hide="sidebar"]');
+    const scroll = drawer.querySelector('[data-sidebar-scroll]');
+    const background = [...document.querySelectorAll('body > nav, #main-content, body > a[href="#main"]')];
     const wide = window.matchMedia('(min-width: 1024px)');
-    const sync = () => {
-      if (wide.matches && drawer.dataset.persistent === 'lg') {
-        if (drawer.hasAttribute('aria-hidden')) drawer.removeAttribute('aria-hidden');
-        if (drawer.inert) drawer.inert = false;
-        return;
+    let wasOpen = false;
+    // The browser may drop the focus of a link that narrowing hides before the change is announced,
+    // so the sidebar remembers that it held it.
+    let held = false;
+    document.addEventListener('focusin', (event) => { held = drawer.contains(event.target); });
+
+    const revealCurrent = () => {
+      const current = scroll.querySelector('[aria-current="page"]');
+      if (!current) return;
+      const frame = scroll.getBoundingClientRect();
+      const item = current.getBoundingClientRect();
+      if (item.top < frame.top || item.bottom > frame.bottom) {
+        scroll.scrollTop += item.top - frame.top - 12;
       }
-      const closed = drawer.getAttribute('aria-modal') !== 'true';
-      if (drawer.inert !== closed) drawer.inert = closed;
     };
+    const sync = () => {
+      const open = !wide.matches && drawer.getAttribute('aria-modal') === 'true';
+      if (wide.matches && drawer.hasAttribute('aria-hidden')) drawer.removeAttribute('aria-hidden');
+      drawer.inert = !wide.matches && !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      for (const element of background) element.inert = open;
+      if (open && !wasOpen) {
+        revealCurrent();
+        close.focus({ preventScroll: true });
+      } else if (wasOpen && !open) {
+        if (wide.matches) {
+          const current = scroll.querySelector('[aria-current="page"]') || scroll.querySelector('a');
+          current.focus({ preventScroll: true });
+        } else {
+          toggle.focus({ preventScroll: true });
+        }
+      }
+      wasOpen = open;
+    };
+
     new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ['aria-hidden', 'aria-modal'] });
-    wide.addEventListener('change', sync);
+    wide.addEventListener('change', () => {
+      if (wide.matches && drawer.getAttribute('aria-modal') === 'true') {
+        window.FlowbiteInstances.getInstance('Drawer', 'sidebar').hide();
+      } else if (!wide.matches && held) {
+        toggle.focus({ preventScroll: true });
+      }
+      sync();
+      if (wide.matches) revealCurrent();
+    });
+    drawer.addEventListener('keydown', (event) => {
+      if (!wasOpen || event.key !== 'Tab') return;
+      const last = [...scroll.querySelectorAll('a[href]')].at(-1);
+      const from = document.activeElement;
+      if ((event.shiftKey && from === close) || (!event.shiftKey && from === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : close).focus();
+      }
+    });
+    drawer.addEventListener('click', (event) => {
+      if (wasOpen && event.target.closest('a[href]') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        window.FlowbiteInstances.getInstance('Drawer', 'sidebar').hide();
+      }
+    });
     sync();
+    if (wide.matches) revealCurrent();
   });
 
   document.addEventListener('alpine:init', () => {
@@ -98,12 +147,39 @@
       },
     }));
 
+    // Narrows the lists inside it as the reader types, without accents or case; a group left with
+    // nothing to show goes too.
+    Alpine.data('filter', () => ({
+      q: '',
+      shown: 0,
+      init() {
+        this.apply();
+        this.$watch('q', () => this.apply());
+      },
+      apply() {
+        const plain = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        const words = plain(this.q).split(/\s+/).filter(Boolean);
+        this.shown = 0;
+        for (const group of this.$root.querySelectorAll('[data-filter-group]')) {
+          let kept = 0;
+          for (const item of group.querySelectorAll('[data-filter-item]')) {
+            const text = plain(item.textContent);
+            item.hidden = !words.every((w) => text.includes(w));
+            if (!item.hidden) kept += 1;
+          }
+          group.hidden = kept === 0;
+          this.shown += kept;
+        }
+      },
+    }));
+
     Alpine.data('search', () => ({
       shown: false,
       ready: false,
       q: '',
       docs: [],
       async open() {
+        if (document.getElementById('sidebar').getAttribute('aria-modal') === 'true') return;
         this.shown = true;
         this.$nextTick(() => this.$refs.q.focus());
         if (this.ready) return;

@@ -1,0 +1,28 @@
+id: I0194
+milestone: M008
+title: "Every audience tells its story in four lengths: a sentence, a lead, a paragraph and one A4 page"
+slug: audience-story-lengths
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each audience page has its person's story as a sentence on cards and links, a lead under the title, a paragraph in the story and a sheet that prints on exactly one A4 page, composed from the fields the page already has and from the engine's run."
+why: "The second half of the owner's order of 2026-12-18 in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e: 'rozvin vsechny pribehy na perex, vetu, odstavec + a4'. I0193 did the twelve scenarios."
+scope:
+  - "registry/"
+  - "xtask/"
+  - "site/"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/audience-pages-meet-the-bar.v1.md"
+depends_on: [I0193]
+acceptance_criteria:
+  - "Every audience has a sentence and a lead in both languages, and cargo xtask gen judges its story by the same limits as a scenario's"
+  - "The scenario and the audience pages share one sheet and one view switch"
+  - "Every audience sheet prints on exactly one A4 page in both languages"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production, with the printed page"
+created_at: 2026-12-18
+updated_at: 2026-12-18

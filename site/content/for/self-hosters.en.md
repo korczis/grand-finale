@@ -10,7 +10,7 @@ alt = "pro-koho/integratori/"
 alt_lang = "cs"
 at_risk = false
 decision = "The node agreement threshold (2 of 3) within a round decides; after the last round without agreement the plan pauses."
-helps = "The same decision engine runs on a server, on the command line and in a browser, and reaches the same result bit for bit. The running plan enforces authority, not a form."
+helps = "The same decision engine runs on the command line and in a browser, and reaches the same result bit for bit. The running plan enforces authority, not a form. The plan's nodes are only simulated so far."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
@@ -21,10 +21,10 @@ og_alt = "For integrators and self-hosters: one plan, one decision – A Grand F
 og_image = "social/en/audience-self-hosters.png"
 path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
-situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
 templates = []
 title_tag = "For integrators and self-hosters: one plan, one decision"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -39,7 +39,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.also]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -669,11 +669,11 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
-description = "Shares: A safe path to an effect"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
+description = "Shares: Node agreement on the same state · Simulator with virtual time"
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
@@ -696,8 +696,151 @@ path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
 
+[extra.sheet]
+else_title = "What can happen"
+lead = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes in the simulation and watches what the plan does. It stops. One node alone must not decide."
+name = "Vít"
+source = "The times and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "A valid confirmation any time before the effect closes the cycle."
+when = "After a valid confirmation"
+
+[[extra.sheet.else]]
+then = "Missing node agreement is a pause, never silent consent."
+when = "When the state is unknown"
+
+[[extra.sheet.else]]
+then = "The simulated effect goes to a local outbox once per effect id, even after a restart."
+when = "When the effect's conditions hold"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "No node agreement: pause"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines one day. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The same decision engine runs on the command line and in a browser, and reaches the same result bit for bit. The running plan enforces authority, not a form. The plan's nodes are only simulated so far."]
+title = "How the plan helps"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
+title = "Step by step"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["The node agreement threshold (2 of 3) within a round decides; after the last round without agreement the plan pauses."]
+title = "The deciding moment"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale runs nothing for you: no hosted service, no backups and no monitoring of your machines."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+scenario = "no-agreement"
+
+[extra.story]
+name = "Vít"
+paragraph = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines one day. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+perex = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes in the simulation and watches what the plan does. It stops. One node alone must not decide."
+sentence = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.use_case]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"

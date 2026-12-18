@@ -19,13 +19,14 @@
 //                   other entities of the family show as theirs (one plan graph is not the same
 //                   visual when each page selects its own node or plays its own trace on it)
 //   non-interactive an engine trace in the record, and no component on the page that plays it
-//   untested        a component on the page, and no browser spec that names its section
+//   untested        a component on the page, and no browser spec that names its section or, in a
+//                   comment "@covers <kind> ...", the kind of page it walks from the sitemap
 // A page with none is `sufficient`. A journey is walked for every audience in both languages: home,
 // the audience, its use case, a rule it rests on, the simulation step where that rule decided, the
 // simulation, the editor. Exit 1 when a page is broken or unreachable or a journey stops; the rest
 // is reported.
 //
-//   node scripts/page-inventory.mjs <public dir> --site <base url> [--json <file>] [--md <file>]
+//   node scripts/page-inventory.mjs <public dir> --site <base url> [--bar <file>] [--json <file>] [--md <file>]
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -81,12 +82,15 @@ export function measure(html) {
     visuals: [
       ...tags(main, 'img').map((t) => ({ type: 'img', source: attr(t, 'src'), alt: attr(t, 'alt') })),
       ...tags(main, 'svg').filter((t) => attr(t, 'role') === 'img').map((t) => ({ type: 'svg', source: 'inline', alt: attr(t, 'aria-label') ?? '(labelled inside)' })),
-      ...tags(main, 'figure').filter((t) => attr(t, 'data-graph')).map((t) => ({ type: 'graph', source: `${attr(t, 'data-graph')}${(attr(t, 'x-data') ?? '').match(/,\s*'([^']+)'\s*\)/)?.[1].replace(/^/, '#') ?? ''}`, alt: attr(t, 'aria-label') ?? '(text version)' })),
+      ...tags(main, 'figure').filter((t) => attr(t, 'data-graph')).map((t) => ({ type: 'graph', source: `${attr(t, 'data-graph')}${(attr(t, 'x-data') ?? '').match(/^gfGraph\('[^']*',\s*'([^']+)'/)?.[1].replace(/^/, '#') ?? ''}`, alt: attr(t, 'aria-label') ?? '(text version)' })),
     ],
     components: [...main.matchAll(/\sx-data="\s*([A-Za-z_]\w*)/g)].map((m) => m[1]),
     disclosures: tags(main, 'details').length,
     text: textOf(main),
-    prose: textOf(main.replace(/<details\b[^>]*data-engineers[\s\S]*?<\/details>/gi, ' ')),
+    // Code and what the page itself marks as English (an engine record, a cited work) is no text
+    // left untranslated.
+    prose: textOf(main.replace(/<details\b[^>]*data-engineers[\s\S]*?<\/details>/gi, ' ')
+      .replace(/<code\b[^>]*>[^<]*<\/code>/gi, ' ').replace(/<(\w+)\b[^>]*\slang="en"[^>]*>[^<]*<\/\1>/gi, ' ')),
   };
 }
 
@@ -101,7 +105,15 @@ export function readRecords(dir) {
   return out;
 }
 
-const keyOf = ({ kind, id }) => (id ? `${kind}:${id}` : kind);
+// A list names itself by its guide kind or connector facet, an entity by its id.
+const keyOf = (x) => [x.kind, x.id ?? x.catalog_key ?? [x.family, x.facet, x.value].filter(Boolean).join('/')].filter(Boolean).join(':');
+
+// What a page shows as its own: a graph it plays its own run on is its own, and a drawn person is
+// the person's on every page that tells their story.
+const sharable = (extra, v) => v.source === 'inline' || (v.type === 'graph' && Boolean(extra.sim || extra.cases)) || /\/gen\/audience-[^/]*$/.test(v.source);
+
+// The page a relation's path opens: it may name a moment on that page (?step=4#s4).
+const pageOf = (p) => p.split(/[?#]/)[0];
 
 // Every typed relation of a record: an object with a `path` to a page, or a `*_path` field. The
 // breadcrumb trail is navigation, and an object with a `url` points out of the site.
@@ -199,12 +211,15 @@ export function journeys({ records, pages, site }) {
   });
 }
 
+// The kinds of page a browser spec says it walks: "// @covers entry catalog".
+export const covered = (src) => [...src.matchAll(/^\/\/ @covers (.+)$/gm)].flatMap((m) => m[1].trim().split(/\s+/));
+
 // records: address -> { file, front }; pages: URL -> html; specs: spec file -> source.
 export function inventory({ records, pages, site, policy, specs, exists }) {
   const { ins, outs } = graph(pages, site);
   const depth = depths(pages, site);
   const seen = new Map([...pages].map(([u, html]) => [u, measure(html)]));
-  const at = (p) => site + p.split('#')[0];
+  const at = (p) => site + pageOf(p);
   const entities = new Map();
   for (const [p, r] of records) {
     const key = keyOf(r.front.extra);
@@ -216,7 +231,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
   const shows = new Map();
   for (const [p, r] of records) {
     const m = seen.get(at(p));
-    for (const source of new Set((m?.visuals ?? []).map((v) => v.source))) {
+    for (const source of new Set((m?.visuals ?? []).filter((v) => !sharable(r.front.extra, v)).map((v) => v.source))) {
       const k = `${r.front.extra.kind} ${r.front.extra.lang} ${source}`;
       shows.set(k, [...(shows.get(k) ?? []), keyOf(r.front.extra)]);
     }
@@ -235,7 +250,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
       const html = pages.get(url);
       if (!html) { add('broken', lang, `${r.file} is not in the built sitemap`); continue; }
       const m = seen.get(url);
-      const rel = relations(extra).map((x) => ({ ...x, to: entityAt.get(x.path.split('#')[0]) ?? null }));
+      const rel = relations(extra).map((x) => ({ ...x, to: entityAt.get(pageOf(x.path)) ?? null }));
       for (const x of rel.filter((y) => !y.to)) add('broken', lang, `relation ${x.type} -> ${x.path}`);
       for (const b of brokenLinks(html, url, site, pages, exists)) add('broken', lang, b);
       if (m.og_image?.startsWith(site) && !exists(m.og_image.slice(site.length))) add('broken', lang, `social card ${m.og_image}`);
@@ -255,12 +270,12 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
       const trace = [extra.steps, extra.timeline].find((s) => Array.isArray(s) && s.some((x) => x?.engine_rule));
       if (trace && !m.components.length) add('non-interactive', lang, `${trace.length} engine steps, no component plays them`);
       if (extra.id && !m.visuals.length && !m.components.length) add('missing', lang, 'a visual or a component');
-      for (const v of new Set(m.visuals.filter((x) => x.source !== 'inline' && !(x.type === 'graph' && extra.sim)).map((x) => x.source))) {
+      for (const v of new Set(m.visuals.filter((x) => !sharable(extra, x)).map((x) => x.source))) {
         const others = shows.get(`${extra.kind} ${lang} ${v}`).filter((k) => k !== key);
         if (extra.id && others.length) add('redundant', lang, `visual ${v.replace(/^.*?\/(?=gen\/|img\/)/, '')} also shown by ${others.join(', ')}`);
       }
       const section = r.path.split('/').slice(0, lang === 'en' ? 2 : 1).join('/');
-      const tests = Object.entries(specs).filter(([, src]) => (section && section !== 'en' ? src.includes(`${section}/`) : /goto\((?:BASE|home|`\$\{BASE\}(?:en\/)?`)/.test(src))).map(([f]) => f).sort();
+      const tests = Object.entries(specs).filter(([, src]) => covered(src).includes(extra.kind) || (section && section !== 'en' ? src.includes(`${section}/`) : /goto\((?:BASE|home|`\$\{BASE\}(?:en\/)?`)/.test(src))).map(([f]) => f).sort();
       if (m.components.length && !tests.length) add('untested', lang, `${[...new Set(m.components)].join(', ')} runs in no spec of ${section}/`);
       pagesOf[lang] = {
         url, source: `site/content/${r.file}`, title: m.title, description: m.description, words: m.words,
@@ -288,7 +303,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
     return {
       entity: key, kind: any.extra.kind, id: any.extra.id ?? null, template: any.template,
       generator: 'xtask/src/site.rs', status: any.extra.status ?? null,
-      audiences: [...new Set(relations(any.extra).map((r) => entityAt.get(r.path.split('#')[0])).filter((k) => k?.startsWith('audience:')))],
+      audiences: [...new Set(relations(any.extra).map((r) => entityAt.get(pageOf(r.path))).filter((k) => k?.startsWith('audience:')))],
       purpose: any.extra.question ?? any.description,
       simulation: any.extra.sim?.scenario ?? null,
       pages: pagesOf, findings,
@@ -298,7 +313,9 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
     };
   }).sort((a, b) => (a.priority ?? 9) - (b.priority ?? 9) || b.findings.length - a.findings.length || a.entity.localeCompare(b.entity));
   const unrecorded = [...pages.keys()].filter((u) => !records.has(u.slice(site.length))).map((u) => u.slice(site.length));
-  return { rows, unrecorded, journeys: journeys({ records, pages, site }) };
+  const kinds = new Set(rows.map((r) => r.kind));
+  const strangers = [...new Set(Object.values(specs).flatMap(covered))].filter((k) => !kinds.has(k));
+  return { rows, unrecorded, strangers, journeys: journeys({ records, pages, site }) };
 }
 
 export function summary({ rows, unrecorded, journeys: walks }) {
@@ -332,8 +349,23 @@ ${found.map((r) => `- **${r.entity}** (priority ${r.priority})\n${r.findings.map
 `;
 }
 
+// The bar (site/page-bar.json): the only findings a page may still have, by entity and class. A new
+// finding is refused, and so is an allowance no page needs any more, so the list only gets shorter.
+export function bar({ rows }, allowed) {
+  const out = [];
+  const found = new Map(rows.map((r) => [r.entity, new Set(r.findings.map((f) => f.class))]));
+  for (const r of rows) {
+    for (const f of r.findings.filter((x) => !(allowed[r.entity] ?? []).includes(x.class))) out.push(`${r.entity} (${f.lang}) ${f.class}: ${f.detail}`);
+  }
+  for (const [entity, classes] of Object.entries(allowed)) {
+    for (const c of classes) if (!found.get(entity)?.has(c)) out.push(`site/page-bar.json still allows ${entity} ${c}, which is gone; remove it`);
+  }
+  return out;
+}
+
 // The findings that refuse a build.
-export const refusals = ({ rows, journeys: walks }) => [
+export const refusals = ({ rows, journeys: walks, strangers = [] }) => [
+  ...strangers.map((k) => `a browser spec says @covers ${k}, and no page is of that kind`),
   ...rows.flatMap((r) => r.findings
     .filter((f) => f.class === 'broken' || f.detail === 'unreachable from the home page')
     .map((f) => `${r.entity} (${f.lang}): ${f.detail}`)),
@@ -344,7 +376,7 @@ function cli(argv) {
   const opt = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
   const dir = argv[0];
   if (!dir || dir.startsWith('--') || !opt('--site')) {
-    console.error('usage: node scripts/page-inventory.mjs <public dir> --site <base url> [--json <file>] [--md <file>]');
+    console.error('usage: node scripts/page-inventory.mjs <public dir> --site <base url> [--bar <file>] [--json <file>] [--md <file>]');
     return 2;
   }
   const site = opt('--site').replace(/\/?$/, '/');
@@ -360,6 +392,10 @@ function cli(argv) {
   if (opt('--json')) fs.writeFileSync(opt('--json'), `${JSON.stringify({ schema: 'grand-finale.page-inventory/v1', site, ...result }, null, 2)}\n`);
   if (opt('--md')) fs.writeFileSync(opt('--md'), summary(result));
   const refused = refusals(result);
+  if (opt('--bar')) {
+    const said = new Set(refused.map((f) => f.split(': ').at(-1)));
+    refused.push(...bar(result, JSON.parse(fs.readFileSync(opt('--bar'), 'utf8')).allowed).filter((f) => !said.has(f.split(': ').at(-1))));
+  }
   const ok = result.rows.filter((r) => !r.findings.length).length;
   console.log(`page-inventory: ${result.rows.length} entities, ${pages.size} pages, ${ok} sufficient, ${result.journeys.filter((w) => w.ok).length}/${result.journeys.length} journeys, ${refused.length} refusal(s)`);
   for (const f of refused) console.error(`  ${f}`);

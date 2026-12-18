@@ -121,6 +121,11 @@ def Evidence.isAck : Evidence → Bool
   | .ack .. => true
   | _ => false
 
+/-- Is this evidence the principal's stand-down? -/
+def Evidence.isCancel : Evidence → Bool
+  | .cancel .. => true
+  | _ => false
+
 /-- `evidence.rs`, `LogEntry` as received: the receive time may fail to parse (`none`). -/
 structure RawEntry where
   seq : Nat

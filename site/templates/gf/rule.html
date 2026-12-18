@@ -12,11 +12,16 @@
   <table class="w-full text-left text-base sm:text-sm text-body">
     <tbody>
       {%- for row in ex.table %}
-      <tr id="{{ row.key }}" class="border-t border-default bg-neutral-primary first:border-t-0"><th scope="row" class="w-48 bg-neutral-secondary-soft px-4 py-3 align-top font-medium text-heading">{{ row.label }}</th><td class="px-4 py-3">{{ row.text }}</td></tr>
+      <tr id="{{ row.key }}" class="border-t border-default bg-neutral-primary first:border-t-0"><th scope="row" class="w-48 bg-neutral-secondary-soft px-4 py-3 align-top font-medium text-heading">{{ row.label }}</th><td class="px-4 py-3">{{ row.text | markdown(inline=true) | safe }}</td></tr>
       {%- endfor %}
     </tbody>
   </table>
 </div>
+{%- if ex.cases is defined %}
+{% include "gf/parts/moments.html" %}
+{%- else %}
+<div class="mt-8">{% set g_src = ex.graph_src %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}</div>
+{%- endif %}
 <section class="mt-8" id="engine" aria-labelledby="eng">
   <h2 id="eng" class="mb-2 text-xl font-bold text-heading">{{ trans(key="engine_rules", lang=lang) }}</h2>
   <ul class="flex flex-wrap gap-2">{% for e in ex.engine_rules %}<li><code class="break-all rounded-base bg-neutral-secondary-medium px-2 py-1 text-base sm:text-sm text-heading">{{ e }}{% if e is ending_with(pat=".") %}*{% endif %}</code></li>{% endfor %}</ul>

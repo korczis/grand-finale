@@ -11,7 +11,7 @@ alt_lang = "en"
 graph = "gen/plan.svg"
 graph_src = "gen/graph/journalist.cs.json"
 graphs = ["gen/graph/journalist.cs.json"]
-intro = "Plán je graf jednoho cyklu. Plánovač ho opakuje, systém ho vyhodnocuje nad deníkem podepsaných důkazů a vytváří jen záměry; sám nikdy nic neodešle."
+intro = "[Plán](/grand-finale/slovnik/#plan) je graf jednoho [cyklu](/grand-finale/slovnik/#cycle). [Plánovač](/grand-finale/slovnik/#schedule) ho opakuje, systém ho vyhodnocuje nad [deníkem](/grand-finale/slovnik/#evidence-log) podepsaných důkazů a vytváří jen [záměry](/grand-finale/slovnik/#intent); sám nikdy nic neodešle."
 kind = "how"
 lang = "cs"
 model_path = "architektura/model-planu/"
@@ -241,6 +241,46 @@ path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
 state_label = "Čeká"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/journalist.cs.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.cs.json"
+title = "Odvolání pošleš předem a pak znovu včas"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 21
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+24d12h"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[extra.cases.story]
+path = "simulace/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.cases]]
 end = "paused"
@@ -792,6 +832,7 @@ state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-silent-release.svg"
 trace_digest = "sha256:52b226d0b56466db1291bc2dff8389ae260972b54241f36114d8e463f650ffa8"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -832,6 +873,16 @@ offset = "+11d1h"
 reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
 recipient_labels = ["redaktor", "právník"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"

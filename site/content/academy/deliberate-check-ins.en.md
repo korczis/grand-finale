@@ -8,7 +8,6 @@ weight = 2
 [extra]
 alt = "akademie/vedome-potvrzeni/"
 alt_lang = "cs"
-answer = "No. It does not prove a deliberate reply from an authorized person to this particular challenge and cycle."
 graphs = ["gen/graph/journalist.en.json"]
 id = "confirmation-is-evidence"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "A scheduled social media post appears during the waiting window. Does 
 title_tag = "A check-in is more than online activity · Grand Finale"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -75,7 +74,7 @@ state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
@@ -122,7 +121,7 @@ state_label = "Paused"
 title = "Activity is not confirmation"
 
 [extra.cases.use_case]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
@@ -169,11 +168,26 @@ state_label = "Paused"
 title = "Forged and replayed replies"
 
 [extra.cases.use_case]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[[extra.choices]]
+right = false
+text = "Yes, the post proves you are fine."
+why = "The post may have been scheduled weeks ahead. It shows nothing about who wrote it or when."
+
+[[extra.choices]]
+right = false
+text = "Yes, but only if the account is yours."
+why = "Your own account is not enough. The post does not answer this cycle's challenge, and anyone with access to the account could have sent it."
+
+[[extra.choices]]
+right = true
+text = "No, it does not answer this cycle's challenge."
+why = "It does not prove a deliberate reply from an authorized person to this particular challenge and cycle. The engine records such activity and keeps waiting."
 
 [[extra.connectors]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -329,6 +343,14 @@ minutes = 4
 path = "en/academy/plan-ahead/"
 title = "Make your decisions before you make a plan"
 
+[extra.proof]
+alt = "Timeline (derived from the simulation): Activity is not confirmation"
+label = "Activity recorded, confirms nothing"
+offset = "+1d"
+path = "en/simulate/activity-is-not-proof/?step=4#s4"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Activity is not confirmation"
+
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 id = "deliberate-confirmation"
@@ -349,6 +371,16 @@ id = "evidence-binding"
 path = "en/rules/evidence-binding/"
 status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 +++
 ## A deliberate response
 

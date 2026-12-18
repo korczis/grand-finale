@@ -8,7 +8,6 @@ weight = 4
 [extra]
 alt = "akademie/duveryhodni-lide/"
 alt_lang = "cs"
-answer = "No. Node agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person."
 graphs = ["gen/graph/journalist.en.json"]
 id = "trusted-people"
 kind = "academy-lesson"
@@ -21,18 +20,18 @@ prompt = "Two servers agree, but no friend has attested to contact. Does machine
 title_tag = "What the people you trust can confirm · Grand Finale"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.cases]]
 end = "confirmed"
@@ -71,7 +70,7 @@ state_label = "Waiting"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
@@ -118,11 +117,26 @@ state_label = "Paused"
 title = "Missing node agreement leads to a pause"
 
 [extra.cases.use_case]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.choices]]
+right = false
+text = "Yes, two servers outweigh one friend."
+why = "The two are not added up. A server has never seen you, only the same entry in the log as the other server."
+
+[[extra.choices]]
+right = true
+text = "No, nothing replaces the friends' testimony."
+why = "Node agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person. When none of the three friends attests anything in the simulation, the plan stops before it asks the servers at all."
+
+[[extra.choices]]
+right = false
+text = "Yes, if the servers belong to the friends."
+why = "Who owns a server changes nothing. Testimony is signed by a person who actually tried to reach you."
 
 [[extra.connectors]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
@@ -285,6 +299,14 @@ minutes = 5
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
+[extra.proof]
+alt = "Timeline (derived from the simulation): Activity is not confirmation"
+label = "The friends' quorum is not met"
+offset = "+10d"
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Activity is not confirmation"
+
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
 id = "friend-attestation"
@@ -305,6 +327,16 @@ id = "node-agreement"
 path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++
 ## Agree on the role
 

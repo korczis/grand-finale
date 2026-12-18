@@ -9,21 +9,24 @@ weight = 4
 actors = ["Autorka plánu (vymyšlená)", "Přátelé", "Servery A, B, C", "Příjemci: editor a právník (vymyšlení)"]
 alt = "en/use-cases/confidential-bundle-release/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/cancel-during-hold.scenario.json --json"
 connectors_detection = []
+editor = "simulace/"
 id = "confidential-bundle"
-inputs = ["Ověřené mlčení a shoda přátel", "Shoda serverů", "Podepsané odvolání během ochranné lhůty"]
+inputs = ["[Ověřené mlčení](/grand-finale/slovnik/#verified-silence) a [shoda přátel](/grand-finale/slovnik/#quorum)", "[Shoda serverů](/grand-finale/slovnik/#node-agreement)", "Podepsané [odvolání](/grand-finale/slovnik/#stand-down) během [ochranné lhůty](/grand-finale/slovnik/#hold)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Předání důvěrného balíku a odvolání v ochranné lhůtě – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání…"
 og_image = "social/cs/use-case-confidential-bundle.png"
-outcome = "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."
+outcome = "Odvolání vyhraje; [cyklus se uzavře](/grand-finale/slovnik/#complete) bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."
 path = "scenare/predani-duverneho-balicku/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/predani-duverneho-balicku/"
 situation = "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání."
-table = [["Běžný průběh", "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání.", "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."], ["Výjimka", "Odvolání podepsané cizím klíčem", "Odmítnuto, předání pokračuje"], ["Výjimka", "Odvolání po předání", "Zaznamená se jako pozdní, historie se nepřepisuje"]]
+table = [["Běžný průběh", "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání.", "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání podepsané cizím klíčem", "Odmítnuto, předání pokračuje", ["Dojde k předání (simulace)"]], ["Výjimka", "Odvolání po předání", "Zaznamená se jako pozdní, historie se nepřepisuje", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
 title_tag = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
@@ -32,11 +35,18 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [[extra.connectors_release]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
@@ -627,6 +637,37 @@ id = "stand-down-received"
 path = "udalosti/odvolani-prijato/"
 title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"
@@ -648,6 +689,109 @@ path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Petra byla přes deset dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
+name = "Petra"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Odmítnuto, předání pokračuje"
+when = "Odvolání podepsané cizím klíčem"
+
+[[extra.sheet.else]]
+then = "Zaznamená se jako pozdní, historie se nepřepisuje"
+when = "Odvolání po předání"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Tvoje odvolání: nic se nestane"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Petra, vymyšlená postava, připravila důvěrný balík pro redaktora a právníka. Oba si vybrala sama. Pak skončila v nemocnici bez telefonu a nereagovala na nikoho. Nejhorší by bylo, kdyby balík odešel ve chvíli, kdy už je zpátky a chce o něm rozhodnout sama."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Plán čeká na 7 dní ověřeného ticha, na podpisy dvou ze tří přátel a na shodu dvou ze tří serverů. Ani potom ale nekoná hned. Nejdřív běží ochranná lhůta 24 hodin. Když během ní přijde odvolání podepsané Petřiným klíčem, vyhraje vždy. Nezáleží na tom, kolik podmínek už bylo splněno."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Ana a Ben podepsali, že Petru nezastihli. Když okno přátel skončilo, dva servery potvrdily stejný stav a lhůta se rozběhla. Uplynulo 11 hodin a přišlo odvolání. Plán ověřil, že ho podepsal Petřin klíč, zapsal ho a cyklus zavřel. K předání nedošlo. Příští výzva přijde v běžném termínu."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Odvolání musí přijít před koncem lhůty. Po předání se už jen zapíše a nic nevrátí. Předání šifrovaného balíku je zatím návrh a simulace pracuje s vymyšleným dokumentem. Plán nechrání Petřinu anonymitu a nenahradí právní radu."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+scenario = "cancel-during-hold"
+
 [extra.sim]
 cycles = 1
 data = "sim/cancel-during-hold.json"
@@ -662,6 +806,7 @@ state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 timeline = "gen/timeline-cancel-during-hold.svg"
 trace_digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -990,4 +1135,30 @@ node_kind = "schedule"
 offset = "+10d12h"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.story]
+name = "Petra"
+paragraph = "Petra 7 dní neodpověděla a dva přátelé podepsali, že ji nezastihli. Shodly se i servery a začala běžet ochranná lhůta 24 hodin. Po 11 hodinách se Petra dostala ke svému klíči. Je v pořádku a o balíku chce rozhodnout sama. Podepsala odvolání, plán ho přijal a cyklus zavřel. Redaktor ani právník nic nedostali a Petra nemusela nikomu nic vysvětlovat."
+perex = "Petra byla přes deset dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
+sentence = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 +++

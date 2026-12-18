@@ -1,5 +1,6 @@
 {#- An audience: how it helps, the story, the deciding moment, three consequences, its plan
-    templates, the way into the simulation and the exact rules. -#}
+    templates, the way into the simulation and the exact rules; and the same story on one A4 sheet
+    (?view=a4). -#}
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
@@ -8,8 +9,8 @@
   <div>
     <p class="gf-kicker mb-3">{% if lang == "cs" %}Modelový příběh · fiktivní postava{% else %}Illustrative story · fictional character{% endif %}</p>
     <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
-    <p class="mt-4 text-lg text-body">{{ ctx.description }}</p>
-    <a href="{{ base }}{{ ex.cta.path }}" class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta.label }}<span class="rounded-base bg-neutral-primary px-1.5 py-0.5 text-xs text-heading">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
+    <p class="mt-4 text-lg text-body" data-perex>{{ ex.story.perex }}</p>
+    <a href="{{ base }}{{ ex.cta.path }}" class="mt-6 inline-flex min-h-11 flex-wrap items-center gap-x-2 gap-y-1 rounded-base bg-brand px-5 py-2 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta.label }}<span class="whitespace-nowrap rounded-base bg-neutral-primary px-1.5 py-0.5 text-xs text-heading">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
   </div>
 </header>
 {%- if ex.at_risk %}
@@ -19,14 +20,18 @@
 </div>
 {%- endif %}
 
-<section class="mt-10" aria-labelledby="helps">
+<div x-data="gfViews({{ ex.views | json_encode() }})" class="mt-8">
+{% include "gf/parts/views.html" %}
+<div id="view-story" data-view="story" x-show="view === 'story'" :role="'tabpanel'" aria-label="{{ trans(key='view_story', lang=lang) }}">
+<section class="mt-8" aria-labelledby="helps">
   <h2 id="helps" class="text-2xl font-bold text-heading">{{ trans(key="how_helps", lang=lang) }}</h2>
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.helps }}</p>
 </section>
 
 <section class="mt-10" aria-labelledby="story">
   <h2 id="story" class="text-2xl font-bold text-heading">{{ trans(key="story", lang=lang) }}</h2>
-  <p class="mt-3 max-w-3xl text-body">{{ ex.situation }}</p>
+  <p class="mt-3 max-w-3xl text-body" data-paragraph>{{ ex.story.paragraph }}</p>
+  <p class="mt-4"><a href="#view-a4" @click.prevent="look('a4')" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-open-a4>{{ trans(key="story_open_a4", lang=lang) }} →</a></p>
   <img src="{{ base }}{{ ex.image }}" alt="{{ ex.image_alt }}" width="640" height="400" loading="lazy" class="mt-5 w-full max-w-2xl rounded-base border border-default dark:hidden">
   <img src="{{ base }}{{ ex.image | replace(from=".svg", to="-dark.svg") }}" alt="{{ ex.image_alt }}" width="640" height="400" loading="lazy" class="mt-5 hidden w-full max-w-2xl rounded-base border border-default dark:block" data-dark-twin>
   <ol class="mt-4 grid gap-3 md:grid-cols-2">
@@ -92,6 +97,9 @@
   </div>
 </section>
 {%- endfor %}
+</div>
+{% include "gf/parts/view_a4.html" %}
+</div>
 
 {% set ltitle = trans(key="full_use_case", lang=lang) %}{% set litems = [ex.use_case] %}{% set lid = "use-case" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="also_see", lang=lang) %}{% set litems = ex.also %}{% set lid = "also" %}{% include "gf/parts/links.html" %}

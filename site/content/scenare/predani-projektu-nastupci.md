@@ -9,29 +9,39 @@ weight = 12
 actors = ["Marek, jediný správce (vymyšlená postava)", "Strážci: Eva (spolusprávkyně), Filip (přispěvatel), Gita (přítelkyně)", "Tři nezávislé servery (simulované)", "Příjemce: jmenovaný nástupce"]
 alt = "en/use-cases/project-handover-to-successor/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.json --json"
 connectors_detection = []
 connectors_release = []
+editor = "simulace/"
 id = "maintainer-handover"
-inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná potvrzení „nezastihl/a jsem ho“", "Souhlas dvou ze tří serverů, pak 72 hodin ochranné lhůty"]
+inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná [potvrzení](/grand-finale/slovnik/#confirmation) „nezastihl/a jsem ho“", "Souhlas dvou ze tří serverů, pak 72 hodin [ochranné lhůty](/grand-finale/slovnik/#hold)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze…"
 og_image = "social/cs/use-case-maintainer-handover.png"
-outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo."
+outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní [plán](/grand-finale/slovnik/#plan) a vlastní pravidlo."
 path = "scenare/predani-projektu-nastupci/"
 recipients = "Předávací postup dostane jen jmenovaný nástupce (v simulaci). Repozitář, registr balíčků ani nasazení se nemění: převod podle pravidel forge je samostatný krok, který dnes nic neprovede."
 sim_path = "simulace/predani-projektu-nastupci/"
 situation = "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval."
-table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo."], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá"], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá"], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká"]]
+table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo.", ["Dojde k předání (simulace)"]], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá", ["Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenovanému nástupci"
 title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
+
+[[extra.audiences]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -69,6 +79,41 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "effected"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
@@ -104,6 +149,108 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Na Markově knihovně stojí desítky dalších projektů a jen on ji umí vydat. Když se odmlčí, má ji převzít člověk, kterého vybral sám. Plán mu předá postup, ale až po ověření a po 3 dnech na odvolání."
+name = "Marek"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Cyklus se uzavře, nic se nepředá"
+when = "Marek se ozve kdykoli před koncem ochranné lhůty"
+
+[[extra.sheet.else]]
+then = "Odmítnuto, nic se nezapočítá"
+when = "Někdo pošle podvrženou odpověď nebo potvrzení"
+
+[[extra.sheet.else]]
+then = "Kvórum nevzniklo, plán počká"
+when = "Potvrdí jen jeden strážce"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+13d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Marek, vymyšlená postava, sám spravuje knihovnu, kterou používají desítky projektů. Jen on má práva k repozitáři, registru balíčků i nasazení. Když se odmlčí, vydání se zastaví. A hrozí i něco horšího: o převzetí si řekne někdo, kdo se za nástupce jen vydává."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Marek předem určil jednoho nástupce a tři strážce: Evu, Filipa a Gitu. Plán čeká na 7 dní ověřeného ticha, na podpisy dvou strážců a na shodu dvou ze tří serverů. Ochranná lhůta trvá 72 hodin, protože předání projektu zasáhne mnoho lidí a zaslouží si víc času na rozmyšlenou."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Eva podepsala, že Marka nezastihla, a po 6 hodinách totéž podepsal Filip. Gita se neozvala a nebylo to potřeba. Když okno strážců skončilo, servery se do 1 hodiny shodly. Uplynulo 72 hodin bez odvolání a předávací postup dostal jen jmenovaný nástupce, právě jednou. Nikdo jiný nic nedostal."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Plán předá postup, ne práva. Převod repozitáře, práva v registru a klíče k nasazení jsou samostatné kroky a tato verze je neprovede. Řídí se pravidly služeb, kde projekt žije. Jak dobrý postup bude, záleží na tom, co do něj Marek napíše."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+scenario = "maintainer-handover"
+
 [extra.sim]
 cycles = 1
 data = "sim/maintainer-handover.json"
@@ -117,6 +264,7 @@ state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-maintainer-handover.svg"
 trace_digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -449,4 +597,30 @@ waiting = "Simulovaný účinek proběhl, plán skončil"
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
+
+[extra.story]
+name = "Marek"
+paragraph = "Marek 7 dní neodpověděl a cesty k němu fungovaly. Plán se zeptal Evy, Filipa a Gity. Eva a Filip podepsali, že ho nezastihli. Dva ze tří serverů se shodly a začala ochranná lhůta, tady delší: 72 hodin. Marek mohl po celou dobu všechno zastavit. Neozval se, a tak nástupce dostal předávací postup, který Marek napsal předem. Repozitář, registr balíčků i nasazení zůstaly beze změny a všechno proběhlo jen v simulaci."
+perex = "Na Markově knihovně stojí desítky dalších projektů a jen on ji umí vydat. Když se odmlčí, má ji převzít člověk, kterého vybral sám. Plán mu předá postup, ale až po ověření a po 3 dnech na odvolání."
+sentence = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

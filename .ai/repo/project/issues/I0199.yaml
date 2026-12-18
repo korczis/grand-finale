@@ -1,0 +1,23 @@
+id: I0199
+title: "The validator warns when a failed quorum is asked again for fewer friends"
+slug: weaker-quorum-is-reported
+milestone: M011
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The author of a plan learns that a second, lower quorum behind a failed one makes the first threshold ineffective."
+why: "The validator accepted 2 of 3 friends followed, when not met, by 1 of 3, without a word. The owner decided on 2026-12-18 to warn and not to refuse. Question (translated from Czech): 'The plan check accepts without any warning a plan that, after an unmet 2 of 3 friends, asks again and settles for 1 of 3. What should be done?' Options: refuse (recommended), only warn, leave it. Answer: 'Jen varovat' (only warn). Session df513bc2, about 07:40Z."
+scope:
+  - "crates/gf-model/"
+  - "registry/site.toml"
+depends_on: []
+acceptance_criteria:
+  - "A plan that asks for 2 of 3 friends and, when that fails, for 1 of 3 on the way to an action validates with one weaker_quorum warning at the weaker quorum's threshold"
+  - "A second quorum with the same threshold, and every shipped plan, gives no such warning"
+  - "The editor shows the warning in both languages"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the merged commit with the test"
+created_at: 2026-12-18
+updated_at: 2026-12-18

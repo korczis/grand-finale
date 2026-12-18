@@ -64,9 +64,29 @@ path = "architektura/"
 [[extra.sources]]
 path = ".ai/repo/adrs/0009-threshold-custody.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md"
-+++
-Implementováno: vazba důkazů na plán, cyklus, účel a výzvu; odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; neznámý stav místo domnělého mlčení; bezpečná cesta k účinku; odvolání v ochranné lhůtě.
 
-Mimo rozsah této verze: nátlak na autora plánu nebo jeho přátele (k spolupracujících přátel může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných kanálů a ochrana časových vzorců v produkci.
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
++++
+Implementováno: vazba důkazů na [plán](/grand-finale/slovnik/#plan), [cyklus](/grand-finale/slovnik/#cycle), účel a [výzvu](/grand-finale/slovnik/#challenge); odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; [neznámý stav](/grand-finale/slovnik/#unknown) místo domnělého mlčení; bezpečná cesta k [účinku](/grand-finale/slovnik/#action); [odvolání](/grand-finale/slovnik/#stand-down) v [ochranné lhůtě](/grand-finale/slovnik/#hold).
+
+Mimo rozsah této verze: nátlak na [autora plánu](/grand-finale/slovnik/#principal) nebo jeho přátele (k spolupracujících [přátel](/grand-finale/slovnik/#friend) může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných [kanálů](/grand-finale/slovnik/#channel) a ochrana časových vzorců v produkci.
 
 Klíčové omezení: jeden provozovatel s čitelným obsahem a publikačním oprávněním obejde logickou shodu, protože ta existuje jen v softwaru, který sám spouští. Zmírnění je šifrování pro příjemce a prahové uvolnění klíče (ADR 0009), zatím návrh. Grand Finale nic negarantuje o anonymitě ani bezpečnosti nasazení.

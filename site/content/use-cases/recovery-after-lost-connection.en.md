@@ -9,20 +9,23 @@ weight = 5
 actors = ["Nodes A, B, C (simulated)", "Friends", "Recipients"]
 alt = "scenare/obnova-po-ztrate-spojeni/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/partition-recovery.scenario.json --json"
+editor = "en/simulate/"
 id = "recovery-after-outage"
 inputs = ["Node C offline in round 0", "Node B with a stale view in round 0"]
 kind = "use_case"
 lang = "en"
 og_alt = "Recovery after a lost connection – A Grand Finale card illustrating the made-up people the page is for: A divided network: one node unreachable, another with an older view. The round fails; after…"
 og_image = "social/en/use-case-recovery-after-outage.png"
-outcome = "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id."
+outcome = "Round 0 fails on disagreement, round 1 agrees, and after the [hold](/grand-finale/en/glossary/#hold) the [simulated effect](/grand-finale/en/glossary/#simulated-effect) runs under the same [effect](/grand-finale/en/glossary/#action) id."
 path = "en/use-cases/recovery-after-lost-connection/"
 recipients = "Recipients receive the synthetic document only after agreement and the hold."
 sim_path = "en/simulate/recovery-after-lost-connection/"
 situation = "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered."
-table = [["Normal course", "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered.", "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id."], ["Exception", "Disagreement in the last round too", "Pause"], ["Exception", "A stand-down during the rounds", "Action cancelled"]]
+table = [["Normal course", "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered.", "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id.", ["The handover happens (simulated)"]], ["Exception", "Disagreement in the last round too", "Pause", ["The system stops and waits for a person"]], ["Exception", "A stand-down during the rounds, also after the servers disagreed", "Action cancelled", ["Stopped in time, nothing goes out"]]]
 timeline_alt = "Timeline (derived from the simulation): Recovery after a lost connection"
 title_tag = "Recovery after a lost connection · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -31,7 +34,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -269,6 +272,41 @@ id = "coordination-round"
 path = "en/activity/coordination-round/"
 title = "A coordinators' round: each confirms the same state"
 
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "effected"
+
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"
@@ -283,6 +321,124 @@ path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Amira has not been in touch and her friends could not reach her. But right now the network between the nodes of her plan has split. The first round ends with no agreement. Only the second decides, once the link is back."
+name = "Amira"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Pause"
+when = "Disagreement in the last round too"
+
+[[extra.sheet.else]]
+then = "Action cancelled"
+when = "A stand-down during the rounds, also after the servers disagreed"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node sees a different state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+11d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+12d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Amira, a made-up character, travels with an aid convoy. If she were out of touch for long, an editor and a lawyer should get her reports. But where power and links keep failing, something this serious must not be decided by one node that sees only a part of the truth."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The plan has three independent nodes. Each works out for itself what happened and signs what it sees. They agree only when two signatures speak of the same state of the evidence. Each round has 1 day and there are two rounds. If the nodes did not agree the second time either, the plan would stop and wait for a person."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["After 7 days of silence Ana and Ben signed that they could not reach Amira. In the first round only one node confirmed the state. The second showed an older view and the third did not answer. The round ended with no agreement and nothing happened. In the second round two nodes agreed within 1 hour. The hold of 24 hours passed and the simulated effect took place, exactly once."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Nodes that agree say only that they see the same evidence. They say nothing about how Amira is. The plan does not protect her in the field, does not call for help and warns nobody. A message that came after the handover would be written down as late and would take nothing back."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+scenario = "partition-recovery"
+
 [extra.sim]
 cycles = 1
 data = "sim/partition-recovery.json"
@@ -296,6 +452,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-partition-recovery.svg"
 trace_digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -700,4 +857,25 @@ waiting = "The simulated effect ran; the plan has ended"
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.story]
+name = "Amira"
+paragraph = "Amira's plan runs on three nodes and may go on only when two of them see the same thing. In the first round one node was silent and another worked with an older state of the evidence. One valid vote was left, and that is not enough. The round ended after 1 day and a new one began. The network was back, two nodes agreed and a hold of 24 hours started. No stand-down came, so in the simulation the editor and the lawyer received a made-up document, once each."
+perex = "Amira has not been in touch and her friends could not reach her. But right now the network between the nodes of her plan has split. The first round ends with no agreement. Only the second decides, once the link is back."
+sentence = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++

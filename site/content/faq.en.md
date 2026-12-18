@@ -20,7 +20,7 @@ label = "Home"
 path = "en/"
 
 [[extra.faq]]
-a = "No. A missed reply is a workflow state. The system evaluates only evidence and the rules you set, and pauses when uncertain."
+a = "No. [Loss of contact](/grand-finale/en/glossary/#loss-of-contact) only means that no valid reply arrived. The system evaluates only evidence and the rules you set, and [pauses](/grand-finale/en/glossary/#pause) when uncertain."
 id = "death"
 q = "Does Grand Finale decide that someone died?"
 
@@ -39,7 +39,7 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [[extra.faq]]
-a = "No. It is a simulation foundation: every channel and effect is simulated and all data is synthetic. Production key custody, channels and a distributed protocol are designs."
+a = "No. It is a simulation foundation: every [channel](/grand-finale/en/glossary/#channel) and [effect](/grand-finale/en/glossary/#action) is simulated and all data is synthetic. Production key custody, channels and a distributed protocol are designs."
 id = "ready"
 q = "Can I use it today to protect someone at risk?"
 
@@ -58,7 +58,7 @@ status = "proposed"
 title = "Self-hosted independent nodes"
 
 [[extra.faq]]
-a = "Activity can be automated. Only a deliberate reply bound to a fresh challenge counts: the code from the challenge or a signature with your key."
+a = "Activity can be automated. Only a deliberate reply bound to a fresh [challenge](/grand-finale/en/glossary/#challenge) counts: the code from the challenge or a signature with your key."
 id = "activity"
 q = "Why doesn't my commit today count?"
 
@@ -84,7 +84,7 @@ status = "simulated"
 title = "Regular check-ins"
 
 [[extra.faq]]
-a = "A valid reply to this cycle's challenge stands the cycle down any time until the hold ends. After the effect it is only recorded."
+a = "A valid reply to this [cycle's](/grand-finale/en/glossary/#cycle) challenge [stands the cycle down](/grand-finale/en/glossary/#stand-down) any time until the [hold](/grand-finale/en/glossary/#hold) ends. After the effect it is only recorded."
 id = "late"
 q = "What if I answer late?"
 
@@ -110,7 +110,7 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [[extra.faq]]
-a = "Then silence does not count: if the channels cannot be shown to have worked for the whole window, the state is unknown and the plan pauses."
+a = "Then silence does not count: if the channels cannot be shown to have worked for the whole [window](/grand-finale/en/glossary/#window), the state is [unknown](/grand-finale/en/glossary/#unknown) and the [plan](/grand-finale/en/glossary/#plan) pauses."
 id = "outage"
 q = "What if the SMS gateway or e-mail goes down?"
 
@@ -195,7 +195,7 @@ status = "proposed"
 title = "Self-hosted independent nodes"
 
 [[extra.faq]]
-a = "Yes. Your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."
+a = "Yes. For the same [scenario](/grand-finale/en/glossary/#scenario) your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."
 id = "same"
 q = "Does the browser give the same result as the command line?"
 
@@ -217,4 +217,24 @@ title = "Plan editor"
 description = "What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a detailed paper."
 path = "en/about/"
 title = "About"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 +++

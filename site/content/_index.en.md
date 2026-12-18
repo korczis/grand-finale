@@ -51,7 +51,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then two separate paths: a letter to one recipient, a sealed archive to another."
@@ -61,27 +61,27 @@ situation = "Jana, a made-up character, is sorting family photographs and writin
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Illustration: a phone with a question mark and a friend who answers with a signed confirmation that she reached you."
 path = "en/for/family-and-friends/"
 portrait = "img/persona-family-friends.webp"
-situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
+situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana calls her and reaches her. She knows what she confirms, whom it is about, and that her signature counts for this cycle only."
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
 path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
-situation = "Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."
-title = "A journalist off the grid: an outage is not silence"
+situation = "Tomáš, a made-up character, is on assignment far from the newsroom. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false alarm would mean his friends start looking for him and his editor and lawyer receive his dossier, and all that only because a gateway broke."
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Illustration: a sealed envelope with a lock, the hold and a single designated recipient."
@@ -91,34 +91,94 @@ situation = "Petra, a made-up character, prepared a confidential bundle of docum
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 path = "en/for/conflict-zones/"
 portrait = "img/persona-conflict-zones.webp"
-situation = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
+situation = "Amira, a made-up character, travels with a humanitarian convoy. The ways to reach her verifiably worked for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
 path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
-situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines one day. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
 path = "en/for/maintainers-and-founders/"
-portrait = "gen/persona-successor.svg"
-situation = "Marek maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
+portrait = "img/persona-maintainers-founders.webp"
+situation = "Marek, a made-up character, maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
 title = "A project that is not left without a maintainer"
+
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+image_alt = "Illustration: a phone with a confirmation, a calm row of check-ins with the first two in green, and a mug of tea."
+path = "en/for/living-alone/"
+portrait = "img/persona-living-alone.webp"
+situation = "Karel, a made-up character, lives alone, grows plants and makes his tea in his grandmother's pot. His children would like to call each morning, but to him that feels like being watched. He also knows that if he went quiet for long, nobody would notice at once. He wanted something in between: a short question he can answer when he has a moment."
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.audiences]]
+description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+image_alt = "Illustration: an open workshop ledger, an hourglass, the line of a deadline and, past it, a late signed reply that still counts."
+path = "en/for/family-business/"
+portrait = "img/persona-family-business.webp"
+situation = "Ester, a made-up character, runs a bookbinding workshop she took over from her parents. The open orders, the paper prices and the way into the accounts are in her head alone. If she were out of touch for long, someone should know what comes next. But before the fair she works from morning to night and her phone lies under a pile of paper. A missed deadline must not look as if she were closing the shop."
+title = "A family business: a late reply breaks nothing"
+
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+image_alt = "Illustration: a measuring station by the water sends three records by itself; they stop at a line and a question mark stays behind it."
+path = "en/for/field-researchers/"
+portrait = "img/persona-researchers.webp"
+situation = "Arjun, a made-up character, measures the water of a lake far from town. The station uploads its values by itself, his posts about the project are written in advance, and the storage is paid for automatically. So his colleagues at home see lively traffic even when Arjun himself has been out of contact for some time. He wants the plan to tell apart what a device did and what he did."
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+image_alt = "Illustration: three forged signatures refused with a cross, a shield with a key and a sealed file beside it."
+path = "en/for/human-rights-defenders/"
+portrait = "img/persona-human-rights-defenders.webp"
+situation = "Lucía, a made-up character, has a small law office and helps people nobody else wants to help. It would suit some if her silence raised no questions. So she wants a plan that a message from someone else cannot calm, and whose record her office can check."
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.audiences]]
+description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+image_alt = "Illustration: a path over a ridge; an envelope sent before the cycle opens leads nowhere, the second one sent in time is confirmed in green."
+path = "en/for/solo-travellers/"
+portrait = "img/persona-solo-travellers.webp"
+situation = "Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she signed in advance that the next cycle should do nothing, like telling people at home when you will be back. But a stand-down counts only for a cycle that is running."
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.audiences]]
+description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+image_alt = "Illustration: an evening street with lamps, a phone and two paths to two people, each of whom gets one notice."
+path = "en/for/walking-home-at-night/"
+portrait = "img/persona-walking-home.webp"
+situation = "Mai, a made-up character, finishes late on Fridays and has a short walk home. She knows the way and enjoys it. Still, she agreed with the people close to her that they would want to know if she did not check in. She does not want to share her position or write to each of them. Tonight the confirmation is missing. The plan does not know why and claims nothing about it."
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.connector_families]]
 count = 21
@@ -143,20 +203,52 @@ label = "Try the simulation"
 path = "en/simulate/"
 
 [[extra.promises]]
+id = "silence-is-not-death"
 text = "A missed reply is only a state. If the ways to reach you cannot be shown to have worked, the plan waits."
 title = "Silence is not death"
 
+[extra.promises.link]
+description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
+id = "unknown-is-not-silence"
+path = "en/rules/unknown-is-not-silence/"
+status = "implemented"
+title = "Unknown is not silence"
+
 [[extra.promises]]
+id = "each-effect-has-its-rule"
 text = "A letter, an archive and an access grant each have their own conditions and their own recipients."
 title = "Each effect has its own rule"
 
+[extra.promises.link]
+description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+id = "separate-effect-conditions"
+path = "en/features/separate-effect-conditions/"
+status = "proposed"
+title = "Separate conditions per effect"
+
 [[extra.promises]]
+id = "your-stop-wins"
 text = "Before any effect a hold runs. Your signed stop during it always counts."
 title = "Your stop wins"
 
+[extra.promises.link]
+description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
+id = "hold-and-stand-down"
+path = "en/rules/hold-and-stand-down/"
+status = "implemented"
+title = "The hold and the stand-down"
+
 [[extra.promises]]
+id = "try-everything-first"
 text = "Walk every decision in the simulation and see why, step by step."
 title = "Try everything first"
+
+[extra.promises.link]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
 
 [[extra.sections]]
 description = "One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and what the runtime guards."
@@ -222,6 +314,26 @@ title = "Feedback"
 description = "What a cycle writes to its log: a new challenge, a reply, a channel report, an attestation, agreement, the hold, and rejected evidence."
 path = "en/activity/"
 title = "Activity"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"

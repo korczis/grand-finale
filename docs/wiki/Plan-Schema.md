@@ -106,7 +106,7 @@ by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_pat
 `bad_public_key`, `shared_key`, `live_carrier`, `real_document`, `bad_language`,
 `policy_too_large`, `schedule_count`, `span_bounds`, `bad_span`, `bad_instant`,
 `unknown_policy`, `no_channels`, `unknown_channel`, `bad_purpose`, `bad_health_threshold`,
-`bad_reference`, `bad_confirmations`, `bad_routes`, `bad_route`, `grace_bounds`, `no_friends`,
+`bad_reference`, `missing_reference`, `bad_confirmations`, `bad_routes`, `bad_route`, `grace_bounds`, `no_friends`,
 `not_a_friend`, `bad_contact_threshold`, `bad_threshold`, `unknown_document`, `bad_message`,
 `no_recipients`, `unknown_recipient`, `bad_coordinator`, `bad_rounds`, `bad_reason`,
 `dangling_edge`, `bad_outcome`, `duplicate_outcome`, `edge_into_schedule`,
@@ -114,7 +114,9 @@ by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_pat
 
 ### Warning codes
 
-`no_parent` (a revision after 1 without `parent_digest`), `minority_threshold`, `unreachable`,
+`no_parent` (a revision after 1 without `parent_digest`), `minority_threshold`, `weaker_quorum` (a quorum
+that failed is asked again for fewer friends on the way to an action), `unreachable`,
+`reference_not_passed` (a route leads to a window or a quorum without its challenge or attestation),
 `unauthorized` (the runtime pauses an unauthorized revision).
 
 ## Digest and authorization
