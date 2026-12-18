@@ -19,18 +19,4 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18T21:06:12Z
-started_at: 2026-12-18T21:05:53Z
-started_event: sha256:acabd2d49ee9a87e47b63731eaff0b98d3f66303c11d58a70583cf105a868886
-verified_at: 2026-12-18T21:05:59Z
-verified_event: sha256:735da3816f8cd34d447e863a35741d854803eb90690a03570e9f5ae9a36d9c14
-completed_at: 2026-12-18T21:06:12Z
-completed_event: sha256:9905f095653e63eb011c01084edf3ba917803a291011fcec29ad64d2833d80a6
-evidence:
-  - covers: "the served commit and a real-browser check on production"
-    type: ci
-    command: "workflows pages and ci on the trunk commit"
-    result: "production check (job verify of run 50369666665) on 81ed578e: home-navigable.spec.mjs:57 the rules index at pravidla/ claims the simulation and links its limit (and 1 more). All 516 pages of the sitemap read on production of 81ed578e: none says that nobody can bypass the system, and the rules, people and threat model pages say that an operator holding the plaintext can. One sentence says that no rule of the reader gets past the basic safeguards; it is about the policies a person writes, and runtime_invariant_r1_holds_even_if_validation_is_bypassed holds it. Proven, said of the product, stands only on the About page and in its paper, whose figure links to the section with the Lean theorems"
-    artifact: "https://github.com/korczis/grand-finale/actions/runs/50369666665"
-    commit: 81ed578e8df46516c01d52dcfbc3bd5f62a99211
-    recorded_at: 2026-12-18T21:06:06Z
+updated_at: 2026-12-18
