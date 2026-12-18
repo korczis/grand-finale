@@ -15,9 +15,11 @@ Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence,
 |---|---|
 | [alert.rs](alert.rs) | Safety alerts `grand-finale.safety-alert/v1` (I0137): what a recipient is told, saying what is known and what is unknown. |
 | [contain.rs](contain.rs) | Inside, outside or unknown, given accuracy (ADR 0015 decision 3). |
+| [evaluate.rs](evaluate.rs) | `safety_evaluate(session, log, now)` (I0138): the session's lifecycle, its alerts and its observation status from one replay of its log, deterministic like the plan engine. |
 | [fence.rs](fence.rs) | Geofences: circle, polygon with holes and route corridor, in integers (ADR 0015 decision 8). |
 | [geojson.rs](geojson.rs) | Geofences as GeoJSON (RFC 7946), a projection for map editors (ADR 0015 decision 8). |
 | [grant.rs](grant.rs) | The guardian grant `grand-finale.guardian-grant/v1` and material changes (ADR 0015 decision 2). |
+| [lifecycle.rs](lifecycle.rs) | The session lifecycle (I0138): where a session stands, kept apart from what the geography shows ([`super::track`]) and from what happened to an alert ([`super::alert::DeliveryState`]). |
 | [mod.rs](mod.rs) | Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence, decided in Rust only. |
 | [observe.rs](observe.rs) | Geo observations `grand-finale.geo-evidence/v1` (ADR 0015 decision 8), bound to one session. |
 | [point.rs](point.rs) | Integer positions and spherical distance. |
