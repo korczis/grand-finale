@@ -445,6 +445,17 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[extra.ends]
+awaiting = "The cycle keeps running"
+cancelled = "Stopped by you"
+confirmed = "The cycle closes calmly"
+effected = "The handover happens (simulated)"
+invalid = "The plan is invalid and does not run"
+missed = "The cycle ends without an answer"
+notified = "The chosen people get a notice (simulated)"
+paused = "The system stops and waits for a person"
+scheduled = "The first challenge has not come yet"
+
 [extra.enforced.function]
 line = 685
 name = "settled"
@@ -459,7 +470,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.examples]]
 changes = []
-cycles = ["confirmed"]
+cycles = ["closed"]
 end = "confirmed"
 end_label = "The cycle closes calmly"
 label = "Verified silence: channels healthy all window"
@@ -734,10 +745,10 @@ refuses = "Refuses"
 run = "Run the engine"
 running = "The engine is running…"
 same = "The same trace as when the site was built"
-state = "Plan state"
 test = "Test"
 try_h = "Change the example and run the engine"
 try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unmoved = "The events you switched off changed neither the decision nor how the run ended."
 unsigned = "the plan without the principal's signature"
 when = "Cycle, and time from its start"
 +++

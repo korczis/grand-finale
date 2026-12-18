@@ -1088,6 +1088,20 @@ fn ended(sim: &Sim) -> String {
     gf_engine::sim::ending(&sim.plan, &sim.trace)
 }
 
+/// Every word [`gf_engine::sim::ending`] has for how a run ended. The site needs each of them in
+/// both languages, because a reader who changes a run in the browser can reach any of them.
+pub const ENDINGS: [&str; 9] = [
+    "effected",
+    "notified",
+    "confirmed",
+    "cancelled",
+    "missed",
+    "awaiting",
+    "scheduled",
+    "paused",
+    "invalid",
+];
+
 /// The word key for how a run ended: an effect that only told people something (a safety notice)
 /// is `notified`, because nothing was handed over; every other state keeps its name.
 fn worded<'a>(sim: &Sim, state: &'a str) -> &'a str {
@@ -4628,22 +4642,11 @@ mod tests {
         let site: SiteFile = load(&root(), "registry/site.toml").unwrap();
         for lang in LANGS {
             let ui = site.ui.get(lang);
-            for end in [
-                "effected",
-                "notified",
-                "confirmed",
-                "cancelled",
-                "missed",
-                "awaiting",
-                "scheduled",
-                "paused",
-                "invalid",
-            ] {
+            for end in ENDINGS {
                 let story = ["title", "line", "who"].map(|part| format!("story_{end}_{part}"));
-                for key in story
-                    .into_iter()
-                    .chain([format!("state_{end}"), format!("state_short_{end}")])
-                {
+                for key in story.into_iter().chain(
+                    ["state", "state_short", "case_end"].map(|group| format!("{group}_{end}")),
+                ) {
                     assert!(
                         ui.get(&key).is_some_and(|w| !w.trim().is_empty()),
                         "{lang}: {key}"

@@ -83,7 +83,7 @@ test('the reader changes an example and the engine decides again', async ({ page
   // Unchanged, the browser's engine reaches the build's trace and the decision the card shows.
   await box.locator('[data-rule-run-button]').click();
   await expect(box.locator('[data-result-same]')).toBeVisible();
-  await expect(box.locator('[data-result-state]')).toHaveText(data.examples[0].expect.state);
+  await expect(box.locator('[data-result-unmoved]')).toBeHidden();
   await expect(box.locator('[data-result-decisions]')).toContainText(data.examples[0].expect.rule);
   // The refused example without its forged reply: the refusal is gone and the trace differs.
   await box.locator('[data-pick="refuses"]').check();
@@ -114,6 +114,80 @@ test('the reader changes an example and the engine decides again', async ({ page
   await box.locator('[data-rule-run-button]').click();
   await expect(box.locator('[data-result-same]')).toBeVisible();
   await expect(box.locator('[data-result-decisions]')).toContainText('evidence.rejected.bad_code');
+  expect(page.consoleErrors).toEqual([]);
+});
+
+// The result tells how the run ended in the words of the example's own card, with the engine's name
+// for it beside them: the raw name alone is no answer to a reader, in either language (I0217).
+for (const [lang, pages] of [['cs', rulePages.filter((u) => !u.includes('/en/'))], ['en', rulePages.filter((u) => u.includes('/en/'))]]) {
+  test(`an unchanged run ends in the words of its card (${lang})`, async ({ page }) => {
+    let ran = 0;
+    for (const url of pages) {
+      await page.goto(url);
+      const box = page.locator('[data-rule-run]');
+      if (!(await box.count())) continue; // a proposed rule runs nothing
+      for (const verdict of ['accepts', 'refuses']) {
+        const card = page.locator(`[data-example="${verdict}"] [data-state]`);
+        const end = await card.getAttribute('data-state');
+        const words = (await card.evaluate((el) => el.lastChild.textContent)).trim();
+        expect(words, `${verdict} of ${url}`).not.toBe(end);
+        // The cycles of a longer run are told in the page's language too.
+        const cycles = page.locator(`[data-example="${verdict}"] [data-cycles]`);
+        if (lang === 'cs' && (await cycles.count())) await expect(cycles, url).not.toContainText(/confirmed|missed|cancelled|paused|effected|pending/);
+        await box.locator(`[data-pick="${verdict}"]`).check();
+        await box.locator('[data-rule-run-button]').click();
+        await expect(box.locator('[data-result-same]'), `${verdict} of ${url}`).toBeVisible();
+        await expect(box.locator('[data-result-end]'), `${verdict} of ${url}`).toHaveText(words);
+        await expect(box.locator('[data-result-state]'), `${verdict} of ${url}`).toHaveText(end);
+        await expect(box.locator('[data-result-unmoved]'), `${verdict} of ${url}`).toBeHidden();
+        ran += 1;
+      }
+    }
+    expect(ran).toBe(2 * rules.filter((r) => r.status !== 'proposed').length);
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
+// On 19 of the 22 examples some event moves neither the decision nor the ending (measured on
+// production, 2026-12-18): without a word about it the switch looks broken (I0217).
+test('a switched-off event that changes nothing is said to change nothing', async ({ page }) => {
+  // The unauthorized plan stops before it reads an event: even the trace is the same.
+  await page.goto(`${BASE}pravidla/autorizovana-revize/`);
+  const box = page.locator('[data-rule-run]');
+  const unmoved = box.locator('[data-result-unmoved]');
+  const run = box.locator('[data-rule-run-button]');
+  await box.locator('[data-pick="refuses"]').check();
+  await box.locator('[data-events-of="1"] [data-event-n="0"]').uncheck();
+  await run.click();
+  await expect(box.locator('[data-result-same]')).toBeVisible();
+  await expect(unmoved).toBeVisible();
+  // Elsewhere the trace differs and the decision may stand or fall: the engine says which event does what.
+  await page.goto(`${BASE}en/rules/friend-attestation/`);
+  const data = JSON.parse(siteText('sim/rule/friend-attestation.json'));
+  const kinds = await page.evaluate(async ({ ex, ids }) => {
+    const call = await window.gfEngine();
+    const told = (events) => {
+      const r = call({ op: 'simulate', plan: ex.plan, scenario: { ...ex.scenario, events } });
+      const of = (e) => ids.some((x) => x === e.rule || (x.endsWith('.') && e.rule.startsWith(x))) || (e.rule === ex.expect.rule && e.kind === ex.expect.kind);
+      return { digest: r.trace.trace_digest, said: JSON.stringify([r.ending, r.trace.events.filter(of).map((e) => [e.kind, e.rule, e.detail])]) };
+    };
+    const all = ex.scenario.events;
+    const full = told(all);
+    return all.map((_, i) => {
+      const without = told(all.filter((_e, j) => j !== i));
+      return without.said !== full.said ? 'moves' : without.digest !== full.digest ? 'still' : 'same';
+    });
+  }, { ex: data.examples[0], ids: data.engine_rules });
+  for (const [kind, shown] of [['still', true], ['moves', false]]) {
+    const n = kinds.indexOf(kind);
+    expect(n, `${kind}: ${kinds}`).toBeGreaterThanOrEqual(0);
+    const event = box.locator(`[data-events-of="0"] [data-event-n="${n}"]`);
+    await event.uncheck();
+    await run.click();
+    await expect(box.locator('[data-result-differs]')).toBeVisible();
+    await expect(unmoved).toBeVisible({ visible: shown });
+    await event.check();
+  }
   expect(page.consoleErrors).toEqual([]);
 });
 
