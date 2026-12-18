@@ -436,6 +436,21 @@ pub fn validate(plan: &Plan) -> Report {
                 min_healthy_channels,
             } => {
                 span(duration, p("duration"), HOUR, 90 * DAY, &mut errors);
+                // The runtime waits up to an hour after the window for the channels' reports. A
+                // window that fills the period then runs past the next cycle's slot.
+                let every = match plan.schedule().map(|s| &s.spec) {
+                    Some(NodeSpec::Schedule { every, .. }) => parse_span(every).ok(),
+                    _ => None,
+                };
+                if let (Some(every), Ok(window)) = (every, parse_span(duration)) {
+                    if window + HOUR > every {
+                        warnings.push(issue(
+                            "window_fills_the_period",
+                            p("duration"),
+                            "the window and the hour its channel reports may take leave no time before the next cycle: that cycle is skipped",
+                        ));
+                    }
+                }
                 // Confirmations are counted per channel, so more than the challenge uses could
                 // never be given and every cycle would end in silence.
                 let mut most = 3;

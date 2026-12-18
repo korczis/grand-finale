@@ -104,7 +104,12 @@ can arrive only when the window has ended, and the window waits for it: it decid
 challenged channel is accounted for (covered, or reported otherwise), and at the latest one hour
 after its end. A stand-down or a late answer in that hour still stands the cycle down
 (`cancel.stand_down`, `evidence.accepted.late_confirmation`). The decision, and every deadline that
-follows it, carries the instant it was made.
+follows it, carries the instant it was made. An SOS received in that hour is not read: the window it
+belongs to has ended, as before.
+
+So every channel needs a monitor that reports at the end of the window, or at least every hour. One
+that reports every 6 hours leaves the last stretch unproven, and the window is `unknown`. The trace
+names each channel without a report, and the moment its reports stop.
 
 - At least `min_healthy_channels` verified: `elapsed` (`window.elapsed_healthy`), the verified
   silence an escalation may follow.

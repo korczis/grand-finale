@@ -45,7 +45,13 @@ and a dead monitor turned silence into verified silence.
    `confirmed`: the deadline the principal was told does not move.
 5. **The decision carries the instant it was made.** The friends' time, the rounds and the hold count
    from it, so nobody loses time to the wait.
-6. **The log's order decides ties.** The decision reads entries in the order of the log, so a longer
+6. **A monitor must report at the window's end, or at least every hour.** One with a slower rhythm
+   leaves the last stretch unproven, so the window is `unknown`. The trace names each channel without
+   a report and the moment its reports stop.
+7. **A window that fills the period is reported.** The hour can push the close past the next slot, and
+   that cycle is skipped. The validator warns (`window_fills_the_period`); it does not refuse, so
+   plans already signed stay valid.
+8. **The log's order decides ties.** The decision reads entries in the order of the log, so a longer
    log never changes a decision already made.
 
 The plan contract, the digest of a plan and every signed statement stay as they are.
@@ -61,7 +67,8 @@ The plan contract, the digest of a plan and every signed statement stay as they 
 
 ## Consequences
 
-- The simulator hands in a health report at the end of the span it covers. Of the 19 fixture
+- The simulator hands in a healthy report at the end of the span it covers, split where a window ends
+  earlier, so a plan with a shortened window still runs. An outage it reports at once. Of the 19 fixture
   scenarios four get a new trace digest (`automated-activity`, `channel-outage`,
   `forged-and-replayed`, `malformed-and-duplicates`); no outcome changes.
 - Safety sessions do not read health reports and keep their digests.
@@ -72,6 +79,8 @@ The plan contract, the digest of a plan and every signed statement stay as they 
 
 - `crates/gf-engine/tests/semantics.rs`: `a_report_vouches_for_no_moment_after_it_was_received`,
   `reports_in_pieces_must_leave_no_gap`, `the_window_waits_for_every_channel_and_at_most_an_hour`,
+  `a_shorter_window_is_still_vouched_for_by_the_simulated_monitors`,
+  `a_window_that_fills_the_period_is_reported`, `a_channel_without_reports_is_named_with_the_time_they_stop`,
   `an_answer_while_the_reports_are_awaited_stands_the_cycle_down`,
   `every_scenario_with_verified_silence_has_reports_from_after_the_window`.
 - `registry/exceptions.toml`: `contact-outage`, row `monitor-stops`.

@@ -79,7 +79,7 @@ theorem inv002_missed_checkin_never_asserts_death {cfg : Cfg} {k m fuel : Nat} {
   exact hsilent f hf
 
 /-- **INV-003 Unknown completeness never satisfies a verified-completeness predicate; unknown
-pauses.** Models `crates/gf-engine/src/eval.rs`, fn `Ev::observed` and the window branch of fn
+pauses.** Models `crates/gf-engine/src/eval.rs`, fn `Observed` and the window branch of fn
 `Ev::run_cycle`, with fn `Ev::action` (R1 refuses any path with `unknown`).
 
 (1) One overlapping health report among the entries the decision reads that is not healthy, or whose
@@ -404,7 +404,7 @@ theorem inv011_cancel_before_hold_end_wins (cfg : Cfg) (k : Nat) (s : St) (eff :
 
 /-- **INV-012 Insufficient evidence never authorizes an irreversible effect.**
 Models `crates/gf-engine/src/eval.rs`, fn `Ev::run_cycle` (window, attestation, quorum) and fn
-`Ev::action` (R1), with fn `Ev::observed`.
+`Ev::action` (R1), with fn `Observed`.
 
 An effect needs all of: a health report in the log that is healthy and complete; a window on the
 path whose silence counted because at least `minHealthy` channels were verified for a whole window

@@ -427,7 +427,7 @@ Jádro se ověřuje na 19 scénářích. Každý má předem zapsané, jak mají
 | [Zkusíš to zastavit až po předání](https://korczis.github.io/grand-finale/jak-to-funguje/?case=cancel-after-effect) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `a03db5bd9335` |
 | [Zastavíš to v ochranné lhůtě](https://korczis.github.io/grand-finale/jak-to-funguje/?case=cancel-during-hold) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +10d12h | `655c81e25e2c` |
 | [Opatrnější pravidlo plán zastaví](@/simulace/opatrna-politika.md) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +26d | `fe5a4b3a9e78` |
-| [Vypadne poskytovatel spojení](https://korczis.github.io/grand-finale/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `821e26324ed2` |
+| [Vypadne poskytovatel spojení](https://korczis.github.io/grand-finale/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `222e329e3eaf` |
 | [Přítel si protiřečí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=conflicting-attestations) | Systém se zastaví a čeká na člověka | Potvrzení si odporují, shodu nelze určit | +10d | `ac49ba14fae9` |
 | [Odvolání pošleš předem a pak znovu včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=early-stand-down) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +24d12h | `a2c4aeb6a7d6` |
 | [Archiv převezme určený příjemce](@/simulace/predani-digitalniho-archivu.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `56c39fb425e0` |

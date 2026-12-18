@@ -615,7 +615,7 @@ text = ["Grand Finale nechrání tebe ani tvé zdroje: nešifruje komunikaci, ne
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:821e26324ed2434170194bf150121336e63e23a489708a056062cac2fc71a23e"
+digest = "sha256:222e329e3eaf964b6de72fc96e6acfff98509632653e25c548658a8c6fc3d28f"
 scenario = "channel-outage"
 
 [extra.story]

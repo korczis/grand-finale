@@ -3,7 +3,7 @@ import GrandFinale.Cycle
 /-!
 # Channel health: what makes silence count
 
-`Ev::observed` (`crates/gf-engine/src/eval.rs`) is the only way a window's silence becomes
+`Observed` (`crates/gf-engine/src/eval.rs`) is the only way a window's silence becomes
 `elapsed`: silence counts only when healthy and complete reports cover the whole window, each up to
 the moment it was received and no further. These lemmas say when it can and cannot be true.
 -/

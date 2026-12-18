@@ -5,9 +5,9 @@
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
 use gf_engine::eval::{evaluate, evaluate_with, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
-use gf_model::crypto::verify_statement;
+use gf_model::crypto::{test_signing_key, verify_statement};
 use gf_model::time::{format_instant, parse_instant, parse_span, DAY, HOUR};
-use gf_model::validate::{parse_and_validate, validate, AuthState, Issue};
+use gf_model::validate::{authorize, parse_and_validate, validate, AuthState, Issue};
 use gf_model::*;
 use proptest::prelude::*;
 use std::path::PathBuf;
@@ -198,6 +198,75 @@ fn a_report_vouches_for_no_moment_after_it_was_received() {
         decided(&window_over(&halves.collect::<Vec<_>>(), WEEK)),
         Some((ELAPSED, WEEK))
     );
+}
+
+#[test]
+fn a_shorter_window_is_still_vouched_for_by_the_simulated_monitors() {
+    // What a visitor does first in the editor: shorten the window of a plan and sign it.
+    let mut seen = 0;
+    for s in all_scenarios() {
+        let p = plan(&s.plan);
+        if !rules(&run(&p, &s).trace).contains(&ELAPSED) {
+            continue;
+        }
+        let mut short = p.clone();
+        for n in &mut short.nodes {
+            if let NodeSpec::Window { duration, .. } = &mut n.spec {
+                let hours = parse_span(duration).unwrap() / HOUR;
+                *duration = format!("{}h", hours * 5 / 7);
+            }
+        }
+        let short = authorize(short, &test_signing_key(&p.principal.verifier));
+        let r = run(&short, &s);
+        let rs = rules(&r.trace);
+        assert!(rs.contains(&ELAPSED), "{}: {rs:?}", s.id);
+        assert!(!rs.contains(&UNKNOWN), "{}: {rs:?}", s.id);
+        assert!(vouched(&short, &r.trace, &r.log), "{}", s.id);
+        seen += 1;
+    }
+    assert!(seen > 5, "only {seen} scenarios reach a verified silence");
+}
+
+#[test]
+fn a_window_that_fills_the_period_is_reported() {
+    let fills = |window: &str| {
+        let mut p = plan("journalist");
+        for n in &mut p.nodes {
+            if let NodeSpec::Window { duration, .. } = &mut n.spec {
+                *duration = window.into();
+            }
+        }
+        let r = validate(&p);
+        assert!(r.ok, "{:?}", r.errors);
+        r.warnings
+            .iter()
+            .any(|w| w.code == "window_fills_the_period")
+    };
+    // The journalist plan's cycle is 14 days.
+    assert!(!fills("335h"));
+    assert!(fills("336h"));
+    assert!(fills("20d"));
+}
+
+#[test]
+fn a_channel_without_reports_is_named_with_the_time_they_stop() {
+    let until = |c, to| (c, to, 0, to, HealthStatus::Healthy);
+    let said = [until("ch.email", 3 * DAY), whole("ch.sms", WEEK)];
+    let t = window_over(&said, LAST);
+    let e = t.events.iter().find(|e| e.rule == UNKNOWN).unwrap();
+    assert!(
+        e.detail
+            .contains("ch.email has no report from 2027-01-07T09:00:00Z on"),
+        "{}",
+        e.detail
+    );
+    assert!(
+        e.detail
+            .contains("ch.git has no report from 2027-01-04T09:00:00Z on"),
+        "{}",
+        e.detail
+    );
+    assert!(!e.detail.contains("ch.sms has no report"), "{}", e.detail);
 }
 
 #[test]

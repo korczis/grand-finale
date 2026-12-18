@@ -52,7 +52,7 @@ rust_tests = [
   "a_report_vouches_for_no_moment_after_it_was_received",
 ]
 scenarios = ["channel-outage"]
-# simulated: channel-outage drives Ev::observed to unknown and a pause on a simulated channel;
+# simulated: channel-outage drives Observed to unknown and a pause on a simulated channel;
 # no real channel health is measured in this release.
 status = "simulated"
 

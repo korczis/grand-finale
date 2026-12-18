@@ -202,7 +202,7 @@ def channelUpAt (cfg : Cfg) (c : Ident) (t : Instant) : Bool :=
     | .channelHealth ch (some f) (some x) .down _ => ch == c && decide (f ≤ t) && decide (x > t)
     | _ => false)
 
-/-- `Ev::observed`, the loop over the reports: the healthy and complete intervals of channel `c`
+/-- `Observed::add`: the healthy and complete intervals of channel `c`
 overlapping `[a, b)`, or `none` when one overlapping report is not healthy or not complete
 (`return Some(false)`). An interval is cut at the receive time of its report: a report vouches for
 no moment after it was received. -/
@@ -228,12 +228,12 @@ def sortPairs : List (Instant × Instant) → List (Instant × Instant)
   | [] => []
   | p :: ps => insertPair p (sortPairs ps)
 
-/-- `Ev::observed`, the cover: how far sorted intervals cover from `covered` without a gap. -/
+/-- `Observed::add`, the cover: how far sorted intervals cover from `covered` without a gap. -/
 def coverFrom (covered : Instant) : List (Instant × Instant) → Instant
   | [] => covered
   | (f, x) :: rest => if f > covered then covered else coverFrom (max covered x) rest
 
-/-- `Ev::observed`: what the entries `seen` say about channel `c` over `[a, b)`: verified healthy
+/-- `Observed`: what the entries `seen` say about channel `c` over `[a, b)`: verified healthy
 and complete, verified not to be, or nothing yet. -/
 def observed (c : Ident) (a b : Instant) (seen : List Entry) : Option Bool :=
   match healthScan c a b seen with

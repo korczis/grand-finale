@@ -34,7 +34,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "channel-outage",
         "paused",
-        "sha256:821e26324ed2434170194bf150121336e63e23a489708a056062cac2fc71a23e",
+        "sha256:222e329e3eaf964b6de72fc96e6acfff98509632653e25c548658a8c6fc3d28f",
     ),
     (
         "conflicting-attestations",

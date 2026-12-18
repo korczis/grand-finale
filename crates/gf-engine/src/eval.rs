@@ -176,6 +176,84 @@ struct Entry<'a> {
     ev: &'a Evidence,
 }
 
+/// What the reports read so far say about one channel over the window [from, to).
+struct Observed {
+    from: Instant,
+    to: Instant,
+    /// Healthy and complete from the window's start up to here, without a gap.
+    covered: Instant,
+    /// Healthy stretches that begin after `covered`: a gap is still open before each.
+    later: BTreeMap<Instant, Instant>,
+    /// One report said the channel was not healthy, or not seen completely.
+    failed: bool,
+}
+
+impl Observed {
+    fn new(from: Instant, to: Instant) -> Self {
+        Observed {
+            from,
+            to,
+            covered: from,
+            later: BTreeMap::new(),
+            failed: false,
+        }
+    }
+
+    /// Take in one log entry. A healthy report vouches for no moment after it was received
+    /// (I0204): a monitor that promises a week and then falls silent has covered nothing of the
+    /// rest.
+    fn add(&mut self, c: &str, e: &Entry) {
+        let Evidence::ChannelHealth {
+            channel,
+            from,
+            to,
+            status,
+            complete,
+        } = e.ev
+        else {
+            return;
+        };
+        if channel != c {
+            return;
+        }
+        let (Ok(f), Ok(t)) = (parse_instant(from), parse_instant(to)) else {
+            return;
+        };
+        if t <= self.from || f >= self.to {
+            return;
+        }
+        if *status != HealthStatus::Healthy || !complete {
+            self.failed = true;
+            return;
+        }
+        let end = self.later.entry(f).or_insert(f);
+        *end = t.min(e.at).max(*end);
+        while let Some(next) = self.later.first_entry() {
+            if *next.key() > self.covered {
+                break;
+            }
+            self.covered = self.covered.max(next.remove());
+        }
+    }
+
+    /// `Some(true)` when healthy reports cover the whole window, `Some(false)` when one report
+    /// says otherwise, `None` while neither holds.
+    fn said(&self) -> Option<bool> {
+        if self.failed {
+            return Some(false);
+        }
+        (self.covered >= self.to).then_some(true)
+    }
+}
+
+/// When an ended window is decided, how many log entries that decision reads, and what they say
+/// about each challenged channel.
+struct Settled {
+    at: Instant,
+    read: usize,
+    said: Vec<(String, Observed)>,
+}
+
 struct ChallengeInfo {
     nonce: String,
     purpose: String,
@@ -462,78 +540,44 @@ impl<'p> Ev<'p> {
         Ok(channel.clone())
     }
 
-    /// What the first `seen` log entries say about channel `c` over [from, to): `Some(true)` when
-    /// healthy and complete reports cover all of it, `Some(false)` when one report says otherwise,
-    /// `None` while neither holds. A report vouches for no moment after it was received (I0204):
-    /// a monitor that promises a week and then falls silent has covered nothing of the rest.
-    fn observed(&self, c: &str, from: Instant, to: Instant, seen: usize) -> Option<bool> {
-        let mut good: Vec<(Instant, Instant)> = Vec::new();
-        for e in &self.log[..seen] {
-            if let Evidence::ChannelHealth {
-                channel,
-                from: f,
-                to: t,
-                status,
-                complete,
-            } = e.ev
-            {
-                if channel != c {
-                    continue;
-                }
-                let (Ok(f), Ok(t)) = (parse_instant(f), parse_instant(t)) else {
-                    continue;
-                };
-                if t <= from || f >= to {
-                    continue;
-                }
-                if *status != HealthStatus::Healthy || !complete {
-                    return Some(false);
-                }
-                good.push((f, t.min(e.at)));
-            }
-        }
-        good.sort();
-        let mut covered = from;
-        for (f, t) in good {
-            if f > covered {
-                break;
-            }
-            covered = covered.max(t);
-        }
-        (covered >= to).then_some(true)
-    }
-
-    /// When a window over [from, to) that ended without a confirmation is decided, how many log
-    /// entries that decision reads, and the channels verified healthy by them: as soon as every challenged channel is accounted for, and at the
-    /// latest [`HEALTH_SETTLE`] after the end. `None` while the reports are still awaited. Entries
-    /// are taken in the order of the log, so one that arrives later never changes the answer.
-    fn settled(
-        &self,
-        channels: &[String],
-        from: Instant,
-        to: Instant,
-    ) -> Option<(Instant, usize, Vec<String>)> {
+    /// The decision of a window over [from, to) that ended without a confirmation: as soon as every
+    /// challenged channel is accounted for, and at the latest [`HEALTH_SETTLE`] after the end.
+    /// `None` while the reports are still awaited. Entries are taken in the order of the log, so
+    /// one that arrives later never changes the answer.
+    fn settled(&self, channels: &[String], from: Instant, to: Instant) -> Option<Settled> {
         let limit = to + HEALTH_SETTLE;
         let ended = self.log.partition_point(|e| e.at < to);
         let last = self.log.partition_point(|e| e.at < limit);
-        for seen in ended..=last {
-            let said: Vec<_> = channels
-                .iter()
-                .map(|c| (c, self.observed(c, from, to, seen)))
-                .collect();
-            let all = said.iter().all(|(_, s)| s.is_some());
-            if !all && (seen < last || limit > self.now) {
-                continue;
+        let mut said: Vec<(String, Observed)> = channels
+            .iter()
+            .map(|c| (c.clone(), Observed::new(from, to)))
+            .collect();
+        let mut at = to;
+        for seen in 0..=last {
+            if seen >= ended {
+                if said.iter().all(|(_, o)| o.said().is_some()) {
+                    return Some(Settled {
+                        at,
+                        read: seen,
+                        said,
+                    });
+                }
+                if seen == last {
+                    break;
+                }
+                at = self.log[seen].at;
             }
-            let at = match (all, seen == ended) {
-                (false, _) => limit,
-                (true, true) => to,
-                (true, false) => self.log[seen - 1].at,
-            };
-            let healthy = said.into_iter().filter(|(_, s)| *s == Some(true));
-            return Some((at, seen, healthy.map(|(c, _)| c.clone()).collect()));
+            if seen < last {
+                for (c, o) in &mut said {
+                    o.add(c, &self.log[seen]);
+                }
+            }
         }
-        None
+        (limit <= self.now).then_some(Settled {
+            at: limit,
+            read: last,
+            said,
+        })
     }
 
     fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End {
@@ -840,34 +884,34 @@ impl<'p> Ev<'p> {
                         // What the principal sends while the reports are awaited still counts: the
                         // next step reads the log from the decision on.
                         let ended = self.log.partition_point(|e| e.at < we);
-                        let read = settled
-                            .as_ref()
-                            .map_or(self.log.len(), |(_, seen, _)| *seen);
+                        let read = settled.as_ref().map_or(self.log.len(), |s| s.read);
                         if let Some(at) = self.cancel_among(k, &node, ended..read) {
                             return End::Cancelled { at };
                         }
-                        let Some((decided, _, healthy)) = settled else {
+                        let Some(Settled { at, said, .. }) = settled else {
                             return End::Pending {
                                 node: node.clone(),
                                 deadline: we + HEALTH_SETTLE,
                                 why: "waiting for the channels' reports on the whole window".into(),
                             };
                         };
-                        t = decided;
+                        t = at;
                         let need = *min_healthy_channels as usize;
-                        let detail = format!(
+                        let healthy = said.iter().filter(|(_, o)| o.said() == Some(true)).count();
+                        let mut detail = format!(
                             "no confirmation; channels verified healthy and complete for the whole window: {}/{} ({} needed); activity {activity}, rejected {rejected}",
-                            healthy.len(),
+                            healthy,
                             ch.channels.len(),
                             need
                         );
-                        self.last_window = Some((
-                            healthy.len() as i64,
-                            ch.channels.len() as i64,
-                            activity,
-                            rejected,
-                        ));
-                        if healthy.len() >= need {
+                        // What an operator has to repair: whose reports are missing, and from when.
+                        for (c, o) in said.iter().filter(|(_, o)| o.said().is_none()) {
+                            let covered = format_instant(o.covered);
+                            detail.push_str(&format!("; {c} has no report from {covered} on"));
+                        }
+                        self.last_window =
+                            Some((healthy as i64, ch.channels.len() as i64, activity, rejected));
+                        if healthy >= need {
                             self.ev(
                                 t,
                                 Some(k),

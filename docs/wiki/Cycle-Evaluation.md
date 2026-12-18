@@ -89,7 +89,8 @@ While the window is open and `now` is before its end, the trace status is `await
 window's end as the next deadline. A window that ended without a confirmation waits for the channel
 monitors' reports, at the latest one hour after its end; the next deadline is then that hour. If the
 next slot passes meanwhile, the next cycle opens at the first slot that is not before the close, as
-above. What counts as a response and as verified health is on
+above. With a window as long as the period that can skip every second cycle, and the principal is then
+asked half as often; the validator warns (`window_fills_the_period`). What counts as a response and as verified health is on
 [[Evidence and Trust]].
 
 ## The miss counter

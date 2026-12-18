@@ -39,7 +39,7 @@ title = "Vypadne poskytovatel spojení"
 [extra.cases.decided]
 at = "2027-01-11T10:00:00Z"
 cycle = 0
-detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
 edge = "challenge:issued"
 engine_rule = "window.unknown_observation"
 gate = "stopped"
