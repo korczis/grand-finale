@@ -558,7 +558,8 @@ mod tests {
                 }
                 for n in &mut plan.nodes {
                     if let NodeSpec::Branch { routes, .. } = &mut n.spec {
-                        routes.rotate_left(turn as usize % routes.len().max(1));
+                        let by = turn as usize % routes.len().max(1);
+                        routes.rotate_left(by);
                         routes.push(format!("{word}-route"));
                     }
                 }
