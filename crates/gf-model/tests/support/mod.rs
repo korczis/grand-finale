@@ -3,9 +3,13 @@
 
 use gf_model::crypto::{test_public_key, test_signing_key};
 use gf_model::safety::fence::{FenceKind, FenceRole, Geofence};
+use gf_model::safety::observe::{
+    GeoEntry, GeoObservation, ObservationKind, Provenance, GEO_EVIDENCE_SCHEMA,
+};
 use gf_model::safety::point::Point;
 use gf_model::safety::session::*;
 use gf_model::safety::smooth::Smoothing;
+use gf_model::time::{format_instant, parse_instant};
 
 pub fn party(id: &str, label: &str) -> Party {
     Party {
@@ -92,4 +96,55 @@ pub fn draft() -> SafetySession {
 
 pub fn signed(s: SafetySession) -> SafetySession {
     approve(s, "parent", &test_signing_key("parent"))
+}
+
+/// A signed fix by `observer` as log entry `seq`, received `offset_s` seconds after the start.
+pub fn fix_entry(
+    s: &SafetySession,
+    observer: &str,
+    seq: u64,
+    offset_s: i64,
+    position: Point,
+    accuracy_m: u32,
+) -> GeoEntry {
+    observation_entry(
+        s,
+        observer,
+        seq,
+        offset_s,
+        ObservationKind::Fix,
+        Some((position, accuracy_m)),
+    )
+}
+
+/// A signed observation of any kind as log entry `seq`; the observer's own sequence and nonce
+/// follow the log position.
+pub fn observation_entry(
+    s: &SafetySession,
+    observer: &str,
+    seq: u64,
+    offset_s: i64,
+    kind: ObservationKind,
+    fix: Option<(Point, u32)>,
+) -> GeoEntry {
+    let at = format_instant(parse_instant(&s.start).unwrap() + offset_s);
+    GeoEntry {
+        seq,
+        at: at.clone(),
+        observation: GeoObservation {
+            schema: GEO_EVIDENCE_SCHEMA.into(),
+            session: s.id.clone(),
+            plan_digest: s.plan.digest.clone(),
+            observer: observer.into(),
+            nonce: format!("{observer}-{seq}"),
+            seq,
+            kind,
+            position: fix.map(|f| f.0),
+            accuracy_m: fix.map(|f| f.1),
+            provenance: Provenance::Synthetic,
+            sensor_time: at,
+            signature: String::new(),
+        }
+        .signed(&test_signing_key(observer)),
+    }
 }
