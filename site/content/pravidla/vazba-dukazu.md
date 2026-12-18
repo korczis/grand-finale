@@ -9,6 +9,7 @@ weight = 3
 alt = "en/rules/evidence-binding/"
 alt_lang = "en"
 engine_rules = ["evidence.rejected.wrong_nonce", "evidence.rejected.wrong_cycle", "evidence.rejected.signature_mismatch", "evidence.rejected.bad_code", "evidence.duplicate"]
+examples_data = "sim/rule/evidence-binding.json"
 graph_alt = "Jak se rozhoduje: Důkaz je vázaný na plán, cyklus, účel a výzvu"
 graph_focus = ""
 graph_src = "gen/graph/rule-evidence-binding.cs.json"
@@ -19,6 +20,7 @@ lang = "cs"
 og_alt = "Důkaz je vázaný na plán, cyklus, účel a výzvu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho…"
 og_image = "social/cs/rule-evidence-binding.png"
 path = "pravidla/vazba-dukazu/"
+proposed = false
 questions = []
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -159,6 +161,148 @@ path = ""
 [[extra.crumbs]]
 label = "Pravidla"
 path = "pravidla/"
+
+[extra.enforced.function]
+line = 209
+name = "response_statement"
+path = "crates/gf-model/src/evidence.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+
+[extra.enforced.test]
+line = 1081
+name = "a_statement_to_sign_is_the_statement_that_is_verified"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1081"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Vědomé potvrzení přijato"
+n = 0
+scenario = "forged-and-replayed"
+step = 3
+verdict = "accepts"
+verdict_label = "Přijme"
+
+[extra.examples.event]
+detail = "deliberate response on ch.git answers this cycle's challenge"
+kind = "accepted"
+offset = "+1d"
+rule = "evidence.accepted.deliberate_confirmation"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +1d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 1 · +1d · přehraná dřívější odpověď (channel: ch.git, of_cycle: 0)"
+
+[[extra.examples.events]]
+n = 5
+text = "cyklus 1 · +1d1h · odpověď autora plánu (channel: ch.git, tamper: wrong_key)"
+
+[[extra.examples.events]]
+n = 6
+text = "cyklus 1 · +2d · odpověď autora plánu (channel: ch.sms, tamper: bad_proof)"
+
+[[extra.examples.events]]
+n = 7
+text = "cyklus 1 · +3d · odpověď autora plánu (channel: ch.email, tamper: wrong_nonce)"
+
+[[extra.examples.events]]
+n = 8
+text = "cyklus 1 · +4d · odpověď autora plánu (channel: ch.git, tamper: wrong_cycle)"
+
+[[extra.examples.events]]
+n = 9
+text = "cyklus 1 · +5d · odpověď autora plánu (channel: ch.git, tamper: wrong_digest)"
+
+[extra.examples.use_case]
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
+id = "forged-replies"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Důkaz odmítnut"
+n = 1
+scenario = "forged-and-replayed"
+step = 11
+verdict = "refuses"
+verdict_label = "Odmítne"
+
+[extra.examples.event]
+detail = "response on ch.email rejected: wrong_nonce"
+kind = "rejected"
+offset = "+17d"
+rule = "evidence.rejected.wrong_nonce"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +1d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 1 · +1d · přehraná dřívější odpověď (channel: ch.git, of_cycle: 0)"
+
+[[extra.examples.events]]
+n = 5
+text = "cyklus 1 · +1d1h · odpověď autora plánu (channel: ch.git, tamper: wrong_key)"
+
+[[extra.examples.events]]
+n = 6
+text = "cyklus 1 · +2d · odpověď autora plánu (channel: ch.sms, tamper: bad_proof)"
+
+[[extra.examples.events]]
+n = 7
+text = "cyklus 1 · +3d · odpověď autora plánu (channel: ch.email, tamper: wrong_nonce)"
+
+[[extra.examples.events]]
+n = 8
+text = "cyklus 1 · +4d · odpověď autora plánu (channel: ch.git, tamper: wrong_cycle)"
+
+[[extra.examples.events]]
+n = 9
+text = "cyklus 1 · +5d · odpověď autora plánu (channel: ch.git, tamper: wrong_digest)"
+
+[extra.examples.use_case]
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
+id = "forged-replies"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
 
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
@@ -319,4 +463,47 @@ id = "planned-absence"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[extra.words]
+accepts = "Přijme"
+act_activity = "běžná aktivita"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_confirm = "odpověď autora plánu"
+act_health = "hlášení o stavu kanálu"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_malformed = "poškozený vstup"
+act_replay = "přehraná dřívější odpověď"
+act_sos = "SOS autora plánu"
+added = "přidáno"
+changed = "Proti scénáři změněno"
+cycle = "cyklus"
+cycles = "cykly"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+ended = "Jak běh skončil"
+enforced_h = "Kde se vynucuje"
+engine_wrote = "Jádro zapsalo"
+error = "Jádro se nepodařilo spustit"
+events = "Události scénáře"
+example = "Příklad"
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+function = "Funkce"
+left_out = "vynecháno"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+open_sim = "Otevřít simulaci scénáře"
+open_step = "Otevřít tento krok v simulaci"
+policy_replaced = "nahrazena politika"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+refuses = "Odmítne"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+state = "Stav plánu"
+test = "Test"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unsigned = "plán bez podpisu autora"
+when = "Kdy od začátku cyklu"
 +++

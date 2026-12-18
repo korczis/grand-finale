@@ -9,6 +9,7 @@ weight = 2
 alt = "en/rules/activity-is-not-confirmation/"
 alt_lang = "en"
 engine_rules = ["evidence.ignored.activity_is_not_confirmation", "evidence.rejected.automated_link_fetch"]
+examples_data = "sim/rule/activity-is-not-confirmation.json"
 graph_alt = "Jak se rozhoduje: Aktivita ani otevření odkazu nejsou potvrzení"
 graph_focus = ""
 graph_src = "gen/graph/rule-activity-is-not-confirmation.cs.json"
@@ -19,6 +20,7 @@ lang = "cs"
 og_alt = "Aktivita ani otevření odkazu nejsou potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus…"
 og_image = "social/cs/rule-activity-is-not-confirmation.png"
 path = "pravidla/aktivita-neni-potvrzeni/"
+proposed = false
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Aktivita ani otevření odkazu nejsou potvrzení · Grand Finale"
@@ -142,6 +144,104 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.enforced.function]
+line = 720
+name = "run_cycle"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L720"
+
+[extra.enforced.test]
+line = 60
+name = "every_fixture_scenario_meets_its_expectation"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "confirmed"]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+label = "Vědomé potvrzení přijato"
+n = 0
+scenario = "timely-confirmation"
+step = 3
+verdict = "accepts"
+verdict_label = "Přijme"
+
+[extra.examples.event]
+detail = "deliberate response on ch.git answers this cycle's challenge"
+kind = "accepted"
+offset = "+2d"
+rule = "evidence.accepted.deliberate_confirmation"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +2d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 1 · +1d · odpověď autora plánu (channel: ch.sms)"
+
+[extra.examples.use_case]
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
+id = "regular-check-in"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 1
+scenario = "automated-activity"
+step = 4
+verdict = "refuses"
+verdict_label = "Odmítne"
+
+[extra.examples.event]
+detail = "activity (git_commit) does not answer a challenge"
+kind = "ignored"
+offset = "+1d"
+rule = "evidence.ignored.activity_is_not_confirmation"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 0 · +1d · běžná aktivita (source: git_commit)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 0 · +2d · běžná aktivita (source: scheduled_social_post)"
+
+[[extra.examples.events]]
+n = 5
+text = "cyklus 0 · +3h · robot otevřel odkaz výzvy (channel: ch.email)"
+
+[[extra.examples.events]]
+n = 6
+text = "cyklus 0 · +4d · běžná aktivita (source: chain_transaction)"
+
+[extra.examples.use_case]
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
+id = "activity-not-proof"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
 [[extra.features]]
 description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
@@ -247,4 +347,47 @@ id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
+
+[extra.words]
+accepts = "Přijme"
+act_activity = "běžná aktivita"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_confirm = "odpověď autora plánu"
+act_health = "hlášení o stavu kanálu"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_malformed = "poškozený vstup"
+act_replay = "přehraná dřívější odpověď"
+act_sos = "SOS autora plánu"
+added = "přidáno"
+changed = "Proti scénáři změněno"
+cycle = "cyklus"
+cycles = "cykly"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+ended = "Jak běh skončil"
+enforced_h = "Kde se vynucuje"
+engine_wrote = "Jádro zapsalo"
+error = "Jádro se nepodařilo spustit"
+events = "Události scénáře"
+example = "Příklad"
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+function = "Funkce"
+left_out = "vynecháno"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+open_sim = "Otevřít simulaci scénáře"
+open_step = "Otevřít tento krok v simulaci"
+policy_replaced = "nahrazena politika"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+refuses = "Odmítne"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+state = "Stav plánu"
+test = "Test"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unsigned = "plán bez podpisu autora"
+when = "Kdy od začátku cyklu"
 +++

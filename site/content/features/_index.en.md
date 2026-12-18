@@ -130,7 +130,7 @@ href = "en/features/trusted-contacts/#rules"
 surface = "rules"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "en/features/trusted-contacts/#tests"
 surface = "tests"
 
@@ -523,7 +523,7 @@ href = "en/features/trusted-contacts/#rules"
 surface = "rules"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "en/features/trusted-contacts/#tests"
 surface = "tests"
 

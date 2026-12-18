@@ -130,7 +130,7 @@ href = "funkce/duveryhodne-kontakty/#rules"
 surface = "rules"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "funkce/duveryhodne-kontakty/#tests"
 surface = "tests"
 
@@ -523,7 +523,7 @@ href = "funkce/duveryhodne-kontakty/#rules"
 surface = "rules"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "funkce/duveryhodne-kontakty/#tests"
 surface = "tests"
 

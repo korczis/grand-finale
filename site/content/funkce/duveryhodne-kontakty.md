@@ -356,7 +356,7 @@ href = "funkce/duveryhodne-kontakty/#rules"
 surface = "rules"
 
 [[extra.presence]]
-count = 5
+count = 6
 href = "funkce/duveryhodne-kontakty/#tests"
 surface = "tests"
 
@@ -401,6 +401,10 @@ title = "Lidé, kterým věříš"
 [extra.task]
 path = "funkce/#nastavit-plan"
 title = "Nastavit plán"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.tests]]
 path = "fixtures/scenarios/cautious-policy.scenario.json"

@@ -27,6 +27,8 @@ mod glossary;
 mod lessons;
 #[path = "nav.rs"]
 mod nav;
+#[path = "rule_examples.rs"]
+mod rule_examples;
 #[path = "runs.rs"]
 mod runs;
 #[path = "stories.rs"]
@@ -367,6 +369,8 @@ struct FeatureText {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RuleFile {
+    /// The rule page's own words (rule_examples.rs), kept here beside the rules they explain.
+    words: rule_examples::Words,
     rule: Vec<Rule>,
 }
 
@@ -380,6 +384,13 @@ struct Rule {
     engine_rules: Vec<String>,
     source: String,
     tests: Vec<String>,
+    /// The fn of `source` that enforces it; required from `implemented` on (rule_examples.rs).
+    function: Option<String>,
+    /// A #[test] of one of `tests` that exercises it, as `<file>::<fn>`.
+    test: Option<String>,
+    /// What it accepts and what it refuses, each an engine run (none for a proposed rule).
+    accepts: Option<rule_examples::Example>,
+    refuses: Option<rule_examples::Example>,
     adr: String,
     cs: RuleText,
     en: RuleText,
@@ -597,6 +608,7 @@ struct Registry {
     stories: Vec<stories::Story>,
     features: Vec<Feature>,
     rules: Vec<Rule>,
+    rule_words: rule_examples::Words,
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
     terms: Vec<glossary::Term>,
@@ -623,6 +635,7 @@ fn load<T: for<'de> Deserialize<'de>>(root: &Path, file: &str) -> Result<T, Stri
 
 impl Registry {
     fn load(root: &Path) -> Result<Self, String> {
+        let rule_file = load::<RuleFile>(root, "registry/rules.toml")?;
         Ok(Registry {
             site: load(root, "registry/site.toml")?,
             about: about::load(root)?,
@@ -632,7 +645,8 @@ impl Registry {
             exceptions: load::<exceptions::RunFile>(root, "registry/exceptions.toml")?.run,
             stories: load::<stories::StoryFile>(root, "registry/stories.toml")?.story,
             features: load::<FeatureFile>(root, "registry/features.toml")?.feature,
-            rules: load::<RuleFile>(root, "registry/rules.toml")?.rule,
+            rules: rule_file.rule,
+            rule_words: rule_file.words,
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             terms: load::<glossary::GlossaryFile>(root, "registry/glossary.toml")?.term,
@@ -1113,6 +1127,8 @@ struct Ctx<'a> {
     sims: BTreeMap<String, Sim>,
     problems: Vec<String>,
     paths: BTreeMap<String, String>,
+    /// Every rule's examples, run once, and its enforcing function and test (rule_examples.rs).
+    rule_runs: rule_examples::Runs,
 }
 
 impl Ctx<'_> {
@@ -2666,6 +2682,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("adr".into(), json!({"id": r.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|a| ctx.gh(&a)).unwrap_or_default()}));
+            rule_examples::extend(ctx, r, lang, &mut extra);
             // The rule plays where it decided; its own diagram stands above either way.
             let all: Vec<String> = reg.use_cases.iter().map(|u| u.id.clone()).collect();
             let cases = catalog::playing(ctx, &all, lang, |e| topics::covers(&r.engine_rules, e));
@@ -3892,8 +3909,13 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
         sims,
         problems: Vec::new(),
         paths: BTreeMap::new(),
+        rule_runs: rule_examples::Runs::new(),
     };
     check_registry(&mut ctx);
+    rule_examples::check(&mut ctx);
+    for p in rule_examples::word_problems(&reg.rule_words) {
+        ctx.problem(p);
+    }
     connectors::check(&mut ctx);
     catalog::check(&mut ctx);
     templates::check(&mut ctx)?;
@@ -4043,6 +4065,12 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             &format!("site/static/gen/timeline-{}.svg", sim.scenario),
             &svg::timeline(sim),
         )?;
+    }
+    for r in &reg.rules {
+        if let Some(d) = rule_examples::data(&ctx, r) {
+            let file = format!("site/static/{}", rule_examples::data_path(&r.id));
+            out.write(root, &file, &json_pretty(&d))?;
+        }
     }
     // One graph projection per plan and language, for the graph component (gfGraph).
     let mut projected: BTreeSet<String> = BTreeSet::new();

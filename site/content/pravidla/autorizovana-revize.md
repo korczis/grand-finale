@@ -10,6 +10,7 @@ alt = "en/rules/authorized-revision/"
 alt_lang = "en"
 applied = []
 engine_rules = ["plan.unauthorized"]
+examples_data = "sim/rule/authorized-revision.json"
 graph_alt = "Jak se rozhoduje: Běží jen autorizovaná revize plánu"
 graph_focus = ""
 graph_src = "gen/graph/rule-authorized-revision.cs.json"
@@ -19,6 +20,7 @@ lang = "cs"
 og_alt = "Běží jen autorizovaná revize plánu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru)…"
 og_image = "social/cs/rule-authorized-revision.png"
 path = "pravidla/autorizovana-revize/"
+proposed = false
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Běží jen autorizovaná revize plánu · Grand Finale"
@@ -55,6 +57,83 @@ path = ""
 [[extra.crumbs]]
 label = "Pravidla"
 path = "pravidla/"
+
+[extra.enforced.function]
+line = 159
+name = "validate"
+path = "crates/gf-model/src/validate.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L159"
+
+[extra.enforced.test]
+line = 897
+name = "unauthorized_or_stale_revisions_pause"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L897"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "confirmed"]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+label = "Výzva odeslána (simulovaně)"
+n = 0
+scenario = "timely-confirmation"
+step = 2
+verdict = "accepts"
+verdict_label = "Přijme"
+
+[extra.examples.event]
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+kind = "request"
+offset = "+0m"
+rule = "challenge.issued"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +2d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 1 · +1d · odpověď autora plánu (channel: ch.sms)"
+
+[extra.examples.use_case]
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
+id = "regular-check-in"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.examples]]
+changes = ["plán bez podpisu autora"]
+cycles = []
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Neautorizovaná revize: pauza"
+n = 1
+scenario = "timely-confirmation"
+verdict = "refuses"
+verdict_label = "Odmítne"
+
+[extra.examples.event]
+detail = "revision 1 is not authorized by the principal (missing): paused"
+kind = "status"
+offset = "+20822d9h"
+rule = "plan.unauthorized"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +2d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 1 · +1d · odpověď autora plánu (channel: ch.sms)"
+
+[extra.examples.use_case]
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
+id = "regular-check-in"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.features]]
 description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
@@ -176,4 +255,47 @@ id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.words]
+accepts = "Přijme"
+act_activity = "běžná aktivita"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_confirm = "odpověď autora plánu"
+act_health = "hlášení o stavu kanálu"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_malformed = "poškozený vstup"
+act_replay = "přehraná dřívější odpověď"
+act_sos = "SOS autora plánu"
+added = "přidáno"
+changed = "Proti scénáři změněno"
+cycle = "cyklus"
+cycles = "cykly"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+ended = "Jak běh skončil"
+enforced_h = "Kde se vynucuje"
+engine_wrote = "Jádro zapsalo"
+error = "Jádro se nepodařilo spustit"
+events = "Události scénáře"
+example = "Příklad"
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+function = "Funkce"
+left_out = "vynecháno"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+open_sim = "Otevřít simulaci scénáře"
+open_step = "Otevřít tento krok v simulaci"
+policy_replaced = "nahrazena politika"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+refuses = "Odmítne"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+state = "Stav plánu"
+test = "Test"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unsigned = "plán bez podpisu autora"
+when = "Kdy od začátku cyklu"
 +++

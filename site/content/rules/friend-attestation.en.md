@@ -9,6 +9,7 @@ weight = 5
 alt = "pravidla/atestace-pritele/"
 alt_lang = "cs"
 engine_rules = ["attestation.contact_confirmed", "attestation.no_contact", "attestation.conflicting", "evidence.rejected.not_registered_friend"]
+examples_data = "sim/rule/friend-attestation.json"
 graph_alt = "How it decides: A friend attests under their own identity"
 graph_focus = ""
 graph_src = "gen/graph/rule-friend-attestation.en.json"
@@ -19,6 +20,7 @@ lang = "en"
 og_alt = "A friend attests under their own identity – A Grand Finale card illustrating the made-up people the page is for: A friend signs whether they reached the principal, bound to the plan, cycle and the…"
 og_image = "social/en/rule-friend-attestation.png"
 path = "en/rules/friend-attestation/"
+proposed = false
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A friend attests under their own identity · Grand Finale"
@@ -379,6 +381,95 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[extra.enforced.function]
+line = 720
+name = "run_cycle"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L720"
+
+[extra.enforced.test]
+line = 60
+name = "every_fixture_scenario_meets_its_expectation"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed"]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+label = "A friend confirmed contact; the cycle closes"
+n = 0
+scenario = "friend-confirms-contact"
+step = 8
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+detail = "1 friend contact attestation(s) close the cycle"
+kind = "outcome"
+offset = "+8d"
+rule = "attestation.contact_confirmed"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: contact)"
+
+[extra.examples.use_case]
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
+id = "friend-confirmation"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.examples]]
+changes = ["left out: cycle null · + · a friend's attestation", "added: cycle 0 · +8d · a friend's attestation (friend: friend.stranger, observation: contact)"]
+cycles = ["paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "Evidence rejected"
+n = 1
+scenario = "trusted-person-reaches"
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+detail = "attestation by friend.stranger rejected: not_registered_friend"
+kind = "rejected"
+offset = "+8d"
+rule = "evidence.rejected.not_registered_friend"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.stranger, observation: contact)"
+
+[extra.examples.use_case]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
 [[extra.features]]
 description = "Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."
 id = "trusted-contacts"
@@ -490,6 +581,10 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
 path = "fixtures/scenarios/friend-confirms-contact.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friend-confirms-contact.scenario.json"
 
@@ -514,4 +609,47 @@ id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "When, from the cycle's start"
 +++

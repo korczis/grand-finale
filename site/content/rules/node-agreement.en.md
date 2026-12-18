@@ -9,6 +9,7 @@ weight = 7
 alt = "pravidla/shoda-uzlu/"
 alt_lang = "cs"
 engine_rules = ["coordination.agreed", "coordination.disagreement", "coordination.round_failed", "coordination.pause"]
+examples_data = "sim/rule/node-agreement.json"
 graph_alt = "How it decides: Node agreement on the same state"
 graph_focus = ""
 graph_src = "gen/graph/rule-node-agreement.en.json"
@@ -19,6 +20,7 @@ lang = "en"
 og_alt = "Node agreement on the same state – A Grand Finale card illustrating the made-up people the page is for: Independent nodes acknowledge the same revision, cycle, action, round, evidence position and…"
 og_image = "social/en/rule-node-agreement.png"
 path = "en/rules/node-agreement/"
+proposed = false
 status = "simulated"
 status_label = "simulated"
 title_tag = "Node agreement on the same state · Grand Finale"
@@ -363,6 +365,96 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.examples]]
+changes = []
+cycles = ["effected"]
+end = "effected"
+end_label = "The handover happens (simulated)"
+label = "The plan's nodes agree; the hold runs"
+n = 0
+scenario = "family-archive-handover"
+step = 15
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
+kind = "outcome"
+offset = "+10d1h"
+rule = "coordination.agreed"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+id = "archive-handover"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "The round fails"
+n = 1
+scenario = "no-agreement"
+step = 14
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+detail = "round 0 failed: 1/2 acknowledgments by the deadline"
+kind = "outcome"
+offset = "+11d"
+rule = "coordination.round_failed"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
+id = "no-node-agreement"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
 [[extra.features]]
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
 id = "separate-effect-conditions"
@@ -523,4 +615,47 @@ id = "evening-walk"
 path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "When, from the cycle's start"
 +++

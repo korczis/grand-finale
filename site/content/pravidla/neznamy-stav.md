@@ -9,6 +9,7 @@ weight = 4
 alt = "en/rules/unknown-is-not-silence/"
 alt_lang = "en"
 engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
+examples_data = "sim/rule/unknown-is-not-silence.json"
 graph_alt = "Jak se rozhoduje: Neznámý stav není mlčení"
 graph_focus = ""
 graph_src = "gen/graph/rule-unknown-is-not-silence.cs.json"
@@ -19,6 +20,7 @@ lang = "cs"
 og_alt = "Neznámý stav není mlčení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně…"
 og_image = "social/cs/rule-unknown-is-not-silence.png"
 path = "pravidla/neznamy-stav/"
+proposed = false
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Neznámý stav není mlčení · Grand Finale"
@@ -413,6 +415,92 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.enforced.function]
+line = 494
+name = "pause_unverified"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L494"
+
+[extra.enforced.test]
+line = 112
+name = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed"]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 0
+scenario = "trusted-person-reaches"
+step = 3
+verdict = "accepts"
+verdict_label = "Přijme"
+
+[extra.examples.event]
+detail = "no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+kind = "outcome"
+offset = "+7d"
+rule = "window.elapsed_healthy"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.lenka, observation: contact)"
+
+[extra.examples.use_case]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Neznámý stav: pozorování neúplné"
+n = 1
+scenario = "channel-outage"
+step = 3
+verdict = "refuses"
+verdict_label = "Odmítne"
+
+[extra.examples.event]
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+kind = "outcome"
+offset = "+7d1h"
+rule = "window.unknown_observation"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 2d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +2d · hlášení o stavu kanálu (channel: ch.sms, complete: false, span: 3d, status: down)"
+
+[extra.examples.use_case]
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
+id = "contact-outage"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
 [[extra.features]]
 description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
@@ -569,4 +657,47 @@ id = "evening-walk"
 path = "scenare/vecerni-cesta-domu/"
 sim = "simulace/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[extra.words]
+accepts = "Přijme"
+act_activity = "běžná aktivita"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_confirm = "odpověď autora plánu"
+act_health = "hlášení o stavu kanálu"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_malformed = "poškozený vstup"
+act_replay = "přehraná dřívější odpověď"
+act_sos = "SOS autora plánu"
+added = "přidáno"
+changed = "Proti scénáři změněno"
+cycle = "cyklus"
+cycles = "cykly"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+ended = "Jak běh skončil"
+enforced_h = "Kde se vynucuje"
+engine_wrote = "Jádro zapsalo"
+error = "Jádro se nepodařilo spustit"
+events = "Události scénáře"
+example = "Příklad"
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+function = "Funkce"
+left_out = "vynecháno"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+open_sim = "Otevřít simulaci scénáře"
+open_step = "Otevřít tento krok v simulaci"
+policy_replaced = "nahrazena politika"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+refuses = "Odmítne"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+state = "Stav plánu"
+test = "Test"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unsigned = "plán bez podpisu autora"
+when = "Kdy od začátku cyklu"
 +++

@@ -11,15 +11,24 @@ scope:
   - "registry/rules.toml"
   - "xtask/src/"
   - "site/templates/gf/rule.html"
+  - "site/templates/base.html"
+  - "site/static/js/gf-sim.js"
+  - "site/static/sim/"
+  - "site/content/"
+  - "docs/wiki/"
   - "tests/e2e/"
+  - ".ai/repo/project/issues/I0173.yaml"
 depends_on: []
 acceptance_criteria:
   - "Every implemented rule links the function that enforces it and a test that exercises it, and the generator refuses a missing one"
   - "The accepted and the rejected example are both engine results"
   - "A proposed rule says so and offers no example run"
+  - "The reader switches an example's events off or on and the engine, in the browser, decides again; unchanged it reaches the build's trace digest"
 validation:
   - "cargo xtask gen --check"
+  - "cargo test -p xtask rule_examples"
   - "node scripts/site-build.mjs"
+  - "npx playwright test -c tests/e2e/playwright.config.mjs rule-examples.spec"
   - "npm run test:e2e"
 evidence_required:
   - "the merged commit, the served commit and a real-browser check on production"

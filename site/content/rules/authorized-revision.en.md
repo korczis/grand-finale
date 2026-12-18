@@ -10,6 +10,7 @@ alt = "pravidla/autorizovana-revize/"
 alt_lang = "cs"
 applied = []
 engine_rules = ["plan.unauthorized"]
+examples_data = "sim/rule/authorized-revision.json"
 graph_alt = "How it decides: Only an authorized plan revision runs"
 graph_focus = ""
 graph_src = "gen/graph/rule-authorized-revision.en.json"
@@ -19,6 +20,7 @@ lang = "en"
 og_alt = "Only an authorized plan revision runs – A Grand Finale card illustrating the made-up people the page is for: The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor…"
 og_image = "social/en/rule-authorized-revision.png"
 path = "en/rules/authorized-revision/"
+proposed = false
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Only an authorized plan revision runs · Grand Finale"
@@ -55,6 +57,83 @@ path = "en/"
 [[extra.crumbs]]
 label = "Rules"
 path = "en/rules/"
+
+[extra.enforced.function]
+line = 159
+name = "validate"
+path = "crates/gf-model/src/validate.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L159"
+
+[extra.enforced.test]
+line = 897
+name = "unauthorized_or_stale_revisions_pause"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L897"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "confirmed"]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+label = "Challenge issued (simulated)"
+n = 0
+scenario = "timely-confirmation"
+step = 2
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+kind = "request"
+offset = "+0m"
+rule = "challenge.issued"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +2d · the principal's reply (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 1 · +1d · the principal's reply (channel: ch.sms)"
+
+[extra.examples.use_case]
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
+id = "regular-check-in"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.examples]]
+changes = ["the plan without the principal's signature"]
+cycles = []
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "Unauthorized revision: pause"
+n = 1
+scenario = "timely-confirmation"
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+detail = "revision 1 is not authorized by the principal (missing): paused"
+kind = "status"
+offset = "+20822d9h"
+rule = "plan.unauthorized"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +2d · the principal's reply (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 1 · +1d · the principal's reply (channel: ch.sms)"
+
+[extra.examples.use_case]
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
+id = "regular-check-in"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
 
 [[extra.features]]
 description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
@@ -176,4 +255,47 @@ id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "When, from the cycle's start"
 +++

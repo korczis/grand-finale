@@ -1,0 +1,126 @@
+// What a rule accepts and what it refuses (I0173): every rule page the sitemap lists shows both
+// examples as the engine's own trace events, leading to the simulation step that plays them, and
+// names the function and the test that enforce it at the line they stand on; the reader can change
+// an example and run the engine (WASM) again, and the browser reaches the build's trace digest when
+// nothing is changed (with GF_CLI, the native CLI reaches it too); a proposed rule shows its notice
+// and no example.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { BASE, ROOT, expect, fileFor, LIVE, siteText, sitemapUrls, test } from './fixtures.mjs';
+
+const rulePages = sitemapUrls().filter((u) => /\/(pravidla|en\/rules)\/[^/]+\/$/.test(u));
+
+test('every rule has a page in both languages', () => {
+  const cs = rulePages.filter((u) => !u.includes('/en/'));
+  expect(cs.length).toBeGreaterThan(5);
+  expect(rulePages.length).toBe(cs.length * 2);
+});
+
+for (const url of rulePages) {
+  test(`what it accepts and refuses, and where it is enforced: ${url.slice(BASE.length)}`, async ({ page }) => {
+    await page.goto(url);
+    const section = page.locator('[data-rule-examples]');
+    await expect(section).toBeVisible();
+    if (await section.locator('[data-proposed]').count()) {
+      // A proposed rule offers no run: no example, no control, no data.
+      await expect(section.locator('[data-example], [data-rule-run]')).toHaveCount(0);
+      return;
+    }
+    const steps = [];
+    for (const verdict of ['accepts', 'refuses']) {
+      const card = section.locator(`[data-example="${verdict}"]`);
+      await expect(card).toHaveCount(1);
+      // The engine's own words: a kind and a rule id, and its detail.
+      const said = (await card.locator('[data-event]').textContent()).trim();
+      const [, kind, rule] = /^([a-z]+) · ([a-z0-9_.]+)$/.exec(said);
+      await expect(card.locator('[data-detail]')).not.toBeEmpty();
+      const href = new URL(await card.locator('[data-example-link]').getAttribute('href'), url).href;
+      if (!LIVE) expect(fileFor(href), href).toBeTruthy();
+      const step = /\?step=(\d+)#s\1$/.exec(href);
+      if (step) steps.push({ href, n: step[1], rule, kind });
+      // A changed run is not the simulation itself: the card says what was changed.
+      else await expect(card.locator('[data-changes] li').first()).toBeVisible();
+    }
+    // The function and the test that enforce it, linked to the line their `fn` stands on.
+    for (const which of ['function', 'test']) {
+      const a = page.locator(`[data-enforced="${which}"]`);
+      if (!(await a.count())) continue;
+      const [, file, line] = /\/blob\/main\/(.+)#L(\d+)$/.exec(await a.getAttribute('href'));
+      const name = (await a.textContent()).trim().split(' ')[0];
+      const text = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n')[Number(line) - 1];
+      expect(text, `${file}:${line}`).toMatch(new RegExp(`\\bfn ${name}\\b`));
+    }
+    expect(page.consoleErrors).toEqual([]);
+    // The step a link opens is the one where the engine wrote this example's event.
+    for (const { href, n, rule } of steps) {
+      await page.goto(href);
+      await expect(page.locator(`#s${n}`)).toHaveAttribute('aria-current', 'step');
+      await expect(page.locator(`#s${n}`)).toHaveAttribute('data-rule', rule);
+    }
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
+test('an implemented rule names its function and test', async ({ page }) => {
+  await page.goto(`${BASE}en/rules/deliberate-confirmation/`);
+  await expect(page.locator('[data-enforced="function"]')).toHaveText(/^check_response \(crates\/gf-engine\/src\/eval\.rs:\d+\)$/);
+  await expect(page.locator('[data-enforced="test"]')).toHaveText(/^no_release_without_the_full_path \(/);
+});
+
+test('the reader changes an example and the engine decides again', async ({ page }) => {
+  const url = `${BASE}en/rules/deliberate-confirmation/`;
+  await page.goto(url);
+  const data = JSON.parse(siteText('sim/rule/deliberate-confirmation.json'));
+  const box = page.locator('[data-rule-run]');
+  // Unchanged, the browser's engine reaches the build's trace and the decision the card shows.
+  await box.locator('[data-rule-run-button]').click();
+  await expect(box.locator('[data-result-same]')).toBeVisible();
+  await expect(box.locator('[data-result-state]')).toHaveText(data.examples[0].expect.state);
+  await expect(box.locator('[data-result-decisions]')).toContainText(data.examples[0].expect.rule);
+  // The refused example without its forged reply: the refusal is gone and the trace differs.
+  await box.locator('[data-pick="refuses"]').check();
+  await expect(box.locator('[data-rule-result]')).toBeHidden();
+  const events = box.locator('[data-events-of="1"]');
+  await expect(events).toBeVisible();
+  const forged = data.examples[1].scenario.events.findIndex((e) => e.tamper === 'bad_code');
+  expect(forged).toBeGreaterThanOrEqual(0);
+  await events.locator(`[data-event-n="${forged}"]`).uncheck();
+  await box.locator('[data-rule-run-button]').click();
+  await expect(box.locator('[data-result-differs]')).toBeVisible();
+  await expect(box.locator('[data-result-decisions]')).not.toContainText('evidence.rejected.bad_code');
+  // Switched on again, the run is the build's once more.
+  await events.locator(`[data-event-n="${forged}"]`).check();
+  await box.locator('[data-rule-run-button]').click();
+  await expect(box.locator('[data-result-same]')).toBeVisible();
+  await expect(box.locator('[data-result-decisions]')).toContainText('evidence.rejected.bad_code');
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('a rule whose engine does not load says so', async ({ page, context }) => {
+  await context.route('**/wasm/gf_wasm.wasm', (r) => r.fulfill({ status: 503, body: '' }));
+  await page.goto(`${BASE}pravidla/vedome-potvrzeni/`);
+  await page.locator('[data-rule-run-button]').click();
+  await expect(page.locator('[data-rule-error]')).toContainText('gf_wasm.wasm: HTTP 503');
+  await expect(page.locator('[data-rule-result]')).toBeHidden();
+});
+
+test('every example is the engine\'s: the native CLI reaches the same trace', () => {
+  test.skip(!process.env.GF_CLI, 'GF_CLI names the grand-finale binary');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-rule-'));
+  const files = fs.readdirSync(path.join(ROOT, 'site/static/sim/rule')).filter((f) => f.endsWith('.json'));
+  expect(files.length).toBeGreaterThan(5);
+  for (const f of files) {
+    const data = JSON.parse(siteText(`sim/rule/${f}`));
+    for (const ex of data.examples) {
+      const plan = path.join(dir, 'plan.json');
+      const scenario = path.join(dir, 'scenario.json');
+      fs.writeFileSync(plan, JSON.stringify(ex.plan));
+      fs.writeFileSync(scenario, JSON.stringify(ex.scenario));
+      const out = JSON.parse(execFileSync(process.env.GF_CLI, ['simulate', scenario, '--plan', plan, '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 }));
+      expect(out.trace.trace_digest, `${f} ${ex.verdict}`).toBe(ex.expect.trace_digest);
+      expect(out.trace.events.some((e) => e.rule === ex.expect.rule && e.kind === ex.expect.kind), `${f} ${ex.verdict}`).toBe(true);
+    }
+  }
+});
