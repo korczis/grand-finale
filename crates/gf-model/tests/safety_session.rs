@@ -132,6 +132,9 @@ fn refuses_bad_bounds_schema_and_fences() {
     s.location.max_fix_age_s = 0;
     refused(s, "location_bounds");
     let mut s = draft();
+    s.location.smoothing.min_cutoff_mhz = 0;
+    refused(s, "smoothing_bounds");
+    let mut s = draft();
     s.schema = "grand-finale.plan/v1".into();
     refused(s, "session_schema");
     let mut s = draft();

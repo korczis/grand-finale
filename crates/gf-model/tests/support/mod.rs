@@ -5,6 +5,7 @@ use gf_model::crypto::{test_public_key, test_signing_key};
 use gf_model::safety::fence::{FenceKind, FenceRole, Geofence};
 use gf_model::safety::point::Point;
 use gf_model::safety::session::*;
+use gf_model::safety::smooth::Smoothing;
 
 pub fn party(id: &str, label: &str) -> Party {
     Party {
@@ -76,6 +77,7 @@ pub fn draft() -> SafetySession {
         location: LocationPolicy {
             max_fix_age_s: 180,
             max_speed_mps: 15,
+            smoothing: Smoothing::default(),
         },
         retention_s: 7 * 86_400,
         stop: StopPolicy {

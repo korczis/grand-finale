@@ -22,6 +22,7 @@ I0125: the engine's own trigonometry and haversine distance.
 | [safety_grant.rs](safety_grant.rs) | The guardian grant (I0124): a guardian organizes a session only within the grant a principal gave, which is time-limited and cannot be widened; material_changes names each changed field. |
 | [safety_observation.rs](safety_observation.rs) | The geo observation contract (I0112): an observation is evaluated only in the session and plan it names; a replay from another session or plan digest, an unknown observer, a malformed shape and a forged signature are refused with their own codes. |
 | [safety_session.rs](safety_session.rs) | The safety session contract and its validation (I0111): every invalid session is refused, a changed session needs a new signature, and every plan/v1 fixture keeps its digest. |
+| [safety_smooth.rs](safety_smooth.rs) | AlgoGlyph's One Euro smoothing before a geofence decision (I0128): a noisy track that stays inside a fence never exits once smoothed, while the same noise on a real crossing exits exactly once; a reset forgets the history. |
 | [safety_trig.rs](safety_trig.rs) | Safety Sessions tests of gf-model, one file per slice; this one: the engine's own trigonometry and haversine distance (I0125). |
 
 <!-- readme-index:end -->
