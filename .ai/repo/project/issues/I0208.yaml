@@ -1,0 +1,24 @@
+id: I0208
+milestone: M005
+title: "The production check builds the engine it compares the views with"
+slug: verify-builds-the-engine
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The verify job of the Pages workflow builds gf-cli at the deployed commit and names it in GF_CLI before it runs the Playwright suite against production, so tests/e2e/views.spec.mjs compares each production view with the engine's own run; a test refuses any job of the workflow that runs the suite without building and naming the engine."
+why: "Production verify of pages run 50268766291 (9b495a9, the first deploy carrying train #99) failed 30 tests with 'spawnSync target/debug/grand-finale ENOENT': the scenario views of I0046 compare with the command line, and only the site job built it. Every deploy since has a red production check, so no deploy is verified."
+scope:
+  - ".github/workflows/pages.yml"
+  - "scripts/e2e-engine.test.mjs"
+  - "scripts/README.md"
+  - ".ai/repo/project/issues/I0208.yaml"
+depends_on: []
+acceptance_criteria:
+  - "node --test scripts/e2e-engine.test.mjs passes on this tree and names the verify job on the pages.yml of 0fcbe40"
+  - "The verify job of the first Pages run on main after the merge passes, its Playwright suite included"
+validation:
+  - "node --test scripts/e2e-engine.test.mjs"
+evidence_required:
+  - "the merged commit and a green verify job of its Pages run"
+created_at: 2026-12-18
+updated_at: 2026-12-18
