@@ -276,7 +276,7 @@
       } },
       { selector: 'node.port-right', style: { 'text-halign': 'right', 'text-valign': 'top', 'text-margin-x': 3, 'text-margin-y': -1 } },
       { selector: 'node.port-down', style: { 'text-halign': 'center', 'text-valign': 'bottom', 'text-margin-y': 3 } },
-      { selector: 'node.port.open', style: { 'background-color': card, 'border-width': 1.5, 'border-color': edge, opacity: 0.7 } },
+      { selector: 'node.port.open', style: { 'background-color': card, 'border-width': 1.5, 'border-color': edge } },
       { selector: 'edge', style: {
         width: 1.5, 'line-color': edge, 'target-arrow-color': edge, 'target-arrow-shape': 'triangle',
         'arrow-scale': 0.8, 'curve-style': 'straight', 'source-endpoint': 'data(se)',
@@ -290,6 +290,8 @@
       { selector: 'edge.fallback', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4], opacity: 0.8 } },
       { selector: 'node.node:selected', style: { 'border-width': 3, 'border-color': brand } },
       { selector: '.dim', style: { opacity: 0.4 } },
+      // The steps a run left out are paler, and their words can still be read.
+      { selector: 'node.node.dim', style: { opacity: 0.65 } },
       // What did not happen stays readable: the reader compares it with what did.
       { selector: 'node.port.dim', style: { opacity: 0.85 } },
       // Without the grey slab Cytoscape lays over a pressed card.

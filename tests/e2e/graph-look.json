@@ -90,6 +90,150 @@
     "arrow": "triangle",
     "opacity": "0.8"
    }
+  },
+  "states": {
+   "now": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [20, 71, 230],
+     "underlay-opacity": "0.16"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "4px",
+     "line-color": [20, 71, 230],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "on": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "2.5px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [20, 71, 230],
+     "border-width": "2.5px",
+     "border-color": [20, 71, 230],
+     "color": [20, 71, 230],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [20, 71, 230],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "dim": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "1.5px",
+     "border-color": [229, 231, 235],
+     "opacity": "0.65",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [106, 114, 130],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [74, 85, 101],
+     "opacity": "0.85"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "1.5px",
+     "line-color": [106, 114, 130],
+     "target-arrow-shape": "triangle",
+     "opacity": "0.4"
+    }
+   },
+   "warn": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [126, 42, 12],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [126, 42, 12],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [126, 42, 12],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [126, 42, 12],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "bad": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [199, 0, 54],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [199, 0, 54],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [199, 0, 54],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [199, 0, 54],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "open": {
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [255, 255, 255],
+     "border-width": "1.5px",
+     "border-color": [106, 114, 130],
+     "color": [74, 85, 101],
+     "opacity": "1"
+    }
+   },
+   "selected": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    }
+   }
   }
  },
  "plan, phone, dark": {
@@ -182,6 +326,150 @@
     "colour": [153, 161, 175],
     "arrow": "triangle",
     "opacity": "0.8"
+   }
+  },
+  "states": {
+   "now": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [43, 127, 255],
+     "underlay-opacity": "0.16"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "4px",
+     "line-color": [43, 127, 255],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "on": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "2.5px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [43, 127, 255],
+     "border-width": "2.5px",
+     "border-color": [43, 127, 255],
+     "color": [43, 127, 255],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [43, 127, 255],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "dim": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "1.5px",
+     "border-color": [54, 65, 83],
+     "opacity": "0.65",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [153, 161, 175],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [153, 161, 175],
+     "opacity": "0.85"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "1.5px",
+     "line-color": [153, 161, 175],
+     "target-arrow-shape": "triangle",
+     "opacity": "0.4"
+    }
+   },
+   "warn": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [255, 184, 106],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [255, 184, 106],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [255, 184, 106],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [255, 184, 106],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "bad": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [255, 32, 86],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [255, 32, 86],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [255, 32, 86],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [255, 32, 86],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "open": {
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [3, 7, 18],
+     "border-width": "1.5px",
+     "border-color": [153, 161, 175],
+     "color": [153, 161, 175],
+     "opacity": "1"
+    }
+   },
+   "selected": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    }
    }
   }
  },
@@ -276,6 +564,150 @@
     "arrow": "triangle",
     "opacity": "0.8"
    }
+  },
+  "states": {
+   "now": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [20, 71, 230],
+     "underlay-opacity": "0.16"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "4px",
+     "line-color": [20, 71, 230],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "on": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "2.5px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [20, 71, 230],
+     "border-width": "2.5px",
+     "border-color": [20, 71, 230],
+     "color": [20, 71, 230],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [20, 71, 230],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "dim": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "1.5px",
+     "border-color": [229, 231, 235],
+     "opacity": "0.65",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [106, 114, 130],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [74, 85, 101],
+     "opacity": "0.85"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "1.5px",
+     "line-color": [106, 114, 130],
+     "target-arrow-shape": "triangle",
+     "opacity": "0.4"
+    }
+   },
+   "warn": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [126, 42, 12],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [126, 42, 12],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [126, 42, 12],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [126, 42, 12],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "bad": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [199, 0, 54],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [199, 0, 54],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [199, 0, 54],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [199, 0, 54],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "open": {
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [255, 255, 255],
+     "border-width": "1.5px",
+     "border-color": [106, 114, 130],
+     "color": [74, 85, 101],
+     "opacity": "1"
+    }
+   },
+   "selected": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    }
+   }
   }
  },
  "plan, desktop, dark": {
@@ -369,6 +801,150 @@
     "arrow": "triangle",
     "opacity": "0.8"
    }
+  },
+  "states": {
+   "now": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [43, 127, 255],
+     "underlay-opacity": "0.16"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "4px",
+     "line-color": [43, 127, 255],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "on": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "2.5px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [43, 127, 255],
+     "border-width": "2.5px",
+     "border-color": [43, 127, 255],
+     "color": [43, 127, 255],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [43, 127, 255],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "dim": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "1.5px",
+     "border-color": [54, 65, 83],
+     "opacity": "0.65",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [153, 161, 175],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [153, 161, 175],
+     "opacity": "0.85"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "1.5px",
+     "line-color": [153, 161, 175],
+     "target-arrow-shape": "triangle",
+     "opacity": "0.4"
+    }
+   },
+   "warn": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [255, 184, 106],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [255, 184, 106],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [255, 184, 106],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [255, 184, 106],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "bad": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [255, 32, 86],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [255, 32, 86],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [255, 32, 86],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [255, 32, 86],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "open": {
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [3, 7, 18],
+     "border-width": "1.5px",
+     "border-color": [153, 161, 175],
+     "color": [153, 161, 175],
+     "opacity": "1"
+    }
+   },
+   "selected": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    }
+   }
   }
  },
  "threats, phone, light": {
@@ -406,7 +982,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "threats, phone, dark": {
   "dir": "RIGHT",
@@ -443,7 +1020,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "threats, desktop, light": {
   "dir": "RIGHT",
@@ -480,7 +1058,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "threats, desktop, dark": {
   "dir": "RIGHT",
@@ -517,7 +1096,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "servers, phone, light": {
   "dir": "DOWN",
@@ -575,7 +1155,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "servers, phone, dark": {
   "dir": "DOWN",
@@ -633,7 +1214,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "servers, desktop, light": {
   "dir": "DOWN",
@@ -691,7 +1273,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "servers, desktop, dark": {
   "dir": "DOWN",
@@ -749,7 +1332,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "engine, phone, light": {
   "dir": "DOWN",
@@ -793,7 +1377,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "engine, phone, dark": {
   "dir": "DOWN",
@@ -837,7 +1422,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "engine, desktop, light": {
   "dir": "DOWN",
@@ -881,7 +1467,8 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  },
  "engine, desktop, dark": {
   "dir": "DOWN",
@@ -925,6 +1512,7 @@
     "arrow": "triangle",
     "opacity": "1"
    }
-  }
+  },
+  "states": {}
  }
 }

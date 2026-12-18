@@ -9,6 +9,8 @@ import { BASE, expect, test } from './fixtures.mjs';
 
 const FILE = new URL('./graph-look.json', import.meta.url);
 const UPDATE = process.env.GF_LOOK_UPDATE === '1';
+// While it writes the record, a test compares the drawing with what it has just written.
+if (UPDATE && process.env.CI) throw new Error('GF_LOOK_UPDATE writes the record; CI only compares with it');
 const held = () => (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : {});
 // Between them these pages draw every kind that has a colour of its own.
 const PAGES = { plan: 'en/how-it-works/', threats: 'en/architecture/threat-model/', servers: 'en/architecture/distributed-coordination/', engine: 'en/architecture/rust-rhai-wasm/' };
@@ -19,7 +21,7 @@ const look = (el) => {
   const { cy, dir } = el.__gf;
   // The kinds' own look, without a chosen step and the steps of a run, which are painted over it;
   // in one go with the reading, so nothing on the page paints in between.
-  const passed = cy.nodes('.port.dim').toArray().map((p) => [p.data('text'), p.style('color'), Number(p.style('opacity'))]);
+  const passed = cy.nodes('.port.dim').length;
   el.__gf.select(null, false);
   cy.elements().removeClass('now on dim far aim warn bad');
   const cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
@@ -41,9 +43,7 @@ const look = (el) => {
     const r = ratio(over(rgb(colour), behind, opacity), behind);
     if (r < least) weak.push(`${what}: ${r.toFixed(2)} of ${least}`);
   };
-  // What did not happen in a run is paler, and its words are still there to be read.
-  for (const [text, colour, opacity] of passed) if (text) need('the words of an outcome a run did not take', colour, ground, 4.5, opacity);
-  const out = { dir, ground, kinds: {}, outcomes: {}, connections: {} };
+  const out = { dir, ground, kinds: {}, outcomes: {}, connections: {}, states: {} };
   for (const n of cy.nodes('.node').toArray()) {
     const kind = n.classes().find((c) => c.startsWith('kind-')).slice(5);
     const accent = n.style('background-gradient-stop-colors').match(/rgb\([^)]+\)|#\w+/g)[0];
@@ -66,7 +66,57 @@ const look = (el) => {
     out.connections[id] = { line: e.style('line-style'), width: e.style('width'), colour: rgb(e.style('line-color')), arrow: e.style('target-arrow-shape'), opacity: e.style('opacity') };
     need(`a connection (${id})`, e.style('line-color'), ground, 3, Number(e.style('opacity')));
   }
-  return { out, weak: [...new Set(weak)], passed: passed.length };
+  // What a run, a choice and a finding paint over that, on one step, outcome and connection. The
+  // words stay readable in every state; a connection a run left out is only context beside them.
+  const ink = (o, names) => Object.fromEntries(names.map((k) => [k, /color/.test(k) ? rgb(o.style(k)) : o.style(k)]));
+  const [step, port, edge] = [cy.nodes('.node.kind-window').first(), cy.nodes('.port').filter((p) => p.data('text')).first(), cy.edges().not('.fallback').first()];
+  for (const state of step.length ? ['now', 'on', 'dim', 'warn', 'bad', 'open', 'selected'] : []) {
+    const part = {};
+    const set = (o, on) => (state === 'selected' ? o[on ? 'select' : 'unselect']() : o.toggleClass(state, on));
+    if (state !== 'open') {
+      set(step, true);
+      part.step = ink(step, ['border-style', 'border-width', 'border-color', 'opacity', 'underlay-color', 'underlay-opacity']);
+      const o = Number(step.style('opacity'));
+      const card = over(rgb(step.style('background-color')), ground, o);
+      const r = ratio(over(rgb(step.style('color')), ground, o), card);
+      if (r < 4.5) weak.push(`the words of a step (${state}): ${r.toFixed(2)} of 4.5`);
+      if (state !== 'dim') need(`the border of a step (${state})`, step.style('border-color'), ground, 3);
+      set(step, false);
+    }
+    if (!['now', 'selected'].includes(state)) {
+      set(port, true);
+      part.outcome = ink(port, ['shape', 'width', 'background-color', 'border-width', 'border-color', 'color', 'opacity']);
+      need(`the words of an outcome (${state})`, port.style('color'), ground, 4.5, Number(port.style('opacity')));
+      set(port, false);
+    }
+    if (!['open', 'selected'].includes(state)) {
+      set(edge, true);
+      part.connection = ink(edge, ['line-style', 'width', 'line-color', 'target-arrow-shape', 'opacity']);
+      if (state !== 'dim') need(`a connection (${state})`, edge.style('line-color'), ground, 3, Number(edge.style('opacity')));
+      set(edge, false);
+    }
+    out.states[state] = part;
+  }
+  return { out, weak: [...new Set(weak)], passed };
+};
+
+/** What the canvas really shows at the stripe and at the card of the first step: a style says what
+ * should be painted, not that it was. The largest difference of a channel from the record. A
+ * stripe is two pixels wide on a phone and its edges are blended, so its whole width is looked at. */
+const painted = (el, { accent, card }) => {
+  const { cy } = el.__gf;
+  const layer = el.querySelector('canvas[data-id="layer2-node"]');
+  const n = cy.nodes('.node').first();
+  const [{ x, y }, zoom, w, h] = [n.renderedPosition(), cy.zoom(), n.width(), n.height()];
+  const scale = layer.width / layer.clientWidth;
+  const off = (dx, dy, wide, want) => {
+    const [left, top] = [x + dx * w * zoom, y + dy * h * zoom].map((v) => Math.round(v * scale));
+    const { data } = layer.getContext('2d').getImageData(left, top, Math.max(1, Math.ceil(wide * w * zoom * scale)), 1);
+    const far = [];
+    for (let i = 0; i < data.length; i += 4) far.push(Math.max(...want.map((v, c) => Math.abs(data[i + c] - v)), 255 - data[i + 3]));
+    return Math.min(...far);
+  };
+  return Math.max(off(-0.5, 0, 0.05, accent), off(0.45, -0.3, 0, card));
 };
 
 for (const [name, url] of Object.entries(PAGES)) {
@@ -85,12 +135,14 @@ for (const [name, url] of Object.entries(PAGES)) {
         if (name === 'plan') await expect.poll(() => canvas.evaluate((el) => el.__gf.cy.$('.now').length && el.__gf.cy.$('.dim').length)).toBeGreaterThan(0);
         const { out, weak, passed } = await canvas.evaluate(look);
         expect(passed > 0, 'a run leaves something out only on the page with a player').toBe(name === 'plan');
+        const first = await canvas.evaluate((el) => el.__gf.cy.nodes('.node').first().classes().find((c) => c.startsWith('kind-')).slice(5));
+        await expect.poll(() => canvas.evaluate(painted, out.kinds[first])).toBeLessThan(12);
         if (UPDATE) {
           await canvas.screenshot({ path: info.outputPath(`${name}-${screen}-${theme}.png`) });
           writeFileSync(FILE, `${JSON.stringify({ ...held(), [key]: out }, null, 1).replace(/\[\s+([^\][{}]*?)\s+\]/g, (_, x) => `[${x.replace(/\s+/g, ' ')}]`)}\n`);
         }
-        expect(out).toEqual(held()[key]);
         expect(weak).toEqual([]);
+        expect(out).toEqual(held()[key]);
       });
     }
   }
@@ -103,4 +155,5 @@ test('every kind the component has a colour for is on a recorded drawing', async
   const drawn = new Set(Object.values(held()).flatMap((d) => Object.keys(d.kinds).map((k) => k.split(',')[0])));
   expect(kinds.length).toBeGreaterThan(10);
   expect(kinds.filter((k) => !drawn.has(k))).toEqual([]);
+  expect(Object.keys(held()['plan, phone, light'].states)).toEqual(['now', 'on', 'dim', 'warn', 'bad', 'open', 'selected']);
 });
