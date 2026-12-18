@@ -48,6 +48,7 @@ and a dead monitor turned silence into verified silence.
 6. **A monitor must report at the window's end, or at least every hour.** One with a slower rhythm
    leaves the last stretch unproven, so the window is `unknown`. The trace names each channel without
    a report and the moment its reports stop.
+   The same report said again later is read again: it vouches for more.
 7. **A window that fills the period is reported.** The hour can push the close past the next slot, and
    that cycle is skipped. The validator warns (`window_fills_the_period`); it does not refuse, so
    plans already signed stay valid.
@@ -81,7 +82,7 @@ The plan contract, the digest of a plan and every signed statement stay as they 
   `reports_in_pieces_must_leave_no_gap`, `the_window_waits_for_every_channel_and_at_most_an_hour`,
   `a_shorter_window_is_still_vouched_for_by_the_simulated_monitors`,
   `a_window_that_fills_the_period_is_reported`, `a_channel_without_reports_is_named_with_the_time_they_stop`,
-  `an_answer_while_the_reports_are_awaited_stands_the_cycle_down`,
+  `the_same_report_said_again_after_the_window_counts`, `an_answer_while_the_reports_are_awaited_stands_the_cycle_down`,
   `every_scenario_with_verified_silence_has_reports_from_after_the_window`.
 - `registry/exceptions.toml`: `contact-outage`, row `monitor-stops`.
 - `formal/GrandFinale/GrandFinale/Health.lean`: `healthy_report` proves that a verified channel has a

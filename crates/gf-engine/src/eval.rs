@@ -8,7 +8,8 @@
 //! - A node decides on evidence received in its own interval `[start, end)`; evidence received at
 //!   or after `end` never changes that decision (it is late for that node).
 //! - Entries received after `now` do not exist yet. An entry whose receive time is earlier than the
-//!   entry before it is refused as `non_monotonic`; an identical entry seen before is a duplicate.
+//!   entry before it is refused as `non_monotonic`; an identical entry seen before is a duplicate
+//!   (a stand-down, an SOS and a health report are never counted, so a repeat of one is read).
 //! - Silence counts as an elapsed healthy observation only when channel health and completeness are
 //!   verified for the whole window; otherwise the window is `unknown`, and unknown pauses. A report
 //!   vouches for no moment after it was received, so the window waits up to an hour for true ones.
@@ -1939,10 +1940,14 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
             // A stand-down and an SOS are never counted: the first one read in an open cycle acts.
             // So a repeat is not a duplicate. The earlier copy may have come before its cycle
             // opened, where nothing reads it, and dropping this one would leave the release
-            // running or the call for help unheard.
+            // running or the call for help unheard. A health report is not counted either, and it
+            // says more when it is received later: the same words may first have come too early.
             let repeated = !seen.insert(key);
-            let acts_once = matches!(e.evidence, Evidence::Cancel { .. } | Evidence::Sos { .. });
-            if repeated && !acts_once {
+            let counted = !matches!(
+                e.evidence,
+                Evidence::Cancel { .. } | Evidence::Sos { .. } | Evidence::ChannelHealth { .. }
+            );
+            if repeated && counted {
                 ev.ev(
                     at,
                     None,

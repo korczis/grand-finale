@@ -444,15 +444,16 @@ receive times, duplicates, future entries).
 
 Each ingest step preserves well-formedness of the evidence state: every accepted entry was
 received at or before `now`; accepted entries are in non-decreasing receive time with strictly
-increasing positions and pairwise distinct evidence, repeated stand-downs aside; so the log every
-decision reads is well-formed. A stand-down received in order is always kept, even when the same one
-came earlier, before its cycle opened. -/
+increasing positions and pairwise distinct evidence, repeated stand-downs and health reports aside; so
+the log every decision reads is well-formed. A stand-down or a health report received in order is
+always kept, even when the same one came earlier: before its cycle opened, or before the time it
+speaks about was over. -/
 theorem inv014_wellformed_state_preserved :
     (∀ (now : Instant) (st : IngestSt) (e : RawEntry), st.WF now → (ingestStep now st e).WF now) ∧
     (∀ (now : Instant) (raw : List RawEntry), (ingest now raw).WF now) ∧
     (∀ (now : Instant) (st : IngestSt) (e : RawEntry) (t : Instant), st.stopped = false →
       e.recv = some t → t ≤ now → e.seq = st.idx → before st.last t = false →
-      e.ev.isCancel = true → (⟨e.seq, t, e.ev⟩ : Entry) ∈ (ingestStep now st e).log) :=
+      e.ev.mayRepeat = true → (⟨e.seq, t, e.ev⟩ : Entry) ∈ (ingestStep now st e).log) :=
   ⟨ingestStep_wf, ingest_wf, ingestStep_keeps_cancel⟩
 
 /-- `validate.rs`, fn `validate` (`unknown_document`, `real_document`): a released document is

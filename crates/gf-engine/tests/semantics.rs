@@ -271,6 +271,25 @@ fn a_channel_without_reports_is_named_with_the_time_they_stop() {
 }
 
 #[test]
+fn the_same_report_said_again_after_the_window_counts() {
+    // A monitor whose clock is a minute ahead, and which repeats its report.
+    let early = whole("ch.sms", WEEK - MINUTE);
+    let again = whole("ch.sms", WEEK + MINUTE);
+    let down = ("ch.email", DAY, DAY, 2 * DAY, HealthStatus::Down);
+    let git = whole("ch.git", WEEK);
+    let t = window_over(&[down, git, early, again], LAST);
+    assert_eq!(decided(&t), Some((ELAPSED, WEEK + MINUTE)));
+    assert!(!rules(&t).contains(&"evidence.duplicate"));
+    assert_eq!(
+        decided(&window_over(&[down, git, early], LAST)),
+        Some((UNKNOWN, LAST))
+    );
+    // Said twice at once it says nothing more.
+    let twice = window_over(&[down, git, again, again], LAST);
+    assert_eq!(decided(&twice), Some((ELAPSED, WEEK + MINUTE)));
+}
+
+#[test]
 fn reports_in_pieces_must_leave_no_gap() {
     let pieces = |gap: i64| -> Vec<Said> {
         CHANNELS
