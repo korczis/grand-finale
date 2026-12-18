@@ -72,7 +72,7 @@
   </section>
   <section aria-labelledby="path">
     <h2 id="path" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="cpipeline", lang=lang) }}</h2>
-    {% set g_src = ex.graph_src %}{% set g_max = 620 %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
+    {% set g_src = ex.graph_src %}{% set g_max = 0 %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
   </section>
   <section aria-labelledby="threats">
     <h2 id="threats" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_threats_" ~ fam, lang=lang) }}</h2>
