@@ -209,6 +209,9 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
         if iterations > 400 {
             break;
         }
+        if at_window_ends(&trace, &mut pending) {
+            continue;
+        }
         let opened: BTreeMap<u32, Instant> = trace
             .cycles
             .iter()
@@ -364,6 +367,51 @@ pub fn run_until(plan: &Plan, scenario: &Scenario, until: Instant) -> SimResult 
     }
 }
 
+/// A monitor reports when a window it watches over ends, so a window shorter than a report's span
+/// (a person edited the plan) still gets a true one: the report is split there, each part received
+/// when its own time is over. True when one was split.
+fn at_window_ends(trace: &Trace, pending: &mut Vec<Pending>) -> bool {
+    let ends: BTreeSet<Instant> = trace
+        .cycles
+        .iter()
+        .flat_map(|c| &c.deadlines)
+        .filter(|(name, _)| name.ends_with(".window_end"))
+        .filter_map(|(_, end)| parse_instant(end).ok())
+        .collect();
+    let mut parts = Vec::new();
+    for p in pending.iter_mut() {
+        let Evidence::ChannelHealth {
+            from,
+            to,
+            status: HealthStatus::Healthy,
+            complete: true,
+            ..
+        } = &mut p.ev
+        else {
+            continue;
+        };
+        let start = parse_instant(from).expect("written by the simulator");
+        let Some(&end) = ends.range(start + 1..p.at).next() else {
+            continue;
+        };
+        let whole = std::mem::replace(to, format_instant(end));
+        let mut rest = p.ev.clone();
+        if let Evidence::ChannelHealth { from, to, .. } = &mut rest {
+            *from = format_instant(end);
+            *to = whole;
+        }
+        parts.push(Pending {
+            at: p.at,
+            order: p.order,
+            ev: rest,
+        });
+        p.at = end;
+    }
+    let split = !parts.is_empty();
+    pending.append(&mut parts);
+    split
+}
+
 fn to_log(pending: &mut [Pending]) -> Vec<LogEntry> {
     pending.sort_by(|a, b| a.at.cmp(&b.at).then(a.order.cmp(&b.order)));
     pending
@@ -485,13 +533,17 @@ fn materialize(
             complete,
         } => {
             let to = at + parse_span(span).map_err(|x| x.0)?;
-            Evidence::ChannelHealth {
+            let report = Evidence::ChannelHealth {
                 channel: channel.clone(),
                 from: format_instant(at),
                 to: format_instant(to),
                 status: *status,
                 complete: *complete,
-            }
+            };
+            // A monitor says at once that something is wrong. That all was well it can say only
+            // once the span is over; `at_window_ends` splits it where a window needs it earlier.
+            let all_well = *status == HealthStatus::Healthy && *complete;
+            return Ok(vec![(if all_well { to } else { at }, report)]);
         }
         Act::Attest {
             friend,

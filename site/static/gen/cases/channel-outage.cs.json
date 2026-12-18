@@ -1,9 +1,9 @@
 {
   "data": "sim/channel-outage.json",
   "decided": {
-    "at": "2027-01-11T09:00:00Z",
+    "at": "2027-01-11T10:00:00Z",
     "cycle": 0,
-    "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
+    "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on",
     "edge": "challenge:issued",
     "engine_rule": "window.unknown_observation",
     "gate": "stopped",
@@ -16,7 +16,7 @@
     "node": "window",
     "node_kind": "window",
     "node_name": "Čas na odpověď",
-    "offset": "+7d",
+    "offset": "+7d1h",
     "rule": {
       "path": "pravidla/neznamy-stav/",
       "title": "Neznámý stav není mlčení"
@@ -40,13 +40,13 @@
       "waited": ""
     },
     {
-      "at": "2027-01-11T09:00:00Z",
+      "at": "2027-01-11T10:00:00Z",
       "first": 3,
       "last": 4,
       "name": "Neznámý stav: pozorování neúplné",
-      "offset": "+7d",
+      "offset": "+7d1h",
       "refused": false,
-      "waited": "7d"
+      "waited": "7d1h"
     }
   ],
   "path": {
@@ -96,7 +96,7 @@
       "offset": "+0m",
       "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
-      "waiting": "Neznámý stav: pozorování neúplné (+7d)"
+      "waiting": "Neznámý stav: pozorování neúplné (+7d1h)"
     },
     {
       "at": "2027-01-04T09:00:00Z",
@@ -117,12 +117,12 @@
       "offset": "+0m",
       "said": "Výzva odeslána (simulovaně)",
       "then": "Neznámý stav: pozorování neúplné",
-      "waiting": "Neznámý stav: pozorování neúplné (+7d)"
+      "waiting": "Neznámý stav: pozorování neúplné (+7d1h)"
     },
     {
-      "at": "2027-01-11T09:00:00Z",
+      "at": "2027-01-11T10:00:00Z",
       "cycle": 0,
-      "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on",
       "edge": "challenge:issued",
       "engine_rule": "window.unknown_observation",
       "gate": "stopped",
@@ -135,7 +135,7 @@
       "node": "window",
       "node_kind": "window",
       "node_name": "Čas na odpověď",
-      "offset": "+7d",
+      "offset": "+7d1h",
       "rule": {
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
@@ -145,7 +145,7 @@
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
     {
-      "at": "2027-01-11T09:00:00Z",
+      "at": "2027-01-11T10:00:00Z",
       "cycle": 0,
       "detail": "Uncertain observation: wait for the principal or a new authorized revision",
       "edge": "window:unknown",
@@ -160,7 +160,7 @@
       "node": "review",
       "node_kind": "pause",
       "node_name": "Pauza",
-      "offset": "+7d",
+      "offset": "+7d1h",
       "said": "Plán pozastaven",
       "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -173,5 +173,5 @@
     "title": "Výpadek kontaktu: neznámý stav místo eskalace"
   },
   "title": "Vypadne poskytovatel spojení",
-  "trace_digest": "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+  "trace_digest": "sha256:222e329e3eaf964b6de72fc96e6acfff98509632653e25c548658a8c6fc3d28f"
 }

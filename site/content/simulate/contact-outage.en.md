@@ -84,7 +84,7 @@ title = "A confidential bundle and a stand-down in the hold"
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
 nodes = ["schedule", "challenge", "window", "review"]
-offsets = ["+0m", "+0m", "+7d", "+7d"]
+offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
 
 [[extra.player.path.cycles]]
 
@@ -137,7 +137,7 @@ node_kind = "schedule"
 offset = "+0m"
 said = "A new cycle opens"
 then = "Challenge issued (simulated)"
-waiting = "Unknown: the observation is incomplete (+7d)"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
 
 [[extra.record.steps]]
 at = "2027-01-04T09:00:00Z"
@@ -154,24 +154,24 @@ node_kind = "challenge"
 offset = "+0m"
 said = "Challenge issued (simulated)"
 then = "Unknown: the observation is incomplete"
-waiting = "Unknown: the observation is incomplete (+7d)"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
 
 [[extra.record]]
-at = "2027-01-11T09:00:00Z"
-date = "11 Jan 2027, 9:00"
+at = "2027-01-11T10:00:00Z"
+date = "11 Jan 2027, 10:00"
 first = 3
-gap = "7 days with no event"
+gap = "7 days 1 hour with no event"
 intervene = "Only you, with a new authorized plan revision"
 last = 4
 name = "Unknown: the observation is incomplete"
-offset = "+7d"
+offset = "+7d1h"
 refused = false
-waited = "7d"
+waited = "7d1h"
 
 [[extra.record.steps]]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
-detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
 engine_rule = "window.unknown_observation"
 intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
@@ -180,7 +180,7 @@ label = "Unknown: the observation is incomplete"
 n = 3
 node = "window"
 node_kind = "window"
-offset = "+7d"
+offset = "+7d1h"
 said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -190,7 +190,7 @@ path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
 [[extra.record.steps]]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
 engine_rule = "pause.declared"
@@ -201,7 +201,7 @@ label = "The plan pauses"
 n = 4
 node = "review"
 node_kind = "pause"
-offset = "+7d"
+offset = "+7d1h"
 said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -226,7 +226,7 @@ scenario = "channel-outage"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-channel-outage.svg"
-trace_digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+trace_digest = "sha256:222e329e3eaf964b6de72fc96e6acfff98509632653e25c548658a8c6fc3d28f"
 worded = "paused"
 
 [[extra.sim.intents]]
@@ -254,7 +254,7 @@ node_kind = "schedule"
 offset = "+0m"
 said = "A new cycle opens"
 then = "Challenge issued (simulated)"
-waiting = "Unknown: the observation is incomplete (+7d)"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
 
 [[extra.steps]]
 at = "2027-01-04T09:00:00Z"
@@ -271,12 +271,12 @@ node_kind = "challenge"
 offset = "+0m"
 said = "Challenge issued (simulated)"
 then = "Unknown: the observation is incomplete"
-waiting = "Unknown: the observation is incomplete (+7d)"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
 
 [[extra.steps]]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
-detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
 engine_rule = "window.unknown_observation"
 intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
@@ -285,7 +285,7 @@ label = "Unknown: the observation is incomplete"
 n = 3
 node = "window"
 node_kind = "window"
-offset = "+7d"
+offset = "+7d1h"
 said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
@@ -295,7 +295,7 @@ path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
 [[extra.steps]]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
 engine_rule = "pause.declared"
@@ -306,7 +306,7 @@ label = "The plan pauses"
 n = 4
 node = "review"
 node_kind = "pause"
-offset = "+7d"
+offset = "+7d1h"
 said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"

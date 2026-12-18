@@ -494,7 +494,7 @@ scenario = "automated-activity"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-automated-activity.svg"
-trace_digest = "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac489e343a8"
+trace_digest = "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25"
 worded = "paused"
 
 [[extra.sim.intents]]

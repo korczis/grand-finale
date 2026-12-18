@@ -7,28 +7,25 @@
 <text x="930.0" y="214" font-size="14" fill="var(--gf-muted, #64748b)" text-anchor="middle">d1</text>
 <line x1="40.0" y1="20" x2="40.0" y2="190" stroke="var(--gf-brand, #1d4ed8)" stroke-dasharray="4 4" opacity="0.5"/>
 <text x="44.0" y="16" font-size="14" fill="var(--gf-brand, #1d4ed8)">#0</text>
-<line x1="40.0" y1="177.0" x2="40.0" y2="190" stroke="var(--gf-muted, #64748b)" opacity="0.25"/>
-<rect x="29.0" y="155.0" width="22" height="22" rx="4" fill="var(--gf-card, #ffffff)" stroke="var(--gf-muted, #64748b)" stroke-width="2"/>
-<text x="40.0" y="170.5" font-size="13" font-weight="700" fill="var(--gf-muted, #64748b)" text-anchor="middle">1</text>
-<line x1="40.0" y1="147.0" x2="40.0" y2="190" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
-<circle cx="40.0" cy="136.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
-<text x="40.0" y="140.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">2</text>
-<line x1="40.0" y1="117.0" x2="40.0" y2="190" stroke="var(--gf-brand, #1d4ed8)" opacity="0.25"/>
-<circle cx="40.0" cy="106.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-brand, #1d4ed8)" stroke-width="2"/>
-<text x="40.0" y="110.5" font-size="13" font-weight="700" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle">3</text>
+<line x1="40.0" y1="177.0" x2="40.0" y2="190" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
+<circle cx="40.0" cy="166.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
+<text x="40.0" y="170.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">1</text>
+<line x1="40.0" y1="147.0" x2="40.0" y2="190" stroke="var(--gf-brand, #1d4ed8)" opacity="0.25"/>
+<circle cx="40.0" cy="136.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-brand, #1d4ed8)" stroke-width="2"/>
+<text x="40.0" y="140.5" font-size="13" font-weight="700" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle">2</text>
 <line x1="77.1" y1="177.0" x2="77.1" y2="190" stroke="var(--gf-red, #b91c1c)" opacity="0.25"/>
 <rect x="66.1" y="155.0" width="22" height="22" rx="4" fill="var(--gf-card, #ffffff)" stroke="var(--gf-red, #b91c1c)" stroke-width="2"/>
-<text x="77.1" y="170.5" font-size="13" font-weight="700" fill="var(--gf-red, #b91c1c)" text-anchor="middle">4</text>
+<text x="77.1" y="170.5" font-size="13" font-weight="700" fill="var(--gf-red, #b91c1c)" text-anchor="middle">3</text>
 <line x1="930.0" y1="177.0" x2="930.0" y2="190" stroke="var(--gf-muted, #64748b)" opacity="0.25"/>
 <rect x="919.0" y="155.0" width="22" height="22" rx="4" fill="var(--gf-card, #ffffff)" stroke="var(--gf-muted, #64748b)" stroke-width="2"/>
-<text x="930.0" y="170.5" font-size="13" font-weight="700" fill="var(--gf-muted, #64748b)" text-anchor="middle">5</text>
+<text x="930.0" y="170.5" font-size="13" font-weight="700" fill="var(--gf-muted, #64748b)" text-anchor="middle">4</text>
 <line x1="930.0" y1="147.0" x2="930.0" y2="190" stroke="var(--gf-green, #047857)" opacity="0.25"/>
 <circle cx="930.0" cy="136.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-green, #047857)" stroke-width="2"/>
-<text x="930.0" y="140.5" font-size="13" font-weight="700" fill="var(--gf-green, #047857)" text-anchor="middle">6</text>
+<text x="930.0" y="140.5" font-size="13" font-weight="700" fill="var(--gf-green, #047857)" text-anchor="middle">5</text>
 <line x1="930.0" y1="117.0" x2="930.0" y2="190" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
 <circle cx="930.0" cy="106.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
-<text x="930.0" y="110.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">7</text>
+<text x="930.0" y="110.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">6</text>
 <line x1="930.0" y1="87.0" x2="930.0" y2="190" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
 <circle cx="930.0" cy="76.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
-<text x="930.0" y="80.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">8</text>
+<text x="930.0" y="80.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">7</text>
 </svg>
