@@ -8,8 +8,8 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 164
-graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
+count = 167
+graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
 lang = "en"
@@ -18,6 +18,56 @@ og_alt = "People you trust – A Grand Finale card illustrating the made-up peop
 og_image = "social/en/topic-trusted-people.png"
 path = "en/topics/people-you-trust/"
 title_tag = "People you trust · Grand Finale"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-trusted-person-reaches.en.json"
+id = "trusted-person-reaches"
+nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
+released = []
+src = "gen/cases/trusted-person-reaches.en.json"
+start = 6
+title = "A trusted person gets in touch"
+
+[extra.cases.decided]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "friend.lenka attests deliberate contact with the principal"
+edge = "step-5:friends.2"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: contact (Lenka)"
+n = 5
+node = "step-5"
+node_kind = "attestation"
+node_name = "Accepted"
+offset = "+8d"
+said = "A friend attests: contact"
+then = "A friend confirmed contact; the cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[[extra.cases.hits]]
+label = "A friend confirmed contact; the cycle closes"
+n = 6
+offset = "+8d"
+
+[extra.cases.story]
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+state = "awaiting"
+state_label = "Waiting"
+title = "Someone you trust gets in touch"
+
+[extra.cases.use_case]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
 
 [[extra.cases]]
 end = "effected"
@@ -142,70 +192,6 @@ path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
-[[extra.cases]]
-end = "cancelled"
-end_label = "Stopped by you"
-graph = "gen/graph/run-cancel-during-hold.en.json"
-id = "cancel-during-hold"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
-released = []
-src = "gen/cases/cancel-during-hold.en.json"
-start = 7
-title = "You stop it during the hold"
-
-[extra.cases.decided]
-at = "2027-01-14T21:00:00Z"
-cycle = 0
-detail = "the principal's signed stand-down for this cycle"
-edge = "step-16:release.3"
-engine_rule = "cancel.stand_down"
-gate = "stopped"
-gate_label = "No, the cycle ended without it"
-intervene = "Nobody: the cycle is closed; the next comes on schedule"
-kind = "accepted"
-kind_label = "accepted"
-label = "You stand down: nothing happens"
-n = 16
-node = "step-16"
-node_kind = "action"
-node_name = "Accepted"
-offset = "+10d12h"
-said = "You stand down: nothing happens"
-then = "The cycle closes"
-waiting = "Waiting for the next cycle or evidence"
-
-[extra.cases.decided.rule]
-path = "en/rules/hold-and-stand-down/"
-title = "The hold and the stand-down"
-
-[[extra.cases.hits]]
-label = "A friend attests: no contact (Ana)"
-n = 7
-offset = "+8d"
-
-[[extra.cases.hits]]
-label = "A friend attests: no contact (Ben)"
-n = 8
-offset = "+8d6h"
-
-[[extra.cases.hits]]
-label = "The friends' quorum is met"
-n = 11
-offset = "+10d"
-
-[extra.cases.story]
-path = "en/simulate/confidential-bundle-release/"
-state = "awaiting"
-state_label = "Waiting"
-title = "A confidential bundle and a stand-down in the hold"
-
-[extra.cases.use_case]
-description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
-id = "confidential-bundle"
-path = "en/use-cases/confidential-bundle-release/"
-sim = "en/simulate/confidential-bundle-release/"
-title = "A confidential bundle and a stand-down in the hold"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -235,6 +221,11 @@ title = "How it works"
 [[extra.groups]]
 at = "en/for/"
 title = "Who it is for"
+
+[[extra.groups.items]]
+description = "Going away and not always reachable? If you miss a check-in, the plan asks people you chose to get in touch with you. It hands nothing to anyone."
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
 
 [[extra.groups.items]]
 description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
@@ -269,6 +260,11 @@ title = "Who it is for"
 [[extra.groups]]
 at = "en/use-cases/"
 title = "Use cases"
+
+[[extra.groups.items]]
+description = "Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get in touch. One signature closes the cycle."
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
 
 [[extra.groups.items]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
@@ -323,6 +319,11 @@ title = "Use cases"
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
+
+[[extra.groups.items]]
+description = "Someone you trust gets in touch: 7 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Simulation: Someone you trust gets in touch"
 
 [[extra.groups.items]]
 description = "Passing a digital archive to a designated recipient: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."

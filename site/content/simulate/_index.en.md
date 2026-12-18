@@ -162,12 +162,17 @@ path = "en/simulate/own-keys/"
 title = "Walk a handover with your own keys"
 
 [[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 +++

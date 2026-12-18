@@ -211,15 +211,75 @@ theorem scanRound_hears_standDown {cfg : Cfg} {k : Nat} {node : Ident} {coord : 
                 · exact ih _ hr
       · exact ih p hr
 
+/-- When `stopAmong` finds nothing, the list held no stand-down, and every window's silence that stood
+before it stands after it. -/
+theorem stopAmong_none {cfg : Cfg} {k : Nat} {s : St} :
+    ∀ (l pre : List Entry), stopAmong cfg k s pre l = none →
+      findCancel cfg k s.challenges l = none ∧
+      (allStand s.vouched pre = true → allStand s.vouched (pre ++ l) = true) := by
+  intro l
+  induction l with
+  | nil => intro pre _; exact ⟨rfl, by simp⟩
+  | cons x rest ih =>
+    intro pre h
+    simp only [stopAmong] at h
+    split at h
+    · simp at h
+    · rename_i hx
+      split at h
+      · rename_i hst
+        obtain ⟨h1, h2⟩ := ih _ h
+        refine ⟨by simpa [findCancel, hx] using h1, fun _ => ?_⟩
+        have := h2 hst
+        simpa using this
+      · simp at h
+
+/-- Fewer entries deny fewer channels: what stands by a log stands by any part of it. -/
+theorem allStand_sub {vs : List Vouched} {l l' : List Entry} (hsub : ∀ e ∈ l, e ∈ l')
+    (h : allStand vs l' = true) : allStand vs l = true := by
+  unfold allStand at h ⊢
+  rw [List.all_eq_true] at h ⊢
+  intro v hv
+  have := h v hv
+  simp only [Vouched.stands, decide_eq_true_eq] at this ⊢
+  refine Nat.le_trans this (List.countP_mono_left ?_)
+  intro c _ hc
+  simp only [Bool.not_eq_true', List.any_eq_false] at hc ⊢
+  exact fun e he => hc e (hsub e he)
+
+/-- While the silence stands by the whole log, only a stand-down stops the cycle. -/
+theorem stopAmong_cancels {cfg : Cfg} {k : Nat} {s : St} :
+    ∀ (l pre : List Entry) (e : End), stopAmong cfg k s pre l = some e →
+      (∀ x ∈ pre ++ l, x ∈ cfg.log) → allStand s.vouched cfg.log = true →
+      ∃ c, e = .cancelled c := by
+  intro l
+  induction l with
+  | nil => intro pre e h; simp [stopAmong] at h
+  | cons x rest ih =>
+    intro pre e h hin hall
+    simp only [stopAmong] at h
+    split at h
+    · simp only [Option.some.injEq] at h; exact ⟨_, h.symm⟩
+    · split at h
+      · exact ih _ _ h (by simpa using hin) hall
+      · rename_i hno
+        exact absurd (allStand_sub (fun y hy => hin y (by
+          rcases List.mem_append.mp hy with hy | hy
+          · exact List.mem_append_left _ hy
+          · simp only [List.mem_singleton] at hy; subst hy; simp)) hall) hno
+
 /-- What an effect needs (`Ev::action`): R1 on the path, an agreeing round, no stand-down from
-the agreement to the end of the hold, the end of the hold reached, and exactly one new intent. -/
+the agreement to the end of the hold, every window's silence standing by every entry received by then,
+the end of the hold reached, and exactly one new intent. -/
 theorem actionEval_effected {cfg : Cfg} {k : Nat} {s s' : St} {eff : Effect}
     {coord : Coordination} {hold : Span} {he : Instant}
     (h : actionEval cfg k s eff coord hold = .stop (.effected he) s') :
     r1 s.path = true ∧ ∃ agreed r,
       runRounds cfg k s.node coord s.t s.challenges coord.rounds 0 = .agreed agreed r ∧
       findCancel cfg k s.challenges (entriesInIncl cfg.log agreed (agreed + hold)) = none ∧
-      he = agreed + hold ∧ he ≤ cfg.now ∧
+      allStand s.vouched (cfg.log.filter (fun e => decide (e.recv < agreed)) ++
+        entriesInIncl cfg.log agreed (agreed + hold)) = true ∧
+      he = agreed + hold ∧ he < cfg.now ∧
       s' = { s with intents := s.intents ++
         [⟨effectId (cfg.hash.effect cfg.digest k s.node (effectParts eff).1), (effectParts eff).1, k,
           s.node, he, (effectParts eff).2.1, (effectParts eff).2.2⟩] } := by
@@ -229,19 +289,30 @@ theorem actionEval_effected {cfg : Cfg} {k : Nat} {s s' : St} {eff : Effect}
   · rename_i hr
     simp only [Bool.not_eq_true', Bool.not_eq_false] at hr
     split at h
-    · simp at h
-    · simp at h
+    · have := unlessWithdrawn_not_effected s.vouched (beforeStandDown cfg k s)
+        (.stop (.cancelled ‹Instant›) s) s rfl
+      exfalso; rw [h] at this; simp [Res.isEffected] at this
+    · have := unlessWithdrawn_not_effected s.vouched cfg.log (.stop (.pending s.node ‹Instant›) s) s rfl
+      exfalso; rw [h] at this; simp [Res.isEffected] at this
     · simp at h
     · rename_i agreed r hrr
       simp only at h
       split at h
       · simp at h
-      · rename_i hfc
+      · rename_i hbefore
+        simp only [Bool.not_eq_true', Bool.not_eq_false] at hbefore
         split at h
-        · simp at h
-        · rename_i hnow
-          simp only [Res.stop.injEq, End.effected.injEq] at h
-          obtain ⟨rfl, rfl⟩ := h
-          exact ⟨hr, agreed, r, hrr, hfc, rfl, Int.not_lt.mp hnow, rfl⟩
+        · rename_i e he'
+          simp only [Res.stop.injEq] at h
+          obtain ⟨rfl, -⟩ := h
+          rcases stopAmong_end _ _ _ he' with ⟨c, hc⟩ | hc <;> simp at hc
+        · rename_i hst
+          obtain ⟨hfc, hall⟩ := stopAmong_none _ _ hst
+          split at h
+          · simp at h
+          · rename_i hnow
+            simp only [Res.stop.injEq, End.effected.injEq] at h
+            obtain ⟨rfl, rfl⟩ := h
+            exact ⟨hr, agreed, r, hrr, hfc, hall hbefore, rfl, Int.not_le.mp hnow, rfl⟩
 
 end GrandFinale

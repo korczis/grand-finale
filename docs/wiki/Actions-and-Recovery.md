@@ -31,6 +31,8 @@ flowchart TB
   N -- yes --> RD
   N -- no --> P[coordination.pause]
   H -- stand-down at or before the end --> SD[cancel.stand_down: nothing released]
+  RD -- outage in the window reported --> PW[pause.silence_withdrawn: nothing released]
+  H -- outage in the window reported --> PW
   H -- hold passes --> FX[effect.simulated_release: outbox]
   FX -. stand-down later .-> LATE[cancel.after_effect: recorded, undoes nothing]
 ```
@@ -45,9 +47,14 @@ flowchart TB
 4. **Stand-down.** A signed `cancel` for this cycle, or a valid late reply to this cycle's
    challenge, received at or before the end of the hold wins; a tie goes to the stand-down. The
    cycle closes as cancelled and the miss counter resets.
-5. **Effect.** The intent `simulated_release` or `simulated_notify` is recorded with the reason
+5. **The silence still holds.** A report received by then that a counted channel was down in the window
+   takes the channel away; with too few left the cycle pauses (`pause.silence_withdrawn`).
+6. **Effect.** The intent `simulated_release` or `simulated_notify` is recorded with the reason
    "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without
-   stand-down". The trace status becomes `effected`: the plan ends.
+   stand-down". The trace status becomes `effected`: the plan ends. The intent carries the end of the
+   hold as its time, and an evaluation gives it only from the next second on: the last second still
+   takes a stand-down. Until then `next_deadline` names that next second, so a host that wakes at it
+   has its answer, and nothing received later takes the effect back.
 
 ## Each effect has its own conditions
 

@@ -1,0 +1,27 @@
+id: I0213
+title: "An effect is final only after the last second that can still stop it"
+slug: an-effect-waits-for-the-end-of-its-hold
+milestone: M011
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "Evaluated at the very second the hold ends, the engine still waits; it gives the effect only for a later now, when no entry can stop it any more."
+why: "The end of the hold still takes entries: a stand-down or a report of an outage received in that second wins (ADR 0017, INV-011). With now equal to that second the engine already answers effected and gives the intent; append such an entry and the same now gives cancelled or paused without it. A host that acted on the first answer has acted. Found by the reviewer of I0207 on 2026-12-18 in 53 cut logs; for a stand-down the fault is older than I0207. The next deadline the status names has to stay useful to a host that wakes at it, and the pages that step to the end of the hold have to step past it."
+scope:
+  - "crates/gf-engine/"
+  - "formal/"
+  - "site/static/js/gf-keys.js"
+  - "docs/wiki/Actions-and-Recovery.md"
+depends_on:
+  - I0207
+acceptance_criteria:
+  - "For every log and now, appending an entry received at or after now never removes an intent the trace already gave"
+  - "A host that evaluates again at the next deadline the status names gets past it"
+  - "The formal model says the same"
+validation:
+  - "cargo test --workspace"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the merged commit with a test that cuts a log at every second around the end of a hold"
+created_at: 2026-12-18
+updated_at: 2026-12-18

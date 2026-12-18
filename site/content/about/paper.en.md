@@ -415,7 +415,7 @@ Threats are kept as data, and a check refuses a row that refers to a test, rule 
 | A response replayed from an earlier cycle | Every response is bound to cycle and nonce; an identical entry counts once | simulated |
 | A restart that replays the log | Effect intents are idempotent: the log replays to the same intents and the ledger runs each once | simulated |
 | An authorized plan revision that re-evaluates a past cycle | Attestations and acknowledgments bind the plan digest, which makes a re-effect unlikely | documented |
-| A provider outage that looks like silence | Silence counts only on channels verified healthy and complete for the whole window, and a report vouches for no moment after it was received; otherwise the window is unknown and the plan pauses | simulated |
+| A provider outage that looks like silence | Silence counts only on channels verified healthy and complete for the whole window, and a report vouches for no moment after it was received; otherwise the window is unknown and the plan pauses. A report of an outage in the window that comes later, up to the effect, withdraws the silence and pauses the plan | simulated |
 | A revoked or stolen key used after revocation | Proposed: key revocation; today invalid proofs are refused, but the engine has no revocation | proposed |
 | The public test keys | The test keys are valid against no service and protect nothing real; real key custody and rotation are open (ADR 0008) | documented |
 | A partitioned or stale coordinator | Acknowledgments bind the evidence position; a mismatch fails the round | simulated |
@@ -463,7 +463,7 @@ The engine is checked against 21 scenarios. Each states in advance how its cycle
 | [The network splits and heals](https://korczis.github.io/grand-finale/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
 | [Two friends cannot reach you](https://korczis.github.io/grand-finale/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |
 | [You reply in time](https://korczis.github.io/grand-finale/en/how-it-works/?case=timely-confirmation) | The cycle closes calmly | Deliberate confirmation accepted | +15d | `ea24defc3706` |
-| [A trusted person gets in touch](@/simulate/a-trusted-person-gets-in-touch.en.md) | The cycle closes calmly | A friend attests: contact | +8d | `f1d45f0ed935` |
+| [A trusted person gets in touch](@/simulate/a-trusted-person-gets-in-touch.en.md) | The cycle closes calmly | A friend attests: contact (Lenka) | +8d | `f1d45f0ed935` |
 
 The table shows that only a narrow path leads to a handover. A forged reply, an outage, a contradiction between friends and servers that do not agree all end in a pause. Property tests complete the picture: they feed the engine random noise and verify that no handover happens without the whole path.
 

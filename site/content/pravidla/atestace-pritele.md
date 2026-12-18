@@ -12,7 +12,7 @@ engine_rules = ["attestation.contact_confirmed", "attestation.no_contact", "atte
 graph_alt = "Jak se rozhoduje: Přítel potvrzuje pod vlastní identitou"
 graph_focus = ""
 graph_src = "gen/graph/rule-friend-attestation.cs.json"
-graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
+graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "friend-attestation"
 kind = "rule"
 lang = "cs"
@@ -33,6 +33,18 @@ title = "Co mohou potvrdit lidé, kterým věříš"
 id = "0007"
 path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.applied]]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.applied.steps]]
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 6
+offset = "+8d"
 
 [[extra.applied]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
@@ -178,11 +190,68 @@ n = 13
 offset = "+22d6h"
 
 [[extra.audiences]]
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/run-trusted-person-reaches.cs.json"
+id = "trusted-person-reaches"
+nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
+released = []
+src = "gen/cases/trusted-person-reaches.cs.json"
+start = 6
+title = "Blízký člověk se ti ozve"
+
+[extra.cases.decided]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "friend.lenka attests deliberate contact with the principal"
+edge = "step-5:friends.2"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a (Lenka)"
+n = 5
+node = "step-5"
+node_kind = "attestation"
+node_name = "Přijato"
+offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 6
+offset = "+8d"
+
+[extra.cases.story]
+path = "simulace/ozve-se-ti-blizky-clovek/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Ozve se ti člověk, kterému věříš"
+
+[extra.cases.use_case]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.cases]]
 end = "effected"
@@ -301,65 +370,6 @@ id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
-
-[[extra.cases]]
-end = "cancelled"
-end_label = "Zastaveno tebou"
-graph = "gen/graph/run-cancel-during-hold.cs.json"
-id = "cancel-during-hold"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
-released = []
-src = "gen/cases/cancel-during-hold.cs.json"
-start = 7
-title = "Zastavíš to v ochranné lhůtě"
-
-[extra.cases.decided]
-at = "2027-01-14T21:00:00Z"
-cycle = 0
-detail = "the principal's signed stand-down for this cycle"
-edge = "step-16:release.3"
-engine_rule = "cancel.stand_down"
-gate = "stopped"
-gate_label = "Ne, cyklus skončil bez předání"
-intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
-kind = "accepted"
-kind_label = "přijato"
-label = "Tvoje odvolání: nic se nestane"
-n = 16
-node = "step-16"
-node_kind = "action"
-node_name = "Přijato"
-offset = "+10d12h"
-said = "Tvoje odvolání: nic se nestane"
-then = "Cyklus uzavřen"
-waiting = "Čeká na další cyklus nebo důkaz"
-
-[extra.cases.decided.rule]
-path = "pravidla/ochranna-lhuta-a-odvolani/"
-title = "Ochranná lhůta a odvolání"
-
-[[extra.cases.hits]]
-label = "Přítel potvrzuje: nezastihl/a (Ana)"
-n = 7
-offset = "+8d"
-
-[[extra.cases.hits]]
-label = "Přítel potvrzuje: nezastihl/a (Ben)"
-n = 8
-offset = "+8d6h"
-
-[extra.cases.story]
-path = "simulace/predani-duverneho-balicku/"
-state = "awaiting"
-state_label = "Čeká"
-title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-
-[extra.cases.use_case]
-description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
-id = "confidential-bundle"
-path = "scenare/predani-duverneho-balicku/"
-sim = "simulace/predani-duverneho-balicku/"
-title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -490,6 +500,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conf
 [[extra.tests]]
 path = "fixtures/scenarios/forged-attestations.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.use_cases]]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.use_cases]]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."

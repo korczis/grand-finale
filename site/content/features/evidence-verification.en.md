@@ -38,7 +38,7 @@ graph = "gen/plan.svg"
 graph_alt = "How it works: Evidence verification"
 graph_focus = "yes"
 graph_src = "gen/graph/feature-evidence-verification.en.json"
-graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-channel-outage.en.json"]
+graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "evidence-verification"
 kind = "feature"
 lang = "en"
@@ -89,6 +89,56 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-trusted-person-reaches.en.json"
+id = "trusted-person-reaches"
+nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
+released = []
+src = "gen/cases/trusted-person-reaches.en.json"
+start = 3
+title = "A trusted person gets in touch"
+
+[extra.cases.decided]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "friend.lenka attests deliberate contact with the principal"
+edge = "step-5:friends.2"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: contact (Lenka)"
+n = 5
+node = "step-5"
+node_kind = "attestation"
+node_name = "Accepted"
+offset = "+8d"
+said = "A friend attests: contact"
+then = "A friend confirmed contact; the cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[[extra.cases.hits]]
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[extra.cases.story]
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+state = "awaiting"
+state_label = "Waiting"
+title = "Someone you trust gets in touch"
+
+[extra.cases.use_case]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
 
 [[extra.cases]]
 end = "effected"
@@ -202,60 +252,6 @@ id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
-
-[[extra.cases]]
-end = "paused"
-end_label = "The system stops and waits for a person"
-graph = "gen/graph/run-channel-outage.en.json"
-id = "channel-outage"
-nodes = ["schedule", "challenge", "window", "review"]
-released = []
-src = "gen/cases/channel-outage.en.json"
-start = 3
-title = "A provider goes down"
-
-[extra.cases.decided]
-at = "2027-01-11T10:00:00Z"
-cycle = 0
-detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
-edge = "challenge:window"
-engine_rule = "window.unknown_observation"
-gate = "stopped"
-gate_label = "No, the cycle ended without it"
-intervene = "Only you, with a new authorized plan revision"
-kind = "outcome"
-kind_label = "outcome"
-label = "Unknown: the observation is incomplete"
-n = 3
-node = "window"
-node_kind = "window"
-node_name = "Time to reply"
-offset = "+7d1h"
-said = "Unknown: the observation is incomplete"
-then = "The plan pauses"
-waiting = "Paused: waiting for a person and a new authorized revision"
-
-[extra.cases.decided.rule]
-path = "en/rules/unknown-is-not-silence/"
-title = "Unknown is not silence"
-
-[[extra.cases.hits]]
-label = "Unknown: the observation is incomplete"
-n = 3
-offset = "+7d1h"
-
-[extra.cases.story]
-path = "en/simulate/contact-outage/"
-state = "paused"
-state_label = "Paused"
-title = "Contact outage: unknown, not escalation"
-
-[extra.cases.use_case]
-description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
-id = "contact-outage"
-path = "en/use-cases/contact-outage/"
-sim = "en/simulate/contact-outage/"
-title = "Contact outage: unknown, not escalation"
 
 [[extra.crumbs]]
 label = "Home"

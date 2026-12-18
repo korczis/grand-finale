@@ -22,7 +22,7 @@ path = "en/use-cases/cautious-policy/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/cautious-policy/"
 situation = "The same verified silence as in the archive handover, but the plan uses policy.cautious."
-table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause", ["The system stops and waits for a person"]]]
+table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause", ["The system stops and waits for a person"]], ["Exception", "After the first missed cycle it turns out that two channels were down in its window", "The first cycle no longer counts as silence: the plan asks once more, then pauses and does not ask the friends", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "The same silence, a more cautious rule · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
@@ -1082,6 +1082,10 @@ source = "The times, the exceptions and this digest come from the simulated run:
 [[extra.sheet.else]]
 then = "The host refuses, pause"
 when = "The policy proposes a lower threshold"
+
+[[extra.sheet.else]]
+then = "The first cycle no longer counts as silence: the plan asks once more, then pauses and does not ask the friends"
+when = "After the first missed cycle it turns out that two channels were down in its window"
 
 [[extra.sheet.moments]]
 label = "A new cycle opens"

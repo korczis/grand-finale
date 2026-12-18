@@ -3,7 +3,7 @@
 //! bounds, cancellation ordering, export/reimport, and property tests over adversarial noise.
 
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
-use gf_engine::eval::{evaluate, evaluate_with, Intent, Trace};
+use gf_engine::eval::{evaluate, evaluate_with, Event, Intent, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
 use gf_model::crypto::{test_signing_key, verify_statement};
 use gf_model::time::{format_instant, parse_instant, parse_span, DAY, HOUR};
@@ -347,6 +347,410 @@ fn the_window_waits_for_every_channel_and_at_most_an_hour() {
         let t = window_over(&known, at);
         assert_eq!(t.events[..], whole_log.events[..t.events.len()]);
     }
+}
+
+/// `base` with one more report: `channel` was down on day 2, said `received` after the opening.
+fn with_late_outage(base: &Scenario, channel: &str, received: &str) -> Scenario {
+    let mut s = base.clone();
+    let event = format!(
+        r#"{{"cycle": 0, "after": "2d", "do": "health", "channel": "{channel}", "span": "1d",
+            "status": "down", "complete": false, "received": "{received}"}}"#
+    );
+    s.events.push(serde_json::from_str(&event).unwrap());
+    s.expect = None;
+    s
+}
+
+const WITHDRAWN: &str = "pause.silence_withdrawn";
+const LATE_OUTAGE: &str = "evidence.accepted.late_outage";
+
+fn released(t: &Trace) -> usize {
+    t.intents
+        .iter()
+        .filter(|i| i.kind == "simulated_release")
+        .count()
+}
+
+#[test]
+fn an_outage_reported_at_any_hour_before_the_effect_pauses_the_cycle() {
+    let p = plan("journalist");
+    let silent = scenario("silent-release");
+    let before = run(&p, &silent).trace;
+    let effect = before
+        .intents
+        .iter()
+        .find(|i| i.kind == "simulated_release")
+        .unwrap();
+    let effect = (parse_instant(&effect.at).unwrap() - first(&p)) / MINUTE;
+    let mut nodes = std::collections::BTreeSet::new();
+    let hours = (WEEK / MINUTE + 1..effect).step_by(60);
+    // The last minute of the hold and the very instant it ends are still in time.
+    for m in hours.chain([effect - 1, effect]) {
+        // Two of three channels are enough, so the first outage is written down and changes nothing.
+        let one = with_late_outage(&silent, "ch.sms", &format!("{m}m"));
+        let t = run(&p, &one).trace;
+        assert_eq!(released(&t), 1, "one outage at +{m} min");
+        assert!(rules(&t).contains(&LATE_OUTAGE), "+{m} min");
+        let two = with_late_outage(&one, "ch.email", &format!("{m}m"));
+        let t = run(&p, &two).trace;
+        assert_eq!(released(&t), 0, "two outages at +{m} min");
+        assert_eq!(t.status.state, "paused", "+{m} min");
+        let stop = t.events.iter().find(|e| e.rule == WITHDRAWN).unwrap();
+        assert_eq!(stop.at, format_instant(first(&p) + m * MINUTE));
+        // Nothing follows it, and everything before the first report is as it was.
+        assert_eq!(t.events.last().unwrap().rule, WITHDRAWN);
+        let same = t.events.iter().take_while(|e| e.at < stop.at).count();
+        assert_eq!(t.events[..same], before.events[..same], "+{m} min");
+        let last = t.cycles[0].path.last().unwrap();
+        assert_eq!(
+            (last.outcome.as_str(), &last.at, Some(&last.node)),
+            ("paused", &stop.at, t.status.node.as_ref())
+        );
+        nodes.insert(last.node.clone());
+    }
+    assert_eq!(
+        nodes.into_iter().collect::<Vec<_>>(),
+        ["friends", "release"]
+    );
+}
+
+#[test]
+fn an_outage_reported_after_the_effect_is_recorded_and_changes_nothing() {
+    let p = plan("journalist");
+    let silent = scenario("silent-release");
+    let mut s = with_late_outage(&silent, "ch.sms", "20d");
+    s = with_late_outage(&s, "ch.email", "20d");
+    // Said twice, it is one fact.
+    s = with_late_outage(&s, "ch.email", "20d1h");
+    s.until = "21d".into();
+    let mut longer = silent;
+    longer.until = "21d".into();
+    let (t, before) = (run(&p, &s).trace, run(&p, &longer).trace);
+    assert_eq!(t.status, before.status);
+    assert_eq!(t.cycles, before.cycles);
+    assert_eq!(t.intents, before.intents);
+    assert_eq!(t.events[..before.events.len()], before.events[..]);
+    let late: Vec<_> = t.events[before.events.len()..]
+        .iter()
+        .map(|e| (e.kind.as_str(), e.rule.as_str()))
+        .collect();
+    assert_eq!(late, [("late", "evidence.late_outage.after_effect"); 2]);
+}
+
+#[test]
+fn a_monitor_that_takes_its_warning_back_gives_the_silence_nothing() {
+    let p = plan("journalist");
+    let mut s = scenario("silent-release");
+    for c in ["ch.sms", "ch.email"] {
+        s = with_late_outage(&s, c, "8d");
+    }
+    for c in ["ch.sms", "ch.email"] {
+        let well = format!(
+            r#"{{"cycle": 0, "after": "0h", "do": "health", "channel": "{c}", "span": "7d",
+                "status": "healthy", "received": "8d1h"}}"#
+        );
+        s.events.push(serde_json::from_str(&well).unwrap());
+    }
+    let t = run(&p, &s).trace;
+    assert_eq!((t.status.state.as_str(), released(&t)), ("paused", 0));
+}
+
+#[test]
+fn only_an_outage_of_a_counted_channel_during_the_window_counts() {
+    let p = plan("journalist");
+    let silent = scenario("silent-release");
+    // The extra entry moves the position of every later one, so positions are left out.
+    let course = |t: &Trace| {
+        let step = |e: &Event| (e.at.clone(), e.node.clone(), e.rule.clone());
+        t.events.iter().map(step).collect::<Vec<_>>()
+    };
+    let before = run(&p, &silent).trace;
+    assert_eq!(
+        (before.status.state.as_str(), released(&before)),
+        ("effected", 1)
+    );
+    // A channel the plan does not have, and days outside the window: before it and after it.
+    for (channel, after, span) in [
+        ("ch.unknown", "2d", "1d"),
+        ("ch.sms", "7d", "1d"),
+        ("ch.email", "7d", "1d"),
+    ] {
+        let mut s = silent.clone();
+        let event = format!(
+            r#"{{"cycle": 0, "after": "{after}", "do": "health", "channel": "{channel}",
+                "span": "{span}", "status": "down", "complete": false, "received": "8d"}}"#
+        );
+        s.events.push(serde_json::from_str(&event).unwrap());
+        s.expect = None;
+        let t = run(&p, &s).trace;
+        assert_eq!(course(&t), course(&before), "{channel} {after}");
+        assert_eq!((t.status.state.as_str(), released(&t)), ("effected", 1));
+    }
+}
+
+/// The last second of the hold still takes a stand-down and a report of an outage. So an evaluation at
+/// that second gives no effect yet, and one that gives it is not contradicted by anything received later.
+#[test]
+fn an_effect_once_given_is_not_taken_back_by_a_later_entry() {
+    let p = plan("journalist");
+    let silent = scenario("silent-release");
+    let full = run(&p, &silent);
+    let is_release = |i: &&Intent| i.kind == "simulated_release";
+    let effect = full.trace.intents.iter().find(is_release).unwrap();
+    let end = parse_instant(&effect.at).unwrap();
+    let mut stopped = silent.clone();
+    let cancel = r#"{"cycle": 0, "after": "9d", "do": "cancel"}"#;
+    stopped.events.push(serde_json::from_str(cancel).unwrap());
+    stopped.expect = None;
+    let signed = run(&p, &stopped).log;
+    let is_cancel = |e: &&LogEntry| matches!(e.evidence, Evidence::Cancel { .. });
+    let cancel = signed.iter().find(is_cancel).unwrap().evidence.clone();
+    let outage = |channel: &str| Evidence::ChannelHealth {
+        channel: channel.into(),
+        from: format_instant(first(&p) + 2 * DAY),
+        to: format_instant(first(&p) + 3 * DAY),
+        status: HealthStatus::Down,
+        complete: true,
+    };
+    let stops = [vec![cancel], vec![outage("ch.sms"), outage("ch.email")]];
+    for now in [end - 1, end, end + 1, end + 2] {
+        let mut log = full.log.clone();
+        log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+        let given = evaluate(&p, &log, now);
+        assert_eq!(released(&given), usize::from(now > end), "{}", now - end);
+        if now <= end {
+            // A host that wakes at the deadline it is told gets its answer there.
+            let wake = format_instant(end + 1);
+            assert_eq!(given.status.next_deadline, Some(wake));
+            assert_eq!(given.status.state, "awaiting");
+        }
+        for stop in &stops {
+            let mut longer = log.clone();
+            for evidence in stop {
+                longer.push(LogEntry {
+                    seq: longer.len() as u64,
+                    at: format_instant(now),
+                    source: "late".into(),
+                    evidence: evidence.clone(),
+                });
+            }
+            let t = evaluate(&p, &longer, now);
+            assert_eq!(released(&t), released(&given), "{}", now - end);
+            let later = evaluate(&p, &longer, end + 2);
+            assert_eq!(released(&later), usize::from(now > end), "{}", now - end);
+        }
+    }
+}
+
+/// Also where the hold lasts no time at all, as the safety notices of a ride do: the deadline the status
+/// names is enough to reach the effect, and the effect keeps the end of the hold as its time.
+#[test]
+fn a_host_that_wakes_at_the_named_deadline_reaches_the_effect() {
+    let mut holds = std::collections::BTreeSet::new();
+    for s in all_scenarios() {
+        if s.expect.as_ref().is_none_or(|x| x.state != "effected") {
+            continue;
+        }
+        let p = plan(&s.plan);
+        let r = run(&p, &s);
+        let effect = r.trace.intents.last().unwrap();
+        let end = parse_instant(&effect.at).unwrap();
+        let hold = p.nodes.iter().find_map(|n| match &n.spec {
+            NodeSpec::Action { hold, .. } if n.id == effect.node => Some(hold.clone()),
+            _ => None,
+        });
+        holds.insert(hold.unwrap());
+        let seen = |now: i64| {
+            let mut log = r.log.clone();
+            log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+            evaluate(&p, &log, now)
+        };
+        let waiting = seen(end);
+        assert_eq!(waiting.status.state, "awaiting", "{}", s.id);
+        assert!(waiting.intents.iter().all(|i| i != effect), "{}", s.id);
+        let wake = waiting.status.next_deadline.unwrap();
+        let done = seen(parse_instant(&wake).unwrap());
+        assert_eq!(done.status.state, "effected", "{}", s.id);
+        assert_eq!(done.intents.last(), Some(effect), "{}", s.id);
+    }
+    assert!(holds.contains("0m") && holds.len() > 1, "{holds:?}");
+}
+
+/// The plan that acts on the second miss in a row, with the friends' quorum met in the second cycle.
+fn two_misses() -> (Plan, Scenario) {
+    let mut s = scenario("cautious-policy");
+    let cyril = r#"{"cycle": 1, "after": "8d7h", "do": "attest", "friend": "friend.cyril",
+        "observation": "no_contact"}"#;
+    s.events.push(serde_json::from_str(cyril).unwrap());
+    s.until = "40d".into();
+    s.expect = None;
+    (plan("journalist-cautious"), s)
+}
+
+#[test]
+fn a_miss_that_was_an_outage_never_counts_towards_a_release() {
+    let (p, misses) = two_misses();
+    let before = run(&p, &misses).trace;
+    let effect = before
+        .intents
+        .iter()
+        .find(|i| i.kind == "simulated_release")
+        .unwrap();
+    let effect = (parse_instant(&effect.at).unwrap() - first(&p)) / HOUR;
+    let closed = before.cycles[0].closed_at.as_deref().unwrap();
+    let closed = (parse_instant(closed).unwrap() - first(&p)) / HOUR;
+    let next = parse_instant(&before.cycles[1].opened_at).unwrap();
+    let asked = (next + WEEK - first(&p)) / HOUR;
+    assert_eq!(before.cycles[0].result, "missed");
+    // Said while the first window was open, after that cycle closed, between the cycles, in the next
+    // window, among the friends and in the hold: the outage is the same, and so is what follows.
+    for h in (60..=effect).step_by(6).chain([effect]) {
+        let one = with_late_outage(&misses, "ch.sms", &format!("{h}h"));
+        let two = with_late_outage(&one, "ch.email", &format!("{h}h"));
+        let t = run(&p, &two).trace;
+        assert_eq!(
+            (t.status.state.as_str(), released(&t)),
+            ("paused", 0),
+            "+{h} h"
+        );
+        if h <= closed {
+            continue;
+        }
+        let said = t.events.iter().filter(|e| e.rule == LATE_OUTAGE);
+        let said: Vec<&str> = said.map(|e| e.at.as_str()).collect();
+        let received = format_instant(first(&p) + h * HOUR);
+        assert_eq!(said, [received.as_str(); 2], "+{h} h");
+        // The principal is asked once more: the plan stops when that window ends, or at the report.
+        let stop = t.events.iter().find(|e| e.rule == WITHDRAWN).unwrap();
+        assert_eq!(stop.at, format_instant(first(&p) + h.max(asked) * HOUR));
+        assert!(stop.detail.contains("window of cycle 0"), "{}", stop.detail);
+        // One outage leaves two verified channels, which is what the plan asks for.
+        let t = run(&p, &one).trace;
+        assert_eq!(released(&t), 1, "one outage at +{h} h");
+    }
+}
+
+#[test]
+fn an_answer_forgives_a_miss_that_was_an_outage() {
+    let (p, misses) = two_misses();
+    let mut s = with_late_outage(&misses, "ch.sms", "9d");
+    s = with_late_outage(&s, "ch.email", "9d");
+    let answer = r#"{"cycle": 1, "after": "1d", "do": "confirm", "channel": "ch.sms"}"#;
+    s.events.push(serde_json::from_str(answer).unwrap());
+    s.until = "22d".into();
+    let t = run(&p, &s).trace;
+    assert!(rules(&t).contains(&LATE_OUTAGE));
+    assert!(!rules(&t).contains(&WITHDRAWN));
+    assert_eq!(t.cycles[1].result, "confirmed");
+    assert_eq!((t.status.state.as_str(), released(&t)), ("awaiting", 0));
+}
+
+#[test]
+fn a_report_cannot_be_received_before_it_is_true() {
+    let p = plan("journalist");
+    let mut s = scenario("silent-release");
+    s.events.retain(|e| !matches!(e.act, Act::Health { .. }));
+    let health = s.events.len();
+    for c in ["ch.sms", "ch.email"] {
+        let early = format!(
+            r#"{{"cycle": 0, "after": "0h", "do": "health", "channel": "{c}", "span": "7d",
+                "status": "healthy", "received": "1d"}}"#
+        );
+        s.events.push(serde_json::from_str(&early).unwrap());
+    }
+    s.expect = None;
+    let r = run(&p, &s);
+    let why: Vec<&String> = r
+        .unmaterialized
+        .iter()
+        .filter(|u| u.contains("true only from"))
+        .collect();
+    assert_eq!(why.len(), 2, "{:?}", r.unmaterialized);
+    assert!(why[0].starts_with(&format!("event {health}: a report on ch.sms")));
+    assert!(!r
+        .log
+        .iter()
+        .any(|e| matches!(e.evidence, Evidence::ChannelHealth { .. })));
+    assert_eq!(
+        (r.trace.status.state.as_str(), released(&r.trace)),
+        ("paused", 0)
+    );
+}
+
+/// The journalist plan with a second question: the first silence leads to another challenge and a
+/// window of two days, and only its silence asks the friends.
+fn two_windows() -> Plan {
+    let mut v = serde_json::to_value(plan("journalist")).unwrap();
+    let node = |id: &str| -> serde_json::Value {
+        let nodes = v["nodes"].as_array().unwrap();
+        nodes.iter().find(|n| n["id"] == id).unwrap().clone()
+    };
+    let (mut challenge, mut window) = (node("challenge"), node("window"));
+    challenge["id"] = "challenge-2".into();
+    window["id"] = "window-2".into();
+    window["spec"]["challenge"] = "challenge-2".into();
+    window["spec"]["duration"] = "2d".into();
+    let nodes = v["nodes"].as_array_mut().unwrap();
+    nodes.extend([challenge, window]);
+    let edges = v["edges"].as_array_mut().unwrap();
+    for e in edges.iter_mut() {
+        if e["from"] == "window" && e["on"] == "elapsed" {
+            e["to"] = "challenge-2".into();
+        }
+    }
+    for (from, on, to) in [
+        ("challenge-2", "issued", "window-2"),
+        ("challenge-2", "unknown", "review"),
+        ("window-2", "confirmed", "confirmed"),
+        ("window-2", "elapsed", "policy"),
+        ("window-2", "unknown", "review"),
+    ] {
+        edges.push(serde_json::json!({"from": from, "on": on, "to": to}));
+    }
+    let p: Plan = serde_json::from_value(v).unwrap();
+    let key = test_signing_key(&p.principal.verifier);
+    let p = authorize(p, &key);
+    let r = validate(&p);
+    assert!(r.ok, "{:?}", r.errors);
+    p
+}
+
+#[test]
+fn a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens() {
+    let p = two_windows();
+    let health = |c: &str, after: &str, span: &str, status: &str, received: &str| -> SimEvent {
+        let (complete, channel) = (status == "healthy", c);
+        serde_json::from_value(serde_json::json!({
+            "cycle": 0, "after": after, "do": "health", "channel": channel, "span": span,
+            "status": status, "complete": complete, "received": received
+        }))
+        .unwrap()
+    };
+    let mut s = scenario("silent-release");
+    s.expect = None;
+    s.until = "9d".into();
+    s.events.clear();
+    for c in CHANNELS {
+        s.events.push(health(c, "0h", "7d", "healthy", "7d"));
+        s.events.push(health(c, "7d", "2d", "healthy", "9d"));
+    }
+    let t = run(&p, &s).trace;
+    assert_eq!(rules(&t).iter().filter(|r| **r == ELAPSED).count(), 2);
+    // Both outages were in the first window; they are reported during the second.
+    for c in ["ch.sms", "ch.email"] {
+        s.events.push(health(c, "2d", "1d", "down", "8d"));
+    }
+    let t = run(&p, &s).trace;
+    let stop = t.events.last().unwrap();
+    assert_eq!(stop.rule, WITHDRAWN);
+    assert_eq!(stop.at, format_instant(first(&p) + 9 * DAY));
+    assert_eq!(t.status.node.as_deref(), Some("window-2"));
+    // Until that window ends the principal can still answer.
+    let answer = r#"{"cycle": 0, "after": "8d6h", "do": "cancel"}"#;
+    s.events.push(serde_json::from_str(answer).unwrap());
+    let t = run(&p, &s).trace;
+    assert_eq!(t.cycles[0].result, "cancelled");
+    assert!(!rules(&t).contains(&WITHDRAWN));
 }
 
 #[test]
@@ -1084,7 +1488,8 @@ fn noise() -> impl Strategy<Value = SimEvent> {
                 channel: c,
                 span: "3d".into(),
                 status: s,
-                complete
+                complete,
+                received: None
             }),
         (
             friend,

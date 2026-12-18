@@ -8,11 +8,11 @@ weight = 4
 [extra]
 alt = "en/rules/unknown-is-not-silence/"
 alt_lang = "en"
-engine_rules = ["window.unknown_observation", "window.elapsed_healthy"]
+engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
 graph_alt = "Jak se rozhoduje: Neznámý stav není mlčení"
 graph_focus = ""
 graph_src = "gen/graph/rule-unknown-is-not-silence.cs.json"
-graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-channel-outage.cs.json"]
+graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "unknown-is-not-silence"
 kind = "rule"
 lang = "cs"
@@ -33,6 +33,18 @@ title = "Ticho není důkaz: co když vypadne spojení?"
 id = "0008"
 path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.applied]]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.applied.steps]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
 
 [[extra.applied]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
@@ -196,6 +208,13 @@ n = 3
 offset = "+1h30m"
 
 [[extra.audiences]]
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
@@ -222,6 +241,56 @@ id = "walking-home"
 image = "gen/audience-lamplight.svg"
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/run-trusted-person-reaches.cs.json"
+id = "trusted-person-reaches"
+nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
+released = []
+src = "gen/cases/trusted-person-reaches.cs.json"
+start = 3
+title = "Blízký člověk se ti ozve"
+
+[extra.cases.decided]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "friend.lenka attests deliberate contact with the principal"
+edge = "step-5:friends.2"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a (Lenka)"
+n = 5
+node = "step-5"
+node_kind = "attestation"
+node_name = "Přijato"
+offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[extra.cases.story]
+path = "simulace/ozve-se-ti-blizky-clovek/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Ozve se ti člověk, kterému věříš"
+
+[extra.cases.use_case]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.cases]]
 end = "effected"
@@ -336,60 +405,6 @@ path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
-[[extra.cases]]
-end = "paused"
-end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/run-channel-outage.cs.json"
-id = "channel-outage"
-nodes = ["schedule", "challenge", "window", "review"]
-released = []
-src = "gen/cases/channel-outage.cs.json"
-start = 3
-title = "Vypadne poskytovatel spojení"
-
-[extra.cases.decided]
-at = "2027-01-11T10:00:00Z"
-cycle = 0
-detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
-edge = "challenge:window"
-engine_rule = "window.unknown_observation"
-gate = "stopped"
-gate_label = "Ne, cyklus skončil bez předání"
-intervene = "Jen ty, novou autorizovanou revizí plánu"
-kind = "outcome"
-kind_label = "výsledek"
-label = "Neznámý stav: pozorování neúplné"
-n = 3
-node = "window"
-node_kind = "window"
-node_name = "Čas na odpověď"
-offset = "+7d1h"
-said = "Neznámý stav: pozorování neúplné"
-then = "Plán pozastaven"
-waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
-
-[extra.cases.decided.rule]
-path = "pravidla/neznamy-stav/"
-title = "Neznámý stav není mlčení"
-
-[[extra.cases.hits]]
-label = "Neznámý stav: pozorování neúplné"
-n = 3
-offset = "+7d1h"
-
-[extra.cases.story]
-path = "simulace/vypadek-kontaktu/"
-state = "paused"
-state_label = "Pozastaveno"
-title = "Výpadek kontaktu: neznámý stav místo eskalace"
-
-[extra.cases.use_case]
-description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
-id = "contact-outage"
-path = "scenare/vypadek-kontaktu/"
-sim = "simulace/vypadek-kontaktu/"
-title = "Výpadek kontaktu: neznámý stav místo eskalace"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -483,7 +498,7 @@ text = "Aspoň `min_healthy_channels` [kanálů](/grand-finale/slovnik/#channel)
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Monitory kanálů (v této verzi simulátor); hlášení doručené po konci okna se nepočítá."
+text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/grand-finale/slovnik/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -498,7 +513,7 @@ text = "`elapsed` ([ověřené mlčení](/grand-finale/slovnik/#verified-silence
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje [účinek](/grand-finale/slovnik/#action)."
+text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje účinek. Hlášení o výpadku, které přijde až po účinku, se jen zaznamená."
 
 [[extra.tags]]
 id = "silence"
@@ -512,6 +527,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 path = "fixtures/scenarios/channel-outage.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.use_cases]]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

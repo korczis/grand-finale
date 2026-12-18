@@ -415,7 +415,7 @@ Hrozby jsou vedené jako data a kontrola odmítne řádek, který se odvolává 
 | Odpověď přehraná z dřívějšího cyklu | Každá odpověď je svázaná s cyklem a nonce; shodný záznam se počítá jednou | simulováno |
 | Restart, který přehraje záznam | Záměry účinků jsou idempotentní: záznam se přehraje na tytéž záměry a evidence každý spustí jednou | simulováno |
 | Povolená revize plánu, která znovu vyhodnotí minulý cyklus | Potvrzení přátel i koordinátorů se vážou na otisk plánu, takže opakovaný účinek je nepravděpodobný | popsáno |
-| Výpadek poskytovatele, který vypadá jako mlčení | Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno a hlášení platí jen do chvíle, kdy přišlo; jinak je okno nerozhodnutelné a plán se pozastaví | simulováno |
+| Výpadek poskytovatele, který vypadá jako mlčení | Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno a hlášení platí jen do chvíle, kdy přišlo; jinak je okno nerozhodnutelné a plán se pozastaví. Přijde-li zpráva o výpadku v okně až později, ale před účinkem, mlčení přestane platit a plán se pozastaví | simulováno |
 | Odvolaný nebo ukradený klíč použitý po odvolání | Navrženo: odvolání klíčů; dnes se neplatné důkazy odmítají, ale engine odvolání nemá | navrženo |
 | Veřejné testovací klíče | Testovací klíče neplatí u žádné služby a nechrání nic skutečného; správa a rotace skutečných klíčů jsou otevřené (ADR 0008) | popsáno |
 | Odříznutý nebo zastaralý koordinátor | Potvrzení koordinátorů se vážou na pozici v důkazech; neshoda kolo shodí | simulováno |
@@ -463,7 +463,7 @@ Jádro se ověřuje na 21 scénářích. Každý má předem zapsané, jak mají
 | [Síť se rozdělí a zase spojí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=partition-recovery) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +12d1h | `176b5333d330` |
 | [Dva přátelé tě nezastihnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=silent-release) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `52b226d0b564` |
 | [Ozveš se včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=timely-confirmation) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +15d | `ea24defc3706` |
-| [Blízký člověk se ti ozve](@/simulace/ozve-se-ti-blizky-clovek.md) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a | +8d | `f1d45f0ed935` |
+| [Blízký člověk se ti ozve](@/simulace/ozve-se-ti-blizky-clovek.md) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Lenka) | +8d | `f1d45f0ed935` |
 
 Z tabulky je vidět, že ke konci s předáním vede jen úzká cesta. Padělaná odpověď, výpadek, rozpor mezi přáteli i neshoda serverů končí pozastavením. Doplňují ji testy vlastností, které jádru předkládají náhodný šum a ověřují, že bez celé cesty k předání nedojde.
 

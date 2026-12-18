@@ -78,7 +78,7 @@ href = "en/features/regular-check-ins/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 6
+count = 7
 href = "en/features/regular-check-ins/#use-cases"
 surface = "situations"
 
@@ -93,7 +93,7 @@ href = "en/features/regular-check-ins/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "en/features/regular-check-ins/#audiences"
 surface = "audiences"
 
@@ -115,12 +115,12 @@ status_label = "implemented in the simulated core"
 title = "Trusted contacts"
 
 [[extra.groups.items.presence]]
-count = 7
+count = 5
 href = "en/features/trusted-contacts/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 2
+count = 3
 href = "en/features/trusted-contacts/#use-cases"
 surface = "situations"
 
@@ -135,7 +135,7 @@ href = "en/features/trusted-contacts/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "en/features/trusted-contacts/#audiences"
 surface = "audiences"
 
@@ -209,7 +209,7 @@ href = "en/features/escalation-and-grace/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 5
 href = "en/features/escalation-and-grace/#use-cases"
 surface = "situations"
 
@@ -224,7 +224,7 @@ href = "en/features/escalation-and-grace/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 5
 href = "en/features/escalation-and-grace/#audiences"
 surface = "audiences"
 
@@ -387,7 +387,7 @@ href = "en/features/simulator/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "en/features/simulator/#use-cases"
 surface = "situations"
 
@@ -471,7 +471,7 @@ href = "en/features/regular-check-ins/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 6
+count = 7
 href = "en/features/regular-check-ins/#use-cases"
 surface = "situations"
 
@@ -486,7 +486,7 @@ href = "en/features/regular-check-ins/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "en/features/regular-check-ins/#audiences"
 surface = "audiences"
 
@@ -508,12 +508,12 @@ status_label = "implemented in the simulated core"
 title = "Trusted contacts"
 
 [[extra.items.presence]]
-count = 7
+count = 5
 href = "en/features/trusted-contacts/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 2
+count = 3
 href = "en/features/trusted-contacts/#use-cases"
 surface = "situations"
 
@@ -528,7 +528,7 @@ href = "en/features/trusted-contacts/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "en/features/trusted-contacts/#audiences"
 surface = "audiences"
 
@@ -555,7 +555,7 @@ href = "en/features/escalation-and-grace/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 4
+count = 5
 href = "en/features/escalation-and-grace/#use-cases"
 surface = "situations"
 
@@ -570,7 +570,7 @@ href = "en/features/escalation-and-grace/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 4
+count = 5
 href = "en/features/escalation-and-grace/#audiences"
 surface = "audiences"
 
@@ -723,7 +723,7 @@ href = "en/features/simulator/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "en/features/simulator/#use-cases"
 surface = "situations"
 

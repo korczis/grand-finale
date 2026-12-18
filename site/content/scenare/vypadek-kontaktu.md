@@ -22,7 +22,7 @@ path = "scenare/vypadek-kontaktu/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/vypadek-kontaktu/"
 situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
-table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace", ["Cyklus běží dál"]], ["Výjimka", "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy", "Stav neznámý, plán se pozastaví", ["Systém se zastaví a čeká na člověka"]]]
+table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace", ["Cyklus běží dál"]], ["Výjimka", "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy", "Stav neznámý, plán se pozastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Že dva kanály v okně nefungovaly, se zjistí až později, ale ještě před předáním", "Mlčení přestane platit, plán se pozastaví a nic se nepředá", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Že dva kanály v okně nefungovaly, se zjistí až po předání", "Zaznamená se jako pozdní, historie se nepřepisuje", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
 title_tag = "Výpadek kontaktu: neznámý stav místo eskalace · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
@@ -528,6 +528,14 @@ when = "Všechny kanály zdravé, žádná odpověď"
 [[extra.sheet.else]]
 then = "Stav neznámý, plán se pozastaví"
 when = "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy"
+
+[[extra.sheet.else]]
+then = "Mlčení přestane platit, plán se pozastaví a nic se nepředá"
+when = "Že dva kanály v okně nefungovaly, se zjistí až později, ale ještě před předáním"
+
+[[extra.sheet.else]]
+then = "Zaznamená se jako pozdní, historie se nepřepisuje"
+when = "Že dva kanály v okně nefungovaly, se zjistí až po předání"
 
 [[extra.sheet.moments]]
 label = "Začíná nový cyklus"

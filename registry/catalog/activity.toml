@@ -284,18 +284,20 @@ activity = ["window-closed", "challenge-issued"]
 rules = ["unknown-is-not-silence"]
 use_cases = ["contact-outage"]
 academy = ["unknown-is-a-state"]
-trace = ["window.elapsed_healthy", "window.unknown_observation", "challenge.no_channel"]
+trace = ["window.elapsed_healthy", "window.unknown_observation", "challenge.no_channel", "evidence.accepted.late_outage", "evidence.late_outage.after_effect", "pause.silence_withdrawn"]
 
 [entry.cs]
 title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
 description = "Záznam o tom, jestli kanál fungoval a doručoval úplně. Jen s ním může plán brát mlčení jako mlčení; bez něj je stav neznámý."
 lead = "Mlčení něco znamená, jen když víme, že výzva k tobě mohla dorazit. Hlášení o stavu kanálu je ten doklad."
 body = """
-Hlášení říká o jednom kanálu a jednom časovém úseku, jestli fungoval a jestli doručoval všechno. V této verzi ho do deníku vkládá simulace. Plán bere v úvahu jen hlášení, která přijal před koncem okna.
+Hlášení říká o jednom kanálu a jednom časovém úseku, jestli fungoval a jestli doručoval všechno. V této verzi ho do deníku vkládá simulace. Plán je čte, dokud okno nerozhodne. Hlášení o výpadku v okně čte i potom, až do účinku.
 
-Samo hlášení nemá v rozhodovací stopě vlastní řádek. Uvidíš ho v závěru okna, kde stopa uvádí, kolik kanálů bylo po celé okno ověřeně zdravých a kolik jich plán potřeboval. Kanál se počítá jako zdravý, jen když hlášení pokrývají celé okno bez mezery a žádné z nich nehlásí výpadek ani neúplné doručení.
+Hlášení, že kanál fungoval, nemá v rozhodovací stopě vlastní řádek. Uvidíš ho v závěru okna, kde stopa uvádí, kolik kanálů bylo po celé okno ověřeně zdravých a kolik jich plán potřeboval. Kanál se počítá jako zdravý, jen když hlášení pokrývají celé okno bez mezery a žádné z nich nehlásí výpadek ani neúplné doručení.
 
 Hlášený výpadek má ještě jeden důsledek: když v okamžiku výzvy nefunguje žádný z jejích kanálů, výzva se vůbec nevydá a výsledek je neznámý stav.
+
+Když se o výpadku v okně dozví plán až později, zapíše to a kanál přestane počítat. Zbude-li jich méně, než plán potřebuje, mlčení už není ověřené a plán se pozastaví dřív, než se něco stane. Platí to i o cyklu, který už skončil jako zmeškaný a plán ho počítá. Tam se tě ale plán nejdřív zeptá znovu a zastaví se, až když neodpovíš. Po účinku se taková zpráva jen zaznamená.
 """
 motives = [
   "Výpadek telefonu nebo poštovního serveru nesmí vypadat jako tvoje mlčení.",
@@ -317,11 +319,13 @@ title = "Channel health recorded: could you be reached at all?"
 description = "A record of whether a channel worked and delivered everything. Only with it can the plan treat silence as silence; without it the state is unknown."
 lead = "Silence means something only when we know the challenge could reach you. A channel health report is that proof."
 body = """
-A report states, for one channel and one stretch of time, whether it worked and delivered everything. In this release the simulation places it in the log. The plan considers only reports it received before the window ends.
+A report states, for one channel and one stretch of time, whether it worked and delivered everything. In this release the simulation places it in the log. The plan reads them until it decides the window. A report of an outage in that window it reads even later, up to the effect.
 
-The report has no line of its own in the decision trace. You see it in the window's closing line, which says how many channels were verified healthy for the whole window and how many the plan needed. A channel counts as healthy only when reports cover the whole window without a gap and none of them reports an outage or incomplete delivery.
+A report that the channel worked has no line of its own in the decision trace. You see it in the window's closing line, which says how many channels were verified healthy for the whole window and how many the plan needed. A channel counts as healthy only when reports cover the whole window without a gap and none of them reports an outage or incomplete delivery.
 
 A reported outage has one more effect: if none of a challenge's channels works at the moment of the challenge, the challenge is not issued at all and the outcome is unknown.
+
+When the plan learns of an outage in the window only later, it writes that down and the channel stops counting. If fewer are left than the plan needs, the silence is no longer verified and the plan pauses before anything happens. The same holds for a cycle that already closed as missed and that the plan counts. There the plan asks you once more first, and stops only if you do not answer. After the effect such a report is only recorded.
 """
 motives = [
   "A dead phone or a failing mail server must never look like your silence.",
