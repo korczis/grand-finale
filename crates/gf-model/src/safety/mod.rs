@@ -7,6 +7,19 @@
 //!
 //! - [`trig`]: the engine's own trigonometry, so native code and WASM compute identical bits.
 //! - [`point`]: integer positions and spherical distance.
+//! - [`fence`]: geofence shapes (circle, polygon with holes, corridor) and their validation.
 
+pub mod fence;
 pub mod point;
 pub mod trig;
+
+use serde::{Deserialize, Serialize};
+
+/// One reason a safety contract is refused: a stable `code`, where (`path`) and why (`message`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct Problem {
+    pub code: String,
+    pub path: String,
+    pub message: String,
+}
