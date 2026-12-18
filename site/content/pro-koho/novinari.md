@@ -673,6 +673,16 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.limits]]
+path = "funkce/pravidelne-vyzvy/"
+text = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
+title = "Pravidelné výzvy"
+
+[[extra.limits]]
+path = "funkce/overeni-dukazu/"
+text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
+title = "Ověření důkazů"
+
 [[extra.related_audiences]]
 description = "Sdílí: Ověření důkazů"
 id = "whistleblowers"

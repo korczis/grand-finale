@@ -56,6 +56,14 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#ready"
+title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
+
+[[extra.questions]]
+path = "otazky/#operator"
+title = "Může provozovatel obejít pravidla?"
+
 [[extra.rules]]
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"

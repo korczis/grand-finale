@@ -18,4 +18,7 @@
     <li><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ ex.adr.url }}">{{ ex.adr.path }}</a></li>
   </ul>
 </section>
+{% set ltitle = trans(key="arch_rules", lang=lang) %}{% set litems = ex.arch_rules %}{% set lid = "arch-rules" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="arch_features", lang=lang) %}{% set litems = ex.arch_features %}{% set lid = "arch-features" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="arch_more", lang=lang) %}{% set litems = ex.arch_more %}{% set lid = "arch-more" %}{% include "gf/parts/links.html" %}
 {% endblock content %}

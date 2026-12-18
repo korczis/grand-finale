@@ -360,6 +360,16 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[[extra.limits]]
+path = "en/features/self-hosting/"
+text = "No network traffic between nodes."
+title = "Self-hosted independent nodes"
+
+[[extra.limits]]
+path = "en/features/simulator/"
+text = "Test keys are public and valid for no service."
+title = "Simulator with virtual time"
+
 [[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"
 id = "self-hosters"

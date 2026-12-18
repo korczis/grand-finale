@@ -69,6 +69,10 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#friends"
+title = "Co přátelé vidí a co potvrzují?"
+
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"

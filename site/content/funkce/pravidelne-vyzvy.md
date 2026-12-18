@@ -58,6 +58,10 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#activity"
+title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
+
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
 id = "deliberate-confirmation"

@@ -58,6 +58,10 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.questions]]
+path = "en/faq/#activity"
+title = "Why doesn't my commit today count?"
+
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 id = "deliberate-confirmation"

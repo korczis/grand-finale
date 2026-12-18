@@ -50,6 +50,7 @@ limits = "One action per path; public publication is not modeled."
 og_alt = "Separate conditions per effect"
 og_image = "social/en/feature-separate-effect-conditions.png"
 path = "en/features/separate-effect-conditions/"
+questions = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Separate conditions per effect · Grand Finale"

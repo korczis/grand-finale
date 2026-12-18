@@ -45,6 +45,10 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#operator"
+title = "Může provozovatel obejít pravidla?"
+
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"

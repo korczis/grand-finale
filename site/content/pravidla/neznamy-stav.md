@@ -184,6 +184,14 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.questions]]
+path = "otazky/#death"
+title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
+
+[[extra.questions]]
+path = "otazky/#outage"
+title = "Co když vypadne SMS brána nebo e-mail?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

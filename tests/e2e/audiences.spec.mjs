@@ -40,6 +40,9 @@ for (const url of audiences) {
     }
     expect(await page.locator('#rules + ul a').count(), `${url} rules`).toBeGreaterThan(1);
     expect(await page.locator('#features + ul a').count(), `${url} features`).toBeGreaterThan(0);
+    const limits = page.locator('[data-limit]');
+    expect(await limits.count(), `${url} limits`).toBeGreaterThan(0);
+    for (const text of await limits.locator('dd').allInnerTexts()) expect(text.trim().length, url).toBeGreaterThan(20);
 
     const internal = await page.locator('main a[href]').evaluateAll((as, base) =>
       as.map((a) => a.href).filter((h) => h.startsWith(base)), BASE);

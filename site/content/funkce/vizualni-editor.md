@@ -133,6 +133,10 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#same"
+title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
+
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
 id = "safe-path-to-action"

@@ -50,6 +50,7 @@ limits = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
 og_alt = "Samostatné podmínky každého účinku"
 og_image = "social/cs/feature-separate-effect-conditions.png"
 path = "funkce/samostatne-podminky-ucinku/"
+questions = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Samostatné podmínky každého účinku · Grand Finale"

@@ -549,6 +549,16 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.limits]]
+path = "funkce/duveryhodne-kontakty/"
+text = "Rotace klíčů přátel uprostřed cyklu je návrh."
+title = "Důvěryhodné kontakty"
+
+[[extra.limits]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
+title = "Eskalace a ochranná lhůta"
+
 [[extra.related_audiences]]
 description = "Sdílí: Eskalace a ochranná lhůta"
 id = "digital-legacy"

@@ -549,6 +549,16 @@ path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
 
+[[extra.limits]]
+path = "en/features/trusted-contacts/"
+text = "Rotating friends' keys mid-cycle is a design."
+title = "Trusted contacts"
+
+[[extra.limits]]
+path = "en/features/escalation-and-grace/"
+text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
+title = "Escalation and grace periods"
+
 [[extra.related_audiences]]
 description = "Shares: Escalation and grace periods"
 id = "digital-legacy"

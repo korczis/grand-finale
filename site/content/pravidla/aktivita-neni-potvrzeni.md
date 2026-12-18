@@ -79,6 +79,10 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.questions]]
+path = "otazky/#activity"
+title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

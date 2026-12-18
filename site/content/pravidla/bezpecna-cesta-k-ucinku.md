@@ -15,6 +15,7 @@ lang = "cs"
 og_alt = "Bezpečná cesta k účinku"
 og_image = "social/cs/rule-safe-path-to-action.png"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
+questions = []
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Bezpečná cesta k účinku · Grand Finale"

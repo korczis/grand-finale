@@ -328,6 +328,21 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.limits]]
+path = "funkce/sifrovany-balik/"
+text = "Neimplementováno; simulace předává syntetický dokument."
+title = "Předání šifrovaného balíku"
+
+[[extra.limits]]
+path = "funkce/samostatne-podminky-ucinku/"
+text = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
+title = "Samostatné podmínky každého účinku"
+
+[[extra.limits]]
+path = "funkce/overeni-dukazu/"
+text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
+title = "Ověření důkazů"
+
 [[extra.related_audiences]]
 description = "Sdílí: Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Předání šifrovaného balíku"
 id = "digital-legacy"

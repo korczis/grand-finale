@@ -393,6 +393,16 @@ cs.related_use_cases = "Scénáře, kde se uplatní"
 en.related_use_cases = "Use cases where it applies"
 cs.also_see = "Další scénáře"
 en.also_see = "More use cases"
+cs.arch_rules = "Pravidla, která to vynucují"
+en.arch_rules = "Rules it enforces"
+cs.arch_features = "Funkce, které na tom stojí"
+en.arch_features = "Features built on it"
+cs.arch_more = "Další technické otázky"
+en.arch_more = "More technical questions"
+cs.not_yet = "Co to pro tebe zatím nedělá"
+en.not_yet = "What it does not do for you yet"
+cs.faq_about = "Otázky k tomu"
+en.faq_about = "Questions about it"
 cs.similar_audiences = "Podobné situace"
 en.similar_audiences = "Similar situations"
 cs.shares = "Sdílí"
@@ -712,6 +722,8 @@ en.ev_late = "late"
 
 [[faq]]
 id = "death"
+rules = ["unknown-is-not-silence"]
+features = ["escalation-grace"]
 cs.q = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
 en.q = "Does Grand Finale decide that someone died?"
 cs.a = "Ne. Zmeškaná odpověď je stav pracovního postupu. Systém vyhodnocuje jen důkazy a pravidla, která sis nastavil, a při nejistotě se pozastaví."
@@ -719,6 +731,8 @@ en.a = "No. A missed reply is a workflow state. The system evaluates only eviden
 
 [[faq]]
 id = "ready"
+rules = []
+features = ["simulator", "self-hosting"]
 cs.q = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
 en.q = "Can I use it today to protect someone at risk?"
 cs.a = "Ne. Je to simulační základ: všechny kanály a účinky jsou simulované a data syntetická. Produkční správa klíčů, kanály a distribuovaný protokol jsou návrh."
@@ -726,6 +740,8 @@ en.a = "No. It is a simulation foundation: every channel and effect is simulated
 
 [[faq]]
 id = "activity"
+rules = ["activity-is-not-confirmation", "deliberate-confirmation"]
+features = ["regular-challenges"]
 cs.q = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
 en.q = "Why doesn't my commit today count?"
 cs.a = "Aktivita může být automatická. Počítá se jen vědomá odpověď vázaná na čerstvou výzvu: kód z výzvy nebo podpis tvým klíčem."
@@ -733,6 +749,8 @@ en.a = "Activity can be automated. Only a deliberate reply bound to a fresh chal
 
 [[faq]]
 id = "late"
+rules = ["deliberate-confirmation", "hold-and-stand-down"]
+features = ["escalation-grace"]
 cs.q = "Co když odpovím pozdě?"
 en.q = "What if I answer late?"
 cs.a = "Platná odpověď na výzvu tohoto cyklu cyklus odvolá kdykoli do konce ochranné lhůty. Po proběhlém účinku se jen zaznamená."
@@ -740,6 +758,8 @@ en.a = "A valid reply to this cycle's challenge stands the cycle down any time u
 
 [[faq]]
 id = "outage"
+rules = ["unknown-is-not-silence"]
+features = ["evidence-verification"]
 cs.q = "Co když vypadne SMS brána nebo e-mail?"
 en.q = "What if the SMS gateway or e-mail goes down?"
 cs.a = "Pak se mlčení nepočítá: když nejde doložit, že kanály fungovaly po celé okno, stav je neznámý a plán se pozastaví."
@@ -747,6 +767,8 @@ en.a = "Then silence does not count: if the channels cannot be shown to have wor
 
 [[faq]]
 id = "friends"
+rules = ["friend-attestation", "quorum-of-friends"]
+features = ["trusted-contacts"]
 cs.q = "Co přátelé vidí a co potvrzují?"
 en.q = "What do friends see and confirm?"
 cs.a = "Žádost s platností, za koho potvrzují a co jejich odpověď udělá. Podepisují pod vlastní identitou; jejich důvod zůstává u nich, ukládá se jen otisk."
@@ -754,6 +776,8 @@ en.a = "A request with its validity, whom they confirm for and what their answer
 
 [[faq]]
 id = "operator"
+rules = ["policy-proposes-host-enforces", "authorized-revision", "node-agreement"]
+features = ["rhai-policies", "self-hosting"]
 cs.q = "Může provozovatel obejít pravidla?"
 en.q = "Can the operator bypass the rules?"
 cs.a = "Provozovatel s čitelným obsahem a publikačním oprávněním ano, proto je návrhem šifrování pro příjemce a prahové uvolnění klíče (ADR 0009)."
@@ -761,6 +785,8 @@ en.a = "An operator holding plaintext and a publishing credential can, which is 
 
 [[faq]]
 id = "same"
+rules = []
+features = ["simulator", "visual-editor"]
 cs.q = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 en.q = "Does the browser give the same result as the command line?"
 cs.a = "Ano. V prohlížeči běží přesně totéž rozhodovací jádro jako při skutečném provozu a výsledek se porovná s výsledkem spočteným předem: musí se shodovat do posledního bitu."

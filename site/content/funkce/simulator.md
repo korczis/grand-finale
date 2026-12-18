@@ -58,6 +58,14 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#ready"
+title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
+
+[[extra.questions]]
+path = "otazky/#same"
+title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
+
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
 id = "evidence-binding"

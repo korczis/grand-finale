@@ -56,6 +56,14 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.questions]]
+path = "en/faq/#ready"
+title = "Can I use it today to protect someone at risk?"
+
+[[extra.questions]]
+path = "en/faq/#operator"
+title = "Can the operator bypass the rules?"
+
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"

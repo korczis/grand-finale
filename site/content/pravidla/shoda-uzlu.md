@@ -147,6 +147,10 @@ path = "funkce/samohostovani/"
 status = "proposed"
 title = "Nezávislé servery, které si provozuješ sám"
 
+[[extra.questions]]
+path = "otazky/#operator"
+title = "Může provozovatel obejít pravidla?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

@@ -726,6 +726,21 @@ path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
 
+[[extra.limits]]
+path = "en/features/separate-effect-conditions/"
+text = "One action per path; public publication is not modeled."
+title = "Separate conditions per effect"
+
+[[extra.limits]]
+path = "en/features/encrypted-bundle/"
+text = "Not implemented; the simulation releases a synthetic document."
+title = "Encrypted bundle handover"
+
+[[extra.limits]]
+path = "en/features/escalation-and-grace/"
+text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
+title = "Escalation and grace periods"
+
 [[extra.related_audiences]]
 description = "Shares: The hold and the stand-down · Encrypted bundle handover · Separate conditions per effect"
 id = "whistleblowers"

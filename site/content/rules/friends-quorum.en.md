@@ -136,6 +136,10 @@ path = "en/features/trusted-contacts/"
 status = "implemented"
 title = "Trusted contacts"
 
+[[extra.questions]]
+path = "en/faq/#friends"
+title = "What do friends see and confirm?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

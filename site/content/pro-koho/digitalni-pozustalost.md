@@ -726,6 +726,21 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.limits]]
+path = "funkce/samostatne-podminky-ucinku/"
+text = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
+title = "Samostatné podmínky každého účinku"
+
+[[extra.limits]]
+path = "funkce/sifrovany-balik/"
+text = "Neimplementováno; simulace předává syntetický dokument."
+title = "Předání šifrovaného balíku"
+
+[[extra.limits]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
+title = "Eskalace a ochranná lhůta"
+
 [[extra.related_audiences]]
 description = "Sdílí: Ochranná lhůta a odvolání · Předání šifrovaného balíku · Samostatné podmínky každého účinku"
 id = "whistleblowers"

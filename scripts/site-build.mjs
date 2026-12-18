@@ -9,7 +9,8 @@
 //   3. Flowbite and Alpine are copied from node_modules (self-hosted, never a CDN);
 //   4. Tailwind 4 compiles site/styles/app.css;
 //   5. zola builds site/public (internal links checked as errors);
-//   6. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links.
+//   6. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links;
+//   7. scripts/link-graph.mjs refuses a page too few pages reach or that leads too few places.
 //
 //   node scripts/site-build.mjs [--base-url <url>] [--serve]
 
@@ -91,4 +92,6 @@ fs.writeFileSync(path.join(OUT, 'build.json'), `${JSON.stringify(build, null, 2)
 const kit = ['--config', 'site/site-kit.json', ...(baseUrl ? ['--site', `${baseUrl.replace(/\/$/, '')}/`] : []), '--commit', commit];
 run('node', ['scripts/vendor/site-kit/seo.mjs', OUT, ...kit]);
 run('node', ['scripts/vendor/site-kit/links.mjs', OUT, ...kit]);
+const site = baseUrl ? `${baseUrl.replace(/\/$/, '')}/` : JSON.parse(fs.readFileSync(path.join(SITE, 'site-kit.json'), 'utf8')).site;
+run('node', ['scripts/link-graph.mjs', OUT, '--site', site, '--policy', 'site/link-graph.json']);
 console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)})`);

@@ -360,6 +360,16 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[[extra.limits]]
+path = "funkce/samohostovani/"
+text = "Žádný síťový provoz mezi servery."
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.limits]]
+path = "funkce/simulator/"
+text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
+title = "Simulátor s virtuálním časem"
+
 [[extra.related_audiences]]
 description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda uzlů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"
 id = "self-hosters"

@@ -94,6 +94,12 @@ struct HowText {
 #[serde(deny_unknown_fields)]
 struct Faq {
     id: String,
+    /// The rules and features that answer the question: the answer links them, and their pages
+    /// link the question back.
+    #[serde(default)]
+    rules: Vec<String>,
+    #[serde(default)]
+    features: Vec<String>,
     cs: Qa,
     en: Qa,
 }
@@ -714,6 +720,34 @@ impl Ctx<'_> {
     }
 }
 
+/// The FAQ entries whose answer cites an entity, as links to their anchors on the FAQ page: the
+/// inverse of `Faq::rules` and `Faq::features`.
+fn faq_citing(reg: &Registry, lang: &str, cites: impl Fn(&Faq) -> bool) -> Vec<Value> {
+    reg.site.faq
+        .iter()
+        .filter(|q| cites(q))
+        .map(|q| json!({"title": q.get(lang).q, "path": format!("{}#{}", route(Kind::Faq, lang, None), q.id)}))
+        .collect()
+}
+
+/// What an architecture page explains, derived from the registry: the rules whose source file it
+/// lists or whose ADR it shares, and the features built on those rules (registry order both).
+fn arch_relations(reg: &Registry, a: &Arch) -> (Vec<String>, Vec<String>) {
+    let rules: Vec<String> = reg
+        .rules
+        .iter()
+        .filter(|r| a.sources.contains(&r.source) || r.adr == a.adr)
+        .map(|r| r.id.clone())
+        .collect();
+    let features = reg
+        .features
+        .iter()
+        .filter(|f| f.rules.iter().any(|r| rules.contains(r)))
+        .map(|f| f.id.clone())
+        .collect();
+    (rules, features)
+}
+
 /// The audiences most like `a`, derived from what they share (use cases, rules, features), each
 /// with the shared items named: at most three, most shared first, registry order on ties. The
 /// registry check refuses an audience that shares nothing with any other, so none is a dead end.
@@ -1311,8 +1345,18 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert(
+                "limits".into(),
+                json!(a
+                    .features
+                    .iter()
+                    .filter_map(|id| ctx.feature(id))
+                    .map(|f| json!({"title": f.get(lang).title, "text": f.get(lang).limits,
+                                    "path": route(Kind::Feature, lang, Some(slug(lang, &f.slug_cs, &f.slug_en)))}))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
                 "related_audiences".into(),
-                json!(related_audiences(&ctx, reg, a, lang)),
+                json!(related_audiences(ctx, reg, a, lang)),
             );
             extra.insert(
                 "image".into(),
@@ -1519,6 +1563,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("feature"));
             extra.insert("id".into(), json!(f.id));
+            extra.insert(
+                "questions".into(),
+                json!(faq_citing(reg, lang, |q| q.features.contains(&f.id))),
+            );
             extra.insert("status".into(), json!(f.status));
             extra.insert(
                 "status_label".into(),
@@ -1625,6 +1673,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("rule"));
             extra.insert("id".into(), json!(r.id));
+            extra.insert(
+                "questions".into(),
+                json!(faq_citing(reg, lang, |q| q.rules.contains(&r.id))),
+            );
             extra.insert("status".into(), json!(r.status));
             extra.insert(
                 "status_label".into(),
@@ -1735,6 +1787,31 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("adr".into(), json!({"id": a.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|x| ctx.gh(&x)).unwrap_or_default()}));
+            let (arch_rules, arch_features) = arch_relations(reg, a);
+            extra.insert(
+                "arch_rules".into(),
+                json!(arch_rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "arch_features".into(),
+                json!(arch_features
+                    .iter()
+                    .map(|f| ctx.link_feature(f, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "arch_more".into(),
+                json!(reg
+                    .arch
+                    .iter()
+                    .filter(|b| b.id != a.id)
+                    .map(|b| json!({"title": b.get(lang).question, "description": b.get(lang).title,
+                                    "path": route(Kind::ArchPage, lang, Some(slug(lang, &b.slug_cs, &b.slug_en)))}))
+                    .collect::<Vec<_>>()),
+            );
             extra.insert("graph".into(), json!("gen/plan.svg"));
             extra.insert(
                 "graph_alt".into(),
@@ -1878,7 +1955,15 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             .site
             .faq
             .iter()
-            .map(|f| json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a}))
+            .map(|f| {
+                let links: Vec<Value> = f
+                    .rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .chain(f.features.iter().map(|x| ctx.link_feature(x, lang)))
+                    .collect();
+                json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a, "links": links})
+            })
             .collect();
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("faq"));
@@ -2057,6 +2142,24 @@ fn check_registry(ctx: &mut Ctx) {
                     "lesson '{}' ({lang}): incomplete translation",
                     lesson.id
                 ));
+            }
+        }
+    }
+    for q in &reg.site.faq {
+        if q.rules.is_empty() && q.features.is_empty() {
+            probs.push(format!(
+                "faq '{}': cites no rule or feature, so its answer leads nowhere",
+                q.id
+            ));
+        }
+        for r in &q.rules {
+            if !has("rule", r) {
+                probs.push(format!("faq '{}': unknown rule '{r}'", q.id));
+            }
+        }
+        for f in &q.features {
+            if !has("feature", f) {
+                probs.push(format!("faq '{}': unknown feature '{f}'", q.id));
             }
         }
     }

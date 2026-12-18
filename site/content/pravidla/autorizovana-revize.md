@@ -60,6 +60,10 @@ path = "funkce/vizualni-editor/"
 status = "implemented"
 title = "Editor plánu"
 
+[[extra.questions]]
+path = "otazky/#operator"
+title = "Může provozovatel obejít pravidla?"
+
 [extra.source]
 path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"

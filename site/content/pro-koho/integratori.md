@@ -733,6 +733,26 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[[extra.limits]]
+path = "funkce/samohostovani/"
+text = "Žádný síťový provoz mezi servery."
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.limits]]
+path = "funkce/rhai-politiky/"
+text = "Pravidlo záměrně nemá přístup ven."
+title = "Vlastní pravidla plánu"
+
+[[extra.limits]]
+path = "funkce/vizualni-editor/"
+text = "Editor je formulář po uzlech: plán v něm nenakreslíš a nepřidáš do něj uzel ani hranu. Podepisování skutečným klíčem v prohlížeči není."
+title = "Editor plánu"
+
+[[extra.limits]]
+path = "funkce/simulator/"
+text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
+title = "Simulátor s virtuálním časem"
+
 [[extra.related_audiences]]
 description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda uzlů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"
 id = "conflict-zones"

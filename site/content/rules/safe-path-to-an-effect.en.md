@@ -15,6 +15,7 @@ lang = "en"
 og_alt = "A safe path to an effect"
 og_image = "social/en/rule-safe-path-to-action.png"
 path = "en/rules/safe-path-to-an-effect/"
+questions = []
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A safe path to an effect · Grand Finale"

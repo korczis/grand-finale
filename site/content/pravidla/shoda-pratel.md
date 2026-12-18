@@ -136,6 +136,10 @@ path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
 title = "Důvěryhodné kontakty"
 
+[[extra.questions]]
+path = "otazky/#friends"
+title = "Co přátelé vidí a co potvrzují?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

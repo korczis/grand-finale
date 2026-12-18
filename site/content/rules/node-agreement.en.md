@@ -147,6 +147,10 @@ path = "en/features/self-hosting/"
 status = "proposed"
 title = "Self-hosted independent nodes"
 
+[[extra.questions]]
+path = "en/faq/#operator"
+title = "Can the operator bypass the rules?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

@@ -673,6 +673,16 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.limits]]
+path = "en/features/regular-check-ins/"
+text = "Real e-mail, SMS and Git channels are inert."
+title = "Regular check-ins"
+
+[[extra.limits]]
+path = "en/features/evidence-verification/"
+text = "Watching the health of real channels is still only proposed."
+title = "Evidence verification"
+
 [[extra.related_audiences]]
 description = "Shares: Evidence verification"
 id = "whistleblowers"

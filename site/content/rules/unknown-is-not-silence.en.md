@@ -184,6 +184,14 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.questions]]
+path = "en/faq/#death"
+title = "Does Grand Finale decide that someone died?"
+
+[[extra.questions]]
+path = "en/faq/#outage"
+title = "What if the SMS gateway or e-mail goes down?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

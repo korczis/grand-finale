@@ -90,6 +90,10 @@ path = "en/features/encrypted-bundle/"
 status = "proposed"
 title = "Encrypted bundle handover"
 
+[[extra.questions]]
+path = "en/faq/#late"
+title = "What if I answer late?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

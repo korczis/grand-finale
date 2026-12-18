@@ -252,6 +252,10 @@ path = "en/features/rhai-policies/"
 status = "implemented"
 title = "Your own plan rules"
 
+[[extra.questions]]
+path = "en/faq/#operator"
+title = "Can the operator bypass the rules?"
+
 [extra.source]
 path = "crates/gf-engine/src/policy.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs"

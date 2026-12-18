@@ -1,0 +1,29 @@
+id: I0148
+milestone: M013
+title: "Every page is reached from two pages and leads to three"
+slug: link-graph-gate
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A gate over the built site's link graph refuses a page that fewer than min_in pages reach or that leads to fewer than min_out pages, counting only links in <main>, with floors and reasoned exceptions in one shrink-only policy file; the architecture pages and the FAQ gain the derived relations that make them pass."
+why: "The same owner order as I0147, asking for the bar to be global and enforced. Measured on the build of 8796ed3: 16 of 268 pages failed (architecture pages reached from one page, the FAQ leading nowhere)."
+scope:
+  - "scripts/link-graph.mjs"
+  - "scripts/link-graph.test.mjs"
+  - "site/link-graph.json"
+  - "site/templates/gf/"
+  - "xtask/src/site.rs"
+  - "tests/e2e/relations.spec.mjs"
+  - ".ai/repo/rules/project/pages-are-linked-both-ways.v1.md"
+depends_on: [I0147]
+acceptance_criteria:
+  - "node --test scripts/link-graph.test.mjs passes with every line of the gate run"
+  - "the site build runs the gate and exits 0 with only reasoned exceptions"
+  - "tests/e2e/relations.spec.mjs walks the FAQ both ways and every architecture page"
+validation:
+  - "node --test scripts/link-graph.test.mjs"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the merged commit and a green Pages run"
+created_at: 2026-12-18
+updated_at: 2026-12-18

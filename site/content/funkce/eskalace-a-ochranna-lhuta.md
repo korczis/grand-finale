@@ -78,6 +78,14 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#death"
+title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
+
+[[extra.questions]]
+path = "otazky/#late"
+title = "Co když odpovím pozdě?"
+
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"

@@ -56,6 +56,15 @@
   </div>
 </section>
 
+<section class="mt-10" aria-labelledby="not-yet">
+  <h2 id="not-yet" class="text-2xl font-bold text-heading">{{ trans(key="not_yet", lang=lang) }}</h2>
+  <dl class="mt-4 divide-y divide-default rounded-base border border-default bg-neutral-primary">
+    {%- for l in ex.limits %}
+    <div class="p-4" data-limit><dt><a href="{{ base }}{{ l.path }}" class="inline-flex min-h-11 items-center font-semibold text-fg-brand hover:underline">{{ l.title }}</a></dt><dd class="text-base sm:text-sm text-body">{{ l.text }}</dd></div>
+    {%- endfor %}
+  </dl>
+</section>
+
 {% set ltitle = trans(key="full_use_case", lang=lang) %}{% set litems = [ex.use_case] %}{% set lid = "use-case" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="also_see", lang=lang) %}{% set litems = ex.also %}{% set lid = "also" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="similar_audiences", lang=lang) %}{% set litems = ex.related_audiences %}{% set lid = "related-audiences" %}{% include "gf/parts/links.html" %}

@@ -328,6 +328,21 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.limits]]
+path = "en/features/encrypted-bundle/"
+text = "Not implemented; the simulation releases a synthetic document."
+title = "Encrypted bundle handover"
+
+[[extra.limits]]
+path = "en/features/separate-effect-conditions/"
+text = "One action per path; public publication is not modeled."
+title = "Separate conditions per effect"
+
+[[extra.limits]]
+path = "en/features/evidence-verification/"
+text = "Watching the health of real channels is still only proposed."
+title = "Evidence verification"
+
 [[extra.related_audiences]]
 description = "Shares: The hold and the stand-down · Separate conditions per effect · Encrypted bundle handover"
 id = "digital-legacy"

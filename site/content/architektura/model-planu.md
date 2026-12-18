@@ -26,6 +26,66 @@ id = "0006"
 path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
+[[extra.arch_features]]
+description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
+id = "separate-effect-conditions"
+path = "funkce/samostatne-podminky-ucinku/"
+status = "proposed"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.arch_features]]
+description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
+id = "encrypted-bundle"
+path = "funkce/sifrovany-balik/"
+status = "proposed"
+title = "Předání šifrovaného balíku"
+
+[[extra.arch_features]]
+description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
+id = "visual-editor"
+path = "funkce/vizualni-editor/"
+status = "implemented"
+title = "Editor plánu"
+
+[[extra.arch_more]]
+description = "Rust, Rhai a WASM: kde co běží a proč"
+path = "architektura/rust-rhai-wasm/"
+title = "Proč stejný plán dává v CLI i v prohlížeči stejné rozhodnutí?"
+
+[[extra.arch_more]]
+description = "Distribuovaná koordinace: co je simulované a co je návrh"
+path = "architektura/distribuovana-koordinace/"
+title = "Co když se uzly neshodnou?"
+
+[[extra.arch_more]]
+description = "Model hrozeb a soukromí"
+path = "architektura/model-hrozeb/"
+title = "Proti čemu Grand Finale chrání a proti čemu ne?"
+
+[[extra.arch_more]]
+description = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+path = "architektura/majordomus-prismatic-algoglyph/"
+title = "Co z ekosystému Grand Finale skutečně používá?"
+
+[[extra.arch_more]]
+description = "Pravidelné kontroly a eskalace na vlastním počítači"
+path = "architektura/samohostovane-kontroly/"
+title = "Jak to provozovat u sebe?"
+
+[[extra.arch_rules]]
+description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
+id = "safe-path-to-action"
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+status = "implemented"
+title = "Bezpečná cesta k účinku"
+
+[[extra.arch_rules]]
+description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
+id = "authorized-revision"
+path = "pravidla/autorizovana-revize/"
+status = "implemented"
+title = "Běží jen autorizovaná revize plánu"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

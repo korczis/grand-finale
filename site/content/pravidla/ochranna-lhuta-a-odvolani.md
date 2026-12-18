@@ -90,6 +90,10 @@ path = "funkce/sifrovany-balik/"
 status = "proposed"
 title = "Předání šifrovaného balíku"
 
+[[extra.questions]]
+path = "otazky/#late"
+title = "Co když odpovím pozdě?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
