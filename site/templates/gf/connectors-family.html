@@ -22,7 +22,7 @@
       <fieldset data-facet="{{ f.name }}">
         <legend class="mb-1 text-base font-medium text-heading">{{ f.label }}</legend>
         {%- for v in f.values %}
-        <label class="flex min-h-11 items-center gap-2 text-base text-body"><input type="checkbox" class="h-5 w-5 rounded-sm border-default-medium text-fg-brand focus:ring-brand" value="{{ v.value }}" :checked="has('{{ f.name }}', '{{ v.value }}')" @change="toggle('{{ f.name }}', '{{ v.value }}')">{{ v.label }}</label>
+        <label class="flex min-h-11 items-center gap-2 text-base text-body"><input type="checkbox" class="h-5 w-5 rounded-sm border border-default-medium bg-neutral-secondary-medium text-fg-brand focus:ring-brand" value="{{ v.value }}" :checked="has('{{ f.name }}', '{{ v.value }}')" @change="toggle('{{ f.name }}', '{{ v.value }}')">{{ v.label }}</label>
         {%- endfor %}
       </fieldset>
       {%- endfor %}
@@ -46,7 +46,7 @@
           <span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ it.title }}</span>
           <span class="text-base text-body">{{ it.description }}</span>
         </a>
-        <label class="hidden min-h-11 items-center gap-2 border-t border-default px-5 text-base sm:text-sm text-body" :class="{ 'hidden': false, 'flex': true }"><input type="checkbox" class="h-5 w-5 rounded-sm border-default-medium" :checked="cmp.includes('{{ it.id }}')" @change="compare('{{ it.id }}')" data-compare="{{ it.id }}">{{ trans(key="c_compare", lang=lang) }}</label>
+        <label class="hidden min-h-11 items-center gap-2 border-t border-default px-5 text-base sm:text-sm text-body" :class="{ 'hidden': false, 'flex': true }"><input type="checkbox" class="h-5 w-5 rounded-sm border border-default-medium bg-neutral-secondary-medium" :checked="cmp.includes('{{ it.id }}')" @change="compare('{{ it.id }}')" data-compare="{{ it.id }}">{{ trans(key="c_compare", lang=lang) }}</label>
       </li>
       {%- endif %}{% endfor %}
     </ul>
