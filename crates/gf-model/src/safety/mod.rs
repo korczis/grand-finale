@@ -10,8 +10,10 @@
 //! - [`session`]: the session contract `grand-finale.safety-session/v1` and its validation.
 //! - [`grant`]: the guardian grant `grand-finale.guardian-grant/v1` and material changes.
 //! - [`observe`]: geo observations `grand-finale.geo-evidence/v1`, bound to one session.
+//! - [`contain`]: inside, outside or unknown, given a fix's accuracy and the fence's hysteresis.
 //! - [`fence`]: geofence shapes (circle, polygon with holes, corridor) and their validation.
 
+pub mod contain;
 pub mod fence;
 pub mod grant;
 pub mod observe;
