@@ -14,7 +14,7 @@ id = "late-reply"
 inputs = ["A signed reply to cycle 0's challenge delivered after the window"]
 kind = "use_case"
 lang = "en"
-og_alt = "A late reply stops the cycle"
+og_alt = "A late reply stops the cycle – A Grand Finale card illustrating the made-up people the page is for: The principal misses the window but answers the same challenge during the escalation to friends. A…"
 og_image = "social/en/use-case-late-reply.png"
 outcome = "The cycle is stood down; no release starts."
 path = "en/use-cases/late-reply/"
@@ -225,6 +225,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -240,6 +241,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -255,6 +257,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+7d2h)"
 
 [extra.steps.rule]
@@ -274,6 +277,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+7d2h)"
 
 [extra.steps.rule]
@@ -293,6 +297,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Registered friends asked"
 waiting = "A friend attests: no contact (+7d2h)"
 
 [extra.steps.rule]
@@ -312,6 +317,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+7d2h)"
 
 [[extra.steps]]
@@ -327,6 +333,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+7d2h"
+then = "Valid late reply: stand-down"
 waiting = "Valid late reply: stand-down (+8d)"
 
 [extra.steps.rule]
@@ -346,6 +353,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.steps.rule]
@@ -365,5 +373,6 @@ n = 9
 node = ""
 node_kind = "schedule"
 offset = "+8d"
+then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 +++

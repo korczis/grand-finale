@@ -16,11 +16,14 @@ image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
 kind = "audience"
 lang = "en"
-og_alt = "For integrators and self-hosters: one plan, one decision"
+limit = "Grand Finale runs nothing for you: no hosted service, no backups and no monitoring of your machines."
+og_alt = "For integrators and self-hosters: one plan, one decision – A Grand Finale card illustrating the made-up people the page is for: Self-hosted check-in and escalation workflows: run it yourself, read…"
 og_image = "social/en/audience-self-hosters.png"
 path = "en/for/self-hosters/"
-situation = "Vít runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+portrait = "img/persona-self-hosters.webp"
+situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
+templates = []
 title_tag = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.academy_links]]
@@ -117,8 +120,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
@@ -639,6 +642,13 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
+
+[[extra.related_audiences]]
+description = "Shares: Missing node agreement leads to a pause · Self-hosted independent nodes"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
 description = "Shares: A safe path to an effect"

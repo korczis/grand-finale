@@ -43,7 +43,7 @@ id = "trusted-contacts"
 kind = "feature"
 lang = "en"
 limits = "Rotating friends' keys mid-cycle is a design."
-og_alt = "Trusted contacts"
+og_alt = "Trusted contacts – A Grand Finale card illustrating the made-up people the page is for: Registered friends attest under their own key whether they reached you. One confirmed contact can close the…"
 og_image = "social/en/feature-trusted-contacts.png"
 path = "en/features/trusted-contacts/"
 status = "implemented"
@@ -51,7 +51,7 @@ status_label = "implemented in the simulated core"
 title_tag = "Trusted contacts · Grand Finale"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -62,6 +62,13 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
+
+[[extra.audiences]]
+description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
 
 [[extra.crumbs]]
 label = "Home"
@@ -83,11 +90,11 @@ status = "implemented"
 title = "A friend attests under their own identity"
 
 [[extra.rules]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.use_cases]]
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
@@ -95,5 +102,12 @@ id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[[extra.use_cases]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 +++
 Each friend is a verifier with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An attestation carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from node agreement.

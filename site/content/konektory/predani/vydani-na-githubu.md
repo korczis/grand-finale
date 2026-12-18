@@ -17,7 +17,7 @@ id = "github-release"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Poslední vydání projektu na GitHubu, připravené předem"
+og_alt = "Poslední vydání projektu na GitHubu, připravené předem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán zveřejní vydání, které sis připravil a zkontroloval: poslední…"
 og_image = "social/cs/connector-github-release.png"
 path = "konektory/predani/vydani-na-githubu/"
 reversibility = "irreversible"
@@ -56,6 +56,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/zverejneni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/verejne/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

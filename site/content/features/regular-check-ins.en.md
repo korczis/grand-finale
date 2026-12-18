@@ -32,7 +32,7 @@ id = "regular-challenges"
 kind = "feature"
 lang = "en"
 limits = "Real e-mail, SMS and Git channels are inert."
-og_alt = "Regular check-ins"
+og_alt = "Regular check-ins – A Grand Finale card illustrating the made-up people the page is for: Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a…"
 og_image = "social/en/feature-regular-challenges.png"
 path = "en/features/regular-check-ins/"
 status = "simulated"
@@ -79,7 +79,7 @@ status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -105,5 +105,12 @@ id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.use_cases]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 +++
 Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one cycle and the scheduler repeats it. Each challenge has its own nonce, so a reply from an earlier cycle does not count. Channels are simulated in this release; real delivery is registered as an inert adapter.

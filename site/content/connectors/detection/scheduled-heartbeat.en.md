@@ -16,7 +16,7 @@ group_label = "Technical observation"
 id = "scheduled-heartbeat"
 kind = "connector"
 lang = "en"
-og_alt = "A scheduled heartbeat, and why automation cannot confirm you"
+og_alt = "A scheduled heartbeat, and why automation cannot confirm you – A Grand Finale card illustrating the made-up people the page is for: A script that pings every hour proves only that the script runs…"
 og_image = "social/en/connector-scheduled-heartbeat.png"
 other_family = []
 path = "en/connectors/detection/scheduled-heartbeat/"
@@ -57,6 +57,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/observation/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/evidence/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/low/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/simulated/"
 
 [[extra.related]]
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."

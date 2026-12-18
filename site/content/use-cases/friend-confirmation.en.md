@@ -13,7 +13,7 @@ id = "friend-confirmation"
 inputs = ["Channel health reports", "A signed contact attestation bound to the plan, cycle and the friends' challenge"]
 kind = "use_case"
 lang = "en"
-og_alt = "A friend's confirmation closes the cycle"
+og_alt = "A friend's confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: How a trusted contact check-in works: after the window elapses, a friend attests she…"
 og_image = "social/en/use-case-friend-confirmation.png"
 outcome = "The cycle closes as confirmed; no effect; the next challenge on schedule."
 path = "en/use-cases/friend-confirmation/"
@@ -25,7 +25,7 @@ timeline_alt = "Timeline (derived from the simulation): A friend's confirmation 
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -233,6 +233,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -248,6 +249,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -263,6 +265,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: contact (+8d)"
 
 [extra.steps.rule]
@@ -282,6 +285,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: contact (+8d)"
 
 [extra.steps.rule]
@@ -301,6 +305,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Registered friends asked"
 waiting = "A friend attests: contact (+8d)"
 
 [extra.steps.rule]
@@ -320,6 +325,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "A friend attests: contact"
 waiting = "A friend attests: contact (+8d)"
 
 [[extra.steps]]
@@ -335,6 +341,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [[extra.steps]]
@@ -350,6 +357,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.steps.rule]
@@ -369,5 +377,6 @@ n = 9
 node = "confirmed"
 node_kind = "complete"
 offset = "+8d"
+then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 +++

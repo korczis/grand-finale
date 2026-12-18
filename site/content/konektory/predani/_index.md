@@ -10,7 +10,7 @@ alt_lang = "en"
 family = "release"
 kind = "connectors-release"
 lang = "cs"
-og_alt = "Konektory předání"
+og_alt = "Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. Každý…"
 og_image = "social/cs/page-connectors_release.png"
 path = "konektory/predani/"
 title_tag = "Konektory předání · Grand Finale"
@@ -26,113 +26,163 @@ path = "konektory/"
 [[extra.facets]]
 label = "Skupina"
 name = "group"
+path = "konektory/predani/skupina/"
 
 [[extra.facets.values]]
+count = 6
 label = "Zprávy a upozornění"
+path = "konektory/predani/skupina/zpravy-a-upozorneni/"
 value = "messages"
 
 [[extra.facets.values]]
+count = 6
 label = "Dokumenty a média"
+path = "konektory/predani/skupina/dokumenty-a-media/"
 value = "documents"
 
 [[extra.facets.values]]
+count = 7
 label = "Klíče a přístupy"
+path = "konektory/predani/skupina/klice-a-pristupy/"
 value = "secrets"
 
 [[extra.facets.values]]
+count = 8
 label = "Kód, repozitáře a infrastruktura"
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
 value = "code"
 
 [[extra.facets.values]]
+count = 7
 label = "Zveřejnění"
+path = "konektory/predani/skupina/zverejneni/"
 value = "publication"
 
 [[extra.facets.values]]
+count = 5
 label = "Kontinuita a provoz"
+path = "konektory/predani/skupina/kontinuita-a-provoz/"
 value = "continuity"
 
 [[extra.facets]]
 label = "Co dělá"
 name = "role"
+path = "konektory/predani/co-dela/"
 
 [[extra.facets.values]]
-label = "změna stavu"
-value = "state-change"
+count = 7
+label = "upozornění"
+path = "konektory/predani/co-dela/upozorneni/"
+value = "notification"
 
 [[extra.facets.values]]
-label = "řízený přístup"
-value = "controlled-access"
-
-[[extra.facets.values]]
-label = "zveřejnění"
-value = "public-disclosure"
-
-[[extra.facets.values]]
+count = 12
 label = "soukromé doručení"
+path = "konektory/predani/co-dela/soukrome-doruceni/"
 value = "private-delivery"
 
 [[extra.facets.values]]
+count = 3
+label = "řízený přístup"
+path = "konektory/predani/co-dela/rizeny-pristup/"
+value = "controlled-access"
+
+[[extra.facets.values]]
+count = 5
 label = "delegování"
+path = "konektory/predani/co-dela/delegovani/"
 value = "delegation"
 
 [[extra.facets.values]]
-label = "upozornění"
-value = "notification"
+count = 4
+label = "změna stavu"
+path = "konektory/predani/co-dela/zmena-stavu/"
+value = "state-change"
+
+[[extra.facets.values]]
+count = 8
+label = "zveřejnění"
+path = "konektory/predani/co-dela/zverejneni/"
+value = "public-disclosure"
 
 [[extra.facets]]
 label = "Stav"
 name = "status"
+path = "konektory/predani/stav/"
 
 [[extra.facets.values]]
+count = 24
 label = "navrženo"
+path = "konektory/predani/stav/navrzeno/"
 value = "proposed"
 
 [[extra.facets.values]]
+count = 15
 label = "simulováno"
+path = "konektory/predani/stav/simulovano/"
 value = "simulated"
 
 [[extra.facets]]
 label = "Citlivost"
 name = "sensitivity"
+path = "konektory/predani/citlivost/"
 
 [[extra.facets.values]]
+count = 5
 label = "střední citlivost"
+path = "konektory/predani/citlivost/stredni-citlivost/"
 value = "medium"
 
 [[extra.facets.values]]
+count = 21
 label = "vysoká citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
 value = "high"
 
 [[extra.facets.values]]
+count = 13
 label = "kritická citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
 value = "critical"
 
 [[extra.facets]]
 label = "Kdo uvidí"
 name = "visibility"
+path = "konektory/predani/kdo-uvidi/"
 
 [[extra.facets.values]]
+count = 16
 label = "jen příjemci"
+path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 value = "recipients"
 
 [[extra.facets.values]]
+count = 14
 label = "omezený okruh"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 value = "restricted"
 
 [[extra.facets.values]]
+count = 9
 label = "veřejné"
+path = "konektory/predani/kdo-uvidi/verejne/"
 value = "public"
 
 [[extra.facets]]
 label = "Vratnost"
 name = "reversibility"
+path = "konektory/predani/vratnost/"
 
 [[extra.facets.values]]
+count = 9
 label = "odvolatelné"
+path = "konektory/predani/vratnost/odvolatelne/"
 value = "revocable"
 
 [[extra.facets.values]]
+count = 30
 label = "nevratné"
+path = "konektory/predani/vratnost/nevratne/"
 value = "irreversible"
 
 [[extra.facets]]
@@ -140,60 +190,82 @@ label = "Scénář"
 name = "use_case"
 
 [[extra.facets.values]]
+count = 36
 label = "Předání digitálního archivu určenému příjemci"
+path = "scenare/predani-digitalniho-archivu/"
 value = "archive-handover"
 
 [[extra.facets.values]]
+count = 26
 label = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+path = "scenare/predani-duverneho-balicku/"
 value = "confidential-bundle"
 
 [[extra.facets.values]]
+count = 21
 label = "Stejné mlčení, opatrnější pravidlo"
+path = "scenare/opatrna-politika/"
 value = "cautious-policy"
 
 [[extra.facets.values]]
+count = 20
 label = "Nedosažená shoda serverů vede na pauzu"
+path = "scenare/nedosazena-shoda-uzlu/"
 value = "no-node-agreement"
 
 [[extra.facets.values]]
+count = 4
 label = "Výpadek kontaktu: neznámý stav místo eskalace"
+path = "scenare/vypadek-kontaktu/"
 value = "contact-outage"
 
 [[extra.facets.values]]
+count = 4
 label = "Potvrzení přítelem uzavře cyklus"
+path = "scenare/potvrzeni-pritelem/"
 value = "friend-confirmation"
 
 [[extra.facets.values]]
+count = 6
 label = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+path = "scenare/obnova-po-ztrate-spojeni/"
 value = "recovery-after-outage"
 
 [[extra.facets.values]]
+count = 1
 label = "Podvržená a znovu použitá odpověď"
+path = "scenare/podvrzene-odpovedi/"
 value = "forged-replies"
 
 [[extra.groups]]
 group = "messages"
 label = "Zprávy a upozornění"
+path = "konektory/predani/skupina/zpravy-a-upozorneni/"
 
 [[extra.groups]]
 group = "documents"
 label = "Dokumenty a média"
+path = "konektory/predani/skupina/dokumenty-a-media/"
 
 [[extra.groups]]
 group = "secrets"
 label = "Klíče a přístupy"
+path = "konektory/predani/skupina/klice-a-pristupy/"
 
 [[extra.groups]]
 group = "code"
 label = "Kód, repozitáře a infrastruktura"
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
 
 [[extra.groups]]
 group = "publication"
 label = "Zveřejnění"
+path = "konektory/predani/skupina/zverejneni/"
 
 [[extra.groups]]
 group = "continuity"
 label = "Kontinuita a provoz"
+path = "konektory/predani/skupina/kontinuita-a-provoz/"
 
 [[extra.items]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."

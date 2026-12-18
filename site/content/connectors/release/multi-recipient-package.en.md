@@ -17,7 +17,7 @@ id = "multi-recipient-package"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "An encrypted package with a separate part for each recipient"
+og_alt = "An encrypted package with a separate part for each recipient – A Grand Finale card illustrating the made-up people the page is for: Each recipient gets only their own part, encrypted for them: family…"
 og_image = "social/en/connector-multi-recipient-package.png"
 path = "en/connectors/release/multi-recipient-package/"
 reversibility = "irreversible"
@@ -40,11 +40,11 @@ status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.crumbs]]
 label = "Home"
@@ -61,6 +61,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/continuity/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/private-delivery/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/simulated/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/recipients/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -239,14 +263,14 @@ id = "q2"
 q = "Can the parts have different rules?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

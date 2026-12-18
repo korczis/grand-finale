@@ -17,6 +17,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 
 | File | What it is |
 |---|---|
+| [front-matter.mjs](front-matter.mjs) | Every page under site/content carries front matter that site/front-matter.schema.json accepts, plus what no schema can state about one page alone: no two pages share a title tag, description, social card or card text; a page's language counterpart exists and points back; the card is in the page's own language. |
+| [front-matter.test.mjs](front-matter.test.mjs) | The front-matter gate refuses each kind of bad page on its own fixture and passes a sound pair. |
 | [illustrations.mjs](illustrations.mjs) | Illustrations of Grand Finale, generated as deterministic SVG (seeded, no clock): the README banner, the hero background, the four cycle slides of the landing carousel and an animated macOS-style terminal playing scripts/terminal-session.json, light and dark. |
 | [link-graph.mjs](link-graph.mjs) | The link-graph gate of the built site (rule project.pages-are-linked-both-ways): every page the sitemap lists is reached from at least `min_in` other pages and leads to at least `min_out` pages, counting only links inside <main> (never the navigation, sidebar or footer, which link everything and so prove nothing). |
 | [link-graph.test.mjs](link-graph.test.mjs) | node --test scripts/link-graph.test.mjs: the link-graph gate on planted sites, each defect alone. |

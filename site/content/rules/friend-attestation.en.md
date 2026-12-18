@@ -12,7 +12,7 @@ engine_rules = ["attestation.contact_confirmed", "attestation.no_contact", "atte
 id = "friend-attestation"
 kind = "rule"
 lang = "en"
-og_alt = "A friend attests under their own identity"
+og_alt = "A friend attests under their own identity – A Grand Finale card illustrating the made-up people the page is for: A friend signs whether they reached the principal, bound to the plan, cycle and the…"
 og_image = "social/en/rule-friend-attestation.png"
 path = "en/rules/friend-attestation/"
 status = "implemented"
@@ -20,7 +20,7 @@ status_label = "implemented in the simulated core"
 title_tag = "A friend attests under their own identity · Grand Finale"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -31,7 +31,7 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -60,7 +60,7 @@ n = 8
 offset = "+8d"
 
 [[extra.applied]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -138,6 +138,23 @@ offset = "+22d"
 label = "A friend attests: no contact"
 n = 13
 offset = "+22d6h"
+
+[[extra.applied]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact"
+n = 8
+offset = "+8d6h"
 
 [[extra.audiences]]
 description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."

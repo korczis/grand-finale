@@ -15,7 +15,7 @@ id = "regular-check-in"
 inputs = ["Výzva každých 14 dní, okno 7 dní", "Odpověď vázaná na plán, cyklus a výzvu"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Běžné potvrzení: odpovíš a nic se neděje"
+og_alt = "Běžné potvrzení: odpovíš a nic se neděje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a…"
 og_image = "social/cs/use-case-regular-check-in.png"
 outcome = "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
 path = "scenare/bezne-potvrzeni/"
@@ -187,8 +187,8 @@ role = "authenticator"
 role_label = "ověření identity"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
@@ -324,6 +324,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
 [[extra.steps]]
@@ -339,6 +340,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
 [[extra.steps]]
@@ -354,6 +356,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "Okno skončilo potvrzením"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -373,6 +376,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "Cyklus uzavřen"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -392,6 +396,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+2d"
+then = "Začíná nový cyklus"
 waiting = "Začíná nový cyklus (+14d)"
 
 [[extra.steps]]
@@ -407,6 +412,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
 [[extra.steps]]
@@ -422,6 +428,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
 [[extra.steps]]
@@ -437,6 +444,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.steps.rule]
@@ -456,6 +464,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.steps.rule]
@@ -475,5 +484,6 @@ n = 10
 node = "confirmed"
 node_kind = "complete"
 offset = "+15d"
+then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 +++

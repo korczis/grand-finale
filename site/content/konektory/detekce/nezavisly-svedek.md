@@ -16,7 +16,7 @@ group_label = "Lidé a důkazy"
 id = "independent-witness"
 kind = "connector"
 lang = "cs"
-og_alt = "Nezávislý svědek, který na výsledku nic nezíská"
+og_alt = "Nezávislý svědek, který na výsledku nic nezíská – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho…"
 og_image = "social/cs/connector-independent-witness.png"
 path = "konektory/detekce/nezavisly-svedek/"
 role = "attestation"
@@ -64,6 +64,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/lide-a-dukazy/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/svedectvi-cloveka/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
 
 [[extra.other_family]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."

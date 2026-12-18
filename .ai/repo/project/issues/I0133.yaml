@@ -1,0 +1,22 @@
+id: I0133
+milestone: M014
+title: "Class A: SOS and missed check-in raise only a bounded notice"
+slug: class-a-notice
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "A verified SOS raises an authorized private notice without a friend quorum; a missed check-in raises only an unable-to-establish-contact notice."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+depends_on: ["I0113", "I0111"]
+acceptance_criteria:
+  - "Tests show both notices raised and nothing else"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

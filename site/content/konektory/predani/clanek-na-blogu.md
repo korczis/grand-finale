@@ -17,7 +17,7 @@ id = "blog-post"
 idempotent = false
 kind = "connector"
 lang = "cs"
-og_alt = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+og_alt = "Připravený článek na blogu nebo v CMS, zveřejněný plánem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán zveřejní článek, který sis předem připravil a schválil, na tvém…"
 og_image = "social/cs/connector-blog-post.png"
 path = "konektory/predani/clanek-na-blogu/"
 reversibility = "irreversible"
@@ -56,6 +56,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/zverejneni/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/zverejneni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/verejne/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

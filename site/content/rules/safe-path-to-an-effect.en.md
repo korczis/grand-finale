@@ -12,7 +12,7 @@ engine_rules = ["invariant.r1", "effect.simulated_release"]
 id = "safe-path-to-action"
 kind = "rule"
 lang = "en"
-og_alt = "A safe path to an effect"
+og_alt = "A safe path to an effect – A Grand Finale card illustrating the made-up people the page is for: Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The…"
 og_image = "social/en/rule-safe-path-to-action.png"
 path = "en/rules/safe-path-to-an-effect/"
 questions = []
@@ -38,7 +38,7 @@ path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -60,6 +60,18 @@ title = "Recovery after a lost connection"
 label = "Simulated effect (nothing is sent)"
 n = 20
 offset = "+12d1h"
+
+[[extra.applied]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+13d1h"
 
 [[extra.audiences]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
@@ -136,7 +148,7 @@ path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -148,4 +160,11 @@ id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
+
+[[extra.use_cases]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 +++

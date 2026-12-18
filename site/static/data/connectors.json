@@ -263,7 +263,8 @@
       },
       "audiences": [
         "self-hosters",
-        "journalists"
+        "journalists",
+        "maintainers-founders"
       ],
       "family": "detection",
       "group": "crypto",
@@ -409,7 +410,7 @@
       "simulated_by": [
         "channel.chain.simulated"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy.",
         "en": "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
@@ -673,7 +674,8 @@
         "family-friends",
         "digital-legacy",
         "journalists",
-        "conflict-zones"
+        "conflict-zones",
+        "maintainers-founders"
       ],
       "family": "detection",
       "group": "people",
@@ -912,7 +914,8 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "code",
@@ -951,7 +954,8 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "code",
@@ -1032,7 +1036,8 @@
         "status": "planned"
       },
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "code",
@@ -1154,7 +1159,8 @@
         "status": "planned"
       },
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "code",
@@ -1195,7 +1201,8 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "continuity",
@@ -2444,6 +2451,464 @@
         "cautious-policy"
       ],
       "visibility": "recipients"
+    }
+  ],
+  "facets": [
+    {
+      "facet": "group",
+      "family": "detection",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/"
+      },
+      "values": [
+        {
+          "count": 6,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/komunikacni-kanaly/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/channels/"
+          },
+          "value": "channels"
+        },
+        {
+          "count": 5,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/kryptograficke-potvrzeni/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/crypto/"
+          },
+          "value": "crypto"
+        },
+        {
+          "count": 5,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/lide-a-dukazy/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/people/"
+          },
+          "value": "people"
+        },
+        {
+          "count": 5,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/skupina/technicke-pozorovani/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/group/observation/"
+          },
+          "value": "observation"
+        }
+      ]
+    },
+    {
+      "facet": "role",
+      "family": "detection",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/"
+      },
+      "values": [
+        {
+          "count": 7,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/prenos/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/transport/"
+          },
+          "value": "transport"
+        },
+        {
+          "count": 5,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/overeni-identity/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/authenticator/"
+          },
+          "value": "authenticator"
+        },
+        {
+          "count": 3,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/svedectvi-cloveka/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/attestation/"
+          },
+          "value": "attestation"
+        },
+        {
+          "count": 3,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/vnejsi-dukaz/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/evidence/"
+          },
+          "value": "evidence"
+        },
+        {
+          "count": 2,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/pozorovani/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/observer/"
+          },
+          "value": "observer"
+        },
+        {
+          "count": 1,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/co-dela/shoda-serveru/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/role/agreement/"
+          },
+          "value": "agreement"
+        }
+      ]
+    },
+    {
+      "facet": "status",
+      "family": "detection",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/"
+      },
+      "values": [
+        {
+          "count": 10,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/navrzeno/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/proposed/"
+          },
+          "value": "proposed"
+        },
+        {
+          "count": 1,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/popsano/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/documented/"
+          },
+          "value": "documented"
+        },
+        {
+          "count": 0,
+          "value": "illustrated"
+        },
+        {
+          "count": 10,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/stav/simulovano/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/status/simulated/"
+          },
+          "value": "simulated"
+        },
+        {
+          "count": 0,
+          "value": "implemented"
+        },
+        {
+          "count": 0,
+          "value": "integration-tested"
+        },
+        {
+          "count": 0,
+          "value": "verified"
+        }
+      ]
+    },
+    {
+      "facet": "sensitivity",
+      "family": "detection",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/"
+      },
+      "values": [
+        {
+          "count": 9,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/nizka-citlivost/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/low/"
+          },
+          "value": "low"
+        },
+        {
+          "count": 6,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/stredni-citlivost/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/medium/"
+          },
+          "value": "medium"
+        },
+        {
+          "count": 4,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/vysoka-citlivost/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/high/"
+          },
+          "value": "high"
+        },
+        {
+          "count": 2,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/detekce/citlivost/kriticka-citlivost/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sensitivity/critical/"
+          },
+          "value": "critical"
+        }
+      ]
+    },
+    {
+      "facet": "group",
+      "family": "release",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/"
+      },
+      "values": [
+        {
+          "count": 6,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/zpravy-a-upozorneni/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/messages/"
+          },
+          "value": "messages"
+        },
+        {
+          "count": 6,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/dokumenty-a-media/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/documents/"
+          },
+          "value": "documents"
+        },
+        {
+          "count": 7,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/klice-a-pristupy/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/secrets/"
+          },
+          "value": "secrets"
+        },
+        {
+          "count": 8,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/kod-repozitare-a-infrastruktura/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/code/"
+          },
+          "value": "code"
+        },
+        {
+          "count": 7,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/zverejneni/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/publication/"
+          },
+          "value": "publication"
+        },
+        {
+          "count": 5,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/skupina/kontinuita-a-provoz/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/group/continuity/"
+          },
+          "value": "continuity"
+        }
+      ]
+    },
+    {
+      "facet": "role",
+      "family": "release",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/"
+      },
+      "values": [
+        {
+          "count": 7,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/upozorneni/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/notification/"
+          },
+          "value": "notification"
+        },
+        {
+          "count": 12,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/soukrome-doruceni/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/private-delivery/"
+          },
+          "value": "private-delivery"
+        },
+        {
+          "count": 3,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/rizeny-pristup/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/controlled-access/"
+          },
+          "value": "controlled-access"
+        },
+        {
+          "count": 5,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/delegovani/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/delegation/"
+          },
+          "value": "delegation"
+        },
+        {
+          "count": 4,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/zmena-stavu/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/state-change/"
+          },
+          "value": "state-change"
+        },
+        {
+          "count": 8,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/co-dela/zverejneni/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/role/public-disclosure/"
+          },
+          "value": "public-disclosure"
+        }
+      ]
+    },
+    {
+      "facet": "status",
+      "family": "release",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/"
+      },
+      "values": [
+        {
+          "count": 24,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/navrzeno/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/proposed/"
+          },
+          "value": "proposed"
+        },
+        {
+          "count": 0,
+          "value": "documented"
+        },
+        {
+          "count": 0,
+          "value": "illustrated"
+        },
+        {
+          "count": 15,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/simulovano/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/simulated/"
+          },
+          "value": "simulated"
+        },
+        {
+          "count": 0,
+          "value": "implemented"
+        },
+        {
+          "count": 0,
+          "value": "integration-tested"
+        },
+        {
+          "count": 0,
+          "value": "verified"
+        }
+      ]
+    },
+    {
+      "facet": "sensitivity",
+      "family": "release",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/citlivost/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/sensitivity/"
+      },
+      "values": [
+        {
+          "count": 0,
+          "value": "low"
+        },
+        {
+          "count": 5,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/citlivost/stredni-citlivost/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/sensitivity/medium/"
+          },
+          "value": "medium"
+        },
+        {
+          "count": 21,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/citlivost/vysoka-citlivost/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/sensitivity/high/"
+          },
+          "value": "high"
+        },
+        {
+          "count": 13,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/citlivost/kriticka-citlivost/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/sensitivity/critical/"
+          },
+          "value": "critical"
+        }
+      ]
+    },
+    {
+      "facet": "visibility",
+      "family": "release",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/kdo-uvidi/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/visibility/"
+      },
+      "values": [
+        {
+          "count": 16,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/kdo-uvidi/jen-prijemci/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/visibility/recipients/"
+          },
+          "value": "recipients"
+        },
+        {
+          "count": 14,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/kdo-uvidi/omezeny-okruh/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/visibility/restricted/"
+          },
+          "value": "restricted"
+        },
+        {
+          "count": 9,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/kdo-uvidi/verejne/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/visibility/public/"
+          },
+          "value": "public"
+        }
+      ]
+    },
+    {
+      "facet": "reversibility",
+      "family": "release",
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/vratnost/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/reversibility/"
+      },
+      "values": [
+        {
+          "count": 0,
+          "value": "reversible"
+        },
+        {
+          "count": 9,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/vratnost/odvolatelne/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/reversibility/revocable/"
+          },
+          "value": "revocable"
+        },
+        {
+          "count": 30,
+          "url": {
+            "cs": "https://korczis.github.io/grand-finale/konektory/predani/vratnost/nevratne/",
+            "en": "https://korczis.github.io/grand-finale/en/connectors/release/reversibility/irreversible/"
+          },
+          "value": "irreversible"
+        }
+      ]
     }
   ],
   "note": "Public, synthetic metadata. Status is derived from the engine's adapter registry; no connector here performs a real external effect.",

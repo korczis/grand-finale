@@ -13,7 +13,7 @@ id = "contact-outage"
 inputs = ["E-mail zdravý celé okno", "SMS zdravá 2 dny, pak výpadek", "Git bez hlášení"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Výpadek kontaktu: neznámý stav místo eskalace"
+og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu…"
 og_image = "social/cs/use-case-contact-outage.png"
 outcome = "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá."
 path = "scenare/vypadek-kontaktu/"
@@ -350,6 +350,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Neznámý stav: pozorování neúplné (+7d)"
 
 [[extra.steps]]
@@ -365,6 +366,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Neznámý stav: pozorování neúplné"
 waiting = "Neznámý stav: pozorování neúplné (+7d)"
 
 [[extra.steps]]
@@ -380,6 +382,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
@@ -399,5 +402,6 @@ n = 4
 node = "review"
 node_kind = "pause"
 offset = "+7d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 +++

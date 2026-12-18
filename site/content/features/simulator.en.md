@@ -25,7 +25,7 @@ id = "simulator"
 kind = "feature"
 lang = "en"
 limits = "Test keys are public and valid for no service."
-og_alt = "Simulator with virtual time"
+og_alt = "Simulator with virtual time – A Grand Finale card illustrating the made-up people the page is for: A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI…"
 og_image = "social/en/feature-simulator.png"
 path = "en/features/simulator/"
 status = "implemented"
@@ -83,7 +83,7 @@ status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -102,5 +102,12 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.use_cases]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 +++
 The simulator answers only what the runtime actually published (challenges, escalations, rounds), signs with the published test keys and orders entries by receive time. The evaluator is a pure function `evaluate(plan, log, now)`.

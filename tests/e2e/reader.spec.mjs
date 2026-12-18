@@ -164,15 +164,39 @@ test('how it works: pictures follow the theme at real size, markers never overla
   expect(page.consoleErrors).toEqual([]);
 });
 
-test('an audience at risk is told plainly that this release protects no one yet', async ({ page }) => {
-  await page.goto(`${BASE}pro-koho/novinari/`);
+test('an audience at risk is told plainly that this version protects no one yet', async ({ page }) => {
+  await page.goto(`${BASE}pro-koho/rodina-a-pratele/`);
   await expect(page.locator('[data-at-risk]')).toHaveCount(0);
-  for (const url of ['en/for/whistleblowers/', 'en/for/conflict-zones/']) {
+  for (const [url, says] of [['pro-koho/novinari/', 'Zatím nikoho nechrání.'], ['en/for/journalists/', 'protects no one yet'],
+    ['en/for/whistleblowers/', 'protects no one yet'], ['en/for/conflict-zones/', 'protects no one yet']]) {
     const r = await page.goto(`${BASE}${url}`);
     expect(r.status()).toBe(200);
-    await expect(page.locator('[data-at-risk]')).toContainText('protects no one yet');
+    const note = page.locator('[data-at-risk]');
+    await expect(note).toContainText(says);
+    // Generic and honest: it sends nobody to an organisation it does not name.
+    await expect(note).not.toContainText(/organi[sz]ac/i);
   }
   await expect(page.locator('#story ~ p').first()).toContainText('Amira');
+});
+
+test('the stories end honestly: what happens to late messages, the letter, and what it is not', async ({ page }) => {
+  // Conflict zones: no message arrives in the scenario; one after the effect is only recorded late.
+  await page.goto(`${BASE}en/for/conflict-zones/`);
+  await expect(page.locator('[data-consequence=effect]')).toContainText('recorded as late');
+  await expect(page.locator('[data-consequence=confirm]')).toContainText('until the hold ends');
+  // Digital legacy: the letter is resolved from the plan, and the page says it is not a will.
+  await page.goto(`${BASE}pro-koho/digitalni-pozustalost/`);
+  await expect(page.locator('[data-consequence=effect]')).toContainText('Dopis tento plán nepředá nikomu');
+  await expect(page.locator('[data-own-limit]')).toContainText('není závěť');
+  // Journalists: the stakes of a false escalation are stated.
+  await page.goto(`${BASE}en/for/journalists/`);
+  await expect(page.locator('#story ~ p').first()).toContainText('A false escalation would mean');
+  // Whistleblowers: Petra's stand-down has its motive, and the story never calls the handover a release.
+  await page.goto(`${BASE}en/for/whistleblowers/`);
+  await expect(page.locator('#story ~ p').first()).toContainText('wants to decide about the handover herself');
+  for (const part of ['header h1', 'header p', '#helps ~ p', '#story ~ p', '#story ~ ol', '#decision-h ~ p', '#cons ~ div', '#not-yet ~ p']) {
+    for (const text of await page.locator(part).allInnerTexts()) expect(text, part).not.toMatch(/\breleas/i);
+  }
 });
 
 test('theme toggle switches html.dark and keeps it across a reload', async ({ page }) => {
@@ -231,19 +255,54 @@ test('search opens on its button and closes on Escape', async ({ page }) => {
   await expect(page.locator('#site-search')).toBeHidden();
 });
 
-test('desktop landing: full-bleed, the sidebar a drawer behind the menu button', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  for (const home of ['', 'en/']) {
-    await page.goto(`${BASE}${home}`);
-    const sidebar = page.locator('#sidebar');
-    await expect(sidebar).toHaveJSProperty('inert', true);
-    expect((await page.locator('#main-content').boundingBox()).x).toBe(0);
-    const toggle = page.locator('nav[aria-label=Main] [data-drawer-toggle=sidebar]');
-    await expect(toggle).toBeVisible();
-    await toggle.click();
-    await expect(sidebar).toHaveJSProperty('inert', false);
-    await expect(sidebar.locator('a').first()).toBeInViewport();
+// One shell on every page (owner decision 2026-12-18): the landing had a top menu, a menu button
+// and a narrow search while inner pages had a sidebar, so the logo, menu and search jumped.
+const SHELL_PAGES = ['', 'jak-to-funguje/', 'pro-koho/', 'konektory/', 'en/', 'en/how-it-works/', 'en/simulate/'];
+const shellOf = (page) => page.evaluate(() => {
+  const box = (e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(' '); };
+  const nav = document.querySelector('nav[aria-label=Main]');
+  const shown = (e) => e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0;
+  return {
+    nav: box(nav), logo: box(nav.querySelector('a[href]')),
+    search: box(nav.querySelector('[x-data=search] > button')),
+    toggle: shown(nav.querySelector('[data-drawer-toggle=sidebar]')),
+    navLinks: [...nav.querySelectorAll('a')].filter(shown).length,
+    sidebar: box(document.getElementById('sidebar')), content: Math.round(document.getElementById('main-content').getBoundingClientRect().x),
+  };
+});
+
+for (const width of [1024, 1440]) {
+  test(`one shell at ${width}px: every page has the same navbar, sidebar and content edge`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    let first;
+    for (const p of SHELL_PAGES) {
+      await page.goto(`${BASE}${p}`);
+      const s = await shellOf(page);
+      expect(s.toggle, `${p} menu button`).toBe(false);
+      expect(s.content, `${p} content edge`).toBe(256);
+      await expect(page.locator('#sidebar')).toHaveJSProperty('inert', false);
+      first ??= s;
+      expect(s, `${p} against ${SHELL_PAGES[0] || '/'}`).toEqual(first);
+    }
+  });
+}
+
+test('one shell on a phone: every page opens the same drawer from the same button', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let first;
+  for (const p of SHELL_PAGES) {
+    await page.goto(`${BASE}${p}`);
+    const s = await shellOf(page);
+    expect(s.toggle, `${p} menu button`).toBe(true);
+    expect(s.content).toBe(0);
+    first ??= s;
+    expect({ ...s, sidebar: null }, p).toEqual({ ...first, sidebar: null });
   }
+  const sidebar = page.locator('#sidebar');
+  await expect(sidebar).toHaveJSProperty('inert', true);
+  await page.locator('nav[aria-label=Main] [data-drawer-toggle=sidebar]').click();
+  await expect(sidebar).toHaveJSProperty('inert', false);
+  await expect(sidebar.locator('a').first()).toBeInViewport();
 });
 
 test('the plan editor is described as the form it is, never as a diagram builder (I0051)', async ({ page }) => {
@@ -255,4 +314,42 @@ test('the plan editor is described as the form it is, never as a diagram builder
     expect(text).toContain(form);
     expect(text).not.toMatch(/Build your plan as a diagram|Sestav si plán jako schéma|Visual plan editor|Vizuální editor/);
   }
+});
+
+test.describe('phone crumbs', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  test('the page title is not repeated above its h1 on a phone, and stays for screen readers', async ({ page }) => {
+    await page.goto(`${BASE}en/use-cases/friend-confirmation/`);
+    const current = page.locator('[data-crumb-current]');
+    await expect(current).toHaveText(await page.locator('h1').innerText());
+    await expect(current).toHaveCSS('position', 'absolute');
+    await expect(current).toHaveAttribute('aria-current', 'page');
+    const chevrons = page.locator('nav[aria-label=Breadcrumb] svg');
+    await expect(chevrons.last()).toBeHidden();
+    if (await chevrons.count() > 1) await expect(chevrons.first()).toBeVisible();
+  });
+});
+
+test('the current crumb is shown from sm up', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto(`${BASE}en/use-cases/friend-confirmation/`);
+  await expect(page.locator('[data-crumb-current]')).toBeVisible();
+  await expect(page.locator('nav[aria-label=Breadcrumb] svg').last()).toBeVisible();
+});
+
+test('persona illustrations have a dark twin that the dark theme shows', async ({ page }) => {
+  await page.goto(`${BASE}en/for/`);
+  const twin = page.locator('img[data-dark-twin]').first();
+  await expect(twin).toBeHidden();
+  await page.evaluate(() => { document.documentElement.classList.add('dark'); });
+  await expect(twin).toBeVisible();
+  await expect(twin).toHaveAttribute('src', /gen\/audience-[a-z]+-dark\.svg$/);
+  // Fetched by the page, so the test server answers for the production address in the markup.
+  const svg = await twin.evaluate(async (img) => { const r = await fetch(img.src); return { status: r.status, text: await r.text() }; });
+  expect(svg.status).toBe(200);
+  expect(svg.text).not.toContain('"#fff"');
+  await expect.poll(() => twin.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await page.goto(`${BASE}pro-koho/novinari/`);
+  await page.evaluate(() => { document.documentElement.classList.add('dark'); });
+  await expect(page.locator('main img[data-dark-twin]')).toBeVisible();
 });

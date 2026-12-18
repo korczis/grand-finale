@@ -17,7 +17,7 @@ id = "static-website"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "A web page that goes live only when your plan allows it"
+og_alt = "A web page that goes live only when your plan allows it – A Grand Finale card illustrating the made-up people the page is for: A prepared page or small site, such as a memorial, a farewell or a…"
 og_image = "social/en/connector-static-website.png"
 path = "en/connectors/release/static-website-publication/"
 reversibility = "irreversible"
@@ -56,6 +56,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/publication/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/public-disclosure/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/public/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -326,14 +350,14 @@ id = "q2"
 q = "Will the page go live if I am just out of signal?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

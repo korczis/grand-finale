@@ -17,7 +17,7 @@ id = "cloud-drive-delegation"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Giving your people access to a cloud drive folder"
+og_alt = "Giving your people access to a cloud drive folder – A Grand Finale card illustrating the made-up people the page is for: Instead of copying, named people get time-limited, read-only access to one…"
 og_image = "social/en/connector-cloud-drive-delegation.png"
 path = "en/connectors/release/cloud-drive-delegation/"
 reversibility = "revocable"
@@ -63,6 +63,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/documents/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/revocable/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/delegation/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -273,7 +297,7 @@ id = "q2"
 q = "If I revoke access, do downloaded files disappear too?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

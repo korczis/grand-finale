@@ -1,0 +1,22 @@
+id: I0139
+milestone: M014
+title: "Child walking home: the ten edge cases"
+slug: child-cases
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Arrives and confirms, arrives without confirming, arrival too inaccurate, GPS unavailable, delayed check-in, revoked permission, expiry, unauthorized recipient, conflicting guardians, late sample after expiry."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "fixtures/safety/"
+  - "crates/gf-engine/"
+depends_on: ["I0114"]
+acceptance_criteria:
+  - "Each case has a scenario with a recorded deterministic trace, and an uncertain state is never shown as arrival or danger"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

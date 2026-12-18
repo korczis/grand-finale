@@ -16,7 +16,7 @@ group_label = "Komunikační kanály"
 id = "matrix-check-in"
 kind = "connector"
 lang = "cs"
-og_alt = "Potvrzení přes Matrix v šifrované místnosti"
+og_alt = "Potvrzení přes Matrix v šifrované místnosti – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení…"
 og_image = "social/cs/connector-matrix-check-in.png"
 path = "konektory/detekce/potvrzeni-pres-matrix/"
 role = "transport"
@@ -58,6 +58,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/prenos/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
 
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."

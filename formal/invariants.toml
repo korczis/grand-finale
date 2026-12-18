@@ -11,10 +11,13 @@
 # gap: a part of the invariant that no Rust test or scenario exercises, or that the engine does
 #   not implement at all (a modelled extension). An empty rust_tests list requires a gap.
 # scenarios_note: why the scenario list is empty while Rust tests cover the invariant.
+# cs.title, cs.gap: the Czech twins of title and gap (project.bilingual-parity); every row has
+#   cs.title, and cs.gap exactly when it has gap.
 
 [[invariant]]
 id = "INV-001"
 title = "No effect without authorization (runtime invariant R1)"
+cs.title = "Žádný účinek bez povolení (běhový invariant R1)"
 theorem = "GrandFinale.inv001_no_effect_without_authorization"
 rust_tests = [
   "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
@@ -30,6 +33,7 @@ status = "simulated"
 [[invariant]]
 id = "INV-002"
 title = "A missed check-in never yields a death assertion"
+cs.title = "Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
 theorem = "GrandFinale.inv002_missed_checkin_never_asserts_death"
 rust_tests = ["no_release_without_the_full_path", "every_fixture_scenario_meets_its_expectation"]
 scenarios = ["automated-activity", "forged-attestations", "timely-confirmation"]
@@ -40,6 +44,7 @@ status = "simulated"
 [[invariant]]
 id = "INV-003"
 title = "Unknown completeness never satisfies verified completeness; unknown pauses"
+cs.title = "Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje"
 theorem = "GrandFinale.inv003_unknown_completeness_pauses"
 rust_tests = [
   "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
@@ -53,6 +58,7 @@ status = "simulated"
 [[invariant]]
 id = "INV-004"
 title = "Replay isolation by nonce, cycle and plan digest"
+cs.title = "Izolace přehrání pomocí nonce, cyklu a otisku plánu"
 theorem = "GrandFinale.inv004_replay_isolation"
 rust_tests = ["code_is_bound_to_the_statement", "every_fixture_scenario_meets_its_expectation"]
 scenarios = ["forged-and-replayed", "cancel-after-effect"]
@@ -63,6 +69,7 @@ status = "simulated"
 [[invariant]]
 id = "INV-005"
 title = "Identity binding of responses, attestations and acknowledgments"
+cs.title = "Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
 theorem = "GrandFinale.inv005_identity_binding"
 rust_tests = [
   "sign_and_verify_with_test_keys",
@@ -76,10 +83,12 @@ status = "simulated"
 [[invariant]]
 id = "INV-006"
 title = "An invalid or revoked proof is never accepted"
+cs.title = "Neplatný nebo odvolaný důkaz se nikdy nepřijme"
 theorem = "GrandFinale.inv006_invalid_or_revoked_proof_rejected"
 rust_tests = ["sign_and_verify_with_test_keys", "code_is_bound_to_the_statement"]
 scenarios = ["forged-attestations", "forged-and-replayed"]
 gap = "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested."
+cs.gap = "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu v Rustu, testu i scénáře. Neplatné důkazy se odmítají a jsou otestované."
 # documented: invalid proofs are simulated, but the invariant names revocation, which exists
 # only as a written model; check.py caps a row with a gap at documented.
 status = "documented"
@@ -87,6 +96,7 @@ status = "documented"
 [[invariant]]
 id = "INV-007"
 title = "Friend attestation is not node agreement"
+cs.title = "Potvrzení přátel není shoda uzlů"
 theorem = "GrandFinale.inv007_attestation_is_not_agreement"
 rust_tests = [
   "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
@@ -99,6 +109,7 @@ status = "simulated"
 [[invariant]]
 id = "INV-008"
 title = "An active cycle keeps its pinned plan version"
+cs.title = "Aktivní cyklus si drží připnutou verzi plánu"
 theorem = "GrandFinale.inv008_cycle_keeps_pinned_plan"
 rust_tests = [
   "unauthorized_or_stale_revisions_pause",
@@ -111,33 +122,45 @@ scenarios_note = "Every scenario runs one authorized plan; revisions are exercis
 # the invariant names isolation across an authorized revision, which nothing proves or runs.
 status = "documented"
 gap = "Weaker than the spec: the theorem proves only that an unauthorized revision yields no intents and that intent ids derive from the evaluated plan's digest. An authorized revision re-evaluates the whole log under the new plan (evaluate_with), and effect ids hash the digest, so the ledger's dedupe does not span revisions; no proof, Rust test or scenario shows that an authorized revision cannot re-effect a past cycle (claims audit of 100e21b, finding 5)."
+cs.gap = "Slabší než specifikace: věta dokazuje jen to, že nepovolená revize nevytvoří žádné záměry a že identifikátory záměrů vycházejí z otisku vyhodnoceného plánu. Povolená revize znovu vyhodnotí celý záznam pod novým plánem (evaluate_with) a identifikátory účinků obsahují otisk, takže odstranění duplicit v evidenci revize nepřekračuje; žádný důkaz, test v Rustu ani scénář neukazuje, že povolená revize nemůže znovu vyvolat účinek minulého cyklu (audit tvrzení 100e21b, zjištění 5)."
 
 [[invariant]]
 id = "INV-009"
 title = "Recipient authorization"
+cs.title = "Povolení příjemce"
 theorem = "GrandFinale.inv009_recipient_authorization"
 rust_tests = []
 scenarios = []
 gap = "validate.rs refuses an undeclared recipient (unknown_recipient), but no Rust test or scenario feeds one; the scenarios only release to declared recipients."
+cs.gap = "validate.rs odmítne neohlášeného příjemce (unknown_recipient), ale žádný test v Rustu ani scénář ho nepodá; scénáře uvolňují jen ohlášeným příjemcům."
 # documented: the check is written and proved over the model; nothing runs its refusal.
 status = "documented"
 
 [[invariant]]
 id = "INV-010"
 title = "Private-delivery authorization never implies public"
+cs.title = "Povolení soukromého doručení nikdy neznamená veřejné"
 theorem = "GrandFinale.inv010_private_never_implies_public"
 rust_tests = []
 scenarios = []
 gap = "Modelled extension: the engine has no delivery audience; Audience, Grant and permits exist only in Extensions.lean."
+cs.gap = "Modelované rozšíření: engine nemá okruh doručení; Audience, Grant a permits existují jen v Extensions.lean."
 # documented: a written and proved model of a mechanism the engine does not have.
 status = "documented"
 
 [[invariant]]
 id = "INV-011"
 title = "Cancel before the end of the hold wins (inclusive tie)"
+cs.title = "Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 theorem = "GrandFinale.inv011_cancel_before_hold_end_wins"
-rust_tests = ["cancellation_versus_decision_ordering", "every_fixture_scenario_meets_its_expectation"]
-scenarios = ["cancel-during-hold", "cancel-after-effect", "late-confirmation"]
+rust_tests = [
+  "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release",
+  "cancellation_versus_decision_ordering",
+  "every_fixture_scenario_meets_its_expectation",
+]
+scenarios = ["cancel-during-hold",
+  "cancel-after-effect",
+  "late-confirmation"]
 # simulated: the ordering test and three scenarios exercise find_cancel's inclusive end on a
 # simulated release; the Lean witness checks the tie at exactly the end of the hold.
 status = "simulated"
@@ -145,6 +168,7 @@ status = "simulated"
 [[invariant]]
 id = "INV-012"
 title = "Insufficient evidence never authorizes an irreversible effect"
+cs.title = "Nedostatečné důkazy nikdy nepovolí nevratný účinek"
 theorem = "GrandFinale.inv012_insufficient_evidence_never_authorizes"
 rust_tests = [
   "no_release_without_the_full_path",
@@ -158,6 +182,7 @@ status = "simulated"
 [[invariant]]
 id = "INV-013"
 title = "Idempotent effect intent"
+cs.title = "Idempotentní záměr účinku"
 theorem = "GrandFinale.inv013_idempotent_effect_intent"
 rust_tests = [
   "restart_replays_the_log_and_runs_each_effect_once",
@@ -171,6 +196,7 @@ status = "simulated"
 [[invariant]]
 id = "INV-014"
 title = "Well-formed state is preserved"
+cs.title = "Správně utvořený stav se zachová"
 theorem = "GrandFinale.inv014_wellformed_state_preserved"
 rust_tests = [
   "non_monotonic_and_misnumbered_entries_are_refused",
@@ -184,9 +210,11 @@ status = "simulated"
 [[invariant]]
 id = "INV-015"
 title = "A secret is never released through a public connector without declassification"
+cs.title = "Tajemství se nikdy neuvolní přes veřejný konektor bez odtajnění"
 theorem = "GrandFinale.inv015_secret_needs_declassification"
 rust_tests = []
 scenarios = []
 gap = "Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Its engine half, validate.rs refusing a real document (real_document, unknown_document), has no Rust test or scenario either."
+cs.gap = "Modelované rozšíření: engine nemá utajení, okruh konektoru ani odtajnění (Extensions.lean). Ani jeho část v enginu, odmítnutí skutečného dokumentu ve validate.rs (real_document, unknown_document), nemá test v Rustu ani scénář."
 # documented: written and proved over the model only.
 status = "documented"

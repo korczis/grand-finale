@@ -14,7 +14,7 @@ graph_src = "gen/graph/journalist.cs.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "cs"
-og_alt = "Pravidelné kontroly a eskalace na vlastním počítači"
+og_alt = "Pravidelné kontroly a eskalace na vlastním počítači – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak dnes spustit plán lokálně: CLI, adresář se stavem, restart s přehráním…"
 og_image = "social/cs/architecture-self-hosted-workflows.png"
 path = "architektura/samohostovane-kontroly/"
 question = "Jak to provozovat u sebe?"
@@ -95,18 +95,18 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [[extra.arch_rules]]
-description = "Shoda je splněná, když aspoň k různých přátel s různými klíči potvrdí, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.arch_rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.crumbs]]
 label = "Domů"

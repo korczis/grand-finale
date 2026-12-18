@@ -62,6 +62,21 @@ test('a healthy site is sufficient everywhere and refuses nothing', () => {
   assert.equal(a.pages.cs.depth, 1);
 });
 
+test('pages without an id are counted each, and their two languages are one entity', () => {
+  const bare = (spec) => { if (spec.id) { delete spec.extra.id; spec.extra.kind = 'facet'; spec.extra.alt = pathOf(spec.id, spec.lang === 'cs' ? 'en' : 'cs'); } };
+  const { rows } = inventory(site(bare));
+  assert.deepEqual(rows.map((r) => r.entity).sort(), ['facet:things/a/', 'facet:things/b/', 'facet:things/c/', 'home']);
+  assert.ok(rows.every((r) => Object.keys(r.pages).length === 2));
+  const lost = inventory(site((spec) => { bare(spec); delete spec.extra.alt; })).rows;
+  assert.equal(lost.reduce((n, r) => n + Object.keys(r.pages).length, 0), 8);
+  assert.ok(lost.some((r) => r.findings.some((f) => f.detail === 'no page in this language')));
+});
+
+test('two pages of one language for one entity are refused, not overwritten', () => {
+  const result = inventory(site(on('b', 'cs', (spec) => { spec.extra.id = 'a'; })));
+  assert.ok(refusals(result).includes('rule:a (cs): things/a/ and things/b/ are both its page'), refusals(result).join('\n'));
+});
+
 test('text, entities and attributes are read as a reader sees them', () => {
   assert.equal(decode('a &amp; b &lt;&#39;'), "a & b <'");
   assert.equal(textOf('<p>one</p><script>no</script> two&nbsp;three'), 'one two three');

@@ -17,7 +17,7 @@ id = "blog-post"
 idempotent = false
 kind = "connector"
 lang = "en"
-og_alt = "A prepared blog or CMS post, published by your plan"
+og_alt = "A prepared blog or CMS post, published by your plan – A Grand Finale card illustrating the made-up people the page is for: The plan publishes a post you prepared and approved in advance on your blog…"
 og_image = "social/en/connector-blog-post.png"
 path = "en/connectors/release/blog-post-publication/"
 reversibility = "irreversible"
@@ -56,6 +56,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/publication/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/public-disclosure/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/public/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -266,14 +290,14 @@ id = "q2"
 q = "What if the plan runs twice?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

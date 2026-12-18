@@ -8,19 +8,21 @@ weight = 3
 [extra]
 alt = "pro-koho/novinari/"
 alt_lang = "cs"
-at_risk = false
-decision = "The number of channels verified healthy for the whole window decides (here at least two of three)."
-helps = "Silence counts only when the channels are verifiably healthy and complete for the whole window. Otherwise the state is unknown and no irreversible step starts."
+at_risk = true
+decision = "What decides is how many channels were verified healthy for the whole seven-day window: the plan wants at least two of three, and here there is only one."
+helps = "Silence alone proves nothing. Silence counts only when the channels are verifiably healthy and complete for the whole window. Otherwise the state is unknown and no irreversible step starts."
 id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
 kind = "audience"
 lang = "en"
-og_alt = "A journalist off the grid: an outage is not silence"
+limit = "Grand Finale protects neither you nor your sources: it does not encrypt your communication, hide your location or warn anyone in real time."
+og_alt = "A journalist off the grid: an outage is not silence – A Grand Finale card illustrating the made-up people the page is for: What happens when check-in status is unknown: how the system tells silence…"
 og_image = "social/en/audience-journalists.png"
 path = "en/for/journalists/"
-situation = "Tomáš is on assignment. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A trusted person needs to know whether Tomáš is silent or simply cannot be verified."
-steps = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses instead of escalating."]
+portrait = "img/persona-journalists.webp"
+situation = "Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."
+steps = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses, the friends are not asked and nothing is handed over."]
 title_tag = "A journalist off the grid: an outage is not silence"
 
 [[extra.academy_links]]
@@ -36,7 +38,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -465,7 +467,7 @@ text = "An unknown observation leads to a pause and human review, never to an ef
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "Only verified silence, the friends' quorum, the plan's servers agreeing and the hold could lead to an effect."
+text = "Only verified silence, the friends' quorum, the plan's nodes agreeing and the hold could lead to an effect."
 
 [[extra.crumbs]]
 label = "Home"
@@ -508,7 +510,7 @@ description = "Shares: Evidence verification"
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.related_audiences]]
 description = "Shares: Unknown is not silence"
@@ -530,6 +532,158 @@ id = "activity-is-not-confirmation"
 path = "en/rules/activity-is-not-confirmation/"
 status = "implemented"
 title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.templates]]
+id = "journalist"
+persona = "Tomáš (a made-up character) is on assignment and does not always have signal. His material may be decided on evidence only: a missed challenge means nothing by itself, and an unknown state pauses the plan."
+status = "simulated"
+status_label = "simulated"
+title = "A journalist on assignment"
+
+[extra.templates.plan]
+id = "journalist"
+path = "fixtures/plans/journalist.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/journalist.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge reaches Tomáš by email, SMS and in a Git repository (simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has seven days for a deliberate reply with a code or a signature. Silence counts only when at least two channels verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "His rule decides: escalate, check again next cycle, or hand it to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril receive a request to confirm, valid for three days."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "The quorum: two of three must sign that they could not reach Tomáš. One confirmed contact closes the cycle."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "Only after the plan's servers agree and a 24-hour hold do the editor and the lawyer receive the synthetic dossier (simulated). A signed stand-down during the hold always wins."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Tomáš or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Tomáš replied, or a friend verifiably reached him: the cycle closes and nothing is sent."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The cycle closes as missed and the plan tries again next cycle."
+
+[[extra.templates]]
+id = "journalist-cautious"
+persona = "Tomáš (a made-up character) wants the same plan, only more cautious: escalate only after a second missed cycle, ask all three friends to confirm, and hand any unclear activity to a person to review."
+status = "simulated"
+status_label = "simulated"
+title = "A more cautious rule for a journalist"
+
+[extra.templates.plan]
+id = "journalist-cautious"
+path = "fixtures/plans/journalist-cautious.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/journalist-cautious.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge reaches Tomáš by email, SMS and in a Git repository (simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has seven days for a deliberate reply with a code or a signature. Silence counts only when at least two channels verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "The cautious rule: after a first missed cycle it only checks again, and it hands any activity to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril receive a request to confirm and have five days to answer."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "The quorum: all three must confirm. A rule may only raise the threshold, never lower it."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "Only after the plan's servers agree and a 24-hour hold do the editor and the lawyer receive the synthetic dossier (simulated). A signed stand-down during the hold always wins."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Tomáš or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Tomáš replied, or a friend verifiably reached him: the cycle closes and nothing is sent."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The cycle closes as missed; only a further missed cycle can lead to escalation."
 
 [extra.use_case]
 description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."

@@ -14,7 +14,7 @@ graph_src = "gen/graph/journalist.cs.json"
 id = "rust-rhai-wasm"
 kind = "architecture"
 lang = "cs"
-og_alt = "Rust, Rhai a WASM: kde co běží a proč"
+og_alt = "Rust, Rhai a WASM: kde co běží a proč – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Rust hostitel drží invarianty, kryptografii a přechody; Rhai navrhuje měnitelná…"
 og_image = "social/cs/architecture-rust-rhai-wasm.png"
 path = "architektura/rust-rhai-wasm/"
 question = "Proč stejný plán dává v CLI i v prohlížeči stejné rozhodnutí?"
@@ -144,18 +144,18 @@ status = "implemented"
 title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.arch_rules]]
-description = "Shoda je splněná, když aspoň k různých přátel s různými klíči potvrdí, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.arch_rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.arch_rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

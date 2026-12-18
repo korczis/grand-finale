@@ -13,7 +13,7 @@ engine_rules = ["plan.unauthorized"]
 id = "authorized-revision"
 kind = "rule"
 lang = "cs"
-og_alt = "Běží jen autorizovaná revize plánu"
+og_alt = "Běží jen autorizovaná revize plánu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru)…"
 og_image = "social/cs/rule-authorized-revision.png"
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
@@ -37,6 +37,13 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.audiences]]
+description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
 
 [[extra.crumbs]]
 label = "Domů"

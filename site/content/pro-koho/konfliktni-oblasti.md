@@ -9,18 +9,21 @@ weight = 5
 alt = "en/for/conflict-zones/"
 alt_lang = "en"
 at_risk = true
-decision = "Rozhoduje, zda se Amiřiny servery shodnou na stejném plánu, cyklu, účinku, kole, stavu důkazů a termínu."
+decision = "Rozhoduje, zda se aspoň dva ze tří Amiřiných serverů shodnou na stejném plánu, cyklu, účinku, kole, stavu důkazů a termínu."
 helps = "Když servery vidí každý něco jiného, nic se nezamete pod koberec: kolo selže, plán čeká a po obnově rozhodne nové kolo nad stejným, ověřitelným stavem."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
 kind = "audience"
 lang = "cs"
-og_alt = "Když vypadne infrastruktura a pak se obnoví"
+limit = "Grand Finale tě v terénu nechrání: nevolá pomoc, nikoho nevaruje v reálném čase a o tvé bezpečnosti nic neví."
+og_alt = "Když vypadne infrastruktura a pak se obnoví – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v…"
 og_image = "social/cs/audience-conflict-zones.png"
 path = "pro-koho/konfliktni-oblasti/"
-situation = "Amira jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
-steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo selže, protože servery vidí každý něco jiného.", "Síť se obnoví; druhé kolo vidí u všech serverů stejný stav.", "Teprve shoda a ochranná lhůta umožní simulovaný účinek."]
+portrait = "img/persona-conflict-zones.webp"
+situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
+steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo do svého termínu selže, protože servery vidí každý něco jiného.", "Síť se obnoví; ve druhém kole vidí dva ze tří serverů stejný stav a shodnou se.", "Uplyne 24hodinová ochranná lhůta bez odvolání a proběhne simulovaný účinek."]
+templates = []
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
 
 [[extra.academy_links]]
@@ -262,7 +265,7 @@ visibility_label = "jen příjemci"
 [[extra.consequences]]
 key = "confirm"
 label = "Po platném potvrzení"
-text = "Potvrzení nebo odvolání během kol akci zastaví."
+text = "Platná odpověď od Amiry nebo její odvolání kdykoli do konce ochranné lhůty akci zastaví, i když dorazí pozdě."
 
 [[extra.consequences]]
 key = "unknown"
@@ -272,7 +275,7 @@ text = "Když se servery neshodnou ani v posledním kole, plán se pozastaví."
 [[extra.consequences]]
 key = "effect"
 label = "Když jsou splněné podmínky účinku"
-text = "Účinek nastane až po shodě v některém kole a uplynutí ochranné lhůty."
+text = "Účinek nastane až po shodě a ochranné lhůtě. V tomto scénáři od Amiry žádná zpráva nepřijde. Zpráva, která by dorazila až po účinku, se jen zaznamená jako pozdní: účinek platí a historie se nepřepisuje."
 
 [[extra.crumbs]]
 label = "Domů"
@@ -311,11 +314,18 @@ text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
 
 [[extra.related_audiences]]
-description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda uzlů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"
+description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda serverů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.related_audiences]]
+description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Nezávislé servery, které si provozuješ sám"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
 description = "Sdílí: Pozdní odpověď cyklus zastaví"
@@ -324,19 +334,12 @@ image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
-[[extra.related_audiences]]
-description = "Sdílí: Neznámý stav není mlčení"
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
-
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

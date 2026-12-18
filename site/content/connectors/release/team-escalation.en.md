@@ -17,7 +17,7 @@ id = "team-escalation"
 idempotent = false
 kind = "connector"
 lang = "en"
-og_alt = "Alerting your team when a member stops checking in"
+og_alt = "Alerting your team when a member stops checking in – A Grand Finale card illustrating the made-up people the page is for: When you fall silent, your team gets a short alert you wrote in advance and a…"
 og_image = "social/en/connector-team-escalation.png"
 path = "en/connectors/release/team-escalation/"
 reversibility = "irreversible"
@@ -62,6 +62,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/continuity/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/notification/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/medium/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/simulated/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -272,7 +296,7 @@ id = "q2"
 q = "Does the message go after the first missed check-in?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

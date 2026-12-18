@@ -13,11 +13,14 @@
     "readme:check": "node scripts/readme-index.mjs --check",
     "site": "node scripts/site-build.mjs",
     "site:serve": "node scripts/site-build.mjs --serve",
-    "test:e2e": "playwright test -c tests/e2e/playwright.config.mjs"
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.mjs",
+    "front-matter": "node scripts/front-matter.mjs",
+    "test:front-matter": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-include=scripts/front-matter.mjs scripts/front-matter.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
     "@tailwindcss/cli": "4.3.5",
+    "ajv": "8.20.0",
     "alpinejs": "3.17.6",
     "cytoscape": "3.35.1",
     "echarts": "6.1.0",

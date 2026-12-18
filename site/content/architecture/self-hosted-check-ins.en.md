@@ -14,7 +14,7 @@ graph_src = "gen/graph/journalist.en.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "en"
-og_alt = "Self-hosted check-in and escalation workflows"
+og_alt = "Self-hosted check-in and escalation workflows – A Grand Finale card illustrating the made-up people the page is for: How to run a plan locally today: the CLI, a state directory, a restart that…"
 og_image = "social/en/architecture-self-hosted-workflows.png"
 path = "en/architecture/self-hosted-check-ins/"
 question = "How do I run it myself?"
@@ -95,11 +95,11 @@ status = "implemented"
 title = "Unknown is not silence"
 
 [[extra.arch_rules]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.arch_rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

@@ -29,7 +29,7 @@ id = "self-hosting"
 kind = "feature"
 lang = "en"
 limits = "No network traffic between nodes."
-og_alt = "Self-hosted independent nodes"
+og_alt = "Self-hosted independent nodes – A Grand Finale card illustrating the made-up people the page is for: The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated…"
 og_image = "social/en/feature-self-hosting.png"
 path = "en/features/self-hosting/"
 status = "proposed"
@@ -49,6 +49,13 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.audiences]]
+description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
 
 [[extra.crumbs]]
 label = "Home"

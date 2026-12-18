@@ -12,7 +12,7 @@ engine_rules = ["rhai."]
 id = "policy-proposes-host-enforces"
 kind = "rule"
 lang = "en"
-og_alt = "The policy proposes, the host enforces"
+og_alt = "The policy proposes, the host enforces – A Grand Finale card illustrating the made-up people the page is for: A Rhai policy picks a route and the friends' window and may raise a threshold. No clock…"
 og_image = "social/en/rule-policy-proposes-host-enforces.png"
 path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
@@ -31,7 +31,7 @@ path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -70,7 +70,7 @@ n = 5
 offset = "+7d"
 
 [[extra.applied]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -222,6 +222,28 @@ offset = "+21d"
 label = "The policy proposes, the host checked bounds"
 n = 15
 offset = "+26d"
+
+[[extra.applied]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.applied.steps]]
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+
+[[extra.applied.steps]]
+label = "The policy proposes, the host checked bounds"
+n = 5
+offset = "+7d"
+
+[[extra.applied.steps]]
+label = "The policy proposes, the host checked bounds"
+n = 10
+offset = "+10d"
 
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."

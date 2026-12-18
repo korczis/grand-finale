@@ -12,7 +12,7 @@ engine_rules = ["invariant.r1", "effect.simulated_release"]
 id = "safe-path-to-action"
 kind = "rule"
 lang = "cs"
-og_alt = "Bezpečná cesta k účinku"
+og_alt = "Bezpečná cesta k účinku – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří…"
 og_image = "social/cs/rule-safe-path-to-action.png"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 questions = []
@@ -60,6 +60,18 @@ title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 20
 offset = "+12d1h"
+
+[[extra.applied]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.applied.steps]]
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+13d1h"
 
 [[extra.audiences]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
@@ -148,4 +160,11 @@ id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.use_cases]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
 +++

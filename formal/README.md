@@ -1,6 +1,6 @@
 ---
 title: "formal"
-description: "A Lean 4 model of the engine with machine-checked proofs of the safety invariants INV-001 to INV-015, mapped to the Rust tests and scenarios that exercise them."
+description: "A Lean 4 model of the engine: 15 of the 15 safety invariants INV-001 to INV-015 carry a theorem the CI builds; 10 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement."
 ---
 
 # formal
@@ -29,6 +29,20 @@ hypotheses of the theorems that need them, never axioms.
 - [`check.py`](check.py): refuses `sorry`, `admit`, `native_decide` and `axiom` in the sources,
   runs the axiom audit, and validates `invariants.toml` against the Lean sources, `crates/` and
   `fixtures/scenarios/`. [`check_test.py`](check_test.py) proves it refuses each defect.
+- [`threats.toml`](threats.toml): the threat model as data. Each threat has a category (one of
+  ten: forgery, replay, lost connectivity, compromised key, partition, incomplete observation,
+  early disclosure, plaintext exposure, malicious coordinator, metadata leakage), the failure it
+  causes, the engine's answer, the rule ids it writes, the invariants, Rust tests and scenarios
+  it rests on, an honest status and a gap, each text with its Czech twin (`cs.*`), as every
+  invariant has `cs.title` and, with a gap, `cs.gap`; both checks refuse a missing twin.
+- [`threats.py`](threats.py): refuses a row the code does not back (a test that is no `fn`, a
+  rule id that occurs nowhere, a missing scenario or invariant). It also refuses a status above
+  `simulated`, an operational status with nothing that runs it, a low status without a gap, and
+  a `proposed` control that names tests or rules. It derives
+  [`threats.json`](threats.json), the threat, failure, mitigation, invariant, test and status
+  graph the architecture page draws, joined with `invariants.toml`. `--check` fails on drift.
+  [`threats_test.py`](threats_test.py) proves each refusal. CI runs both in `ci.yml`, on every
+  change, because the table names code outside `formal/`.
 - [`GrandFinale/`](GrandFinale/README.md): the Lake project (core Lean only, no Mathlib).
 
 ## Commands
@@ -40,6 +54,8 @@ lake env lean Audit.lean        # #print axioms for every invariant, then every 
 cd ..
 python3 check.py                # sources, axiom audit and the invariant table
 python3 check_test.py           # the check refuses what it exists for
+python3 threats.py              # validate the threat table, write threats.json (--check: drift)
+python3 threats_test.py         # the threat check refuses what it exists for
 ```
 
 The toolchain is pinned in [`GrandFinale/lean-toolchain`](GrandFinale/lean-toolchain);
@@ -59,5 +75,9 @@ change under `formal/`.
 | [check.py](check.py) | — |
 | [check_test.py](check_test.py) | — |
 | [invariants.toml](invariants.toml) | Grand Finale invariants INV-001 .. |
+| [threats.json](threats.json) | — |
+| [threats.py](threats.py) | — |
+| [threats.toml](threats.toml) | Grand Finale threats: each threat, the attack or failure it causes when nothing answers it, the engine's answer, the rule ids that answer leaves in the trace, the invariants it rests on and the Rust tests and scenario fixtures that exercise it. |
+| [threats_test.py](threats_test.py) | — |
 
 <!-- readme-index:end -->

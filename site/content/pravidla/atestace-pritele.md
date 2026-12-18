@@ -12,7 +12,7 @@ engine_rules = ["attestation.contact_confirmed", "attestation.no_contact", "atte
 id = "friend-attestation"
 kind = "rule"
 lang = "cs"
-og_alt = "Přítel potvrzuje pod vlastní identitou"
+og_alt = "Přítel potvrzuje pod vlastní identitou – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům…"
 og_image = "social/cs/rule-friend-attestation.png"
 path = "pravidla/atestace-pritele/"
 status = "implemented"
@@ -138,6 +138,23 @@ offset = "+22d"
 label = "Přítel potvrzuje: nezastihl/a"
 n = 13
 offset = "+22d6h"
+
+[[extra.applied]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 8
+offset = "+8d6h"
 
 [[extra.audiences]]
 description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."

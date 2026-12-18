@@ -16,7 +16,7 @@ group_label = "Kryptografické potvrzení"
 id = "git-signed-commit"
 kind = "connector"
 lang = "cs"
-og_alt = "Potvrzení podepsaným Git commitem"
+og_alt = "Potvrzení podepsaným Git commitem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu…"
 og_image = "social/cs/connector-git-signed-commit.png"
 path = "konektory/detekce/podepsany-git-commit/"
 role = "authenticator"
@@ -54,6 +54,13 @@ image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář bez signálu: výpadek není mlčení"
 
+[[extra.audiences]]
+description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -69,6 +76,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/overeni-identity/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/stredni-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
 
 [[extra.other_family]]
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
@@ -165,8 +188,8 @@ role = "authenticator"
 role_label = "ověření identity"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 

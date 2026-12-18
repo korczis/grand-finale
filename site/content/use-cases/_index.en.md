@@ -9,7 +9,7 @@ alt = "scenare/"
 alt_lang = "cs"
 kind = "list-use_cases"
 lang = "en"
-og_alt = "Use cases"
+og_alt = "Use cases – A Grand Finale card illustrating the made-up people the page is for: Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the…"
 og_image = "social/en/page-use_cases.png"
 path = "en/use-cases/"
 title_tag = "Use cases · Grand Finale"
@@ -19,7 +19,7 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 path = "en/use-cases/digital-archive-handover/"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
@@ -40,7 +40,7 @@ state_label = "Paused: waiting for a person and a new authorized revision"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.items]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 path = "en/use-cases/confidential-bundle-release/"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
@@ -94,4 +94,11 @@ path = "en/use-cases/regular-check-in/"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.items]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+path = "en/use-cases/project-handover-to-successor/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Handing a project to a named successor"
 +++

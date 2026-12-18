@@ -19,7 +19,7 @@ kind = "home"
 lang = "cs"
 lead = "Připrav předem, co má dostat rodina, přátelé nebo kolegové, když tě nemohou zastihnout. Ty vybíráš komu, kdy a za jakých podmínek. Všechno si nejprve bezpečně vyzkoušej v simulaci."
 not_death = "Zmeškaná odpověď je stav scénáře, ne závěr o tvém životě."
-og_alt = "Náhled stránky Grand Finale"
+og_alt = "Když se neozveš, co se má stát? – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Grand Finale: předem autorizované kroky pro případ, že přestaneš být dosažitelný. Výzvy…"
 og_image = "social/cs/page-home.png"
 path = ""
 promises_title = "Co platí v každém plánu"
@@ -56,7 +56,8 @@ id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak dvě oddělené cesty: dopis k jednomu příjemci, zapečetěný archiv k druhému."
 path = "pro-koho/digitalni-pozustalost/"
-situation = "Jana třídí rodinné fotografie a připravuje osobní dopis pro dceru. Chce, aby se archiv dostal k bratrovi a dopis jen k dceři – ale nikdy omylem nebo bez splnění jejích podmínek."
+portrait = "img/persona-digital-legacy.webp"
+situation = "Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
@@ -65,7 +66,8 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Ilustrace: telefon s otazníkem a přítelkyně, která podepsaným potvrzením odpovídá, že tě zastihla."
 path = "pro-koho/rodina-a-pratele/"
-situation = "Ana dostane žádost: potvrď do tří dnů, jestli jsi Janu zastihla. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
+portrait = "img/persona-family-friends.webp"
+situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
@@ -74,7 +76,8 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Ilustrace: přeškrtnutý signál, otazník neznámého stavu a symbol pauzy místo eskalace."
 path = "pro-koho/novinari/"
-situation = "Tomáš je na reportáži. Uprostřed týdne přestane fungovat SMS brána a monitor Git kanálu nic nehlásí. Důvěryhodná osoba potřebuje vědět, jestli Tomáš mlčí, nebo jestli se jen nedá ověřit."
+portrait = "img/persona-journalists.webp"
+situation = "Tomáš, vymyšlená postava, je na reportáži v místě se slabým signálem. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešná eskalace by pro něj znamenala, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, zatímco on jen nemá signál."
 title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
@@ -83,7 +86,8 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Ilustrace: zapečetěná obálka se zámkem, ochranná lhůta a jediný určený příjemce."
 path = "pro-koho/whistlebloweri/"
-situation = "Petra připravila balík pro jednoho konkrétního novináře. Chce, aby ho nikdo nepředal dřív, než všechny podmínky platí, a aby ho mohla kdykoli během ochranné lhůty zastavit."
+portrait = "img/persona-whistleblowers.webp"
+situation = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka, které si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
@@ -92,7 +96,8 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
 path = "pro-koho/konfliktni-oblasti/"
-situation = "Amira jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
+portrait = "img/persona-conflict-zones.webp"
+situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
@@ -101,8 +106,19 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
 path = "pro-koho/integratori/"
-situation = "Vít spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
+portrait = "img/persona-self-hosters.webp"
+situation = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.audiences]]
+description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak větev repozitáře, která po předem dohodnuté cestě přejde k jedinému jmenovanému nástupci."
+path = "pro-koho/spravci-a-zakladatele/"
+portrait = "gen/persona-successor.svg"
+situation = "Marek sám spravuje knihovnu, na které stojí desítky dalších projektů. Jen on má práva k forge, registru balíčků i nasazení. Když se odmlčí, vydání se zastaví – a kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
+title = "Projekt, který nezůstane bez správce"
 
 [[extra.connector_families]]
 count = 21
@@ -195,6 +211,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.timeline]]
@@ -210,6 +227,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.timeline.rule]
@@ -229,6 +247,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.timeline]]
@@ -244,11 +263,12 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.timeline]]
 at = "2027-01-14T10:00:00Z"
@@ -263,11 +283,12 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.timeline]]
 at = "2027-01-15T10:00:00Z"
@@ -282,6 +303,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.timeline.rule]

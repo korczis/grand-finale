@@ -13,7 +13,7 @@ id = "recovery-after-outage"
 inputs = ["Server C mimo provoz v kole 0", "Server B se zastaralým pohledem v kole 0"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo…"
 og_image = "social/cs/use-case-recovery-after-outage.png"
 outcome = "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem."
 path = "scenare/obnova-po-ztrate-spojeni/"
@@ -228,11 +228,11 @@ status = "implemented"
 title = "Simulátor s virtuálním časem"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
@@ -308,6 +308,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -323,6 +324,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -338,6 +340,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -357,6 +360,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -376,6 +380,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -395,6 +400,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.steps]]
@@ -410,6 +416,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
 [extra.steps.rule]
@@ -429,6 +436,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
@@ -448,6 +456,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
@@ -463,6 +472,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Shoda přátel splněna"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
@@ -482,11 +492,12 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -501,6 +512,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
@@ -516,6 +528,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Server plánu vidí jiný stav"
 waiting = "Kolo bez shody (+11d)"
 
 [[extra.steps]]
@@ -531,11 +544,12 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Kolo bez shody"
 waiting = "Kolo bez shody (+11d)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.steps]]
 at = "2027-01-15T09:00:00Z"
@@ -550,11 +564,12 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.steps]]
 at = "2027-01-15T09:00:00Z"
@@ -569,6 +584,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
 [[extra.steps]]
@@ -584,6 +600,7 @@ n = 17
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
 [[extra.steps]]
@@ -599,6 +616,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
 [[extra.steps]]
@@ -614,11 +632,12 @@ n = 19
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.steps]]
 at = "2027-01-16T10:00:00Z"
@@ -633,6 +652,7 @@ n = 20
 node = "release"
 node_kind = "action"
 offset = "+12d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.steps.rule]

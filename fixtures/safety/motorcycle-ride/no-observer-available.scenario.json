@@ -1,0 +1,24 @@
+{
+  "schema": "grand-finale.safety-scenario/v1",
+  "id": "no-observer-available",
+  "title": "No observer available",
+  "summary": "The phone never reports. Nothing is known, so nothing is claimed: the state is unknown, and at 10:25 the contacts read that contact could not be established, with no position.",
+  "session": "motorcycle-ride-2027-06-12",
+  "steps": [],
+  "now": "10:30",
+  "expect": {
+    "phase": "escalating",
+    "alerts": {
+      "contact_lost": 2
+    },
+    "located": false,
+    "rules": [
+      "contact.unknown",
+      "contact.lost"
+    ],
+    "absent_rules": [
+      "heartbeat.accepted",
+      "geo.fix"
+    ]
+  }
+}

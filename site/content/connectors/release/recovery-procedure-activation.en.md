@@ -17,7 +17,7 @@ id = "recovery-procedure"
 idempotent = false
 kind = "connector"
 lang = "en"
-og_alt = "Starting a recovery procedure when the administrator is gone"
+og_alt = "Starting a recovery procedure when the administrator is gone – A Grand Finale card illustrating the made-up people the page is for: The plan starts a recovery procedure you prepared: it revokes your…"
 og_image = "social/en/connector-recovery-procedure.png"
 path = "en/connectors/release/recovery-procedure-activation/"
 reversibility = "irreversible"
@@ -63,6 +63,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/continuity/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/state-change/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."

@@ -1,0 +1,31 @@
+id: M015
+title: "The next clean push: safety fixes, everything derived, the parts connected, Pages verified live"
+slug: m015
+order: 130
+priority: p0
+problem: "Review found six safety gaps (F1-F6: a derived nonce and a code proof anyone holding the plan can compute, unreachable thresholds, duplicate references, panics on input, a wasm free that Rust does not guarantee); several tables a reader sees are typed by hand; and no single truth ties the native engine, the browser, the Lean model and the pages together."
+outcome: "The owner's plan of 2026-12-18 (knowledge next-clean-push-2026-12-18) is delivered step by step: F1-F6 fixed behind failing-first tests, scenarios and Lean rows; every table, catalog and status a reader sees generated with a drift check; golden digests compared on every surface; the site verified live on production."
+scope:
+  - "crates/"
+  - "xtask/"
+  - "formal/"
+  - "fixtures/"
+  - "registry/"
+  - "site/"
+  - "tests/"
+  - "docs/"
+  - "scripts/"
+  - ".github/"
+  - ".ai/repo/"
+  - "PROGRESS.md"
+acceptance_criteria:
+  - "Every issue of the milestone is DONE on production"
+  - "PROGRESS.md records every step S00-S50 with its result and commit"
+  - "The live site's browser digests equal fixtures/golden for every fixture scenario"
+validation:
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+depends_on: []
+created_at: 2026-12-18
+updated_at: 2026-12-18

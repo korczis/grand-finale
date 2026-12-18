@@ -17,7 +17,7 @@ id = "object-storage-delivery"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Časově omezené odkazy k souborům v úložišti typu S3"
+og_alt = "Časově omezené odkazy k souborům v úložišti typu S3 – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti…"
 og_image = "social/cs/connector-object-storage-delivery.png"
 path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
 reversibility = "revocable"
@@ -63,6 +63,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/dokumenty-a-media/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/odvolatelne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/rizeny-pristup/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 
 [[extra.other_family]]
 description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."

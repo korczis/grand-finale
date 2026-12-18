@@ -13,7 +13,7 @@ id = "contact-outage"
 inputs = ["E-mail healthy for the whole window", "SMS healthy for 2 days, then down", "Git: no reports"]
 kind = "use_case"
 lang = "en"
-og_alt = "Contact outage: unknown, not escalation"
+og_alt = "Contact outage: unknown, not escalation – A Grand Finale card illustrating the made-up people the page is for: What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is…"
 og_image = "social/en/use-case-contact-outage.png"
 outcome = "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released."
 path = "en/use-cases/contact-outage/"
@@ -350,6 +350,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
 [[extra.steps]]
@@ -365,6 +366,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Unknown: the observation is incomplete"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
 [[extra.steps]]
@@ -380,6 +382,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
@@ -399,5 +402,6 @@ n = 4
 node = "review"
 node_kind = "pause"
 offset = "+7d"
+then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 +++

@@ -11,6 +11,8 @@ use std::fmt::Write;
 
 const FONT: &str = "DejaVu Sans, Inter, Helvetica, Arial, sans-serif";
 const INK: &str = "#0b1020";
+/// A terminal panel, dark in both themes: it is outside the palette `dark` swaps.
+const TERMINAL: &str = "#0b1021";
 const MUTED: &str = "#64748b";
 const BRAND: &str = "#1d4ed8";
 const BRAND_SOFT: &str = "#dbe6ff";
@@ -65,10 +67,26 @@ fn open(w: u32, h: u32, label: &str) -> String {
 }
 
 /// Word wrap by character count.
+/// Text broken into lines of at most `width` characters, at most `max_lines` of them. A
+/// one-letter word (the Czech prepositions and conjunctions k, s, v, z, o, u, a, i) is bound to
+/// the next word by a no-break space, so it never ends a line; a cut text ends with an ellipsis
+/// after the last whole word that fits.
 fn wrap(text: &str, width: usize, max_lines: usize) -> Vec<String> {
+    let mut words: Vec<String> = Vec::new();
+    let mut glue = false;
+    for w in text.split_whitespace() {
+        match words.last_mut() {
+            Some(last) if glue => {
+                last.push('\u{a0}');
+                last.push_str(w);
+            }
+            _ => words.push(w.to_string()),
+        }
+        glue = w.chars().count() == 1 && w.chars().all(char::is_alphabetic);
+    }
     let mut lines: Vec<String> = Vec::new();
     let mut cur = String::new();
-    for w in text.split_whitespace() {
+    for w in &words {
         if !cur.is_empty() && cur.chars().count() + 1 + w.chars().count() > width {
             lines.push(std::mem::take(&mut cur));
         }
@@ -83,7 +101,15 @@ fn wrap(text: &str, width: usize, max_lines: usize) -> Vec<String> {
     if lines.len() > max_lines {
         lines.truncate(max_lines);
         let last = lines.last_mut().unwrap();
-        while last.chars().count() > width.saturating_sub(1) {
+        while last.chars().count() + 1 > width {
+            match last.rfind([' ', '\u{a0}']) {
+                Some(i) => last.truncate(i),
+                None => {
+                    last.pop();
+                }
+            }
+        }
+        while last.ends_with([',', ';', ':', '.', ' ']) {
             last.pop();
         }
         last.push('…');
@@ -376,6 +402,47 @@ pub fn hero() -> String {
     s
 }
 
+/// The dark-theme twin of a light illustration: every colour of the light palette, read as a
+/// quoted attribute value, is swapped once for its dark counterpart (no chained swaps), so the
+/// drawing keeps its shapes and meaning and stops being a white card on a dark page. A colour
+/// outside the palette is kept as it is.
+pub fn dark(svg: &str) -> String {
+    const SWAP: [(&str, &str); 14] = [
+        ("#fff", "#1e293b"),
+        ("#ffffff", "#1e293b"),
+        ("#f8fafc", "#0b1220"),
+        ("#e8eefc", "#111c33"),
+        ("#f6f8fc", "#0b1220"),
+        ("#0b1020", "#e2e8f0"),
+        ("#1d4ed8", "#60a5fa"),
+        ("#dbe6ff", "#1e3a8a"),
+        ("#64748b", "#94a3b8"),
+        ("#cbd5e1", "#475569"),
+        ("#047857", "#34d399"),
+        ("#b91c1c", "#f87171"),
+        ("#b45309", "#fbbf24"),
+        ("#6d28d9", "#a78bfa"),
+    ];
+    let mut out = String::with_capacity(svg.len());
+    let mut rest = svg;
+    while let Some(at) = rest.find("\"#") {
+        out.push_str(&rest[..=at]);
+        let value = &rest[at + 1..];
+        let end = value.find('"').unwrap_or(value.len());
+        let colour = &value[..end];
+        match SWAP
+            .iter()
+            .find(|(light, _)| light.eq_ignore_ascii_case(colour))
+        {
+            Some((_, dark)) => out.push_str(dark),
+            None => out.push_str(colour),
+        }
+        rest = &value[end..];
+    }
+    out.push_str(rest);
+    out
+}
+
 /// The illustration of an audience's deciding moment.
 pub fn motif(name: &str) -> Result<String, String> {
     let (w, h) = (640.0, 400.0);
@@ -449,7 +516,22 @@ pub fn motif(name: &str) -> Result<String, String> {
                 &mut s,
                 "M182 134 C220 134 220 199 248 199 M182 264 C220 264 220 230 248 230",
             );
-            let _ = writeln!(s, "<rect x=\"400\" y=\"120\" width=\"200\" height=\"150\" rx=\"10\" fill=\"{INK}\"/><text x=\"416\" y=\"152\" font-size=\"14\" fill=\"#93c5fd\" font-family=\"monospace\">$ grand-finale</text><text x=\"416\" y=\"176\" font-size=\"14\" fill=\"#e2e8f0\" font-family=\"monospace\">  check</text><text x=\"416\" y=\"206\" font-size=\"14\" fill=\"#86efac\" font-family=\"monospace\">ok  15/15</text>");
+            let _ = writeln!(s, "<rect x=\"400\" y=\"120\" width=\"200\" height=\"150\" rx=\"10\" fill=\"{TERMINAL}\" stroke=\"{MUTED}\"/><text x=\"416\" y=\"152\" font-size=\"14\" fill=\"#93c5fd\" font-family=\"monospace\">$ grand-finale</text><text x=\"416\" y=\"176\" font-size=\"14\" fill=\"#e2e8f0\" font-family=\"monospace\">  check</text><text x=\"416\" y=\"206\" font-size=\"14\" fill=\"#86efac\" font-family=\"monospace\">ok  15/15</text>");
+        }
+        // A maintainer's check-ins fall silent, the hold runs, then the repository's branch is
+        // handed along the pre-agreed path to one named successor.
+        "successor" => {
+            phone(&mut s, 40.0, 140.0);
+            pulse(&mut s, 112.0, 196.0, 140.0, 80.0);
+            hourglass(&mut s, 270.0, 166.0);
+            path(&mut s, "M316 196 H396");
+            let _ = writeln!(s, "<rect x=\"400\" y=\"140\" width=\"112\" height=\"112\" rx=\"10\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\"/><path d=\"M432 172 V222 M432 206 C432 186 482 200 482 180\" fill=\"none\" stroke=\"{BRAND}\" stroke-width=\"3\"/>");
+            for (x, y) in [(432.0, 164.0), (432.0, 230.0), (482.0, 172.0)] {
+                let _ = writeln!(s, "<circle cx=\"{x}\" cy=\"{y}\" r=\"8\" fill=\"#fff\" stroke=\"{BRAND}\" stroke-width=\"3\"/>");
+            }
+            path(&mut s, "M516 196 H556");
+            person(&mut s, 590.0, 172.0, INK);
+            check(&mut s, 612.0, 142.0, GREEN);
         }
         other => {
             return Err(format!(
@@ -461,20 +543,31 @@ pub fn motif(name: &str) -> Result<String, String> {
     Ok(s)
 }
 
-/// A 1200x630 social card: kicker, a title of up to three lines and a summary of up to three;
-/// with an audience's person (`crate::portrait`) on the right, the text keeps to the left column.
+/// An audience's portrait (768x480, the editorial photographs' size) for an audience that has no
+/// photograph yet: the invented person of its motif (`crate::portrait`) on the cards' backdrop.
+pub fn portrait(motif: &str) -> Result<String, String> {
+    let person = crate::portrait::persona(motif)?;
+    let mut s = open(768, 480, "A drawn, invented person");
+    let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"768\" height=\"480\" fill=\"url(#g)\"/>");
+    s.push_str("<g transform=\"translate(217 0) scale(0.76)\">\n");
+    crate::portrait::group(&mut s, &[&person], 0.0);
+    s.push_str("</g>\n</svg>\n");
+    Ok(s)
+}
+
+/// A 1200x630 social card: kicker, a title of up to four lines and a summary of up to three in
+/// the left column, and on the right the people the page is for (`crate::portrait::group`).
 pub fn card_with(
     kicker: &str,
     title: &str,
     sub: &str,
     lang: &str,
-    person: Option<&crate::portrait::Persona>,
+    people: &[&crate::portrait::Persona],
 ) -> String {
+    let person = (!people.is_empty()).then_some(());
     let mut s = open(1200, 630, title);
     let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"1200\" height=\"630\" fill=\"url(#g)\"/>");
-    if let Some(p) = person {
-        crate::portrait::draw(&mut s, p, 760.0);
-    }
+    crate::portrait::group(&mut s, people, 760.0);
     let (title_w, title_lines, title_px, title_dy, sub_w, sub_px) = if person.is_some() {
         (21, 4, 52, 60.0, 42, 25)
     } else {
@@ -583,4 +676,52 @@ pub fn pipeline(family: &str, stages: &[String], own: usize, label: &str) -> Str
     );
     s.push_str("</svg>\n");
     s
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_dark_twin_swaps_each_palette_colour_once_and_keeps_the_rest() {
+        let light = "<rect fill=\"#fff\"/><path stroke=\"#0B1020\"/><stop stop-color=\"#e2e8f0\"/><circle fill=\"#123456\"/><text>#fff</text><a href=\"#top\"/><x y=\"#";
+        let d = dark(light);
+        assert_eq!(
+            d,
+            "<rect fill=\"#1e293b\"/><path stroke=\"#e2e8f0\"/><stop stop-color=\"#e2e8f0\"/><circle fill=\"#123456\"/><text>#fff</text><a href=\"#top\"/><x y=\"#"
+        );
+        let nodes = motif("nodes").unwrap();
+        assert!(
+            dark(&nodes).contains(&format!("fill=\"{TERMINAL}\"")),
+            "a terminal stays dark"
+        );
+        let motif = motif("friend").unwrap();
+        let twin = dark(&motif);
+        assert!(
+            !twin.contains("\"#fff\"") && !twin.contains("\"#f8fafc\""),
+            "no light surface stays"
+        );
+        assert_eq!(
+            twin.matches('<').count(),
+            motif.matches('<').count(),
+            "same shapes"
+        );
+    }
+
+    #[test]
+    fn wrap_binds_one_letter_words_and_cuts_at_a_word() {
+        let l = wrap("Shoda přátel: k různých přátel s různými klíči", 21, 4);
+        assert!(
+            l.iter().all(|x| !x.ends_with(" k") && !x.ends_with(" s")),
+            "{l:?}"
+        );
+        assert!(l.iter().any(|x| x.contains("k\u{a0}různých")), "{l:?}");
+        let cut = wrap("one two three four five six seven eight nine ten", 10, 2);
+        assert_eq!(cut.len(), 2);
+        assert!(
+            cut[1].ends_with('…') && cut[1].chars().count() <= 10,
+            "{cut:?}"
+        );
+        assert_eq!(wrap("abcdefghijklmnop qr", 5, 1), vec!["abcd…"]);
+    }
 }

@@ -17,7 +17,7 @@ id = "object-storage-delivery"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Time-limited links to files in S3-compatible storage"
+og_alt = "Time-limited links to files in S3-compatible storage – A Grand Finale card illustrating the made-up people the page is for: Named people receive signed links to chosen files in S3-compatible storage…"
 og_image = "social/en/connector-object-storage-delivery.png"
 path = "en/connectors/release/object-storage-delivery/"
 reversibility = "revocable"
@@ -63,6 +63,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/documents/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/revocable/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/controlled-access/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
@@ -269,7 +293,7 @@ id = "q2"
 q = "Does the recipient need a storage account?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

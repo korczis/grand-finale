@@ -16,7 +16,7 @@ group_label = "Kryptografické potvrzení"
 id = "passkey-webauthn"
 kind = "connector"
 lang = "cs"
-og_alt = "Potvrzení přístupovým klíčem bez hesla"
+og_alt = "Potvrzení přístupovým klíčem bez hesla – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo…"
 og_image = "social/cs/connector-passkey-webauthn.png"
 path = "konektory/detekce/pristupovy-klic/"
 role = "authenticator"
@@ -57,6 +57,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/overeni-identity/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/stredni-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
 
 [[extra.other_family]]
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."

@@ -17,7 +17,7 @@ id = "recovery-procedure"
 idempotent = false
 kind = "connector"
 lang = "cs"
-og_alt = "Spuštění postupu obnovy, když správce chybí"
+og_alt = "Spuštění postupu obnovy, když správce chybí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz…"
 og_image = "social/cs/connector-recovery-procedure.png"
 path = "konektory/predani/spusteni-postupu-obnovy/"
 reversibility = "irreversible"
@@ -63,6 +63,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/kontinuita-a-provoz/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/zmena-stavu/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 
 [[extra.other_family]]
 description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."

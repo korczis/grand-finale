@@ -16,7 +16,7 @@ group_label = "Cryptographic proof"
 id = "blockchain-signed-message"
 kind = "connector"
 lang = "en"
-og_alt = "Checking in with a message signed by your wallet key"
+og_alt = "Checking in with a message signed by your wallet key – A Grand Finale card illustrating the made-up people the page is for: Answer the challenge with a message signed by your wallet's key. An…"
 og_image = "social/en/connector-blockchain-signed-message.png"
 path = "en/connectors/detection/blockchain-signed-message/"
 role = "authenticator"
@@ -24,8 +24,8 @@ role_label = "authentication"
 role_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title_tag = "Checking in with a message signed by your wallet key"
 
 [extra.adapter]
@@ -56,6 +56,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/crypto/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/authenticator/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/medium/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/documented/"
 
 [[extra.other_family]]
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."

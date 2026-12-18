@@ -1,0 +1,31 @@
+id: I0100
+milestone: M008
+title: "Every page has schema-checked front matter and its own social card"
+slug: front-matter-schema
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "State every page's front matter in one JSON Schema, check it and the cross-page uniqueness of titles, descriptions and cards in the site build and on commit, and fix every existing page where it is generated: simulations get their own description and card, card alts become sentences, stories get a person on their card."
+why: "The owner, 2026-12-18: every page must have front matter with an enforced schema before anything else continues, fixed for existing pages and enforced for new ones automatically, each with its own emotional social preview. Measured on main: 268 pages, 88 findings."
+scope:
+  - "site/front-matter.schema.json"
+  - "scripts/front-matter.mjs"
+  - "scripts/front-matter.test.mjs"
+  - "scripts/site-build.mjs"
+  - ".githooks/pre-commit"
+  - "xtask/src/site.rs"
+  - "registry/site.toml"
+  - ".ai/repo/rules/project/every-page-has-schema-front-matter.v1.md"
+depends_on: []
+acceptance_criteria:
+  - "node scripts/front-matter.mjs reports zero findings over every page"
+  - "Each refusal (no front matter, bad TOML, schema, language pair, foreign-language card, duplicate, missing or one-way counterpart) has a fixture test; the validator's lines are all covered"
+  - "Every og_image of every page exists in the built site as a 1200x630 PNG"
+validation:
+  - "npm run test:front-matter"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit, and a simulation page's own card read from production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

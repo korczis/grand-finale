@@ -14,7 +14,7 @@ intro = "A plan is the graph of one cycle. The scheduler repeats it; the runtime
 kind = "how"
 lang = "en"
 model_path = "en/architecture/plan-model/"
-og_alt = "How it works"
+og_alt = "How it works – A Grand Finale card illustrating the made-up people the page is for: One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and…"
 og_image = "social/en/page-how.png"
 path = "en/how-it-works/"
 rules_path = "en/rules/"
@@ -47,7 +47,7 @@ n = 2
 [[extra.node_kinds]]
 kind = "window"
 name = "Time to reply"
-outcomes = ["confirmed", "elapsed", "unknown"]
+outcomes = ["confirmed", "elapsed", "unknown", "sos"]
 text = "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
 
 [[extra.node_kinds.steps]]
@@ -94,7 +94,7 @@ n = 9
 kind = "quorum"
 name = "Friends agree"
 outcomes = ["met", "unmet", "unknown"]
-text = "k distinct friends attested no contact."
+text = "As many distinct friends as the plan asks for attested no contact."
 
 [[extra.node_kinds.steps]]
 label = "The policy proposes, the host checked bounds"
@@ -123,7 +123,7 @@ label = "A node acknowledges the same state"
 n = 14
 
 [[extra.node_kinds.steps]]
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 
 [[extra.node_kinds.steps]]
@@ -261,6 +261,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.timeline]]
@@ -276,6 +277,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.timeline]]
@@ -291,6 +293,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.timeline.rule]
@@ -310,6 +313,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.timeline.rule]
@@ -329,6 +333,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.timeline.rule]
@@ -348,6 +353,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+8d)"
 
 [[extra.timeline]]
@@ -363,6 +369,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+8d6h)"
 
 [extra.timeline.rule]
@@ -382,6 +389,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
 [extra.timeline.rule]
@@ -401,6 +409,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.timeline]]
@@ -416,6 +425,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.timeline.rule]
@@ -435,11 +445,12 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.timeline.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"
@@ -454,6 +465,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "A node acknowledges the same state"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.timeline]]
@@ -469,6 +481,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "A node acknowledges the same state"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
 [[extra.timeline]]
@@ -484,6 +497,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "The plan's nodes agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
 [[extra.timeline]]
@@ -494,11 +508,12 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Simulated effect (nothing is sent)"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
 [extra.timeline.rule]
@@ -518,6 +533,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
 [extra.timeline.rule]

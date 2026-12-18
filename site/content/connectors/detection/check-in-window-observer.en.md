@@ -16,7 +16,7 @@ group_label = "Technical observation"
 id = "monitoring-window-observer"
 kind = "connector"
 lang = "en"
-og_alt = "A window observer: when silence is a miss, and when it is unknown"
+og_alt = "A window observer: when silence is a miss, and when it is unknown – A Grand Finale card illustrating the made-up people the page is for: It watches every window from challenge to close: what arrived…"
 og_image = "social/en/connector-monitoring-window-observer.png"
 path = "en/connectors/detection/check-in-window-observer/"
 role = "observer"
@@ -70,6 +70,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/observation/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/observer/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/low/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/simulated/"
 
 [[extra.other_family]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."

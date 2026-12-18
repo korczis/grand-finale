@@ -1,7 +1,9 @@
 // The bar every "who it is for" page meets (rule project.audience-pages-meet-the-bar), walked over
 // every audience page the sitemap lists, in both languages: the story's parts, a way into the
-// simulation, similar situations, rules and features, and every link inside the page leading to a
-// page that exists. The hub links every audience. Nothing here is typed per page.
+// simulation, similar situations, rules and features, the person's own limit at the top of "what
+// it does not do", and every link inside the page leading to a page that exists. The hub links
+// every audience, opens with its intro and the simulation notice above the fold, and labels each
+// card with persona, name and "this is you if". Nothing here is typed per page.
 import { BASE, expect, sitemapUrls, test } from './fixtures.mjs';
 
 const urls = sitemapUrls();
@@ -42,7 +44,15 @@ for (const url of audiences) {
     expect(await page.locator('#features + ul a').count(), `${url} features`).toBeGreaterThan(0);
     const limits = page.locator('[data-limit]');
     expect(await limits.count(), `${url} limits`).toBeGreaterThan(0);
-    for (const text of await limits.locator('dd').allInnerTexts()) expect(text.trim().length, url).toBeGreaterThan(20);
+    const derived = await limits.locator('dd').allInnerTexts();
+    for (const text of derived) expect(text.trim().length, url).toBeGreaterThan(20);
+    // The person's own limit opens the same section, once, and repeats none of the derived ones.
+    const own = page.locator('#not-yet + [data-own-limit]');
+    await expect(own, `${url} own limit`).toHaveCount(1);
+    await expect(page.locator('[data-own-limit]')).toHaveCount(1);
+    const ownText = (await own.innerText()).trim();
+    expect(ownText.split(/\s+/).length, `${url} own limit`).toBeGreaterThanOrEqual(8);
+    for (const text of derived) expect(ownText.includes(text.trim()), `${url} own limit repeats "${text}"`).toBe(false);
 
     const internal = await page.locator('main a[href]').evaluateAll((as, base) =>
       as.map((a) => a.href).filter((h) => h.startsWith(base)), BASE);
@@ -61,6 +71,33 @@ test('the hub links every audience page of its language', async ({ page }) => {
     const hrefs = new Set(await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.href)));
     const mine = audiences.filter((u) => u.startsWith(`${BASE}en/`) === hub.startsWith(`${BASE}en/`));
     for (const u of mine) expect(hrefs.has(u), `${hub} -> ${u}`).toBe(true);
+  }
+});
+
+test('the hub introduces itself, says it is a simulation above the fold, and labels every card', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [hub, youIf] of [[`${BASE}pro-koho/`, /^Tohle jsi ty, pokud \S/], [`${BASE}en/for/`, /^This is you if \S/]]) {
+    await page.goto(hub);
+    const notice = page.locator('header [data-sim-notice]');
+    await expect(notice).toBeVisible();
+    const box = await notice.boundingBox();
+    expect(box.y + box.height, `${hub} notice above the fold`).toBeLessThanOrEqual(844);
+    const intro = await page.locator('header [data-intro]').innerText();
+    expect(intro.split(/\s+/).length, `${hub} intro`).toBeGreaterThan(30);
+    const mine = audiences.filter((u) => u.startsWith(`${BASE}en/`) === hub.startsWith(`${BASE}en/`));
+    const cards = await page.locator('main li > a').evaluateAll((as) => as.map((a) => ({
+      href: a.href,
+      label: a.querySelector('[data-persona-label]')?.innerText.trim() ?? '',
+      youIf: a.querySelector('[data-you-if]')?.innerText.trim() ?? '',
+    })));
+    for (const u of mine) {
+      const card = cards.find((c) => c.href === u);
+      expect(card, `${hub} card for ${u}`).toBeTruthy();
+      // "<persona> · <name> · <made-up character>"
+      expect(card.label, `${hub} -> ${u}`).toMatch(/^[^·]+ · [^·]+ · [^·]+$/);
+      expect(card.youIf, `${hub} -> ${u}`).toMatch(youIf);
+    }
+    expect(await page.locator('[data-you-if]').count()).toBe(mine.length);
   }
 });
 

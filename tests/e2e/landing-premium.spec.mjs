@@ -1,5 +1,10 @@
 // A user-facing landing must remain a genuine entry point, not just a set of pretty cards.
-import { BASE, expect, test } from './fixtures.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BASE, ROOT, expect, test } from './fixtures.mjs';
+
+// One persona per audience of the registry, counted rather than typed.
+const AUDIENCES = fs.readFileSync(path.join(ROOT, 'registry/audiences.toml'), 'utf8').match(/^\[\[audience\]\]$/gm).length;
 
 for (const [locale, home, audience, academy] of [
   ['cs', '', 'pro-koho/digitalni-pozustalost/', 'akademie/'],
@@ -26,7 +31,7 @@ for (const [locale, home, audience, academy] of [
       const detail = await first.locator('.gf-featured-content').boundingBox();
       if (width >= 1024) expect(image.x).toBeLessThan(detail.x);
       else expect(image.y).toBeLessThan(detail.y);
-      await expect(page.locator('[data-persona]')).toHaveCount(6);
+      await expect(page.locator('[data-persona]')).toHaveCount(AUDIENCES);
       for (const photo of await page.locator('[data-personas] img').all()) {
         await photo.scrollIntoViewIfNeeded();
         await expect.poll(() => photo.evaluate(e => e.complete && e.naturalWidth > 0)).toBe(true);

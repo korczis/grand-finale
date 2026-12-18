@@ -9,18 +9,21 @@ weight = 2
 alt = "pro-koho/rodina-a-pratele/"
 alt_lang = "cs"
 at_risk = false
-decision = "A valid, signed attestation inside the friends' window decides. An attestation for another plan, another cycle or from an unregistered person is rejected."
+decision = "A valid attestation, signed with the friend's key inside the friends' window, decides. An attestation for another plan, another cycle or from an unregistered person is rejected."
 helps = "Friends do not have to guess. Each one confirms under their own registered identity with their own basis, and a single confirmed contact closes the cycle."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Illustration: a phone with a question mark and a friend who answers with a signed confirmation that she reached you."
 kind = "audience"
 lang = "en"
-og_alt = "What a friend sees when asked to confirm"
+limit = "Your signature does not confirm that Jana is well, only whether you reached her. Grand Finale does not check it for you."
+og_alt = "What a friend sees when asked to confirm – A Grand Finale card illustrating the made-up people the page is for: How a trusted contact check-in works: what a friend confirms, by when, and how the…"
 og_image = "social/en/audience-family-friends.png"
 path = "en/for/family-and-friends/"
-situation = "Ana receives a request: confirm within three days whether you reached Jana. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
+portrait = "img/persona-family-friends.webp"
+situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
 steps = ["Jana's window elapsed and the channels verifiably worked.", "Ana, Ben and Cyril receive a request valid for three days.", "Ana signs: I reached her (her basis stays with her; only a digest is stored).", "The cycle closes as confirmed; the next challenge comes on schedule."]
+templates = []
 title_tag = "What a friend sees when asked to confirm · Grand Finale"
 
 [[extra.academy_links]]
@@ -30,7 +33,7 @@ path = "en/academy/plan-ahead/"
 title = "Make your decisions before you make a plan"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -445,7 +448,7 @@ text = "Conflicting attestations by the same friend count as an abstention and a
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "Only when two of three friends attest they could not reach Jana may the plan move on to its servers agreeing."
+text = "Only when two of three friends attest they could not reach Jana may the plan move on to its nodes agreeing."
 
 [[extra.crumbs]]
 label = "Home"
@@ -484,6 +487,13 @@ text = "A rule sees no clock and nothing outside the plan, so nobody can sway it
 title = "Escalation and grace periods"
 
 [[extra.related_audiences]]
+description = "Shares: Forged and replayed replies · Friends' quorum: at least as many friends as the plan asks · Trusted contacts"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.related_audiences]]
 description = "Shares: Escalation and grace periods"
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
@@ -495,7 +505,7 @@ description = "Shares: Forged and replayed replies"
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
@@ -505,11 +515,11 @@ status = "implemented"
 title = "A friend attests under their own identity"
 
 [[extra.rules]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [extra.use_case]
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."

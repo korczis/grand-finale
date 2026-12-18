@@ -101,7 +101,19 @@ export function readRecords(dir) {
   return out;
 }
 
-const keyOf = ({ kind, id }) => (id ? `${kind}:${id}` : kind);
+// Address -> entity. A record names itself by kind and id; one without an id by its kind alone, and by
+// its Czech address too where several pages of a language are of that kind (the connector facets).
+export function entityKeys(records) {
+  const many = new Set();
+  const once = new Set();
+  for (const { front: { extra: { kind, id, lang } } } of records.values()) {
+    if (!id && once.size === once.add(`${kind} ${lang}`).size) many.add(kind);
+  }
+  return new Map([...records].map(([p, { front: { extra } }]) => {
+    const { kind, id, lang, alt } = extra;
+    return [p, id ? `${kind}:${id}` : many.has(kind) ? `${kind}:${(lang === 'cs' ? p : alt) ?? p}` : kind];
+  }));
+}
 
 // Every typed relation of a record: an object with a `path` to a page, or a `*_path` field. The
 // breadcrumb trail is navigation, and an object with a `url` points out of the site.
@@ -205,20 +217,23 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
   const depth = depths(pages, site);
   const seen = new Map([...pages].map(([u, html]) => [u, measure(html)]));
   const at = (p) => site + p.split('#')[0];
+  const entityAt = entityKeys(records);
   const entities = new Map();
+  const twice = new Map();
   for (const [p, r] of records) {
-    const key = keyOf(r.front.extra);
+    const key = entityAt.get(p);
+    const { lang } = r.front.extra;
     if (!entities.has(key)) entities.set(key, {});
-    entities.get(key)[r.front.extra.lang] = { path: p, ...r };
+    if (entities.get(key)[lang]) twice.set(`${key} ${lang}`, `${entities.get(key)[lang].path} and ${p} are both its page`);
+    else entities.get(key)[lang] = { path: p, ...r };
   }
-  const entityAt = new Map([...records].map(([p, r]) => [p, keyOf(r.front.extra)]));
   const uses = { title: {}, description: {} };
   const shows = new Map();
   for (const [p, r] of records) {
     const m = seen.get(at(p));
     for (const source of new Set((m?.visuals ?? []).map((v) => v.source))) {
       const k = `${r.front.extra.kind} ${r.front.extra.lang} ${source}`;
-      shows.set(k, [...(shows.get(k) ?? []), keyOf(r.front.extra)]);
+      shows.set(k, [...(shows.get(k) ?? []), entityAt.get(p)]);
     }
     for (const f of Object.keys(uses)) if (m?.[f]) (uses[f][`${r.front.extra.lang} ${m[f]}`] ??= []).push(p);
   }
@@ -230,6 +245,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
     for (const lang of LANGS) {
       const r = langs[lang];
       if (!r) { add('missing', lang, 'no page in this language'); continue; }
+      if (twice.has(`${key} ${lang}`)) add('broken', lang, twice.get(`${key} ${lang}`));
       const { extra } = r.front;
       const url = at(r.path);
       const html = pages.get(url);

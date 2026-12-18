@@ -17,7 +17,7 @@ id = "ssh-key-handover"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "SSH access to your servers without sharing your key"
+og_alt = "SSH access to your servers without sharing your key – A Grand Finale card illustrating the made-up people the page is for: Your successor reaches your servers with their own key: the plan adds their…"
 og_image = "social/en/connector-ssh-key-handover.png"
 path = "en/connectors/release/ssh-key-handover/"
 reversibility = "revocable"
@@ -56,6 +56,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/secrets/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/revocable/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/delegation/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -390,7 +414,7 @@ id = "q2"
 q = "What if my successor loses their key?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

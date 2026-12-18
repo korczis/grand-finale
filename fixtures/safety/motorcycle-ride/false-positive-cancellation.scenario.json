@@ -1,0 +1,189 @@
+{
+  "schema": "grand-finale.safety-scenario/v1",
+  "id": "false-positive-cancellation",
+  "title": "False positive cancelled",
+  "summary": "The same report at 10:52, but Jonas dismisses it 30 seconds later: he only dropped the phone. Nobody is alerted and the ride goes on.",
+  "session": "motorcycle-ride-2027-06-12",
+  "steps": [
+    {
+      "at": "10:00",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:10",
+      "act": {
+        "fix": {
+          "lat_e7": 1800000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:15",
+      "act": "heartbeat"
+    },
+    {
+      "at": "10:20",
+      "act": {
+        "fix": {
+          "lat_e7": 2600000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:30",
+      "act": {
+        "fix": {
+          "lat_e7": 3400000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:30",
+      "act": "heartbeat"
+    },
+    {
+      "at": "10:40",
+      "act": {
+        "fix": {
+          "lat_e7": 4200000,
+          "lon_e7": 1100000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:45",
+      "act": "heartbeat"
+    },
+    {
+      "at": "10:50",
+      "act": {
+        "fix": {
+          "lat_e7": 5000000,
+          "lon_e7": 1200000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:52",
+      "act": {
+        "candidate": {
+          "detector": "impact_detector"
+        }
+      }
+    },
+    {
+      "at": "10:52:30",
+      "act": {
+        "dismiss": {
+          "by": "rider",
+          "candidate": 9
+        }
+      }
+    },
+    {
+      "at": "11:00",
+      "act": {
+        "fix": {
+          "lat_e7": 5800000,
+          "lon_e7": 1300000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "11:00",
+      "act": "heartbeat"
+    },
+    {
+      "at": "11:10",
+      "act": {
+        "fix": {
+          "lat_e7": 5000000,
+          "lon_e7": 1200000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "11:15",
+      "act": "heartbeat"
+    },
+    {
+      "at": "11:20",
+      "act": {
+        "fix": {
+          "lat_e7": 4200000,
+          "lon_e7": 1100000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "11:30",
+      "act": {
+        "fix": {
+          "lat_e7": 3400000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "11:30",
+      "act": "heartbeat"
+    },
+    {
+      "at": "11:40",
+      "act": {
+        "fix": {
+          "lat_e7": 2600000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "11:45",
+      "act": "heartbeat"
+    },
+    {
+      "at": "11:50",
+      "act": {
+        "fix": {
+          "lat_e7": 1800000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "11:58",
+      "act": "completion"
+    }
+  ],
+  "now": "12:30",
+  "expect": {
+    "phase": "resolved",
+    "rules": [
+      "candidate.raised",
+      "candidate.dismissed"
+    ],
+    "absent_rules": [
+      "candidate.escalated"
+    ]
+  }
+}

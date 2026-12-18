@@ -16,7 +16,7 @@ group_label = "Cryptographic proof"
 id = "pgp-signed-challenge"
 kind = "connector"
 lang = "en"
-og_alt = "Signing the challenge with your PGP key"
+og_alt = "Signing the challenge with your PGP key – A Grand Finale card illustrating the made-up people the page is for: Sign the challenge text with your OpenPGP key and send the signature on any channel. The…"
 og_image = "social/en/connector-pgp-signed-challenge.png"
 path = "en/connectors/detection/pgp-signed-challenge/"
 role = "authenticator"
@@ -37,11 +37,11 @@ path = "en/for/journalists/"
 title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
@@ -65,6 +65,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/crypto/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/authenticator/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/medium/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/proposed/"
 
 [[extra.other_family]]
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
@@ -165,8 +181,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 

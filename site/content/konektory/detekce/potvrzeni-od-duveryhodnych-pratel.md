@@ -16,7 +16,7 @@ group_label = "Lidé a důkazy"
 id = "trusted-friend-attestation"
 kind = "connector"
 lang = "cs"
-og_alt = "Když se neozveš: potvrzení od přátel, kterým věříš"
+og_alt = "Když se neozveš: potvrzení od přátel, kterým věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme…"
 og_image = "social/cs/connector-trusted-friend-attestation.png"
 path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
 role = "attestation"
@@ -62,6 +62,13 @@ image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
+[[extra.audiences]]
+description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -77,6 +84,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/lide-a-dukazy/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/svedectvi-cloveka/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
 
 [[extra.other_family]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."

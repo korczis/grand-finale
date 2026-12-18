@@ -1,0 +1,5 @@
+{#- With insert_anchor_links = "heading", Zola wraps the heading's own text in this tag and keeps
+    only its attributes. Zola's built-in adds aria-label="Anchor link for: <id>", which replaces
+    the visible text as the link's name (axe label-content-name-mismatch, WCAG 2.5.3). Without the
+    label, the heading's text names its link. -#}
+<a class="zola-anchor" href="#{{ id }}"></a>

@@ -16,7 +16,7 @@ group_label = "Communication channels"
 id = "mobile-push"
 kind = "connector"
 lang = "en"
-og_alt = "Check in from a phone notification with one tap"
+og_alt = "Check in from a phone notification with one tap – A Grand Finale card illustrating the made-up people the page is for: The challenge appears as a notification on your phone and you confirm it by…"
 og_image = "social/en/connector-mobile-push.png"
 path = "en/connectors/detection/mobile-push-check-in/"
 role = "transport"
@@ -58,6 +58,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/channels/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/transport/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/low/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/proposed/"
 
 [[extra.other_family]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."

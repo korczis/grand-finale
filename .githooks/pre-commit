@@ -7,3 +7,7 @@ command -v majordomus >/dev/null 2>&1 || { echo "pre-commit: majordomus is requi
 git diff --cached --check || exit $?
 MAJORDOMUS_DOCTOR_CONTEXT=commit majordomus doctor || exit $?
 node scripts/readme-index.mjs --check --index || exit $?
+# Every page's front matter, as staged, when a page or the schema is part of the commit.
+if git diff --cached --name-only | grep -qE '^site/(content/|front-matter\.schema\.json$)|^scripts/front-matter'; then
+  node scripts/front-matter.mjs --index || exit $?
+fi

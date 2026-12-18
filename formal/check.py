@@ -7,7 +7,8 @@
 3. formal/invariants.toml: parses, has INV-001..INV-015 once each, every theorem is declared in
    the Lean sources, every Rust test is a `fn` in crates/, every scenario exists, every status is
    one of the seven labels of project.honest-status v2, a proved row never claims `operationally
-   verified`, and a row with a gap never claims more than `documented`.
+   verified`, a row with a gap never claims more than `documented`, and every row has its
+   Czech title (cs.title).
 
 Exit 0 when every check passes, 1 otherwise. --root points at another repository root (tests).
 """
@@ -86,7 +87,7 @@ def check_table(root: Path, code: str, errors: list[str]) -> int:
     if ids != want:
         errors.append(f"invariants.toml ids {ids} != {want}")
     allowed_keys = {
-        "id", "title", "theorem", "rust_tests", "scenarios", "status", "gap", "scenarios_note",
+        "id", "title", "theorem", "rust_tests", "scenarios", "status", "gap", "scenarios_note", "cs",
     }
     for r in rows:
         rid = r.get("id", "?")
@@ -95,6 +96,14 @@ def check_table(root: Path, code: str, errors: list[str]) -> int:
         for key in ("title", "theorem", "status"):
             if not isinstance(r.get(key), str) or not r[key]:
                 errors.append(f"{rid}: missing {key}")
+        cs = r.get("cs")
+        if not isinstance(cs, dict) or not isinstance(cs.get("title"), str) or not cs["title"]:
+            errors.append(f"{rid}: missing cs.title, the Czech twin of title")
+        else:
+            for key in sorted(set(cs) - {"title", "gap"}):
+                errors.append(f"{rid}: unknown key cs.{key}")
+            if bool(cs.get("gap")) != bool(r.get("gap")):
+                errors.append(f"{rid}: cs.gap must exist exactly when gap does")
         theorem = r.get("theorem", "")
         if not declared(theorem, code):
             errors.append(f"{rid}: theorem {theorem} is not declared in formal/GrandFinale")
