@@ -205,3 +205,35 @@ at about 14:05Z, in Czech; quoted as asked.
   veřejný web; po každém zkontroluji produkci."
 - Consequence: the five land in that order, each with a green CI and after production serves the
   one before it. The answer covers these five pull requests only.
+
+## The third train, the rule explorer, and the design of I0196
+
+Asked through the question dialog in session 7e68c684-e863-4068-a7fb-c1a3f632390c on 2026-12-18
+between 17:35Z and 17:59Z, in Czech; quoted as asked.
+
+- Question: "Smím sloučit PR #125 v Grand Finale do main a tím ho nasadit na veřejný web? Spojuje
+  pět hotových větví: každé publikum se otevře ve svém pohledu, ovládací prvky na telefonu mají
+  aspoň 44 px, stránky konektorů říkají, co konektor neumí, a odkazují na schéma svých dat. V enginu
+  přibývá jen poznámka v záznamu, když odvolání přijde pro kolo, které neběží; rozhodnutí ani účinky
+  se nemění. Zapisuje také 37 hotových úkolů. Druhá relace ho zkontrolovala bez námitek."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Až bude celé CI zelené a až web poslouží a ověří #119. Po nasazení
+  zkontroluji produkci. Cena: změní se otisk jednoho uloženého scénáře (early-stand-down)."
+- Question: "Smím po #125 sloučit a nasadit i PR #123? Stránka každého pravidla nově ukáže jeden
+  případ, který pravidlo přijme, a jeden, který odmítne. Oba spočítá skutečné jádro, čtenář je může
+  změnit a spustit znovu, a u pravidla je odkaz na funkci a test, které ho hlídají. Simulace ani
+  rozhodování jádra se nemění. Připravila ho jiná relace a musí ho ještě spojit s #125."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Až bude spojený s #125, celé CI zelené a web poslouží a ověří #125. Cena:
+  jedno další nasazení, zhruba hodina čekání na CI a kontrolu produkce."
+- Question: "Schvaluješ dodatečně návrh opravy enginu I0196? Je na main už od rána, ale tvůj souhlas
+  s návrhem, který úkol vyžaduje, jsem v záznamech nenašel. Dřív platilo: když odvolání přišlo před
+  začátkem kola a pak znovu včas, engine to včasné zahodil jako kopii a simulované předání proběhlo.
+  Teď včasné odvolání kolo zastaví. Kopie se dál nikdy nepočítá dvakrát do kvora."
+- Answer: "Schvaluji (Recommended)"
+- What the option said: "Zapíšu tvou odpověď do repozitáře a úkol uzavřu. Kód se nemění."
+- Consequence: #125 and then #123 land, each with green CI and once production serves and has
+  verified the one before it.
+- Correction to the third question: it said that no approval of I0196 was on record. One was. The
+  issue's own `why` quotes "Ano, opravit (Recommended)" and "Ano, opravit stejně (Recommended)" from
+  session df513bc2, given before the repair landed. The question was not needed; the answer agrees.

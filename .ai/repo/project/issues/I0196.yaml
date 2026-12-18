@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the owner's approval of the design, then the merged commit with the scenario"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T18:01:21Z
+started_at: 2026-12-18T18:01:00Z
+started_event: sha256:065853ad4f77dfa101856a19457b9c2e94e6647ae9ce95d6fd988f3979f03093
+verified_at: 2026-12-18T18:01:09Z
+verified_event: sha256:69807f91b62605fc8b2b24f35438634a696db3c22a4bcd3220b6f4ed1d9956fd
+completed_at: 2026-12-18T18:01:21Z
+completed_event: sha256:6d9c89a58afe7c76e4f371212b408b4ec9e2774f9b41abab025db35ab6b50fe7
+evidence:
+  - covers: "the owner's approval of the design, then the merged commit with the scenario"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "ci run 50338978590: an_early_stand_down_does_not_swallow_the_same_one_in_time, an_early_sos_does_not_swallow_the_same_one_in_time, a_refused_sos_counts_once_however_often_it_arrives. The owner approved the design before it landed (session df513bc2, quoted in this issue's why) and again in session 7e68c684 (owner-answers-2026-12-18.md); the repair is ea1337ac with fixtures/scenarios/early-stand-down.scenario.json, which is on main and served"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50338978590"
+    commit: effa021ae1b816505231d66d4f2dd09f0d2a92cc
+    recorded_at: 2026-12-18T18:01:16Z
