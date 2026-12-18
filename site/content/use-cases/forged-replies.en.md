@@ -173,8 +173,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 

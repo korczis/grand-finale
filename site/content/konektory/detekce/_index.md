@@ -80,6 +80,10 @@ label = "navrženo"
 value = "proposed"
 
 [[extra.facets.values]]
+label = "popsáno"
+value = "documented"
+
+[[extra.facets.values]]
 label = "simulováno"
 value = "simulated"
 
@@ -356,8 +360,8 @@ role = "authenticator"
 role_label = "ověření identity"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Podepsaná zpráva na blockchainu"
 use_case_titles = ["Aktivita není potvrzení", "Podvržená a znovu použitá odpověď", "Běžné potvrzení: odpovíš a nic se neděje"]
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
