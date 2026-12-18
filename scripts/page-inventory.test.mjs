@@ -173,6 +173,21 @@ test('a spec may name the kind of page it walks, and only one that exists', () =
   assert.deepEqual(refusals(s({ 'a.spec.mjs': '// @covers rule ghost' })), ['a browser spec says @covers ghost, and no page is of that kind']);
 });
 
+test('a list is named by its guide kind or facet, and shared pictures of a person are no finding', () => {
+  const named = (extra) => inventory(site(on('a', null, (s) => { delete s.extra.id; Object.assign(s.extra, extra); }))).rows.map((r) => r.entity);
+  assert.ok(named({ kind: 'catalog', catalog_key: 'people' }).includes('catalog:people'));
+  assert.ok(named({ kind: 'facet', family: 'release', facet: 'role', value: 'x' }).includes('facet:release/role/x'));
+  const person = (s) => { if (['a', 'b'].includes(s.id)) s.main += '<img src="/s/gen/audience-nodes.svg" alt="">'; };
+  assert.deepEqual(findings(person), []);
+});
+
+test('code and text marked as English are not left untranslated', () => {
+  const said = (html) => findings(on('a', null, (s) => { s.extra.note = 'the next cycle opens'; s.main += html; }));
+  assert.deepEqual(said('<p>the next cycle opens</p>').map((f) => f.class), ['inconsistent']);
+  assert.deepEqual(said('<p lang="en">the next cycle opens</p>'), []);
+  assert.deepEqual(said('<code>the next cycle opens</code>'), []);
+});
+
 test('the bar refuses a new finding and an allowance that is no longer needed', () => {
   const worse = inventory(site(on('a', 'cs', (s) => { s.title = 'cs title b'; })));
   assert.deepEqual(bar(worse, {}), ['rule:a (cs) redundant: title shared with things/b/', 'rule:b (cs) redundant: title shared with things/a/']);

@@ -2251,6 +2251,20 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .map(|a| ctx.link_audience(a, lang))
                     .collect::<Vec<_>>()),
             );
+            // The feature plays the moments its rules decided.
+            let all: Vec<String> = reg.use_cases.iter().map(|u| u.id.clone()).collect();
+            let engine: Vec<String> = reg
+                .rules
+                .iter()
+                .filter(|r| f.rules.contains(&r.id))
+                .flat_map(|r| r.engine_rules.clone())
+                .collect();
+            let cases = catalog::playing(ctx, &all, lang, |e| topics::covers(&engine, e));
+            if cases.is_empty() {
+                ctx.problem(format!("feature '{}': no situation shows it", f.id));
+            }
+            extra.insert("graphs".into(), json!(cases::graphs(&cases)));
+            extra.insert("cases".into(), json!(cases));
             extra.insert(
                 "graph_alt".into(),
                 json!(format!("{}: {}", ui("graph_alt"), t.title)),

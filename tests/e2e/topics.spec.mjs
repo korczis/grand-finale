@@ -1,13 +1,13 @@
 // The site's tags (registry/topics.toml, xtask/src/topics.rs): every page names its topics and
 // leads to them, each topic lists exactly the pages that name it and plays the moments its rules
 // decided, and its search narrows the list. Topics and pages are read from the built site.
-// @covers topic rule
+// @covers topic rule feature
 import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const urls = sitemapUrls();
 const HUBS = [`${BASE}temata/`, `${BASE}en/topics/`];
 const TOPICS = HUBS.flatMap((hub) => urls.filter((u) => u.startsWith(hub) && u !== hub));
-const RULES = urls.filter((u) => /^(pravidla|en\/rules)\/[^/]+\/$/.test(u.slice(BASE.length)));
+const RULES = urls.filter((u) => /^(pravidla|funkce|en\/rules|en\/features)\/[^/]+\/$/.test(u.slice(BASE.length)));
 const name = (url) => url.slice(BASE.length);
 const htmlOf = (url) => siteText(`${name(url)}index.html`);
 const tagsOf = (html) => [...(html.split('data-tags>')[1]?.split('</nav>')[0] ?? '').matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
@@ -77,7 +77,7 @@ for (const topic of TOPICS) {
 }
 
 for (const rule of RULES) {
-  test(`rule ${name(rule)} shows where it decides`, async ({ page }) => {
+  test(`${name(rule)} shows where it decides`, async ({ page }) => {
     await page.goto(rule);
     const moments = page.locator('[data-moment-of]');
     if (await moments.count()) {

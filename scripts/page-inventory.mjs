@@ -87,7 +87,10 @@ export function measure(html) {
     components: [...main.matchAll(/\sx-data="\s*([A-Za-z_]\w*)/g)].map((m) => m[1]),
     disclosures: tags(main, 'details').length,
     text: textOf(main),
-    prose: textOf(main.replace(/<details\b[^>]*data-engineers[\s\S]*?<\/details>/gi, ' ')),
+    // Code and what the page itself marks as English (an engine record, a cited work) is no text
+    // left untranslated.
+    prose: textOf(main.replace(/<details\b[^>]*data-engineers[\s\S]*?<\/details>/gi, ' ')
+      .replace(/<code\b[^>]*>[^<]*<\/code>/gi, ' ').replace(/<(\w+)\b[^>]*\slang="en"[^>]*>[^<]*<\/\1>/gi, ' ')),
   };
 }
 
@@ -102,7 +105,12 @@ export function readRecords(dir) {
   return out;
 }
 
-const keyOf = ({ kind, id }) => (id ? `${kind}:${id}` : kind);
+// A list names itself by its guide kind or connector facet, an entity by its id.
+const keyOf = (x) => [x.kind, x.id ?? x.catalog_key ?? [x.family, x.facet, x.value].filter(Boolean).join('/')].filter(Boolean).join(':');
+
+// What a page shows as its own: a graph it plays its own run on is its own, and a drawn person is
+// the person's on every page that tells their story.
+const sharable = (extra, v) => v.source === 'inline' || (v.type === 'graph' && Boolean(extra.sim || extra.cases)) || /\/gen\/audience-[^/]*$/.test(v.source);
 
 // The page a relation's path opens: it may name a moment on that page (?step=4#s4).
 const pageOf = (p) => p.split(/[?#]/)[0];
@@ -223,7 +231,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
   const shows = new Map();
   for (const [p, r] of records) {
     const m = seen.get(at(p));
-    for (const source of new Set((m?.visuals ?? []).map((v) => v.source))) {
+    for (const source of new Set((m?.visuals ?? []).filter((v) => !sharable(r.front.extra, v)).map((v) => v.source))) {
       const k = `${r.front.extra.kind} ${r.front.extra.lang} ${source}`;
       shows.set(k, [...(shows.get(k) ?? []), keyOf(r.front.extra)]);
     }
@@ -262,7 +270,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
       const trace = [extra.steps, extra.timeline].find((s) => Array.isArray(s) && s.some((x) => x?.engine_rule));
       if (trace && !m.components.length) add('non-interactive', lang, `${trace.length} engine steps, no component plays them`);
       if (extra.id && !m.visuals.length && !m.components.length) add('missing', lang, 'a visual or a component');
-      for (const v of new Set(m.visuals.filter((x) => x.source !== 'inline' && !(x.type === 'graph' && (extra.sim || extra.cases))).map((x) => x.source))) {
+      for (const v of new Set(m.visuals.filter((x) => !sharable(extra, x)).map((x) => x.source))) {
         const others = shows.get(`${extra.kind} ${lang} ${v}`).filter((k) => k !== key);
         if (extra.id && others.length) add('redundant', lang, `visual ${v.replace(/^.*?\/(?=gen\/|img\/)/, '')} also shown by ${others.join(', ')}`);
       }
