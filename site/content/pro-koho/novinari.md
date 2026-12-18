@@ -19,6 +19,7 @@ lang = "cs"
 og_alt = "Novinář bez signálu: zmeškaná výzva není výpadek"
 og_image = "social/cs/audience-journalists.png"
 path = "pro-koho/novinari/"
+portrait = "img/persona-journalists.webp"
 situation = "Tomáš je na reportáži. Uprostřed týdne přestane fungovat SMS brána a monitor Git kanálu nic nehlásí. Důvěryhodná osoba potřebuje vědět, jestli Tomáš mlčí, nebo jestli se jen nedá ověřit."
 steps = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví místo eskalace."]
 title_tag = "Novinář bez signálu: zmeškaná výzva není výpadek · Grand Finale"
@@ -686,6 +687,158 @@ id = "activity-is-not-confirmation"
 path = "pravidla/aktivita-neni-potvrzeni/"
 status = "implemented"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.templates]]
+id = "journalist"
+persona = "Tomáš (vymyšlená postava) je na reportáži a nemá vždy signál. O jeho podkladech se smí rozhodnout jen na základě důkazů: zmeškaná výzva sama nic neznamená a neznámý stav plán pozastaví."
+status = "simulated"
+status_label = "simulováno"
+title = "Novinář na reportáži"
+
+[extra.templates.plan]
+id = "journalist"
+path = "fixtures/plans/journalist.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/journalist.plan.json"
+
+[extra.templates.sim]
+path = "simulace/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Tomášovi přijde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má sedm dní na vědomou odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Jeho pravidlo rozhodne: eskalovat, zkusit to znovu v dalším cyklu, nebo předat člověku k posouzení."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou žádost o potvrzení s platností tři dny."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Kvórum: dva ze tří musí podepsat, že Tomáše nezastihli. Jedno potvrzené setkání cyklus uzavře."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Teprve po shodě serverů plánu a 24hodinové ochranné lhůtě dostanou redaktor a právník syntetickou složku (simulace). Podepsané odvolání v lhůtě vždy vyhraje."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Tomáše nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Tomáš odpověděl, nebo ho přítel prokazatelně zastihl: cyklus se uzavře a nic se neodešle."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Cyklus se uzavře jako zmeškaný a plán to zkusí znovu v dalším cyklu."
+
+[[extra.templates]]
+id = "journalist-cautious"
+persona = "Tomáš (vymyšlená postava) chce stejný plán, jen opatrnější: eskalovat až po druhém zmeškaném cyklu, žádat potvrzení všech tří přátel a jakoukoli nejasnou aktivitu předat člověku k posouzení."
+status = "simulated"
+status_label = "simulováno"
+title = "Opatrnější pravidlo pro novináře"
+
+[extra.templates.plan]
+id = "journalist-cautious"
+path = "fixtures/plans/journalist-cautious.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/journalist-cautious.plan.json"
+
+[extra.templates.sim]
+path = "simulace/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Tomášovi přijde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má sedm dní na vědomou odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodné pravidlo"
+node = "policy"
+text = "Opatrné pravidlo: po prvním zmeškaném cyklu to jen zkusí znovu a jakoukoli aktivitu předá člověku k posouzení."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou žádost o potvrzení a na odpověď mají pět dní."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Kvórum: potvrdit musí všichni tři. Pravidlo smí práh jen zvýšit, nikdy snížit."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Teprve po shodě serverů plánu a 24hodinové ochranné lhůtě dostanou redaktor a právník syntetickou složku (simulace). Podepsané odvolání v lhůtě vždy vyhraje."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Tomáše nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Tomáš odpověděl, nebo ho přítel prokazatelně zastihl: cyklus se uzavře a nic se neodešle."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Cyklus se uzavře jako zmeškaný; k eskalaci může vést až další zmeškaný cyklus."
 
 [extra.use_case]
 description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."

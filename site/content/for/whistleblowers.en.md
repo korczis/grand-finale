@@ -19,8 +19,10 @@ lang = "en"
 og_alt = "A confidential bundle with its own release conditions"
 og_image = "social/en/audience-whistleblowers.png"
 path = "en/for/whistleblowers/"
+portrait = "img/persona-whistleblowers.webp"
 situation = "Petra prepared a bundle for one specific journalist. She wants nobody to release it before every condition holds, and to be able to stop it at any point during the hold."
 steps = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, the friends reach a quorum, the plan's servers agree.", "A 24-hour hold runs.", "Petra signs a stand-down: nothing is released."]
+templates = []
 title_tag = "A confidential bundle with its own release conditions"
 
 [[extra.academy_links]]

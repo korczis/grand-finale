@@ -16,5 +16,6 @@ Fixture plans (grand-finale.plan/v1), signed with the published test keys by car
 | [family-legacy.plan.json](family-legacy.plan.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [journalist-cautious.plan.json](journalist-cautious.plan.json) | Synthetic journalist, cautious policy: escalate after two missed cycles |
 | [journalist.plan.json](journalist.plan.json) | Synthetic journalist: check-in every 14 days |
+| [maintainer-founder.plan.json](maintainer-founder.plan.json) | Synthetic maintainer: the handover runbook goes to the named successor alone |
 
 <!-- readme-index:end -->

@@ -8,6 +8,8 @@ weight = 8
 [extra]
 alt = "en/simulate/forged-replies/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/forged-and-replayed.scenario.json --json"
+editor = "simulace/"
 id = "forged-replies"
 kind = "simulation"
 lang = "cs"
@@ -29,6 +31,36 @@ id = "rehearse-then-review"
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
+[[extra.counter]]
+path = "simulace/potvrzeni-pritelem/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.counter]]
+path = "simulace/predani-duverneho-balicku/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.counter]]
+path = "simulace/obnova-po-ztrate-spojeni/"
+state = "effected"
+state_label = "Předáno"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.counter]]
+path = "simulace/pozdni-odpoved/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.counter]]
+path = "simulace/bezne-potvrzeni/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -36,6 +68,22 @@ path = ""
 [[extra.crumbs]]
 label = "Simulace"
 path = "simulace/"
+
+[extra.next]
+path = "simulace/aktivita-neni-potvrzeni/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Aktivita není potvrzení"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
+[extra.prev]
+path = "simulace/pozdni-odpoved/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
@@ -109,6 +157,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+1d)"
 
 [[extra.steps]]
@@ -124,6 +173,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+1d)"
 
 [[extra.steps]]
@@ -139,6 +189,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1d"
+then = "Okno skončilo potvrzením"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -158,6 +209,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+then = "Cyklus uzavřen"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -177,6 +229,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+1d"
+then = "Začíná nový cyklus"
 waiting = "Začíná nový cyklus (+14d)"
 
 [[extra.steps]]
@@ -192,6 +245,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Duplicitní záznam započten jednou (+15d)"
 
 [[extra.steps]]
@@ -207,6 +261,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Duplicitní záznam započten jednou"
 waiting = "Duplicitní záznam započten jednou (+15d)"
 
 [[extra.steps]]
@@ -222,6 +277,7 @@ n = 8
 node = ""
 node_kind = "schedule"
 offset = "+15d"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+15d1h)"
 
 [extra.steps.rule]
@@ -241,6 +297,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d1h"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+16d)"
 
 [extra.steps.rule]
@@ -260,6 +317,7 @@ n = 10
 node = "window"
 node_kind = "window"
 offset = "+16d"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+17d)"
 
 [extra.steps.rule]
@@ -279,6 +337,7 @@ n = 11
 node = "window"
 node_kind = "window"
 offset = "+17d"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+18d)"
 
 [extra.steps.rule]
@@ -298,6 +357,7 @@ n = 12
 node = "window"
 node_kind = "window"
 offset = "+18d"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+19d)"
 
 [extra.steps.rule]
@@ -317,6 +377,7 @@ n = 13
 node = "window"
 node_kind = "window"
 offset = "+19d"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
 
 [extra.steps.rule]
@@ -336,6 +397,7 @@ n = 14
 node = "window"
 node_kind = "window"
 offset = "+21d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Okno přátel skončilo (+24d)"
 
 [extra.steps.rule]
@@ -355,6 +417,7 @@ n = 15
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Okno přátel skončilo (+24d)"
 
 [extra.steps.rule]
@@ -374,6 +437,7 @@ n = 16
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Okno přátel skončilo (+24d)"
 
 [extra.steps.rule]
@@ -393,6 +457,7 @@ n = 17
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+24d)"
 
 [[extra.steps]]
@@ -408,6 +473,7 @@ n = 18
 node = "friends"
 node_kind = "attestation"
 offset = "+24d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [[extra.steps]]
@@ -423,6 +489,7 @@ n = 19
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+then = "Shoda přátel nesplněna"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
@@ -442,11 +509,12 @@ n = 20
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.steps]]
 at = "2027-01-28T09:00:00Z"
@@ -461,7 +529,19 @@ n = 21
 node = "review"
 node_kind = "pause"
 offset = "+24d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.story]
+outcome = "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví."
+situation = "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy."
+
+[extra.story.audience]
+description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [extra.use_case]
 description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."

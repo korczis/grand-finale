@@ -19,8 +19,10 @@ lang = "cs"
 og_alt = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 og_image = "social/cs/audience-self-hosters.png"
 path = "pro-koho/integratori/"
+portrait = "img/persona-self-hosters.webp"
 situation = "Provozovatel chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
+templates = []
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.academy_links]]
