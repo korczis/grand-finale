@@ -20,7 +20,9 @@ for (const [lang, home] of [['cs', BASE], ['en', `${BASE}en/`]]) {
     await page.locator('section[aria-labelledby=rules] a').first().click();
     await expect(page.locator('#engine code').first()).toBeVisible();
     await page.locator('#applied a[href*="step="]').first().click();
-    const step = new URL(page.url()).searchParams.get('step');
+    await expect(page).toHaveURL(/[?&]step=\d+/);
+    // Read in the page: page.url() may still name the page before, until Playwright hears of the move.
+    const step = await page.evaluate(() => new URLSearchParams(location.search).get('step'));
     expect(Number(step)).toBeGreaterThan(0);
     await expect(page.locator(`#s${step}`)).toHaveClass(/ring/);
     expect(page.consoleErrors).toEqual([]);

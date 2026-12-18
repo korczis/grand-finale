@@ -320,16 +320,16 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 615
+line = 616
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L615"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L616"
 
 [extra.enforced.test]
-line = 1903
+line = 1985
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1903"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1985"
 
 [[extra.examples]]
 changes = []
