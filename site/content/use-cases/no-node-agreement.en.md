@@ -537,6 +537,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -552,6 +553,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -567,6 +569,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -586,6 +589,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -605,6 +609,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -624,6 +629,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+8d)"
 
 [[extra.steps]]
@@ -639,6 +645,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+8d6h)"
 
 [extra.steps.rule]
@@ -658,6 +665,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
 [extra.steps.rule]
@@ -677,6 +685,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.steps]]
@@ -692,6 +701,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
@@ -711,6 +721,7 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
@@ -730,6 +741,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "No node agreement: pause"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.steps]]
@@ -745,6 +757,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "A node acknowledges the same state"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
@@ -764,6 +777,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "The round fails"
 waiting = "The round fails (+11d)"
 
 [[extra.steps]]
@@ -779,6 +793,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+11d1h)"
 
 [extra.steps.rule]
@@ -798,6 +813,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "A node acknowledges the same state"
 waiting = "A node acknowledges the same state (+11d1h)"
 
 [[extra.steps]]
@@ -813,6 +829,7 @@ n = 17
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "The round fails"
 waiting = "The round fails (+12d)"
 
 [[extra.steps]]
@@ -828,6 +845,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+12d"
+then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]

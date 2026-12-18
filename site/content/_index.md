@@ -195,6 +195,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.timeline]]
@@ -210,6 +211,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.timeline.rule]
@@ -229,6 +231,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.timeline]]
@@ -244,6 +247,7 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
@@ -263,6 +267,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [extra.timeline.rule]
@@ -282,6 +287,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.timeline.rule]

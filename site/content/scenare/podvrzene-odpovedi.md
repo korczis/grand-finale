@@ -301,6 +301,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+1d)"
 
 [[extra.steps]]
@@ -316,6 +317,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+1d)"
 
 [[extra.steps]]
@@ -331,6 +333,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1d"
+then = "Okno skončilo potvrzením"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -350,6 +353,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+then = "Cyklus uzavřen"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -369,6 +373,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+1d"
+then = "Začíná nový cyklus"
 waiting = "Začíná nový cyklus (+14d)"
 
 [[extra.steps]]
@@ -384,6 +389,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Duplicitní záznam započten jednou (+15d)"
 
 [[extra.steps]]
@@ -399,6 +405,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Duplicitní záznam započten jednou"
 waiting = "Duplicitní záznam započten jednou (+15d)"
 
 [[extra.steps]]
@@ -414,6 +421,7 @@ n = 8
 node = ""
 node_kind = "schedule"
 offset = "+15d"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+15d1h)"
 
 [extra.steps.rule]
@@ -433,6 +441,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d1h"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+16d)"
 
 [extra.steps.rule]
@@ -452,6 +461,7 @@ n = 10
 node = "window"
 node_kind = "window"
 offset = "+16d"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+17d)"
 
 [extra.steps.rule]
@@ -471,6 +481,7 @@ n = 11
 node = "window"
 node_kind = "window"
 offset = "+17d"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+18d)"
 
 [extra.steps.rule]
@@ -490,6 +501,7 @@ n = 12
 node = "window"
 node_kind = "window"
 offset = "+18d"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+19d)"
 
 [extra.steps.rule]
@@ -509,6 +521,7 @@ n = 13
 node = "window"
 node_kind = "window"
 offset = "+19d"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
 
 [extra.steps.rule]
@@ -528,6 +541,7 @@ n = 14
 node = "window"
 node_kind = "window"
 offset = "+21d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Okno přátel skončilo (+24d)"
 
 [extra.steps.rule]
@@ -547,6 +561,7 @@ n = 15
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Okno přátel skončilo (+24d)"
 
 [extra.steps.rule]
@@ -566,6 +581,7 @@ n = 16
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Okno přátel skončilo (+24d)"
 
 [extra.steps.rule]
@@ -585,6 +601,7 @@ n = 17
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+24d)"
 
 [[extra.steps]]
@@ -600,6 +617,7 @@ n = 18
 node = "friends"
 node_kind = "attestation"
 offset = "+24d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [[extra.steps]]
@@ -615,6 +633,7 @@ n = 19
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+then = "Shoda přátel nesplněna"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
@@ -634,6 +653,7 @@ n = 20
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
@@ -653,5 +673,6 @@ n = 21
 node = "review"
 node_kind = "pause"
 offset = "+24d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 +++

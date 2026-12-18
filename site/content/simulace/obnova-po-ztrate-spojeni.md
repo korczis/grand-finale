@@ -8,6 +8,7 @@ weight = 5
 [extra]
 alt = "en/simulate/recovery-after-lost-connection/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/partition-recovery.scenario.json --json"
 id = "recovery-after-outage"
 kind = "simulation"
 lang = "cs"
@@ -23,6 +24,54 @@ id = "unknown-is-a-state"
 path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
+[[extra.counter]]
+path = "simulace/potvrzeni-pritelem/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.counter]]
+path = "simulace/vypadek-kontaktu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.counter]]
+path = "simulace/predani-duverneho-balicku/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.counter]]
+path = "simulace/nedosazena-shoda-uzlu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.counter]]
+path = "simulace/pozdni-odpoved/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.counter]]
+path = "simulace/podvrzene-odpovedi/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.counter]]
+path = "simulace/aktivita-neni-potvrzeni/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Aktivita není potvrzení"
+
+[[extra.counter]]
+path = "simulace/bezne-potvrzeni/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -30,6 +79,22 @@ path = ""
 [[extra.crumbs]]
 label = "Simulace"
 path = "simulace/"
+
+[extra.next]
+path = "simulace/nedosazena-shoda-uzlu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
+
+[extra.prev]
+path = "simulace/predani-duverneho-balicku/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.rules]]
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
@@ -112,6 +177,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -127,6 +193,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -142,6 +209,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -161,6 +229,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -180,6 +249,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -199,6 +269,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.steps]]
@@ -214,6 +285,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
 [extra.steps.rule]
@@ -233,6 +305,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
@@ -252,6 +325,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
@@ -267,6 +341,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Shoda přátel splněna"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
@@ -286,6 +361,7 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
@@ -305,6 +381,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
@@ -320,6 +397,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Server plánu vidí jiný stav"
 waiting = "Kolo bez shody (+11d)"
 
 [[extra.steps]]
@@ -335,6 +413,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Kolo bez shody"
 waiting = "Kolo bez shody (+11d)"
 
 [extra.steps.rule]
@@ -354,6 +433,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
 [extra.steps.rule]
@@ -373,6 +453,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
 [[extra.steps]]
@@ -388,6 +469,7 @@ n = 17
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
 [[extra.steps]]
@@ -403,6 +485,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
 [[extra.steps]]
@@ -418,6 +501,7 @@ n = 19
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
 [extra.steps.rule]
@@ -437,11 +521,23 @@ n = 20
 node = "release"
 node_kind = "action"
 offset = "+12d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
+
+[extra.story]
+outcome = "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem."
+situation = "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená."
+
+[extra.story.audience]
+description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
 
 [extra.use_case]
 description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."

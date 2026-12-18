@@ -888,6 +888,15 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
         }
         out.push(v);
     }
+    // What comes next: the following step's label, or the outcome after the last one.
+    let end = reg.ui(lang, &format!("state_{}", sim.trace.status.state));
+    let labels: Vec<String> = out
+        .iter()
+        .map(|v| v["label"].as_str().unwrap_or_default().to_string())
+        .collect();
+    for (i, v) in out.iter_mut().enumerate() {
+        v["then"] = json!(labels.get(i + 1).cloned().unwrap_or_else(|| end.clone()));
+    }
     for m in missing {
         ctx.problem(m);
     }
@@ -1392,11 +1401,53 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 extra,
                 body: String::new(),
             });
-            // Simulation of the same use case.
+            // Simulation of the same use case: a story first, the engine's proof last.
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("simulation"));
             extra.insert("id".into(), json!(u.id));
             extra.insert("use_case".into(), ctx.link_use_case(&u.id, lang));
+            extra.insert(
+                "story".into(),
+                json!({"situation": t.situation, "outcome": t.outcome,
+                       "audience": auds.first().cloned()}),
+            );
+            let sim_link = |v: &UseCase| {
+                let vs = &ctx.sims[&v.scenario].trace.status.state;
+                json!({"title": v.get(lang).title, "state": vs,
+                       "state_label": reg.ui(lang, &format!("story_{vs}_title")),
+                       "path": route(Kind::Simulation, lang, Some(slug(lang, &v.slug_cs, &v.slug_en)))})
+            };
+            let plan_id = &ctx.sims[&u.scenario].plan.id;
+            let state = &ctx.sims[&u.scenario].trace.status.state;
+            let counter: Vec<Value> = reg
+                .use_cases
+                .iter()
+                .filter(|v| {
+                    let o = &ctx.sims[&v.scenario];
+                    v.id != u.id && &o.plan.id == plan_id && &o.trace.status.state != state
+                })
+                .map(sim_link)
+                .collect();
+            extra.insert("counter".into(), json!(counter));
+            let n = reg.use_cases.len();
+            extra.insert("prev".into(), sim_link(&reg.use_cases[(w + n - 1) % n]));
+            extra.insert("next".into(), sim_link(&reg.use_cases[(w + 1) % n]));
+            let fixture = format!("fixtures/scenarios/{}.scenario.json", u.scenario);
+            if !ctx.root.join(&fixture).is_file() {
+                ctx.problem(format!(
+                    "{}: the CLI command names {fixture}, which does not exist",
+                    u.id
+                ));
+            }
+            extra.insert(
+                "cli".into(),
+                json!(format!("grand-finale simulate {fixture} --json")),
+            );
+            extra.insert(
+                "player".into(),
+                json!({"nodes": st.iter().map(|v| v["node"].clone()).collect::<Vec<_>>(),
+                       "offsets": st.iter().map(|v| v["offset"].clone()).collect::<Vec<_>>()}),
+            );
             extra.insert("steps".into(), json!(st));
             extra.insert("sim".into(), summary);
             extra.insert(

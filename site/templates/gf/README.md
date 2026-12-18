@@ -31,7 +31,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [list.html](list.html) | A section's index: its items with status or simulated state, from the generated front matter. |
 | [rule.html](rule.html) | A rule: trigger, conditions, authority, time boundary, result and exceptions as a table; the engine's rule ids; source, tests and ADR; every simulation step where it decided. |
 | [simulate.html](simulate.html) | The simulation index: every branch (one per use case, its simulated end state) and the plan editor, which runs the same engine in the browser. |
-| [simulation.html](simulation.html) | One simulation: every step of the reference engine's trace for this use case (computed when the site was built), readable without JavaScript. |
+| [simulation.html](simulation.html) | One simulation as a story (knowledge simulation-design-brief-2026-12-18): who, what happened and how it ended first; the plan graph plays the engine's steps with a narration; the proof (digest, command line, input) last. |
 | [use_case.html](use_case.html) | A use case: situation, actors and inputs, the timeline derived from its simulation, the decision table, consequences for recipients, the simulation and the rules. |
 
 <!-- readme-index:end -->

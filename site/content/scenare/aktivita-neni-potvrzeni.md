@@ -220,6 +220,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Důkaz odmítnut (+3h)"
 
 [[extra.steps]]
@@ -235,6 +236,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+3h)"
 
 [[extra.steps]]
@@ -250,6 +252,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+3h"
+then = "Aktivita zaznamenána, nepotvrzuje"
 waiting = "Aktivita zaznamenána, nepotvrzuje (+1d)"
 
 [extra.steps.rule]
@@ -269,6 +272,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+then = "Aktivita zaznamenána, nepotvrzuje"
 waiting = "Aktivita zaznamenána, nepotvrzuje (+2d)"
 
 [extra.steps.rule]
@@ -288,6 +292,7 @@ n = 5
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "Aktivita zaznamenána, nepotvrzuje"
 waiting = "Aktivita zaznamenána, nepotvrzuje (+4d)"
 
 [extra.steps.rule]
@@ -307,6 +312,7 @@ n = 6
 node = "window"
 node_kind = "window"
 offset = "+4d"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [extra.steps.rule]
@@ -326,6 +332,7 @@ n = 7
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
@@ -345,6 +352,7 @@ n = 8
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
@@ -364,6 +372,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
@@ -383,6 +392,7 @@ n = 10
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
 [[extra.steps]]
@@ -398,6 +408,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [[extra.steps]]
@@ -413,6 +424,7 @@ n = 12
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Shoda přátel nesplněna"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
@@ -432,6 +444,7 @@ n = 13
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
@@ -451,5 +464,6 @@ n = 14
 node = "review"
 node_kind = "pause"
 offset = "+10d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 +++
