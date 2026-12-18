@@ -170,6 +170,10 @@ id = "simulate-plan"
 path = "akce/vyzkouset-plan/"
 title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
 
+[[extra.read_in]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
@@ -247,7 +251,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

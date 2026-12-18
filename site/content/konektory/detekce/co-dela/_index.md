@@ -82,9 +82,9 @@ label = "shoda serverů"
 path = "konektory/detekce/co-dela/shoda-serveru/"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
 id = "trusted-people"
@@ -92,14 +92,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
-
-[[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [[extra.values]]
 count = 7

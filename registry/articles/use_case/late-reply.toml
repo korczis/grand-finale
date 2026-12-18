@@ -1,0 +1,156 @@
+# A late reply: the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Spočítej si jistou rezervu: ve vzorovém plánu je to jen čas, který mají přátelé. S ochrannou lhůtou nepočítej.",
+  "Zjisti, jestli umíš odpovědět i bez svého počítače, třeba kódem z e-mailu.",
+  "Domluv se s přáteli, že jim po pozdní odpovědi sám zavoláš a hledání odvoláš.",
+  "Když odpovídáš pozdě, zkontroluj, že odpovídáš na výzvu tohoto cyklu, ne na starší zprávu.",
+  "Pusť si simulaci a zastav ji mezi Aniným podpisem a Klářinou odpovědí.",
+]
+en.checklist = [
+  "Work out the reserve you can be sure of: in the sample plan it is only the time your friends have. Do not count on the hold.",
+  "Find out whether you can answer without your own computer, for instance with the code from an e-mail.",
+  "Agree with your friends that after a late answer you will ring them yourself and call off the search.",
+  "When you answer late, make sure you are answering this cycle's check-in and not an older message.",
+  "Play the simulation and stop it between Ana's signature and Klára's answer.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Co Klářin podpis doopravdy zastavil"
+en.title = "What Klára's signature really stopped"
+cs.body = """
+Ten příběh svádí k tomu číst ho jako záchranu na poslední chvíli. Klára seběhla z hor, stihla podepsat a předání se nekonalo. Podívej se ale, v jakém stavu byl plán těsně předtím. Měl jediný podpis, Anin. K dalšímu kroku potřebuje dva ze tří přátel. Kdyby už nikdo nic neudělal, k předání by nedošlo ani tak.
+
+Plán by se po uplynutí času pro přátele prostě zastavil. A v tom je skutečný rozdíl. Když Klára odpoví, cyklus se zavře a příští výzva odejde ve svém termínu. [Zastavený plán](guide:plan-paused) se už na nic neptá a čeká, až mu Klára podepíše novou verzi. Pozdní odpověď ho nerozběhne. Její podpis tedy nezabránil předání. Uchránil plán před tím, aby zůstal stát, aniž by to komukoli oznámil.
+
+Slovo „pozdě“ tu přitom má tři různé významy. Konec okna jen mění, kdo je na řadě: předtím Klára, potom její přátelé. Konec času pro přátele rozhodne, jestli plán půjde dál, nebo se zastaví. Teprve konec ochranné lhůty je definitivní. Klára zmeškala ten první, nejmírnější ze všech. Kdo si tyhle tři konce plete, zbytečně panikaří po prvním, nebo se naopak zbytečně spoléhá na třetí.
+"""
+en.body = """
+It is tempting to read this story as a last-minute rescue. Klára ran down from the mountains, signed just in time and no handover took place. But look at the state the plan was in just before. It held a single signature, Ana's. To take the next step it needs two of three friends. If nobody had done anything more, there would have been no handover either.
+
+The plan would simply have stopped once the friends' time was up. That is the real difference. When Klára answers, the cycle closes and the next check-in goes out on its date. A [paused plan](guide:plan-paused) asks nothing any more and waits for Klára to sign a new version. A late answer does not set it going again. So her signature did not prevent a handover. It kept the plan from standing still without telling anybody.
+
+The word "late" has three different meanings here. The end of the window only changes whose turn it is: Klára's before, her friends' after. The end of the friends' time decides whether the plan goes on or stops. Only the end of the hold is final. Klára missed the first one, the mildest of all. Anyone who mixes up these three either panics needlessly after the first or relies needlessly on the third.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Proč se plán ptal hned a nečekal o den déle"
+en.title = "Why the plan asked at once instead of waiting one more day"
+cs.body = """
+Na konci okna věděl dvě věci: odpověď nepřišla a cesty ke Kláře podle hlášení fungovaly. Na odpověď měla 7 dní a [rytmus výzev](feature:regular-challenges) si nastavila sama. O hřebeni, mracích ani o zpožděném sestupu nevěděl nic. Vzorové pravidlo v takové chvíli žádný den navíc nepřidává a osloví přátele hned. Jestli má čekat déle, musíš mu to říct předem; patří to k volbě, [kdy se ptát přátel a jak dlouho čekat](feature:escalation-grace).
+
+Anin podpis přišel po 2 hodinách. Sám nic nespustil a plán ho jen založil. Dál počítal s tím, že se ještě někdo ozve.
+
+U Klářiny odpovědi pak zkoumal totéž, co by zkoumal včas: klíč, cyklus a výzvu. Jen jí dal jiný význam. Po konci okna už [vědomá odpověď](rule:deliberate-confirmation) cyklus nepotvrzuje, ale odvolává. Pro Kláru je to skoro totéž. V záznamu ale zůstane pravda: v okně se neozvala, ozvala se potom.
+
+A proč plán nepočkal, co napíše Ben? Protože Klářina odpověď není další hlas vedle Anina. Přátelé jen zastupují ji, dokud mlčí. Jakmile promluví sama, není koho zastupovat, i kdyby mezitím podepsali všichni tři a shodly se i servery.
+"""
+en.body = """
+At the end of the window it knew two things: no answer had come, and the ways to Klára had worked, as reported. She had 7 days to answer, and she had set the [rhythm of the check-ins](feature:regular-challenges) herself. Of the ridge, the clouds or the delayed descent it knew nothing. The sample rule adds no extra day at that point and turns to the friends at once. If it is to wait longer, you have to tell it in advance; that belongs to choosing [when to ask friends and how long to wait](feature:escalation-grace).
+
+Ana's signature came after 2 hours. By itself it set nothing off, and the plan just filed it. It still allowed for someone else getting in touch.
+
+With Klára's answer it then examined the same things as it would have done in time: the key, the cycle and the check-in. It only gave the answer another meaning. Once the window has ended, a [deliberate answer](rule:deliberate-confirmation) no longer confirms the cycle, it stands it down. For Klára that is almost the same. But the record keeps the truth: she was not heard from in the window, she was heard from afterwards.
+
+And why did the plan not wait to see what Ben would write? Because Klára's answer is not one more vote beside Ana's. The friends only stand in for her while she is silent. Once she speaks for herself there is nobody to stand in for, even if all three had signed by then and the nodes had agreed as well.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Cyril možná ještě pořád hledá"
+en.title = "Cyril may still be looking"
+cs.body = """
+Klára na hřebeni netušila, že se o ní mluví. Dokud neměla signál, nemohla zjistit, že okno skončilo, natož že se plán ptá jejích přátel.
+
+Ana podepsala, co věděla, a 22 hodin nato už to neplatilo. Nic špatného tím neudělala. Její podpis patří jen k tomuto cyklu a do dalšího se nepřenáší, takže Klára nezačíná příště s jedním hlasem proti sobě.
+
+Možná ale podepsala zbytečně brzy. Kdyby se jí Klára ozvala ještě ten večer a Ana připojila druhý podpis, že ji zastihla, plán by její dva podpisy vzal jako rozpor a nepočítal by ani jeden. Na „nezastihla jsem ji“ je času dost. „Zastihla jsem ji“ naopak podepiš hned, takový [podpis přítelkyně cyklus zavře](use_case:friend-confirmation).
+
+Nejzajímavější je pohled Bena a Cyrila. Mají žádost, aby se pokusili Kláru zastihnout, a plán právě přestal jejich odpověď potřebovat. Hotový plán jim má říct, že [cyklus skončil a hledat nemusí](guide:cycle-closed). Tahle verze ale jen simuluje a žádnou zprávu nepošle. Představ si Cyrila, jak po práci nasedá do auta a jede se podívat k ní domů. Jeden Klářin telefonát mu ušetří celý večer. Podpis uklidní plán, lidi musí uklidnit ona.
+
+Redaktor a právník se nedozvěděli ani to, že nějaké zpoždění bylo.
+"""
+en.body = """
+Up on the ridge Klára had no idea that she was being talked about. As long as she had no signal she could not find out that the window had ended, let alone that the plan was asking her friends.
+
+Ana signed what she knew, and 22 hours later it was no longer so. She did nothing wrong. Her signature belongs to this cycle alone and does not carry over, so Klára does not start the next one with a vote against her.
+
+But perhaps she signed sooner than she needed to. Had Klára rung her that same evening and Ana added a second signature saying they had spoken, the plan would have taken her two signatures as a contradiction and counted neither. There is plenty of time for \"I could not reach her\". Sign \"I reached her\" at once, though: that kind of [signature from a friend closes the cycle](use_case:friend-confirmation).
+
+Ben's and Cyril's view is the most interesting. They hold a request to try to get hold of Klára, and the plan has just stopped needing their answer. A finished plan is meant to tell them that [the cycle is over and they can stop looking](guide:cycle-closed). But this version only simulates and sends no message. Picture Cyril getting into his car after work to go and see whether she is at home. One phone call from Klára saves him the whole evening. The signature settles the plan; settling the people is up to her.
+
+The editor and the lawyer did not even learn that there had been a delay.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby Ben podepsal a Klára zůstala nahoře"
+en.title = "If Ben had signed and Klára had stayed up there"
+cs.body = """
+Běh by otočil jeden podpis navíc. Kdyby Kláru nezastihl ani Ben a ona mlčela dál, měli by přátelé potřebnou shodu. Pak by přišly na řadu servery a po nich lhůta 24 hodin jen pro ni. Celou tuhle cestu až do simulovaného předání projde [Janin rodinný archiv](use_case:archive-handover). Klářina odpověď by ještě celou tu dobu platila. Po předání by se už jen zapsala.
+
+Opačný směr je taky na dosah. Stačilo, aby se jí Ben dovolal do údolí a podepsal, že s ní mluvil. Cyklus by se zavřel a ona by nemusela dělat vůbec nic.
+
+Třetí možnost se netýká lidí. Kdyby nešlo doložit, že v okně fungovaly aspoň dvě ze tří cest, plán by to za ticho nepovažoval. Zastavil by se a přátel se neptal, jak ukazuje [výpadek kontaktu](use_case:contact-outage). Ana by pak neměla co podepisovat. Klára by se ale s jedinou pozdní odpovědí z pauzy nedostala.
+
+A pak je tu chyba, která se zvenku tváří jako správný krok. Klára v údolí narychlo odpoví na starší zprávu a její podpis nese číslo jiného cyklu. Plán ho nezapočítá. Ona má pocit, že je hotovo, plán dál čeká na přátele a po Anině jediném podpisu se zastaví. Proto se po pozdní odpovědi vyplatí podívat, jestli je cyklus opravdu odvolaný.
+"""
+en.body = """
+One more signature would have turned this run. If Ben had not got hold of Klára either and she had stayed silent, the friends would have had the agreement they need. The nodes would have come next, and after them a hold of 24 hours for her alone. [Jana's family archive](use_case:archive-handover) goes all that way, to a simulated handover. Klára's answer would have counted the whole time. After the handover it would only have been written down.
+
+The opposite direction is just as close. Ben only had to get her on the phone in the valley and sign that they had spoken. The cycle would have closed and she would have had nothing to do at all.
+
+The third possibility is not about people. If it could not be shown that at least two of the three ways worked during the window, the plan would not have taken it for silence. It would have stopped without asking the friends, as the [contact outage](use_case:contact-outage) shows. Ana would then have had nothing to sign. But a single late answer would not have got Klára out of that pause.
+
+And then there is a mistake that looks like the right move. Down in the valley Klára hurriedly answers an older message, and her signature carries the number of another cycle. The plan does not count it. She feels that it is done, the plan goes on waiting for the friends, and after Ana's single signature it stops. So after a late answer it pays to look whether the cycle has really been stood down.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Kolik času po termínu opravdu máš"
+en.title = "How much time you really have after the deadline"
+cs.body = """
+Pravidlo o [ochranné lhůtě a odvolání](rule:hold-and-stand-down) zní velkoryse: pozdě odpovědět smíš až do jejího konce. Neplánuj ale podle toho nejdelšího možného konce. Ta lhůta začne jen tehdy, když se shodnou přátelé i servery. Když se neshodnou, plán se zastaví dřív. Jisté jsou jen 3 dny, které mají přátelé. To je tvoje rezerva, a ještě ne zadarmo, protože po celou tu dobu tě někdo shání.
+
+Pak si vyzkoušej, čím odpovíš. Klára podepisovala klíčem, který měla v údolí po ruce. Když ho necháš doma, zachrání tě kód z původní výzvy, třeba z [potvrzení e-mailem](connector:email-check-in). Platí i pozdě. Má to druhou stranu: kdo čte tvoji poštu, může plán zastavit taky, a to až do konce lhůty.
+
+Přehraj si to [v simulaci pozdní odpovědi](simulation:late-reply) a u každého kroku si řekni, kde bys v tu dobu seděl ty a co bys měl u sebe. Jestli ti to vychází jen s velkým štěstím, potřebuješ delší okno, ne rychlejší nohy.
+
+A když se zpoždění opakuje, počítej i to, co platí ostatní. Tentokrát Ana podepsala už po 2 hodinách. Potřetí si nejspíš řekne, že Klára zase jen sestupuje. Stejnou zkušenost z dílny, kde se odpověď odkládá kvůli zakázkám, popisuje [příběh rodinné firmy](audience:family-business).
+"""
+en.body = """
+The rule on [the hold and the stand-down](rule:hold-and-stand-down) sounds generous: you may answer late right up to the end of the hold. But do not plan by the latest possible end. The hold begins only if the friends agree and then the nodes do too. If they do not, the plan stops sooner. The only certain time is the 3 days your friends have. That is your reserve, and not a free one, because all that while somebody is trying to find you.
+
+Then test what you will answer with. Klára signed with a key she had to hand in the valley. If you leave yours at home, the code from the original check-in will save you, for instance from [confirming by e-mail](connector:email-check-in). It counts late as well. There is another side to that: whoever reads your mail can stop the plan too, right up to the end of the hold.
+
+Play it [in the simulation of the late reply](simulation:late-reply), and at each step say where you would be sitting by then and what you would have with you. If it works out only with a lot of luck, you need a longer window, not faster legs.
+
+And if being late becomes a habit, count what it costs the others. This time Ana had signed after 2 hours. The third time she will probably tell herself that Klára is just on her way down again. The same experience from a workshop, where answers are put off because of orders, is told in the [story of a family business](audience:family-business).
+"""
+
+[[question]]
+cs.q = "Musím po pozdní odpovědi plán znovu spouštět?"
+en.q = "Do I have to restart the plan after a late answer?"
+cs.a = "Ne. Cyklus se zavřel a další začne ve svém termínu, 14 dní po začátku toho minulého. Něco jiného je pauza. Z té plán dostane jen nová verze, kterou [upravíš a podepíšeš](guide:revise-plan)."
+en.a = "No. The cycle has closed and the next one begins on its date, 14 days after the last one began. A pause is different. Only a new version that you [change and sign](guide:revise-plan) gets the plan out of that."
+
+[[question]]
+cs.q = "Co když se odpověď a konec ochranné lhůty sejdou ve stejnou chvíli?"
+en.q = "What if my answer and the end of the hold fall on the same moment?"
+cs.a = "Vyhráváš ty. Odpověď nebo odvolání, které plán přijme přesně na konci lhůty, ještě platí. Počítá se ale čas přijetí, ne odeslání, takže na to raději nespoléhej a pošli ji hned, jak můžeš."
+en.a = "You win. An answer or a stand-down that the plan receives exactly at the end of the hold still counts. But it goes by the time of receipt, not of sending, so do not rely on that and send it as soon as you can."
+
+[[question]]
+cs.q = "Počítá se mi zpoždění jako zmeškaný cyklus?"
+en.q = "Does being late count as a missed cycle?"
+cs.a = "Ne. Odvolaný cyklus počítadlo zmeškaných vynuluje stejně jako včasná odpověď. Hodí se to vědět u plánů, které se přátel ptají až po druhém zmeškání, jako je ten s [opatrnějším pravidlem](use_case:cautious-policy). I tam po pozdní odpovědi začínáš od nuly."
+en.a = "No. A cycle that was stood down sets the count of misses back to zero, just as an answer in time does. That is useful to know with plans that ask friends only after a second miss, such as the one with [a more cautious rule](use_case:cautious-policy). There too, you start from zero after a late answer."
+
+[[question]]
+cs.q = "Co když přítel podepíše až po mojí odpovědi?"
+en.q = "What if a friend signs only after my answer?"
+cs.a = "Cyklus je zavřený a jeho podpis na tom nic nezmění, ať v něm stojí „zastihl“, nebo „nezastihl“. Nepřičte se ani k příštímu cyklu. Stejně mu ale zavolej. Podpis poslaný po všem znamená, že tě ještě hledal."
+en.a = "The cycle is closed and their signature changes nothing about it, whether it says \"reached\" or \"not reached\". It is not added to the next cycle either. Ring them all the same. A signature sent when it is all over means that they were still looking for you."

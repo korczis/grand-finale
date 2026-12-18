@@ -38,6 +38,41 @@ const ARRIVED: [&str; 7] = [
     "došl", "docház", "doruč", "dorazil", "reach", "deliver", "arriv",
 ];
 
+/// Phrases that promise what the engine does not do, in words without punctuation. A cycle carries
+/// out at most one effect and the effect ends the plan (`eval.rs`, `End::Effected`): nothing is
+/// sent a second time, no other way steps in, and nobody is told that something failed.
+const NOT_DONE: [(&str, &[&str]); 3] = [
+    (
+        "a retry",
+        &[
+            "zkusí se znovu",
+            "se zkusí znovu",
+            "zkouší se znovu",
+            "zkusí to znovu podle pravidel",
+            "is retried",
+            "and retries",
+            "recorded and tried again",
+            "the next attempt sends",
+        ],
+    ),
+    (
+        "a fallback way",
+        &[
+            "může mít záložní",
+            "může použít záložní",
+            "může poslat oznámení i",
+            "can fall back",
+            "can name a fallback",
+            "can use a fallback",
+            "can also notify",
+        ],
+    ),
+    (
+        "a warning about a failure",
+        &["upozorní lidi", "alerts the people"],
+    ),
+];
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct StoryFile {
@@ -387,6 +422,24 @@ impl Truth {
     }
 }
 
+/// What a text promises that the engine does not do: a retry, a fallback, a warning. One list for
+/// a story, an article and a connector's own page (`connectors.rs`).
+pub fn promises(all: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for one in sentences(all) {
+        let said = format!(" {} ", words(&one).join(" "));
+        for (what, phrases) in NOT_DONE {
+            if phrases.iter().any(|p| said.contains(&format!(" {p} "))) {
+                out.push(format!(
+                    "promises {what}, which the engine does not have: '{}'",
+                    one.trim()
+                ));
+            }
+        }
+    }
+    out
+}
+
 /// What a text claims that the plan, its run or the doctrine does not allow: a duration, a share of
 /// friends, nodes or ways, the length of the hold, a challenge said to have arrived, or a word
 /// about somebody's life. One judge for a story and for an article (`articles.rs`).
@@ -432,6 +485,7 @@ pub fn claims(all: &str, truth: &Truth) -> Vec<String> {
             no(format!("says '{w}'; silence proves nothing about a life"));
         }
     }
+    out.extend(promises(all));
     out
 }
 
@@ -563,6 +617,29 @@ mod tests {
         assert!(p.contains("says the challenge arrived"), "{p}");
         let p = refused(|t| t.paragraph = t.paragraph.replace("v simulaci", "podle plánu"));
         assert!(p.contains("does not say that it was simulated"), "{p}");
+    }
+
+    #[test]
+    fn a_promise_the_engine_does_not_keep_is_refused() {
+        for said in [
+            "Selhané doručení se zkusí znovu se stejným balíčkem.",
+            "The plan records it and retries under the effect's rules.",
+            "Plán může mít záložní konektor, třeba SMS.",
+            "The plan can fall back to an email.",
+            "Žádost vyprší a plán upozorní lidi, které jsi určil.",
+        ] {
+            assert_eq!(promises(said).len(), 1, "{said}");
+        }
+        for kept in [
+            "Selhané doručení dnešní verze neopakuje.",
+            "Today's version does not retry a failed delivery.",
+            "Cyklus se zavřel a servery to zkusily znovu ve druhém kole.",
+            "The plan has no fallback way.",
+        ] {
+            assert_eq!(promises(kept), Vec::<String>::new(), "{kept}");
+        }
+        let p = refused(|t| t.limit += " Zpráva se zkusí znovu.");
+        assert!(p.contains("promises a retry"), "{p}");
     }
 
     #[test]

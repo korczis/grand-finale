@@ -1,0 +1,176 @@
+# Release connectors: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyber jednu věc, která by někomu opravdu chyběla, a napiš k ní jedno jméno.",
+  "Dopiš, co má ten člověk druhý den udělat. Když to nevíš, předání ještě není hotové.",
+  "Zjisti, jestli ti totéž nenabízí přímo služba, kde věc leží, a nastav to tam.",
+  "Pošli příjemci neškodný soubor stejného druhu a nech si ukázat, že ho otevřel.",
+  "Projdi obsah očima cizího člověka: čí jméno, tvář nebo adresa v něm nemá být?",
+  "Řekni příjemci, od koho zpráva přijde a co v ní nikdy nebude.",
+  "Napiš si do kalendáře, kdy obsah znovu přečteš.",
+]
+en.checklist = [
+  "Pick one thing somebody would truly miss and put one name next to it.",
+  "Add what that person should do the next day. If you do not know, the handover is not ready.",
+  "Find out whether the service that holds the thing offers the same itself, and set it up there.",
+  "Send the recipient a harmless file of the same kind and have them show you it opens.",
+  "Read the content with a stranger's eyes: whose name, face or address should not be in it?",
+  "Tell the recipient who the message will come from and what it will never contain.",
+  "Put a date in your calendar for reading the content again.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Představ si den poté"
+en.title = "Picture the day after"
+cs.body = """
+U předání se snadno přemýšlí o sobě: co chci vzkázat, co mám kde uložené. Užitečnější je přeskočit o kousek dál. Předání proběhlo, je ráno a někdo drží v ruce to, co jsi mu nechal. **Co s tím udělá a co z toho už nikdo nevezme zpátky?**
+
+Z té otázky vyrostou tři jednodušší. Kdo všechno to uvidí: jeden člověk, tým, nebo každý? Dá se to později odebrat? A má příjemce dost na to, aby s tím něco svedl? Podle nich se tu vybírá líp než podle toho, jestli jde o soubor, nebo o účet.
+
+Řekněme rovnou i to nepříjemné. V celém seznamu není nic, co by šlo vrátit úplně. Některé přístupy se dají později zrušit, ale co si někdo mezitím přečetl, to už ví. Proto před předáním běží [ochranná lhůta, ve které můžeš všechno zastavit](topic:stopping). Poslední pohodlná chvíle na změnu názoru je před ní a během ní, ne po ní. Pouhé upozornění ale takovou pojistku nemá. [Zpráva o tom, že se Mai neozvala](use_case:evening-walk), odejde v simulaci hned po shodě serverů, a proto v ní nesmí být nic, co bys chtěl brát zpátky.
+
+Dnes je to celé jen nanečisto. Simulace zapíše vymyšlený dokument do vlastního šuplíku a nikomu nepošle nic.
+"""
+en.body = """
+With a handover it is easy to think about yourself: what I want to say, what I keep where. It is more useful to skip a little further ahead. The handover has taken place, it is morning, and somebody is holding what you left them. **What will they do with it, and which part can nobody take back any more?**
+
+Three simpler questions grow out of that one. Who will see it: one person, a team, or everyone? Can it be withdrawn later? And does the recipient have enough to do something with it? They are a better guide here than asking whether the thing is a file or an account.
+
+Let us say the unpleasant part straight away. Nothing on the whole list can be undone completely. Some access can be cancelled later, but what somebody has read in the meantime, they know. That is why [a hold in which you can stop everything](topic:stopping) runs before a handover. The last comfortable moment to change your mind is before it and during it, not after. A mere notice has no such safeguard, though. [The message that Mai has not checked in](use_case:evening-walk) goes out in the simulation as soon as the servers agree, so it must hold nothing you would want to take back.
+
+Today all of this is only a rehearsal. The simulation puts a made-up document into a drawer of its own and sends nothing to anyone.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Říct, dát, pustit dovnitř, zveřejnit"
+en.title = "Tell, give, let in, publish"
+cs.body = """
+**Něco říct.** Zpráva jen informuje a neotvírá žádné dveře. [E-mail blízkým](connector:email-message) unese souvislosti. [SMS o vyzvednutí](connector:sms-retrieval-notice) má jen říct, že něco čeká na známém místě. Pozor na dvě týmové varianty: [zpráva do společného kanálu](connector:team-notification) jde všem, kdo v něm zrovna jsou, kdežto [upozornění vybraným kolegům](connector:team-escalation) jen jmenovaným. Simulace zná základ všech zpráv, skutečné odesílání neexistuje.
+
+**Něco dát.** Příjemce má vlastní kopii a ta je jeho. [Soukromé dokumenty](connector:private-document-handover) poslouží doma, [osobní dopisy](connector:personal-letters) patří jednomu čtenáři, [šifrovaný archiv](connector:encrypted-archive) se má hodit na citlivý materiál. V simulaci si přehraješ jen předání vymyšleného dokumentu. Dopisy a archiv jsou popsané, ale žádný příklad je nepoužívá, a šifrování hotové není. Nic citlivého sem tedy nepatří.
+
+**Někoho pustit dovnitř.** Věc zůstane u tebe a příjemce k ní dostane přístup. Tak mají fungovat [sdílená složka na disku](connector:cloud-drive-delegation) nebo [pozvánka do repozitáře](connector:collaborator-access). Přístup půjde odebrat, stažené soubory ne. Obojí je zatím jen návrh a v simulaci to nenajdeš.
+
+**Předat klíče.** Nejcitlivější skupina. Hesla, kódy i tokeny jsou pouhé návrhy a jediná věc se základem v simulaci je [balíček pro obnovu](connector:recovery-package).
+
+**Zveřejnit nebo spustit.** Web, článek, příspěvek, otevřený repozitář, převod domény i automatický postup: samé návrhy. Zveřejnění uvidí kdokoli a [uložení do sítě, odkud nejde mazat](connector:content-addressed-storage), je jeho nejtvrdší podoba.
+"""
+en.body = """
+**Tell something.** A message only informs and opens no doors. [An e-mail to those close to you](connector:email-message) can carry the background. [A text about collecting something](connector:sms-retrieval-notice) should only say that a thing is waiting in a known place. Mind the two team versions: [a message to a shared channel](connector:team-notification) goes to whoever happens to be in it, while [an alert to chosen colleagues](connector:team-escalation) goes only to those you named. The simulation knows the basis of all messages, real sending does not exist.
+
+**Give something.** The recipient has a copy of their own, and it is theirs. [Private documents](connector:private-document-handover) serve the household, [personal letters](connector:personal-letters) belong to one reader, and [the encrypted archive](connector:encrypted-archive) is meant for sensitive material. In the simulation you can play only the handover of a made-up document. Letters and the archive are documented, but no example uses them, and the encryption is not built. So nothing sensitive belongs here.
+
+**Let somebody in.** The thing stays with you and the recipient gets access to it. That is how [a shared folder on a drive](connector:cloud-drive-delegation) or [an invitation to a repository](connector:collaborator-access) should work. Access will be possible to withdraw, downloaded files will not. Both are only proposals so far and you will not find them in the simulation.
+
+**Hand over keys.** The most delicate group. Passwords, codes and tokens are mere proposals, and the only item with a basis in the simulation is [the recovery package](connector:recovery-package).
+
+**Publish or set going.** A website, an article, a post, an opened repository, a transferred domain and an automatic procedure: proposals, every one. Anybody can see a publication, and [storage in a network where nothing can be deleted](connector:content-addressed-storage) is its hardest form.
+"""
+
+[[section]]
+id = "together"
+cs.title = "Zpráva, obsah a přístup zvlášť"
+en.title = "Message, content and access kept apart"
+cs.body = """
+Nejlepší kombinace je nenápadná: zpráva řekne, že něco čeká, a obsah leží jinde. Kdo zachytí SMS, dozví se, že existuje dopis, ne co v něm stojí. Podobně spolu drží [příručka k provozu](connector:infrastructure-runbook) a přístupy. Příručka popisuje, co běží, a na hesla jen odkáže. Když unikne jedna část, druhá tím nepadne.
+
+Tři kombinace naopak jen vypadají bezpečně:
+
+- **Archiv a klíč stejnou cestou.** Zámek, ke kterému přiložíš klíč do téže obálky, nic nezamyká.
+- **Dva příjemci pro jistotu.** Zvýšíš šanci, že se to k někomu dostane, a stejně tak i šanci, že to unikne. Pokud má každý vědět něco jiného, je na to [balíček rozdělený podle lidí](connector:multi-recipient-package).
+- **Zveřejnění jako záloha předání.** Když soukromé předání selže, je potřeba druhý příjemce, ne celý svět.
+
+Počítej také s tím, že dnešní cyklus končí nejvýš jedním účinkem. Zpráva hned a dokument později, každý za jiných podmínek, to je zatím jen záměr.
+
+K té volbě patří i délka lhůty. U Janina archivu, který čeká na jednoho bratra, je ochranná lhůta 24 hodin. Marek má 72 hodin, protože by se předání dotklo mnoha projektů. Čím víc lidí to zasáhne, tím víc času si nech. U prosté prosby o zavolání by ale dlouhé čekání jen škodilo.
+"""
+en.body = """
+The best combination is a modest one: a message says that something is waiting, and the content lies elsewhere. Whoever intercepts the text learns that a letter exists, not what it says. [The handbook for running things](connector:infrastructure-runbook) and access belong together in the same way. The handbook describes what is running and merely points to the passwords. If one part leaks, the other does not fall with it.
+
+Three combinations, on the other hand, only look safe:
+
+- **Archive and key by the same way.** A lock with its key in the same envelope locks nothing.
+- **Two recipients to be sure.** You raise the chance that it gets to somebody, and just as much the chance that it leaks. If each should know something different, there is [a package divided by person](connector:multi-recipient-package).
+- **Publication as a backup for a handover.** When a private handover fails, you need a second recipient, not the whole world.
+
+Bear in mind, too, that a cycle today ends in one effect at most. A message at once and a document later, each on its own terms, is only an intention so far.
+
+The length of the hold is part of the choice. For Jana's archive, meant for one brother, the hold is 24 hours. Marek has 72 hours, because the handover would touch many projects. The more people it affects, the more time you should leave. For a simple request to ring you, though, a long wait would only do harm.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Předat neznamená, že to umí použít"
+en.title = "Handed over does not mean usable"
+cs.body = """
+Nejčastější omyl není únik, ale neporozumění. Otec dostane soubor, který jeho tablet neotevře. Kolegyně dostane popis serverů a netuší, co je naléhavé. Sestra uvidí zprávu od neznámého odesílatele a rozumně ji smaže, protože vypadá jako podvod. Plán v tu chvíli zapíše, že účinek proběhl. O tom, jestli pomohl, neví nic.
+
+S tím souvisí stáří. Návod, který platil při podpisu plánu, může za rok posílat nástupce na server, který už neběží. Starý popis je horší než žádný, protože mu člověk věří. Napiš do něj datum a jméno někoho, kdo se v tom vyzná a komu se dá zavolat. Takový řádek často pomůže víc než dalších deset stránek.
+
+Druhý omyl se skrývá v obsahu. Na fotkách jsou cizí děti, v archivu smlouvy třetích lidí, ve starém kódu heslo, na které všichni zapomněli. Ty jsi s předáním souhlasil, oni ne. U soukromého předání to poškodí pár lidí, u zveřejnění to už nikdo neuhlídá. Projdi to předem, dokud stačí mazat.
+
+A pak je tu slovo „odvolatelné“. Svádí k tomu, dát přístup velkoryse a spoléhat, že se pak zase vezme. Jenže kdo to udělá, když právě ty nejsi k zastižení? Ber odvolání přístupu jako úklid, ne jako brzdu. Brzda je [tvoje slovo před koncem lhůty](rule:hold-and-stand-down), a tím může být odvolání i obyčejná pozdní odpověď.
+
+Ještě jedna věc pro ty, kdo předávají citlivé věci. Dokud není hotové [šifrování balíku pro příjemce](feature:encrypted-bundle), mohl by si ho přečíst i ten, kdo by plán provozoval. Skutečný materiál sem proto zatím nedávej.
+"""
+en.body = """
+The most common failure is not a leak, it is confusion. A father receives a file his tablet will not open. A colleague receives a description of servers and has no idea what is urgent. A sister sees a message from an unknown sender and sensibly deletes it, because it looks like a scam. At that moment the plan records that the effect took place. Whether it helped, it does not know.
+
+Age belongs here too. Instructions that were right when you signed the plan may, a year later, send a successor to a server that no longer runs. An old description is worse than none, because people trust it. Put a date in it, and the name of somebody who knows their way around and can be rung. Such a line often helps more than ten further pages.
+
+The second failure hides in the content. There are other people's children in the photographs, third parties' contracts in the archive, and in the old code a password everybody forgot. You agreed to the handover, they did not. In a private handover that hurts a few people, in a publication nobody can contain it any more. Go through it beforehand, while deleting is still enough.
+
+Then there is the word "revocable". It tempts you to give access generously and trust that it can be taken away again. But who will do that when you are the very person who cannot be found? Treat withdrawing access as tidying up, not as a brake. The brake is [your word before the hold ends](rule:hold-and-stand-down), and that can be a stand-down or simply a late answer.
+
+One more thing for those who pass on sensitive material. Until [encrypting the bundle for its recipient](feature:encrypted-bundle) is built, whoever ran the plan could read it as well. So do not put real material here yet.
+"""
+
+[[section]]
+id = "start"
+cs.title = "Jedna věc, jeden člověk, jedna zkouška"
+en.title = "One thing, one person, one trial"
+cs.body = """
+Začni tím, co nemusí počkat na nás. Pokud jde o účet Google, nastav si [správce neaktivního účtu](out:google-inactive-account). Na zařízeních Apple je to [kontakt pro odkaz účtu](out:apple-legacy-contact). Hesla často vyřeší [nouzový přístup přímo ve správci hesel](out:bitwarden-emergency-access). Tyhle cesty fungují dnes a heslo přitom nikomu nediktuješ. Na seznamu ti pak zbude jen to, co žádná služba nepokryje.
+
+Z toho zbytku vezmi jedinou věc a sepiš k ní dvě věty: co to je a co s tím. Když se ti do dvou vět nevejde, je to nejspíš víc předání najednou. Rozhodnout, co je soukromé a co už veřejné, ti pomůže lekce o [příjemci a kontrole](lesson:recipient-and-control).
+
+Pak se podívej, jak předání vypadá v běhu. Dobře to ukazuje [předání projektu Markovu nástupci](simulation:maintainer-handover), kde si všimni hlavně toho, co nástupce nedostal. Porovnej si s tím svůj seznam: kolik z něj je obsah a kolik jsou práva, která musí převést někdo jiný?
+
+Nakonec pozvi příjemce na kávu a ukaž mu, jak bude zpráva vypadat. Je to možná divný hovor, ale lepší než překvapení. A pokud odmítne, víš to včas a můžeš vybrat někoho dalšího.
+"""
+en.body = """
+Begin with what need not wait for us. If it is a Google account, set up its [Inactive Account Manager](out:google-inactive-account). On Apple devices there is the [Legacy Contact](out:apple-legacy-contact). Passwords are often settled by [emergency access in the password manager itself](out:bitwarden-emergency-access). These ways work today, and you never have to read a password out to anyone. Your list is then left with only the things no service covers.
+
+From what remains take a single thing and write two sentences about it: what it is and what to do with it. If two sentences will not hold it, it is probably several handovers at once. The lesson on [the recipient and staying in control](lesson:recipient-and-control) helps you decide what is private and what is already public.
+
+Then look at a handover in a run. [Passing the project to Marek's successor](simulation:maintainer-handover) shows it well, and what to notice there is mainly what the successor did not receive. Compare it with your own list: how much of it is content, and how much is rights that somebody else has to transfer?
+
+Finally, invite the recipient for coffee and show them what the message will look like. It may be an odd conversation, but it beats a surprise. And if they say no, you know in time and can choose somebody else.
+"""
+
+[[question]]
+cs.q = "Dozví se příjemce, že ho mám v plánu?"
+en.q = "Will the recipient find out that they are in my plan?"
+cs.a = "Od plánu ne, dokud se nic nepředává. Řekni mu to ale sám. Kdo nic neví, může zprávu považovat za podvod nebo se polekat. Co k němu přijde a co ne, si můžete spolu přečíst na stránce o [roli příjemce](guide:recipient)."
+en.a = "Not from the plan, as long as nothing is being handed over. But do tell them yourself. Somebody who knows nothing may take the message for a scam, or get a fright. You can read together what will come to them and what will not on the page about the [part of the recipient](guide:recipient)."
+
+[[question]]
+cs.q = "Kde moje věci leží, než se předají?"
+en.q = "Where are my things kept until they are handed over?"
+cs.a = "Dnes nikde, protože žádné skutečné věci plán nepřijímá. Simulace pracuje s vymyšleným dokumentem. Originály si nech tam, kde jsou, a do zkoušky piš jen názvy, které nic neprozradí. Pozor, krátkou větu jde z jejího otisku uhodnout."
+en.a = "Nowhere today, because the plan takes in no real things. The simulation works with a made-up document. Leave the originals where they are, and in a trial use only labels that give nothing away. Beware, a short sentence can be guessed from its digest."
+
+[[question]]
+cs.q = "Může se předání spustit dvakrát?"
+en.q = "Could a handover run twice?"
+cs.a = "V simulaci ne. Každý účinek má stálé označení, a i když se servery rozpadnou a zase spojí, [zapíše se právě jednou](use_case:recovery-after-outage). U skutečných služeb to bude těžší slib: zprávu, kterou pošta doručí dvakrát, plán nevidí."
+en.a = "Not in the simulation. Every effect has a fixed label, and even when the servers fall apart and join up again, [it is recorded exactly once](use_case:recovery-after-outage). With real services that promise will be harder: the plan cannot see a message the post delivers twice."
+
+[[question]]
+cs.q = "Je předání přes plán totéž co závěť?"
+en.q = "Is a handover through a plan the same as a will?"
+cs.a = "Není. Plán předá obsah, ne majetek ani práva k němu. Předaná kopie závěti také závěť nenahradí. Kdo potřebuje rozhodnout o dědictví, ať jde k notáři. V Česku ho najde v [seznamu Notářské komory](out:czech-notaries)."
+en.a = "It is not. A plan passes on content, not property or rights to it. Nor does a copy of a will that was handed over replace the will. If you need to decide about an inheritance, see a notary. In Czechia you will find one in the [list of the Chamber of Notaries](out:czech-notaries)."

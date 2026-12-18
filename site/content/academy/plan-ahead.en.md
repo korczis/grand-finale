@@ -108,13 +108,13 @@ text = "The conditions do not matter, the friends decide."
 why = "Friends attest only whether they are in contact with you. What is handed over, to whom and when is what you set in the plan beforehand."
 
 [[extra.connectors]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 id = "personal-letters"
 path = "en/connectors/release/personal-letters/"
 title = "Farewell letters that reach only the person they are for"
 
 [[extra.connectors]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 id = "photo-video-delivery"
 path = "en/connectors/release/photo-and-video-delivery/"
 title = "Family photos and videos for your people, when you no longer can"
@@ -237,6 +237,18 @@ title = "Travelling solo: a stand-down sent ahead is not enough"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
+
+[[extra.read_in]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
 
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."

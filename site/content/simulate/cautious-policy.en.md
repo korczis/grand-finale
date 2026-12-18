@@ -462,6 +462,34 @@ state = "paused"
 state_label = "Paused"
 title = "Activity is not confirmation"
 
+[[extra.read_in]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.read_in]]
+path = "en/connectors/detection/legal-document-verification/"
+title = "A legal document as a plan condition, never authorization"
+
+[[extra.read_in]]
+path = "en/connectors/detection/death-record-evidence/"
+title = "Death record evidence: a careful condition for final effects"
+
+[[extra.read_in]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.read_in]]
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
+
+[[extra.read_in]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
+
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 id = "policy-proposes-host-enforces"

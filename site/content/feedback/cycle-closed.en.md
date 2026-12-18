@@ -163,6 +163,14 @@ title = "Confirmation receipt: your answer counts"
 path = "en/for/living-alone/"
 title = "Living alone: answer now and then, and keep your peace"
 
+[[extra.read_in]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

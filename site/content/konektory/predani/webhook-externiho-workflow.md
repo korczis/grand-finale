@@ -38,6 +38,105 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[extra.article]
+characters = 4161
+checklist = ["Zjisti, kdo uvidí jako první, že událost přišla, a jestli ví, co má udělat.", "Sepiš, koho zasáhne, když se postup spustí zbytečně.", "Vlož mezi událost a první nevratný krok člověka, který smí říct ne.", "Pošli systému událost s pokaženým podpisem. Když projde, nic nezapojuj.", "Obnov přijímací systém ze zálohy a pošli mu starou testovací událost ještě jednou."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.article.links]]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.article.links]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.article.links]]
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.article.links]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+
+[[extra.article.links]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.links]]
+path = "simulace/nedosazena-shoda-uzlu/"
+title = "Simulace: Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
+
+[[extra.article.links]]
+path = "architektura/samohostovane-kontroly/"
+title = "Pravidelné kontroly a eskalace na vlastním počítači"
+
+[[extra.article.links]]
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.article.questions]]
+a = "Podle návrhu ne, a je to dobře. Událost zůstane v provozních záznamech a v zálohách, kde ji uvidí lidé, kteří o plánu nic nevědí. Význam ať je popsaný u příjemce. Dokument patří jmenovanému člověku jinou cestou."
+q = "Můžu do události přidat jméno nebo odkaz na dokument?"
+
+[[extra.article.questions]]
+a = "Plánem ne. [Tvoje odvolání](/grand-finale/akce/odvolat/) platí do konce [ochranné lhůty](/grand-finale/slovnik/#hold), potom se už jen zapíše. Domluv se proto s provozovatelem na jeho vlastní brzdě: kdo ji smí použít, jak ho seženeš a od kterého kroku už nepomůže."
+q = "Dá se spuštěný postup ještě zastavit?"
+
+[[extra.article.sections]]
+body = """
+Představ si obyčejné ráno v organizaci, kde Marek koordinuje dobrovolníky. Do systému přijde událost: [otisk plánu](/grand-finale/slovnik/#plan-digest), číslo [cyklu](/grand-finale/slovnik/#cycle), označení [účinku](/grand-finale/slovnik/#action), jednorázové číslo a podpis. Žádné jméno, žádná prosba. Koordinátorka Jana na ni koukne a má hned vědět, co znamená. Jestli neví, je celé spojení k ničemu.
+
+Překlad proto patří na její stranu. Vedle přijímacího skriptu má ležet text psaný pro lidi: Marek neodpověděl, [přátelé](/grand-finale/slovnik/#friend) podepsali, že ho nezastihli, a jeho [plán](/grand-finale/slovnik/#plan) došel až na konec. Proč mlčí, z toho nevyplývá. Zavolej jeho rodině. Rozpis sestav bez něj. Transporty neruš, dokud to neschválí člověk.
+
+Nejlepší první krok bývá nudný: založit úkol, rozsvítit upozornění. Planý poplach tím nikomu neublíží. Jakmile má událost sama mazat, rušit nebo [něco zveřejňovat](/grand-finale/konektory/predani/zverejneni-webove-stranky/), přesunul jsi nevratné rozhodnutí do skriptu. A ten o [pojistkách na cestě k účinku](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/) nic neví."""
+id = "article-day"
+title = "Pět údajů a žádné vysvětlení"
+
+[[extra.article.sections]]
+body = """
+Má-li reagovat člověk, pošli mu zprávu, které rozumí. [Upozornění vybraným kolegům](/grand-finale/konektory/predani/upozorneni-tymu/) nese větu, webhook nese čísla. Posílat událost do systému, který z ní stejně jen vyrobí e-mail, znamená přidat si další místo, kde se to pokazí.
+
+Webhook se vyplatí, když na druhé straně běží zavedený postup, který někdo udržuje a zkouší i bez tebe. Tomu stačí vědět, že nastala jedna předem dohodnutá věc. Když by sis ho kvůli plánu musel teprve napsat, je ti blíž [spuštění schváleného postupu](/grand-finale/konektory/predani/spusteni-schvaleneho-postupu/), kde schvaluješ podmínky i samotný krok. Cena webhooku je právě v té hranici: co je za ní, neřídíš a nezastavíš.
+
+Nezaměň ho s jmenovcem na vstupu. [Podepsaným webhookem](/grand-finale/konektory/detekce/podepsany-webhook/) bys plánu odpovídal, že jsi tady. Tímhle naopak plán oznamuje něco ven. A jsou-li za hranicí lidé, kteří o tvém plánu nevědí a může se jich dotknout, nezapojuj ho, dokud jim to někdo neřekne."""
+id = "article-choose"
+title = "Kdo na druhém konci čte?"
+
+[[extra.article.sections]]
+body = """
+Jana s Markem vyzkoušeli, že druhou stejnou událost protokol pozná a nechá být. Platí to, dokud si systém pamatuje čísla, která už viděl. Teď si představ poruchu disku. Událost stihla projít, ale odpověď se ztratila. Správce obnoví systém ze starší zálohy, ve které to číslo ještě není. Plán má podle návrhu poslat událost znovu pod stejným číslem. Protokol ho nezná a rozběhne všechno podruhé.
+
+Co to způsobí, záleží na konci řetězu. Dvojí úkol někdo zavře. Dvakrát rozeslaný pokyn k přesunu může vyslat lidi na cestu, která už není bezpečná. Podpis seděl pokaždé. Chyběla paměť.
+
+Seznam použitých čísel proto ukládej mimo systém, který se obnovuje. Kroky piš tak, aby druhé provedení nic nezměnilo. A po každé obnově nech události chvíli jen zapisovat. Plán sám umí v simulaci [provést účinek právě jednou](/grand-finale/scenare/obnova-po-ztrate-spojeni/), jenže ten slib končí přede dveřmi příjemce."""
+id = "article-trouble"
+title = "Záloha, která zapomněla"
+
+[[extra.article.sections]]
+body = """
+Plán zatím žádnou událost neodešle a simulace ji nezná. Druhá strana je ale celá tvoje. Napiš si malý testovací odesílatel s vlastním klíčem a pošli čtyři zprávy: správnou, tutéž podruhé, s pokaženým podpisem a pro [neznámý](/grand-finale/slovnik/#unknown) účinek. Projít smí jen první. Potom připoj jediný krok, nejlíp upozornění pro Janu, a za něj tlačítko, které mačká člověk. Pro den, kdy Jana není, jmenuj někoho dalšího.
+
+V simulaci si pak přehraj [běh, ve kterém se servery neshodly](/grand-finale/simulace/nedosazena-shoda-uzlu/). Pro příjemce z něj plyne něco nenápadného: nepřijde nic, ani slovo o tom, že [plán stojí](/grand-finale/zpetna-vazba/plan-pozastaven/). Když tedy webhook mlčí, neznamená to, že je všechno v pořádku.
+
+Zastavený plán pozná jen člověk, který čte jeho záznam. Určete, kdo to bude, a spojte to se [zkouškou, která se opakuje](/grand-finale/akademie/zkouska-a-revize/). Co jde z plánu provozovat doma dnes a co je teprve návrh, vysvětluje stránka o [postupech na vlastních strojích](/grand-finale/architektura/samohostovane-kontroly/)."""
+id = "article-today"
+title = "Přijímací stranu postavíš už teď"
+
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
@@ -165,6 +264,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
 [[extra.related]]
 description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
 family = "release"
@@ -226,14 +329,9 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#predat-spravu-nebo-spustit-postup"
@@ -242,7 +340,7 @@ title = "Předat správu nebo spustit postup"
 [extra.text]
 configure = ["Domluv se s provozovatelem přijímajícího systému, co událost spustí a kdo to schválí.", "Dej mu veřejný klíč plánu a ověř, že podpis a jednorázové číslo opravdu kontroluje.", "Ujisti se, že událost nenese nic víc než otisk plánu, cyklus, efekt a jednorázové číslo.", "Rozhodni, co se má stát, když příjemce neodpoví nebo událost odmítne.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic neodešle."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje, že bez shody se nic nestane a žádná událost neodejde. Samotné odeslání události simulace zatím nemodeluje."
-failure = "Když příjemce neodpoví nebo událost odmítne, plán zapíše výsledek s důvodem a zkusí to znovu podle pravidel efektu se stejným jednorázovým číslem, takže příjemce pozná opakování a nejedná dvakrát. Plán nikdy nepošle událost jinam, než jsi určil."
+failure = "Když příjemce neodpoví nebo událost odmítne, plán zapíše výsledek s důvodem. Opakovat událost dnešní verze neumí; skutečný nosič by ji poslal se stejným jednorázovým číslem, aby příjemce opakování poznal a nejednal dvakrát. Plán nikdy nepošle událost jinam, než jsi určil."
 inputs = ["schválený plán s pravidlem pro tento efekt", "adresa příjemce a jeho souhlas"]
 interacts = "Hodí se tam, kde už existuje vlastní proces: krizový protokol organizace, rotace služby, automatizace týmu. Zveřejnění stránky nebo dokumentu jsou samostatné efekty; webhook je nenahrazuje."
 name = "Webhook pro externí workflow"

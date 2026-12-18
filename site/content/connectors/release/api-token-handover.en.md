@@ -38,6 +38,93 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 
+[extra.article]
+characters = 4965
+checklist = ["List the tokens your operations rest on: name, purpose, every place it is stored and when it expires.", "Mark for each whether it hangs on your personal account or on an account of the operation.", "Invite your successor to the service's team now, with a role that only lets them look.", "Replace one unimportant token together and write down what surprised you.", "Ask a lawyer who may see your customers' data after you."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.article.links]]
+path = "en/connectors/release/ssh-key-handover/"
+title = "SSH access to your servers without sharing your key"
+
+[[extra.article.links]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.article.links]]
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.article.links]]
+path = "en/simulate/no-node-agreement/"
+title = "Simulation: Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
+[[extra.article.links]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.article.questions]]
+a = "It is not. It stays in the history and in every copy somebody has downloaded. Treat it as leaked: revoke it, issue a new one and check whether anyone used it in the meantime. Only then is it worth cleaning up the history."
+q = "I found a token in an old commit. Is deleting it enough?"
+
+[[extra.article.questions]]
+a = "Yes, but you must not be the only one who knows. A token that quietly expires stops the operation as surely as an outage. Put the date in a calendar that two people can see, with a link to the steps for replacing it."
+q = "Should a token expire if one day I may not be there?"
+
+[[extra.article.sections]]
+body = """
+A customer pays, the shop sends a receipt, and at night a backup is stored. Lea is not there for any of it. Tokens do the work for her: one creates payments, another stores the backups, a third puts a new version on the website. She made them once in an afternoon and has not thought of them since.
+
+That is how a token differs from the key to a workshop. The key at least hangs on a hook. A token lies in the settings of a server, in a nightly job, and perhaps on a laptop nobody has opened for half a year. Tomáš, who is to take over one day, does not know about it. He would notice it only by what stopped coming.
+
+So the first question is not how to hand the token over, but what comes to a halt without it. The answer belongs in the [operations runbook](/grand-finale/en/connectors/release/infrastructure-runbook-handover/). The token's name, its purpose and where it is used may stand there, because they open no door. Only its value is secret, and that must stay out of the runbook."""
+id = "article-day"
+title = "A worker nobody sees"
+
+[[extra.article.sections]]
+body = """
+Ask this about each one separately. A personal token was issued under your name and lives with you. At a number of services it stops working the moment somebody removes you from the team. A token issued for a machine or for a project survives your leaving, and you need not hand it to anyone.
+
+So the cheapest handover is a rebuild. Replace the personal tokens with operational ones while you are there. It costs an afternoon and a few short outages that you time yourself. If you do not, Tomáš pays the same price, only on the worst day and without you. The [plan](/grand-finale/en/glossary/#plan) is then left with a small job: giving your successor a role they can work with.
+
+A token does not fit everywhere, though. A machine of your own is entered with [a key that belongs to your successor](/grand-finale/en/connectors/release/ssh-key-handover/). And if it is mainly about source code, start with [an invitation to the repository](/grand-finale/en/connectors/release/collaborator-access-grant/). It is cheaper, because it gives nobody the right to touch the money."""
+id = "article-choose"
+title = "Does the token belong to you or to the operation?"
+
+[[extra.article.sections]]
+body = """
+Tomáš takes over and does what any careful person would do. He finds Lea's old token and revokes it. The website runs and nothing shines red. Only in the evening does he notice that not one payment has gone through since the morning. The token was stored in one more place, and the list did not mention it. With backups it would be worse: one that was never made does not speak up.
+
+The safe order is different. Issue a new token, replace it everywhere, check that nobody uses the old one any more, and only then revoke it. Many services show when a token was last used, and you will not find a better check. The exception is a suspicion that it leaked. Then revoke it at once and put up with the outage.
+
+At the other end are people who have never heard of any plan. Depending on its rights, a payment token can refund money or read customers' names and addresses. Revoking it stops further requests, but it brings back neither a downloaded list nor money already sent. So not even [whoever runs the plan](/grand-finale/en/people/operator/) should see its readable value. And whether your successor may see customers' data is not up to the plan but to contracts and the law. Take that to a lawyer."""
+id = "article-trouble"
+title = "The tidy-up that stopped the payments"
+
+[[extra.article.sections]]
+body = """
+Today the plan neither issues nor stores a token, all of it is only a simulation. The closest thing to this connector is [Vít's experiment with two nodes switched off](/grand-finale/en/simulate/no-node-agreement/). The [friends](/grand-finale/en/glossary/#friend) signed, and so did one node, but alone it is not enough. Each round takes 1 day, and after the second the plan stops and [waits for a person](/grand-finale/en/feedback/plan-paused/).
+
+For a shop this has an awkward result. Access without which no payment goes through must not hang on the plan alone. If the nodes do not agree, nobody gets it. So invite Tomáš to the payment service's team now. Give him a role in which he sees everything and cannot move money. Widening his rights is then a moment's work, but somebody besides you must be allowed to do it. If you have no second administrator, name one now, or Tomáš will only be able to watch.
+
+After that, pick the least important token and replace it. You will learn where it was stored, how long it takes and what the list is missing. How to turn such a try into a habit is shown in the lesson on [rehearsing a plan](/grand-finale/en/academy/rehearse-and-review/). And if you run all the machinery yourself, there is more on the page for [people with their own servers](/grand-finale/en/for/self-hosters/)."""
+id = "article-today"
+title = "Replace one token together"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -251,19 +338,14 @@ id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
 [extra.task]
 path = "en/connectors/release/#hand-over-access-or-recovery"
 title = "Hand over access or recovery"
 
 [extra.text]
-configure = ["List the services and tokens your operations depend on, and check whether each can invite another person.", "Where it can, prepare a least-privilege role for your successor that the plan only activates.", "Where it cannot, encrypt your token on your own device for the successor and store only the bundle.", "Agree with your successor to revoke your token on receipt and issue their own."]
+configure = ["List the services and tokens your operations depend on, and check whether each can invite another person.", "Where it can, prepare a least-privilege role for your successor that the plan only activates.", "Where it cannot, encrypt your token on your own device for the successor and store only the bundle.", "Agree with your successor that on receipt they issue their own token, swap it for yours and then revoke yours."]
 demo = "The no node agreement simulation shows that without agreement no access is issued and the plan stays where it is."
-failure = "Without the coordinators' agreement or with incomplete evidence, nothing is issued and the plan waits. When the service refuses, the outcome is recorded as failed and any retry reuses the same ledger entry, so no second token appears."
+failure = "Without the coordinators' agreement or with incomplete evidence, nothing is issued and the plan waits. When the service refuses, the outcome is recorded as failed. Today's version cannot retry; a real carrier would have to reuse the same ledger entry, so that no second token appears."
 inputs = ["the list of services and roles for your successor", "an encrypted bundle with your token, where needed", "the plan's decision"]
 interacts = "It usually goes with the SSH key handover and the operational handover, which tells your successor what runs where. Several secrets at once belong in a recovery package."
 name = "API token handover"
@@ -276,7 +358,7 @@ retention = "The log records which role or which successor got access, and when.
 story = "Lea runs a small online shop on her own, and her payments and backups run on API tokens. In her plan, her colleague Tomáš gets an administrator role in the payment service's team, not her own token. When Lea does not check in for two weeks after an operation, friends attest, the coordinators agree, and after the hold Tomáš's role is activated. Tomáš issues his own token and revokes Lea's."
 story_title = "A new token instead of the old one"
 threats = "A token gives a machine your rights, often wider than needed. So your successor should get a new token with a narrow scope and an expiry. Your own token never lies in the clear in a repository, in the plan or in a web form; if it is handed over at all, it is encrypted for the successor beforehand and revoked and replaced afterwards. Every repeated issue would create another token, which is why the effect ledger records it once."
-timing = "Your successor signs in with their own account and takes over. If they received your token, they revoke it at once and issue their own with a narrower scope. Your old tokens are then switched off from the list you prepared."
+timing = "Your successor signs in with their own account and takes over. If they received your token, they issue their own with a narrower scope, put it in place, check that everything runs and only then revoke yours. They revoke it at once only if it has leaked. Your old tokens are then switched off from the list you prepared."
 valid = "Only this effect's own rule starts it: proven silence, attestations from friends or colleagues, the coordinators' agreement and a hold. An unknown channel state pauses the plan, and without the coordinators' agreement nothing is issued."
 visibility_note = "Restricted to the named successor and the services concerned. Nothing is published, and the demo holds no token."
 what = "Automation, payments and deployments often rest on API tokens. The safe route is for your successor to get their own token with the least permissions needed, issued through the service's own team or organisation settings. Only where the service cannot do that do you prepare your token, encrypted on your own device for the named successor."
@@ -288,7 +370,7 @@ id = "q1"
 q = "Why not simply hand over my token?"
 
 [[extra.text.faq]]
-a = "Then you prepare your token encrypted for your successor on your own device. They revoke it on receipt and issue a new one; the plan never has it in the clear."
+a = "Then you prepare your token encrypted for your successor on your own device. On receipt they issue a new one, swap it in and then revoke yours; the plan never has it in the clear."
 id = "q2"
 q = "What if the service has no team accounts?"
 

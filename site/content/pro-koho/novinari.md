@@ -58,6 +58,7 @@ characters = 7334
 checklist = ["Napiš si, jak dlouhé ticho je u tebe ještě běžné. Podle toho nastav okno, ne podle přání redakce.", "Vyber tři lidi, kteří tě umějí sehnat i jinak než přes mobil, a zeptej se jich, jestli to vezmou.", "Domluv se s redakcí, kdo rozhoduje, když se plán zastaví a čeká na člověka.", "Sepiš, co má editor dostat, a vyškrtni všechno, co by mohlo ohrozit zdroj.", "Přehraj si v simulaci výpadek brány a pak běžný cyklus, ve kterém odpověď dorazí včas.", "Ulož si kontakt na pomoc pro novináře dřív, než odjedeš."]
 minutes = 7
 outside = ["https://cpj.org/emergency-response/how-to-get-help/", "https://ssd.eff.org/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/neznamy-stav/"
@@ -638,7 +639,7 @@ status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -685,6 +686,14 @@ title = "Když vypadne infrastruktura a pak se obnoví"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
 
 [[extra.related_audiences]]
 description = "Sdílí: Aktivita není potvrzení · Výpadek kontaktu: neznámý stav místo eskalace · Aktivita ani otevření odkazu nejsou potvrzení · Ověření důkazů · Pravidelné výzvy"

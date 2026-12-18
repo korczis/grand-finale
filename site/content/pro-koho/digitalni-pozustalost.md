@@ -52,6 +52,7 @@ characters = 7522
 checklist = ["Rozděl archiv na tři hromádky: co rozdáš hned, co má počkat a co nemá dostat nikdo.", "Popiš fotky, u kterých už jen ty víš, kdo na nich je.", "Pošli příjemci malou ukázku a ověř, že ji na svém počítači otevře.", "Nastav si nástroje pro odkaz účtu přímo u Googlu a Applu.", "Zeptej se tří přátel, kteří z archivu nic nemají, jestli by se podepsali.", "Přehraj si v simulaci celé předání a hledej místo, kde bys ho chtěl zastavit.", "Na všechno, co má cenu v penězích, si domluv schůzku s notářem."]
 minutes = 7
 outside = ["https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "akademie/plan-predem/"
@@ -340,7 +341,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -480,7 +481,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -697,6 +698,14 @@ title = "Žiješ sám: občas odpovíš a máš svůj klid"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
 
 [[extra.related_audiences]]
 description = "Sdílí: Pozdní odpověď cyklus zastaví · Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Eskalace a ochranná lhůta"

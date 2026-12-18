@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "temata/zkouska-nanecisto/"
 alt_lang = "cs"
-count = 9
+count = 10
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "rehearsal"
 kind = "topic"
@@ -233,6 +233,15 @@ title = "Walking home at night: a missed check-in tells your people"
 description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.groups]]
+at = "en/use-cases/"
+title = "Use cases"
+
+[[extra.groups.items]]
+description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
+path = "en/use-cases/"
+title = "Use cases"
 
 [[extra.groups]]
 at = "en/features/"

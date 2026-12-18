@@ -37,7 +37,7 @@ configure = [
   "Přístupy k serverům a API řeš zvlášť, jeho vlastními klíči.",
   "Přehled pravidelně obnovuj; každá změna je nová schválená revize plánu.",
 ]
-failure = "Bez dostatečných důkazů se nic nepředá. Když se některou roli nepodaří aktivovat, zapíše se to a zkusí znovu; aktivace téže role podruhé nic nezmění."
+failure = "Bez dostatečných důkazů se nic nepředá. Když se některou roli nepodaří aktivovat, zapíše se to. Opakovat ji dnešní verze neumí; pozdější pokus by neškodil, protože aktivace téže role podruhé nic nezmění."
 timing = "Nástupce dostane přehled a aktivované role, převezme provoz a postupně ho přesune pod svou správu. Tvé přístupy pak odebere podle přiloženého seznamu."
 retention = "Deník zapíše otisk přehledu, aktivované role a čas. Obsah přehledu hostitel nezveřejňuje a tajemství v něm nejsou."
 interacts = "Bývá prvním krokem, za kterým následují předání SSH přístupu a API tokenů. Upozornění týmu může jít dřív, aby lidé věděli, co se děje."
@@ -81,7 +81,7 @@ configure = [
   "Handle server and API access separately, with their own keys.",
   "Keep the map current; every change is a new authorized revision of the plan.",
 ]
-failure = "Without enough evidence nothing is handed over. When a role cannot be activated, that is recorded and retried; activating the same role twice changes nothing."
+failure = "Without enough evidence nothing is handed over. When a role cannot be activated, that is recorded. Today's version cannot retry it; a later attempt would do no harm, because activating the same role twice changes nothing."
 timing = "Your successor receives the map and the activated roles, takes over and gradually moves operations under their own care. Then they remove your access from the attached list."
 retention = "The log records the map's fingerprint, the activated roles and the time. The host does not publish the map, and it holds no secrets."
 interacts = "Usually the first step, followed by the SSH access and API token handovers. A team escalation can come earlier, so people know what is going on."
@@ -129,7 +129,7 @@ title = "Upozornění týmu, když se člen přestane ozývat"
 description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
 what = "Redakce, malá firma nebo humanitární tým potřebuje vědět, že se člen odmlčel, dřív, než začne hádat. Plán týmu pošle zprávu, kterou jsi napsal předem: co se ví, co se neví a kdo je teď kontaktní osoba. Zpráva nic neprozradí, nic nepředává a nic nespouští."
 who = "Jmenovaní lidé z tvého týmu nebo celá předem určená skupina: editor, vedoucí směny, krizový koordinátor."
-valid = "Pravidlo tohoto efektu, obvykle mírnější než u předání: prokázané ticho, souhlas koordinátorů a krátká ochranná lhůta. Tým může dostat zprávu dřív než nástupce, protože upozornění samo nic nevydá."
+valid = "Stejné podmínky jako u předání: prokázané ticho, podpisy přátel, souhlas koordinátorů a ochranná lhůta. Má-li tým dostat zprávu dřív než nástupce, potřebuje vlastní plán s kratším oknem."
 threats = "Upozornění se nedá vzít zpět, a kdyby přišlo omylem, zbytečně tým vyděsí; proto i tady platí ochranná lhůta a odvolání. Zpráva nesmí prozradit polohu, kontakty ani zdroje, protože by mohla ohrozit tebe nebo jiné. Odpověď kolegy na zprávu ani její přečtení nejsou potvrzením, že jsi v pořádku. Opakované odeslání by tým zmátlo, a proto deník efektů zapíše upozornění jen jednou."
 permissions = [
   "Ověřené kontakty členů týmu nebo skupiny.",
@@ -139,13 +139,13 @@ permissions = [
 configure = [
   "Napiš krátkou zprávu: co se ví, co se neví, kdo je kontaktní osoba a co dělat.",
   "Urči, kdo z týmu ji dostane, a ověř jejich kontakty.",
-  "Nastav pravidlo tak, aby zpráva odešla dřív než jakékoli předání.",
+  "Upozornění dej do vlastního plánu s kratším oknem, aby mohlo odejít dřív než jakékoli předání.",
   "Vyzkoušej si v simulaci, že bez shody koordinátorů neodejde nic.",
 ]
-failure = "Bez shody koordinátorů nebo s neúplnými důkazy se nic nepošle. Selhané doručení se zkusí znovu bez druhého záznamu, takže tým nedostane stejnou zprávu dvakrát."
+failure = "Bez shody koordinátorů nebo s neúplnými důkazy se nic nepošle. Selhané doručení dnešní verze neopakuje, proto kontakty týmu občas ověř."
 timing = "Tým dostane upozornění a postupuje podle připraveného postupu: kontaktní osoba ověří, co se děje, a rozhodne o dalších krocích. Pozdější předání nebo zveřejnění mají vlastní, přísnější pravidla."
 retention = "Deník zapíše, komu a kdy upozornění odešlo, a otisk jeho textu."
-interacts = "Často předchází provoznímu předání a ostatní efekty běží pod vlastními pravidly. Nouzový kontakt rodiny je oddělený kanál s jinou zprávou."
+interacts = "Často má předcházet provoznímu předání; to dnes znamená dva plány, protože jeden cyklus provede jediný účinek. Nouzový kontakt rodiny je oddělený kanál s jinou zprávou."
 demo = "Simulace předání archivu ukáže, jak se efekt spustí až po tichu, potvrzení přátel, shodě koordinátorů a ochranné lhůtě. Simulace modeluje upozornění příjemců zprávou; v ukázkovém plánu je efektem uvolnění dokumentu, upozornění by šlo stejnou cestou."
 not_built = "Skutečné odesílání do týmových nástrojů zatím neexistuje: simulace jen zaznamená, komu by zpráva odešla."
 inputs = ["předem napsaná zpráva pro tým", "seznam příjemců", "rozhodnutí plánu"]
@@ -173,7 +173,7 @@ title = "Alerting your team when a member stops checking in"
 description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 what = "A newsroom, a small company or a humanitarian team needs to know that a member has gone quiet, before it starts guessing. The plan sends the team a message you wrote in advance: what is known, what is not, and who the contact person is now. The message reveals nothing, hands nothing over and starts nothing."
 who = "Named people in your team, or a group set in advance: an editor, a shift lead, a crisis coordinator."
-valid = "This effect's own rule, usually milder than for a handover: proven silence, the coordinators' agreement and a short hold. The team can hear before a successor does, because an alert releases nothing by itself."
+valid = "The same conditions as for a handover: proven silence, friends' signatures, the coordinators' agreement and a hold. If the team should hear before a successor does, it needs a plan of its own with a shorter window."
 threats = "An alert cannot be taken back, and a mistaken one scares the team for nothing; so the hold and the stand-down apply here too. The message must not reveal a location, contacts or sources, because that could endanger you or others. A colleague's reply to it, or the message being read, is no confirmation that you are fine. Sending it twice would confuse the team, which is why the effect ledger records the alert once."
 permissions = [
   "Verified contacts of the team members or the group.",
@@ -183,13 +183,13 @@ permissions = [
 configure = [
   "Write a short message: what is known, what is not, who the contact person is and what to do.",
   "Choose who in the team receives it, and verify their contacts.",
-  "Set the rule so the message goes before any handover.",
+  "Put the alert in a plan of its own with a shorter window, so that it can go before any handover.",
   "In the simulation, see that nothing goes without the coordinators' agreement.",
 ]
-failure = "Without the coordinators' agreement or with incomplete evidence nothing is sent. A failed delivery is retried without a second record, so the team never gets the same message twice."
+failure = "Without the coordinators' agreement or with incomplete evidence nothing is sent. Today's version does not retry a failed delivery, so check the team's contacts from time to time."
 timing = "The team receives the alert and follows the prepared procedure: the contact person checks what is going on and decides on the next steps. A later handover or publication has its own, stricter rules."
 retention = "The log records to whom and when the alert went, and the fingerprint of its text."
-interacts = "It often comes before an operational handover, and the other effects run under their own rules. A family emergency contact is a separate channel with a different message."
+interacts = "It is often meant to come before an operational handover; today that takes two plans, because one cycle carries out a single effect. A family emergency contact is a separate channel with a different message."
 demo = "The archive handover simulation shows the effect starting only after silence, friends' attestations, the coordinators' agreement and the hold. The simulator models notifying recipients with a message; in the sample plan the effect is a document release, and an alert would take the same path."
 not_built = "Real sending into team tools does not exist yet: the simulation only records who the message would go to."
 inputs = ["a message for the team, written in advance", "the list of recipients", "the plan's decision"]
@@ -443,9 +443,9 @@ slug_en = "multi-recipient-package"
 name = "Balíček pro více příjemců"
 title = "Šifrovaný balíček s jinou částí pro každého příjemce"
 description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
-what = "Pokyny pro různé lidi se často liší a nemají se míchat. Balíček pro více příjemců rozdělí, co kdo dostane, a každou část zašifruje na tvém zařízení zvlášť pro jejího příjemce. Plán rozhodne jednou, ale každý uvidí jen svou část; nikdo nečte cizí."
+what = "Pokyny pro různé lidi se často liší a nemají se míchat. Balíček pro více příjemců rozdělí, co kdo dostane, a každou část zašifruje na tvém zařízení zvlášť pro jejího příjemce. Plán rozhodne jednou a celý balíček dostanou všichni příjemci, každý v něm ale otevře jen svou část."
 who = "Několik jmenovaných lidí, každý s vlastním klíčem: rodina, společník, právník, editor. Každý dostane jen to, co je určené jemu."
-valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Části s citlivějším obsahem můžeš dát pod přísnější vlastní pravidlo."
+valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Pravidlo platí pro všechny části stejně; citlivější obsah patří do vlastního plánu."
 threats = "Doručená část se nedá vzít zpět: co příjemce přečetl, ví. Proto se každá část šifruje jen pro svého příjemce a nikdo, ani provozovatel plánu, nevidí cizí část. Únik jednoho příjemcova klíče otevře jen jeho část. Pokud balíček obsahuje přístupové údaje, po předání se mění. Na webovou stránku nic z balíčku nepatří."
 permissions = [
   "Veřejný klíč každého příjemce, ověřený osobně.",
@@ -456,9 +456,9 @@ configure = [
   "Rozmysli, kdo má dostat co, a ke každé části urči příjemce.",
   "Ověř s každým příjemcem jeho veřejný klíč.",
   "Zašifruj každou část zvlášť na svém zařízení a do plánu ulož jen výsledky.",
-  "Citlivější části dej pod přísnější pravidlo a vyzkoušej si v simulaci celou cestu.",
+  "Citlivější části dej do vlastního plánu s přísnějším pravidlem a vyzkoušej si v simulaci celou cestu.",
 ]
-failure = "Bez dostatečných důkazů nebo shody koordinátorů se nic nedoručí. Když jedna část nedorazí, zkusí se znovu jen ona; deník zapíše každé doručení jednou, takže nikdo nedostane svou část dvakrát."
+failure = "Bez dostatečných důkazů nebo shody koordinátorů se nic nedoručí. Selhané doručení dnešní verze neopakuje, proto kontakty příjemců občas ověř."
 timing = "Každý příjemce dostane svou šifrovanou část a otevře ji svým klíčem. O ostatních částech ví jen to, co jsi mu sám napsal; pokud jeho část obsahovala přístupy, změní je."
 retention = "Deník zapíše otisk každé části, jejího příjemce a čas doručení. Obsah částí hostitel nikdy nevidí."
 interacts = "Sdružuje osobní dopisy, šifrované archivy a balíček pro obnovu pod jedno rozhodnutí s odděleným doručením. Zveřejnění k němu nepatří; to má vlastní, nezávislé podmínky."
@@ -473,7 +473,7 @@ payload = [
 ]
 visibility_note = "Každý příjemce vidí jen svou část. Nic se nezveřejňuje a veřejný web ani ukázka žádnou část nedrží."
 story_title = "Každému jeho obálku"
-story = "Tomáš chce, aby po něm dcera Lea dostala dopisy a fotky, společník Ondra pokyny k firmě a právnička Eva dokumenty. Do plánu proto připraví tři části, každou zašifrovanou jen pro jednoho z nich. Když se po pádu v horách měsíc neozve a přátelé i koordinátoři se shodnou, každý po ochranné lhůtě dostane svou část. Ondra nečte dopisy pro Leu a Lea nevidí firemní pokyny."
+story = "Tomáš chce, aby po něm dcera Lea dostala dopisy a fotky, společník Ondra pokyny k firmě a právnička Eva dokumenty. Do plánu proto připraví tři části, každou zašifrovanou jen pro jednoho z nich. Když se po pádu v horách měsíc neozve a přátelé i koordinátoři se shodnou, každý po ochranné lhůtě dostane balíček a otevře v něm svou část. Ondra nečte dopisy pro Leu a Lea nevidí firemní pokyny."
 
 [[connector.cs.faq]]
 q = "Uvidí příjemci, co dostali ostatní?"
@@ -487,9 +487,9 @@ a = "Zatím ne v jednom plánu. Jeden cyklus provede nejvýš jeden účinek, ta
 name = "Multi-recipient package"
 title = "An encrypted package with a separate part for each recipient"
 description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
-what = "Instructions for different people often differ and should not mix. A multi-recipient package splits who gets what, and encrypts each part on your own device for its recipient alone. The plan decides once, but each person sees only their own part; nobody reads anyone else's."
+what = "Instructions for different people often differ and should not mix. A multi-recipient package splits who gets what, and encrypts each part on your own device for its recipient alone. The plan decides once and every recipient gets the whole package, but each can open only their own part in it."
 who = "Several named people, each with their own key: family, a business partner, a lawyer, an editor. Each gets only what is meant for them."
-valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. Parts with more sensitive content can go under a stricter rule of their own."
+valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. The rule is the same for every part; more sensitive content belongs in a plan of its own."
 threats = "A delivered part cannot be taken back: what a recipient has read, they know. So each part is encrypted for its recipient alone, and nobody, not even whoever runs the plan, sees another's part. A leak of one recipient's key opens only their part. If the package holds access details, they are changed after the handover. Nothing from the package belongs on a web page."
 permissions = [
   "Each recipient's public key, checked in person.",
@@ -500,9 +500,9 @@ configure = [
   "Decide who should get what, and name a recipient for each part.",
   "Check each recipient's public key with them.",
   "Encrypt each part separately on your own device and store only the results in the plan.",
-  "Put the more sensitive parts under a stricter rule, and walk the whole path in the simulation.",
+  "Put the more sensitive parts in a plan of their own with a stricter rule, and walk the whole path in the simulation.",
 ]
-failure = "Without enough evidence or the coordinators' agreement nothing is delivered. When one part does not arrive, only that part is retried; the ledger records each delivery once, so nobody receives their part twice."
+failure = "Without enough evidence or the coordinators' agreement nothing is delivered. Today's version does not retry a failed delivery, so check the recipients' contacts from time to time."
 timing = "Each recipient receives their encrypted part and opens it with their key. About the other parts they know only what you wrote them yourself; if their part held access details, they change them."
 retention = "The log records each part's fingerprint, its recipient and the delivery time. The host never sees the content of any part."
 interacts = "It gathers personal letters, encrypted archives and a recovery package under one decision with separate delivery. Publication does not belong here; it has its own, independent conditions."
@@ -517,7 +517,7 @@ payload = [
 ]
 visibility_note = "Each recipient sees only their own part. Nothing is published, and neither the public site nor the demo holds any part."
 story_title = "An envelope for each"
-story = "Tomáš wants his daughter Lea to receive letters and photos, his business partner Ondra the company instructions, and his lawyer Eva the documents. So his plan holds three parts, each encrypted for one of them alone. When he is silent for a month after a fall in the mountains and his friends and the coordinators agree, each of them receives their own part after the hold. Ondra does not read Lea's letters, and Lea never sees the company instructions."
+story = "Tomáš wants his daughter Lea to receive letters and photos, his business partner Ondra the company instructions, and his lawyer Eva the documents. So his plan holds three parts, each encrypted for one of them alone. When he is silent for a month after a fall in the mountains and his friends and the coordinators agree, each of them receives the package after the hold and opens their own part in it. Ondra does not read Lea's letters, and Lea never sees the company instructions."
 
 [[connector.en.faq]]
 q = "Will recipients see what the others received?"

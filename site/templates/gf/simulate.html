@@ -5,24 +5,24 @@
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
 <header class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body">{{ ctx.description }}</p>
 </header>
 <section aria-labelledby="branches">
-  <h2 id="branches" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="choose_scenario", lang=lang) }}</h2>
+  <h2 id="branches" class="gf-h2 mb-3">{{ trans(key="choose_scenario", lang=lang) }}</h2>
   {% set items = ex.items %}{% include "gf/parts/cards.html" %}
 </section>
-<section class="mt-12 rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="own-h" data-own-link>
-  <h2 id="own-h" class="text-2xl font-bold text-heading">{{ ex.own.title }}</h2>
-  <p class="mt-2 max-w-3xl text-base text-body">{{ ex.own.description }}</p>
+<section class="gf-panel gf-section" aria-labelledby="own-h" data-own-link>
+  <h2 id="own-h" class="gf-h2">{{ ex.own.title }}</h2>
+  <p class="mt-2 text-base text-body">{{ ex.own.description }}</p>
   <a href="{{ base }}{{ ex.own.path }}" class="mt-3 inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong sm:text-sm">{{ trans(key="own_open", lang=lang) }}</a>
 </section>
 
-<section class="mt-12 rounded-base border border-default bg-neutral-primary p-5" id="editor" aria-labelledby="editor-h"
+<section class="gf-panel gf-section" id="editor" aria-labelledby="editor-h"
   x-data="gfEditor('{{ base }}', {{ ex.items | json_encode() }})">
-  <h2 id="editor-h" class="text-2xl font-bold text-heading">{{ trans(key="editor", lang=lang) }}</h2>
+  <h2 id="editor-h" class="gf-h2">{{ trans(key="editor", lang=lang) }}</h2>
   <p class="mt-2 text-body">{{ trans(key="editor_hint", lang=lang) }}</p>
-  <p class="mt-3 rounded-base border border-default bg-neutral-primary-soft p-3 text-base text-body" x-cloak x-show="template" data-editor="template">{{ trans(key="editor_template", lang=lang) }}: <a class="font-medium text-fg-brand hover:underline" :href="template && '{{ base }}' + template.path" x-text="template && template.title"></a></p>
+  <p class="gf-card mt-3 bg-neutral-primary-soft text-base text-body" x-cloak x-show="template" data-editor="template">{{ trans(key="editor_template", lang=lang) }}: <a class="font-medium text-fg-brand hover:underline" :href="template && '{{ base }}' + template.path" x-text="template && template.title"></a></p>
   <noscript><p class="mt-3 text-base sm:text-sm text-body">{{ trans(key="editor_noscript", lang=lang) }}</p></noscript>
   <div x-cloak x-show="plan" class="mt-4">
     <div class="flex flex-wrap gap-2" role="group" aria-label="{{ trans(key='editor', lang=lang) }}">
@@ -42,7 +42,7 @@
       <span class="ms-2 text-body-subtle" x-text="note"></span>
     </p>
     {%- for found in ["issues", "warnings"] %}
-    <div class="mt-4 rounded-base border p-4 {% if found == 'issues' %}border-danger-subtle bg-danger-soft{% else %}border-warning-subtle bg-warning-soft{% endif %}" x-show="{{ found }}.length" role="group" aria-labelledby="editor-{{ found }}-h" data-editor="{{ found }}">
+    <div class="gf-card mt-4 {% if found == 'issues' %}border-danger-subtle bg-danger-soft{% else %}border-warning-subtle bg-warning-soft{% endif %}" x-show="{{ found }}.length" role="group" aria-labelledby="editor-{{ found }}-h" data-editor="{{ found }}">
       <h3 id="editor-{{ found }}-h" class="font-semibold text-heading">{{ trans(key="editor_" ~ found, lang=lang) }}</h3>
       <ul class="mt-2 space-y-2">
         <template x-for="(e, k) in {{ found }}" :key="k"><li class="text-base text-heading" :data-issue="e.code">
@@ -58,14 +58,14 @@
     {%- endfor %}
     <section class="mt-6" aria-labelledby="editor-graph-h" data-editor="graph">
       <h3 id="editor-graph-h" class="text-lg font-semibold text-heading">{{ trans(key="editor_graph_h", lang=lang) }}</h3>
-      <p class="mb-3 mt-1 max-w-3xl text-base text-body">{{ trans(key="editor_graph_hint", lang=lang) }}</p>
-      <p role="status" :class="trouble && 'mb-3 rounded-base border border-warning-subtle bg-warning-soft p-3 text-base text-fg-warning'" x-text="trouble ? $el.dataset[trouble] : ''" data-plan="{{ trans(key='editor_graph_stale', lang=lang) }}" data-load="{{ trans(key='editor_load_failed', lang=lang) }}" data-editor="stale"></p>
+      <p class="mb-3 mt-1 text-base text-body">{{ trans(key="editor_graph_hint", lang=lang) }}</p>
+      <p role="status" :class="trouble && 'gf-card mb-3 border-warning-subtle bg-warning-soft text-base text-fg-warning'" x-text="trouble ? $el.dataset[trouble] : ''" data-plan="{{ trans(key='editor_graph_stale', lang=lang) }}" data-load="{{ trans(key='editor_load_failed', lang=lang) }}" data-editor="stale"></p>
       {% set g_src = ex.graph_src %}{% set g_max = 1 %}{% set g_live = true %}{% set g_label = trans(key="editor_graph_h", lang=lang) %}
       <div x-show="trouble !== 'load'">{% include "gf/parts/graph.html" %}</div>
     </section>
     <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       <template x-for="(n, i) in plan ? plan.nodes : []" :key="n.id">
-        <fieldset class="rounded-base border border-default p-4" :data-node-fields="n.id" @focusin="here(n.id)">
+        <fieldset class="gf-card" :data-node-fields="n.id" @focusin="here(n.id)">
           <legend class="px-1 font-semibold text-heading"><span x-text="word(`nodename_${n.spec.type}`, n.spec.type)"></span> <code class="text-xs font-normal text-body-subtle" x-text="n.id"></code></legend>
           <template x-for="f in fields(n)" :key="f">
             <label class="mt-2 block text-base sm:text-sm text-body"><span x-text="label(n, f)"></span>
@@ -98,10 +98,10 @@
         </fieldset>
       </template>
     </div>
-    <section class="mt-8 rounded-base border border-default bg-neutral-primary-soft p-4 sm:p-6" aria-labelledby="editor-words-h" x-show="said" data-editor="words">
+    <section class="gf-panel gf-section bg-neutral-primary-soft" aria-labelledby="editor-words-h" x-show="said" data-editor="words">
       <h3 id="editor-words-h" class="text-xl font-semibold text-heading">{{ trans(key="say_h", lang=lang) }}</h3>
-      <p class="mt-1 max-w-3xl text-base text-body">{{ trans(key="say_hint", lang=lang) }}</p>
-      <p class="mt-3 rounded-base border border-warning-subtle bg-warning-soft p-3 text-base text-fg-warning" x-show="said && !said.valid" x-text="said && said.note" data-words-note></p>
+      <p class="mt-1 text-base text-body">{{ trans(key="say_hint", lang=lang) }}</p>
+      <p class="gf-card mt-3 border-warning-subtle bg-warning-soft text-base text-fg-warning" x-show="said && !said.valid" x-text="said && said.note" data-words-note></p>
       <div class="mt-4 grid gap-x-8 gap-y-6 lg:grid-cols-2">
         <template x-for="s in said ? said.sections : []" :key="s.id">
           <div :data-words="s.id">
@@ -129,7 +129,7 @@
     <div class="mt-4" x-show="result" aria-live="polite" data-editor="result">
       <p class="text-xl font-semibold text-heading" data-editor="verdict"><span x-text="result && word(`story_${result.ending}_title`, result.ending)"></span>. <span class="font-normal" x-text="result && word(`story_${result.ending}_line`, '')"></span></p>
       <p class="mt-1 text-base text-body sm:text-sm">{{ trans(key="sim_state", lang=lang) }}: <span x-text="result && word(`state_${result.trace.status.state}`, '')" data-editor="state-said"></span> <code x-text="result && result.trace.status.state" data-editor="state"></code></p>
-      <div class="mt-3 rounded-base border border-default bg-neutral-primary-soft p-3 text-base text-body sm:text-sm" x-show="result && (result.failures.length || result.unmaterialized.length)" data-editor="changed">
+      <div class="gf-card mt-3 bg-neutral-primary-soft text-base text-body sm:text-sm" x-show="result && (result.failures.length || result.unmaterialized.length)" data-editor="changed">
         <p class="font-medium text-heading">{{ trans(key="editor_changed", lang=lang) }}</p>
         <ul class="mt-1 list-disc space-y-0.5 ps-5">
           <template x-for="(f, k) in result ? result.failures.concat(result.unmaterialized) : []" :key="k"><li x-text="f"></li></template>

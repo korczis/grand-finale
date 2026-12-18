@@ -1,11 +1,11 @@
 {#- The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by
     gfCases (js/gf-sim.js) and opened on the first one. Used by a guide entry, a rule and a topic. -#}
-<section id="moments" class="mt-12 scroll-mt-20" aria-labelledby="moments-h" x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.cases[0].id }}')" @keydown.window="key($event)" data-cases>
-  <h2 id="moments-h" class="text-2xl font-bold text-heading">{{ trans(key="catalog_moments", lang=lang) }}</h2>
-  <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="catalog_moments_lead", lang=lang) }}</p>
+<section id="moments" class="gf-section" aria-labelledby="moments-h" x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.cases[0].id }}')" @keydown.window="key($event)" data-cases>
+  <h2 id="moments-h" class="gf-h2">{{ trans(key="catalog_moments", lang=lang) }}</h2>
+  <p class="mt-2 text-base text-body">{{ trans(key="catalog_moments_lead", lang=lang) }}</p>
   <ul class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
     {%- for c in ex.cases %}
-    <li class="flex flex-col rounded-base border border-default bg-neutral-primary p-4" :class="id === '{{ c.id }}' && 'border-brand ring-1 ring-brand'" data-situation="{{ c.id }}">
+    <li class="gf-card flex flex-col" :class="id === '{{ c.id }}' && 'border-brand ring-1 ring-brand'" data-situation="{{ c.id }}">
       <p>{% set sv = c.end %}{% set svl = c.end_label %}{% include "gf/parts/state.html" %}</p>
       <h3 class="mt-2 text-lg font-semibold text-heading">{{ c.title }}</h3>
       <ul class="mt-2 flex-1 space-y-2">

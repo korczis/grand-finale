@@ -198,7 +198,7 @@ recovery-package = { path = "konektory/predani/balicek-pro-obnovu/", title = "Š
 recovery-procedure = { path = "konektory/predani/spusteni-postupu-obnovy/", title = "Spuštění postupu obnovy, když správce chybí" }
 repository-succession = { path = "konektory/predani/predani-repozitare-nastupci/", title = "Převod repozitáře na nástupce podle pravidel forge" }
 repository-visibility = { path = "konektory/predani/zverejneni-repozitare/", title = "Zveřejnění soukromého repozitáře, když se neozveš" }
-scheduled-heartbeat = { path = "konektory/detekce/pravidelny-heartbeat/", title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ" }
+scheduled-heartbeat = { path = "konektory/detekce/pravidelny-heartbeat/", title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty" }
 secure-messenger-notice = { path = "konektory/predani/oznameni-v-messengeru/", title = "Zpráva přes Matrix nebo Telegram, když se neozveš" }
 signed-webhook = { path = "konektory/detekce/podepsany-webhook/", title = "Potvrzení podepsaným webhookem z vlastního nástroje" }
 sms-check-in = { path = "konektory/detekce/potvrzeni-sms/", title = "Potvrzení přes SMS: odpověz kódem z výzvy" }
@@ -424,7 +424,6 @@ article_checklist = "Co můžeš udělat už dnes"
 article_contents = "Co tu najdeš"
 article_questions = "Na co se lidé ptají"
 article_read_in = "Kde se to hodí v praxi"
-article_title = "Podrobně: jak na to ve tvé situaci"
 at_risk_text = "Tahle verze jen simuluje: nic neodesílá, šifrování balíku ještě není hotové a všechna data jsou vymyšlená. Pokud ti hrozí skutečné nebezpečí, nespoléhej na ni. Žádná její část dnes nechrání tebe ani lidi kolem tebe."
 at_risk_title = "Zatím nikoho nechrání."
 authority = "Oprávněný aktér"
@@ -1740,7 +1739,6 @@ article_checklist = "What you can do today"
 article_contents = "What is here"
 article_questions = "What people ask"
 article_read_in = "Where this matters in practice"
-article_title = "In detail: how to go about it in your situation"
 at_risk_text = "This version only simulates: it sends nothing, bundle encryption is not built yet, and every piece of data is made up. If you face real danger, do not rely on it. No part of it protects you or the people around you today."
 at_risk_title = "It protects no one yet."
 authority = "Who has authority"

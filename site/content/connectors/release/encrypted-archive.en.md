@@ -55,6 +55,99 @@ label = "planned"
 status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
+[extra.article]
+characters = 5789
+checklist = ["Write in one sentence from whom you are locking the content. If you cannot, you may not need a lock.", "Ask both recipients whether they want such a file on them and where they travel with their computer.", "Send them a locked file that does not matter, and have them confirm that they opened it.", "Read the key fingerprints to each other in person or over the phone.", "Replace the sources' names with labels, and put the rules for publishing on the first page, never a list of people."]
+minutes = 6
+outside = ["https://securedrop.org/", "https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/features/encrypted-bundle/"
+title = "Encrypted bundle handover"
+
+[[extra.article.links]]
+path = "en/connectors/release/object-storage-delivery/"
+title = "Time-limited links to files in S3-compatible storage"
+
+[[extra.article.links]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.article.questions]]
+a = "They would know it at once, so they would not have to wait for any conditions. People also reuse passwords and give them up under pressure. But if you do not mind the recipient seeing the content today, it is more honest to hand it over now and explain it."
+q = "Would a password the recipient remembers not be enough?"
+
+[[extra.article.questions]]
+a = "No. It sees a valid signature and [closes the cycle](/grand-finale/en/glossary/#complete). The code from the check-in does the same, so [as long as a handover can be stopped](/grand-finale/en/topics/when-you-can-stop-it/), whoever reads your mail can do it too. If pressure is a real possibility, talk it over with [people who deal with it](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders) before you put a plan together."
+q = "Can the plan tell that somebody forced me to stand down?"
+
+[[extra.article.questions]]
+a = "In advance is more certain, because at the end the key is enough and nothing has to be downloaded. The price is that somebody may find the file there at any time, and you cannot get an old version back. Where having it is dangerous, leave it somewhere else."
+q = "Should a recipient get the locked archive in advance or only at the end?"
+
+[[extra.article.sections]]
+body = """
+The editor to whom Lea entrusted her archive has a file on their disk that they cannot open. It lies between invoices and unfinished articles, and for most of the year they do not think of it. That is as it should be. But in spring a new laptop arrives. Documents, mail and photos are moved across. Nobody remembers the private key, because it has not been needed since the day it was made. The old computer goes for recycling.
+
+From then on the archive is shut to them for good and nobody knows it. The editor feels ready. So does Lea.
+
+On her side, meanwhile, the material grows. Every new version means a new file, and soon the editor has several, with almost the same name. Lea cannot delete the old one from the editor's disk. She has to say which one counts and hope it gets written down. With a lock held by several people, most of the work is plain tidiness. That is why it pays for recipients to try out [their key](/grand-finale/en/actions/register-a-key/) now and then, even when there is nothing to open."""
+id = "article-day"
+title = "The file the editor forgot about"
+
+[[extra.article.sections]]
+body = """
+The answer to this question settles almost everything. "From nobody in particular" means that a [private document handover](/grand-finale/en/connectors/release/private-document-handover/) will do. A lock on the boiler manual only adds one more thing to lose, and the family will be standing in front of a closed file.
+
+"From whoever runs the [plan](/grand-finale/en/glossary/#plan), or whoever finds the disk" is a good reason. As long as the content is readable, the person who looks after the computer can open it, and no agreement among [friends](/grand-finale/en/glossary/#friend) will stop them. That is what the design of the [encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is aimed at. You pay for it in that nobody can help you out of a lost key.
+
+"From the editor, until the time comes" is the strictest answer. It is the main reason for holding the key back and splitting it among servers. Consider whether you really mean it. If you do not trust someone to wait, you probably do not trust what they will do with the material afterwards either.
+
+And there is an answer for which a lock is not enough: "Nobody may know that it exists." A cipher hides the content, not the file. Besides, a large archive need not lie with the recipients. It can be [in storage of your own](/grand-finale/en/connectors/release/object-storage-delivery/), where its operator can see it instead."""
+id = "article-choose"
+title = "From whom are you locking it?"
+
+[[extra.article.sections]]
+body = """
+The lawyer is travelling to a conference, and at the border somebody asks them to open an encrypted file on their laptop. The lawyer tells the truth: they cannot, nobody has released the key yet. But it sounds exactly like an excuse. The lock that protected Lea's material has just made things harder for the person carrying it.
+
+At the counter there is nothing more you can do about it. Beforehand there is. Ask the recipients where they travel, and whether the file may be on their computer or should stay at home. And leave them free to refuse. Somebody who holds another person's secret without knowing it never had a choice.
+
+The second trouble comes only after the opening. Inside are the names of people who confided in Lea. They know nothing of the archive, and a released key will not ask them anything. They are the ones a handover can hurt most, and it cannot be taken back. The lock does not tell the editor what may be printed, and once open it hides no names. Replace them with labels before you lock it. Put only rules on the first page, never a list of people. How somebody who works with sources every day thinks about them is shown on the page for [human rights defenders](/grand-finale/en/for/human-rights-defenders/). What the plan itself cannot protect is listed in the [threat model](/grand-finale/en/architecture/threat-model/)."""
+id = "article-trouble"
+title = "A password you really do not have"
+
+[[extra.article.sections]]
+body = """
+Locking a file for one person is possible today. Tools such as GnuPG or age encrypt it with the recipient's public key, and only the holder of the private half can open it. But they can open it at once. An ordinary cipher knows who may, not when. The plan is meant to add the "when", and exactly that is not finished. This version only simulates the handover of a made-up document, with no encryption at all.
+
+So try out the half that works. Once the editor has made a key, send them a locked soup recipe. After a while send another. If the second one will not open, the key has gone missing somewhere, and you found out over soup and not over evidence. Read the fingerprint of the key out loud to each other, or you do not know for whom you are locking.
+
+Real material should go to a newsroom only through a [channel](/grand-finale/en/glossary/#channel) the newsroom itself offers, and some accept documents through [SecureDrop](https://securedrop.org/). What you can practise here is something else: how to stop a handover. [Petra manages it in the simulation](/grand-finale/en/simulate/confidential-bundle-release/) in the middle of the 24-hour [hold](/grand-finale/en/glossary/#hold), when every condition had already been met. While you watch, try to say where your own key is."""
+id = "article-today"
+title = "A lock knows the person, not the time"
+
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
@@ -203,6 +296,18 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/content-addressed-storage/"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
+
+[[extra.read_in]]
+path = "en/connectors/release/cryptographic-key-handover/"
+title = "Handing over PGP and cryptographic keys to a successor"
+
 [[extra.related]]
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
 family = "release"
@@ -308,24 +413,9 @@ kind = "effect type"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
 id = "handover"
 path = "en/topics/safe-handover/"
 title = "Safe handover"
-
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/release/#deliver-content-privately"

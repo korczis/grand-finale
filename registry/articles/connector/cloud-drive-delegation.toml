@@ -1,0 +1,113 @@
+# Cloud drive delegation: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Projdi složku a rozděl ji na to, co může partner vidět hned, a na zbytek.",
+  "První část nasdílej ještě dnes, jen ke čtení a na jeho vlastní účet.",
+  "Zjisti, které aplikace do složky samy ukládají, a nasměruj je jinam.",
+  "Podívej se, z jaké karty se disk platí a co se stane, když platba neprojde.",
+  "Nech partnera otevřít jeden soubor na jeho telefonu, zatímco sedíš vedle.",
+]
+en.checklist = [
+  "Go through the folder and split it into what your partner may see now and the rest.",
+  "Share the first part today, read-only and with their own account.",
+  "Find out which apps save into the folder by themselves, and point them somewhere else.",
+  "Look up which card pays for the drive and what happens when a payment fails.",
+  "Have your partner open one file on their phone while you sit next to them.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Kotel zhasne v pátek večer"
+en.title = "The boiler goes out on a Friday evening"
+cs.body = """
+Marek je v horách, Lea doma a kotel přestal topit. Návod i číslo na instalatéra jsou ve složce Domácnost. Kdyby měla čekat na plán, seděla by v kabátu dlouho: nejdřív se musí minout okno na odpověď, ve vzorovém plánu 7 dní, pak se plán ptá [lidí, kterým Marek věří](topic:trusted-people), a pak serverů. Na studený byt je to nesmysl. Návod ke kotli měla Lea vidět už dávno.
+
+Delegace se hodí na pomalejší věci. Přijde vyúčtování, končí smlouva na plyn, je třeba najít záruční list. To všechno pár týdnů počká a Lea k tomu jednou bude chtít přesné znění, ne Markovo vyprávění.
+
+Z jejího pohledu by to celé bylo nenápadné. Ve schránce najde pozvánku ke složce, jaké chodí i od podvodníků. Když o ní nikdy neslyšela, zahodí ji. Když ví, od koho a k čemu je, najde složku sama po přihlášení do svého účtu a na odkaz ve zprávě klikat nemusí. Řekni to [tomu, kdo má přístup dostat](guide:recipient), předem.
+"""
+en.body = """
+Marek is in the mountains, Lea is at home and the boiler has stopped heating. The manual and the plumber's number are in the Household folder. If she had to wait for the plan, she would be sitting in her coat for a long time: first the window to answer must pass, 7 days in the sample plan, then the plan asks [the people Marek trusts](topic:trusted-people) and then the servers. For a cold flat that makes no sense. Lea should have been able to see the boiler manual long ago.
+
+Delegation suits slower things. A bill comes, the gas contract is ending, a warranty has to be found. All of that can wait a few weeks, and one day Lea will want the exact wording and not Marek's account of it.
+
+From her side the whole thing would hardly be noticeable. In her inbox she finds an invitation to a folder, of the kind that scammers send too. If she has never heard of it, she throws it away. If she knows whom it is from and what it is for, she can sign in to her own account and find the folder there, without clicking the link in the message. Tell [whoever is to be given access](guide:recipient) beforehand.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Na čím účtu to má stát?"
+en.title = "Whose account should it stand on?"
+cs.body = """
+**Na tvém.** To je delegace. Nic se nekopíruje a příjemce vidí dnešní stav, ne loňský. Všechno ale visí na účtu člověka, který se právě neozývá. Když účet skončí, skončí i složka.
+
+**Na jeho.** To je kopie, jakou dává [předání dokumentů](connector:private-document-handover). Nikdo mu ji nezruší a nezáleží na tom, jestli ti někdo platí tarif. Zato ji nevezmeš zpátky ani ty, a kdo si ji nechá rok v šuplíku, má v ruce starou verzi.
+
+**Na společném.** Na tuhle možnost se zapomíná. Složka, do které oba vidíte každý den, žádné předávání nepotřebuje. Stojí tě soukromí: co do ní dáš, to druhý uvidí dnes. U návodů a smluv to nikomu nevadí a ušetříš si celý plán.
+
+Delegaci si nech na to, co druhý teď vidět nemá, ale jednou mu to pomůže v aktuální podobě. Pokud ho nechceš otevřít hned po prvním tichu, [opatrnější pravidlo](use_case:cautious-policy) počká až na druhý zmeškaný cyklus. Pro člověka bez účtu u stejné služby se víc hodí [odkaz do úložiště](connector:object-storage-delivery), jenže ten otevře každý, kdo ho získá.
+"""
+en.body = """
+**On yours.** That is delegation. Nothing is copied, and the recipient sees the state of today and not of last year. But everything hangs on the account of a person who is not answering right now. If the account ends, so does the folder.
+
+**On theirs.** That is a copy, the kind a [document handover](connector:private-document-handover) gives. Nobody can cancel it, and it does not matter whether anyone pays for your storage. But you cannot take it back either, and whoever leaves it in a drawer for a year is holding an old version.
+
+**On a shared one.** This option gets forgotten. A folder that both of you look into every day needs no handing over. It costs you privacy: whatever you put there, the other person sees today. With manuals and contracts nobody minds, and you save yourself the whole plan.
+
+Keep delegation for what the other person should not see now but will one day need in its current form. If you do not want it opened after the first silence, a [more cautious rule](use_case:cautious-policy) waits for a second missed cycle. For somebody without an account at the same service, a [link into storage](connector:object-storage-delivery) fits better, except that it opens for anyone who gets hold of it.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Složka, která se dál plní"
+en.title = "The folder that keeps filling up"
+cs.body = """
+Marek si kdysi nastavil, aby se naskenované papíry ukládaly rovnou do Domácnosti. Byly to účtenky. Jednou tak naskenuje lékařskou zprávu a nevšimne si, kam spadla. Přístup se uděluje k místu, ne k obsahu. Lea proto uvidí všechno, co ve složce bude, i to, co tam přibylo až po pozvání. Ublížit to může také lidem, kteří o ničem nevědí, třeba kamarádovi, jehož nájemní smlouvu tam Marek kdysi odložil.
+
+Odhalíš to dvojím pohledem. Otevři složku z jiného účtu než ze svého. A po měsíci se podívej, co v ní je nového a kdo to tam dal.
+
+Druhé překvapení přijde z banky. Disk se platí kartou, karta vyprší a služba začne účet omezovat. Upozornění posílá Markovi, tedy tomu jedinému, kdo ho nečte. Co Lea potřebuje nadlouho, to ať si hned stáhne.
+
+A kdo přístup zruší, až se Marek ozve? Neměla by to být jen Lea. Člověk, který složku používá, na úklid snadno zapomene. Stažené soubory jí stejně zůstanou, odvolání je tedy úklid, ne záchrana. Zastavit vše bez následků jde jen dřív, [nejpozději v ochranné lhůtě](topic:stopping).
+"""
+en.body = """
+Marek once set things up so that scanned papers were saved straight into Household. They were receipts. One day he scans a medical report that way and does not notice where it landed. Access is given to a place, not to its contents. So Lea will see everything that is in the folder, including what was added after she was invited. It can also hurt people who know nothing about it, such as a friend whose tenancy agreement Marek once put there.
+
+You can catch it by looking twice. Open the folder from an account other than your own. And after a month, see what is new in it and who put it there.
+
+The second surprise comes from the bank. The drive is paid for by card, the card expires, and the service starts limiting the account. It sends the warnings to Marek, the only person who is not reading them. Whatever Lea needs for long, she should download straight away.
+
+And who cancels the access once Marek is back in touch? It should not be Lea alone. Somebody who uses a folder easily forgets to tidy it away. The downloaded files stay with her anyway, so revoking is tidying up and not a rescue. Stopping everything without consequences is possible only earlier, [during the hold at the latest](topic:stopping).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Nasdílej půlku a druhou přetřiď"
+en.title = "Share one half and sort the other"
+cs.body = """
+Tenhle konektor neexistuje ani v simulaci. Ta umí jen předat vymyšlený dokument, a tak ti [předání archivu](simulation:archive-handover) ukáže podmínky, kterými by přístup musel projít, ne přístup samotný. Nic skutečného nenastavuje.
+
+Většinu užitku ale získáš bez plánu. Vezmi složku a u každého souboru se zeptej: proč ho druhý nemá vidět už dnes? Kde tě nic nenapadne, sdílej hned, jen ke čtení. Možná zjistíš, že nezbylo skoro nic. Číslo na instalatéra napiš rovnou na kotel, tam ho najde i soused.
+
+Pro zbytek použij, co nabízí sama služba. U Googlu si nastavíš, [kdo se k datům dostane po delší neaktivitě](out:google-inactive-account), a u Applu slouží [kontakt pro odkaz účtu](out:apple-legacy-contact). Ten ale potřebuje přístupový klíč a úřední listinu, samotné ticho nic neotevře. Obojí míří na celé druhy dat, ne na jednu složku, takže se nejdřív podívej, co všechno by tím odešlo. Jak rozdělit, co má čekat a co ne, rozebírá stránka o [digitálním odkazu](audience:digital-legacy).
+"""
+en.body = """
+This connector does not exist even in the simulation. All that can do is hand over a made-up document, so the [archive handover](simulation:archive-handover) shows you the conditions that access would have to pass, not the access itself. It sets up nothing real.
+
+Most of the benefit, though, you can have without a plan. Take the folder and ask of each file: why should the other person not see it today? Where nothing comes to mind, share it now, read-only. You may find that almost nothing is left. Write the plumber's number on the boiler itself, where even a neighbour can find it.
+
+For the rest, use what the service itself offers. With Google you can set [who gets to your data after a long inactivity](out:google-inactive-account), and Apple has a [Legacy Contact](out:apple-legacy-contact). That one, however, needs an access key and an official document, and silence alone opens nothing. Both deal with whole kinds of data and not with one folder, so first look at everything that would go out that way. How to separate what should wait from what should not is covered on the page about a [digital legacy](audience:digital-legacy).
+"""
+
+[[question]]
+cs.q = "Má mít Lea právo i zapisovat?"
+en.q = "Should Lea be allowed to write as well?"
+cs.a = "Na čtení smluv ho nepotřebuje. Kdo smí zapisovat, může omylem něco smazat nebo přepsat, a Marek by to po návratu skládal dohromady. Jestli domácnost vedete spolu, založte si společnou složku už dnes a pište do ní oba."
+en.a = "She does not need it for reading contracts. Whoever may write can delete or overwrite something by mistake, and Marek would be piecing it together after his return. If you run the household together, set up a joint folder today and both write in it."
+
+[[question]]
+cs.q = "Uvidím, co si Lea ze složky stáhla?"
+en.q = "Will I see what Lea downloaded from the folder?"
+cs.a = "Nespoléhej na to. Jak podrobně služba ukazuje, co kdo otevřel, se liší a vyfocená obrazovka nezanechá stopu nikde. Počítej s tím, že co druhý viděl, to má. Proto rozhoduj o obsahu složky, ne o dohledu nad člověkem."
+en.a = "Do not count on it. Services differ in how closely they show who opened what, and a photographed screen leaves no trace anywhere. Assume that what the other person saw, they have. So decide about the contents of the folder, not about watching the person."

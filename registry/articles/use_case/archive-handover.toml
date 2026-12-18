@@ -1,0 +1,144 @@
+# Passing a digital archive on: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Spočítej si, jak dlouho bys musel být bez přístupu ke všem cestám, aby plán došel až na konec. Je to dost?",
+  "Vysvětli přátelům, že mlčení není nesouhlas. Kdo tě zastihl, musí to podepsat.",
+  "Sepiš si, co po předání zůstane nevyřízené, a najdi pro to jiné místo než tenhle plán.",
+  "Řekni bratrovi nebo jinému příjemci, že od plánu před předáním žádnou zprávu nedostane.",
+  "Pusť si stejný příběh s opatrnějším pravidlem a rozhodni, který z obou konců ti sedí víc.",
+]
+en.checklist = [
+  "Work out how long you would have to be cut off from every way for the plan to run to its end. Is it long enough?",
+  "Explain to your friends that keeping quiet is not an objection. Whoever reached you has to sign it.",
+  "List what will still be open after the handover, and find another place for it than this plan.",
+  "Tell your brother, or whoever the recipient is, that they will hear nothing from the plan before the handover.",
+  "Play the same story with the more careful rule and decide which of the two endings suits you better.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Dva podpisy ležely na stole a plán čekal dál"
+en.title = "Two signatures lay on the table and the plan went on waiting"
+cs.body = """
+Všimni si toho, co se v Janině běhu nestalo. Ana podepsala, po 6 hodinách přišel podpis od Bena a tím měl plán všechno, co od přátel potřeboval. Přesto se nehnul z místa. Dál nechal běžet okno přátel až do poslední minuty.
+
+Na co čekal, když třetí hlas k ničemu nepotřeboval? Na námitku. Cyril se mohl Janě dovolat poslední den a jediné jeho „zastihl jsem ji“ by oba podpisy přebilo. Stejně tak mohla odpovědět Jana. Souhlas se tu sbírá rychle, ale nesouhlas dostane celý svůj čas. Teprve když nepřišel, vyhodnotil plán [shodu přátel](rule:quorum-of-friends) a šel dál.
+
+Právě tahle chvíle odděluje předání od všech ostatních konců. Jiné scénáře na tomhle webu skončí dřív, protože v nich někdo promluví nebo protože plán něco neví. Tady bylo všechno doložené a nepromluvil nikdo, kdo mohl.
+"""
+en.body = """
+Look at what did not happen in Jana's run. Ana signed, after 6 hours Ben's signature came, and with that the plan had everything it needed from the friends. Yet it did not move. It let the friends' window run on to its last minute.
+
+What was it waiting for, if it had no use for a third vote? For an objection. Cyril might have got through to Jana on the last day, and a single "I reached her" from him would have outweighed both signatures. Jana could have answered too. Agreement is collected quickly here, but disagreement is given its full time. Only when none came did the plan work out the [friends' quorum](rule:quorum-of-friends) and go on.
+
+This is the moment that separates a handover from every other ending. Other scenarios on this site end sooner, because somebody in them speaks up or because the plan does not know something. Here everything was proven, and nobody spoke who could have.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Komu patřil který den"
+en.title = "Whose time each wait was"
+cs.body = """
+Když běh rozložíš podle toho, komu které čekání patří, přestane vypadat jako zdržování.
+
+- **Prvních 7 dní patřilo Janě.** Plán nedělal nic, jen si nechal dokládat, že cesty k ní fungují. Potřeboval aspoň dvě ze tří cest, jinak by platilo, že [neví, a tedy nesmí dál](rule:unknown-is-not-silence).
+- **Další 3 dny patřily přátelům.** Ti vědí věci, které se měřit nedají.
+- **Potom přišly na řadu servery.** Dostaly na to 1 den, stačila jim 1 hodina. Neposuzovaly Janu. Porovnaly, jestli mají všechny v záznamu totéž, aby nerozhodl ten, kterému chybí poslední zpráva. Kdyby jeden ukázal jiný stav dřív, než se dva shodnou, celé kolo propadne. O tom je pravidlo [shody serverů](rule:node-agreement).
+- **Posledních 24 hodin patřilo zase Janě.** Je to [ochranná lhůta, ve které rozhoduje jen ona](rule:hold-and-stand-down).
+
+Pořadí není náhoda. Plán se nejdřív ptá toho, kdo ví nejvíc, a slovo mu na konci vrátí. A protože by se dalo splést i při sestavování, kontroluje se [celá cesta k předání](rule:safe-path-to-action) dvakrát: před spuštěním na papíře a znovu těsně předtím, než se plán obrátí na servery.
+"""
+en.body = """
+Sort the run by whose time each wait was, and it stops looking like delay.
+
+- **The first 7 days were Jana's.** The plan did nothing except gather proof that the ways to her worked. It needed at least two of the three ways, otherwise it would hold that [it does not know and so must not go on](rule:unknown-is-not-silence).
+- **The next 3 days were the friends'.** They know things that cannot be measured.
+- **Then it was the nodes' turn.** They had 1 day for it and needed 1 hour. They did not judge Jana. They compared whether all had the same thing in the record, so that the decision would not fall to one that was missing the latest message. Had one shown a different state before two agreed, the whole round would have failed. That is the rule of [node agreement](rule:node-agreement).
+- **The last 24 hours were Jana's again.** This is the [hold, in which she alone decides](rule:hold-and-stand-down).
+
+The order is no accident. The plan first asks the person who knows most, and at the end gives her the last word. And since somebody could also make a mistake when putting a plan together, the [whole path to the handover](rule:safe-path-to-action) is checked twice: on paper before it runs, and again just before the plan turns to the nodes.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co si asi myslel Cyril"
+en.title = "What Cyril may have been thinking"
+cs.body = """
+Cyril neodpověděl. Třeba žádost přehlédl, třeba mu bylo hloupé psát „nezastihl“, když to ani nezkusil. Možná si myslel, že tím věc zdržuje. Nezdržel ji ani o minutu. Plán jeho mlčení nebral jako souhlas, ale ani jako námitku, a dva podpisy mu stačily. Kdyby s Janou mluvil a nechal si to pro sebe, bratr by archiv dostal stejně.
+
+Ana s Benem podepsali pravdu a dál už nic neslyšeli. Nikdo po nich už nic nechtěl, a tak se ani nedozvědí, že právě jejich dva podpisy stačily. Není to maličkost. Kdo si myslí, že jeho hlas je jeden z mnoha, shání méně důkladně než ten, kdo ví, že může být poslední. Řekni jim to proto předem ty.
+
+Jana od první výzvy až do konce nedostala v tomhle běhu nic nového. Popis [zprávy o začátku ochranné lhůty](guide:hold-started) na webu najdeš, dnešní verze ji ale neposílá. Kdo tedy odloží první výzvu se slovy „odpovím zítra“, ten by na další upozornění čekal marně.
+
+Bratr před předáním nevěděl o ničem. Potom v simulaci dostal archiv a k němu jen obecný důvod, bez jmen těch, kdo podepsali. A dcera? Té plán neřekl vůbec nic, ani že dopis pro ni existuje. Že ho někde má hledat, by se dozvěděla jedině od Jany.
+"""
+en.body = """
+Cyril did not answer. Perhaps he overlooked the request, perhaps it felt silly to write "I could not reach her" when he had not even tried. He may have thought that he was holding things up. He did not, not by a minute. The plan took his quiet neither for agreement nor for an objection, and two signatures were enough for it. Had he talked to Jana and kept it to himself, her brother would have received the archive all the same.
+
+Ana and Ben signed the truth and then heard nothing more. So they never learn that their two signatures were the ones that sufficed. That is no trifle. Somebody who thinks of their vote as one of many looks less carefully than somebody who knows it may be the last one needed. So tell them yourself, beforehand.
+
+From the first check-in to the end, Jana got nothing new in this run. You will find a description of the [message that the hold has begun](guide:hold-started) on this site, but today's version does not send it. So anybody who puts the first check-in aside with "I'll answer tomorrow" would wait in vain for another reminder.
+
+Before the handover her brother knew of nothing. Then, in the simulation, he received the archive, and with it only a general reason, without the names of those who signed. And her daughter? The plan told her nothing at all, not even that there is a letter for her. Only Jana could have told her to look for it.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Stejné ticho, stejné podpisy, jiný konec"
+en.title = "The same silence, the same signatures, another ending"
+cs.body = """
+Konců, které by vyšly jinak, je spousta a skoro všechny začínají u Jany. Kód opsaný z SMS kdykoli před koncem ochranné lhůty by předání zrušil. Jak to vypadá, když se člověk vrátí až v ní, ukazuje [Petra s důvěrným balíkem](use_case:confidential-bundle). Stačil by i jediný přítel s opačnou zprávou: to je příběh, ve kterém [Ana Janě zavolá](use_case:friend-confirmation).
+
+Nejzajímavější je ale změna, které by si zvenku nikdo nevšiml. Nech všechno stejné, i oba podpisy, a vyměň jen pravidlo, podle kterého plán postupuje. [Opatrnější pravidlo](use_case:cautious-policy) se po prvním zmeškání přátel vůbec neptá. Když na ně dojde, chce souhlas úplně všech. Podpisy od Any a Bena by v něm nestačily a Cyrilovo mlčení by plán zastavilo.
+
+Žádné z obou pravidel není to správné. Janino dojde k cíli i tehdy, když jeden přítel zrovna nereaguje. To opatrné se radši zastaví, i kdyby měl archiv zůstat zamčený. Vybíráš si, která z těch dvou možností by ti vadila víc.
+"""
+en.body = """
+Many endings would have been different, and almost all of them start with Jana. The code from an SMS, copied at any time before the hold ends, would have called the handover off. How it looks when somebody comes back only during the hold is shown by [Petra and her confidential bundle](use_case:confidential-bundle). A single friend with the opposite news would have done it too: that is the story in which [Ana rings Jana](use_case:friend-confirmation).
+
+Most interesting, though, is a change that nobody would notice from outside. Keep everything as it is, both signatures included, and swap only the rule the plan follows. The [more careful rule](use_case:cautious-policy) does not ask the friends at all after the first miss. When their turn comes, it wants every one of them to agree. Ana's and Ben's signatures would not be enough for it, and Cyril's quiet would stop the plan.
+
+Neither rule is the right one. Jana's gets there even when one friend happens not to respond. The careful one would rather stop, even if the archive stays locked. You are choosing which of the two would bother you more.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Po předání už plán nepokračuje"
+en.title = "After the handover the plan does not go on"
+cs.body = """
+Na jednu věc se snadno zapomene: předáním Janin plán končí. Žádná další výzva neodejde, přátelé se už nikdy nezeptají a dopis pro dceru v něm zůstane ležet. Dnešní plán zvládne jeden cíl. [Vlastní podmínky pro každou věc](feature:separate-effect-conditions) jsou zatím jen navržené, a tak má dopis dostat svůj vlastní plán, nebo ještě lépe obyčejnou obálku.
+
+Pak se podívej na čísla. [Výzvy po 14 dnech](feature:regular-challenges) a okno na 7 dní sedí někomu, kdo je skoro pořád k zastižení. Když jezdíš na dlouhé cesty bez telefonu, natáhni nejdřív svoje okno a teprve potom [čekání na přátele](feature:escalation-grace). Obráceně bys jen nechal tři lidi déle hledat.
+
+Počítej i s tím, co v běhu vidět není. Jana tu přestala odpovídat zrovna ve chvíli, kdy výzva odešla. Kdyby se odmlčela až den po své odpovědi, čekalo by se nejdřív na příští výzvu a celá cesta by začala teprve potom. K bratrovi by se archiv dostal až za několik týdnů. Pro fotky je to v pořádku. Pro číslo pojistky nebo klíč od sklepa, kde teče voda, rozhodně ne. Takové věci ať má bratr rovnou.
+
+Janin archiv je vymyšlený a její bratr nic nedostal, celé předání je jen simulace. Právě proto má smysl [projít si ho krok za krokem](simulation:archive-handover). U každého čekání si odpověz, kde bys v tu dobu byl ty a co by ti bránilo odpovědět. Jestli tě nenapadne nic obyčejného, třeba hory nebo rozbitý mobil, máš čas nastavený rozumně.
+"""
+en.body = """
+One thing is easy to forget: with the handover Jana's plan ends. No further check-in goes out, the friends will never be asked again, and the letter for her daughter stays where it is. Today's plan can manage one goal. [Separate conditions for each thing](feature:separate-effect-conditions) are only proposed so far, so the letter should have a plan of its own or, better still, a plain envelope.
+
+Then look at the numbers. [Check-ins every 14 days](feature:regular-challenges) and a window of 7 days suit somebody who can be found almost all the time. If you go on long trips without a phone, stretch your own window first, and only then the [time your friends are given](feature:escalation-grace). The other way round, you would only leave three people searching for longer.
+
+Allow also for something the run does not show. Jana happened to stop answering just when a check-in went out. Had she gone quiet a day after answering one, everything would first have waited for the next check-in, and only then would the whole path have begun. The archive would have taken several weeks to get to her brother. For photographs that is fine. For an insurance number, or the key to a cellar with a leaking pipe, it certainly is not. Give her brother such things straight away.
+
+Jana's archive is made up and her brother received nothing; the whole handover is only a simulation. That is exactly why it is worth [going through it step by step](simulation:archive-handover). At each wait, ask yourself where you would be at that time and what would keep you from answering. If nothing ordinary comes to mind, such as mountains or a broken phone, your times are set sensibly.
+"""
+
+[[question]]
+cs.q = "Proč ještě servery, když už Ana a Ben podepsali?"
+en.q = "Why the nodes as well, once Ana and Ben have signed?"
+cs.a = "Přátelé mluví o Janě, servery o záznamu. Kdyby jeden počítač přišel o Janinu odpověď, zůstal by mu jen obraz ticha a jednal by podle něj. Proto musí nejmíň dva vidět totéž. Co se stane, když jeden z nich pracuje se starším stavem, ukazuje [obnova po ztrátě spojení](use_case:recovery-after-outage)."
+en.a = "The friends speak about Jana, the nodes about the record. If one computer had lost Jana's answer, all it would see is silence, and it would act on that. So at least two must see the same. What happens when one of them works from an older state is shown by the [recovery after a lost connection](use_case:recovery-after-outage)."
+
+[[question]]
+cs.q = "Co když se Jana ozve ráno po předání?"
+en.q = "What if Jana writes the morning after the handover?"
+cs.a = "Její zpráva se zapíše jako pozdní a archiv bratrovi nikdo nevezme. Plán v té chvíli už neběží a nový by musela znovu podepsat. Zbývá domluva mezi sourozenci. Proto je dobré, když příjemce předem ví, že se může stát i tohle, a co má pak udělat."
+en.a = "Her message is written down as late, and nobody takes the archive back from her brother. The plan no longer runs at that point, and she would have to sign a new one. What is left is for the two of them to sort it out. So it helps if a recipient knows beforehand that this too can happen, and what to do then."
+
+[[question]]
+cs.q = "Mohl by bratr dostat archiv dvakrát, třeba po restartu serveru?"
+en.q = "Could her brother get the archive twice, say after a node restarts?"
+cs.a = "Ne. Po restartu si plán celý záznam přehraje od začátku a dojde ke stejnému rozhodnutí se stejným označením, takže pozná, že už proběhlo. V [simulátoru](feature:simulator) si to ověříš snadno: kolikrát běh pustíš, tolikrát skončí jedním předáním."
+en.a = "No. After a restart the plan replays the whole record from the beginning and comes to the same decision with the same label, so it can tell that it has already been carried out. The [simulator](feature:simulator) makes this easy to check: however often you run it, it ends in one handover."

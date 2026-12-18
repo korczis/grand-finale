@@ -1,0 +1,111 @@
+# Provider health observer: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Podívej se, kolik místa zbývá ve schránce, na kterou ti má chodit výzva.",
+  "Zjisti, kdy ti vyprší kredit nebo tarif a co přesně potom přestane fungovat.",
+  "Požádej dva lidi v různých sítích, ať ti napíšou ve stejnou chvíli, a porovnej časy.",
+  "U každé cesty napiš, kdo by si všiml, že hlášení o ní přestala chodit.",
+  "Přehraj si výpadek a najdi cestu, o které nikdo nic nevěděl.",
+]
+en.checklist = [
+  "See how much space is left in the mailbox your check-ins are to go to.",
+  "Find out when your credit or tariff runs out and what exactly stops working then.",
+  "Ask two people on different networks to write to you at the same moment, and compare the times.",
+  "For each way, write down who would notice that reports about it had stopped.",
+  "Play the outage and find the way nobody knew anything about.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Nejnudnější práce v celém plánu"
+en.title = "The dullest job in the whole plan"
+cs.body = """
+Pošli zkušební zprávu, počkej, zapiš, že prošla. Pak znovu. Tak vypadá pondělí, úterý i neděle pozorovatele a ve většině týdnů to nikdo neocení. Lea totiž odpoví, cyklus se zavře a nikoho nezajímá, jestli brána celou dobu běžela.
+
+Cenu má ta nuda až zpětně. Když Lea jednou neodpoví, potřebuje plán vědět, co bylo v pondělí v poledne i v sobotu v noci. Na to už se zpětně zeptat nejde. Buď to tehdy někdo zapsal, nebo zůstane mezera, a mezera se [nepočítá jako dobrá zpráva](rule:unknown-is-not-silence). Pozorovatel proto musí pracovat nejpečlivěji přesně ve dnech, kdy se zdá zbytečný.
+
+Je v tom i kus pokory. Hlídač neví, jestli Lea výzvu četla, jestli se jí chce odpovědět nebo jestli je v pořádku. [Zápis o stavu cesty](guide:channel-health-recorded) říká jen to, že tudy zprávy procházely. Kdo z něj čte víc, vymýšlí si. Totéž platí obráceně: zapsaný výpadek neznamená, že Lea odpovědět chtěla. Znamená jen, že z jejího ticha nejde nic poznat.
+"""
+en.body = """
+Send a test message, wait, write down that it went through. Then again. That is what Monday, Tuesday and Sunday look like for the observer, and in most weeks nobody thanks it. For Lea answers, the cycle closes, and nobody cares whether the gateway was up all that time.
+
+The dullness gets its value only in hindsight. When Lea does not answer for once, the plan needs to know how things were at noon on Monday and late on Saturday night. You cannot ask that afterwards. Either somebody wrote it down at the time, or there is a gap, and a gap [does not count as good news](rule:unknown-is-not-silence). So the observer has to work most carefully on exactly the days when it seems useless.
+
+There is some humility in it too. The watcher does not know whether Lea read the check-in, whether she feels like answering or whether she is all right. A [note on the state of a way](guide:channel-health-recorded) says only that messages were getting through there. Whoever reads more into it is making things up. The same holds the other way round: a recorded outage does not mean that Lea wanted to answer. It means only that nothing can be told from her silence.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Odkud se má hlídač dívat?"
+en.title = "Where should the watcher stand?"
+cs.body = """
+Postav ho vedle serveru, který výzvy posílá, a uvidí, jestli odcházejí. Postav ho k sobě domů a uvidí, jestli jsou u tebe. To jsou dvě různé pravdy a rozcházejí se zrovna tehdy, když na tom záleží. V místech, kde někdo [vypíná nebo filtruje síť](audience:conflict-zones), platí jen ta druhá.
+
+Hlídač u tebe má ale svou cenu. Musí vědět, kde jsi, a jeho zápisy to prozradí každému, kdo čte deník. Když cestuješ, zůstane navíc doma a hlásí, že v tvém obýváku je všechno v pořádku. Pro většinu lidí je rozumný kompromis zkouška ze stejné země a od stejného operátora, bez přesné adresy.
+
+Někdy ho nepotřebuješ vůbec. Jestli chceš hlavně vědět, kdy se má ticho počítat, začni u [pozorovatele okna](connector:monitoring-window-observer), protože ten určuje pravidla, kterým hlídač jen dodává čísla. A [webhook událostí](connector:event-webhook) ho nenahradí. Že doma proběhla záloha, neříká o cestě ke tvému telefonu vůbec nic.
+"""
+en.body = """
+Put it beside the server that sends the check-ins, and it sees whether they leave. Put it in your home, and it sees whether they get to you. Those are two different truths, and they part company just when it matters. In places where somebody [switches off or filters the network](audience:conflict-zones), only the second one is worth anything.
+
+But a watcher at your place has a price. It has to know where you are, and its notes reveal that to everyone who reads the log. When you travel, it also stays at home and reports that all is well in your living room. For most people a test from the same country and the same operator, without an exact address, is a sensible compromise.
+
+Sometimes you do not need it at all. If you mainly want to know when silence should count, start with the [window observer](connector:monitoring-window-observer), because it sets the rules for which the watcher merely supplies the figures. And an [event webhook](connector:event-webhook) is no replacement. That a backup ran at home says nothing whatever about the way to your phone.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Cizí schránka v pořádku, tvoje plná"
+en.title = "The test mailbox is fine, yours is full"
+cs.body = """
+Zkouška chodí do zkušební schránky. Ta je prázdná, nová a nikdo do ní neposílá fotky ze svatby. Leina schránka je plná od minulého týdne a každou další zprávu odmítne. Hlídač přitom hlásí zdravou poštu a má pravdu: poskytovatel funguje, jen ne pro Leu.
+
+Podobně dopadne neuhrazený tarif, číslo zablokované po výměně SIM nebo filtr, který výzvy odkládá stranou. Ve všech případech je služba v pořádku a člověk odříznutý. Plán uvidí ověřenou cestu, ticho se začne počítat a po konci okna se zeptá přátel. Pokud Lea neodpoví ani pak, stojí mezi omylem a předáním už jen [lidé, kteří ji opravdu zkusí sehnat](guide:trusted-friend).
+
+Všimneš si toho jedině z vlastní strany. Víš, kdy má výzva odejít, a když ji ten den nevidíš, nečekej na další. Podívej se na místo ve schránce, pošli si zprávu odjinud a odpověz zatím jinou cestou. Žádný hlídač tohle za tebe neudělá, dokud nebude zkoušet přímo tvoji adresu. A tu mu zase možná nechceš dát.
+"""
+en.body = """
+The test goes to a test mailbox. That one is empty and new, and nobody sends wedding photos to it. Lea's own mailbox has been full since last week and turns every further message away. The watcher meanwhile reports healthy mail, and it is right: the provider works, just not for Lea.
+
+An unpaid tariff ends in a similar way, or a number blocked after a change of SIM, or a filter that puts check-ins aside. In all these cases the service is fine and the person is cut off. The plan sees a verified way, the silence starts to count, and after the window ends it asks the friends. If Lea does not answer even then, all that stands between a mistake and a handover is [people who really try to get hold of her](guide:trusted-friend).
+
+You can notice it only from your own side. You know when a check-in is due, so if you do not see it that day, do not wait for the next. Look at the space in your mailbox, send yourself a message from elsewhere, and meanwhile answer by another way. No watcher does this for you unless it tests your very own address. And that, in turn, you may not want to give it.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Dva kamarádi místo měřicí stanice"
+en.title = "Two friends instead of a measuring station"
+cs.body = """
+Skutečné služby zatím nikdo nezkouší, zprávy o jejich stavu dnešní verze jen simuluje. Malou obdobu si ale uděláš s lidmi. Domluv se s někým v zahraničí a s někým od jiného operátora, ať ti v poledne pošlou esemesku a e-mail. Zapiš si, co kdy přišlo. Možná zjistíš, že jedna z cest má pravidelně zpoždění nebo že zprávy z ciziny končí ve spamu. Zopakuj to o svátcích, kdy si píšou všichni najednou, a pak ještě z místa, kde trávíš léto. Jedna zkouška v úterý od stolu řekne jen to, že v úterý u stolu všechno šlo.
+
+Potom si pusť [výpadek, při kterém SMS brána po 2 dnech spadne](simulation:contact-outage). Nehledej v něm jen bránu. Podívej se na cestu, o které nikdo nic nenapsal: na výsledku má stejný podíl. Lekce o tom, že [neznámo je samostatný stav](lesson:unknown-is-a-state), to shrne na pár řádcích.
+
+Pozor ještě na jedno slovo. Výpadek sítě v příběhu o [obnově po ztrátě spojení](use_case:recovery-after-outage) se týká serverů, které plán provozují, ne cest k tobě. Léčí se jinak: tam pomůže další kolo, kdežto tady se plán zastaví a čeká na tvůj podpis pod novou verzí.
+"""
+en.body = """
+Nobody tests real services yet, today's version only simulates reports on their state. But you can make a small counterpart with people. Arrange with somebody abroad and somebody on another operator to send you a text and an e-mail at noon. Write down what came when. You may find that one of the ways is regularly late, or that messages from abroad end up in spam. Repeat it over the holidays, when everybody writes at once, and again from the place where you spend the summer. One test from your desk on a Tuesday says only that on Tuesday, at your desk, all was well.
+
+Then play the [outage in which the SMS gateway goes down after 2 days](simulation:contact-outage). Do not look only for the gateway. Look at the way about which nobody wrote anything: it has an equal share in the result. The lesson saying that [unknown is a state of its own](lesson:unknown-is-a-state) sums it up in a few lines.
+
+One more word needs care. The network outage in the story of [recovery after a lost connection](use_case:recovery-after-outage) concerns the servers that run the plan, not the ways to you. It is cured differently: there another round helps, whereas here the plan stops and waits for your signature under a new version.
+"""
+
+[[question]]
+cs.q = "Co když pozorovatel ohlásí výpadek omylem?"
+en.q = "What if the observer reports an outage by mistake?"
+cs.a = "Cesta vypadne ze součtu pro celé okno a pozdější oprava ji nevrátí. Pokud pak ověřených cest zbude málo, plán se zastaví. Je to nepříjemné, ale nikdo nic nedostane. Opačný omyl, hlášení o zdraví, které není pravda, může stát víc."
+en.a = "That way drops out of the count for the whole window, and a later correction does not bring it back. If too few verified ways are left, the plan stops. That is a nuisance, but nobody receives anything. The opposite mistake, a report of health that is not true, can cost more."
+
+[[question]]
+cs.q = "Může cesty hlídat kamarád místo programu?"
+en.q = "Can a friend watch the ways instead of a program?"
+cs.a = "Na občasnou zkoušku je ideální, na celé okno ne. Plán potřebuje doklad bez mezer, i v noci a o víkendu, a takovou službu po nikom chtít nejde. Kamaráda si nech na to, co program neumí: zavolat ti a zeptat se, jak se ti vede."
+en.a = "For an occasional test a friend is ideal, for a whole window not. The plan needs evidence without gaps, at night and at weekends too, and you cannot ask such a service of anybody. Keep your friend for what a program cannot do: ring you and ask how you are getting on."
+
+[[question]]
+cs.q = "Musí zkoušky běžet i v době, kdy žádné okno otevřené není?"
+en.q = "Do the tests have to run while no window is open?"
+cs.a = "Pro výsledek ne, tam se počítá jen doba okna. Vyplatí se to ale tobě. Porouchaná brána, o které víš už před další výzvou, se dá v klidu opravit nebo nahradit jinou cestou. Porucha, kterou objeví až otevřené okno, tu cestu vyřadí do jeho konce."
+en.a = "Not for the result, where only the time of the window counts. But it pays off for you. A broken gateway you know about before the next check-in can be repaired in peace, or replaced by another way. A fault that only an open window brings to light puts that way out of the count until the window ends."

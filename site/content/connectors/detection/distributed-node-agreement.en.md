@@ -38,6 +38,101 @@ id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
 
+[extra.article]
+characters = 5224
+checklist = ["Write down which mistake you fear more: a handover too early, or none at all.", "Beside each server note the person who may switch it off, and how they let you know.", "Agree how a machine is replaced: first switch the old one off, then the new one on.", "Tell the administrators that the log shows them when you answer, and ask if they are ready for that.", "Play a round of agreement with friends on paper before you install anything."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/people/coordinator/"
+title = "Coordinator (a plan server): checks that everyone sees the same"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.article.links]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/activity/coordination-round/"
+title = "A coordinators' round: each confirms the same state"
+
+[[extra.article.links]]
+path = "en/simulate/no-node-agreement/"
+title = "Simulation: Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.article.links]]
+path = "en/architecture/distributed-coordination/"
+title = "Distributed coordination: what is simulated and what is a design"
+
+[[extra.article.questions]]
+a = "They can. It is enough for their machine to sign a different state before the others agree, and the round fails. They cannot force a handover alone, but they can block one. So choose people who would tell you to your face that they disagree with the plan."
+q = "Can a server's administrator delay a handover on purpose?"
+
+[[extra.article.questions]]
+a = "The plan wants two different keys for that, because each key has a single role. It is not forbidden, but you put two pieces of the decision in one person's hands. Besides, they can see the log and may sign what they read there instead of ringing you."
+q = "Can a server's administrator also be a friend who signs?"
+
+[[extra.article.sections]]
+body = """
+Jana agreed that one of Marek's servers could stand at her place. She got a little box the size of a book and pushed it under the stairs next to the vacuum cleaner. Since then she hardly thinks about it. Only when the power fails does she remember that she ought to check it, and sometimes she even does.
+
+Still, something hangs on it. The server under the stairs keeps the same log as the others, so Jana could see in it when check-ins go out and when Marek answers them. The content that is to be handed over one day is not there. But about the rhythm of his life she knows more than most of their [friends](/grand-finale/en/glossary/#friend). She should know that before she says yes, and so should he.
+
+So a [coordinator](/grand-finale/en/people/coordinator/) is more an agreement than a machine. Jana needs to know that she must not just unplug it for the vacuum cleaner, whom to ring when it starts blinking, and that she does not vouch for its signature with her own judgement. The server confirms what is in the log. Nobody is asking Jana in this way whether Marek is all right."""
+id = "article-day"
+title = "The little box under Jana's stairs"
+
+[[extra.article.sections]]
+body = """
+Handing over too early, or not at all. The number of servers and of votes needed is no technical detail, it is the answer to that question. If you ask for all of them to agree, you make an early handover harder, but one pulled plug is enough and nothing happens. If a single vote is enough for you, the plug does not matter, but any one machine decides for all the servers. It does not get round the friends' signatures or the [hold](/grand-finale/en/glossary/#hold), but this safeguard is gone.
+
+The sample [plans](/grand-finale/en/glossary/#plan) choose two of three servers. One may break, and one alone gets nothing through. For family photographs of the kind that [Jana hands over in another story](/grand-finale/en/use-cases/digital-archive-handover/) that is a sensible middle. For things whose handover cannot be undone and could hurt somebody, add strictness rather than comfort.
+
+But before you add a fourth machine, ask whether what you lack is not a person. Servers agree on the log, about you they know nothing. Only a [friend's attestation](/grand-finale/en/connectors/detection/trusted-friend-attestation/) can do that. And if your worry is that the plan keeps stopping because of the mail, it never got as far as the servers: deal with [watching the ways](/grand-finale/en/connectors/detection/provider-health-observer/)."""
+id = "article-choose"
+title = "Which mistake would you regret more?"
+
+[[extra.article.sections]]
+body = """
+The little box under the stairs grows old and Marek sends Jana a new one. He restores the backup to it, signing key included, the new machine starts and everything looks fine. But Jana does not switch the old one off, because nobody asked her to. Now two servers are running with one key. The old one is stuck at a state of the log from long ago.
+
+Marek has not gained an extra vote, because the plan counts different [coordinators](/grand-finale/en/glossary/#coordinator), not boxes. He has gained something worse. When it one day comes to a round of agreement and the old machine signs its outdated view before two have agreed, the [contradiction ends the whole round](/grand-finale/en/rules/node-agreement/). In the next round it may do so again. The signature is genuine, so nobody suspects an attack, and Jana swears that her server is running. It is, twice over.
+
+The telltale sign is one name with two different answers in the log. So when you replace a machine, order matters more than speed: switch the old one off, and only then the new one on. Or give the new machine a key of its own and sign a new version of the plan. What a round spoilt by an outdated view looks like is shown by the [recovery after a lost connection](/grand-finale/en/use-cases/recovery-after-lost-connection/)."""
+id = "article-trouble"
+title = "The double that was left switched on"
+
+[[extra.article.sections]]
+body = """
+There are no real servers yet that would settle things among themselves. Today's version only simulates their votes, all in one program. But you can play out the principle in a few moments.
+
+Three people from a shared chat each write down, at an agreed minute, the latest message they can see, and sign it. Then show the slips. Mostly you will agree. Do it again when one of you is on a train and another's chat has not loaded yet. Suddenly you have an honest person who signed yesterday's state, and an argument over who is right. This is just what a [round of coordinators](/grand-finale/en/activity/coordination-round/) settles, only without the argument: disagreement means do not go on.
+
+Then play the [run in which two servers stay silent](/grand-finale/en/simulate/no-node-agreement/) and guess when the plan gives up. If your concern is that nobody should be able to seize the machine, read the page for [whistleblowers](/grand-finale/en/for/whistleblowers/) too. What exactly is finished and what remains a design is set out in the [description of agreement among servers](/grand-finale/en/architecture/distributed-coordination/). As long as it is a design, let nothing that has to be handed over on time depend on three little boxes."""
+id = "article-today"
+title = "A round of agreement with pencil and paper"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -392,7 +487,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -552,7 +647,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.other_family]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -851,6 +946,10 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
 [[extra.related]]
 description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
@@ -924,19 +1023,9 @@ kind = "evidence type"
 ref = "evidence.ack"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "server-agreement"
 path = "en/topics/server-agreement/"
 title = "Servers must agree"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
 
 [extra.task]
 path = "en/connectors/detection/#check-that-servers-agree"
@@ -945,7 +1034,7 @@ title = "Check that servers agree"
 [extra.text]
 configure = ["Pick coordinators with different people, different providers and, if possible, in different countries.", "Register their keys.", "Set how many of them must agree.", "Try in the simulation what happens when they do not agree."]
 demo = "The no node agreement simulation shows two of three coordinators staying silent, the threshold unmet, and the plan doing nothing even though friends have already signed."
-failure = "When not enough coordinators come together, for example because some are cut off, nothing happens. Once connectivity returns, delayed acknowledgments are processed in order of receipt."
+failure = "When not enough coordinators come together, for example because some are cut off, nothing happens. An acknowledgment that arrives after the round's deadline does not count; when no round brings agreement, the plan pauses."
 inputs = ["signed coordinator acknowledgments bound to a plan step"]
 interacts = "It follows the window observer and friend attestation: they decide what happened, the nodes only check that all of them saw it the same way. After the nodes agree, the hold still runs."
 name = "Distributed node agreement"
@@ -955,7 +1044,7 @@ payload = []
 permissions = ["The coordinators' signing keys, registered in the plan.", "Each coordinator needs a copy of the encrypted plan and log, not the content to be delivered."]
 pipeline = ["Independent coordinators", "Acknowledgment delivery", "Signature check", "Binding and threshold check", "The plan's rule"]
 retention = "The host writes each coordinator's acknowledgment, its signature and the time of receipt to an append-only log."
-story = "Marek runs his plan on three coordinators: at home, at Jana's and at a friend's abroad. When Marek has been silent a long time and his friends sign that they cannot reach him, only his home server acknowledges. The other two are cut off by a network outage. The two-of-three threshold is not met and the plan does nothing. When connectivity returns, the delayed acknowledgments are processed in order, and only then does the hold begin."
+story = "Marek runs his plan on three coordinators: at home, at Jana's and at a friend's abroad. When Marek has been silent a long time and his friends sign that they cannot reach him, only his home server acknowledges. The other two are cut off by a network outage. The two-of-three threshold is not met and the first round lapses. The connection returns in time for the second: the servers acknowledge again, two of the three agree, and only then does the hold begin."
 story_title = "Two nodes stay silent"
 threats = "Whoever controls one node gains one vote, not a decision. Nodes with the same provider or in the same country can fail together, so spread them out. Node agreement is not people attesting: the nodes agree on what they saw in the log, not on whether you are fine. That is why the plan never treats it as a substitute for your friends' attestation, nor as authorization."
 timing = "Coordinators acknowledge only once the plan reaches an effect, and they have a deadline. After it, the round lapses and nothing happens."

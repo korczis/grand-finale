@@ -41,6 +41,7 @@ characters = 8957
 checklist = ["List everything that runs by itself under your name: data uploads, posts, payments, automatic replies.", "Give the station its own account and its own key, so that it signs nothing with yours.", "Find your longest normal silence in your field notebook and set the window by it.", "Agree with your colleagues that new data is no reason to sign that they reached you.", "Name one person at work who takes charge when the plan has stopped.", "Make sure, before you set off, that somebody else can get to the data and the station.", "Save the local emergency numbers and leave a description of your route at home."]
 minutes = 9
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://drozd.mzv.gov.cz/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/activity-is-not-confirmation/"
@@ -300,7 +301,7 @@ label = "See what does not count"
 path = "en/simulate/activity-is-not-proof/"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -332,6 +333,10 @@ view = "decisions"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
 
 [[extra.related_audiences]]
 description = "Shares: Contact outage: unknown, not escalation · Activity is not confirmation · Neither activity nor a link fetch is a confirmation · Regular check-ins · Evidence verification"

@@ -1,0 +1,105 @@
+# Family emergency contact: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš na kartičku do peněženky jméno a číslo člověka, kterému mají cizí lidé zavolat.",
+  "Zkontroluj, že jde nouzový kontakt najít i v zamčeném telefonu.",
+  "Řekni svému kontaktu, že „nezastihla jsem ho“ není totéž co „vím, že leží v nemocnici“.",
+  "Dej mu čísla na ostatní přátele z plánu, ať jim může hned zavolat.",
+  "Urči druhého člověka, který nebydlí s tebou.",
+]
+en.checklist = [
+  "Write the name and number of the person strangers should ring on a card in your wallet.",
+  "Check that your emergency contact can be found on your phone even when it is locked.",
+  "Tell your contact that \"I could not reach him\" is not the same as \"I know he is in hospital\".",
+  "Give them the numbers of the other friends in the plan, so that they can ring them at once.",
+  "Name a second person who does not live with you.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Kolonka, kterou vyplňuješ bez přemýšlení"
+en.title = "The box you fill in without thinking"
+cs.body = """
+Nouzový kontakt už máš, a možná hned několik. Píšeš ho do dotazníku v nové práci, na přihlášku dítěte na tábor, do formuláře před operací. Většinou tam uvedeš stejné jméno a dotyčný se o tom nikdy nedozví. Funguje to, protože po něm nikdo nic nechce. Jen mu jednou možná zazvoní telefon.
+
+V plánu je to obráceně. Tady se ptá plán a odpovídá tvůj člověk, navíc vlastním klíčem. Z kolonky ve formuláři se stává úkol. Proto si s ním sedni a řekni mu to celé: že o tobě v běžném týdnu neuslyší vůbec nic, a kdyby ses neozval ve svém okně, dostane otázku a pár dní na odpověď.
+
+Jak takový den vypadá v klidné podobě, ukazuje Lenka. Její [sestra Klára je v horách](use_case:trusted-person-reaches) a výzvu zmeškala. Lenka prostě zavolá, dovolá se a podepíše to. Nemusí nic vysvětlovat ani nikoho svolávat. A hlavně nemusí o Kláře nic prozrazovat, plán se ptá jen na to, jestli spolu mluvily.
+"""
+en.body = """
+You already have an emergency contact, perhaps several. You write one on the form at a new job, on a child's application for summer camp, on the papers before an operation. Mostly you put down the same name, and that person never hears about it. It works, because nothing is asked of them. One day their phone may ring, that is all.
+
+In the plan it is the other way round. Here the plan asks and your person answers, with a key of their own at that. A box on a form becomes a task. So sit down with them and tell them all of it: that in an ordinary week they will hear nothing about you, and that if you did not answer within your window, they would get a question and a few days to reply.
+
+What such a day looks like when it is calm can be seen with Lenka. Her [sister Klára is in the mountains](use_case:trusted-person-reaches) and has missed a check-in. Lenka simply rings, gets through and signs it. She need not explain anything or call anybody together. Above all, she need not reveal anything about Klára, for the plan asks only whether the two have talked.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Komu by volali, kdybys nemohl mluvit?"
+en.title = "Whom would they ring if you could not speak?"
+cs.body = """
+Přítele si do plánu vybíráš podle toho, jak umí hledat. U nouzového kontaktu rozhoduje něco jiného: dozví se to sám, bez hledání? Sestra, jejíž číslo máš v peněžence, bude vědět o zlomené noze dřív než plán. Kamarád, se kterým si píšeš každý den, možná až za týden, protože jeho nikdo cizí neobvolává.
+
+Nehledej tedy nejbližšího člověka, ale toho, ke komu zpráva skutečně poteče. Někdy je to partnerka, jindy máma, jindy spolubydlící, který otevírá dveře. Nemocnice navíc nemusí každému říct všechno. Záleží na tom, koho jí uvedeš ty sám, a na pravidlech tam, kde zrovna jsi.
+
+Cena je v blízkosti. Takový člověk s tebou často bydlí, jezdí na dovolenou a někdy má i něco zdědit. Proto ho doplň [přáteli, kteří hledají jinudy](connector:trusted-friend-attestation). A pozor na podobné jméno: [nouzová eskalace](connector:emergency-escalation) je opačný směr. Tam plán tvému člověku píše prosbu, tady od něj čeká podpis.
+"""
+en.body = """
+You choose a friend for the plan by how well they can look for you. With an emergency contact something else decides: will they hear about it by themselves, without looking? The sister whose number is in your wallet will know about a broken leg before the plan does. The friend you write to every day may learn of it much later, because no stranger is going to ring him.
+
+So do not look for the closest person but for the one the news will really flow to. Sometimes it is your partner, sometimes your mum, sometimes the flatmate who opens the door. Besides, a hospital need not tell everything to everybody. It depends on whom you name yourself, and on the rules of the place you are in.
+
+The price lies in the closeness. Such a person often lives with you, goes on holiday with you and sometimes stands to inherit something. So add [friends who search by other routes](connector:trusted-friend-attestation). And mind the similar name: [emergency escalation](connector:emergency-escalation) goes the opposite way. There the plan writes your person a plea, here it expects a signature from them.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Ví o tobě nejvíc a podepíše to špatně"
+en.title = "They know the most and sign the wrong thing"
+cs.body = """
+Z nemocnice zavolají tvé sestře: přivezli jsme ho, teď je na sále, mluvit nemůže. O chvíli později jí přijde žádost plánu, jestli tě zastihla. Je poctivá. Nemluvila s tebou ani tě neviděla, a tak podepíše, že ne. Jenže tenhle podpis se počítá mezi ty, které [plán posouvají k předání](guide:quorum-reached). Člověk, který jediný ví, že není proč pokračovat, právě přispěl k opaku.
+
+Dnešní simulace zná jen dvě odpovědi, zastihl a nezastihl. Pro „je v nemocnici“ v ní místo není. Domluvte se proto, že v takové chvíli sestra nepodepíše nic, zavolá ostatním přátelům z plánu, ať také počkají, a přijede. Bez toho volání mohou „nezastihl“ podepsat oni, a ve vzorovém plánu stačí dva podpisy i bez ní. Jakmile tě sama uvidí, smí podle pravdy [potvrdit, že tě zastihla](guide:attest-contact), a cyklus skončí.
+
+Musí to ale stihnout do konce okna přátel, v ukázkovém plánu za 3 dny. Kdyby už předtím podepsala, že ne, ať teď podepíše i pravdu: cyklus se tím nezavře, ale plán pozná rozpor a zastaví se, takže se nic nepředá. Potom už její podpis nic nezmění a zbýváš jen ty. Ať ti tedy přinese telefon. Kód z výzvy stačí [až do konce ochranné lhůty](topic:stopping), i když jsi ho měl poslat dávno. Tu větu o nepodepisování jí řekni teď. V čekárně ji už nikdo nevymyslí.
+"""
+en.body = """
+The hospital rings your sister: we have him here, he is in surgery, he cannot talk. A little later the plan's request comes, asking whether she reached you. She is honest. She has neither spoken to you nor seen you, so she signs that she did not. But that signature counts among those that [move the plan towards a handover](guide:quorum-reached). The one person who knows there is no reason to press on has just helped to do the opposite.
+
+Today's simulation knows only two answers, reached and not reached. It has no place for "he is in hospital". So agree that at such a moment your sister signs nothing, rings the other friends in the plan so that they wait too, and comes. Without that call they may sign "not reached", and in the sample plan two signatures are enough without hers. As soon as she sees you herself, she may truthfully [confirm that she reached you](guide:attest-contact), and the cycle ends.
+
+She has to manage it before the friends' window closes, though, which in the sample plan takes 3 days. If she has already signed that she did not, she should still sign the truth now: that does not close the cycle, but the plan sees the contradiction and stops, so nothing is handed over. After that her signature changes nothing and only you are left. So let her bring you your phone. The code from the check-in is enough [right up to the end of the hold](topic:stopping), even if you should have sent it long ago. Tell her the part about not signing now. Nobody will think of it in a waiting room.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Kartička, zamčený displej a jedna věta"
+en.title = "A card, a locked screen and one sentence"
+cs.body = """
+Tahle verze nikomu nic nepošle, je to jen simulace. Nejužitečnější část nouzového kontaktu ale žádný plán nepotřebuje. Vezmi papírek velikosti vizitky, napiš na něj jméno a číslo a dej ho do peněženky. Mobil bývá vybitý nebo rozbitý právě ve chvíli, kdy ho někdo chce prohledat.
+
+Potom zkus svůj zamčený telefon. Většina jich umí nouzový kontakt ukázat i bez odemčení, jen ho tam musí někdo předem vyplnit. Dej telefon kamarádovi a popros ho, ať číslo najde. Když se mu to nepodaří, nenajde ho ani sanitka. A připomeň doma, že při úrazu se volá nejdřív [tísňová linka 112](out:emergency-112), mimo Evropu tamní číslo, a teprve pak rodina.
+
+Nakonec si se svým člověkem pusťte [podpis, kterým Ana zavře cyklus](simulation:friend-confirmation). Zeptej se ho, co by udělal, kdyby o tobě věděl, ale ještě s tebou nemluvil. Jestli odpoví „podepíšu, že ne“, právě jste našli svou nejdůležitější domluvu. Další otázky k téhle roli najdete na stránce o tom, [co po příteli plán chce](audience:family-friends).
+"""
+en.body = """
+This version sends nothing to anybody, it is only a simulation. But the most useful part of an emergency contact needs no plan. Take a slip of paper the size of a business card, write a name and a number on it and put it in your wallet. A phone tends to be flat or broken at the very moment somebody wants to search it.
+
+Then try your locked phone. Most can show an emergency contact without being unlocked, only somebody has to fill it in first. Hand the phone to a friend and ask them to find the number. If they cannot, an ambulance crew will not find it either. And remind everyone at home that after an accident you ring [112, the European emergency number](out:emergency-112), first, or the local one outside Europe, and the family after that.
+
+Finally, watch together [the signature with which Ana closes the cycle](simulation:friend-confirmation). Ask your person what they would do if they knew about you but had not talked to you yet. If they answer "I'd sign no", you have just found the most important thing to agree on. More questions about this role are on the page about [what a plan wants from a friend](audience:family-friends).
+"""
+
+[[question]]
+cs.q = "Smí za mě sestra u lůžka opsat kód z mého telefonu?"
+en.q = "May my sister copy the code from my phone at my bedside?"
+cs.a = "Když jsi při vědomí a požádáš ji o to, je to pořád tvoje odpověď, jen jejíma rukama. Když o tom nevíš, ať to nedělá. Má vlastní klíč a vlastní větu, kterou může podepsat podle pravdy, a záznam pak ukáže, kdo to byl."
+en.a = "If you are conscious and ask her to, it is still your answer, only by her hand. If you do not know about it, she should not. She has her own key and her own sentence that she can sign truthfully, and then the record shows who it was."
+
+[[question]]
+cs.q = "Má to být člověk, se kterým bydlím?"
+en.q = "Should it be the person I live with?"
+cs.a = "Může, jen ať není jediný. Kdo s tebou bydlí, sedí s tebou i v autě a na stejném letišti. Vedle něj si napiš ještě někoho na jiné adrese, kdo má klíče od bytu a komu by tvoje domácnost zavolala jako první."
+en.a = "It can be, but not as the only one. Whoever lives with you also sits in the same car and at the same airport. Write down somebody at another address too, a person who has keys to your home and whom your household would ring first."

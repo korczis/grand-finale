@@ -325,6 +325,10 @@ title = "Can I use it today to protect someone at risk?"
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
 
+[[extra.read_in]]
+path = "en/connectors/release/domain-and-dns-handover/"
+title = "Handing a domain and its DNS to a successor, registrar's way"
+
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"

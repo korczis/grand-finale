@@ -1,0 +1,29 @@
+id: I0220
+milestone: M008
+title: "Scenarios, connectors and the glossary have their own long texts on the shared page skeleton"
+slug: page-family-articles
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each scenario, each connector, their lists and the glossary carry a text that answers the questions of their skeleton, in Czech and English, on the one layout, held to the schema and tested from the generated contract."
+why: "The owner, 2026-12-18, after the audience pages: 'same template, top notch layout/template for each page in this namespace, there should be some convention for templates, skeletons / to stejne bude treba pro /scenare/** konektory, glosar, chtelo by to ge nericky'."
+scope:
+  - "registry/articles/"
+  - "xtask/src/articles.rs"
+  - "site/templates/gf/"
+  - "site/front-matter.schema.json"
+  - "tests/e2e/"
+depends_on: [I0219]
+acceptance_criteria:
+  - "Every scenario, every connector, the list of each and the glossary have an article in both languages that cargo xtask gen accepts"
+  - "Their templates extend site/templates/gf/skeleton.html and place neither the breadcrumbs nor the article themselves"
+  - "site/front-matter.schema.json demands an article of exactly the kinds the skeletons name, and the generator refuses a difference"
+  - "The browser suite makes one test of each page from the generated contract"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and the browser suite on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

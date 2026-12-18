@@ -2,11 +2,11 @@
     the step that shows it, with what that run really covers (xtask/src/nav.rs: direct, explains
     or intended). The first one is also the page's main action. -#}
 {%- if ex.walks is defined %}
-<section class="mt-10" aria-labelledby="use-cases" data-walks>
-  <h2 id="use-cases" class="mb-3 text-xl font-bold text-heading">{{ trans(key="walks", lang=lang) }}</h2>
+<section class="gf-section" aria-labelledby="use-cases" data-walks>
+  <h2 id="use-cases" class="gf-h2 mb-3">{{ trans(key="walks", lang=lang) }}</h2>
   <ul class="grid gap-4 lg:grid-cols-2">
     {%- for w in ex.walks %}
-    <li class="flex flex-col rounded-base border border-default bg-neutral-primary p-5" data-walk="{{ w.id }}" data-coverage="{{ w.coverage }}">
+    <li class="gf-panel flex flex-col" data-walk="{{ w.id }}" data-coverage="{{ w.coverage }}">
       <p class="text-sm font-semibold {% if w.coverage == "direct" %}text-fg-success-strong{% else %}text-body{% endif %}">{{ w.coverage_label }}</p>
       <h3 class="mt-1 text-lg font-semibold text-heading">{{ w.title }}</h3>
       <p class="mt-2 text-base text-body"><span class="font-mono text-sm text-body-subtle">{{ w.offset }}</span> {{ w.watch }}</p>

@@ -31,6 +31,139 @@ title_tag = "Ozve se ti člověk, kterému věříš · Grand Finale"
 view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
+[extra.article]
+characters = 6538
+checklist = ["Rozhodni, jestli má tvůj plán vůbec něco předávat. Když ne, nech příjemce i dokumenty prázdné.", "Domluv se se svou trojicí na pořadí: kdo tě zastihne, nejdřív podepíše, pak napíše ostatním.", "Určete jednoho člověka, který se ujme věci, když se plán zastaví bez výsledku.", "Řekni blízkým, že po zastavení plánu už žádná další výzva neodejde, dokud ho znovu nepodepíšeš.", "Projdi si s nimi Klářin běh v simulaci a u každého kroku se zeptejte, kdo z vás o něm ví."]
+minutes = 6
+outside = []
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.article.links]]
+path = "zpetna-vazba/cyklus-uzavren/"
+title = "Cyklus uzavřen: jak skončil a co bude dál"
+
+[[extra.article.links]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.article.links]]
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.article.links]]
+path = "funkce/duveryhodne-kontakty/"
+title = "Důvěryhodné kontakty"
+
+[[extra.article.links]]
+path = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Simulace: Ozve se ti člověk, kterému věříš"
+
+[[extra.article.links]]
+path = "funkce/simulator/"
+title = "Simulátor s virtuálním časem"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
+[[extra.article.questions]]
+a = "Ne. [Pravidelné výzvy](/grand-finale/funkce/pravidelne-vyzvy/) drží svůj rozvrh, ať cyklus skončí kdykoli. Další tedy odejde 14 dní po té předchozí, ne po telefonátu. Klára ji má čekat za necelý týden a na tu už musí odpovědět sama, Lenčin podpis na ni neplatí."
+q = "Posune se po Lenčině podpisu další výzva?"
+
+[[extra.article.questions]]
+a = "Tenhle ukázkový plán oslovuje všechny tři ve stejnou chvíli. Kdyby měla Lenka zrovna vypnutý telefon, uběhl by čas a nikdo jiný by o ničem nevěděl. Pořadí si ale můžete dohodnout mezi sebou: zavolá sestra a ostatní jí nechají den náskok."
+q = "Proč se plán neptá nejdřív sestry a teprve potom ostatních?"
+
+[[extra.article.questions]]
+a = "Plán to nepozná. Ověří, že podpis patří jejímu klíči a této žádosti, pravdu za ním ne. Cyklus se zavře a další příležitost přijde až s příští výzvou. Co takový podpis znamená a co ne, rozebírá lekce [co mohou potvrdit lidé, kterým věříš](/grand-finale/akademie/duveryhodni-lide/)."
+q = "A co když Lenka podepíše, že ji zastihla, jen aby měla klid?"
+
+[[extra.article.sections]]
+body = """
+Nakresli si na papír všechny cesty, kterými může Klářin plán dojít ke konci. Vyjdou ti jen dva: cyklus se zavře, nebo se plán zastaví. Konec, ve kterém někdo něco dostane, chybí. Nikdo ho nezakázal, prostě v plánu není. Není tu dokument ani příjemce, a tak není co spustit omylem.
+
+Tím se převrátí, čeho se má člověk bát. U plánu s dopisem nebo archivem je nejhorší falešné „nezastihla jsem ji“. Tady by takový podpis nic neotevřel, ani kdyby ho dali všichni tři. Zato nepravdivé „zastihla“ cyklus zavře a tím skončí i prosba o pomoc.
+
+Proto v tomhle běhu nerozhoduje konec [okna](/grand-finale/slovnik/#window) ani samotný telefonát. Rozhoduje Lenčin podpis pod větou, že sestru zastihla. Pravidlo, že [přítel podepisuje jen to, co sám ví](/grand-finale/pravidla/atestace-pritele/), tu nese skoro celou váhu. Za ním už totiž nestojí žádná další kontrola.
+
+Je to neobvyklé rozdělení sil. Klára svůj plán nastavila tak, že ji blízcí nemohou poškodit, jen se mohou splést a přestat hledat. Kdo má na konci plánu dopis nebo heslo, musí se naopak jistit proti tomu, že lidé přestanou hledat příliš brzy a něco odejde. Než začneš opisovat cizí nastavení, zjisti, do které z těch dvou skupin patříš."""
+id = "article-point"
+title = "Plán, který nemá co vydat"
+
+[[extra.article.sections]]
+body = """
+Když skončilo okno, měl plán v ruce dvě věci: žádnou odpověď a doklad, že e-mail i SMS fungovaly. Stačila by mu i jediná ověřená cesta. Plány, které na konci něco předávají, chtějí víc. Rozdíl dává smysl, když se podíváš, co z ticha plyne. Tady jen to, že tři lidé zvednou telefon. Splete-li se plán, Klára dostane pár hovorů navíc.
+
+Úplně bez dokladu by se ale nepohnul ani tenhle plán. [Neznámý stav není mlčení](/grand-finale/pravidla/neznamy-stav/), i kdyby šlo jen o zavolání. Jinak by každá porucha brány poslala Lenku shánět sestru, která odpověděla a jen to neprošlo.
+
+Všimni si také, co se okolo toho nezměnilo. I když už plán oslovil blízké, Klára mohla celou tu dobu odpovědět sama a skončit to za ně. Prosba o pomoc jí slovo nevzala. Jen k ní přidala tři další lidi, kteří ho mohou dát místo ní.
+
+Po podpisu se plán už nikoho neptal. Servery, které se jinde musí shodnout, v něm vůbec nejsou. Chybí i [ochranná lhůta](/grand-finale/funkce/eskalace-a-ochranna-lhuta/), protože ta dává člověku čas zastavit předání, a tady se nic nepředává. Plán jen čekal na první „zastihla“. Přišlo druhý den a zbytek z 3 dnů pro blízké už nikdo nepotřeboval."""
+id = "article-reasons"
+title = "Proč se plán spokojil s málem"
+
+[[extra.article.sections]]
+body = """
+Žádost dostali v simulaci všichni tři naráz. Stálo v ní, že Klára neodpověděla, koho dalšího se plán ptá a do kdy mají čas. Kde Klára je, v ní nebylo, protože to plán neví. Každý z nich tedy začínal s tím, co o ní věděl sám.
+
+Pak Lenka podepsala a pro plán to skončilo. Pro Ondru a Hanu ne. V tomhle běhu jim totiž nikdo nenapíše, že je cyklus zavřený. Se [zprávou, jak cyklus skončil](/grand-finale/zpetna-vazba/cyklus-uzavren/), návrh počítá, dnešní verze ji však neposílá. Hana tak může večer zvonit u prázdného bytu a Ondra obvolávat chaty, zatímco Lenka už dávno ví, že Klára telefon zvedla.
+
+Ani Klára se ze záznamu nedozví všechno. Uvidí, že cyklus zavřela Lenka. Neuvidí, kdo další ji sháněl a kolikrát, protože nepodepsaný pokus plán nezná. Na to, komu poděkovat, se musí zeptat Lenky.
+
+A co ví plán o samotném hovoru? Nic než to, že proběhl. Lenka si poznámku, proč si je jistá, nechává u sebe a do záznamu jde jen její otisk. Jestli si Klára stěžovala na puchýře nebo brečela únavou, zůstane mezi sestrami, pokud to Lenka nedá do poznámky jednou krátkou větou. Takovou jde z otisku uhodnout zkoušením. Plán z podpisu nevyčte ani to, že je všechno v pořádku."""
+id = "article-seen"
+title = "Dva lidé, kterým nikdo neřekl, že je hotovo"
+
+[[extra.article.sections]]
+body = """
+Stačí jediná změna a běh skončí jinak, i když se v horách nestane vůbec nic. Lenka se dovolá, sestry si popovídají, Lenka si oddechne a jde vařit. Podpis odloží na zítřek a pak na něj zapomene. Když blízkým uplynou jejich 3 dny, plán se zastaví.
+
+To by samo o sobě nevadilo. Horší je, co o tom kdo ví. Klára jde dál a spoléhá na to, že se jí plán příště zase zeptá. Nezeptá. Stojí, nikomu to neoznámil a rozběhne ho až její nový podpis. Všichni mají dobrý pocit a nikdo nehlídá.
+
+Porovnej si to s příběhy, které začínají podobně:
+
+- Kdyby nešlo ověřit ani jednu cestu, plán by se zastavil dřív a blízkých se neptal. Podobně to dopadlo při [výpadku brány u reportéra Tomáše](/grand-finale/scenare/vypadek-kontaktu/), jen jeho plán chtěl ověřených cest víc.
+- Kdyby Klára sešla do vsi a odpověděla sama, třeba den po termínu, stačilo by to také. Ukazuje to [pozdní odpověď, která cyklus zavřela](/grand-finale/scenare/pozdni-odpoved/).
+- Kdyby plán něco předával a nikdo by ji nezastihl, šlo by už o [ochrannou lhůtu](/grand-finale/slovnik/#hold). To je běh, ve kterém má jiná Klára [odvolání podepsané předem](/grand-finale/scenare/planovana-nepritomnost/)."""
+id = "article-otherwise"
+title = "Kdyby Lenka zavolala a zapomněla podepsat"
+
+[[extra.article.sections]]
+body = """
+Tuhle otázku si polož dřív než jakoukoli jinou. Odpověď „jen ať se mi někdo ozve“ ti ušetří většinu nastavení i starostí. [Takový plán sestavíš](/grand-finale/akce/sestavit-plan/) z výzvy, okna a několika lidí. Cena je jasná: když tě nezastihne nikdo, plán se zastaví a nic dalšího neudělá. Co pak, musí být domluvené mimo něj.
+
+Jestli chceš obojí, nespojuj to. Dopis pro rodinu a prosba, ať ti někdo na horách zavolá, mají jiná pravidla, jiné lidi a jiný spěch. Ve společném plánu by přísnější polovina zdržovala tu mírnější. Dva malé plány se navíc snáz vysvětlují: Haně stačí znát ten, ve kterém sama je.
+
+Potom mysli na podpis. Tvé [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) budou mít v hlavě telefonát, ne formulář. Dej jim proto jednu větu k zapamatování: nejdřív podepsat, potom napsat ostatním. Vyřeší to obě slabá místa, zapomenutý podpis i Hanu před prázdným bytem.
+
+Nakonec si ujasni, co od toho nečekáš. Dnes běží všechno jen jako simulace, Lenka je vymyšlená a žádná SMS neodešla. [Klářin týden si ale můžeš projít krok za krokem](/grand-finale/simulace/ozve-se-ti-blizky-clovek/). [Simulátor](/grand-finale/funkce/simulator/) dojde pokaždé ke stejnému konci, a tak se k němu můžeš vrátit i s Lenkou, kterou máš doma ty."""
+id = "article-yours"
+title = "Chceš jen zavolat, nebo i něco předat?"
+
 [[extra.audiences]]
 description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
 id = "away-for-a-while"
@@ -249,6 +382,30 @@ title = "Co uvidí přítel, když ho požádáš o potvrzení"
 [[extra.read_in]]
 path = "pro-koho/ziju-sam/"
 title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.read_in]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.read_in]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

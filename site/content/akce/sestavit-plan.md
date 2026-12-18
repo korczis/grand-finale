@@ -167,6 +167,14 @@ id = "register-key"
 path = "akce/zaregistrovat-klic/"
 title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
 
+[[extra.read_in]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.read_in]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

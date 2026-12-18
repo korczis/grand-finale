@@ -43,6 +43,93 @@ label = "zaregistrovaný, nečinný"
 status = "inert"
 summary = "Real SMS. Inert: delivery receipts are not yet a verified observation."
 
+[extra.article]
+characters = 4275
+checklist = ["Vyber místo vyzvednutí, které bude fungovat i bez tebe a bez hesla.", "Řekni člověku, u kterého věc leží, že za ním jednou může někdo přijít.", "Napiš příjemci na kartičku do peněženky, komu má po zprávě zavolat.", "Zkus zprávu zkrátit na dvě věty a přečti ji někomu nahlas.", "Po každém stěhování zkontroluj, že místo i číslo pořád platí."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.article.links]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.article.questions]]
+a = "Jeho odpověď by neměl kdo číst a plán by podle ní nic neudělal. Proto do textu nepiš otázku ani „dej vědět“. Radši tam dej jméno člověka, který telefon opravdu zvedne."
+q = "Co když táta na zprávu odpoví?"
+
+[[extra.article.questions]]
+a = "Sama neodejde. Po odeslání plán končí a nic neopravuje. Když se vrátíš pozdě, zavolej nejdřív tátovi a potom Lee, ať dopis nevydá. Na to, aby zpráva vůbec neodešla, stačí odpovědět před koncem [ochranné lhůty](/grand-finale/slovnik/#hold)."
+q = "Jde poslat druhá SMS, že už je všechno v pořádku?"
+
+[[extra.article.sections]]
+body = """
+Markův táta je v dílně, ruce od oleje, a v kapse zapípá telefon. Brýle nechal v kuchyni. Přečte první slova, zbytek odhadne. Na tuhle chvíli se taková zpráva píše, ne na klidné čtení u stolu. Jméno toho, komu má zavolat, proto patří hned na začátek.
+
+Místa je méně, než se zdá. Do jedné SMS se vejde 160 znaků, ale stačí jediné „ř“ nebo „ě“ a je jich jen 70. Delší text se rozdělí a starší telefon ho může ukázat po kusech. Dvě krátké věty jsou tedy víc než čtyři hezké.
+
+A ještě tón. Slova „Markův [plán](/grand-finale/slovnik/#plan)“ a „dopis“ vedle sebe vystraší i chlapa, který se nebojí ničeho. Přitom nikdo neví, proč Marek neodpovídá, a plán to netvrdí. Připiš to: „Důvod neznáme.“ Jsou to dvě slova, která tátovi ušetří cestu plnou domněnek. Nic dalšího mu plán nevysvětlí, protože [příjemce se o průběhu nic nedozví](/grand-finale/lide/prijemce/)."""
+id = "article-day"
+title = "Táta čte bez brýlí"
+
+[[extra.article.sections]]
+body = """
+Zkus si představit, že táta zprávu omylem smaže dřív, než ji dočte. Ví i tak, kam jít? Když ano, SMS je správná volba, protože jen připomíná domluvu. Když ne, snažíš se do ní nacpat něco, co měl vědět dávno. Pak je lepší [e-mail s vysvětlením](/grand-finale/konektory/predani/e-mailova-zprava/), a ještě lepší jedno nedělní odpoledne.
+
+Podle stejné otázky vybereš i místo. Kamarádka nebo sestra pozná tátu podle obličeje a nechce po něm heslo. Zaplatíš za to tím, že o dopisu ví a nosí to v hlavě. Uložené soubory žádného prostředníka nepotřebují. Třeba [šifrovaný archiv](/grand-finale/konektory/predani/sifrovany-archiv/) je ale zatím návrh a příjemce by k němu musel roky opatrovat klíč. Upřímně si řekni, jestli by ho tvůj táta našel.
+
+Odkaz do zprávy nedávej, i kdyby byl pravý. Jednou tátu naučíš, že na odkaz z neznámého čísla se klepnout má, a příští takovou zprávu už nenapíšeš ty. V tom je SMS horší než papír: pravou a falešnou od sebe na pohled nerozeznáš."""
+id = "article-choose"
+title = "Našel by cestu i bez té zprávy?"
+
+[[extra.article.sections]]
+body = """
+Plán píše jen lidem, které jmenuje. Když je v něm táta, dostane zprávu táta. Lea, u které dopis leží, se nedozví vůbec nic. Nejdřív tedy uslyší zvonek a pak od rozrušeného otce to, že se její bratr neozývá. Nebo hůř: je na dovolené a táta stojí před zavřenými dveřmi. Tady může zpráva ublížit dvěma lidem najednou a ten večer už jim nikdo nevrátí. Dej proto do plánu jako příjemkyni i Leu a napiš větu, která dá smysl oběma: „Táto, dopis je u Ley. Leo, přijde si pro něj.“
+
+Druhá zvláštnost je v samotném plánu. Dnešní [cyklus](/grand-finale/slovnik/#cycle) končí nejvýš jedním [účinkem](/grand-finale/slovnik/#action), takže „předej dokument a k tomu pošli SMS“ se do něj nevejde. [Vlastní podmínky pro každou věc](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím návrh. Znamená to, že dopis už musí u Ley ležet, než plán začne běžet. Zámkem tu není plán, ale Lea. Mohla by ho vydat kdykoli.
+
+Včas to poznáš, když se Ley občas zeptáš: máš ho pořád u sebe? Až se Lea přestěhuje nebo se s Markem pohádá, dopis jede s ní, ale v plánu zůstane stará věta. Taková změna chce [novou podepsanou verzi](/grand-finale/akce/upravit-plan/), ne jen telefonát."""
+id = "article-trouble"
+title = "Lea otevře dveře a nic neví"
+
+[[extra.article.sections]]
+body = """
+Dnes plán žádnou SMS nepošle, všechno se odehrává jen jako simulace. Celá tahle věc jde ale postavit i bez něj. Zalep dopis do obálky, napiš na ni jméno a datum a dej ji tomu, komu věříš. Pak mu řekni, kdy ji má vydat. Třeba tehdy, když o ni táta přijde sám požádat.
+
+Tátovi napiš na kartičku do peněženky: „Když ti přijde zpráva o dopisu, zavolej Lee na číslo, které už máš.“ Je to lepší ochrana než jakékoli heslo. Podle čísla odesílatele totiž pravou zprávu nepozná, to se dá podvrhnout. Když ale sám vytočí číslo, které zná, ví, kdo to zvedne. Potom mu pošli zkušební text ze svého telefonu a ať ti řekne, co z něj pochopil.
+
+V [simulaci předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) si všimni, jak dlouho se čeká, než se něco odešle. A pak si pusť běh, ve kterém [odpovídá jediný server](/grand-finale/scenare/nedosazena-shoda-uzlu/). Všechno ostatní je splněné, a přesto by táta nedostal nic. Kolik takové předání chce trpělivosti a proč, shrnuje téma [bezpečné předání](/grand-finale/temata/bezpecne-predani/)."""
+id = "article-today"
+title = "Obálka, kartička a jeden telefonát"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
@@ -191,6 +278,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
 [[extra.related]]
 description = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
 family = "release"
@@ -328,7 +419,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -352,23 +443,23 @@ kind = "typ účinku"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#upozornit-cloveka-nebo-tym"
 title = "Upozornit člověka nebo tým"
 
 [extra.text]
-configure = ["S každým příjemcem se předem domluv, kde si případnou zprávu vyzvedne a čím se tam prokáže.", "Napiš krátký text bez obsahu a bez tajemství: kdo píše, že něco čeká a kde.", "Ověř čísla zkušební SMS a domluvte se, jak pravou zprávu pozná.", "Připoj SMS k účinku, na který upozorňuje, aby odešla jen spolu s ním."]
-demo = "Simulace předání archivu ukáže, kdy plán smí účinek spustit a že proběhne jednou. Oznámení SMS je samostatný účinek, který jde stejným řetězcem jako předání, na které upozorňuje."
-failure = "Když brána nebo operátor SMS nedoručí, hostitel to zapíše k účinku. Samotné předání tím neselže: čeká na místě vyzvednutí. Plán může poslat oznámení i jiným kanálem, třeba e-mailem."
+configure = ["S každým příjemcem se předem domluv, kde si případnou zprávu vyzvedne a čím se tam prokáže.", "Napiš krátký text bez obsahu a bez tajemství: kdo píše, že něco čeká a kde.", "Ověř čísla zkušební SMS a domluvte se, jak pravou zprávu pozná.", "Ulož na domluvené místo předem to, na co SMS upozorní; plán v jednom cyklu obojí neudělá."]
+demo = "Simulace předání archivu ukáže, kdy plán smí účinek spustit a že proběhne jednou. Oznámení SMS by bylo samostatný účinek, který prochází stejným řetězcem jako předání."
+failure = "Když brána nebo operátor SMS nedoručí, hostitel to zapíše k účinku. Co leží na domluveném místě, tam čeká dál, jen o tom příjemce neví. Jinou cestou to plán nezkusí, proto se na místě domluv předem."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "krátký text oznámení a číslo příjemce"]
 interacts = "Patří k předání dokumentů, šifrovanému archivu nebo osobním dopisům: upozorní, že něco čeká. Sama nic nedoručuje a nikdy nenese tajemství."
 name = "SMS s oznámením o vyzvednutí"
@@ -382,7 +473,7 @@ story = "Marek ví, že jeho otec e-mail neotevře, ale telefon má pořád v ka
 story_title = "Zpráva pro tátu"
 threats = "SMS není šifrovaná a vidí ji operátor. Číslo mohl mezitím dostat někdo jiný a SIM lze podvodně přenést, proto SMS sama nic neotevře. Podvodné SMS s odkazy jsou běžné, takže příjemce má předem vědět, že pravá zpráva ho pošle jen na místo, které už zná, a odkazu v SMS věřit nemusí. Odeslanou SMS nejde vzít zpět."
 timing = "Po odeslání se SMS nedá změnit ani zrušit. Hostitel ji zapíše jako proběhlý účinek a podruhé ji neodešle. Co čeká na místě vyzvednutí, se řídí vlastními pravidly toho konektoru, například časem platnosti přístupu."
-valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku, obvykle spolu s předáním, na které upozorňuje: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku. Jeden cyklus dnes provede jediný účinek, proto SMS upozorňuje na něco, co už na domluveném místě leží. Platí pro ni: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
 visibility_note = "SMS vidí příjemce a jeho operátor. Proto nenese žádný obsah ani tajemství, jen oznámení."
 what = "SMS je jen zvonek u dveří. Řekne příjemci, že pro něj něco čeká, a připomene mu, kde a jak si to vyzvedne: na místě, které zná z dřívější domluvy, a s něčím, co má jen on. Samotná zpráva, dopis ani dokument v SMS nikdy nejsou."
 who = "Lidé, kteří e-mail čtou málo nebo vůbec, ale telefon mají pořád u sebe: rodiče, sourozenci, kamarádi. Každý dostane jednu krátkou zprávu na číslo, které je v plánu u jeho jména."

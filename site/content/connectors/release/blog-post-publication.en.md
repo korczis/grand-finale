@@ -38,6 +38,97 @@ view = "reference"
 visibility = "public"
 visibility_label = "public"
 
+[extra.article]
+characters = 4793
+checklist = ["Write above the draft the date when you last checked every claim in it.", "Find out whether your blog sends an e-mail to subscribers by itself when a post goes out.", "See whether a picture from a draft opens without signing in.", "Agree with your editor who will answer the people the post talks about.", "Decide when the text will be too old to go out at all."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/rules/authorized-revision/"
+title = "Only an authorized plan revision runs"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/connectors/release/static-website-publication/"
+title = "A web page that goes live only when your plan allows it"
+
+[[extra.article.links]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.article.links]]
+path = "en/simulate/cautious-policy/"
+title = "Simulation: The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.questions]]
+a = "You can, but the blog does not ask whether you are all right. It will publish even when you are sitting at lunch and merely forgot to move the date. Nor does it prove anything to the plan, because [activity alone is not your answer](/grand-finale/en/rules/activity-is-not-confirmation/)."
+q = "Can I schedule the post in the blog itself for a certain date?"
+
+[[extra.article.questions]]
+a = "Take it seriously now, because after publication it is too late. Consider what could happen to them and whether the post truly needs their name. If you cross it out, sign a new version of the plan, and ask your editor whether the person can still be recognised without it."
+q = "What if somebody asks me to leave them out of the prepared post?"
+
+[[extra.article.sections]]
+body = """
+Lea's investigation into the town's contracts is almost ready. Her editor Marek has read it, and the detail about the source is gone. The encrypted text can wait as long as it has to. But the town will not wait. The official in the third paragraph may change jobs. A court may decide differently from what everyone expected.
+
+In an ordinary week Lea would notice and rewrite the sentence. With a [plan](/grand-finale/en/glossary/#plan) that means more than saving a file. The new text has another fingerprint, the old signature does not cover it, and Lea has to [approve a new version of the whole plan](/grand-finale/en/rules/authorized-revision/). It is a nuisance, and also a useful warning. If it keeps happening to you, the plan holds a post that does not belong there.
+
+A text that does not change fits better: thanks to the readers, a note on why the blog has gone quiet, a description of unfinished work. A living story belongs with a living person, in Lea's case with Marek."""
+id = "article-day"
+title = "A draft ages faster than a plan"
+
+[[extra.article.sections]]
+body = """
+A post claims something. The person it speaks of may object, and a reader may find a mistake. So decide by a single thing: who will answer them on that day. If nobody comes to mind, do not publish a text about other people, however good it is.
+
+Most often it works out better to give it to an editor. [A private handover of the material](/grand-finale/en/connectors/release/private-document-handover/) leaves them free to add, to cut, or not to run it at all. Even the sample [plan with a confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/) has only two recipients, an editor and a lawyer. A blog is not among them. Your price is that the newsroom has the last word.
+
+A blog of your own makes sense where you speak only for yourself. Subscribers hear of the post at once, while they would have to find [a separate page](/grand-finale/en/connectors/release/static-website-publication/). That is an advantage as long as everything in the text is right. Once it is not, it turns against you and against the person you wrote about: the mistake goes out to everyone, the correction to hardly anybody."""
+id = "article-choose"
+title = "Who picks up the phone on the day it runs?"
+
+[[extra.article.sections]]
+body = """
+Lea keeps the draft outside the content management system. But say she uploads at least a photo of the contract in advance, to have everything ready. In many systems such a file gets a public address the moment it is uploaded, even if its post never appeared. Whoever guesses that address, or is given it, sees the contract. And if a handwritten note was left in its margin, they may also recognise who carried it out.
+
+The second surprise comes after publication. A blog may be set to send each new post to subscribers by itself and to announce it on linked accounts. You approved one text in one place. In fact a copy goes to every inbox, and no deletion will get it out of there.
+
+You can find out both in advance with a perfectly innocent post. Upload a picture to it, sign out, and try to open the picture from another computer before the post is out. Then publish it and watch where news of it turns up. And never promise a source safety only because it is still a draft. What is at stake on their side is shown on the page for people with [a confidential bundle of documents](/grand-finale/en/for/whistleblowers/)."""
+id = "article-trouble"
+title = "The picture was out before the post"
+
+[[extra.article.sections]]
+body = """
+This version cannot publish a blog post, not even when it only simulates. What is worth watching is the run in which Tomáš has [a stricter rule for the same silence](/grand-finale/en/simulate/cautious-policy/). After the first missed [cycle](/grand-finale/en/glossary/#cycle) the plan merely waits for the next check-in. After the second, two [friends](/grand-finale/en/glossary/#friend) sign, the third signs nothing, and the plan stops. For a post that could ruin somebody's good name, that is the right ending. Just bear in mind that [the plan announces a pause to nobody](/grand-finale/en/feedback/plan-paused/).
+
+Today a letter to your editor will serve you better. Say where the text is, what has been checked and what is still only a suspicion. Then add what people leave out: what must not be done with it. Whom not to name, whom to ask first, and after which date nothing should run without a fresh check. This is the part that protects others.
+
+Hand the letter over in person and have them say back what they understood. You will see where you only thought it was clear. How a plan looks to someone on the road is described on the page for [journalists in the field](/grand-finale/en/for/journalists/)."""
+id = "article-today"
+title = "A letter to the editor instead of a finished post"
+
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
@@ -262,9 +353,14 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [[extra.tags]]
 id = "own-rules"
@@ -288,7 +384,7 @@ payload = ["the prepared post with its headline, text and images", "optionally t
 permissions = ["An account or key for the blog allowed to publish new posts only, not to delete or administer.", "The credential is encrypted for the plan's host and never sits on a public page.", "The content management system must allow publishing through such access."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerprint check", "Post publication", "Outcome record"]
 retention = "The append-only effect log records the post's fingerprint, where it appeared, the time, the evidence and the system's answer. Each effect is recorded once."
-story = "Lea is finishing an investigation into public contracts in one town and worries about what happens if someone silences her. She prepares the text and has her editor Marek read it; he spots a detail that would identify one source. Lea rewrites it and keeps the draft encrypted with the plan, not in the content management system. She sets the plan so that the post runs no earlier than a week after Marek receives the material."
+story = "Lea is finishing an investigation into public contracts in one town and worries about what happens if someone silences her. She prepares the text and has her editor Marek read it; he spots a detail that would identify one source. Lea rewrites it and keeps the draft encrypted with the plan, not in the content management system. The material for Marek sits in another plan with a shorter window, so that he would have it before the post could run."
 story_title = "An investigation that must not run too early"
 threats = "Publishing is irreversible: feed readers and aggregators fetch the post at once, and deleting it later does not remove their copies. A draft stored in a content management system can be read before publication by anyone with access to it, its operator included, so it is safer to keep it encrypted with the plan. Someone may pressure you to publish early; a signed stand-down during the hold wins. An investigation can endanger sources or other people, so review it with an editor before approving it. A second run would create a second post, which is why the effect log records and performs each effect once."
 timing = "The post is public at once and feed readers fetch it within minutes. The plan does nothing more; it manages neither comments nor corrections."

@@ -1,0 +1,111 @@
+# Death record evidence: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Projdi věci, které chceš jednou předat, a u každé si řekni, jestli by víc uškodilo čekání, nebo omyl.",
+  "Doklad z matriky chtěj jako podmínku jen u toho, co nejde vzít zpátky.",
+  "Zeptej se člověka, kterého bys určil, jestli by to zvládl. A urči mu zástupce.",
+  "Napiš rodině jeden list: kde jsou papíry, komu zavolat a co nikam nespěchá.",
+  "Nastav si vlastní nástroje u Googlu a Applu, ty fungují už dnes.",
+]
+en.checklist = [
+  "Go through the things you want to hand over one day, and decide for each whether waiting or a mistake would do more harm.",
+  "Ask for the official record as a condition only for what cannot be taken back.",
+  "Ask the person you would name whether they could manage it. And name a deputy.",
+  "Write your family one sheet: where the papers are, whom to ring and what is in no hurry.",
+  "Set up the tools Google and Apple have for this. They work today.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Jedno rozhodnutí za jeden klidný večer"
+en.title = "One decision on one quiet evening"
+cs.body = """
+Pro tebe by tahle podmínka znamenala jediný večer práce. Sedneš si, projdeš, co v plánu máš, a u některé věci si řekneš: tady chci víc než ticho a podpisy přátel. Určíš dva lidi, napíšeš jim pár řádků a zavřeš to. V žádném z dalších týdnů se tě na to nikdo nezeptá.
+
+Jinak to vypadá z druhé strany. Rodina po ztrátě vyřizuje spoustu papírů a stejnou listinu chce vidět úřad, banka i pojišťovna. Každé další „ještě nám pošlete“ bolí. Plán by neměl být další přepážka v té řadě.
+
+Proto má smysl nechtít skoro nic. Jeden určený člověk by doklad z matriky jednou ukázal druhému a tím by to skončilo. Nikdo nic nenahrává. Napiš to rodině přesně takhle prostě: „Eva to ukáže Lee. Nic víc po vás nikdo chtít nebude.“ Že to nikam nespěchá, jim ale neslibuj, dokud nevíš, jak dlouho by plán na papír čekal. Co všechno se jinak může při předání pokazit a co plán ohlídá, shrnuje téma [bezpečného předání](topic:handover).
+"""
+en.body = """
+For you this condition would mean a single evening's work. You sit down, go through what is in your plan, and of one thing or another you say: here I want more than silence and friends' signatures. You name two people, write them a few lines and close it. In none of the weeks that follow will anybody ask you about it.
+
+It looks different from the other side. After a loss a family deals with a great many papers, and the same one is wanted by the authorities, the bank and the insurer. Each further "please also send us" hurts. The plan should not be one more counter in that row.
+
+So it makes sense to ask for next to nothing. One named person would show the register's record to another, once, and that would be the end of it. Nobody uploads anything. Write it to your family just as simply: "Eva will show it to Lea. Nobody will want anything more from you." But do not promise them that there is no hurry until you know how long the plan would wait for the paper. What else can go wrong in a handover, and what the plan looks after, is summed up under [safe handover](topic:handover).
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Co by uškodilo víc: čekat, nebo se splést?"
+en.title = "What would do more harm: waiting or a mistake?"
+cs.body = """
+Odpověď se liší věc od věci, a právě proto nepatří všechny pod stejnou podmínku. Rodinné fotky o pár týdnů dřív málokdy někomu ublíží, zato čekání by bratra trápilo. Stačí jim cesta, kterou jde [Janin archiv](use_case:archive-handover). Číslo pojistky nebo klíče od sklepa ať má rodina hned dnes, bez jakéhokoli plánu.
+
+Na druhém konci leží věci, u kterých je omyl horší. Zveřejněný deník už nikdo nesmaže a lidé, o kterých se v něm píše, s tím budou žít dál. Když se jeho autor vrátí domů, bude mezi nimi i on. Tady má podmínka smysl: raději ať zůstane archiv zavřený příliš dlouho než otevřený příliš brzy. Stejně přísný má být plán u všeho, co se stane [veřejným dokumentem](connector:public-document).
+
+Příbuzné konektory odpovídají na jiné otázky. [Právní dokument](connector:legal-document-verification) říká, kdo smí jednat. [Svědectví přátel](rule:friend-attestation) říká, jestli tě někdo zastihl. Ani jedno, ani samotné ticho nevypovídá nic o tvém životě. Cena podmínky je poctivá a tvrdá: když listina nikdy nevznikne, zavřená věc zůstane zavřená, možná napořád.
+"""
+en.body = """
+The answer differs from one thing to another, and that is why they do not all belong under the same condition. Family photographs a few weeks early seldom hurt anyone, while waiting would be hard on the brother. For them the route of [Jana's archive](use_case:archive-handover) is enough. The insurance number or the cellar keys should be with the family today, with no plan at all.
+
+At the other end lie things where a mistake is worse. Nobody can delete a published diary any more, and the people it describes will go on living with it. If its author comes home, they will be among them. Here the condition makes sense: better an archive that stays closed too long than one opened too early. A plan should be just as strict with anything that becomes a [public document](connector:public-document).
+
+The related connectors answer other questions. A [legal document](connector:legal-document-verification) says who may act. [What friends attest](rule:friend-attestation) says whether anybody reached you. Neither of them, nor silence by itself, says anything about your life. The price of the condition is honest and hard: if the paper never comes to exist, what is closed stays closed, perhaps for good.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Ten, kdo ho měl přinést, nemůže"
+en.title = "The one who should bring it cannot"
+cs.body = """
+Lidé přemýšlejí o podvodu a o chybě v matrice. Pravděpodobnější je něco tiššího. Určíš sestru, protože je ti nejblíž. A právě proto bude první, kdo na to nebude mít sílu. Papír zůstane ležet v obálce a ona si bude vyčítat, že tě zklamala.
+
+To se dá ošetřit dvěma větami, které napíšeš už teď. První: kdo ji zastoupí, když nebude chtít nebo moct. Druhá: nic se nestane, když to neudělá nikdo. Ta druhá je důležitější. Vezme z ramen povinnost a řekne pravdu, protože bez listiny se věc jednoduše nepředá.
+
+Druhé překvapení je technické. Plán neumí čekat donekonečna. Nejde jen o tenhle doklad: dnešní verze má u každého čekání konec. Když do té doby chybí něco, co potřebuje, [zastaví se a znovu ji spustí jen autorův podpis](guide:plan-paused). Jak by měl plán čekat na listinu, která přijde za dlouhou dobu nebo vůbec, musí návrh teprve vyřešit. Poznáš to snadno: zeptej se u každého svého „až“ na to, co se stane, když to nepřijde. Když odpověď neznáš, svěř tu věc raději člověku než plánu.
+"""
+en.body = """
+People think about fraud and about a mistake at the register. Something quieter is more likely. You name your sister, because she is closest to you. And for that very reason she will be the first who does not have the strength for it. The paper stays in its envelope, and she blames herself for letting you down.
+
+Two sentences written now take care of that. One: who stands in for her if she does not want to, or cannot. The other: nothing bad happens if nobody does it. The second matters more. It takes a duty off her shoulders and it is true, because without the paper the thing is simply not handed over.
+
+The other surprise is technical. The plan cannot wait for ever. It is not only about this record: in today's version every wait has an end. If something it needs is still missing by then, [the plan stops and only its author's signature starts it again](guide:plan-paused). How a plan should wait for a paper that comes after a long time or never is something the design has yet to solve. It is easy to check: for each of your own "when"s, ask what happens if it does not come. If you do not know the answer, trust that thing to a person rather than to the plan.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Co má rodina najít na jednom listu"
+en.title = "What your family should find on one sheet"
+cs.body = """
+Z tohohle konektoru dnes nefunguje nic, je to návrh a nezná ho ani simulace. Přesto můžeš udělat to nejcennější. Vezmi jeden list papíru a napiš na něj, kde jsou důležité listiny, komu se má zavolat a co může počkat. Na konec přidej něco laskavého. List dej na místo, o kterém ví aspoň jeden další člověk, a jednou ho s ním projdi.
+
+Pro účty mají velké služby vlastní cestu. Google nabízí [správce neaktivních účtů](out:google-inactive-account), kde sám určíš, komu a po jaké době se co zpřístupní. Apple má [kontakt pro odkaz účtu](out:apple-legacy-contact). U něj si vybereš člověka předem a on pak potřebuje přístupový klíč i úřední listinu. O majetku rozhoduje závěť, a když žádná není, zákon. Poraď se o tom s notářem.
+
+Jak se plán chová, když mu jedna podmínka chybí, ukazuje [běh s opatrným pravidlem](simulation:cautious-policy). Dva podpisy nestačí, třetí nepřijde, a nic se nepředá. Až ho uvidíš, vrať se ke svému seznamu a zeptej se, u kterých věcí by ti takový konec vyhovoval. Pro celou tu úvahu je napsaná stránka o [digitálním dědictví](audience:digital-legacy).
+"""
+en.body = """
+No part of this connector works today, it is a proposal and not even the simulation knows it. Still you can do the most valuable part. Take one sheet of paper and write on it where the important papers are, whom to ring and what can wait. Add something kind at the end. Put the sheet where at least one other person knows to look, and go through it with them once.
+
+For accounts, the big services have a way of their own. Google offers an [Inactive Account Manager](out:google-inactive-account), where you decide yourself who gets access to what, and after how long. Apple has a [Legacy Contact](out:apple-legacy-contact). With that you choose a person in advance, and they later need an access key and an official paper. Property is settled by a will or, where there is none, by the law. Talk to a notary or a solicitor about it.
+
+How a plan behaves when one condition is missing is shown by [the run with the cautious rule](simulation:cautious-policy). Two signatures are not enough, the third does not come, and nothing is handed over. Once you have seen it, go back to your list and ask for which things such an ending would suit you. The whole of that thinking has a page of its own, about [a digital legacy](audience:digital-legacy).
+"""
+
+[[question]]
+cs.q = "Co když se ozvu ve chvíli, kdy už někdo doklad předložil?"
+en.q = "What if I get in touch after somebody has already presented the record?"
+cs.a = "Dokud běží ochranná lhůta, vyhraješ ty: stačí podepsané odvolání, nebo platná pozdní odpověď. Jakmile se věc předá, zápis o tvém návratu na tom nic nezmění. Proto má smysl dát u nevratných kroků lhůtu raději delší a podmínek raději víc."
+en.a = "As long as the hold is running, you win: a signed stand-down or a valid late answer is enough. Once the thing has been handed over, a note of your return changes nothing. That is why steps that cannot be taken back deserve a longer hold and more conditions."
+
+[[question]]
+cs.q = "Proč by si plán neověřil údaj v matrice sám?"
+en.q = "Why would the plan not check with the register itself?"
+cs.a = "Protože by se tím ptal na tvůj život, a to dělat nemá. Přístup do rejstříku by navíc znamenal další místo, kde se o tobě vedou záznamy. Návrh proto počítá jen s papírem, který ukáže jeden určený člověk druhému."
+en.a = "Because then it would be making enquiries about your life, and that is not its job. Access to a register would also mean one more place that keeps records about you. So the design counts only on a paper that one named person shows to another."
+
+[[question]]
+cs.q = "Nebude pro děti těžké o takové podmínce mluvit?"
+en.q = "Will it not be hard for my children to talk about this condition?"
+cs.a = "Možná trochu, ale nemusíte začínat listinou. Začni tím, co komu chceš nechat a proč. K tomu, že některé věci mají zůstat dlouho zavřené, se dostanete sami, a nejspíš si přitom řeknete i to, co žádný plán předat neumí."
+en.a = "Perhaps a little, but you need not begin with the paper. Begin with what you would like to leave to whom, and why. You will come by yourselves to the fact that some things should stay closed for long, and will probably say a few things no plan can hand over."
