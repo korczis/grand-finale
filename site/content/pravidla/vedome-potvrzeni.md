@@ -9,6 +9,7 @@ weight = 1
 alt = "en/rules/deliberate-confirmation/"
 alt_lang = "en"
 engine_rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"]
+examples_data = "sim/rule/deliberate-confirmation.json"
 graph_alt = "Jak se rozhoduje: Vědomé potvrzení uzavře cyklus"
 graph_focus = ""
 graph_src = "gen/graph/rule-deliberate-confirmation.cs.json"
@@ -19,6 +20,7 @@ lang = "cs"
 og_alt = "Vědomé potvrzení uzavře cyklus – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód…"
 og_image = "social/cs/rule-deliberate-confirmation.png"
 path = "pravidla/vedome-potvrzeni/"
+proposed = false
 readers = ["living-alone", "family-business", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -310,6 +312,118 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.enforced.function]
+line = 615
+name = "check_response"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L615"
+
+[extra.enforced.test]
+line = 1629
+name = "no_release_without_the_full_path"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1629"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "confirmed"]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+label = "Vědomé potvrzení přijato"
+n = 0
+scenario = "timely-confirmation"
+step = 3
+verdict = "accepts"
+verdict_label = "Přijme"
+
+[extra.examples.event]
+cycle = 0
+detail = "deliberate response on ch.git answers this cycle's challenge"
+kind = "accepted"
+offset = "+2d"
+rule = "evidence.accepted.deliberate_confirmation"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +2d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 1 · +1d · odpověď autora plánu (channel: ch.sms)"
+
+[extra.examples.use_case]
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
+id = "regular-check-in"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Důkaz odmítnut"
+n = 1
+scenario = "forged-and-replayed"
+step = 10
+verdict = "refuses"
+verdict_label = "Odmítne"
+
+[extra.examples.event]
+cycle = 1
+detail = "response on ch.sms rejected: bad_code"
+kind = "rejected"
+offset = "+2d"
+rule = "evidence.rejected.bad_code"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +1d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 1 · +1d · přehraná dřívější odpověď (channel: ch.git, of_cycle: 0)"
+
+[[extra.examples.events]]
+n = 5
+text = "cyklus 1 · +1d1h · odpověď autora plánu (channel: ch.git, tamper: wrong_key)"
+
+[[extra.examples.events]]
+n = 6
+text = "cyklus 1 · +2d · odpověď autora plánu (channel: ch.sms, tamper: bad_proof)"
+
+[[extra.examples.events]]
+n = 7
+text = "cyklus 1 · +3d · odpověď autora plánu (channel: ch.email, tamper: wrong_nonce)"
+
+[[extra.examples.events]]
+n = 8
+text = "cyklus 1 · +4d · odpověď autora plánu (channel: ch.git, tamper: wrong_cycle)"
+
+[[extra.examples.events]]
+n = 9
+text = "cyklus 1 · +5d · odpověď autora plánu (channel: ch.git, tamper: wrong_digest)"
+
+[extra.examples.use_case]
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
+id = "forged-replies"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
 id = "regular-challenges"
@@ -462,4 +576,48 @@ id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[extra.words]
+accepts = "Přijme"
+act_activity = "běžná aktivita"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_confirm = "odpověď autora plánu"
+act_health = "hlášení o stavu kanálu"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_malformed = "poškozený vstup"
+act_replay = "přehraná dřívější odpověď"
+act_sos = "SOS autora plánu"
+added = "přidáno"
+changed = "Proti scénáři změněno"
+cycle = "cyklus"
+cycles = "cykly"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+ended = "Jak běh skončil"
+enforced_h = "Kde se vynucuje"
+engine_wrote = "Jádro zapsalo"
+error = "Jádro se nepodařilo spustit"
+events = "Události scénáře"
+example = "Příklad"
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
+left_out = "vynecháno"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+open_sim = "Otevřít simulaci scénáře"
+open_step = "Otevřít tento krok v simulaci"
+policy_replaced = "nahrazena politika"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+refuses = "Odmítne"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+state = "Stav plánu"
+test = "Test"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unsigned = "plán bez podpisu autora"
+when = "Cyklus a čas od jeho začátku"
 +++

@@ -9,6 +9,7 @@ weight = 1
 alt = "pravidla/vedome-potvrzeni/"
 alt_lang = "cs"
 engine_rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"]
+examples_data = "sim/rule/deliberate-confirmation.json"
 graph_alt = "How it decides: A deliberate confirmation closes the cycle"
 graph_focus = ""
 graph_src = "gen/graph/rule-deliberate-confirmation.en.json"
@@ -19,6 +20,7 @@ lang = "en"
 og_alt = "A deliberate confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: A confirmation counts only when it answers a fresh challenge of this plan, cycle and…"
 og_image = "social/en/rule-deliberate-confirmation.png"
 path = "en/rules/deliberate-confirmation/"
+proposed = false
 readers = ["living-alone", "family-business", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
@@ -310,6 +312,118 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[extra.enforced.function]
+line = 615
+name = "check_response"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L615"
+
+[extra.enforced.test]
+line = 1629
+name = "no_release_without_the_full_path"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1629"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "confirmed"]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+label = "Deliberate confirmation accepted"
+n = 0
+scenario = "timely-confirmation"
+step = 3
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+cycle = 0
+detail = "deliberate response on ch.git answers this cycle's challenge"
+kind = "accepted"
+offset = "+2d"
+rule = "evidence.accepted.deliberate_confirmation"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +2d · the principal's reply (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 1 · +1d · the principal's reply (channel: ch.sms)"
+
+[extra.examples.use_case]
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
+id = "regular-check-in"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "Evidence rejected"
+n = 1
+scenario = "forged-and-replayed"
+step = 10
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+cycle = 1
+detail = "response on ch.sms rejected: bad_code"
+kind = "rejected"
+offset = "+2d"
+rule = "evidence.rejected.bad_code"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +1d · the principal's reply (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 1 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 1 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 1 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 1 · +1d · an earlier reply replayed (channel: ch.git, of_cycle: 0)"
+
+[[extra.examples.events]]
+n = 5
+text = "cycle 1 · +1d1h · the principal's reply (channel: ch.git, tamper: wrong_key)"
+
+[[extra.examples.events]]
+n = 6
+text = "cycle 1 · +2d · the principal's reply (channel: ch.sms, tamper: bad_proof)"
+
+[[extra.examples.events]]
+n = 7
+text = "cycle 1 · +3d · the principal's reply (channel: ch.email, tamper: wrong_nonce)"
+
+[[extra.examples.events]]
+n = 8
+text = "cycle 1 · +4d · the principal's reply (channel: ch.git, tamper: wrong_cycle)"
+
+[[extra.examples.events]]
+n = 9
+text = "cycle 1 · +5d · the principal's reply (channel: ch.git, tamper: wrong_digest)"
+
+[extra.examples.use_case]
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
+id = "forged-replies"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+title = "Forged and replayed replies"
+
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
 id = "regular-challenges"
@@ -462,4 +576,48 @@ id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+kind_violation = "The host refused what the policy proposed"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "Cycle, and time from its start"
 +++

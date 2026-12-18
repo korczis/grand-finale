@@ -1,6 +1,17 @@
 # Rules: what the runtime enforces. `engine_rules` are the rule ids the evaluator writes into a
 # trace; the generator refuses one that no fixture trace and no test produces. `source`, `tests`
-# and `adr` must exist in the repository. Status: design | simulation | implemented | verified.
+# and `adr` must exist in the repository. Status: proposed | simulated | implemented | verified.
+#
+# What a rule page shows (I0173, xtask/src/rule_examples.rs):
+# function  the fn of `source` that enforces the rule, linked to its line
+# test      a #[test] of one of `tests` that fails when that function is broken, as <file>::<fn>
+#           (break it and run the test before you name it); both are required from `implemented` on,
+#           and the generator refuses one it cannot find or that #[ignore] keeps from running
+# accepts   what the rule accepts and what it refuses, each an engine run: a fixture scenario that
+# refuses   a use case plays, the engine rule (and, where one id is both, the kind) whose trace event
+#           the page shows, and at most a small change in exceptions.toml's terms (without, with,
+#           until, policy) or `unsigned`, a plan the principal never signed. A proposed rule names
+#           neither: its page says the engine does not run it yet.
 
 [[rule]]
 id = "deliberate-confirmation"
@@ -10,6 +21,10 @@ status = "implemented"
 engine_rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"]
 source = "crates/gf-engine/src/eval.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/timely-confirmation.scenario.json"]
+function = "check_response"
+test = "crates/gf-engine/tests/semantics.rs::no_release_without_the_full_path"
+accepts = { scenario = "timely-confirmation", rule = "evidence.accepted.deliberate_confirmation" }
+refuses = { scenario = "forged-and-replayed", rule = "evidence.rejected.bad_code" }
 adr = "0007"
 cs.title = "Vědomé potvrzení uzavře cyklus"
 en.title = "A deliberate confirmation closes the cycle"
@@ -36,6 +51,10 @@ status = "implemented"
 engine_rules = ["evidence.ignored.activity_is_not_confirmation", "evidence.rejected.automated_link_fetch"]
 source = "crates/gf-engine/src/eval.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/automated-activity.scenario.json"]
+function = "run_cycle"
+test = "crates/gf-engine/tests/semantics.rs::every_fixture_scenario_meets_its_expectation"
+accepts = { scenario = "timely-confirmation", rule = "evidence.accepted.deliberate_confirmation" }
+refuses = { scenario = "automated-activity", rule = "evidence.ignored.activity_is_not_confirmation" }
 adr = "0007"
 cs.title = "Aktivita ani otevření odkazu nejsou potvrzení"
 en.title = "Neither activity nor a link fetch is a confirmation"
@@ -62,6 +81,10 @@ status = "implemented"
 engine_rules = ["evidence.rejected.wrong_nonce", "evidence.rejected.wrong_cycle", "evidence.rejected.signature_mismatch", "evidence.rejected.bad_code", "evidence.duplicate"]
 source = "crates/gf-model/src/evidence.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/forged-and-replayed.scenario.json"]
+function = "response_statement"
+test = "crates/gf-engine/tests/semantics.rs::every_fixture_scenario_meets_its_expectation"
+accepts = { scenario = "forged-and-replayed", rule = "evidence.accepted.deliberate_confirmation" }
+refuses = { scenario = "forged-and-replayed", rule = "evidence.rejected.wrong_nonce" }
 adr = "0007"
 cs.title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 en.title = "Evidence is bound to plan, cycle, purpose and challenge"
@@ -88,6 +111,10 @@ status = "implemented"
 engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
 source = "crates/gf-engine/src/eval.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/channel-outage.scenario.json"]
+function = "settled"
+test = "crates/gf-engine/tests/semantics.rs::every_scenario_with_verified_silence_has_reports_from_after_the_window"
+accepts = { scenario = "trusted-person-reaches", rule = "window.elapsed_healthy" }
+refuses = { scenario = "channel-outage", rule = "window.unknown_observation" }
 adr = "0008"
 cs.title = "Neznámý stav není mlčení"
 en.title = "Unknown is not silence"
@@ -113,7 +140,11 @@ slug_en = "friend-attestation"
 status = "implemented"
 engine_rules = ["attestation.contact_confirmed", "attestation.no_contact", "attestation.conflicting", "evidence.rejected.not_registered_friend"]
 source = "crates/gf-engine/src/eval.rs"
-tests = ["fixtures/scenarios/friend-confirms-contact.scenario.json", "fixtures/scenarios/conflicting-attestations.scenario.json", "fixtures/scenarios/forged-attestations.scenario.json"]
+tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/friend-confirms-contact.scenario.json", "fixtures/scenarios/conflicting-attestations.scenario.json", "fixtures/scenarios/forged-attestations.scenario.json"]
+function = "run_cycle"
+test = "crates/gf-engine/tests/semantics.rs::every_fixture_scenario_meets_its_expectation"
+accepts = { scenario = "friend-confirms-contact", rule = "attestation.contact_confirmed" }
+refuses = { scenario = "trusted-person-reaches", rule = "evidence.rejected.not_registered_friend", without = [{ do = "attest" }], with = [{ cycle = 0, after = "8d", do = "attest", friend = "friend.stranger", observation = "contact" }] }
 adr = "0007"
 cs.title = "Přítel potvrzuje pod vlastní identitou"
 en.title = "A friend attests under their own identity"
@@ -139,7 +170,11 @@ slug_en = "friends-quorum"
 status = "implemented"
 engine_rules = ["quorum.met", "quorum.unmet", "quorum.conflict"]
 source = "crates/gf-engine/src/eval.rs"
-tests = ["fixtures/scenarios/silent-release.scenario.json", "fixtures/scenarios/cautious-policy.scenario.json"]
+tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/silent-release.scenario.json", "fixtures/scenarios/cautious-policy.scenario.json"]
+function = "run_cycle"
+test = "crates/gf-engine/tests/semantics.rs::every_fixture_scenario_meets_its_expectation"
+accepts = { scenario = "family-archive-handover", rule = "quorum.met" }
+refuses = { scenario = "automated-activity", rule = "quorum.unmet" }
 adr = "0008"
 cs.title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 en.title = "Friends' quorum: at least as many friends as the plan asks"
@@ -165,7 +200,11 @@ slug_en = "node-agreement"
 status = "simulated"
 engine_rules = ["coordination.agreed", "coordination.disagreement", "coordination.round_failed", "coordination.pause"]
 source = "crates/gf-engine/src/eval.rs"
-tests = ["fixtures/scenarios/partition-recovery.scenario.json", "fixtures/scenarios/no-agreement.scenario.json"]
+tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/partition-recovery.scenario.json", "fixtures/scenarios/no-agreement.scenario.json"]
+function = "action"
+test = "crates/gf-engine/tests/semantics.rs::every_fixture_scenario_meets_its_expectation"
+accepts = { scenario = "family-archive-handover", rule = "coordination.agreed" }
+refuses = { scenario = "no-agreement", rule = "coordination.round_failed" }
 adr = "0008"
 cs.title = "Shoda serverů na stejném stavu"
 en.title = "Node agreement on the same state"
@@ -192,6 +231,10 @@ status = "implemented"
 engine_rules = ["cancel.stand_down", "cancel.cycle_not_open", "cancel.after_effect", "evidence.accepted.late_confirmation"]
 source = "crates/gf-engine/src/eval.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/cancel-during-hold.scenario.json", "fixtures/scenarios/early-stand-down.scenario.json", "fixtures/scenarios/late-confirmation.scenario.json"]
+function = "stand_down"
+test = "crates/gf-engine/tests/semantics.rs::a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
+accepts = { scenario = "cancel-during-hold", rule = "cancel.stand_down" }
+refuses = { scenario = "family-archive-handover", rule = "cancel.after_effect", with = [{ cycle = 0, after = "11d2h", do = "cancel" }] }
 adr = "0007"
 cs.title = "Ochranná lhůta a odvolání"
 en.title = "The hold and the stand-down"
@@ -218,6 +261,10 @@ status = "implemented"
 engine_rules = ["invariant.r1", "effect.simulated_release"]
 source = "crates/gf-model/src/validate.rs"
 tests = ["crates/gf-engine/tests/semantics.rs"]
+function = "path_refusal"
+test = "crates/gf-engine/tests/semantics.rs::runtime_invariant_r1_holds_even_if_validation_is_bypassed"
+accepts = { scenario = "family-archive-handover", rule = "effect.simulated_release" }
+refuses = { scenario = "automated-activity", rule = "quorum.unmet" }
 adr = "0006"
 cs.title = "Bezpečná cesta k účinku"
 en.title = "A safe path to an effect"
@@ -244,6 +291,10 @@ status = "implemented"
 engine_rules = ["rhai."]
 source = "crates/gf-engine/src/policy.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/cautious-policy.scenario.json"]
+function = "sandboxed_engine"
+test = "crates/gf-engine/tests/semantics.rs::policies_only_propose_and_the_host_enforces_bounds"
+accepts = { scenario = "cautious-policy", rule = "rhai.policy.cautious.grace_hours", kind = "policy" }
+refuses = { scenario = "cautious-policy", rule = "rhai.policy.cautious.grace_hours", kind = "violation", policy = { id = "policy.cautious", source = "// policy.cautious v1: wait for a second consecutive missed cycle before escalating, and send any\n// contradictory activity to human review instead of escalating.\n\nfn route(ctx) {\n    if ctx.activity > 0 {\n        return \"review\";\n    }\n    if ctx.missed_cycles < 1 {\n        return \"recheck\";\n    }\n    \"escalate\"\n}\n\n// Proposes three weeks, outside the node's bounds of one to seven days.\nfn grace_hours(ctx) {\n    500\n}\n\n// Every registered friend must attest.\nfn threshold(ctx) {\n    ctx.friends\n}\n" } }
 adr = "0005"
 cs.title = "Politika navrhuje, hostitel rozhoduje"
 en.title = "The policy proposes, the host enforces"
@@ -270,6 +321,10 @@ status = "implemented"
 engine_rules = ["plan.unauthorized"]
 source = "crates/gf-model/src/validate.rs"
 tests = ["crates/gf-engine/tests/semantics.rs"]
+function = "validate"
+test = "crates/gf-engine/tests/semantics.rs::unauthorized_or_stale_revisions_pause"
+accepts = { scenario = "timely-confirmation", rule = "challenge.issued" }
+refuses = { scenario = "timely-confirmation", rule = "plan.unauthorized", unsigned = true }
 adr = "0006"
 cs.title = "Běží jen autorizovaná revize plánu"
 en.title = "Only an authorized plan revision runs"
@@ -287,3 +342,92 @@ cs.result = "Neautorizovaná revize = pauza bez jediného záměru."
 en.result = "An unauthorized revision = a pause without a single intent."
 cs.exceptions = "Rizikovější změny (kratší okno, nižší práh) budou vyžadovat odklad a druhý kanál: návrh."
 en.exceptions = "Riskier changes (a shorter window, a lower threshold) will need a cooling-off and a second channel: design."
+
+# The rule page's own words, in both languages (rule project.bilingual-parity).
+[words.cs]
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+accepts = "Přijme"
+refuses = "Odmítne"
+when = "Cyklus a čas od jeho začátku"
+engine_wrote = "Jádro zapsalo"
+ended = "Jak běh skončil"
+cycles = "cykly"
+changed = "Proti scénáři změněno"
+left_out = "vynecháno"
+added = "přidáno"
+policy_replaced = "nahrazena politika"
+unsigned = "plán bez podpisu autora"
+kind_violation = "Hostitel odmítl, co politika navrhla"
+open_step = "Otevřít tento krok v simulaci"
+open_sim = "Otevřít simulaci scénáře"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+example = "Příklad"
+events = "Události scénáře"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+state = "Stav plánu"
+error = "Jádro se nepodařilo spustit"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+enforced_h = "Kde se vynucuje"
+function = "Funkce"
+test = "Test"
+cycle = "cyklus"
+act_confirm = "odpověď autora plánu"
+act_replay = "přehraná dřívější odpověď"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_activity = "běžná aktivita"
+act_health = "hlášení o stavu kanálu"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_sos = "SOS autora plánu"
+act_malformed = "poškozený vstup"
+
+[words.en]
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+accepts = "Accepts"
+refuses = "Refuses"
+when = "Cycle, and time from its start"
+engine_wrote = "The engine wrote"
+ended = "How the run ended"
+cycles = "cycles"
+changed = "Changed from the scenario"
+left_out = "left out"
+added = "added"
+policy_replaced = "policy replaced"
+unsigned = "the plan without the principal's signature"
+kind_violation = "The host refused what the policy proposed"
+open_step = "Open this step in the simulation"
+open_sim = "Open the scenario's simulation"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+example = "Example"
+events = "The scenario's events"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+differs = "A different trace from the site build: the input changed"
+decided = "What this rule decided in this run"
+nothing = "This rule decided nothing in this run."
+state = "Plan state"
+error = "The engine could not run"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+enforced_h = "Where it is enforced"
+function = "Function"
+test = "Test"
+cycle = "cycle"
+act_confirm = "the principal's reply"
+act_replay = "an earlier reply replayed"
+act_link_fetch = "a bot fetched the challenge link"
+act_activity = "routine activity"
+act_health = "a channel health report"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_sos = "the principal's SOS"
+act_malformed = "malformed input"
