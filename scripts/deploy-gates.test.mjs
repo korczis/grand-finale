@@ -2,7 +2,8 @@
 // the site and every other workflow, each called from pages.yml, so it also runs once on main.
 // Before, a deploy waited for the site alone, and a commit whose Rust tests or proofs failed could
 // still be served. The workflows are held to one plain form, so a way around it has to change a
-// line this test reads. What it cannot see: a re-run of an old run uses that commit's workflows.
+// line this test reads. What it cannot see: a re-run of an old run uses that commit's workflows, and
+// a gate whose own step cannot fail, such as `true || cargo test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
