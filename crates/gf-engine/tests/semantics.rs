@@ -3,7 +3,7 @@
 //! bounds, cancellation ordering, export/reimport, and property tests over adversarial noise.
 
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
-use gf_engine::eval::{evaluate, evaluate_with, Intent, Trace};
+use gf_engine::eval::{evaluate, evaluate_with, Event, Intent, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
 use gf_model::crypto::{test_signing_key, verify_statement};
 use gf_model::time::{format_instant, parse_instant, parse_span, DAY, HOUR};
@@ -459,7 +459,16 @@ fn a_monitor_that_takes_its_warning_back_gives_the_silence_nothing() {
 fn only_an_outage_of_a_counted_channel_during_the_window_counts() {
     let p = plan("journalist");
     let silent = scenario("silent-release");
+    // The extra entry moves the position of every later one, so positions are left out.
+    let course = |t: &Trace| {
+        let step = |e: &Event| (e.at.clone(), e.node.clone(), e.rule.clone());
+        t.events.iter().map(step).collect::<Vec<_>>()
+    };
     let before = run(&p, &silent).trace;
+    assert_eq!(
+        (before.status.state.as_str(), released(&before)),
+        ("effected", 1)
+    );
     // A channel the plan does not have, and days outside the window: before it and after it.
     for (channel, after, span) in [
         ("ch.unknown", "2d", "1d"),
@@ -474,7 +483,8 @@ fn only_an_outage_of_a_counted_channel_during_the_window_counts() {
         s.events.push(serde_json::from_str(&event).unwrap());
         s.expect = None;
         let t = run(&p, &s).trace;
-        assert_eq!(t.events, before.events, "{channel} {after}");
+        assert_eq!(course(&t), course(&before), "{channel} {after}");
+        assert_eq!((t.status.state.as_str(), released(&t)), ("effected", 1));
     }
 }
 
