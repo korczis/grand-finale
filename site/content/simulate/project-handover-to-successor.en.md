@@ -39,39 +39,9 @@ path = "en/simulate/own-keys/"
 title = "Walk a handover with your own keys"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.player.path.cycles.path]]
-node = "release"
-outcome = "effected"
 
 [extra.prev]
 path = "en/simulate/regular-check-in/"
@@ -117,7 +87,7 @@ title = "A safe path to an effect"
 [extra.sim]
 cycles = 1
 data = "sim/maintainer-handover.json"
-graph = "gen/graph/maintainer-founder.en.json"
+graph = "gen/graph/run-maintainer-handover.en.json"
 now = "2027-01-17T21:00:00Z"
 plan = "maintainer-founder"
 plan_digest = "sha256:0312184e415cb3733066e68af0ba9f9319ee3b82ec87a577cc4175af381147fb"

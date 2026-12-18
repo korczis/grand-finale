@@ -2,7 +2,7 @@
 //! release connectors (what delivers, grants, changes or publishes once its own policy holds),
 //! one registry under `registry/connectors/*.toml`, projected into bilingual pages, the family
 //! indexes with their explorer, a page for every facet and every value of it, inverse links on
-//! use cases and audiences, a pipeline diagram per connector, social cards and a public
+//! use cases and audiences, social cards and a public
 //! machine-readable inventory.
 //!
 //! A facet the explorer filters by is never a query string only: every value of every property
@@ -185,7 +185,7 @@ pub struct ConnectorText {
     pub not_built: String,
     pub inputs: Vec<String>,
     pub outputs: Vec<String>,
-    /// Five stage labels for the pipeline diagram.
+    /// Five stage labels for the connector's own diagram (xtask/src/nav.rs).
     pub pipeline: Vec<String>,
     /// Release only: what can be delivered or changed.
     #[serde(default)]
@@ -693,6 +693,15 @@ pub fn derive(c: &Connector, idx: &BTreeMap<String, (&'static str, &'static str)
         simulated,
         adapter,
     }
+}
+
+/// The derived status of every connector, by id.
+pub fn statuses(reg: &Registry) -> BTreeMap<&str, &'static str> {
+    let idx = proven_index(reg);
+    reg.connectors
+        .iter()
+        .map(|c| (c.id.as_str(), derive(c, &idx).status))
+        .collect()
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1427,10 +1436,6 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 serde_json::to_value(TextOut::from(t)).unwrap_or(Value::Null),
             );
             extra.insert(
-                "graph".into(),
-                json!(format!("gen/connector-{}-{lang}.svg", c.id)),
-            );
-            extra.insert(
                 "graph_alt".into(),
                 json!(format!(
                     "{}: {}",
@@ -1670,19 +1675,8 @@ pub fn own_stage(c: &Connector) -> usize {
     }
 }
 
-/// Pictures and the public inventory.
+/// The public inventory.
 pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<(), String> {
-    for c in &reg.connectors {
-        for lang in LANGS {
-            let t = c.get(lang);
-            let label = format!("{}: {}", reg.ui(lang, "cpipeline"), t.pipeline.join(" → "));
-            out.write(
-                root,
-                &format!("site/static/gen/connector-{}-{lang}.svg", c.id),
-                &crate::svg::pipeline(&c.family, &t.pipeline, own_stage(c), &label),
-            )?;
-        }
-    }
     let base = format!("{}/", reg.site.base_url.trim_end_matches('/'));
     out.write(
         root,

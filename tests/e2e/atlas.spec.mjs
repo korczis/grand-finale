@@ -62,6 +62,7 @@ test('search, facets and reset filter the cards and live in the URL', async ({ p
   expect(shown).toBeLessThan(total);
   await expect(page.locator('[data-connector="git-signed-commit"]')).toBeVisible();
   await page.locator('#atlas-q').fill('');
+  await page.locator('[data-facet-open="group"]').click();
   await page.locator('[data-facet="group"] input[value="crypto"]').check();
   await expect(page).toHaveURL(/\?group=crypto$/);
   const crypto = family('detection').filter((c) => c.group === 'crypto').length;
@@ -70,6 +71,7 @@ test('search, facets and reset filter the cards and live in the URL', async ({ p
   await page.reload();
   await expect(page.locator('[data-facet="group"] input[value="crypto"]')).toBeChecked();
   await expect(page.locator('[data-atlas-count]')).toHaveText(String(crypto));
+  await page.locator('[data-facet-open="group"]').click();
   await page.locator('[data-facet="group"] input[value="crypto"]').uncheck();
   await expect(page.locator('[data-atlas-count]')).toHaveText(String(total));
   await page.locator('#atlas-q').fill('zzzz-nothing-matches');
@@ -102,10 +104,14 @@ test('comparison: two to four connectors side by side, kept in the URL', async (
   await page.locator(`[data-compare="${ids[1]}"]`).check();
   await expect(page.locator('[data-atlas-compare]')).toBeVisible();
   await expect(page.locator('[data-atlas-compare] tr').first().locator('th[scope=col]')).toHaveCount(2);
-  for (const id of ids.slice(2)) await page.locator(`[data-compare="${id}"]`).check();
-  await expect(page).toHaveURL(new RegExp(`cmp=${ids.slice(1).join('%2C')}$`));
-  await expect(page.locator(`[data-compare="${ids[0]}"]`)).not.toBeChecked();
-  await page.locator(`[data-compare="${ids[4]}"]`).uncheck();
+  // What is picked stays in view with its count; at four the rest cannot be ticked and it says so.
+  for (const id of ids.slice(2, 4)) await page.locator(`[data-compare="${id}"]`).check();
+  await expect(page.locator('[data-compare-bar]')).toBeInViewport();
+  await expect(page.locator('[data-compare-bar]')).toContainText('4 / 4. Four is the most to compare');
+  await expect(page.locator(`[data-compare="${ids[4]}"]`)).toBeDisabled();
+  await expect(page).toHaveURL(new RegExp(`cmp=${ids.slice(0, 4).join('%2C')}$`));
+  await page.locator(`[data-compare="${ids[3]}"]`).uncheck();
+  await expect(page.locator(`[data-compare="${ids[4]}"]`)).toBeEnabled();
   await page.reload();
   await expect(page.locator('[data-atlas-compare] tr').first().locator('th[scope=col]')).toHaveCount(3);
   await page.getByRole('button', { name: 'Clear comparison' }).click();
@@ -115,15 +121,23 @@ test('comparison: two to four connectors side by side, kept in the URL', async (
 
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  test('the facets start folded, open on demand and open for a filtered view', async ({ page }) => {
+  test('a filter menu opens inside the screen, closes on Escape and gives the focus back', async ({ page }) => {
     await page.goto(REL);
-    const facets = page.locator('[data-atlas-facets]');
-    await expect(facets).not.toHaveAttribute('open', '');
-    await expect(page.locator('[data-facet=status]')).toBeHidden();
-    await facets.locator('summary').click();
-    await expect(page.locator('[data-facet=status]')).toBeVisible();
-    await page.goto(`${REL}?status=simulated`);
-    await expect(page.locator('[data-atlas-facets]')).toHaveAttribute('open', '');
+    const button = page.locator('[data-facet-open="status"]');
+    const menu = page.locator('[data-facet="status"]');
+    await expect(menu).toBeHidden();
+    await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(menu).toBeVisible();
+    const box = await page.locator('#dd-status').boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
+    await menu.locator('input').first().focus();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(button).toBeFocused();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     expect(page.consoleErrors).toEqual([]);
   });
 });
@@ -148,11 +162,11 @@ test('journey: home → detection → signed Git commit → use case → simulat
   const git = all.find((c) => c.id === 'git-signed-commit');
   await expect(page.locator('header [data-status]')).toHaveAttribute('data-status', git.status);
   await expect(page.locator('[data-engineers]')).not.toHaveAttribute('open', '');
-  await page.locator('#use-cases + ul a').first().click();
+  await page.locator('#use-cases + ul a[href*="/use-cases/"]').first().click();
   await expect(page.locator('#connectors-detection + ul')).toContainText('Signed Git commit');
   await page.goBack();
   await page.locator('[data-demo]').click();
-  await expect(page).toHaveURL(/\/en\/simulate\/[^/]+\/$/);
+  await expect(page).toHaveURL(/\/en\/simulate\/[^/]+\/\?step=\d+#s\d+$/);
   await page.locator('[data-run]').click();
   await expect(page.locator('[data-match=true]')).toBeVisible();
 });

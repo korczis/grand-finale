@@ -18,6 +18,446 @@ title_tag = "Features · Grand Finale"
 label = "Home"
 path = "en/"
 
+[[extra.groups]]
+alt = "nastavit-plan"
+id = "set-up-the-plan"
+title = "Set up the plan"
+
+[[extra.groups.items]]
+description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
+path = "en/features/visual-editor/"
+status = "implemented"
+status_label = "implemented in the simulated core"
+title = "Plan editor"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/visual-editor/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/visual-editor/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/visual-editor/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/visual-editor/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/visual-editor/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/visual-editor.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
+surface = "docs"
+
+[[extra.groups.items]]
+description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
+path = "en/features/regular-check-ins/"
+status = "simulated"
+status_label = "simulated"
+title = "Regular check-ins"
+
+[[extra.groups.items.presence]]
+count = 8
+href = "en/features/regular-check-ins/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 6
+href = "en/features/regular-check-ins/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/regular-check-ins/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/regular-check-ins/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 5
+href = "en/features/regular-check-ins/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/regular-challenges.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#regular-challenges"
+surface = "docs"
+
+[[extra.groups.items]]
+description = "Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."
+path = "en/features/trusted-contacts/"
+status = "implemented"
+status_label = "implemented in the simulated core"
+title = "Trusted contacts"
+
+[[extra.groups.items.presence]]
+count = 5
+href = "en/features/trusted-contacts/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/trusted-contacts/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/trusted-contacts/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 5
+href = "en/features/trusted-contacts/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 5
+href = "en/features/trusted-contacts/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/trusted-contacts.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
+surface = "docs"
+
+[[extra.groups]]
+alt = "rozhodnout-kdy-zasahnout"
+id = "decide-when-to-act"
+title = "Decide when to act"
+
+[[extra.groups.items]]
+description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+path = "en/features/evidence-verification/"
+status = "implemented"
+status_label = "implemented in the simulated core"
+title = "Evidence verification"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/evidence-verification/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 4
+href = "en/features/evidence-verification/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/evidence-verification/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 4
+href = "en/features/evidence-verification/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 4
+href = "en/features/evidence-verification/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/evidence-verification.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
+surface = "docs"
+
+[[extra.groups.items]]
+description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
+path = "en/features/escalation-and-grace/"
+status = "implemented"
+status_label = "implemented in the simulated core"
+title = "Escalation and grace periods"
+
+[[extra.groups.items.presence]]
+count = 4
+href = "en/features/escalation-and-grace/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 4
+href = "en/features/escalation-and-grace/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/escalation-and-grace/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 5
+href = "en/features/escalation-and-grace/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 4
+href = "en/features/escalation-and-grace/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/escalation-grace.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
+surface = "docs"
+
+[[extra.groups.items]]
+description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
+path = "en/features/rhai-policies/"
+status = "implemented"
+status_label = "implemented in the simulated core"
+title = "Your own plan rules"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/rhai-policies/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/rhai-policies/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/rhai-policies/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/rhai-policies/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/rhai-policies/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/rhai-policies.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+surface = "docs"
+
+[[extra.groups]]
+alt = "urcit-co-se-stane"
+id = "choose-what-happens"
+title = "Choose what happens"
+
+[[extra.groups.items]]
+description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+path = "en/features/separate-effect-conditions/"
+status = "proposed"
+status_label = "proposed"
+title = "Separate conditions per effect"
+
+[[extra.groups.items.presence]]
+count = 7
+href = "en/features/separate-effect-conditions/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 5
+href = "en/features/separate-effect-conditions/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/separate-effect-conditions/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/separate-effect-conditions/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 4
+href = "en/features/separate-effect-conditions/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/separate-effect-conditions.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
+surface = "docs"
+
+[[extra.groups.items]]
+description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
+path = "en/features/encrypted-bundle/"
+status = "proposed"
+status_label = "proposed"
+title = "Encrypted bundle handover"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/encrypted-bundle/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/encrypted-bundle/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/encrypted-bundle/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 4
+href = "en/features/encrypted-bundle/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/encrypted-bundle/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/encrypted-bundle.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
+surface = "docs"
+
+[[extra.groups]]
+alt = "vyzkouset-a-provozovat"
+id = "try-it-and-run-it"
+title = "Try it and run it"
+
+[[extra.groups.items]]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+path = "en/features/simulator/"
+status = "implemented"
+status_label = "implemented in the simulated core"
+title = "Simulator with virtual time"
+
+[[extra.groups.items.presence]]
+count = 5
+href = "en/features/simulator/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 5
+href = "en/features/simulator/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/simulator/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 4
+href = "en/features/simulator/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/simulator/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/simulator.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
+surface = "docs"
+
+[[extra.groups.items]]
+description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."
+path = "en/features/self-hosting/"
+status = "proposed"
+status_label = "proposed"
+title = "Self-hosted independent nodes"
+
+[[extra.groups.items.presence]]
+count = 5
+href = "en/features/self-hosting/#moments"
+surface = "moments"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/self-hosting/#use-cases"
+surface = "situations"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "en/features/self-hosting/#rules"
+surface = "rules"
+
+[[extra.groups.items.presence]]
+count = 2
+href = "en/features/self-hosting/#tests"
+surface = "tests"
+
+[[extra.groups.items.presence]]
+count = 3
+href = "en/features/self-hosting/#audiences"
+surface = "audiences"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "api/v1/en/features/self-hosting.json"
+surface = "data"
+
+[[extra.groups.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+surface = "docs"
+
 [[extra.items]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
 path = "en/features/regular-check-ins/"
@@ -199,7 +639,7 @@ href = "en/features/separate-effect-conditions/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 4
+count = 5
 href = "en/features/separate-effect-conditions/#use-cases"
 surface = "situations"
 

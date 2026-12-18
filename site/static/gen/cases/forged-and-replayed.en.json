@@ -4,7 +4,7 @@
     "at": "2027-01-28T09:00:00Z",
     "cycle": 1,
     "detail": "0 of 2 required; a missing quorum never authorizes",
-    "edge": "friends:collected",
+    "edge": "friends.2:quorum",
     "engine_rule": "quorum.unmet",
     "gate": "stopped",
     "gate_label": "No, the cycle ended without it",
@@ -15,7 +15,7 @@
     "n": 20,
     "node": "quorum",
     "node_kind": "quorum",
-    "node_name": "Friends agree",
+    "node_name": "Did enough friends confirm?",
     "offset": "+24d",
     "rule": {
       "path": "en/rules/friends-quorum/",
@@ -26,7 +26,7 @@
   },
   "end": "paused",
   "end_label": "The system stops and waits for a person",
-  "graph": "gen/graph/journalist.en.json",
+  "graph": "gen/graph/run-forged-and-replayed.en.json",
   "id": "forged-and-replayed",
   "moments": [
     {
@@ -129,61 +129,133 @@
       "waited": "3d"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "confirmed"
-          },
-          {
-            "node": "confirmed",
-            "outcome": "closed"
-          }
-        ]
-      },
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "elapsed"
-          },
-          {
-            "node": "policy",
-            "outcome": "escalate"
-          },
-          {
-            "node": "friends",
-            "outcome": "collected"
-          },
-          {
-            "node": "quorum",
-            "outcome": "unmet"
-          },
-          {
-            "node": "review",
-            "outcome": "paused"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "window:confirmed",
+      "",
+      "schedule:due",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "challenge:issued",
+      "challenge:issued",
+      "challenge:issued",
+      "challenge:issued",
+      "window:elapsed",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "friends:collected",
+      "friends:collected",
+      "quorum:unmet"
+    ],
+    "graph": "gen/graph/journalist.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "Time to reply",
+      "End of the cycle",
+      "The schedule",
+      "A check-in request",
+      "A check-in request",
+      "Time to reply",
+      "Time to reply",
+      "Time to reply",
+      "Time to reply",
+      "Time to reply",
+      "Time to reply",
+      "A rule decides",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends agree",
+      "Friends agree",
+      "Pause"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "window",
+      "confirmed",
+      "schedule",
+      "challenge",
+      "challenge",
+      "window",
+      "window",
+      "window",
+      "window",
+      "window",
+      "window",
+      "policy",
+      "friends",
+      "friends",
+      "friends",
+      "quorum",
+      "quorum",
+      "review"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "confirmed"
+            },
+            {
+              "node": "confirmed",
+              "outcome": "closed"
+            }
+          ]
+        },
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "policy",
+              "outcome": "escalate"
+            },
+            {
+              "node": "friends",
+              "outcome": "collected"
+            },
+            {
+              "node": "quorum",
+              "outcome": "unmet"
+            },
+            {
+              "node": "review",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -202,9 +274,9 @@
       "kind_label": "cycle",
       "label": "A new cycle opens",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "The schedule",
+      "node_name": "A check-in request",
       "offset": "+0m",
       "then": "Challenge issued (simulated)",
       "waiting": "Deliberate confirmation accepted (+1d)"
@@ -213,7 +285,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -233,7 +305,7 @@
       "at": "2027-01-05T09:00:00Z",
       "cycle": 0,
       "detail": "deliberate response on ch.git answers this cycle's challenge",
-      "edge": "challenge:issued",
+      "edge": "step-3:window",
       "engine_rule": "evidence.accepted.deliberate_confirmation",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -242,9 +314,9 @@
       "kind_label": "accepted",
       "label": "Deliberate confirmation accepted",
       "n": 3,
-      "node": "window",
+      "node": "step-3",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Accepted",
       "offset": "+1d",
       "rule": {
         "path": "en/rules/deliberate-confirmation/",
@@ -257,7 +329,7 @@
       "at": "2027-01-05T09:00:00Z",
       "cycle": 0,
       "detail": "1 valid confirmation(s), 1 required",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.confirmed",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -301,7 +373,7 @@
       "at": "2027-01-18T09:00:00Z",
       "cycle": 1,
       "detail": "cycle 1 opened",
-      "edge": "",
+      "edge": "confirmed:challenge.2",
       "engine_rule": "schedule.due",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -310,9 +382,9 @@
       "kind_label": "cycle",
       "label": "A new cycle opens",
       "n": 6,
-      "node": "schedule",
+      "node": "challenge.2",
       "node_kind": "schedule",
-      "node_name": "The schedule",
+      "node_name": "A check-in request",
       "offset": "+14d",
       "then": "Challenge issued (simulated)",
       "waiting": "Duplicate entry counted once (+15d)"
@@ -321,7 +393,7 @@
       "at": "2027-01-18T09:00:00Z",
       "cycle": 1,
       "detail": "fresh nonce bound to plan, cycle 1 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "confirmed:challenge.2",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -330,7 +402,7 @@
       "kind_label": "request",
       "label": "Challenge issued (simulated)",
       "n": 7,
-      "node": "challenge",
+      "node": "challenge.2",
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+14d",
@@ -341,7 +413,7 @@
       "at": "2027-01-19T09:00:00Z",
       "cycle": 0,
       "detail": "identical to an earlier entry (response): counted once",
-      "edge": "schedule:due",
+      "edge": "step-8:window.2",
       "engine_rule": "evidence.duplicate",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -350,9 +422,9 @@
       "kind_label": "ignored",
       "label": "Duplicate entry counted once",
       "n": 8,
-      "node": "challenge",
+      "node": "step-8",
       "node_kind": "challenge",
-      "node_name": "A check-in request",
+      "node_name": "Does not count",
       "offset": "+15d",
       "rule": {
         "path": "en/rules/evidence-binding/",
@@ -365,7 +437,7 @@
       "at": "2027-01-19T10:00:00Z",
       "cycle": 1,
       "detail": "response on ch.git rejected: signature_mismatch",
-      "edge": "challenge:issued",
+      "edge": "step-9:window.2",
       "engine_rule": "evidence.rejected.signature_mismatch",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -374,9 +446,9 @@
       "kind_label": "rejected",
       "label": "Evidence rejected",
       "n": 9,
-      "node": "window",
+      "node": "step-9",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Refused",
       "offset": "+15d1h",
       "rule": {
         "path": "en/rules/evidence-binding/",
@@ -389,7 +461,7 @@
       "at": "2027-01-20T09:00:00Z",
       "cycle": 1,
       "detail": "response on ch.sms rejected: bad_code",
-      "edge": "challenge:issued",
+      "edge": "step-10:window.2",
       "engine_rule": "evidence.rejected.bad_code",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -398,9 +470,9 @@
       "kind_label": "rejected",
       "label": "Evidence rejected",
       "n": 10,
-      "node": "window",
+      "node": "step-10",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Refused",
       "offset": "+16d",
       "rule": {
         "path": "en/rules/evidence-binding/",
@@ -413,7 +485,7 @@
       "at": "2027-01-21T09:00:00Z",
       "cycle": 1,
       "detail": "response on ch.email rejected: wrong_nonce",
-      "edge": "challenge:issued",
+      "edge": "step-11:window.2",
       "engine_rule": "evidence.rejected.wrong_nonce",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -422,9 +494,9 @@
       "kind_label": "rejected",
       "label": "Evidence rejected",
       "n": 11,
-      "node": "window",
+      "node": "step-11",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Refused",
       "offset": "+17d",
       "rule": {
         "path": "en/rules/evidence-binding/",
@@ -437,7 +509,7 @@
       "at": "2027-01-22T09:00:00Z",
       "cycle": 1,
       "detail": "response on ch.git rejected: wrong_cycle",
-      "edge": "challenge:issued",
+      "edge": "step-12:window.2",
       "engine_rule": "evidence.rejected.wrong_cycle",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -446,9 +518,9 @@
       "kind_label": "rejected",
       "label": "Evidence rejected",
       "n": 12,
-      "node": "window",
+      "node": "step-12",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Refused",
       "offset": "+18d",
       "rule": {
         "path": "en/rules/evidence-binding/",
@@ -461,7 +533,7 @@
       "at": "2027-01-23T09:00:00Z",
       "cycle": 1,
       "detail": "response on ch.git rejected: signature_mismatch",
-      "edge": "challenge:issued",
+      "edge": "step-13:window.2",
       "engine_rule": "evidence.rejected.signature_mismatch",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -470,9 +542,9 @@
       "kind_label": "rejected",
       "label": "Evidence rejected",
       "n": 13,
-      "node": "window",
+      "node": "step-13",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Refused",
       "offset": "+19d",
       "rule": {
         "path": "en/rules/evidence-binding/",
@@ -485,7 +557,7 @@
       "at": "2027-01-25T09:00:00Z",
       "cycle": 1,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 5",
-      "edge": "challenge:issued",
+      "edge": "challenge.2:window.2",
       "engine_rule": "window.elapsed_healthy",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -494,7 +566,7 @@
       "kind_label": "outcome",
       "label": "Verified silence: channels healthy all window",
       "n": 14,
-      "node": "window",
+      "node": "window.2",
       "node_kind": "window",
       "node_name": "Time to reply",
       "offset": "+21d",
@@ -509,7 +581,7 @@
       "at": "2027-01-25T09:00:00Z",
       "cycle": 1,
       "detail": "policy chose route 'escalate' (missed cycles 0, activity 0)",
-      "edge": "window:elapsed",
+      "edge": "window.2:policy",
       "engine_rule": "rhai.policy.escalate.route",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -533,7 +605,7 @@
       "at": "2027-01-25T09:00:00Z",
       "cycle": 1,
       "detail": "grace period 3d (bounds 1d..7d)",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "rhai.policy.escalate.grace_hours",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -557,7 +629,7 @@
       "at": "2027-01-25T09:00:00Z",
       "cycle": 1,
       "detail": "registered friends asked to attest until 2027-01-28T09:00:00Z",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "attestation.escalated",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -577,7 +649,7 @@
       "at": "2027-01-28T09:00:00Z",
       "cycle": 1,
       "detail": "0 no-contact attestation(s), 0 conflicted",
-      "edge": "policy:escalate",
+      "edge": "friends:friends.2",
       "engine_rule": "attestation.collected",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -586,9 +658,9 @@
       "kind_label": "outcome",
       "label": "The friends' window ends",
       "n": 18,
-      "node": "friends",
+      "node": "friends.2",
       "node_kind": "attestation",
-      "node_name": "Friends are asked",
+      "node_name": "The friends' replies",
       "offset": "+24d",
       "then": "The policy proposes, the host checked bounds",
       "waiting": "Paused: waiting for a person and a new authorized revision"
@@ -597,7 +669,7 @@
       "at": "2027-01-28T09:00:00Z",
       "cycle": 1,
       "detail": "threshold 2 of 3",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "rhai.policy.escalate.threshold",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -608,7 +680,7 @@
       "n": 19,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Friends agree",
+      "node_name": "Did enough friends confirm?",
       "offset": "+24d",
       "rule": {
         "path": "en/rules/policy-proposes-host-enforces/",
@@ -621,7 +693,7 @@
       "at": "2027-01-28T09:00:00Z",
       "cycle": 1,
       "detail": "0 of 2 required; a missing quorum never authorizes",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "quorum.unmet",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -632,7 +704,7 @@
       "n": 20,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Friends agree",
+      "node_name": "Did enough friends confirm?",
       "offset": "+24d",
       "rule": {
         "path": "en/rules/friends-quorum/",
@@ -645,7 +717,7 @@
       "at": "2027-01-28T09:00:00Z",
       "cycle": 1,
       "detail": "Uncertain observation: wait for the principal or a new authorized revision",
-      "edge": "quorum:unmet",
+      "edge": "quorum:review",
       "engine_rule": "pause.declared",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",

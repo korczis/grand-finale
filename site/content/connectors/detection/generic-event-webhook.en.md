@@ -8,9 +8,10 @@ title = "An event webhook: what happens around you, not proof it is you"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/obecny-webhook-udalosti/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=event-webhook,scheduled-heartbeat,provider-health-observer,git-signed-commit"
 family = "detection"
-graph = "gen/connector-event-webhook-en.svg"
 graph_alt = "Signal path: Your system → Webhook → Address and format check → Recorded as activity → The plan's rule"
+graph_src = "gen/graph/connector-event-webhook.en.json"
 group = "observation"
 group_label = "Technical observation"
 id = "event-webhook"
@@ -91,7 +92,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -111,7 +112,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -239,6 +240,10 @@ id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
+[extra.task]
+path = "en/connectors/detection/#watch-systems-and-availability"
+title = "Watch systems and availability"
+
 [extra.text]
 configure = ["Choose which systems send events, and which ones.", "Paste the webhook address into their settings.", "Decide whether events only go to the log or also count as channel health reports."]
 demo = "The activity-is-not-proof simulation shows the plan recording automated activity without confirming the cycle with it."
@@ -283,4 +288,32 @@ id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "activity-not-proof"
+label = "Activity recorded, confirms nothing"
+n = 4
+offset = "+1d"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+step = "en/simulate/activity-is-not-proof/?step=4#s4"
+title = "Activity is not confirmation"
+watch = "Mere activity is recorded, and does not count as a confirmation."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
 +++

@@ -6,7 +6,7 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "The engine stamps coordination.pause with the deadline of the last round, when the missing agreement is known, instead of the time the action was first reached."
-why: "Finding HOW-04 of the independent review of the how-it-works player (2026-12-18): the trace of no-agreement names the pause two days before the rounds it speaks of. The page works around it (xtask paused()), and an audit trail should not have to be reinterpreted. It changes trace digests, so it is its own change."
+why: "Finding HOW-04 of the independent review of the how-it-works player (2026-12-18): the trace of no-agreement names the pause two days before the rounds it speaks of. The pages work around it (xtask runs::settle), and an audit trail should not have to be reinterpreted. It changes trace digests, so it is its own change."
 scope:
   - "crates/gf-engine/"
   - "fixtures/"
@@ -15,7 +15,7 @@ depends_on: [I0183]
 acceptance_criteria:
   - "coordination.pause is stamped at the last round's deadline in every scenario that ends without agreement"
   - "Only the digests of those scenarios change, and the change lists them"
-  - "xtask's paused() workaround is removed"
+  - "xtask's runs::settle workaround is removed"
 validation:
   - "cargo test"
   - "cargo xtask gen --check"

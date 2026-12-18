@@ -22,9 +22,9 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [links.html](links.html) | A titled list of links, with an optional index for atlas ids and a short note. |
 | [moments.html](moments.html) | The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by gfCases (js/gf-sim.js) and opened on the first one. |
 | [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |
-| [presence.html](presence.html) | Where each feature can be seen: `items` is a list of features with `presence` (a count and an address per surface); on a feature's own page it is that one feature. |
+| [presence.html](presence.html) | Where each feature can be seen: `groups` holds lists of features, each with `presence` (a count and an address per surface); on a feature's own page it is that one feature. |
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
-| [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the plan graph, the narration of the current step and the scrubber, all on one step. |
+| [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the run's own flowchart (never the plan's, which many runs share), the narration of the current step and the scrubber, all on one step. |
 | [sheet.html](sheet.html) | A story on one A4 sheet (I0193, I0194), of a scenario or of an audience: `ex.sheet`. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |
@@ -32,5 +32,6 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [tags.html](tags.html) | The page's topics (`ex.tags`, derived by xtask/src/topics.rs), each a link to its own page. |
 | [view_a4.html](view_a4.html) | The view `?view=a4`: the story on one printable sheet, with the button that prints it. |
 | [views.html](views.html) | The switch between the views of a page (`ex.views`), inside a gfViews component: tabs, and one select on a phone. |
+| [walks.html](walks.html) | Where the simulation shows this feature or connector: every scenario that names it, opened on the step that shows it, with what that run really covers (xtask/src/nav.rs: direct, explains or intended). |
 
 <!-- readme-index:end -->
