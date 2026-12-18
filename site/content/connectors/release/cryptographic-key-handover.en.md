@@ -426,7 +426,7 @@ title = "Hand over access or recovery"
 [extra.text]
 configure = ["Consider whether encrypting the archives for the recipient as well is enough; then the key need not move.", "Prepare a revocation certificate and store it separately.", "Encrypt the private key on your own device for the named recipient and store only the bundle in the plan.", "Make the rule stricter than for messages: more attestations and a longer hold."]
 demo = "The confidential bundle simulation shows your signed stand-down during the hold stopping the handover before it becomes irreversible. The document is synthetic and holds no real key."
-failure = "Without enough evidence or the coordinators' agreement nothing is handed over. A failed delivery is retried with the same bundle; the ledger makes sure the handover is recorded once."
+failure = "Without enough evidence or the coordinators' agreement the bundle with the key is not released. A failed delivery is retried with the same bundle; the ledger makes sure the handover is recorded once."
 inputs = ["an encrypted bundle with the private key, for a named recipient", "the plan's decision under a stricter rule"]
 interacts = "Belongs with the recovery package, where it can be bound together with other secrets. The signing keys you check in with are never handed over: the recipient could then answer for you."
 name = "Cryptographic key handover"

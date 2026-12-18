@@ -293,7 +293,7 @@ title = "Soukromě doručit obsah"
 [extra.text]
 configure = ["Vyber alba a videa a ke každému výběru urči příjemce.", "Zvaž, jestli z fotek odstranit polohu a jiná skrytá data.", "U velkých sbírek zvol předání přístupem k úložišti s omezenou platností.", "Jednou za čas výběr aktualizuj; plán předá poslední verzi, kterou jsi schválil."]
 demo = "Simulace předání archivu ukáže cestu, kterou musí projít každé předání fotek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu, a pak jedno simulované předání syntetického dokumentu."
-failure = "Když se předání nepovede, hostitel to zapíše a výběr dál čeká; nikomu jinému se nepředá. Po výpadku sítě a obnově proběhne účinek nejvýš jednou."
+failure = "Když se předání nepovede, hostitel to zapíše a výběr dál čeká; nikomu jinému se nepředá. Když se spojení přeruší a obnoví, výběr se nepředá dvakrát."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "vybraná alba a videa s jejich příjemci"]
 interacts = "K předání se hodí krátké oznámení e-mailem nebo SMS. Velké sbírky lépe předá delegace cloudového disku nebo přístup k objektovému úložišti. Hlasový nebo obrazový vzkaz je osobní nahrávka."
 name = "Předání fotek a videí"

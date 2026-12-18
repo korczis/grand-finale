@@ -223,7 +223,7 @@ title = "Potvrdit podepsanou odpovědí"
 [extra.text]
 configure = ["Zaregistruj otisk klíče a ověř ho podpisem zkušební výzvy.", "Vyber kanál, kterým budeš podpisy posílat, třeba e-mail nebo stránku plánu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Poznač si, kdy klíč vyprší, a obnov ho včas."]
 demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne cizí podpis i zopakovanou starou odpověď, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
-failure = "Když kanál, kterým podpis posíláš, nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podpis přijatý po zavření okna se zapíše jako pozdní. Neplatný podpis, cizí klíč nebo jiný text se odmítne s důvodem."
+failure = "Když kanál, kterým podpis posíláš, nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podepsaný text, který dojde po zavření okna, se zapíše jako pozdní. Neplatný podpis, cizí klíč nebo jiný text se odmítne s důvodem."
 inputs = ["text výzvy s otiskem plánu, číslem cyklu a nonce", "podpis tohoto textu tvým OpenPGP klíčem"]
 interacts = "Podpis může jet po e-mailu nebo jiném kanálu, který plán sleduje; kanál ho jen doručí. Podepsaný Git commit je příbuzný postup pro ty, kdo pracují v Gitu."
 name = "Výzva podepsaná PGP"

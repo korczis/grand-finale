@@ -251,7 +251,7 @@ title = "Odpovědět na výzvu"
 [extra.text]
 configure = ["Požádej správce o povolení bota plánu.", "Spáruj svůj účet s plánem kódem z nastavení.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Přidej kanál, který ti zůstane i po odchodu z prostoru, třeba e-mail."]
 demo = "Tento kanál zatím simulace nepokrývá. Že běžná aktivita cyklus nepotvrdí, ukazuje simulace automatické aktivity na commitech, plánovaných příspěvcích a skeneru odkazů."
-failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Odpověď po zavření okna se zapíše jako pozdní. Odpověď z jiného účtu se odmítne."
+failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Co v týmovém prostoru napíšeš až po zavření okna, se zapíše jako pozdní. Odpověď z jiného účtu se odmítne."
 inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje odpověď botovi s tímto kódem"]
 interacts = "Hodí se jako jeden z více kanálů. Týmová oznámení a eskalace ve stejném prostoru jsou samostatné konektory na straně předání a s potvrzením nesouvisí."
 name = "Potvrzení přes Slack nebo Discord"
