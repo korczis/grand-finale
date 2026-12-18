@@ -23,6 +23,9 @@ for (const url of pages) {
       if (/\.(js|wasm)(\?|$)/.test(r.url())) scripts.push(r.body().then((b) => [r.url(), gzipSync(b).length]));
     });
     await page.goto(BASE + url, { waitUntil: 'networkidle' });
+    // To the end of the page too: a drawing loads when it comes near, a page without one never does.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForLoadState('networkidle');
     const loaded = await Promise.all(scripts);
     const names = loaded.map(([u]) => new URL(u).pathname);
     const drawn = await page.locator('[data-graph]').count() > 0;
