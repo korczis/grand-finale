@@ -38,6 +38,7 @@ overwritten. Pages in the wiki that this folder does not hold are left untouched
 | [Evidence-and-Trust.md](Evidence-and-Trust.md) | Evidence and Trust: log ingestion, statement binding, signatures, and what is refused |
 | [Glossary.md](Glossary.md) | Glossary: the terms of the plan, the engine and the trace, with their source |
 | [Home.md](Home.md) | Grand Finale technical wiki: the engine, its contracts and how to verify them |
+| [One-Plan-in-Browser-and-CLI.md](One-Plan-in-Browser-and-CLI.md) | One Plan in the Browser and on the Command Line: change it, simulate it, export it, replay it |
 | [Plan-Schema.md](Plan-Schema.md) | Plan Schema: the fields of grand-finale.plan/v1, their bounds and the validator's codes |
 | [Rhai-Policy-Sandbox.md](Rhai-Policy-Sandbox.md) | Rhai Policy Sandbox: where policies are called, the ctx they get, the limits, and the bounds the host enforces |
 | [Roadmap.md](Roadmap.md) | Roadmap: the milestones and issues on record, their dependencies, and what is open |

@@ -5,8 +5,8 @@ the trace and the fixture or test that proves it, then the limits nothing in the
 **Nothing here is deployed:** every carrier is simulated, every document is synthetic, and the
 defences below are proven in simulation and tests only.
 
-> **Landing note.** Facts come from `crates/gf-model`, `crates/gf-engine` and the fixtures
-> (PR #1, `feat/engine-simulator`) and from ADRs 0007 to 0009 under `.ai/repo/adrs/`.
+> **Source.** `crates/gf-model`, `crates/gf-engine`, the fixtures, and ADRs 0007 to 0009 under
+> `.ai/repo/adrs/`.
 > The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.
 
 ## Status

@@ -24,8 +24,8 @@ Ordered by how stale they already are.
 
 | Artifact | Source of truth | State at `8a02b41` | Plan step |
 |---|---|---|---|
-| Wiki Roadmap: milestones, issues, "Work in flight" | `.ai/repo/project/milestones/*.yaml`, `issues/*.yaml` | wrong: 2 milestones and 11 issues of 9 and 76; PR #1 and #2 called open, both merged | S33 |
-| "Landing note: PR #1" and "Part / Status" blocks across the wiki, `docs/cs/README.md` status table | plan records, merged pull requests | wrong: PR #1 called unmerged | S33 |
+| Wiki Roadmap: milestones, issues, "Work in flight" | `.ai/repo/project/milestones/*.yaml`, `issues/*.yaml` | wrong: 2 milestones and 11 issues of 9 and 76; open changes are now a link to the pull requests | S33 |
+| "Part / Status" blocks across the wiki, `docs/cs/README.md` status table | plan records, merged pull requests | typed by hand; the notes that called merged changes unmerged are removed (I0203) | S33 |
 | Wiki ADR index | `.ai/repo/adrs/` | lists 10 of 14 ADRs | S33 (with the records) |
 | Wiki Testing and Reproduction: scenario and test lists | `fixtures/scenarios/` (16), `crates/gf-engine/tests/semantics.rs` | short: misses `family-archive-handover`, says fifteen, omits newer tests | S29, S39 |
 | Wiki Threat Model table | `eval.rs` rule ids, `semantics.rs` tests, fixtures | typed; no check that its ids and tests exist | S31 |

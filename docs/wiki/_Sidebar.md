@@ -4,6 +4,7 @@ Every effect is simulated. Product story:
 [korczis.github.io/grand-finale/en](https://korczis.github.io/grand-finale/en/)
 
 **Build**
+- [[One Plan in Browser and CLI]]
 - [[Build and Verify]]
 - [[Testing and Reproduction]]
 

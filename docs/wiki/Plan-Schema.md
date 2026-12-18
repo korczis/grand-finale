@@ -5,7 +5,7 @@ the WASM build and the site all read this one model. Every type refuses unknown 
 (`deny_unknown_fields`). This page is written from `crates/gf-model/src/plan.rs` and
 `crates/gf-model/src/validate.rs`.
 
-> **Landing note.** These files land with PR #1 (`feat/engine-simulator`). A generated JSON
+> **Source.** `crates/gf-model/src/plan.rs`. A generated JSON
 > Schema is not written yet: the types derive `schemars::JsonSchema` behind the crate feature
 > `schema`, but no generator emits a schema file (proposed).
 > The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.

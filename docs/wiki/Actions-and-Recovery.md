@@ -5,10 +5,9 @@ An effect is the last step of a long path, and every step can stop it. This page
 restart and how a paused plan resumes. **Every effect is simulated:** a release writes a synthetic
 document's id and its recipients to a local outbox, and nothing leaves the process.
 
-> **Landing note.** Written from `crates/gf-engine/src/eval.rs` and
-> `crates/gf-engine/src/adapters.rs` (PR #1, `feat/engine-simulator`). Threshold custody is
-> [ADR 0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md),
-> status proposed, landing with PR #2.
+> **Source.** `crates/gf-engine/src/eval.rs` and `crates/gf-engine/src/adapters.rs`. Threshold
+> custody is [ADR 0009](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md),
+> status proposed.
 > The reader's version: [Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) in Mechanisms and principles.
 
 ## Status
@@ -106,7 +105,7 @@ lost needs a documented procedure before any real release exists.
 Scenarios `silent-release`, `cancel-during-hold`, `cancel-after-effect`, `partition-recovery`,
 `no-agreement`; tests `restart_replays_the_log_and_runs_each_effect_once`,
 `runtime_invariant_r1_holds_even_if_validation_is_bypassed`,
-`cancellation_versus_decision_ordering` (PR #1).
+`cancellation_versus_decision_ordering`.
 
 ## Related
 
