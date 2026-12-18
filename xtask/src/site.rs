@@ -326,6 +326,9 @@ struct Registry {
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
     connectors: Vec<connectors::Connector>,
+    /// The engine capabilities the fixture corpus runs (I0054): a connector is `simulated` only
+    /// when one of these runs what it names.
+    exercised: std::collections::BTreeSet<String>,
 }
 
 fn load<T: for<'de> Deserialize<'de>>(root: &Path, file: &str) -> Result<T, String> {
@@ -345,6 +348,7 @@ impl Registry {
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             connectors: connectors::load(root)?,
+            exercised: connectors::exercised(root)?,
         })
     }
 

@@ -284,6 +284,43 @@ fn type_tags(schema: schemars::Schema) -> BTreeSet<String> {
     out
 }
 
+/// What the fixture corpus runs (I0054): `channel.<kind>.simulated` for every channel kind a plan
+/// under `fixtures/plans/` declares. A simulated carrier no plan uses has never run, so it confers
+/// no more than `documented`.
+pub fn exercised(root: &Path) -> Result<BTreeSet<String>, String> {
+    let dir = root.join("fixtures/plans");
+    let mut out = BTreeSet::new();
+    let entries = std::fs::read_dir(&dir).map_err(|e| format!("fixtures/plans: {e}"))?;
+    for e in entries.flatten() {
+        let name = e.file_name().to_string_lossy().into_owned();
+        if !name.ends_with(".plan.json") {
+            continue;
+        }
+        let rel = format!("fixtures/plans/{name}");
+        let text = std::fs::read_to_string(e.path()).map_err(|e| format!("{rel}: {e}"))?;
+        let plan: Value = serde_json::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
+        for ch in plan["channels"].as_array().into_iter().flatten() {
+            if let Some(kind) = ch["kind"].as_str() {
+                out.insert(format!("channel.{kind}.simulated"));
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// The engine index as the fixtures prove it: a simulated channel capability no fixture plan
+/// runs confers `documented`, never `simulated` (I0054).
+pub fn proven_index(reg: &Registry) -> BTreeMap<String, (&'static str, &'static str)> {
+    let mut m = engine_index();
+    for (k, v) in m.iter_mut() {
+        let channel = k.starts_with("channel.") && k.ends_with(".simulated");
+        if channel && v.1 == "simulated" && !reg.exercised.contains(k.as_str()) {
+            v.1 = "documented";
+        }
+    }
+    m
+}
+
 fn rank(status: &str) -> usize {
     STATUSES.iter().position(|s| *s == status).unwrap_or(0)
 }
@@ -332,7 +369,7 @@ pub fn derive(c: &Connector, idx: &BTreeMap<String, (&'static str, &'static str)
 
 pub fn check(ctx: &mut Ctx) {
     let reg = ctx.reg;
-    let idx = engine_index();
+    let idx = proven_index(reg);
     let mut probs = Vec::new();
     let mut ids = BTreeSet::new();
     let mut paths = BTreeSet::new();
@@ -560,7 +597,7 @@ fn family_kind(family: &str) -> Kind {
 
 pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
     let reg = ctx.reg;
-    let idx = engine_index();
+    let idx = proven_index(reg);
     let derived: BTreeMap<&str, Derived> = reg
         .connectors
         .iter()
@@ -1011,7 +1048,7 @@ impl<'a> From<&'a ConnectorText> for TextOut<'a> {
 /// The public, synthetic, machine-readable inventory (`site/static/data/connectors.json`):
 /// stable ids, both languages' routes and the derived status, for agents and tools.
 pub fn inventory(reg: &Registry, base: &str) -> Value {
-    let idx = engine_index();
+    let idx = proven_index(reg);
     let items: Vec<Value> = reg
         .connectors
         .iter()
@@ -1090,7 +1127,7 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
             None,
         )?;
     }
-    let idx = engine_index();
+    let idx = proven_index(reg);
     for c in &reg.connectors {
         let d = derive(c, &idx);
         let kicker = format!(
@@ -1243,6 +1280,22 @@ mod tests {
             .unwrap()
             .iter()
             .any(|c| c["id"] == "zz-release-probe"));
+    }
+
+    #[test]
+    fn a_channel_is_simulated_only_when_a_fixture_plan_runs_it() {
+        let mut reg = Registry::load(&root()).unwrap();
+        assert!(reg.exercised.contains("channel.email.simulated"));
+        assert!(!reg.exercised.contains("channel.chain.simulated"));
+        let chain = reg
+            .connectors
+            .iter()
+            .find(|c| c.id == "blockchain-signed-message")
+            .unwrap()
+            .clone();
+        assert_eq!(derive(&chain, &proven_index(&reg)).status, "documented");
+        reg.exercised.insert("channel.chain.simulated".into());
+        assert_eq!(derive(&chain, &proven_index(&reg)).status, "simulated");
     }
 
     #[test]
