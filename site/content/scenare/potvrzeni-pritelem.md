@@ -9,6 +9,8 @@ weight = 2
 actors = ["Autor plánu (vymyšlený)", "Přítelkyně Ana"]
 alt = "en/use-cases/friend-confirmation/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/friend-confirms-contact.scenario.json --json"
+editor = "simulace/"
 id = "friend-confirmation"
 inputs = ["Hlášení zdraví kanálů", "Podepsané potvrzení „zastihla jsem ho“ vázané na plán, cyklus a výzvu přátelům"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "scenare/potvrzeni-pritelem/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/potvrzeni-pritelem/"
 situation = "Okno vyprší bez odpovědi, kanály byly zdravé. Ana během okna přátel podepíše, že autora plánu zastihla."
-table = [["Běžný průběh", "Okno vyprší bez odpovědi, kanály byly zdravé. Ana během okna přátel podepíše, že autora plánu zastihla.", "Cyklus se uzavře jako potvrzený; žádný účinek, další výzva podle plánu."], ["Výjimka", "Potvrzení pro jinou revizi plánu", "Odmítnuto"], ["Výjimka", "Potvrzení po konci okna přátel", "Nepočítá se"], ["Výjimka", "Stejný přítel potvrdí obojí", "Zdržení a označení, pauza"]]
+table = [["Běžný průběh", "Okno vyprší bez odpovědi, kanály byly zdravé. Ana během okna přátel podepíše, že autora plánu zastihla.", "Cyklus se uzavře jako potvrzený; žádný účinek, další výzva podle plánu.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Potvrzení pro jinou revizi plánu", "Odmítnuto", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrzení po konci okna přátel", "Nepočítá se", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Stejný přítel potvrdí obojí", "Zdržení a označení, pauza", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Potvrzení přítelem uzavře cyklus"
 title_tag = "Potvrzení přítelem uzavře cyklus · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
@@ -170,6 +173,10 @@ id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "confirmed"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

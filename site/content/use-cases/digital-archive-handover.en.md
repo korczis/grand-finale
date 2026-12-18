@@ -9,6 +9,8 @@ weight = 1
 actors = ["Jana (a made-up character)", "Her friends Ana, Ben and Cyril", "Three independent servers (simulated)", "Recipient: Jana's brother"]
 alt = "scenare/predani-digitalniho-archivu/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/family-archive-handover.scenario.json --json"
+editor = "en/simulate/"
 id = "archive-handover"
 inputs = ["A challenge every 14 days, 7 days to answer", "Proof that every channel worked the whole time", """Two friends' signed "I could not reach her"""", "Two of three servers agreeing in the first round"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/digital-archive-handover/"
 recipients = "Only Jana's brother receives the archive (simulated). Her daughter gets nothing from this plan: her letter has its own rule. Nobody else receives anything."
 sim_path = "en/simulate/digital-archive-handover/"
 situation = "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her."
-table = [["Normal course", "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her.", "The (made-up) family archive goes to Jana's brother alone, exactly once. The letter for her daughter has its own plan and its own rule."], ["Exception", "Jana answers any time before the hold ends", "The cycle closes, nothing is released"], ["Exception", "One channel cannot be shown to have worked", "Unknown, the plan waits"], ["Exception", "Only one friend confirms", "The friends do not agree, the plan waits"]]
+table = [["Normal course", "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her.", "The (made-up) family archive goes to Jana's brother alone, exactly once. The letter for her daughter has its own plan and its own rule.", ["The handover happens (simulated)"]], ["Exception", "Jana answers any time before the hold ends", "The cycle closes, nothing is released", ["The cycle closes calmly", "Stopped by you"]], ["Exception", "Two of the three channels cannot be shown to have worked", "Unknown, the plan waits", ["The system stops and waits for a person"]], ["Exception", "Only one friend confirms", "Too few confirmations, the plan waits", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
 title_tag = "Passing a digital archive to a designated recipient"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -872,6 +875,10 @@ id = "simulator"
 path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

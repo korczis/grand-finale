@@ -9,7 +9,9 @@ weight = 7
 actors = ["Ty (autor plánu)", "Přátelé"]
 alt = "en/use-cases/late-reply/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/late-confirmation.scenario.json --json"
 connectors_release = []
+editor = "simulace/"
 id = "late-reply"
 inputs = ["Podepsaná odpověď na výzvu cyklu 0 doručená po konci okna"]
 kind = "use_case"
@@ -21,9 +23,10 @@ path = "scenare/pozdni-odpoved/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/pozdni-odpoved/"
 situation = "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď."
-table = [["Běžný průběh", "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď.", "Cyklus je odvolaný, předání se nespustí."], ["Výjimka", "Odpověď na výzvu jiného cyklu", "Odmítnuta"], ["Výjimka", "Odpověď až po účinku", "Zaznamenána jako pozdní"]]
+table = [["Běžný průběh", "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď.", "Cyklus je odvolaný, předání se nespustí.", ["Zastaveno tebou"]], ["Výjimka", "Odpověď na výzvu jiného cyklu", "Nepočítá se", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odpověď až po účinku", "Zaznamenána jako pozdní", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Pozdní odpověď cyklus zastaví"
 title_tag = "Pozdní odpověď cyklus zastaví · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
@@ -162,6 +165,10 @@ id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

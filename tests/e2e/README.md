@@ -30,5 +30,6 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [simulation.spec.mjs](simulation.spec.mjs) | The browser runs the same engine as the command line: every simulation page replays its fixture through the WASM build and must reach the trace digest the native engine computed when the site was built, and (with GF_CLI naming the grand-finale binary) the one the CLI computes now. |
 | [story.spec.mjs](story.spec.mjs) | A simulation reads as a story (knowledge simulation-design-brief-2026-12-18): the person, the situation and the outcome first; a player that steps the engine's trace with the plan graph marking the current node; the outcome, the recipients, the deciding rules and what would change it; the proof (the command line, the digest, the input) last. |
 | [templates.spec.mjs](templates.spec.mjs) | The maintainer and founder path (I0090): the audience page in each language is linked from the audiences index, shows the plan template's persona, its status (simulated: nothing is sent), every plan node's plain step text and the way into the simulation that replays the template's plan, and fits a phone without sideways scrolling. |
+| [views.spec.mjs](views.spec.mjs) | A scenario page shows one engine run in seven views (I0046). |
 
 <!-- readme-index:end -->

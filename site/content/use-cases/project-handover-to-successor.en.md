@@ -9,8 +9,10 @@ weight = 12
 actors = ["Marek, the sole maintainer (a made-up character)", "Trusted contacts: Eva (co-maintainer), Filip (contributor), Gita (friend)", "Three independent servers (simulated)", "Recipient: the named successor"]
 alt = "scenare/predani-projektu-nastupci/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.json --json"
 connectors_detection = []
 connectors_release = []
+editor = "en/simulate/"
 id = "maintainer-handover"
 inputs = ["A challenge every 14 days, 7 days to answer", "Proof that every channel worked the whole time", 'Two signed "I could not reach him" attestations', "Two of three servers agreeing, then a 72-hour hold"]
 kind = "use_case"
@@ -22,9 +24,10 @@ path = "en/use-cases/project-handover-to-successor/"
 recipients = "Only the named successor receives the handover runbook (simulated). The repository, the package registry and the deploys stay unchanged: a transfer under the forge's rules is a separate step that nothing performs today."
 sim_path = "en/simulate/project-handover-to-successor/"
 situation = "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch."
-table = [["Normal course", "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch.", "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule."], ["Exception", "Marek answers any time before the hold ends", "The cycle closes, nothing is handed over"], ["Exception", "Someone sends a forged reply or attestation", "Rejected, nothing counts"], ["Exception", "Only one trusted contact confirms", "No quorum, the plan waits"]]
+table = [["Normal course", "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch.", "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule.", ["The handover happens (simulated)"]], ["Exception", "Marek answers any time before the hold ends", "The cycle closes, nothing is handed over", ["The cycle closes calmly", "Stopped by you"]], ["Exception", "Someone sends a forged reply or attestation", "Rejected, nothing counts", ["The handover happens (simulated)", "The system stops and waits for a person"]], ["Exception", "Only one trusted contact confirms", "No quorum, the plan waits", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Handing a project to a named successor"
 title_tag = "Handing a project to a named successor · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
 description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
@@ -68,6 +71,10 @@ id = "simulator"
 path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

@@ -9,6 +9,8 @@ weight = 10
 actors = ["Principal", "Friends", "The plan's rule"]
 alt = "scenare/opatrna-politika/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/cautious-policy.scenario.json --json"
+editor = "en/simulate/"
 id = "cautious-policy"
 inputs = ["Verified silence in two cycles", "Two no-contact attestations"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/cautious-policy/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/cautious-policy/"
 situation = "The same verified silence as in the archive handover, but the plan uses policy.cautious."
-table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses."], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause"]]
+table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "The same silence, a more cautious rule · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
@@ -542,6 +545,10 @@ id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
 title = "Plan editor"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "missed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
 
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."

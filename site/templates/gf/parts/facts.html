@@ -1,0 +1,13 @@
+{#- The technical facts of one engine run from `ex.sim`: state, scenario, digests, the moment it was
+    evaluated at and the simulated intents. -#}
+<dl class="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[12rem_1fr]">
+  <dt class="text-body-subtle">{{ trans(key="sim_state", lang=lang) }}</dt><dd class="text-body"><code class="rounded bg-neutral-secondary-medium px-1">{{ ex.sim.state }}</code> {{ ex.sim.reason }}</dd>
+  <dt class="text-body-subtle">{{ trans(key="sim_scenario", lang=lang) }}</dt><dd class="font-mono text-body" data-scenario>{{ ex.sim.scenario }}</dd>
+  <dt class="text-body-subtle">{{ trans(key="sim_digest", lang=lang) }}</dt><dd class="break-all font-mono text-body" data-expected-digest>{{ ex.sim.trace_digest }}</dd>
+  <dt class="text-body-subtle">{{ trans(key="sim_plan_digest", lang=lang) }}</dt><dd class="break-all font-mono text-body">{{ ex.sim.plan_digest }}</dd>
+  <dt class="text-body-subtle">{{ trans(key="sim_now", lang=lang) }}</dt><dd class="font-mono text-body">{{ ex.sim.now }}</dd>
+</dl>
+<h3 class="mt-4 font-semibold text-heading">{{ trans(key="sim_intents", lang=lang) }}</h3>
+<ul class="mt-2 space-y-1 text-sm text-body">
+  {%- for i in ex.sim.intents %}<li><span class="font-mono">{{ i.offset }}</span> <code>{{ i.kind }}</code> → {{ i.recipients | join(sep=", ") }} <span class="break-all text-body-subtle">({{ i.effect_id }})</span></li>{% endfor %}
+</ul>

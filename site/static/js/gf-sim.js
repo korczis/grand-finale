@@ -121,10 +121,17 @@
         this.go(i + 1);
         return true;
       },
+      /** Where the current step is shown: the player, or the step's line in a view that shows the
+       * timeline or the record instead; null where no view on the page shows a step. */
+      place() {
+        const line = document.querySelector('[data-timeline] [aria-current=step]');
+        return [this.$refs.player, line, document.getElementById(`s${this.step}`)]
+          .find((x) => x && x.getClientRects().length > 0) ?? null;
+      },
       /** Keep the player in view: stepping moves the page only when the player is off screen;
        * playing (`start`) brings it to the top. */
       focus(smooth, start = false) {
-        const el = this.$refs.player || document.getElementById(`s${this.step}`);
+        const el = this.place();
         if (!el) return;
         const r = el.getBoundingClientRect();
         if (start ? r.top >= 0 && r.top < 120 : r.top < innerHeight - 120 && r.bottom > 120) return;
@@ -162,8 +169,8 @@
         const t = ev.target;
         if (!this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || t.isContentEditable) return;
         if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph], [role=region][tabindex]')) return;
-        const box = this.$refs.player.getBoundingClientRect();
-        if (box.bottom < 0 || box.top > innerHeight) return;
+        const box = this.place()?.getBoundingClientRect();
+        if (!box || box.bottom < 0 || box.top > innerHeight) return;
         if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
           ev.preventDefault();
           this.go(this.step + (ev.key === 'ArrowRight' ? 1 : -1));
@@ -212,6 +219,51 @@
           this.mark();
           if (q || h) this.focus(false);
         });
+      },
+    }));
+
+    // A scenario's switchable views (?view=<id>, rule project.presentation-doctrine line 2): the
+    // first one is the default and needs no parameter. An in-page anchor that lives inside a view
+    // opens it, so a link to a step or a heading is never a link to something hidden.
+    Alpine.data('gfViews', (views) => ({
+      views,
+      view: views[0],
+      init() {
+        this.restore();
+        window.addEventListener('popstate', () => this.restore());
+        // A link to a step opens on it. The simulation around this component looked for it before
+        // any view was chosen, so it is done here once the view is on the page.
+        if (new URLSearchParams(location.search).has('step')) this.$nextTick(() => this.focus(false));
+      },
+      restore() {
+        const asked = new URLSearchParams(location.search).get('view');
+        const at = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+        const holder = at && at.closest('[data-view]');
+        this.view = views.includes(asked) ? asked : holder ? holder.dataset.view : views[0];
+      },
+      /** A reader chose a view: it gets its own entry in the browser's history. */
+      look(id) {
+        if (id === this.view) return;
+        this.view = id;
+        const url = new URL(location.href);
+        url.searchParams.set('view', id);
+        history.pushState(null, '', url);
+      },
+      /** Show a view, then act on it: Alpine reveals it in the next frame, and only then can the
+       * page move to it. */
+      show(id, act) {
+        this.look(id);
+        this.$nextTick(() => requestAnimationFrame(() => act()));
+      },
+      /** Arrows, Home and End move between the tabs and never reach the player. */
+      tab(ev) {
+        const i = views.indexOf(this.view);
+        const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: views.length - 1 }[ev.key];
+        if (n === undefined) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        this.look(views[(n + views.length) % views.length]);
+        this.$refs.tabs.querySelector(`[data-tab="${this.view}"]`).focus();
       },
     }));
 

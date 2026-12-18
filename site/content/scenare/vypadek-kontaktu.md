@@ -9,6 +9,8 @@ weight = 3
 actors = ["Autor plánu (vymyšlený)", "Hlídání kanálů (simulované)"]
 alt = "en/use-cases/contact-outage/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/channel-outage.scenario.json --json"
+editor = "simulace/"
 id = "contact-outage"
 inputs = ["E-mail zdravý celé okno", "SMS zdravá 2 dny, pak výpadek", "Git bez hlášení"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "scenare/vypadek-kontaktu/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/vypadek-kontaktu/"
 situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
-table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá."], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno"], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace"]]
+table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace", ["Cyklus běží dál"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
 title_tag = "Výpadek kontaktu: neznámý stav místo eskalace · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -304,6 +307,10 @@ id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d"]
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

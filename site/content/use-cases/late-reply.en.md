@@ -9,7 +9,9 @@ weight = 7
 actors = ["Principal", "Friends"]
 alt = "scenare/pozdni-odpoved/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/late-confirmation.scenario.json --json"
 connectors_release = []
+editor = "en/simulate/"
 id = "late-reply"
 inputs = ["A signed reply to cycle 0's challenge delivered after the window"]
 kind = "use_case"
@@ -21,9 +23,10 @@ path = "en/use-cases/late-reply/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/late-reply/"
 situation = "The window ended as verified silence and friends were asked. A day later a signed reply arrives."
-table = [["Normal course", "The window ended as verified silence and friends were asked. A day later a signed reply arrives.", "The cycle is stood down; no release starts."], ["Exception", "A reply to another cycle's challenge", "Rejected"], ["Exception", "A reply after the effect", "Recorded as late"]]
+table = [["Normal course", "The window ended as verified silence and friends were asked. A day later a signed reply arrives.", "The cycle is stood down; no release starts.", ["Stopped by you"]], ["Exception", "A reply to another cycle's challenge", "Not counted", ["The system stops and waits for a person"]], ["Exception", "A reply after the effect", "Recorded as late", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): A late reply stops the cycle"
 title_tag = "A late reply stops the cycle · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
@@ -162,6 +165,10 @@ id = "escalation-grace"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

@@ -9,6 +9,8 @@ weight = 8
 actors = ["Principal", "Attacker (synthetic)"]
 alt = "scenare/podvrzene-odpovedi/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/forged-and-replayed.scenario.json --json"
+editor = "en/simulate/"
 id = "forged-replies"
 inputs = ["A replayed cycle-0 reply", "A signature by a foreign key", "A wrong code", "A wrong nonce, cycle and revision"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/forged-replies/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/forged-replies/"
 situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
-table = [["Normal course", "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive.", "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses."], ["Exception", "The same reply delivered twice", "Counted once"]]
+table = [["Normal course", "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive.", "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The same reply delivered twice", "Counted once", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
 title_tag = "Forged and replayed replies · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -235,6 +238,10 @@ id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
 
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."

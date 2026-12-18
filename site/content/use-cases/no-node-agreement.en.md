@@ -9,6 +9,8 @@ weight = 6
 actors = ["Node A", "Unreachable nodes B and C"]
 alt = "scenare/nedosazena-shoda-uzlu/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/no-agreement.scenario.json --json"
+editor = "en/simulate/"
 id = "no-node-agreement"
 inputs = ["Nodes B and C offline in rounds 0 and 1"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/no-node-agreement/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/no-node-agreement/"
 situation = "The friends reached a quorum, but nodes B and C answer in no round."
-table = [["Normal course", "The friends reached a quorum, but nodes B and C answer in no round.", "Both rounds fail at their deadlines; the plan pauses."], ["Exception", "One node returns in round 1", "Agreement 2 of 3, it continues"]]
+table = [["Normal course", "The friends reached a quorum, but nodes B and C answer in no round.", "Both rounds fail at their deadlines; the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "One node returns in round 1", "Agreement 2 of 3, it continues", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): Missing node agreement leads to a pause"
 title_tag = "Missing node agreement leads to a pause · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
@@ -488,6 +491,10 @@ id = "simulator"
 path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+11d", "+11d", "+11d1h", "+12d"]
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

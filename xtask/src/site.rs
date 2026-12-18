@@ -13,6 +13,8 @@
 mod cases;
 #[path = "connectors.rs"]
 mod connectors;
+#[path = "exceptions.rs"]
+mod exceptions;
 #[path = "templates.rs"]
 pub mod templates;
 
@@ -28,6 +30,17 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 pub const LANGS: [&str; 2] = ["cs", "en"];
+/// The switchable views of a scenario page, in order; the first is the default
+/// (project.presentation-doctrine, line 2). `gf/use_case.html` renders one panel for each.
+const SCENARIO_VIEWS: [&str; 7] = [
+    "story",
+    "flow",
+    "timeline",
+    "decisions",
+    "audit",
+    "legal",
+    "developer",
+];
 const DESC_MIN: usize = 50;
 const DESC_MAX: usize = 170;
 const TITLE_MAX: usize = 65;
@@ -326,6 +339,7 @@ struct Registry {
     academy: AcademyFile,
     audiences: Vec<Audience>,
     use_cases: Vec<UseCase>,
+    exceptions: Vec<exceptions::Run>,
     features: Vec<Feature>,
     rules: Vec<Rule>,
     arch: Vec<Arch>,
@@ -347,6 +361,7 @@ impl Registry {
             academy: load(root, "registry/academy.toml")?,
             audiences: load::<AudienceFile>(root, "registry/audiences.toml")?.audience,
             use_cases: load::<UseCaseFile>(root, "registry/use_cases.toml")?.use_case,
+            exceptions: load::<exceptions::RunFile>(root, "registry/exceptions.toml")?.run,
             features: load::<FeatureFile>(root, "registry/features.toml")?.feature,
             rules: load::<RuleFile>(root, "registry/rules.toml")?.rule,
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
@@ -1097,6 +1112,25 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             .collect()
     };
 
+    // Every exception of every decision table is replayed once, before any page shows its end.
+    let tables: Vec<exceptions::Table> = reg
+        .use_cases
+        .iter()
+        .map(|u| exceptions::Table {
+            id: &u.id,
+            scenario: &u.scenario,
+            rows: u.en.exceptions.iter().map(|e| e[0].as_str()).collect(),
+        })
+        .collect();
+    let (ends, unproved) = exceptions::replay(ctx.root, &reg.exceptions, &tables);
+    for p in unproved {
+        ctx.problem(p);
+    }
+    for u in &reg.use_cases {
+        if u.cs.exceptions.len() != u.en.exceptions.len() {
+            ctx.problem(format!("{}: the languages list different exceptions", u.id));
+        }
+    }
     for lang in LANGS {
         let ui = |k: &str| reg.ui(lang, k);
         let sec = |k: &str| {
@@ -1410,9 +1444,40 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let sim_path = route(Kind::Simulation, lang, Some(s));
             let st = steps(ctx, &u.scenario, lang);
             let summary = sim_summary(ctx, &u.scenario, lang);
-            let mut table = vec![json!([ui("normal_course"), t.situation, t.outcome])];
-            for ex in &t.exceptions {
-                table.push(json!([ui("exception"), ex[0], ex[1]]));
+            // What both pages need to play and check the same run.
+            let mut run = Map::new();
+            let fixture = format!("fixtures/scenarios/{}.scenario.json", u.scenario);
+            if !ctx.root.join(&fixture).is_file() {
+                ctx.problem(format!(
+                    "{}: the CLI command names {fixture}, which does not exist",
+                    u.id
+                ));
+            }
+            run.insert(
+                "cli".into(),
+                json!(format!("grand-finale simulate {fixture} --json")),
+            );
+            // The editor opens this page's plan as a template: one route, derived.
+            run.insert("editor".into(), json!(route(Kind::Simulate, lang, None)));
+            run.insert(
+                "player".into(),
+                json!({"nodes": st.iter().map(|v| v["node"].clone()).collect::<Vec<_>>(),
+                       "offsets": st.iter().map(|v| v["offset"].clone()).collect::<Vec<_>>()}),
+            );
+            // The last column is the end the engine reached: in the scenario itself, and in the
+            // run that proves each exception.
+            let end = |e: &str| ui(&format!("case_end_{e}"));
+            let normal = cases::ending(&ctx.sims[&u.scenario].trace);
+            let mut table = vec![json!([
+                ui("normal_course"),
+                t.situation,
+                t.outcome,
+                [end(&normal)]
+            ])];
+            for (ex, en) in t.exceptions.iter().zip(&u.en.exceptions) {
+                let reached = ends.get(&(u.id.clone(), en[0].clone()));
+                let reached: Vec<String> = reached.into_iter().flatten().map(|e| end(e)).collect();
+                table.push(json!([ui("exception"), ex[0], ex[1], reached]));
             }
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("use_case"));
@@ -1426,6 +1491,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("steps".into(), json!(st));
             extra.insert("sim".into(), summary.clone());
             extra.insert("sim_path".into(), json!(sim_path));
+            extra.insert("views".into(), json!(SCENARIO_VIEWS));
+            extra.extend(run.clone());
             extra.insert(
                 "rules".into(),
                 json!(u
@@ -1507,24 +1574,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let n = reg.use_cases.len();
             extra.insert("prev".into(), sim_link(&reg.use_cases[(w + n - 1) % n]));
             extra.insert("next".into(), sim_link(&reg.use_cases[(w + 1) % n]));
-            let fixture = format!("fixtures/scenarios/{}.scenario.json", u.scenario);
-            if !ctx.root.join(&fixture).is_file() {
-                ctx.problem(format!(
-                    "{}: the CLI command names {fixture}, which does not exist",
-                    u.id
-                ));
-            }
-            extra.insert(
-                "cli".into(),
-                json!(format!("grand-finale simulate {fixture} --json")),
-            );
-            // The editor opens this page's plan as a template: one route, derived.
-            extra.insert("editor".into(), json!(route(Kind::Simulate, lang, None)));
-            extra.insert(
-                "player".into(),
-                json!({"nodes": st.iter().map(|v| v["node"].clone()).collect::<Vec<_>>(),
-                       "offsets": st.iter().map(|v| v["offset"].clone()).collect::<Vec<_>>()}),
-            );
+            extra.extend(run.clone());
             extra.insert("steps".into(), json!(st));
             extra.insert("sim".into(), summary);
             extra.insert(
@@ -1540,6 +1590,13 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(format!("{}: {}", ui("timeline"), t.title)),
             );
             let title = format!("{}: {}", sec("simulate"), t.title);
+            let description = ui("sim_description")
+                .replace("{title}", &t.title)
+                .replace(
+                    "{steps}",
+                    &crate::graph::count(st.len() as i64, &ui("unit_step")),
+                )
+                .replace("{end}", &ui(&format!("state_{state}")).to_lowercase());
             pages.push(Page {
                 kind: Kind::Simulation,
                 lang: lang.into(),
@@ -1550,7 +1607,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     Some(slug(other(lang), &u.slug_cs, &u.slug_en)),
                 ),
                 title,
-                description: t.description.clone(),
+                description,
                 template: "gf/simulation.html",
                 weight: Some(w as i64 + 1),
                 crumbs: vec![
@@ -2333,9 +2390,7 @@ fn check_pages(ctx: &mut Ctx, pages: &[Page], rendered: &BTreeMap<String, String
             ));
         }
         if let Some(prev) = descs.insert(p.description.clone(), p.path.clone()) {
-            if p.kind != Kind::Simulation {
-                probs.push(format!("{} and {prev}: the same description", p.path));
-            }
+            probs.push(format!("{} and {prev}: the same description", p.path));
         }
     }
     // Every internal path a page names resolves to a generated page (anchors are checked on the

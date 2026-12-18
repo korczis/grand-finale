@@ -43,7 +43,7 @@ pub fn on_plan_of(ctx: &mut Ctx, reference: &str) -> Vec<String> {
 }
 
 /// The result of the last cycle the trace holds.
-fn ending(t: &Trace) -> String {
+pub fn ending(t: &Trace) -> String {
     t.cycles
         .last()
         .map(|c| c.result.clone())
