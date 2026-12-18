@@ -22,6 +22,7 @@ lead = "The plan sends a signed, minimal event to a system you named. What happe
 og_alt = "A signed event that triggers someone else's system or workflow – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan sends a signed, minimal event to a system you…"
 og_image = "social/en/connector-external-workflow-webhook.png"
 path = "en/connectors/release/external-workflow-webhook/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "notification"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A signed event that triggers someone else's system or workflow"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

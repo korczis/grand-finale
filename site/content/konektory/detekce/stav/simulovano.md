@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Stav: simulováno · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory…"
 og_image = "social/cs/facet-detection-status-simulated.png"
 path = "konektory/detekce/stav/simulovano/"
+readers = ["everyone"]
 title_tag = "Stav: simulováno · Konektory detekce · Grand Finale"
 value = "simulated"
 value_label = "simulováno"
 value_text = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

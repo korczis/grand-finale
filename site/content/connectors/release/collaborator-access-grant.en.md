@@ -22,6 +22,7 @@ lead = "The plan invites a person you chose to repositories or a team with the s
 og_alt = "Repository access for a trusted collaborator – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan invites a person you chose to repositories or a team with the…"
 og_image = "social/en/connector-collaborator-access.png"
 path = "en/connectors/release/collaborator-access-grant/"
+readers = ["self-hosters", "maintainers-founders"]
 reversibility = "revocable"
 reversibility_label = "revocable"
 role = "controlled-access"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Repository access for a trusted collaborator · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

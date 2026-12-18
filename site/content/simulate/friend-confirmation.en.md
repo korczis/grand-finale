@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "A friend's confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: A friend's confirmation closes the cycle: 9 steps, outcome “waiting”. The command…"
 og_image = "social/en/simulation-friend-confirmation.png"
 path = "en/simulate/friend-confirmation/"
+readers = ["family-friends"]
 timeline_alt = "Timeline (derived from the simulation): A friend's confirmation closes the cycle"
 title_tag = "Simulation: A friend's confirmation closes the cycle"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."

@@ -39,7 +39,7 @@ configure = [
   "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé předání.",
   "V simulaci si vyzkoušej, že podepsané odvolání během zadržení efekt zastaví.",
 ]
-failure = "Když forge změnu odmítne (chybí právo, zakazuje ji pravidlo organizace, token vypršel), repozitář zůstane soukromý a plán zapíše odmítnutí s důvodem. Nic se nesnaží obejít. Když kontrola historie najde tajemství nebo cizí osobní údaje, efekt se nespustí a čeká na novou schválenou verzi plánu."
+failure = "Když forge změnu odmítne (chybí právo, zakazuje ji pravidlo organizace, token vypršel), repozitář zůstane soukromý a plán zapíše odmítnutí s důvodem. Plán pak nezkouší jiný token ani jiný účet. Když kontrola historie najde tajemství nebo cizí osobní údaje, efekt se nespustí a čeká na novou schválenou verzi plánu."
 timing = "Po přepnutí je repozitář veřejný okamžitě a vyhledávače ani archivy už nikdo nezastaví. Plán dál nic nedělá: vydání, stránky nebo předání správy jsou samostatné efekty s vlastními pravidly."
 retention = "Do neměnného deníku efektů se zapíše, o který repozitář šlo, kdy, na základě kterých důkazů a co forge odpověděla. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
 interacts = "Obvykle jde spolu s předáním repozitáře nástupci, s posledním vydáním a se zveřejněním stránek. Každý z nich má vlastní pravidlo. Zveřejnění by mělo přijít až po soukromém předání, nikdy jako první krok."
@@ -82,7 +82,7 @@ configure = [
   "Give this effect a stricter quorum and a longer hold than a private delivery.",
   "Check in the simulation that a signed stand-down during the hold stops the effect.",
 ]
-failure = "When the forge refuses the change (a missing permission, an organisation rule that forbids it, an expired token), the repository stays private and the plan records the refusal with its reason. Nothing tries to work around it. When the history review finds a secret or third-party personal data, the effect does not start and waits for a new authorized plan revision."
+failure = "When the forge refuses the change (a missing permission, an organisation rule that forbids it, an expired token), the repository stays private and the plan records the refusal with its reason. The plan then tries no other token and no other account. When the history review finds a secret or third-party personal data, the effect does not start and waits for a new authorized plan revision."
 timing = "Once switched, the repository is public immediately, and nothing stops search engines or archives from that moment on. The plan does nothing more: a release, pages or a transfer of ownership are separate effects with their own rules."
 retention = "The append-only effect log records which repository, when, on which evidence and what the forge answered. Each effect is recorded once. The host keeps no copy of the repository."
 interacts = "Usually paired with handing the repository to a successor, a final release and publishing its pages. Each has its own rule. Going public should come after the private handover, never as the first step."
@@ -575,7 +575,7 @@ description = "The plan publishes a prepared page on GitHub Pages: the project's
 what = "You prepare a page in advance, such as a notice on the project's status, who took it over and whom to contact, and keep it in the repository so that it is not published yet. When the plan decides, it asks the forge to publish it through GitHub Pages. Exactly the version you approved goes out."
 who = "Anyone. A GitHub Pages site is public to the whole internet; search engines index it and archives may store it."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
-threats = "Publishing is irreversible: search engines, archives and readers keep the page, and deleting it later does not recall their copies. Someone may pressure you to publish early; a signed stand-down during the hold wins. Text waiting in a repository can be read by anyone who sees the repository before it is published, so keep it in a private one. Whether the forge serves Pages from a private repository depends on its plan; this connector promises nothing. The page must hold no secrets and no third-party personal data."
+threats = "Publishing is irreversible: search engines, archives and readers keep the page, and deleting it later does not recall their copies. Someone may force you to put the page out early; a signed stand-down during the hold wins. Text waiting in a repository can be read by anyone who sees the repository before it is published, so keep it in a private one. Whether the forge serves Pages from a private repository depends on its plan; this connector promises nothing. The page must hold no secrets and no third-party personal data."
 permissions = [
   "A token allowed to enable Pages or write to the publishing branch of the chosen repository only.",
   "The token is encrypted for the plan's host and never sits in a repository or on the web.",

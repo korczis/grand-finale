@@ -22,6 +22,7 @@ og_alt = "A scheduled heartbeat, and why automation cannot confirm you – A Gra
 og_image = "social/en/connector-scheduled-heartbeat.png"
 other_family = []
 path = "en/connectors/detection/scheduled-heartbeat/"
+readers = ["self-hosters", "researchers"]
 role = "evidence"
 role_label = "external evidence"
 role_text = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own."
@@ -30,6 +31,7 @@ sensitivity_label = "low sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "A scheduled heartbeat, and why automation cannot confirm you"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."

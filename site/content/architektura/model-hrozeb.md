@@ -19,9 +19,11 @@ og_alt = "Model hrozeb a soukromí – Karta Grand Finale s ilustrací vymyšlen
 og_image = "social/cs/architecture-threat-model.png"
 path = "architektura/model-hrozeb/"
 question = "Proti čemu Grand Finale chrání a proti čemu ne?"
+readers = ["self-hosters", "maintainers-founders"]
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Model hrozeb a soukromí · Grand Finale"
+view = "developer"
 
 [extra.adr]
 id = "0009"

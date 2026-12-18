@@ -12,7 +12,9 @@ lang = "en"
 og_alt = "Connectors – A Grand Finale card illustrating the made-up people the page is for: How Grand Finale learns you are still there, and how it then delivers what you prepared. Each connector with its…"
 og_image = "social/en/page-connectors.png"
 path = "en/connectors/"
+readers = ["everyone"]
 title_tag = "Connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

@@ -19,9 +19,11 @@ lang = "en"
 og_alt = "A friend attests under their own identity – A Grand Finale card illustrating the made-up people the page is for: A friend signs whether they reached the principal, bound to the plan, cycle and the…"
 og_image = "social/en/rule-friend-attestation.png"
 path = "en/rules/friend-attestation/"
+readers = ["away-for-a-while", "family-friends"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A friend attests under their own identity · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
@@ -181,12 +183,12 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "A friend attests: no contact (Ana)"
-n = 12
+n = 13
 offset = "+22d"
 
 [[extra.applied.steps]]
 label = "A friend attests: no contact (Ben)"
-n = 13
+n = 14
 offset = "+22d6h"
 
 [[extra.audiences]]

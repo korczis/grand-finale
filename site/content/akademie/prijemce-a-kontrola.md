@@ -17,7 +17,9 @@ og_alt = "Urči příjemce, hranice a možnost odvolání – Karta Grand Finale
 og_image = "social/cs/lesson-recipient-and-control.png"
 path = "akademie/prijemce-a-kontrola/"
 prompt = "Ověření proběhla, ale v ochranné lhůtě dorazí platné odvolání. Má předání pokračovat?"
+readers = ["digital-legacy", "whistleblowers"]
 title_tag = "Urči příjemce, hranice a možnost odvolání · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."

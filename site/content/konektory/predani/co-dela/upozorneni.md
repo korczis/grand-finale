@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: upozornění · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto…"
 og_image = "social/cs/facet-release-role-notification.png"
 path = "konektory/predani/co-dela/upozorneni/"
+readers = ["everyone"]
 title_tag = "Co dělá: upozornění · Konektory předání · Grand Finale"
 value = "notification"
 value_label = "upozornění"
 value_text = "Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

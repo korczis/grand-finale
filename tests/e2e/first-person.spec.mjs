@@ -32,7 +32,7 @@ for (const [lang, home] of [['cs', ''], ['en', 'en/']]) {
     await page.goto(BASE + home);
     const featured = page.locator('#stories [data-persona]').first();
     await expect(featured).toHaveAttribute('data-persona', TEMPLATE.audience);
-    await featured.locator('a').last().click();
+    await featured.locator('[data-read-story]').click();
     const template = page.locator(`[data-template="${TEMPLATE.id}"]`);
     await expect(template.locator('[data-template-persona]')).toHaveText(TEMPLATE.persona[lang]);
 

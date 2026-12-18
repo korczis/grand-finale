@@ -17,7 +17,9 @@ lead = "Before you trust the plan with anything, play it. The simulation runs on
 og_alt = "Rehearsing the plan – A Grand Finale card illustrating the made-up people the page is for: How to walk through the plan step by step before you trust it, including an outage or a forgery."
 og_image = "social/en/topic-rehearsal.png"
 path = "en/topics/rehearsal/"
+readers = ["everyone"]
 title_tag = "Rehearsing the plan · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"

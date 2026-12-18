@@ -12,7 +12,9 @@ lang = "cs"
 og_alt = "Témata – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Celý web podle témat: potvrzení, ticho, lidé, důkazy, shoda serverů i předání. U každého stránky a okamžiky z běhu."
 og_image = "social/cs/page-topics.png"
 path = "temata/"
+readers = ["everyone"]
 title_tag = "Témata · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

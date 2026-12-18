@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Výpadek kontaktu: neznámý stav místo eskalace: počet kroků 4, výsledek „pauza“…"
 og_image = "social/cs/simulation-contact-outage.png"
 path = "simulace/vypadek-kontaktu/"
+readers = ["away-for-a-while"]
 timeline_alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
 title_tag = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."

@@ -22,6 +22,7 @@ lead = "Write letters to the people you love now. Each letter goes only to its a
 og_alt = "Farewell letters that reach only the person they are for – A Grand Finale card illustrating the made-up people the page is for: Documented. Write letters to the people you love now. Each letter goes…"
 og_image = "social/en/connector-personal-letters.png"
 path = "en/connectors/release/personal-letters/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "high sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "Farewell letters that reach only the person they are for"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

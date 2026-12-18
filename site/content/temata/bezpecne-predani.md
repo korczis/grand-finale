@@ -17,7 +17,9 @@ lead = "K předání vede jediná cesta: ověřené ticho, potvrzení přátel, 
 og_alt = "Bezpečné předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co všechno musí platit, než se něco předá, kdo co dostane a proč se to stane jen jednou."
 og_image = "social/cs/topic-handover.png"
 path = "temata/bezpecne-predani/"
+readers = ["everyone"]
 title_tag = "Bezpečné předání · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"

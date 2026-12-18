@@ -22,6 +22,7 @@ lead = "A cleaned set of evidence with a fingerprint for every file, published o
 og_alt = "A public evidence archive with fingerprints, under strict rules – A Grand Finale card illustrating the made-up people the page is for: Proposed. A cleaned set of evidence with a fingerprint for every…"
 og_image = "social/en/connector-public-evidence-archive.png"
 path = "en/connectors/release/public-evidence-archive/"
+readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A public evidence archive with fingerprints, under strict rules"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 
@@ -247,7 +249,7 @@ title = "Publish prepared content"
 [extra.text]
 configure = ["Keep only what the matter needs, and compute a fingerprint for every file.", "Strip metadata, blur faces and remove names and details that would identify sources.", "Set up a private handover to a lawyer or a newsroom first.", "Require an independent confirmation from the recipient of the private copy before publication.", "Check in the simulation that nothing happens without coordinator agreement."]
 demo = "The simulation in which the coordinators do not agree shows the rule that matters most here: without agreement nothing is published. The simulator does not model the archive publication itself yet."
-failure = "When the publishing place refuses the upload or is down, nothing is published and the plan records the outcome with its reason. When the content does not match the fingerprints in the plan, or the independent confirmation is missing, the effect does not start."
+failure = "When the archive refuses the files or is down, the evidence stays unpublished and the plan records why. When it stops answering during the upload, part of the evidence may already be public, and the plan records that it does not know the result. When the content does not match the fingerprints in the plan, or the independent confirmation is missing, the effect does not start."
 inputs = ["an authorized plan with a rule for this effect", "the cleaned archive with the files' fingerprints", "an independent confirmation from the private copy's recipient"]
 interacts = "Always after the private handover of the same material to a lawyer or a newsroom. A short statement about it goes out as a public document; content-addressed storage can add lasting availability, which can then no longer be deleted."
 name = "Public evidence archive"

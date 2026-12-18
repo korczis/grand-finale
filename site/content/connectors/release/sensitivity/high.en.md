@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Sensitivity: high sensitivity · Release connectors – A Grand Finale card illustrating the made-up people the page is for: A leak would hurt you or the people around you. So: encryption, the smallest…"
 og_image = "social/en/facet-release-sensitivity-high.png"
 path = "en/connectors/release/sensitivity/high/"
+readers = ["everyone"]
 title_tag = "Sensitivity: high sensitivity · Release connectors · Grand Finale"
 value = "high"
 value_label = "high sensitivity"
 value_text = "A leak would hurt you or the people around you. So: encryption, the smallest possible circle and strict conditions."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

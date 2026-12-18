@@ -12,7 +12,9 @@ lang = "en"
 og_alt = "Features – A Grand Finale card illustrating the made-up people the page is for: What Grand Finale can do and how far along each part is: from proposed through simulated to operationally verified."
 og_image = "social/en/page-features.png"
 path = "en/features/"
+readers = ["everyone"]
 title_tag = "Features · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"
@@ -335,7 +337,7 @@ status_label = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.groups.items.presence]]
-count = 3
+count = 4
 href = "en/features/encrypted-bundle/#moments"
 surface = "moments"
 
@@ -676,7 +678,7 @@ status_label = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.items.presence]]
-count = 3
+count = 4
 href = "en/features/encrypted-bundle/#moments"
 surface = "moments"
 

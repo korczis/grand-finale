@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "Reversibility · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Whether the effect can be undone. What cannot be undone needs stronger evidence and a longer…"
 og_image = "social/en/facet-release-reversibility.png"
 path = "en/connectors/release/reversibility/"
+readers = ["everyone"]
 title_tag = "Reversibility · Release connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

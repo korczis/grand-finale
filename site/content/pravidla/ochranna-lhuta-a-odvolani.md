@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/rules/hold-and-stand-down/"
 alt_lang = "en"
-engine_rules = ["cancel.stand_down", "cancel.after_effect", "evidence.accepted.late_confirmation"]
+engine_rules = ["cancel.stand_down", "cancel.cycle_not_open", "cancel.after_effect", "evidence.accepted.late_confirmation"]
 graph_alt = "Jak se rozhoduje: Ochranná lhůta a odvolání"
 graph_focus = ""
 graph_src = "gen/graph/rule-hold-and-stand-down.cs.json"
@@ -19,9 +19,11 @@ lang = "cs"
 og_alt = "Ochranná lhůta a odvolání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího…"
 og_image = "social/cs/rule-hold-and-stand-down.png"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
+readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "family-business", "solo-travellers"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Ochranná lhůta a odvolání · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
@@ -66,8 +68,13 @@ sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+n = 6
+offset = "+2d"
+
+[[extra.applied.steps]]
 label = "Tvoje odvolání: nic se nestane"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [[extra.audiences]]
@@ -221,14 +228,14 @@ id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/early-stand-down.cs.json"
-start = 21
+start = 6
 title = "Odvolání pošleš předem a pak znovu včas"
 
 [extra.cases.decided]
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -236,8 +243,8 @@ intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Přijato"
 offset = "+24d12h"
@@ -250,8 +257,13 @@ path = "pravidla/ochranna-lhuta-a-odvolani/"
 title = "Ochranná lhůta a odvolání"
 
 [[extra.cases.hits]]
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
 label = "Tvoje odvolání: nic se nestane"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [extra.cases.story]
@@ -385,7 +397,7 @@ text = "`cancelled` bez [účinku](/grand-finale/slovnik/#action), nebo účinek
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Historie se nepřepisuje: odvolání po účinku nic nevrátí."
+text = "Historie se nepřepisuje: odvolání po účinku nic nevrátí. Odvolání pro cyklus, který neběží, nic nezastaví a [stopa](/grand-finale/slovnik/#trace) to řekne."
 
 [[extra.tags]]
 id = "stopping"

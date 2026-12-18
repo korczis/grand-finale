@@ -26,4 +26,18 @@ validation:
 evidence_required:
   - "the served commit on https://korczis.github.io/grand-finale/o-projektu/ and real-browser screenshots at phone and desktop width"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T16:09:50Z
+started_at: 2026-12-18T16:09:39Z
+started_event: sha256:8d8305595bf242403843b5c50b17db6361606b25817794724972de07d115fcb5
+verified_at: 2026-12-18T16:09:42Z
+verified_event: sha256:b2a8e3b2779abd1f5a7b9968de763018bfb637dba2b36a5c5a85f81d5235fb76
+completed_at: 2026-12-18T16:09:50Z
+completed_event: sha256:e6a8166d7097309d7e42e9d1cff5c44f452fdfe6fadc20ca7b4551c9b7bdc62d
+evidence:
+  - covers: "the served commit on https://korczis.github.io/grand-finale/o-projektu/ and real-browser screenshots at phone and desktop width"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: about.spec.mjs:11 about cs: five lengths, each longer than the one before (and 1 more); about.spec.mjs:41 about cs: every number leads to what it counts (and 1 more); about.spec.mjs:53 paper cs: contents, tables, sources and citation (and 1 more); about.spec.mjs:105 the table of results agrees with the engine runs the site serves. ci run 50322062583: site::about::tests::a_wrong_token_a_dead_link_and_an_uncited_source_are_refused, site::about::tests::five_lengths_grow_in_both_languages_and_no_token_is_left. Looked at in a real browser on production of 72376465, screenshots taken at 390 and 1440 px in light and dark, no console error, no sideways scroll (the pictures are not in the repository): o-projektu/ with its five lengths"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T16:09:45Z

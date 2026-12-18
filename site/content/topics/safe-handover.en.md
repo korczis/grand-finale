@@ -17,7 +17,9 @@ lead = "Only one way leads to a handover: verified silence, friends' attestation
 og_alt = "Safe handover – A Grand Finale card illustrating the made-up people the page is for: Everything that must hold before anything is handed over, who receives what, and why it happens only once."
 og_image = "social/en/topic-handover.png"
 path = "en/topics/safe-handover/"
+readers = ["everyone"]
 title_tag = "Safe handover · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"

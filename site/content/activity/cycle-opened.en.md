@@ -24,8 +24,10 @@ og_alt = "A new cycle opens: the plan checks in on schedule – A Grand Finale c
 og_image = "social/en/activity-cycle-opened.png"
 path = "en/activity/cycle-opened/"
 position = [1, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "A new cycle opens: the plan checks in on schedule · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

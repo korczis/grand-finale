@@ -188,6 +188,25 @@ test('an entry leads to its document', async ({ page }) => {
   await page.goto(doc.url.replace(/^https?:\/\/[^/]+/, new URL(BASE).origin));
   await expect(page.locator('link[rel=alternate][type="application/json"]')).toHaveAttribute('href', doc.api);
   await expect(page.locator('[data-page-as-data]')).toHaveAttribute('href', doc.api);
+  await page.locator('[data-page-schema]').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-page-schema]')).toBeVisible();
+});
+
+// I0079: the data of a connector and the schema it keeps are one link away from its page.
+test('every connector page links its document and its schema, and both exist', () => {
+  const missing = [];
+  for (const lang of ['cs', 'en']) {
+    const all = json(`api/v1/${lang}/connectors/index.json`).items;
+    expect(all.length).toBeGreaterThan(50);
+    for (const c of all) {
+      const html = siteText(`${c.url.slice(BASE.length)}index.html`);
+      const doc = html.match(/href="([^"]+)" data-page-as-data/)?.[1];
+      const schema = html.match(/href="([^"]+)" data-page-schema/)?.[1];
+      if (doc !== c.api || json(doc.slice(BASE.length)).id !== c.id) missing.push(`${c.url}: document ${doc}`);
+      if (!schema || json(schema.slice(BASE.length)).type !== 'object') missing.push(`${c.url}: schema ${schema}`);
+    }
+  }
+  expect(missing).toEqual([]);
 });
 
 for (const colorScheme of ['light', 'dark']) {

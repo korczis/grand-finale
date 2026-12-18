@@ -21,6 +21,7 @@ lead = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy
 og_alt = "Pravidelné potvrzení e-mailem: odpověď na výzvu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy…"
 og_image = "social/cs/connector-email-check-in.png"
 path = "konektory/detekce/potvrzeni-e-mailem/"
+readers = ["family-friends", "digital-legacy", "living-alone", "family-business", "researchers"]
 role = "transport"
 role_label = "přenos"
 role_text = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší."
@@ -29,6 +30,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Pravidelné potvrzení e-mailem: odpověď na výzvu · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

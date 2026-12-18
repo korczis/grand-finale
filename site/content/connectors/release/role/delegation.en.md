@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: delegation · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Hands over the right to act: access to an account, a role in a team, control of a…"
 og_image = "social/en/facet-release-role-delegation.png"
 path = "en/connectors/release/role/delegation/"
+readers = ["everyone"]
 title_tag = "What it does: delegation · Release connectors · Grand Finale"
 value = "delegation"
 value_label = "delegation"
 value_text = "Hands over the right to act: access to an account, a role in a team, control of a domain."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

@@ -25,9 +25,11 @@ og_image = "social/cs/people-independent-witness.png"
 path = "lide/nezavisly-svedek/"
 portrait = "gen/person-independent-witness.svg"
 position = [5, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 trace = []
+view = "reference"
 
 [[extra.cases]]
 end = "effected"

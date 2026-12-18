@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Komunikační kanály · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Cesty, kterými se k tobě dostane výzva a od tebe odpověď: e-mail, SMS…"
 og_image = "social/cs/facet-detection-group-channels.png"
 path = "konektory/detekce/skupina/komunikacni-kanaly/"
+readers = ["everyone"]
 title_tag = "Skupina: Komunikační kanály · Konektory detekce · Grand Finale"
 value = "channels"
 value_label = "Komunikační kanály"
 value_text = "Cesty, kterými se k tobě dostane výzva a od tebe odpověď: e-mail, SMS, telefon, chat. Samy nic nedokazují, jen doručují."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

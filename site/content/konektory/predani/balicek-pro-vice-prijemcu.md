@@ -22,6 +22,7 @@ lead = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodi
 og_alt = "Šifrovaný balíček s jinou částí pro každého příjemce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Každý příjemce dostane jen svou část, zašifrovanou pro něj…"
 og_image = "social/cs/connector-multi-recipient-package.png"
 path = "konektory/predani/balicek-pro-vice-prijemcu/"
+readers = ["whistleblowers"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "vysoká citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Šifrovaný balíček s jinou částí pro každého příjemce"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

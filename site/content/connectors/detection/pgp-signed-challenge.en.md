@@ -21,6 +21,7 @@ lead = "Sign the challenge text with your OpenPGP key and send the signature on 
 og_alt = "Signing the challenge with your PGP key – A Grand Finale card illustrating the made-up people the page is for: Proposed. Sign the challenge text with your OpenPGP key and send the signature on any…"
 og_image = "social/en/connector-pgp-signed-challenge.png"
 path = "en/connectors/detection/pgp-signed-challenge/"
+readers = ["journalists", "whistleblowers", "self-hosters", "human-rights-defenders"]
 role = "authenticator"
 role_label = "authentication"
 role_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Signing the challenge with your PGP key · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -223,7 +225,7 @@ title = "Confirm with a signature"
 [extra.text]
 configure = ["Register your key's fingerprint and prove it by signing a test challenge.", "Pick the channel you will send signatures on, such as email or the plan's page.", "Choose how often a challenge comes and how long you have to answer.", "Note when your key expires and renew it in time."]
 demo = "No simulation covers this connector yet. How the host refuses a foreign signature and a replayed old reply is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
-failure = "When the channel you send the signature on is down and the observer records it, the window ends as unknown and the plan waits. A signature received after the window closes is recorded as late. An invalid signature, a foreign key or another text is refused with its reason."
+failure = "When the channel you send the signature on is down and the observer records it, the window ends as unknown and the plan waits. A signed text that arrives after the window closes is recorded as late. An invalid signature, a foreign key or another text is refused with its reason."
 inputs = ["the challenge text with the plan fingerprint, cycle number and nonce", "a signature over that text by your OpenPGP key"]
 interacts = "The signature can travel by email or any other channel the plan watches; the channel only delivers it. A signed Git commit is the related route for people who work in Git."
 name = "PGP-signed challenge"

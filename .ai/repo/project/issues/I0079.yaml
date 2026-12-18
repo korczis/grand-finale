@@ -11,7 +11,8 @@ scope:
   - "xtask/"
   - "site/"
   - "tests/e2e/"
-depends_on: []  # stacks on 32720's facet routes (I0075, not yet recorded on main)
+# stacks on 32720's facet routes (I0075, not yet recorded on main)
+depends_on: []
 acceptance_criteria:
   - "Every connector page links its JSON and schema, and each URL answers 200 on production"
 validation:

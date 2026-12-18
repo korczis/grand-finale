@@ -19,12 +19,14 @@ og_alt = "Contact outage: unknown, not escalation – A Grand Finale card illust
 og_image = "social/en/use-case-contact-outage.png"
 outcome = "The observation is [unknown](/grand-finale/en/glossary/#unknown) and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause) for human review. [Friends](/grand-finale/en/glossary/#friend) are not asked; nothing is released."
 path = "en/use-cases/contact-outage/"
+readers = ["away-for-a-while", "journalists", "researchers"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/contact-outage/"
 situation = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
 table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released.", ["The system stops and waits for a person"]], ["Exception", "The principal answers by e-mail", "Confirmed", ["The cycle closes calmly"]], ["Exception", "All channels healthy, no answer", "Verified silence, escalation", ["The cycle keeps running"]], ["Exception", "The channels were healthy, but reports about them stop after three days", "Unknown, the plan pauses", ["The system stops and waits for a person"]], ["Exception", "That two channels were down in the window is learned later, but before the handover", "The silence no longer counts, the plan pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "That two channels were down in the window is learned after the handover", "Recorded as late; history is not rewritten", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
 title_tag = "Contact outage: unknown, not escalation · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

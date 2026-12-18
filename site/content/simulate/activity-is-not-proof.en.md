@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "Activity is not confirmation – A Grand Finale card illustrating the made-up people the page is for: Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your…"
 og_image = "social/en/simulation-activity-not-proof.png"
 path = "en/simulate/activity-is-not-proof/"
+readers = ["journalists"]
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
 title_tag = "Simulation: Activity is not confirmation · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

@@ -25,8 +25,10 @@ og_alt = "Výzva vydána: plán se ptá, jestli jsi v pořádku – Karta Grand 
 og_image = "social/cs/activity-challenge-issued.png"
 path = "udalosti/vyzva-vydana/"
 position = [2, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Výzva vydána: plán se ptá, jestli jsi v pořádku · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

@@ -13,7 +13,7 @@ example = "Ondřej zmešká výzvu a jeho přátelé už dostali žádost o svě
 faq = []
 graph_alt = "Co tomu předchází a co následuje: Odvolání přijato: tvůj podpis cyklus zastaví"
 graph_src = "gen/graph/guide-activity-stand-down-received.cs.json"
-graphs = ["gen/graph/run-late-confirmation.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
+graphs = ["gen/graph/run-late-confirmation.cs.json", "gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "stand-down-received"
 kind = "entry"
 kind_path = "udalosti/"
@@ -25,8 +25,10 @@ og_alt = "Odvolání přijato: tvůj podpis cyklus zastaví – Karta Grand Fina
 og_image = "social/cs/activity-stand-down-received.png"
 path = "udalosti/odvolani-prijato/"
 position = [11, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Odvolání přijato: tvůj podpis cyklus zastaví · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"
@@ -146,6 +148,70 @@ path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/run-early-stand-down.cs.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.cs.json"
+start = 5
+title = "Odvolání pošleš předem a pak znovu včas"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "step-22:release.3"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 22
+node = "step-22"
+node_kind = "action"
+node_name = "Přijato"
+offset = "+24d12h"
+said = "Tvoje odvolání: nic se nestane"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.cases.hits]]
+label = "Cyklus uzavřen"
+n = 5
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
+label = "Tvoje odvolání: nic se nestane"
+n = 22
+offset = "+24d12h"
+
+[extra.cases.story]
+path = "simulace/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[extra.cases.use_case]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -248,6 +314,13 @@ path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
+[[extra.related.items]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
 [[extra.related]]
 key = "rules"
 title = "Pravidla"
@@ -269,6 +342,10 @@ id = "cancel.after_effect"
 label = "Odvolání po účinku: jen záznam"
 
 [[extra.trace]]
+id = "cancel.cycle_not_open"
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+
+[[extra.trace]]
 id = "cancel.stand_down"
 label = "Tvoje odvolání: nic se nestane"
 
@@ -284,4 +361,4 @@ Odvolání je podepsané prohlášení, že tento cyklus má skončit. Je vázan
 
 Rozhoduje čas, kdy odvolání přijal plán; samo odvolání žádné datum nenese. Odvolání může přijít během okna, během čekání na přátele, během kola shody koordinátorů i během ochranné lhůty. Cyklus se pak uzavře jako odvolaný, počítadlo zmeškaných cyklů se vynuluje a plán čeká na další pravidelný cyklus.
 
-Odvolání přijaté po simulovaném účinku stopa zapíše, ale účinek nezmění: historie se nepřepisuje. Odvolání s neplatným podpisem nebo pro jiný cyklus nic nezastaví.
+Odvolání přijaté po simulovaném účinku stopa zapíše, ale účinek nezmění: historie se nepřepisuje. Odvolání s neplatným podpisem nic nezastaví. Nezastaví nic ani platné odvolání pro cyklus, který ještě nezačal nebo už skončil: stopa to napíše hned, jak přijde, a ty ho pošleš znovu, až cyklus poběží.

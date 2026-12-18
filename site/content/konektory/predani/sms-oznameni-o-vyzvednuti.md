@@ -22,6 +22,7 @@ lead = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká 
 og_alt = "SMS, která řekne, kde si zprávu bezpečně vyzvednout – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak…"
 og_image = "social/cs/connector-sms-retrieval-notice.png"
 path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+readers = ["family-friends", "conflict-zones", "digital-legacy", "walking-home"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "střední citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

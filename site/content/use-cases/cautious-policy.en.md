@@ -19,12 +19,14 @@ og_alt = "The same silence, a more cautious rule – A Grand Finale card illustr
 og_image = "social/en/use-case-cautious-policy.png"
 outcome = "Cycle 0 only re-checks; cycle 1 needs all three [friends](/grand-finale/en/glossary/#friend); two are not enough and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/cautious-policy/"
+readers = ["self-hosters"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/cautious-policy/"
 situation = "The same verified silence as in the archive handover, but the plan uses policy.cautious."
 table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause", ["The system stops and waits for a person"]], ["Exception", "After the first missed cycle it turns out that two channels were down in its window", "The first cycle no longer counts as silence: the plan asks once more, then pauses and does not ask the friends", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "The same silence, a more cautious rule · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

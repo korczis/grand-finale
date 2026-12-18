@@ -21,6 +21,7 @@ lead = "Úmrtní list může být podmínkou pro účinky, které nelze vzít zp
 og_alt = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Úmrtní list může být podmínkou pro účinky, které nelze vzít…"
 og_image = "social/cs/connector-death-record-evidence.png"
 path = "konektory/detekce/doklad-o-umrti/"
+readers = ["digital-legacy", "family-friends"]
 role = "evidence"
 role_label = "vnější důkaz"
 role_text = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
@@ -931,7 +933,7 @@ failure = "Bez dokladu nebo bez posouzení zůstane podmínka nesplněná a úč
 inputs = ["doklad předložený určeným člověkem", "podepsané rozhodnutí posuzovatele"]
 interacts = "Doplňuje potvrzení přátel, nezávislého svědka a ověření právního dokumentu. U zveřejnění, které nelze vzít zpět, ho plán může vyžadovat spolu s nezávislým hlasem."
 name = "Doklad o úmrtí"
-not_built = "Nic z toho zatím neexistuje: simulace doklady nemodeluje, žádný posuzovací krok není postavený a plán nic neověřuje u žádného úřadu. Toto je návrh."
+not_built = "Nic z toho zatím neexistuje: simulace doklady nemodeluje, žádný posuzovací krok není postavený a plán nic neověřuje u žádného úřadu. Stránka jen popisuje, jak by se doklad o úmrtí posuzoval."
 outputs = ["splněná, nebo nesplněná podmínka pro konkrétní účinek", "záznam v deníku důkazů"]
 payload = []
 permissions = ["Určený člověk, který smí doklad předložit.", "Určený posuzovatel s vlastním podpisovým klíčem.", "Žádný přístup k matrikám ani jiným rejstříkům; plán je sám nekontaktuje."]

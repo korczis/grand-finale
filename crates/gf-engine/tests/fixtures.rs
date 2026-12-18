@@ -44,7 +44,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "early-stand-down",
         "awaiting",
-        "sha256:a2c4aeb6a7d6d75b7b663e14c9380ab9c11a13f0165c024a84e61602370bd077",
+        "sha256:8376250d3b8576273c605cf79e58bdf95894168c3ac06787540b6477520d25df",
     ),
     (
         "evening-walk-missed",

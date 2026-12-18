@@ -17,7 +17,9 @@ lead = "Každá odpověď nese podpis a patří k jednomu plánu, cyklu a výzv�
 og_alt = "Důkazy a podpisy – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak plán pozná pravou odpověď od podvržené, opožděné nebo zopakované a co z toho zapíše."
 og_image = "social/cs/topic-evidence.png"
 path = "temata/dukazy-a-podpisy/"
+readers = ["everyone"]
 title_tag = "Důkazy a podpisy · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "paused"
@@ -282,7 +284,7 @@ path = "simulace/bezne-potvrzeni/"
 title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.items]]
-description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 23, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/planovana-nepritomnost/"
 title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 

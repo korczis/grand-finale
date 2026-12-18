@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Kryptografické potvrzení · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Odpověď podepsaná klíčem, který máš jen ty. Dokládá, že odpovídáš…"
 og_image = "social/cs/facet-detection-group-crypto.png"
 path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
+readers = ["everyone"]
 title_tag = "Skupina: Kryptografické potvrzení · Konektory detekce"
 value = "crypto"
 value_label = "Kryptografické potvrzení"
 value_text = "Odpověď podepsaná klíčem, který máš jen ty. Dokládá, že odpovídáš opravdu ty, a to právě na tuto výzvu."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

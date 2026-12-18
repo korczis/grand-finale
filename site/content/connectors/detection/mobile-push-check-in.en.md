@@ -21,6 +21,7 @@ lead = "The challenge appears as a notification on your phone and you confirm it
 og_alt = "Check in from a phone notification with one tap – A Grand Finale card illustrating the made-up people the page is for: Proposed. The challenge appears as a notification on your phone and you confirm…"
 og_image = "social/en/connector-mobile-push.png"
 path = "en/connectors/detection/mobile-push-check-in/"
+readers = ["family-friends", "digital-legacy", "walking-home", "solo-travellers"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Check in from a phone notification with one tap · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -241,7 +243,7 @@ title = "Answer the challenge"
 [extra.text]
 configure = ["Install the app and pair it with the plan.", "Let the app create a key and register its public half.", "Turn on notifications and try one answer.", "Add a fallback channel in case the phone is lost."]
 demo = "No simulation covers this channel yet. The same rule, a signed answer to a fresh challenge received within the window, is shown by the regular check-in simulation on simulated email and SMS."
-failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A reply after the window closes is recorded as late. A signature by another key is refused."
+failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A tap on an old notification after the window closes is recorded as a late reply. A signature by another key is refused."
 inputs = ["a challenge with the plan fingerprint, cycle number and nonce, delivered as a notification", "a signature over the challenge by the phone's key"]
 interacts = "Pairs well with SMS or email in the same window. The key in the phone is of the same kind as a passkey, so both can share one device."
 name = "Phone notification"

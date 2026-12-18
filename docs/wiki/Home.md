@@ -27,7 +27,7 @@ and verify all of it from source.
 | One plan from the site to your own machine, step by step | `tests/e2e/first-person.spec.mjs` | [[One Plan in Browser and CLI]] |
 | Threats, mitigations, limits, with the rule id and test for each | all of the above | [[Threat Model]] |
 | Tests, fixture scenarios, CI, reproducing a trace digest | `crates/gf-engine/tests`, `fixtures/`, `.github/workflows/ci.yml` | [[Testing and Reproduction]] |
-| Decision records | `docs/adr/`, `.ai/repo/adrs/` | [[ADR Index]] |
+| Decision records | `.ai/repo/adrs/` | [[ADR Index]] |
 | AlgoGlyph, Majordomus, Prismatic | `Cargo.toml`, `.ai/`, `.githooks/` | [[Ecosystem Dependencies]] |
 | Milestones and issues on record | `.ai/repo/project/` | [[Roadmap]] |
 | Features, and every place that shows each one | `registry/features.toml`, `xtask/src/presence.rs` | [[Features]] |

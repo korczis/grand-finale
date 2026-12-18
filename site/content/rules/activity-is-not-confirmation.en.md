@@ -19,9 +19,11 @@ lang = "en"
 og_alt = "Neither activity nor a link fetch is a confirmation – A Grand Finale card illustrating the made-up people the page is for: A commit, a scheduled post, a hashtag, a transaction or a mail scanner never…"
 og_image = "social/en/rule-activity-is-not-confirmation.png"
 path = "en/rules/activity-is-not-confirmation/"
+readers = ["journalists", "researchers"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Neither activity nor a link fetch is a confirmation"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

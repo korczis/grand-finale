@@ -21,9 +21,11 @@ og_alt = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe – Karta
 og_image = "social/cs/audience-researchers.png"
 path = "pro-koho/vyzkumnici-v-terenu/"
 portrait = "img/persona-researchers.webp"
+readers = ["researchers"]
 steps = ["Po 3 hodinách otevře odkaz z e-mailu poštovní skener. Plán ho pozná jako automat a odmítne.", "Stanice nahraje data, vyjde předem napsaný příspěvek a proběhne automatická platba. Plán to zapíše jen jako aktivitu.", "Za 7 dní Arjun sám neodpověděl, a tak se plán zeptá přátel. Během 3 dnů nikdo z nich nic nepodepíše.", "Bez shody přátel nejde pokračovat. Plán se zastaví a nic se nepředá."]
 templates = []
 title_tag = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -171,6 +173,12 @@ title = "Ověření důkazů"
 path = "funkce/pravidelne-vyzvy/"
 text = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
 title = "Pravidelné výzvy"
+
+[extra.opens]
+label = "Rozhodnutí"
+path = "scenare/aktivita-neni-potvrzeni/?view=decisions"
+title = "Aktivita není potvrzení"
+view = "decisions"
 
 [[extra.related_audiences]]
 description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Aktivita není potvrzení · Aktivita ani otevření odkazu nejsou potvrzení · Pravidelné výzvy · Ověření důkazů"

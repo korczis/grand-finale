@@ -12,7 +12,9 @@ lang = "cs"
 og_alt = "Funkce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co Grand Finale umí a v jakém je to stavu: od návrhu přes simulaci po ověřený provoz, u každé funkce zvlášť."
 og_image = "social/cs/page-features.png"
 path = "funkce/"
+readers = ["everyone"]
 title_tag = "Funkce · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -335,7 +337,7 @@ status_label = "navrženo"
 title = "Předání šifrovaného balíku"
 
 [[extra.groups.items.presence]]
-count = 3
+count = 4
 href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 
@@ -676,7 +678,7 @@ status_label = "navrženo"
 title = "Předání šifrovaného balíku"
 
 [[extra.items.presence]]
-count = 3
+count = 4
 href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 

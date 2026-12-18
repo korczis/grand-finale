@@ -22,6 +22,7 @@ lead = "The plan publishes a post you prepared and approved in advance on your b
 og_alt = "A prepared blog or CMS post, published by your plan – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan publishes a post you prepared and approved in advance on…"
 og_image = "social/en/connector-blog-post.png"
 path = "en/connectors/release/blog-post-publication/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A prepared blog or CMS post, published by your plan"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 
@@ -276,7 +278,7 @@ title = "Publish prepared content"
 [extra.text]
 configure = ["Write the post and have someone you trust read it, an editor for an investigation.", "Check that it reveals no sources or people it could endanger.", "Decide whether the draft waits encrypted with the plan or inside the content management system.", "Give this effect a stricter quorum and a longer hold than a private delivery.", "Try the cautious policy in the simulation, which picks the safer route when things are unclear."]
 demo = "The cautious policy simulation shows the plan's rule choosing the safer route when things are unclear, and publishing nothing. The simulator does not model the publishing itself yet."
-failure = "When the content management system refuses or is down, nothing is published and the plan records the outcome with its reason. When the content does not match the fingerprint in the plan, the effect does not start."
+failure = "When the content management system refuses or is down, nothing is published and the plan records the outcome with its reason. When someone edits the post after approval, the fingerprint no longer matches and the post does not go out."
 inputs = ["an authorized plan with a rule for this effect", "the prepared post with its content fingerprint"]
 interacts = "For journalists it usually comes only after the private handover of the material to an editor or a lawyer, never as the first step. A social post can link to it."
 name = "Blog post"

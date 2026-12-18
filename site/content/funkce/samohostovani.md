@@ -33,9 +33,11 @@ limits = "Žádný síťový provoz mezi servery."
 og_alt = "Nezávislé servery, které si provozuješ sám – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního…"
 og_image = "social/cs/feature-self-hosting.png"
 path = "funkce/samohostovani/"
+readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Nezávislé servery, které si provozuješ sám · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."

@@ -22,6 +22,7 @@ lead = "A full copy of chosen repositories, encrypted for the people you named a
 og_alt = "An encrypted source code archive for named successors – A Grand Finale card illustrating the made-up people the page is for: Documented. A full copy of chosen repositories, encrypted for the people…"
 og_image = "social/en/connector-source-archive.png"
 path = "en/connectors/release/source-code-archive/"
+readers = ["self-hosters", "maintainers-founders", "researchers"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "high sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "An encrypted source code archive for named successors"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

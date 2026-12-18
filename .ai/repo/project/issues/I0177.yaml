@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the merged commit, the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:54:00Z
+started_at: 2026-12-18T15:53:55Z
+started_event: sha256:e21b43242f092fcd90b9e0a80153a26eb6bb93bc98ab202416fa08e0eed94366
+verified_at: 2026-12-18T15:53:57Z
+verified_event: sha256:32bab97c3cc0c2dc0306f3a35b0e2c8b33d8df3994baac7826bf9980f4334cb2
+completed_at: 2026-12-18T15:54:00Z
+completed_event: sha256:102fa11497249b539f5c8d1e4a27936fc1490b61c6a35d9e85082cc54a9c2da2
+evidence:
+  - covers: "the merged commit, the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: academy.spec.mjs:165 academy cs: every right answer opens the engine step that decides it (and 1 more); academy.spec.mjs:190 the complete learning path remains navigable and readable. ci run 50322062583: site::lessons::tests::answers_without_a_reason_or_without_one_right_are_refused, site::lessons::tests::a_question_without_its_proof_is_refused"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:53:59Z

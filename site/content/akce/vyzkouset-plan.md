@@ -25,8 +25,10 @@ og_alt = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku – Karta Gra
 og_image = "social/cs/actions-simulate-plan.png"
 path = "akce/vyzkouset-plan/"
 position = [9, 10]
+readers = ["everyone"]
 steps = ["Vyber plán a scénář, nebo si scénář poskládej sám.", "Posouvej čas a sleduj, co plán v každém kroku vidí a rozhoduje.", "U každého kroku si přečti pravidlo, podle kterého plán rozhodl."]
 title_tag = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"

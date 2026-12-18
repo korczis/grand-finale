@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Reversibility: revocable · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Access or rights can be withdrawn later. What someone has already seen or…"
 og_image = "social/en/facet-release-reversibility-revocable.png"
 path = "en/connectors/release/reversibility/revocable/"
+readers = ["everyone"]
 title_tag = "Reversibility: revocable · Release connectors · Grand Finale"
 value = "revocable"
 value_label = "revocable"
 value_text = "Access or rights can be withdrawn later. What someone has already seen or downloaded does not disappear with it."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

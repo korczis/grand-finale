@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Klíče a přístupy · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přístupy, které tě přežijí: hesla, klíče, tokeny a kódy pro obnovu. Tajemství…"
 og_image = "social/cs/facet-release-group-secrets.png"
 path = "konektory/predani/skupina/klice-a-pristupy/"
+readers = ["everyone"]
 title_tag = "Skupina: Klíče a přístupy · Konektory předání · Grand Finale"
 value = "secrets"
 value_label = "Klíče a přístupy"
 value_text = "Přístupy, které tě přežijí: hesla, klíče, tokeny a kódy pro obnovu. Tajemství nikdy neleží v čitelné podobě ani veřejně."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

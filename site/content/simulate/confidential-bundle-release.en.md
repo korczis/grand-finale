@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "A confidential bundle and a stand-down in the hold – A Grand Finale card illustrating the made-up people the page is for: A confidential bundle and a stand-down in the hold: 17 steps, outcome…"
 og_image = "social/en/simulation-confidential-bundle.png"
 path = "en/simulate/confidential-bundle-release/"
+readers = ["whistleblowers"]
 timeline_alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
 title_tag = "Simulation: A confidential bundle and a stand-down in the hold"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."

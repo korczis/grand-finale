@@ -102,7 +102,8 @@ still wins.
 
 **Stand-down.** The principal's signed `cancel` for a cycle, or a valid late reply to that
 cycle's challenge. Received at or before the end of the hold, it wins; after the effect it is
-recorded as late (`cancel.after_effect`) and undoes nothing.
+recorded as late (`cancel.after_effect`) and undoes nothing. Sent for a cycle that is not open, it is
+recorded (`cancel.cycle_not_open`) and stops nothing.
 
 **Effect.** What an `action` node would do: `simulated_release` (a synthetic document to
 recipients) or `simulated_notify` (a message to recipients). Both are written to a local outbox.

@@ -21,6 +21,7 @@ lead = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis který
 og_alt = "Potvrzení výzvy podpisem PGP klíčem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem…"
 og_image = "social/cs/connector-pgp-signed-challenge.png"
 path = "konektory/detekce/vyzva-podepsana-pgp/"
+readers = ["journalists", "whistleblowers", "self-hosters", "human-rights-defenders"]
 role = "authenticator"
 role_label = "ověření identity"
 role_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení výzvy podpisem PGP klíčem · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
@@ -223,7 +225,7 @@ title = "Potvrdit podepsanou odpovědí"
 [extra.text]
 configure = ["Zaregistruj otisk klíče a ověř ho podpisem zkušební výzvy.", "Vyber kanál, kterým budeš podpisy posílat, třeba e-mail nebo stránku plánu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Poznač si, kdy klíč vyprší, a obnov ho včas."]
 demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne cizí podpis i zopakovanou starou odpověď, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
-failure = "Když kanál, kterým podpis posíláš, nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podpis přijatý po zavření okna se zapíše jako pozdní. Neplatný podpis, cizí klíč nebo jiný text se odmítne s důvodem."
+failure = "Když kanál, kterým podpis posíláš, nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podepsaný text, který dojde po zavření okna, se zapíše jako pozdní. Neplatný podpis, cizí klíč nebo jiný text se odmítne s důvodem."
 inputs = ["text výzvy s otiskem plánu, číslem cyklu a nonce", "podpis tohoto textu tvým OpenPGP klíčem"]
 interacts = "Podpis může jet po e-mailu nebo jiném kanálu, který plán sleduje; kanál ho jen doručí. Podepsaný Git commit je příbuzný postup pro ty, kdo pracují v Gitu."
 name = "Výzva podepsaná PGP"

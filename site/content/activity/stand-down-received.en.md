@@ -13,7 +13,7 @@ example = "Ondřej misses a challenge and his friends have already been asked to
 faq = []
 graph_alt = "What comes before and after: Stand-down received: your signature stops the cycle"
 graph_src = "gen/graph/guide-activity-stand-down-received.en.json"
-graphs = ["gen/graph/run-late-confirmation.en.json", "gen/graph/run-cancel-during-hold.en.json"]
+graphs = ["gen/graph/run-late-confirmation.en.json", "gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stand-down-received"
 kind = "entry"
 kind_path = "en/activity/"
@@ -25,8 +25,10 @@ og_alt = "Stand-down received: your signature stops the cycle – A Grand Finale
 og_image = "social/en/activity-stand-down-received.png"
 path = "en/activity/stand-down-received/"
 position = [11, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Stand-down received: your signature stops the cycle"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"
@@ -146,6 +148,70 @@ path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/run-early-stand-down.en.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.en.json"
+start = 5
+title = "You send the stand-down early, then again in time"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "step-22:release.3"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "You stand down: nothing happens"
+n = 22
+node = "step-22"
+node_kind = "action"
+node_name = "Accepted"
+offset = "+24d12h"
+said = "You stand down: nothing happens"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "The cycle closes"
+n = 5
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
+label = "You stand down: nothing happens"
+n = 22
+offset = "+24d12h"
+
+[extra.cases.story]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[extra.cases.use_case]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -248,6 +314,13 @@ path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
+[[extra.related.items]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.related]]
 key = "rules"
 title = "Rules"
@@ -269,6 +342,10 @@ id = "cancel.after_effect"
 label = "Stand-down after the effect: recorded only"
 
 [[extra.trace]]
+id = "cancel.cycle_not_open"
+label = "Stand-down for a cycle that is not running: it stops nothing"
+
+[[extra.trace]]
 id = "cancel.stand_down"
 label = "You stand down: nothing happens"
 
@@ -284,4 +361,4 @@ A stand-down is a signed statement that this cycle is to end. It is bound to the
 
 What counts is when the plan received the stand-down; the stand-down itself carries no date. It can arrive during the window, while the friends are asked, during a coordinators' round, or during the hold. The cycle then closes as stood down, the missed count resets, and the plan waits for the next regular cycle.
 
-A stand-down received after the simulated effect is recorded but changes nothing: history is not rewritten. A stand-down with an invalid signature, or for another cycle, stops nothing.
+A stand-down received after the simulated effect is recorded but changes nothing: history is not rewritten. A stand-down with an invalid signature stops nothing. Neither does a valid one for a cycle that has not begun or is over: the trace says so as soon as it arrives, and you send it again once the cycle runs.

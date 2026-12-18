@@ -19,9 +19,11 @@ lang = "en"
 og_alt = "The policy proposes, the host enforces – A Grand Finale card illustrating the made-up people the page is for: A Rhai policy picks a route and the friends' window and may raise a threshold. No clock…"
 og_image = "social/en/rule-policy-proposes-host-enforces.png"
 path = "en/rules/policy-proposes-host-enforces/"
+readers = ["self-hosters"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "The policy proposes, the host enforces · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
@@ -258,17 +260,17 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "The policy chose the next step"
-n = 9
-offset = "+21d"
-
-[[extra.applied.steps]]
-label = "The policy set how long to wait for friends"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
+label = "The policy set how long to wait for friends"
+n = 11
+offset = "+21d"
+
+[[extra.applied.steps]]
 label = "The policy set how many friends must agree"
-n = 15
+n = 16
 offset = "+24d"
 
 [[extra.audiences]]

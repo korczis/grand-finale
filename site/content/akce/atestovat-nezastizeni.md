@@ -24,8 +24,10 @@ og_alt = "Podepsat, že jsi ho nezastihl: svědectví přítele – Karta Grand 
 og_image = "social/cs/actions-attest-no-contact.png"
 path = "akce/atestovat-nezastizeni/"
 position = [2, 10]
+readers = ["everyone"]
 steps = ["Přečti si žádost: ke kterému plánu a cyklu patří a do kdy platí.", "Opravdu se autora plánu zkus zastihnout cestami, které znáš.", "Pokud se to nepodařilo, podepiš svým klíčem „nezastihl/a“; svůj popis si nech u sebe.", "Když ho zastihneš ještě před podpisem, podepiš „zastihl/a“. Ozve-li se až po tvém „nezastihl/a“, ať sám pošle odvolání nebo odpoví na výzvu; tvůj druhý, opačný podpis by plán vzal jen jako rozpor."]
 title_tag = "Podepsat, že jsi ho nezastihl: svědectví přítele · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "effected"

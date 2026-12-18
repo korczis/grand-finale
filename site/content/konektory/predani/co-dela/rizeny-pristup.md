@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: řízený přístup · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nic neposílá: zpřístupní obsah, který příjemce otevře sám, s omezením a záznamem…"
 og_image = "social/cs/facet-release-role-controlled-access.png"
 path = "konektory/predani/co-dela/rizeny-pristup/"
+readers = ["everyone"]
 title_tag = "Co dělá: řízený přístup · Konektory předání · Grand Finale"
 value = "controlled-access"
 value_label = "řízený přístup"
 value_text = "Nic neposílá: zpřístupní obsah, který příjemce otevře sám, s omezením a záznamem."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

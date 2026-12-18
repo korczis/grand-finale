@@ -22,6 +22,7 @@ lead = "A prewritten email goes to the people you name once the plan meets every
 og_alt = "An automatic email to your people if you stop checking in – A Grand Finale card illustrating the made-up people the page is for: Documented. A prewritten email goes to the people you name once the…"
 og_image = "social/en/connector-email-message.png"
 path = "en/connectors/release/email-message/"
+readers = ["digital-legacy", "family-friends", "journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "medium sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "An automatic email to your people if you stop checking in"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

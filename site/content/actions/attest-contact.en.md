@@ -24,8 +24,10 @@ og_alt = "Attest contact: a friend's signature closes the cycle – A Grand Fina
 og_image = "social/en/actions-attest-contact.png"
 path = "en/actions/attest-contact/"
 position = [3, 10]
+readers = ["everyone"]
 steps = ["Read the request and check that it belongs to this plan and cycle.", "Really reach the plan's author, in person or by phone, so that you know it is them.", """Sign "contact" with your key before the friends' window ends."""]
 title_tag = "Attest contact: a friend's signature closes the cycle"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

@@ -21,9 +21,11 @@ og_alt = "For integrators and self-hosters: one plan, one decision – A Grand F
 og_image = "social/en/audience-self-hosters.png"
 path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
+readers = ["self-hosters"]
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
 templates = []
 title_tag = "For integrators and self-hosters: one plan, one decision"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -653,6 +655,12 @@ title = "Plan editor"
 path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
+
+[extra.opens]
+label = "Decisions"
+path = "en/use-cases/no-node-agreement/?view=decisions"
+title = "Missing node agreement leads to a pause"
+view = "decisions"
 
 [[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"

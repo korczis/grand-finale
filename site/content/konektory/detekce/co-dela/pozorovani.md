@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: pozorování · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav…"
 og_image = "social/cs/facet-detection-role-observer.png"
 path = "konektory/detekce/co-dela/pozorovani/"
+readers = ["everyone"]
 title_tag = "Co dělá: pozorování · Konektory detekce · Grand Finale"
 value = "observer"
 value_label = "pozorování"
 value_text = "Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

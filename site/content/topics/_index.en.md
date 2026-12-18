@@ -12,7 +12,9 @@ lang = "en"
 og_alt = "Topics – A Grand Finale card illustrating the made-up people the page is for: The whole site by topic: confirmation, silence, people, evidence, server agreement and handover, each with pages and…"
 og_image = "social/en/page-topics.png"
 path = "en/topics/"
+readers = ["everyone"]
 title_tag = "Topics · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

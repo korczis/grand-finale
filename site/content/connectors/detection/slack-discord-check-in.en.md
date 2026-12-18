@@ -21,6 +21,7 @@ lead = "A Slack or Discord bot sends you a challenge and you reply with its code
 og_alt = "Check in from Slack or Discord – A Grand Finale card illustrating the made-up people the page is for: Proposed. A Slack or Discord bot sends you a challenge and you reply with its code. A green dot…"
 og_image = "social/en/connector-team-chat-check-in.png"
 path = "en/connectors/detection/slack-discord-check-in/"
+readers = ["self-hosters", "family-friends"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Check in from Slack or Discord · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -251,7 +253,7 @@ title = "Answer the challenge"
 [extra.text]
 configure = ["Ask the admin to allow the plan's bot.", "Pair your account with the plan using the code from setup.", "Choose how often a challenge comes and how long you have to answer.", "Add a channel that stays with you after you leave the workspace, such as email."]
 demo = "No simulation covers this channel yet. That routine activity does not confirm the cycle is shown by the automated activity simulation with commits, scheduled posts and a link scanner."
-failure = "When the platform is down, the bot was removed or your account closed, and the observer records it, the window ends as unknown and the plan waits. A reply after the window closes is recorded as late. A reply from another account is refused."
+failure = "When the platform is down, the bot was removed or your account closed, and the observer records it, the window ends as unknown and the plan waits. What you post in the workspace after the window closes is recorded as late. A reply from another account is refused."
 inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your reply to the bot carrying that code"]
 interacts = "Works as one of several channels. Team notifications and escalations in the same workspace are separate release connectors and have nothing to do with confirmation."
 name = "Slack or Discord check-in"

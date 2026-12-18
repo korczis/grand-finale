@@ -22,6 +22,7 @@ lead = "The plan asks the forge to transfer chosen repositories to the successor
 og_alt = "Transferring a repository to a successor under forge rules – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan asks the forge to transfer chosen repositories to…"
 og_image = "social/en/connector-repository-succession.png"
 path = "en/connectors/release/repository-transfer-to-successor/"
+readers = ["self-hosters", "maintainers-founders"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Transferring a repository to a successor under forge rules"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

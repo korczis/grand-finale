@@ -24,8 +24,10 @@ og_alt = "Odpověď přijata: tvé vědomé potvrzení výzvy – Karta Grand Fi
 og_image = "social/cs/activity-response-received.png"
 path = "udalosti/odpoved-prijata/"
 position = [3, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Odpověď přijata: tvé vědomé potvrzení výzvy · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

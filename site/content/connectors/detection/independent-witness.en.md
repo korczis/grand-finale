@@ -21,6 +21,7 @@ lead = "A witness who is neither a beneficiary nor anyone the plan is about. The
 og_alt = "An independent witness with nothing to gain – A Grand Finale card illustrating the made-up people the page is for: Documented. A witness who is neither a beneficiary nor anyone the plan is about…"
 og_image = "social/en/connector-independent-witness.png"
 path = "en/connectors/detection/independent-witness/"
+readers = ["whistleblowers", "journalists", "digital-legacy"]
 role = "attestation"
 role_label = "a person's attestation"
 role_text = "Someone you trust signs what they know: that they reached you, or that they did not. It is testimony, not a decision."
@@ -29,6 +30,7 @@ sensitivity_label = "high sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "An independent witness with nothing to gain · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."

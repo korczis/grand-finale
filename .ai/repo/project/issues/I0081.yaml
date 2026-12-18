@@ -11,7 +11,8 @@ scope:
   - "xtask/src/"
   - "site/"
   - "tests/e2e/"
-depends_on: []  # after 84767's per-page cards (I0100, not yet recorded on main)
+# after 84767's per-page cards (I0100, not yet recorded on main)
+depends_on: []
 acceptance_criteria:
   - "No two connector pages share an og:image; each image is 1200x630"
 validation:
@@ -19,4 +20,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production in light and dark"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T16:49:48Z
+started_at: 2026-12-18T16:49:40Z
+started_event: sha256:14d83c8970d2484c354f3274b39dd5ffa7a55571d5475a881e768b593c31ade2
+verified_at: 2026-12-18T16:49:43Z
+verified_event: sha256:b54d96418b07946d43976b3d305f8dafbd3bd1bd9d5a9e2767259b54827b4310
+completed_at: 2026-12-18T16:49:48Z
+completed_event: sha256:a19fdc89a582260e5cf810b74f824d8c051080ae7d5c9fa863bbef0db75b68ba
+evidence:
+  - covers: "the served commit and a real-browser check on production in light and dark"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50328936963) on eaf7d868: social.spec.mjs:71 no two pages share a social card; social.spec.mjs:81 every card is a 1200x630 PNG as declared. The two tests read the card of every page of the sitemap, the connector pages included; a card is a picture and has no light or dark form"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50328936963"
+    commit: eaf7d868a67b81c630e2e637d6f26e7e4cfa0817
+    recorded_at: 2026-12-18T16:49:46Z

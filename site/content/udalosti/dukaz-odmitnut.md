@@ -24,8 +24,10 @@ og_alt = "Důkaz odmítnut: záznam, který plán nepočítá – Karta Grand Fi
 og_image = "social/cs/activity-evidence-rejected.png"
 path = "udalosti/dukaz-odmitnut/"
 position = [12, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Důkaz odmítnut: záznam, který plán nepočítá · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

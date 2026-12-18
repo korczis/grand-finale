@@ -17,7 +17,9 @@ lead = "You build the plan and write your own rule for it. A rule only proposes,
 og_alt = "Your rules and their limits – A Grand Finale card illustrating the made-up people the page is for: How you adapt the plan, what your own rule may propose, and what no change can ever get past."
 og_image = "social/en/topic-own-rules.png"
 path = "en/topics/your-own-rules/"
+readers = ["everyone"]
 title_tag = "Your rules and their limits · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"
@@ -346,7 +348,7 @@ path = "en/simulate/project-handover-to-successor/"
 title = "Simulation: Handing a project to a named successor"
 
 [[extra.groups.items]]
-description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “waiting”. The command line's engine, in your browser."
 path = "en/simulate/planned-absence/"
 title = "Simulation: A planned absence: a stand-down ahead is not enough"
 

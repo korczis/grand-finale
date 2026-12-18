@@ -17,7 +17,9 @@ lead = "Když se neozveš, plán se zeptá lidí, které jsi předem určil. Dva
 og_alt = "Lidé, kterým věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Koho se plán ptá, když se neozveš, kolik podpisů potřebuje a proč jeden hlas nestačí."
 og_image = "social/cs/topic-trusted-people.png"
 path = "temata/lide-kterym-veris/"
+readers = ["everyone"]
 title_tag = "Lidé, kterým věříš · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "confirmed"
@@ -366,7 +368,7 @@ path = "simulace/predani-projektu-nastupci/"
 title = "Simulace: Předání projektu jmenovanému nástupci"
 
 [[extra.groups.items]]
-description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 23, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/planovana-nepritomnost/"
 title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 

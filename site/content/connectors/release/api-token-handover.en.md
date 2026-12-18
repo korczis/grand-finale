@@ -22,6 +22,7 @@ lead = "Your successor gets a scoped API token of their own, not yours. Where a 
 og_alt = "API access for your successor: a new token, not yours – A Grand Finale card illustrating the made-up people the page is for: Proposed. Your successor gets a scoped API token of their own, not yours…"
 og_image = "social/en/connector-api-token-handover.png"
 path = "en/connectors/release/api-token-handover/"
+readers = ["self-hosters"]
 reversibility = "revocable"
 reversibility_label = "revocable"
 role = "controlled-access"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "API access for your successor: a new token, not yours"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

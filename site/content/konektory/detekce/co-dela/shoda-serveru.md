@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: shoda serverů · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Několik nezávislých serverů musí dojít ke stejnému závěru. Shoda strojů není…"
 og_image = "social/cs/facet-detection-role-agreement.png"
 path = "konektory/detekce/co-dela/shoda-serveru/"
+readers = ["everyone"]
 title_tag = "Co dělá: shoda serverů · Konektory detekce · Grand Finale"
 value = "agreement"
 value_label = "shoda serverů"
 value_text = "Několik nezávislých serverů musí dojít ke stejnému závěru. Shoda strojů není svědectví lidí."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

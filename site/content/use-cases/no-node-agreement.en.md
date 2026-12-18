@@ -19,12 +19,14 @@ og_alt = "Missing node agreement leads to a pause – A Grand Finale card illust
 og_image = "social/en/use-case-no-node-agreement.png"
 outcome = "Both rounds fail at their deadlines; the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/no-node-agreement/"
+readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/no-node-agreement/"
 situation = "The friends reached a quorum, but nodes B and C answer in no round."
 table = [["Normal course", "The friends reached a quorum, but nodes B and C answer in no round.", "Both rounds fail at their deadlines; the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "One node returns in round 1", "Agreement 2 of 3, it continues", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): Missing node agreement leads to a pause"
 title_tag = "Missing node agreement leads to a pause · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

@@ -19,9 +19,11 @@ lang = "cs"
 og_alt = "Přítel potvrzuje pod vlastní identitou – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům…"
 og_image = "social/cs/rule-friend-attestation.png"
 path = "pravidla/atestace-pritele/"
+readers = ["away-for-a-while", "family-friends"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Přítel potvrzuje pod vlastní identitou · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
@@ -181,12 +183,12 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Přítel potvrzuje: nezastihl/a (Ana)"
-n = 12
+n = 13
 offset = "+22d"
 
 [[extra.applied.steps]]
 label = "Přítel potvrzuje: nezastihl/a (Ben)"
-n = 13
+n = 14
 offset = "+22d6h"
 
 [[extra.audiences]]

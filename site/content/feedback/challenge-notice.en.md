@@ -24,8 +24,10 @@ og_alt = "Challenge notice: the plan asks whether you are well – A Grand Final
 og_image = "social/en/feedback-challenge-notice.png"
 path = "en/feedback/challenge-notice/"
 position = [1, 10]
+readers = ["everyone"]
 steps = ["Read the deadline and the channel the challenge came on.", "Sign the challenge with your key, or type in the channel's code.", "Wait for the confirmation receipt: only that says your answer counts."]
 title_tag = "Challenge notice: the plan asks whether you are well"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

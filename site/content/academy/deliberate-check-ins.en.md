@@ -17,7 +17,9 @@ og_alt = "A check-in is more than online activity – A Grand Finale card illust
 og_image = "social/en/lesson-confirmation-is-evidence.png"
 path = "en/academy/deliberate-check-ins/"
 prompt = "A scheduled social media post appears during the waiting window. Does it close the cycle?"
+readers = ["journalists", "self-hosters"]
 title_tag = "A check-in is more than online activity · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."

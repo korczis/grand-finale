@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Who can see it: restricted · Release connectors – A Grand Finale card illustrating the made-up people the page is for: A restricted circle sees the result: a team, administrators or a service with…"
 og_image = "social/en/facet-release-visibility-restricted.png"
 path = "en/connectors/release/visibility/restricted/"
+readers = ["everyone"]
 title_tag = "Who can see it: restricted · Release connectors · Grand Finale"
 value = "restricted"
 value_label = "restricted"
 value_text = "A restricted circle sees the result: a team, administrators or a service with access. Never the public."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

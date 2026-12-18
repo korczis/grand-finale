@@ -25,9 +25,11 @@ og_image = "social/en/people-independent-witness.png"
 path = "en/people/independent-witness/"
 portrait = "gen/person-independent-witness.svg"
 position = [5, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Independent witness: attests, but receives nothing · Grand Finale"
 trace = []
+view = "reference"
 
 [[extra.cases]]
 end = "effected"

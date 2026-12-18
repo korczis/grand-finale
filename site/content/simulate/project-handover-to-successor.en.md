@@ -17,8 +17,10 @@ lang = "en"
 og_alt = "Handing a project to a named successor – A Grand Finale card illustrating the made-up people the page is for: Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command…"
 og_image = "social/en/simulation-maintainer-handover.png"
 path = "en/simulate/project-handover-to-successor/"
+readers = ["maintainers-founders"]
 timeline_alt = "Timeline (derived from the simulation): Handing a project to a named successor"
 title_tag = "Simulation: Handing a project to a named successor · Grand Finale"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Home"

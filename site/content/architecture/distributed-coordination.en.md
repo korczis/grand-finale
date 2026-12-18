@@ -17,9 +17,11 @@ og_alt = "Distributed coordination: what is simulated and what is a design – A
 og_image = "social/en/architecture-distributed-coordination.png"
 path = "en/architecture/distributed-coordination/"
 question = "What if the nodes disagree?"
+readers = ["self-hosters", "maintainers-founders"]
 status = "simulated"
 status_label = "simulated"
 title_tag = "Distributed coordination: what is simulated and what is a design"
+view = "developer"
 
 [extra.adr]
 id = "0008"

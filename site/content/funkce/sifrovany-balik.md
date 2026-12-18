@@ -31,9 +31,11 @@ og_alt = "Předání šifrovaného balíku – Karta Grand Finale s ilustrací v
 og_image = "social/cs/feature-encrypted-bundle.png"
 path = "funkce/sifrovany-balik/"
 questions = []
+readers = ["digital-legacy", "whistleblowers"]
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Předání šifrovaného balíku · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
@@ -171,14 +173,14 @@ id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/early-stand-down.cs.json"
-start = 21
+start = 6
 title = "Odvolání pošleš předem a pak znovu včas"
 
 [extra.cases.decided]
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -186,8 +188,8 @@ intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Přijato"
 offset = "+24d12h"
@@ -200,8 +202,13 @@ path = "pravidla/ochranna-lhuta-a-odvolani/"
 title = "Ochranná lhůta a odvolání"
 
 [[extra.cases.hits]]
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
 label = "Tvoje odvolání: nic se nestane"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [extra.cases.story]
@@ -251,7 +258,7 @@ path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
 [[extra.presence]]
-count = 3
+count = 4
 href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 

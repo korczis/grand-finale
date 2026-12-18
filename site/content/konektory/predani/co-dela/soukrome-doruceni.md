@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: soukromé doručení · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh. Konektory…"
 og_image = "social/cs/facet-release-role-private-delivery.png"
 path = "konektory/predani/co-dela/soukrome-doruceni/"
+readers = ["everyone"]
 title_tag = "Co dělá: soukromé doručení · Konektory předání · Grand Finale"
 value = "private-delivery"
 value_label = "soukromé doručení"
 value_text = "Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

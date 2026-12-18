@@ -21,6 +21,7 @@ lead = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpov
 og_alt = "Potvrzení podepsaným Git commitem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na…"
 og_image = "social/cs/connector-git-signed-commit.png"
 path = "konektory/detekce/podepsany-git-commit/"
+readers = ["self-hosters", "journalists", "maintainers-founders"]
 role = "authenticator"
 role_label = "ověření identity"
 role_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
@@ -29,6 +30,7 @@ sensitivity_label = "střední citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Potvrzení podepsaným Git commitem · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -236,7 +238,7 @@ title = "Potvrdit podepsanou odpovědí"
 [extra.text]
 configure = ["V plánu vyber repozitář a větev, kam budeš odpovídat.", "Zaregistruj veřejnou část klíče, kterým commity podepisuješ.", "Zvol, jak často přijde výzva a jak dlouho je okno na odpověď.", "Vyzkoušej si v simulaci jednu odpověď včas, jednu pozdě a jednu podvrženou."]
 demo = "Simulace podvržených a zopakovaných odpovědí ukáže, jak hostitel odmítne odpověď s cizím podpisem i starou odpověď na minulou výzvu, a proč cyklus zůstane otevřený."
-failure = "Když je forge nedostupná nebo hostitel plánu repozitář nevidí, ticho se nepočítá jako tvoje mlčení: okno skončí stavem neznámo a plán počká. Odpověď, která dorazí po zavření okna, se zaznamená jako pozdní a cyklus už nepotvrdí."
+failure = "Když je forge nedostupná nebo hostitel plánu repozitář nevidí, ticho se nepočítá jako tvoje mlčení: okno skončí stavem neznámo a plán počká. Commit, který dorazí po zavření okna, se zaznamená jako pozdní a cyklus už nepotvrdí."
 inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "podepsaný commit ve sledované větvi"]
 interacts = "Bývá jedním z několika kanálů téhož okna: stačí platná odpověď kterýmkoli z nich. Zdraví kanálu hlídá pozorovatel kanálů; bez něj je ticho na Gitu jen neznámý stav."
 name = "Podepsaný Git commit"

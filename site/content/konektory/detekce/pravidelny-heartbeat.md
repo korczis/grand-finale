@@ -22,6 +22,7 @@ og_alt = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ – Karta
 og_image = "social/cs/connector-scheduled-heartbeat.png"
 other_family = []
 path = "konektory/detekce/pravidelny-heartbeat/"
+readers = ["self-hosters", "researchers"]
 role = "evidence"
 role_label = "vnější důkaz"
 role_text = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí."
@@ -30,6 +31,7 @@ sensitivity_label = "nízká citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."

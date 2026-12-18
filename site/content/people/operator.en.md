@@ -25,8 +25,10 @@ og_image = "social/en/people-operator.png"
 path = "en/people/operator/"
 portrait = "gen/person-operator.svg"
 position = [6, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Operator: hosts the plan but does not decide · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

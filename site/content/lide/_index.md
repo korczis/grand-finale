@@ -14,7 +14,9 @@ lead = "U každé role najdeš, co vidí, co smí udělat, proč se zapojí a co
 og_alt = "Lidé a role – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Kdo v plánu vystupuje: ty, přátelé, koordinátoři, příjemci, nezávislý svědek, provozovatel i ten, kdo by plán rád…"
 og_image = "social/cs/page-people.png"
 path = "lide/"
+readers = ["everyone"]
 title_tag = "Lidé a role · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Publication · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Websites, posts, documents and archives for anyone. A publication cannot be taken back…"
 og_image = "social/en/facet-release-group-publication.png"
 path = "en/connectors/release/group/publication/"
+readers = ["everyone"]
 title_tag = "Group: Publication · Release connectors · Grand Finale"
 value = "publication"
 value_label = "Publication"
 value_text = "Websites, posts, documents and archives for anyone. A publication cannot be taken back, so it has the strictest conditions."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"
