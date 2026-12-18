@@ -227,11 +227,6 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
@@ -240,6 +235,11 @@ title = "Tvoje pravidla a meze"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [extra.text]
 configure = ["Domluv se s provozovatelem přijímajícího systému, co událost spustí a kdo to schválí.", "Dej mu veřejný klíč plánu a ověř, že podpis a jednorázové číslo opravdu kontroluje.", "Ujisti se, že událost nenese nic víc než otisk plánu, cyklus, efekt a jednorázové číslo.", "Rozhodni, co se má stát, když příjemce neodpoví nebo událost odmítne.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic neodešle."]

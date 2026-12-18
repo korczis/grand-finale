@@ -214,11 +214,6 @@ id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
-[[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
-
 [extra.text]
 configure = ["Zaregistruj otisk klíče a ověř ho podpisem zkušební výzvy.", "Vyber kanál, kterým budeš podpisy posílat, třeba e-mail nebo stránku plánu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Poznač si, kdy klíč vyprší, a obnov ho včas."]
 demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne cizí podpis i zopakovanou starou odpověď, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."

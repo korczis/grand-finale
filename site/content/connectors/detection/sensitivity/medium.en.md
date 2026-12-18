@@ -244,19 +244,24 @@ path = "en/connectors/detection/sensitivity/critical/"
 value = "critical"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
-
-[[extra.tags]]
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."

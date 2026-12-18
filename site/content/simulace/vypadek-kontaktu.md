@@ -110,6 +110,98 @@ state = "awaiting"
 state_label = "Čeká"
 title = "Potvrzení přítelem uzavře cyklus"
 
+[[extra.record]]
+at = "2027-01-04T09:00:00Z"
+date = "4. 1. 2027, 9:00"
+first = 1
+gap = ""
+intervene = "Ty (kódem nebo podpisem)"
+last = 2
+name = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Neznámý stav: pozorování neúplné (+7d)"
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+then = "Neznámý stav: pozorování neúplné"
+waiting = "Neznámý stav: pozorování neúplné (+7d)"
+
+[[extra.record]]
+at = "2027-01-11T09:00:00Z"
+date = "11. 1. 2027, 9:00"
+first = 3
+gap = "7 dní bez události"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+last = 4
+name = "Neznámý stav: pozorování neúplné"
+offset = "+7d"
+refused = false
+waited = "7d"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+engine_rule = "window.unknown_observation"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.record.steps.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "status"
+kind_label = "stav"
+label = "Plán pozastaven"
+n = 4
+node = "review"
+node_kind = "pause"
+offset = "+7d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"

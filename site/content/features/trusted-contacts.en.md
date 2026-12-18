@@ -127,9 +127,14 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "The friends' quorum is met"
@@ -181,7 +186,7 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -244,9 +249,14 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "The friends' quorum is met"
@@ -335,7 +345,7 @@ path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
 [[extra.presence]]
-count = 5
+count = 7
 href = "en/features/trusted-contacts/#moments"
 surface = "moments"
 

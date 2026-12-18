@@ -34,7 +34,7 @@ id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
 src = "gen/cases/friend-confirms-contact.en.json"
-start = 6
+start = 5
 title = "A friend reaches you"
 
 [extra.cases.decided]
@@ -48,7 +48,7 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -58,12 +58,17 @@ then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Registered friends asked"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 offset = "+8d"
 
@@ -203,6 +208,10 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.trace]]
+id = ".grace_hours"
+label = "The policy set how long to wait for friends"
 
 [[extra.trace]]
 id = "attestation.collected"

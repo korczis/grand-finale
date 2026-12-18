@@ -398,19 +398,19 @@ title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "handover"

@@ -102,9 +102,9 @@ path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
 [[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.toc]]
 id = "introduction"
@@ -334,17 +334,17 @@ Následující tabulka je celá stopa situace, ve které autora nikdo nezastihne
 | +0m | Plán kontrol | Začíná nový cyklus | `schedule.due` | Ne, podmínky zatím nejsou splněné |
 | +0m | Výzva k ozvání | Výzva odeslána (simulovaně) | `challenge.issued` | Ne, podmínky zatím nejsou splněné |
 | +7d | Čas na odpověď | Ověřené mlčení: kanály zdravé po celé okno | `window.elapsed_healthy` | Ne, podmínky zatím nejsou splněné |
-| +7d | Rozhodné pravidlo | Pravidlo navrhuje, hostitel ověřil meze | `rhai.policy.escalate.route` | Ne, podmínky zatím nejsou splněné |
-| +7d | Dotaz na přátele | Pravidlo navrhuje, hostitel ověřil meze | `rhai.policy.escalate.grace_hours` | Ne, podmínky zatím nejsou splněné |
+| +7d | Rozhodné pravidlo | Pravidlo vybralo další krok | `rhai.policy.escalate.route` | Ne, podmínky zatím nejsou splněné |
+| +7d | Dotaz na přátele | Pravidlo určilo, jak dlouho čekat na přátele | `rhai.policy.escalate.grace_hours` | Ne, podmínky zatím nejsou splněné |
 | +7d | Dotaz na přátele | Požádáni registrovaní přátelé | `attestation.escalated` | Ne, podmínky zatím nejsou splněné |
-| +8d | Dotaz na přátele | Přítel potvrzuje: nezastihl/a | `attestation.no_contact` | Ne, podmínky zatím nejsou splněné |
-| +8d6h | Dotaz na přátele | Přítel potvrzuje: nezastihl/a | `attestation.no_contact` | Ne, podmínky zatím nejsou splněné |
+| +8d | Dotaz na přátele | Přítel potvrzuje: nezastihl/a (Ana) | `attestation.no_contact` | Ne, podmínky zatím nejsou splněné |
+| +8d6h | Dotaz na přátele | Přítel potvrzuje: nezastihl/a (Ben) | `attestation.no_contact` | Ne, podmínky zatím nejsou splněné |
 | +10d | Dotaz na přátele | Okno přátel skončilo | `attestation.collected` | Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta |
-| +10d | Shoda přátel | Pravidlo navrhuje, hostitel ověřil meze | `rhai.policy.escalate.threshold` | Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta |
+| +10d | Shoda přátel | Pravidlo určilo, kolik přátel se musí shodnout | `rhai.policy.escalate.threshold` | Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta |
 | +10d | Shoda přátel | Shoda přátel splněna | `quorum.met` | Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta |
 | +10d | Předem schválený účinek | Začíná kolo shody serverů | `coordination.round_opened` | Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta |
-| +10d1h | Předem schválený účinek | Server plánu potvrzuje stejný stav | `coordination.ack` | Ještě ne: servery se shodly, běží ochranná lhůta |
-| +10d1h | Předem schválený účinek | Server plánu potvrzuje stejný stav | `coordination.ack` | Ještě ne: servery se shodly, běží ochranná lhůta |
+| +10d1h | Předem schválený účinek | Server plánu potvrzuje stejný stav (server A) | `coordination.ack` | Ještě ne: servery se shodly, běží ochranná lhůta |
+| +10d1h | Předem schválený účinek | Server plánu potvrzuje stejný stav (server B) | `coordination.ack` | Ještě ne: servery se shodly, běží ochranná lhůta |
 | +10d1h | Předem schválený účinek | Servery plánu se shodly, běží ochranná lhůta | `coordination.agreed` | Ještě ne: servery se shodly, běží ochranná lhůta |
 | +11d1h | Předem schválený účinek | Simulovaný účinek (nic se neodešle) | `effect.simulated_release` | Předání proběhlo (jen v simulaci) |
 
@@ -454,8 +454,8 @@ Jádro se ověřuje na 20 scénářích. Každý má předem zapsané, jak mají
 | [Archiv převezme určený příjemce](@/simulace/predani-digitalniho-archivu.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `56c39fb425e0` |
 | [Někdo podvrhne tvou odpověď](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-and-replayed) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +24d | `3e4538d52f46` |
 | [Někdo se vydává za přátele](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-attestations) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `4ba3349cddd9` |
-| [Přítel tě zastihne](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friend-confirms-contact) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a | +8d | `cca47b75173a` |
-| [Přátelé se neshodnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friends-disagree) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a | +8d6h | `0fb24368dc89` |
+| [Přítel tě zastihne](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friend-confirms-contact) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Ana) | +8d | `cca47b75173a` |
+| [Přátelé se neshodnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friends-disagree) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Ben) | +8d6h | `0fb24368dc89` |
 | [Odpovíš pozdě](https://korczis.github.io/grand-finale/jak-to-funguje/?case=late-confirmation) | Zastaveno tebou | Pozdní platná odpověď: odvolání | +8d | `659da8acd88c` |
 | [Projekt převezme jmenovaný nástupce](@/simulace/predani-projektu-nastupci.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +13d1h | `396c72eba151` |
 | [Přijde poškozená a zdvojená zpráva](https://korczis.github.io/grand-finale/jak-to-funguje/?case=malformed-and-duplicates) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `872a91efa657` |

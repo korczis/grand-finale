@@ -102,9 +102,9 @@ path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.toc]]
 id = "introduction"
@@ -334,17 +334,17 @@ The table below is the whole trace of the situation in which nobody reaches the 
 | +0m | The schedule | A new cycle opens | `schedule.due` | No, its conditions are not met yet |
 | +0m | A check-in request | Challenge issued (simulated) | `challenge.issued` | No, its conditions are not met yet |
 | +7d | Time to reply | Verified silence: channels healthy all window | `window.elapsed_healthy` | No, its conditions are not met yet |
-| +7d | A rule decides | The policy proposes, the host checked bounds | `rhai.policy.escalate.route` | No, its conditions are not met yet |
-| +7d | Friends are asked | The policy proposes, the host checked bounds | `rhai.policy.escalate.grace_hours` | No, its conditions are not met yet |
+| +7d | A rule decides | The policy chose the next step | `rhai.policy.escalate.route` | No, its conditions are not met yet |
+| +7d | Friends are asked | The policy set how long to wait for friends | `rhai.policy.escalate.grace_hours` | No, its conditions are not met yet |
 | +7d | Friends are asked | Registered friends asked | `attestation.escalated` | No, its conditions are not met yet |
-| +8d | Friends are asked | A friend attests: no contact | `attestation.no_contact` | No, its conditions are not met yet |
-| +8d6h | Friends are asked | A friend attests: no contact | `attestation.no_contact` | No, its conditions are not met yet |
+| +8d | Friends are asked | A friend attests: no contact (Ana) | `attestation.no_contact` | No, its conditions are not met yet |
+| +8d6h | Friends are asked | A friend attests: no contact (Ben) | `attestation.no_contact` | No, its conditions are not met yet |
 | +10d | Friends are asked | The friends' window ends | `attestation.collected` | Not yet: it waits for the servers to agree, then the hold runs |
-| +10d | Friends agree | The policy proposes, the host checked bounds | `rhai.policy.escalate.threshold` | Not yet: it waits for the servers to agree, then the hold runs |
+| +10d | Friends agree | The policy set how many friends must agree | `rhai.policy.escalate.threshold` | Not yet: it waits for the servers to agree, then the hold runs |
 | +10d | Friends agree | The friends' quorum is met | `quorum.met` | Not yet: it waits for the servers to agree, then the hold runs |
 | +10d | A pre-approved effect | A node-agreement round opens | `coordination.round_opened` | Not yet: it waits for the servers to agree, then the hold runs |
-| +10d1h | A pre-approved effect | A node acknowledges the same state | `coordination.ack` | Not yet: the servers agreed and the hold is running |
-| +10d1h | A pre-approved effect | A node acknowledges the same state | `coordination.ack` | Not yet: the servers agreed and the hold is running |
+| +10d1h | A pre-approved effect | A node acknowledges the same state (server A) | `coordination.ack` | Not yet: the servers agreed and the hold is running |
+| +10d1h | A pre-approved effect | A node acknowledges the same state (server B) | `coordination.ack` | Not yet: the servers agreed and the hold is running |
 | +10d1h | A pre-approved effect | The plan's nodes agree; the hold runs | `coordination.agreed` | Not yet: the servers agreed and the hold is running |
 | +11d1h | A pre-approved effect | Simulated effect (nothing is sent) | `effect.simulated_release` | It went out (in the simulation only) |
 
@@ -454,8 +454,8 @@ The engine is checked against 20 scenarios. Each states in advance how its cycle
 | [The designated recipient gets the archive](@/simulate/digital-archive-handover.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `56c39fb425e0` |
 | [Someone forges your reply](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `3e4538d52f46` |
 | [Someone poses as your friends](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |
-| [A friend reaches you](https://korczis.github.io/grand-finale/en/how-it-works/?case=friend-confirms-contact) | The cycle closes calmly | A friend attests: contact | +8d | `cca47b75173a` |
-| [Friends disagree](https://korczis.github.io/grand-finale/en/how-it-works/?case=friends-disagree) | The cycle closes calmly | A friend attests: contact | +8d6h | `0fb24368dc89` |
+| [A friend reaches you](https://korczis.github.io/grand-finale/en/how-it-works/?case=friend-confirms-contact) | The cycle closes calmly | A friend attests: contact (Ana) | +8d | `cca47b75173a` |
+| [Friends disagree](https://korczis.github.io/grand-finale/en/how-it-works/?case=friends-disagree) | The cycle closes calmly | A friend attests: contact (Ben) | +8d6h | `0fb24368dc89` |
 | [You reply late](https://korczis.github.io/grand-finale/en/how-it-works/?case=late-confirmation) | Stopped by you | Valid late reply: stand-down | +8d | `659da8acd88c` |
 | [The named successor takes over the project](@/simulate/project-handover-to-successor.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +13d1h | `396c72eba151` |
 | [A damaged message and a duplicate arrive](https://korczis.github.io/grand-finale/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `872a91efa657` |

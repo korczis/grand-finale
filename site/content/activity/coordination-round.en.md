@@ -71,7 +71,7 @@ n = 13
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 14
 offset = "+10d1h"
 
@@ -133,19 +133,24 @@ n = 12
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 13
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "A node sees a different state"
+label = "A node sees a different state (server B)"
 n = 14
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "The round fails"
+label = "The round fails (server B)"
 n = 15
 offset = "+11d"
+
+[[extra.cases.hits]]
+label = "A node acknowledges the same state (server B)"
+n = 18
+offset = "+11d1h"
 
 [[extra.cases.hits]]
 label = "The plan's nodes agree; the hold runs"

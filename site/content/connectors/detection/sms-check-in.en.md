@@ -296,11 +296,6 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"

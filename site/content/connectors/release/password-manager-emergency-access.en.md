@@ -273,11 +273,6 @@ id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
 [extra.text]
 configure = ["In your password manager, set an emergency contact and a waiting period, say one week.", "In the plan, register the same contact and a short message on what to do.", "Set the effect's rule so the message goes only after friends' attestations and the hold.", "In the simulation, see a cautious policy pause the plan when things are unclear."]
 demo = "The cautious policy simulation shows the plan choosing the cautious route in an unclear situation and not prompting your contact."

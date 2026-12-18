@@ -367,6 +367,230 @@ outcome = "confirmed"
 node = "confirmed"
 outcome = "closed"
 
+[[extra.record]]
+at = "2027-01-04T09:00:00Z"
+date = "4. 1. 2027, 9:00"
+first = 1
+gap = ""
+intervene = "Ty (kódem nebo podpisem)"
+last = 2
+name = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Vědomé potvrzení přijato (+2d)"
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+then = "Vědomé potvrzení přijato"
+waiting = "Vědomé potvrzení přijato (+2d)"
+
+[[extra.record]]
+at = "2027-01-06T09:00:00Z"
+date = "6. 1. 2027, 9:00"
+first = 3
+gap = "2 dny bez události"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+last = 5
+name = "Cyklus uzavřen"
+offset = "+2d"
+refused = false
+waited = "2d"
+
+[[extra.record.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "deliberate response on ch.git answers this cycle's challenge"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Vědomé potvrzení přijato"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+2d"
+then = "Okno skončilo potvrzením"
+waiting = "Začíná nový cyklus (+14d)"
+
+[extra.record.steps.rule]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.record.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "1 valid confirmation(s), 1 required"
+engine_rule = "window.confirmed"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Okno skončilo potvrzením"
+n = 4
+node = "window"
+node_kind = "window"
+offset = "+2d"
+then = "Cyklus uzavřen"
+waiting = "Začíná nový cyklus (+14d)"
+
+[extra.record.steps.rule]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.record.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "cycle 0 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Cyklus uzavřen"
+n = 5
+node = "confirmed"
+node_kind = "complete"
+offset = "+2d"
+then = "Začíná nový cyklus"
+waiting = "Začíná nový cyklus (+14d)"
+
+[[extra.record]]
+at = "2027-01-18T09:00:00Z"
+date = "18. 1. 2027, 9:00"
+first = 6
+gap = "12 dní bez události"
+intervene = "Ty (kódem nebo podpisem)"
+last = 7
+name = "Výzva odeslána (simulovaně)"
+offset = "+14d"
+refused = false
+waited = "12d"
+
+[[extra.record.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "cycle 1 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 6
+node = "schedule"
+node_kind = "schedule"
+offset = "+14d"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Vědomé potvrzení přijato (+15d)"
+
+[[extra.record.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 7
+node = "challenge"
+node_kind = "challenge"
+offset = "+14d"
+then = "Vědomé potvrzení přijato"
+waiting = "Vědomé potvrzení přijato (+15d)"
+
+[[extra.record]]
+at = "2027-01-19T09:00:00Z"
+date = "19. 1. 2027, 9:00"
+first = 8
+gap = "1 den bez události"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+last = 10
+name = "Cyklus uzavřen"
+offset = "+15d"
+refused = false
+waited = "1d"
+
+[[extra.record.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "deliberate response on ch.sms answers this cycle's challenge"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Vědomé potvrzení přijato"
+n = 8
+node = "window"
+node_kind = "window"
+offset = "+15d"
+then = "Okno skončilo potvrzením"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.record.steps.rule]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.record.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "1 valid confirmation(s), 1 required"
+engine_rule = "window.confirmed"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Okno skončilo potvrzením"
+n = 9
+node = "window"
+node_kind = "window"
+offset = "+15d"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.record.steps.rule]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.record.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "cycle 1 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Cyklus uzavřen"
+n = 10
+node = "confirmed"
+node_kind = "complete"
+offset = "+15d"
+then = "Čeká na další cyklus nebo důkaz"
+waiting = "Čeká na další cyklus nebo důkaz"
+
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
 id = "deliberate-confirmation"

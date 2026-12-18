@@ -274,16 +274,6 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
 [extra.text]
 configure = ["Pick the repositories or team, and for each person the smallest role that is enough.", "Verify the collaborator's account with them directly.", "Tell them in advance that an invitation may come, and how long the forge keeps it open.", "Consider whether the access should expire on its own once you check in again.", "Try the cautious policy in the simulation, which picks the safer route when things are unclear."]
 demo = "The cautious policy simulation shows the plan's rule picking the safer route when the evidence is not clear-cut. The simulator does not model the invitation itself yet."

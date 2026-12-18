@@ -115,6 +115,190 @@ outcome = "elapsed"
 node = "notice-contact"
 outcome = "effected"
 
+[[extra.record]]
+at = "2027-03-05T22:30:00Z"
+date = "5 Mar 2027, 22:30"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.record.steps]]
+at = "2027-03-05T22:30:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+then = "Challenge issued (simulated)"
+waiting = "Verified silence: channels healthy all window (+1h30m)"
+
+[[extra.record.steps]]
+at = "2027-03-05T22:30:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose arrival"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+1h30m)"
+
+[[extra.record]]
+at = "2027-03-06T00:00:00Z"
+date = "6 Mar 2027, 0:00"
+first = 3
+gap = "1 hour 30 minutes with no event"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+last = 4
+name = "Verified silence: channels healthy all window"
+offset = "+1h30m"
+refused = false
+waited = "1h30m"
+
+[[extra.record.steps]]
+at = "2027-03-06T00:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+1h30m"
+then = "A node-agreement round opens"
+waiting = "A node acknowledges the same state (+1h31m)"
+
+[extra.record.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.record.steps]]
+at = "2027-03-06T00:00:00Z"
+cycle = 0
+detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-03-06T01:00:00Z"
+engine_rule = "coordination.round_opened"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "request"
+kind_label = "request"
+label = "A node-agreement round opens"
+n = 4
+node = "notice-contact"
+node_kind = "action"
+offset = "+1h30m"
+then = "A node acknowledges the same state (server A)"
+waiting = "A node acknowledges the same state (+1h31m)"
+
+[[extra.record]]
+at = "2027-03-06T00:01:00Z"
+date = "6 Mar 2027, 0:01"
+first = 5
+gap = "1 minute with no event"
+intervene = ""
+last = 5
+name = "A node acknowledges the same state (server A)"
+offset = "+1h31m"
+refused = false
+waited = "1m"
+
+[[extra.record.steps]]
+at = "2027-03-06T00:01:00Z"
+cycle = 0
+detail = "coord.a acknowledges (1/2)"
+engine_rule = "coordination.ack"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 5
+node = "notice-contact"
+node_kind = "action"
+offset = "+1h31m"
+then = "A node acknowledges the same state (server B)"
+waiting = "A node acknowledges the same state (+1h32m)"
+
+[[extra.record]]
+at = "2027-03-06T00:02:00Z"
+date = "6 Mar 2027, 0:02"
+first = 6
+gap = "1 minute with no event"
+intervene = "Nobody: the effect ran and history is not rewritten"
+last = 8
+name = "Simulated effect (nothing is sent)"
+offset = "+1h32m"
+refused = false
+waited = "1m"
+
+[[extra.record.steps]]
+at = "2027-03-06T00:02:00Z"
+cycle = 0
+detail = "coord.b acknowledges (2/2)"
+engine_rule = "coordination.ack"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 6
+node = "notice-contact"
+node_kind = "action"
+offset = "+1h32m"
+then = "The plan's nodes agree; the hold runs"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.record.steps]]
+at = "2027-03-06T00:02:00Z"
+cycle = 0
+detail = "coordinators agree; hold until 2027-03-06T00:02:00Z"
+engine_rule = "coordination.agreed"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "outcome"
+kind_label = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 7
+node = "notice-contact"
+node_kind = "action"
+offset = "+1h32m"
+then = "Simulated effect (nothing is sent)"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.record.steps.rule]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.record.steps]]
+at = "2027-03-06T00:02:00Z"
+cycle = 0
+detail = "fx-3789076d2ba42d13: simulated effect (inert)"
+engine_rule = "effect.simulated_safety_notice"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+node = "notice-contact"
+node_kind = "action"
+offset = "+1h32m"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"
@@ -168,12 +352,12 @@ offset = "+1h30m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 offset = "+1h31m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server B)"
 offset = "+1h32m"
 times = 1
 
@@ -321,7 +505,7 @@ n = 4
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h30m"
-then = "A node acknowledges the same state"
+then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+1h31m)"
 
 [[extra.steps]]
@@ -332,12 +516,12 @@ engine_rule = "coordination.ack"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 5
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h31m"
-then = "A node acknowledges the same state"
+then = "A node acknowledges the same state (server B)"
 waiting = "A node acknowledges the same state (+1h32m)"
 
 [[extra.steps]]
@@ -348,7 +532,7 @@ engine_rule = "coordination.ack"
 intervene = "Nobody: the effect ran and history is not rewritten"
 kind = "accepted"
 kind_label = "accepted"
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server B)"
 n = 6
 node = "notice-contact"
 node_kind = "action"

@@ -39,12 +39,12 @@ sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -68,12 +68,12 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -85,12 +85,12 @@ sim = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -102,12 +102,12 @@ sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -119,7 +119,7 @@ sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+7d2h"
 
@@ -131,12 +131,12 @@ sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 12
 offset = "+22d"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
 n = 13
 offset = "+22d6h"
 
@@ -148,12 +148,12 @@ sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Eva)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Filip)"
 n = 8
 offset = "+8d6h"
 
@@ -165,12 +165,12 @@ sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 12
 offset = "+22d"
 
 [[extra.applied.steps]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
 n = 13
 offset = "+22d6h"
 
@@ -216,9 +216,14 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -265,7 +270,7 @@ gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -328,9 +333,14 @@ path = "pravidla/ochranna-lhuta-a-odvolani/"
 title = "Ochranná lhůta a odvolání"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
 
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"

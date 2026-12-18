@@ -264,6 +264,11 @@ kind = "typ účinku"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
@@ -272,16 +277,6 @@ title = "Lidé, kterým věříš"
 id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
 
 [extra.text]
 configure = ["Napiš krátkou zprávu: co se ví, co se neví, kdo je kontaktní osoba a co dělat.", "Urči, kdo z týmu ji dostane, a ověř jejich kontakty.", "Nastav pravidlo tak, aby zpráva odešla dřív než jakékoli předání.", "Vyzkoušej si v simulaci, že bez shody koordinátorů neodejde nic."]

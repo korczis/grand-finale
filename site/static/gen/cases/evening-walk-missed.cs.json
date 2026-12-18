@@ -47,7 +47,7 @@
       "at": "2027-03-06T00:01:00Z",
       "first": 5,
       "last": 5,
-      "name": "Server plánu potvrzuje stejný stav",
+      "name": "Server plánu potvrzuje stejný stav (server A)",
       "offset": "+1h31m",
       "refused": false,
       "waited": "1m"
@@ -188,7 +188,7 @@
       "node_kind": "action",
       "node_name": "Předem schválený účinek",
       "offset": "+1h30m",
-      "then": "Server plánu potvrzuje stejný stav",
+      "then": "Server plánu potvrzuje stejný stav (server A)",
       "waiting": "Server plánu potvrzuje stejný stav (+1h31m)"
     },
     {
@@ -202,13 +202,13 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server A)",
       "n": 5,
       "node": "notice-contact",
       "node_kind": "action",
       "node_name": "Předem schválený účinek",
       "offset": "+1h31m",
-      "then": "Server plánu potvrzuje stejný stav",
+      "then": "Server plánu potvrzuje stejný stav (server B)",
       "waiting": "Server plánu potvrzuje stejný stav (+1h32m)"
     },
     {
@@ -222,7 +222,7 @@
       "intervene": "Nikdo: účinek proběhl a historie se nepřepisuje",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server B)",
       "n": 6,
       "node": "notice-contact",
       "node_kind": "action",

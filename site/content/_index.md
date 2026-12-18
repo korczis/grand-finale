@@ -364,7 +364,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
-then = "Pravidlo navrhuje, hostitel ověřil meze"
+then = "Pravidlo vybralo další krok"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.timeline.rule]
@@ -384,7 +384,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
-then = "Přítel potvrzuje: nezastihl/a"
+then = "Přítel potvrzuje: nezastihl/a (Ana)"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.timeline]]

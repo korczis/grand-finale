@@ -67,14 +67,24 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Registered friends asked"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "The friends' window ends"
@@ -155,6 +165,11 @@ n = 14
 offset = "+21d"
 
 [[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 16
+offset = "+21d"
+
+[[extra.cases.hits]]
 label = "Registered friends asked"
 n = 17
 offset = "+21d"
@@ -199,7 +214,7 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -214,12 +229,17 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Registered friends asked"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 offset = "+8d"
 

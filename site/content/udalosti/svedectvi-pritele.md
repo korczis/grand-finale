@@ -34,7 +34,7 @@ id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
 src = "gen/cases/friend-confirms-contact.cs.json"
-start = 6
+start = 5
 title = "Přítel tě zastihne"
 
 [extra.cases.decided]
@@ -48,7 +48,7 @@ gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -58,12 +58,17 @@ then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Požádáni registrovaní přátelé"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 offset = "+8d"
 
@@ -203,6 +208,10 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.trace]]
+id = ".grace_hours"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 
 [[extra.trace]]
 id = "attestation.collected"

@@ -270,19 +270,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [extra.text]
 configure = ["Check whether the service has a legacy or recovery contact; if it does, set it up there.", "For other accounts, generate fresh codes and encrypt them on your own device for the recipient.", "Store only the encrypted bundle in the plan, and note when to renew the codes.", "In the simulation, see a friend's attestation close the cycle with nothing handed over."]

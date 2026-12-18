@@ -909,19 +909,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
 
 [extra.text]
 configure = ["Rozhodni, u kterých účinků plán dokument vyžaduje a u kterých ne.", "Urči, kdo smí dokument předložit a kdo ho posoudí.", "Napiš, jaký druh dokumentu očekáváš, aby posuzovatel věděl, co hledá."]

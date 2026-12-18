@@ -441,19 +441,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
 
 [extra.text]
 configure = ["Sepiš, co provozuješ, kde to běží a na čem to závisí.", "Domluv se s nástupcem a připrav mu u služeb role s co nejmenšími právy.", "Přístupy k serverům a API řeš zvlášť, jeho vlastními klíči.", "Přehled pravidelně obnovuj; každá změna je nová schválená revize plánu."]

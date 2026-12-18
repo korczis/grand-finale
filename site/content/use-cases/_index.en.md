@@ -117,14 +117,14 @@ state_label = "The simulated effect ran; the plan has ended"
 title = "An evening walk home: one notice and nothing more"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [[extra.tags]]
 id = "silence"

@@ -645,6 +645,398 @@ outcome = "unmet"
 node = "review"
 outcome = "paused"
 
+[[extra.record]]
+at = "2027-01-04T09:00:00Z"
+date = "4 Jan 2027, 9:00"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+then = "Challenge issued (simulated)"
+waiting = "Verified silence: channels healthy all window (+7d)"
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+7d)"
+
+[[extra.record]]
+at = "2027-01-11T09:00:00Z"
+date = "11 Jan 2027, 9:00"
+first = 3
+gap = "7 days with no event"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+last = 5
+name = "The cycle closes"
+offset = "+7d"
+refused = false
+waited = "7d"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d"
+then = "The policy chose the next step"
+waiting = "A new cycle opens (+14d)"
+
+[extra.record.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "policy chose route 'recheck' (missed cycles 0, activity 0)"
+engine_rule = "rhai.policy.cautious.route"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "policy"
+kind_label = "policy"
+label = "The policy chose the next step"
+n = 4
+node = "policy"
+node_kind = "branch"
+offset = "+7d"
+then = "The cycle closes"
+waiting = "A new cycle opens (+14d)"
+
+[extra.record.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "cycle 0 closed as missed"
+engine_rule = "cycle.missed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The cycle closes"
+n = 5
+node = "missed"
+node_kind = "complete"
+offset = "+7d"
+then = "A new cycle opens"
+waiting = "A new cycle opens (+14d)"
+
+[[extra.record]]
+at = "2027-01-18T09:00:00Z"
+date = "18 Jan 2027, 9:00"
+first = 6
+gap = "7 days with no event"
+intervene = "You (with the code or a signature)"
+last = 7
+name = "Challenge issued (simulated)"
+offset = "+14d"
+refused = false
+waited = "7d"
+
+[[extra.record.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "cycle 1 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 6
+node = "schedule"
+node_kind = "schedule"
+offset = "+14d"
+then = "Challenge issued (simulated)"
+waiting = "Verified silence: channels healthy all window (+21d)"
+
+[[extra.record.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 7
+node = "challenge"
+node_kind = "challenge"
+offset = "+14d"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+21d)"
+
+[[extra.record]]
+at = "2027-01-25T09:00:00Z"
+date = "25 Jan 2027, 9:00"
+first = 8
+gap = "7 days with no event"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+last = 11
+name = "Verified silence: channels healthy all window"
+offset = "+21d"
+refused = false
+waited = "7d"
+
+[[extra.record.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 8
+node = "window"
+node_kind = "window"
+offset = "+21d"
+then = "The policy chose the next step"
+waiting = "A friend attests: no contact (+22d)"
+
+[extra.record.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.record.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "policy chose route 'escalate' (missed cycles 1, activity 0)"
+engine_rule = "rhai.policy.cautious.route"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy chose the next step"
+n = 9
+node = "policy"
+node_kind = "branch"
+offset = "+21d"
+then = "The policy set how long to wait for friends"
+waiting = "A friend attests: no contact (+22d)"
+
+[extra.record.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.record.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "grace period 5d (bounds 1d..7d)"
+engine_rule = "rhai.policy.cautious.grace_hours"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how long to wait for friends"
+n = 10
+node = "friends"
+node_kind = "attestation"
+offset = "+21d"
+then = "Registered friends asked"
+waiting = "A friend attests: no contact (+22d)"
+
+[extra.record.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.record.steps]]
+at = "2027-01-25T09:00:00Z"
+cycle = 1
+detail = "registered friends asked to attest until 2027-01-30T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "request"
+kind_label = "request"
+label = "Registered friends asked"
+n = 11
+node = "friends"
+node_kind = "attestation"
+offset = "+21d"
+then = "A friend attests: no contact (Ana)"
+waiting = "A friend attests: no contact (+22d)"
+
+[[extra.record]]
+at = "2027-01-26T09:00:00Z"
+date = "26 Jan 2027, 9:00"
+first = 12
+gap = "1 day with no event"
+intervene = ""
+last = 12
+name = "A friend attests: no contact (Ana)"
+offset = "+22d"
+refused = false
+waited = "1d"
+
+[[extra.record.steps]]
+at = "2027-01-26T09:00:00Z"
+cycle = 1
+detail = "friend.ana attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 12
+node = "friends"
+node_kind = "attestation"
+offset = "+22d"
+then = "A friend attests: no contact (Ben)"
+waiting = "A friend attests: no contact (+22d6h)"
+
+[extra.record.steps.rule]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.record]]
+at = "2027-01-26T15:00:00Z"
+date = "26 Jan 2027, 15:00"
+first = 13
+gap = "6 hours with no event"
+intervene = ""
+last = 13
+name = "A friend attests: no contact (Ben)"
+offset = "+22d6h"
+refused = false
+waited = "6h"
+
+[[extra.record.steps]]
+at = "2027-01-26T15:00:00Z"
+cycle = 1
+detail = "friend.ben attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 13
+node = "friends"
+node_kind = "attestation"
+offset = "+22d6h"
+then = "The friends' window ends"
+waiting = "The friends' window ends (+26d)"
+
+[extra.record.steps.rule]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.record]]
+at = "2027-01-30T09:00:00Z"
+date = "30 Jan 2027, 9:00"
+first = 14
+gap = "3 days 18 hours with no event"
+intervene = "Only you, with a new authorized plan revision"
+last = 17
+name = "The friends' quorum is not met"
+offset = "+26d"
+refused = false
+waited = "3d18h"
+
+[[extra.record.steps]]
+at = "2027-01-30T09:00:00Z"
+cycle = 1
+detail = "2 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' window ends"
+n = 14
+node = "friends"
+node_kind = "attestation"
+offset = "+26d"
+then = "The policy set how many friends must agree"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[[extra.record.steps]]
+at = "2027-01-30T09:00:00Z"
+cycle = 1
+detail = "threshold 3 of 3"
+engine_rule = "rhai.policy.cautious.threshold"
+intervene = "Only you, with a new authorized plan revision"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how many friends must agree"
+n = 15
+node = "quorum"
+node_kind = "quorum"
+offset = "+26d"
+then = "The friends' quorum is not met"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.record.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.record.steps]]
+at = "2027-01-30T09:00:00Z"
+cycle = 1
+detail = "2 of 3 required; a missing quorum never authorizes"
+engine_rule = "quorum.unmet"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 16
+node = "quorum"
+node_kind = "quorum"
+offset = "+26d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.record.steps.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.record.steps]]
+at = "2027-01-30T09:00:00Z"
+cycle = 1
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Only you, with a new authorized plan revision"
+kind = "status"
+kind_label = "status"
+label = "The plan pauses"
+n = 17
+node = "review"
+node_kind = "pause"
+offset = "+26d"
+then = "Paused: waiting for a person and a new authorized revision"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 id = "policy-proposes-host-enforces"
@@ -710,12 +1102,12 @@ offset = "+21d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 offset = "+22d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 offset = "+22d6h"
 times = 1
 
@@ -849,7 +1241,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
-then = "The policy proposes, the host checked bounds"
+then = "The policy chose the next step"
 waiting = "A new cycle opens (+14d)"
 
 [extra.steps.rule]
@@ -864,7 +1256,7 @@ engine_rule = "rhai.policy.cautious.route"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 node = "policy"
 node_kind = "branch"
@@ -937,7 +1329,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+21d"
-then = "The policy proposes, the host checked bounds"
+then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+22d)"
 
 [extra.steps.rule]
@@ -952,12 +1344,12 @@ engine_rule = "rhai.policy.cautious.route"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 9
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
-then = "The policy proposes, the host checked bounds"
+then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+22d)"
 
 [extra.steps.rule]
@@ -972,7 +1364,7 @@ engine_rule = "rhai.policy.cautious.grace_hours"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 10
 node = "friends"
 node_kind = "attestation"
@@ -997,7 +1389,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
-then = "A friend attests: no contact"
+then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+22d)"
 
 [[extra.steps]]
@@ -1008,12 +1400,12 @@ engine_rule = "attestation.no_contact"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 12
 node = "friends"
 node_kind = "attestation"
 offset = "+22d"
-then = "A friend attests: no contact"
+then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+22d6h)"
 
 [extra.steps.rule]
@@ -1028,7 +1420,7 @@ engine_rule = "attestation.no_contact"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 13
 node = "friends"
 node_kind = "attestation"
@@ -1053,7 +1445,7 @@ n = 14
 node = "friends"
 node_kind = "attestation"
 offset = "+26d"
-then = "The policy proposes, the host checked bounds"
+then = "The policy set how many friends must agree"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [[extra.steps]]
@@ -1064,7 +1456,7 @@ engine_rule = "rhai.policy.cautious.threshold"
 intervene = "Only you, with a new authorized plan revision"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 15
 node = "quorum"
 node_kind = "quorum"

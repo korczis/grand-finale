@@ -391,6 +391,98 @@ outcome = "unknown"
 node = "review"
 outcome = "paused"
 
+[[extra.record]]
+at = "2027-01-04T09:00:00Z"
+date = "4 Jan 2027, 9:00"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+then = "Challenge issued (simulated)"
+waiting = "Unknown: the observation is incomplete (+7d)"
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+then = "Unknown: the observation is incomplete"
+waiting = "Unknown: the observation is incomplete (+7d)"
+
+[[extra.record]]
+at = "2027-01-11T09:00:00Z"
+date = "11 Jan 2027, 9:00"
+first = 3
+gap = "7 days with no event"
+intervene = "Only you, with a new authorized plan revision"
+last = 4
+name = "Unknown: the observation is incomplete"
+offset = "+7d"
+refused = false
+waited = "7d"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+engine_rule = "window.unknown_observation"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "Unknown: the observation is incomplete"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.record.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Only you, with a new authorized plan revision"
+kind = "status"
+kind_label = "status"
+label = "The plan pauses"
+n = 4
+node = "review"
+node_kind = "pause"
+offset = "+7d"
+then = "Paused: waiting for a person and a new authorized revision"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

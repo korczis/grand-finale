@@ -258,24 +258,14 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [extra.text]
 configure = ["Prepare the page and have someone read it.", "Keep it in a private repository or a branch that is not published yet.", "Check that the forge's plan allows Pages for this repository.", "If the page runs on your own domain, agree who keeps paying for the domain.", "Give this effect a stricter quorum and a longer hold, and try a stand-down in the simulation."]

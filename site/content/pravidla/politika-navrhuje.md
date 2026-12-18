@@ -39,17 +39,17 @@ sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 10
 offset = "+10d"
 
@@ -61,12 +61,12 @@ sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 5
 offset = "+7d"
 
@@ -78,17 +78,17 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 10
 offset = "+10d"
 
@@ -100,17 +100,17 @@ sim = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 10
 offset = "+10d"
 
@@ -122,17 +122,17 @@ sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 10
 offset = "+10d"
 
@@ -144,12 +144,12 @@ sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 5
 offset = "+7d"
 
@@ -161,17 +161,17 @@ sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 15
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 16
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 19
 offset = "+24d"
 
@@ -183,17 +183,17 @@ sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 8
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 9
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 12
 offset = "+10d"
 
@@ -205,22 +205,22 @@ sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 9
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 15
 offset = "+26d"
 
@@ -232,17 +232,17 @@ sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 10
 offset = "+10d"
 
@@ -254,17 +254,17 @@ sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 9
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 15
 offset = "+24d"
 
@@ -310,9 +310,19 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -359,7 +369,7 @@ gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -369,8 +379,13 @@ then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
 offset = "+7d"
 
 [extra.cases.story]
@@ -422,9 +437,19 @@ path = "pravidla/ochranna-lhuta-a-odvolani/"
 title = "Ochranná lhůta a odvolání"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
 
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"

@@ -20,6 +20,19 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
+/* The browser's own parts (scrollbars, range tracks, select lists) follow the theme, and a
+   scrollbar is as quiet as the text around it. */
+:root { color-scheme: light; scrollbar-width: thin; scrollbar-color: var(--color-default-medium) transparent; }
+:root.dark { color-scheme: dark; }
+
+/* The player's slider: the part already played is filled (`--fill`), the rest is quiet. */
+.gf-range { appearance: none; background: transparent; }
+.gf-range::-webkit-slider-runnable-track { height: .375rem; border-radius: 99px; background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-neutral-quaternary) var(--fill, 0%)); }
+.gf-range::-moz-range-track { height: .375rem; border-radius: 99px; background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-neutral-quaternary) var(--fill, 0%)); }
+.gf-range::-webkit-slider-thumb { appearance: none; width: 1.25rem; height: 1.25rem; margin-top: -.4375rem; border-radius: 50%; border: 2px solid var(--color-neutral-primary); background: var(--color-brand); }
+.gf-range::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 2px solid var(--color-neutral-primary); background: var(--color-brand); }
+.gf-range:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: var(--radius-base); }
+
 @layer base {
   html {
     scroll-padding-top: 5rem;
@@ -244,3 +257,6 @@ main code {
   [data-sheet] [data-sheet-moments] li { margin: 0; line-height: 1.25; }
   [data-sheet] [data-sheet-source] { margin-top: 4mm; }
 }
+
+/* The run's timeline beside a graph: with JavaScript only the current moment is open. */
+.gf-js [data-timeline='play'] [data-moment-body]:not([data-open]) { display: none; }

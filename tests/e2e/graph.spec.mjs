@@ -40,6 +40,12 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
         expect(b.x1, 'inside the canvas').toBeGreaterThanOrEqual(-1);
         expect(b.x2).toBeLessThanOrEqual(m.canvas.w + 1);
       }
+      // The words under a node stand beside each other, never on each other.
+      const clash = await page.evaluate(() => {
+        const words = document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.port').map((n) => [n.data('text'), n.renderedBoundingBox({ includeNodes: false })]);
+        return words.flatMap(([a, p], i) => words.slice(i + 1).filter(([, q]) => p.x1 < q.x2 - 2 && q.x1 < p.x2 - 2 && p.y1 < q.y2 - 2 && q.y1 < p.y2 - 2).map(([b]) => `${a} / ${b}`));
+      });
+      expect(clash, 'outcome words overlap').toEqual([]);
       for (let i = 0; i < m.boxes.length; i++) {
         for (let j = i + 1; j < m.boxes.length; j++) {
           const [a, b] = [m.boxes[i], m.boxes[j]];
@@ -74,9 +80,11 @@ test('the page keeps its wheel; Ctrl + wheel, buttons, keys and a drag zoom and 
   expect((await view(page)).zoom).toBeLessThan(fitted.zoom);
   const p0 = (await view(page)).pan;
   const now = await canvas.boundingBox();
-  await page.mouse.move(now.x + 40, now.y + 40);
+  // From the empty right edge: the tools stand in the left corner.
+  const from = now.x + now.width - 140;
+  await page.mouse.move(from, now.y + 40);
   await page.mouse.down();
-  await page.mouse.move(now.x + 140, now.y + 90, { steps: 4 });
+  await page.mouse.move(from + 100, now.y + 90, { steps: 4 });
   await page.mouse.up();
   const p1 = (await view(page)).pan;
   expect(Math.round(p1.x - p0.x), 'a mouse drag pans').toBe(100);
@@ -134,7 +142,7 @@ test('the text version and the inspector select nodes and follow outcomes', asyn
   await expect(inspector.locator('h3')).toHaveText('7 days to answer');
   await expect(inspector.locator('[data-plan-label]')).toHaveText('7-day answer window');
   await expect(inspector).toContainText('evaluated by the engine');
-  await inspector.locator('button', { hasText: 'elapsed' }).click();
+  await inspector.locator('button', { hasText: 'silence' }).click();
   await expect(inspector.locator('h3')).toHaveText('a policy picks the route');
   await expect(inspector.locator('a[href$="how-it-works/#kind-branch"]')).toHaveCount(1);
   // A block body: an evaluate that returns the collection `emit` gives back serialises the

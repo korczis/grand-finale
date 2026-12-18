@@ -229,9 +229,9 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [extra.text]
 configure = ["Pick a window length you can meet even in a bad week.", "Decide which channels the challenge uses and who watches their health.", "Try a timely answer, a late answer and a channel outage in the simulation."]

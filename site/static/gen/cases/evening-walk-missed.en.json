@@ -47,7 +47,7 @@
       "at": "2027-03-06T00:01:00Z",
       "first": 5,
       "last": 5,
-      "name": "A node acknowledges the same state",
+      "name": "A node acknowledges the same state (server A)",
       "offset": "+1h31m",
       "refused": false,
       "waited": "1m"
@@ -188,7 +188,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+1h30m",
-      "then": "A node acknowledges the same state",
+      "then": "A node acknowledges the same state (server A)",
       "waiting": "A node acknowledges the same state (+1h31m)"
     },
     {
@@ -202,13 +202,13 @@
       "intervene": "You (late reply or stand-down) and the servers (acknowledge or hold)",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A node acknowledges the same state",
+      "label": "A node acknowledges the same state (server A)",
       "n": 5,
       "node": "notice-contact",
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+1h31m",
-      "then": "A node acknowledges the same state",
+      "then": "A node acknowledges the same state (server B)",
       "waiting": "A node acknowledges the same state (+1h32m)"
     },
     {
@@ -222,7 +222,7 @@
       "intervene": "Nobody: the effect ran and history is not rewritten",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A node acknowledges the same state",
+      "label": "A node acknowledges the same state (server B)",
       "n": 6,
       "node": "notice-contact",
       "node_kind": "action",

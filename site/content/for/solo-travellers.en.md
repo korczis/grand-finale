@@ -279,12 +279,12 @@ offset = "+21d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 offset = "+22d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 offset = "+22d6h"
 times = 1
 
@@ -304,9 +304,14 @@ offset = "+24d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 offset = "+24d1h"
-times = 2
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state (server B)"
+offset = "+24d1h"
+times = 1
 
 [[extra.sheet.moments]]
 label = "The plan's nodes agree; the hold runs"

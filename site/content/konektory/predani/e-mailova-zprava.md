@@ -326,19 +326,9 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [extra.text]
 configure = ["Napiš zprávu pro každého příjemce zvlášť a ulož ji do plánu.", "Ověř adresy: pošli příjemcům předem zkušební zprávu a řekni jim, od koho a proč by jednou mohla přijít další.", "Rozhodni, jestli zpráva nese celý text, nebo jen oznámí, že něco čeká, a odkáže na bezpečné převzetí jinde.", "Projdi si v simulaci celou cestu včetně odvolání během ochranné lhůty."]

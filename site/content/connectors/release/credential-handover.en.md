@@ -277,19 +277,9 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
 
 [extra.text]
 configure = ["First check whether the service offers emergency access or delegation; if it does, use it.", "For the remaining accounts, write down the login and a short note on your own device.", "Encrypt it for the named recipient and store only the resulting bundle in the plan.", "Agree with the recipient to change the password on receipt, and rehearse a stand-down during the hold in the simulation."]

@@ -398,12 +398,12 @@ offset = "+7d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 offset = "+8d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
 offset = "+8d6h"
 times = 1
 
@@ -423,17 +423,17 @@ offset = "+10d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 offset = "+10d1h"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Server plánu vidí jiný stav"
+label = "Server plánu vidí jiný stav (server B)"
 offset = "+10d1h"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Kolo bez shody"
+label = "Kolo bez shody (server B)"
 offset = "+11d"
 times = 1
 
@@ -443,9 +443,14 @@ offset = "+11d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 offset = "+11d1h"
-times = 2
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav (server B)"
+offset = "+11d1h"
+times = 1
 
 [[extra.sheet.moments]]
 label = "Servery plánu se shodly, běží ochranná lhůta"

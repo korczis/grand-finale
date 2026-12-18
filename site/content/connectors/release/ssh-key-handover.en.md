@@ -387,14 +387,14 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [extra.text]
 configure = ["List the servers your successor will take over and the rights they will need there.", "Check the fingerprint of their public key with them and register it in the plan.", "Prepare an account or entry on the servers that the plan only activates.", "In the channel outage simulation, confirm that silence on a broken channel starts nothing."]

@@ -330,16 +330,6 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
 [extra.text]
 configure = ["Go through your accounts and use emergency access or delegation wherever the service offers it.", "Write down the rest on your own device: passwords, recovery codes, keys and instructions.", "Encrypt the package for the named recipients and store only the result in the plan.", "Set a reminder to renew the package, and rehearse a stand-down during the hold in the simulation."]
 demo = "The confidential bundle simulation shows the whole path: silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down cancels the handover. The package is a synthetic document with no secret in it."

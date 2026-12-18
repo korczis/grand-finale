@@ -1,50 +1,44 @@
 {#- The player of situations (component gfCases in js/gf-sim.js, which the including page opens
     around it): timeline, graph, narration, controls and the run in the browser, all on one step of
     one engine trace. The page carries `ex.cases` (their summaries) and `ex.graphs` (the graph
-    projections those cases run on; the chosen case shows its own). `p_nav` adds the list of
-    situations; a page that chooses them its own way leaves it out. -#}
+    projections those cases run on; the chosen case shows its own). `p_nav` adds the choice of
+    a situation; a page that chooses them its own way leaves it out. -#}
 <section id="player" class="mt-4" :aria-busy="loading" aria-label="{{ trans(key='story_steps_h', lang=lang) }}" x-ref="player">
+  <div class="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+  <div class="min-w-0 max-lg:-order-2 lg:col-span-2" x-cloak x-show="ready" data-moments>
+    <p class="sr-only" id="moments-l">{{ trans(key="how_moments", lang=lang) }}</p>
+    <ol class="relative flex items-stretch gap-y-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible lg:flex-nowrap" aria-labelledby="moments-l" x-ref="strip" x-init="new ResizeObserver(() => strip()).observe($el)" x-effect="step, chosen, $nextTick(() => strip())">
+      <template x-for="m in chosen ? chosen.moments : []" :key="m.at"><li class="flex shrink-0 items-stretch lg:min-w-0 lg:flex-1">
+        <span class="self-center px-1.5 text-xs text-body-subtle lg:px-0.5" x-show="m.waited" aria-hidden="true">—</span>
+        <button type="button" @click="pause(); go(m.first)" :aria-current="step >= m.first && step <= m.last ? 'step' : false" :class="step >= m.first && step <= m.last ? 'border-brand bg-brand text-white' : step > m.last ? 'border-brand text-heading' : 'border-default text-body'" class="inline-flex min-h-11 min-w-11 flex-col items-start justify-center rounded-base border px-2.5 py-1 hover:border-brand lg:w-full lg:min-w-0" data-moment>
+          <span class="font-mono text-sm font-semibold"><span x-text="m.offset"></span><span x-show="m.refused" class="ms-1" aria-hidden="true">✕</span><span x-show="m.refused" class="sr-only">{{ trans(key="how_refused", lang=lang) }}</span></span>
+          <span class="hidden max-w-44 text-left text-xs leading-tight sm:line-clamp-2" x-text="m.name"></span>
+        </button></li></template>
+    </ol>
+  </div>
+    {#- On a phone the wrapper is not there, so the bar stays at the bottom of the whole player. -#}
+    <div class="contents lg:col-start-2 lg:row-start-2 lg:sticky lg:top-20 lg:block lg:space-y-3">
   {%- if p_nav %}
-  <div class="mb-3 xl:hidden" x-cloak>
+  <div class="max-lg:-order-3" x-cloak>
     <label for="case" class="mb-1 block text-base font-medium text-heading">{{ trans(key="how_case_pick", lang=lang) }}</label>
-    <select id="case" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-primary px-3 text-base text-heading focus:border-brand focus:ring-brand" @change="choose($event.target.value)" data-case-select>
+    <select id="case" class="block min-h-12 w-full rounded-base border border-default-medium bg-neutral-primary px-4 pe-10 text-lg font-semibold text-heading focus:border-brand focus:ring-brand" @change="choose($event.target.value)" data-case-select>
       {%- set_global end = "" %}
       {%- for c in ex.cases %}{% if c.end != end %}{% if end != "" %}</optgroup>{% endif %}<optgroup label="{{ c.end_label }}">{% set_global end = c.end %}{% endif %}
       <option value="{{ c.id }}" :selected="id === '{{ c.id }}'">{{ c.title }}</option>{% endfor %}</optgroup>
     </select>
   </div>
   {%- endif %}
-  <div class="mb-3" x-cloak x-show="ready" data-moments>
-    <p class="sr-only" id="moments-l">{{ trans(key="how_moments", lang=lang) }}</p>
-    <ol class="relative flex items-center gap-y-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible" aria-labelledby="moments-l" x-ref="strip" x-init="new ResizeObserver(() => strip()).observe($el)" x-effect="step, chosen, $nextTick(() => strip())">
-      <template x-for="m in chosen ? chosen.moments : []" :key="m.at"><li class="flex shrink-0 items-center">
-        <span class="px-1.5 text-xs text-body-subtle" x-show="m.waited" aria-hidden="true">—</span>
-        <button type="button" @click="pause(); go(m.first)" :aria-current="step >= m.first && step <= m.last ? 'step' : false" :class="step >= m.first && step <= m.last ? 'border-brand bg-brand text-white' : step > m.last ? 'border-brand text-heading' : 'border-default text-body'" class="inline-flex min-h-11 min-w-11 flex-col items-start justify-center rounded-base border px-2.5 py-1 hover:border-brand" data-moment>
-          <span class="font-mono text-sm font-semibold"><span x-text="m.offset"></span><span x-show="m.refused" class="ms-1" aria-hidden="true">✕</span><span x-show="m.refused" class="sr-only">{{ trans(key="how_refused", lang=lang) }}</span></span>
-          <span class="hidden max-w-44 text-left text-xs leading-tight sm:block" x-text="m.name"></span>
-        </button></li></template>
-    </ol>
-  </div>
-  <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]{% if p_nav %} xl:grid-cols-[13.5rem_minmax(0,1fr)_17rem]{% endif %}">
-  {%- if p_nav %}
-  <nav class="hidden self-start xl:block" aria-labelledby="cases-h" x-cloak data-case-groups>
-    {%- set_global end = "" %}
-    {%- for c in ex.cases %}{% if c.end != end %}{% if end != "" %}</ul></div>{% endif %}
-    <div class="mb-4" data-case-group="{{ c.end }}"><h3 class="px-2 text-sm font-semibold text-body-subtle">{{ c.end_label }}</h3><ul class="mt-1">{% set_global end = c.end %}{% endif %}
-      <li><a href="?case={{ c.id }}" @click.prevent="choose('{{ c.id }}')" :aria-current="id === '{{ c.id }}' && 'true'" :class="id === '{{ c.id }}' ? 'bg-brand text-white' : 'text-heading hover:bg-neutral-secondary-medium'" class="flex min-h-11 items-center rounded-base px-2 text-base font-medium" data-case="{{ c.id }}">{{ c.title }}</a></li>{% endfor %}</ul></div>
-  </nav>
-  {%- endif %}
-    <div class="min-w-0" data-how-graph>{% set g_max = 620 %}{% set g_player = true %}{% set g_label = trans(key="graph_alt", lang=lang) %}
-      {%- for g_src in ex.graphs %}
-      <div{% if ex.graphs | length > 1 %} x-show="graph === '{{ g_src }}'"{% endif %} data-case-graph="{{ g_src }}">{% include "gf/parts/graph.html" %}</div>
-      {%- endfor %}
-      <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{{ trans(key="graph_path", lang=lang) }}</p>
-      <div x-cloak x-show="missed" class="mt-3 rounded-base border border-default bg-neutral-primary p-4 text-base text-body" aria-live="polite" data-unreached>
-        <p>{{ trans(key="how_unreached", lang=lang) }}</p>
-        <ul class="mt-2 flex flex-wrap gap-2"><template x-for="c in missed || []" :key="c.id"><li><button type="button" @click="choose(c.id)" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-base text-heading hover:bg-neutral-secondary-soft" x-text="c.title"></button></li></template></ul>
-      </div>
+  <div class="order-last sticky bottom-0 z-30 rounded-base border border-default bg-neutral-primary/95 p-2 backdrop-blur lg:static lg:p-3 [@media(max-height:500px)]:static" x-cloak x-show="ready" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-scrubber>
+    <p class="truncate px-1 pb-2 text-base text-heading lg:hidden" aria-hidden="true" data-bar-now><span class="font-mono text-sm" x-text="offsets[step - 1]"></span> <strong x-text="labels[step - 1]"></strong></p>
+    <div class="flex items-center gap-2 lg:flex-wrap">
+      <button type="button" @click="go(step - 1)" :disabled="step <= 1" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_prev', lang=lang) }}">←</button>
+      <button type="button" @click="play()" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base bg-brand text-white hover:bg-brand-strong" :aria-label="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'" aria-label="{{ trans(key='story_play', lang=lang) }}" data-play-small><span aria-hidden="true" x-text="playing ? '❚❚' : '▶'">▶</span></button>
+      <button type="button" @click="go(step + 1)" :disabled="step >= total" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_next', lang=lang) }}">→</button>
+      <button type="button" @click="faster()" class="inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-base border border-default px-2 text-sm font-medium text-heading hover:bg-neutral-secondary-soft" :aria-label="`{{ trans(key='story_speed', lang=lang) }} ${speed}×`" aria-label="{{ trans(key='story_speed', lang=lang) }} 1×" data-speed><span x-text="`${speed}×`">1×</span></button>
+      <input type="range" min="1" :max="total" step="1" :value="step" @input="go(Number($event.target.value))" :style="`--fill:${total > 1 ? (step - 1) / (total - 1) * 100 : 0}%`" class="h-11 min-w-0 flex-1 cursor-pointer lg:basis-full gf-range" aria-label="{{ trans(key='story_scrub', lang=lang) }}" :aria-valuetext="`{{ trans(key='sim_step', lang=lang) }} ${step}, ${offsets[step - 1]}`" data-scrub>
     </div>
-    <aside class="min-h-72 self-start rounded-base border border-default bg-neutral-primary p-4 lg:sticky lg:top-20" aria-live="polite" aria-label="{{ trans(key='story_now', lang=lang) }}" x-cloak data-narration>
+  </div>
+    <aside class="min-h-72 rounded-base border border-default bg-neutral-primary p-4" aria-live="polite" aria-label="{{ trans(key='story_now', lang=lang) }}" x-cloak data-narration>
       <template x-if="ready"><div :class="loading && 'opacity-50'">
         <p class="text-sm text-body-subtle"><span x-text="chosen.title" class="font-medium text-heading" data-case-title></span> · {{ trans(key="sim_step", lang=lang) }} <span x-text="step"></span>/<span x-text="total"></span> · <span class="font-mono" x-text="now.offset"></span></p>
         <dl class="mt-3 space-y-3 text-base">
@@ -62,15 +56,16 @@
         <p x-show="chosen.story"><a class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" :href="chosen.story && '{{ base }}' + chosen.story.path" data-story-link>{{ trans(key="how_story", lang=lang) }} →</a></p>
       </div></template>
     </aside>
-  </div>
-  <div class="sticky bottom-0 z-30 mt-3 rounded-base border border-default bg-neutral-primary/95 p-2 backdrop-blur lg:static [@media(max-height:500px)]:static" x-cloak x-show="ready" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-scrubber>
-    <p class="truncate px-1 pb-2 text-base text-heading lg:hidden" aria-hidden="true" data-bar-now><span class="font-mono text-sm" x-text="offsets[step - 1]"></span> <strong x-text="labels[step - 1]"></strong></p>
-    <div class="flex items-center gap-2">
-      <button type="button" @click="go(step - 1)" :disabled="step <= 1" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_prev', lang=lang) }}">←</button>
-      <button type="button" @click="play()" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base bg-brand text-white hover:bg-brand-strong" :aria-label="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'" aria-label="{{ trans(key='story_play', lang=lang) }}" data-play-small><span aria-hidden="true" x-text="playing ? '❚❚' : '▶'">▶</span></button>
-      <button type="button" @click="go(step + 1)" :disabled="step >= total" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_next', lang=lang) }}">→</button>
-      <button type="button" @click="faster()" class="inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-base border border-default px-2 text-sm font-medium text-heading hover:bg-neutral-secondary-soft" :aria-label="`{{ trans(key='story_speed', lang=lang) }} ${speed}×`" aria-label="{{ trans(key='story_speed', lang=lang) }} 1×" data-speed><span x-text="`${speed}×`">1×</span></button>
-      <input type="range" min="1" :max="total" step="1" :value="step" @input="go(Number($event.target.value))" class="h-11 min-w-0 flex-1 cursor-pointer accent-[var(--color-brand)]" aria-label="{{ trans(key='story_scrub', lang=lang) }}" :aria-valuetext="`{{ trans(key='sim_step', lang=lang) }} ${step}, ${offsets[step - 1]}`" data-scrub>
+    </div>
+    <div class="min-w-0 max-lg:-order-1 lg:col-start-1 lg:row-start-2" data-how-graph>{% set g_max = 1 %}{% set g_player = true %}{% set g_label = trans(key="graph_alt", lang=lang) %}
+      {%- for g_src in ex.graphs %}
+      <div{% if ex.graphs | length > 1 %} x-show="graph === '{{ g_src }}'"{% endif %} data-case-graph="{{ g_src }}">{% include "gf/parts/graph.html" %}</div>
+      {%- endfor %}
+      <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{{ trans(key="graph_path", lang=lang) }}</p>
+      <div x-cloak x-show="missed" class="mt-3 rounded-base border border-default bg-neutral-primary p-4 text-base text-body" aria-live="polite" data-unreached>
+        <p>{{ trans(key="how_unreached", lang=lang) }}</p>
+        <ul class="mt-2 flex flex-wrap gap-2"><template x-for="c in missed || []" :key="c.id"><li><button type="button" @click="choose(c.id)" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-base text-heading hover:bg-neutral-secondary-soft" x-text="c.title"></button></li></template></ul>
+      </div>
     </div>
   </div>
   <div class="mt-3 flex flex-wrap items-center gap-3 text-base sm:text-sm" x-cloak x-show="ready">

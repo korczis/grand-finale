@@ -46,9 +46,9 @@ for (const [lang, url] of PAGES) {
       await ready(page);
       const c = kase(id, lang);
       expect(c.end, id).toBe(end);
-      await page.locator(`[data-case="${id}"]`).click();
+      await page.locator('[data-case-select]').selectOption(id);
       await expect(page.locator('[data-case-title]')).toHaveText(c.title);
-      await expect(page.locator(`[data-case="${id}"]`)).toHaveAttribute('aria-current', 'true');
+      await expect(page.locator('[data-case-select]')).toHaveValue(id);
       for (const s of c.steps) {
         await expect(page.locator('[data-now]')).toHaveText(s.label);
         await expect(page.locator('[data-now-node]')).toHaveText(s.node_name);
@@ -87,7 +87,95 @@ test('a handover is shown only after friends and servers agreed and the hold end
   }
 });
 
-// Below 1280 px the situations are one select; from there on they are a list beside the graph.
+// The whole plan and everything that drives it are on one screen (owner, 2026-12-18: the drawing
+// was cut, its controls stood below it and a second menu beside it).
+for (const [lang, url] of PAGES) {
+  for (const [width, height] of [[1280, 800], [1440, 900], [1920, 1080]]) {
+    test(`the whole plan and its controls are on one screen at ${width} px (${lang})`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(`${BASE}${url}?case=silent-release&step=9`);
+      await ready(page);
+      const seen = () => page.evaluate(() => {
+        const g = document.querySelector('[data-graph-canvas]').__gf;
+        const r = document.querySelector('[data-graph-canvas]').getBoundingClientRect();
+        const b = g.cy.elements().renderedBoundingBox();
+        const tools = [...document.querySelectorAll('[data-graph] [role=toolbar] button')].map((e) => e.getBoundingClientRect()).filter((t) => t.width);
+        const covered = g.cy.nodes('.node').filter((n) => {
+          const n0 = n.renderedBoundingBox();
+          return tools.some((t) => t.left - r.left < n0.x2 && t.right - r.left > n0.x1 && t.top - r.top < n0.y2 && t.bottom - r.top > n0.y1);
+        }).map((n) => n.id());
+        return { whole: b.x1 >= 0 && b.y1 >= 0 && b.x2 <= r.width && b.y2 <= r.height, canvas: r.bottom <= innerHeight && r.top >= 0, readable: g.cy.zoom() >= 0.72, covered };
+      });
+      await expect.poll(seen).toEqual({ whole: true, canvas: true, readable: true, covered: [] });
+      for (const q of ['[data-scrubber]', '[data-case-select]', '[data-now]']) await expect(page.locator(q), q).toBeInViewport({ ratio: 1 });
+      const [graphBox, bar] = [await page.locator('[data-graph-canvas]').boundingBox(), await page.locator('[data-scrubber]').boundingBox()];
+      expect(bar.x, 'the controls stand beside the drawing').toBeGreaterThanOrEqual(graphBox.x + graphBox.width);
+      // One way to choose a situation, with each of them once.
+      const offered = await page.locator('#player option').evaluateAll((all) => all.map((o) => o.value).sort());
+      expect(offered).toEqual(ON_PLAN);
+      await expect(page.locator('#player nav')).toHaveCount(0);
+    });
+  }
+}
+
+// The player of one run (a simulation, a story) stands the same way.
+test('a simulation shows its whole plan with its controls beside it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}simulace/bezne-potvrzeni/`);
+  await page.waitForSelector('[data-graph][data-dir]');
+  const at = () => page.evaluate(() => {
+    const g = document.querySelector('[data-graph-canvas]').__gf;
+    const r = document.querySelector('[data-graph-canvas]').getBoundingClientRect();
+    const b = g.cy.elements().renderedBoundingBox();
+    const c = document.querySelector('[data-scrubber]').getBoundingClientRect();
+    return { whole: b.y1 >= 0 && b.y2 <= r.height, fits: r.height <= innerHeight, beside: c.left >= r.right && c.top < r.top + 200 };
+  });
+  await expect.poll(at).toEqual({ whole: true, fits: true, beside: true });
+});
+
+test('a window made lower lays the plan out for its new height', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await page.goto(`${BASE}jak-to-funguje/?case=silent-release&step=9`);
+  await ready(page);
+  const bottom = () => page.locator('[data-graph-canvas]').evaluate((e) => Math.round(e.getBoundingClientRect().height));
+  const tall = await bottom();
+  await page.setViewportSize({ width: 1440, height: 820 });
+  await expect.poll(bottom).toBeLessThan(tall);
+});
+
+test('the drawing, its text and the inspector name outcomes in the language of the page', async ({ page }) => {
+  for (const [lang, url] of PAGES) {
+    const g = JSON.parse(readFileSync(path.join(ROOT, `site/static/gen/graph/journalist.${lang}.json`), 'utf8'));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(BASE + url);
+    await ready(page);
+    const drawn = await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.port').map((n) => n.data('text')).filter(Boolean));
+    // Only the outcomes that lead somewhere are drawn, each in words.
+    expect(drawn.sort()).toEqual(g.edges.map((e) => e.outcome_name).sort());
+    await page.locator('[data-graph-text] summary').click();
+    const text = page.locator('[data-graph-text]');
+    await expect(text).toContainText(g.edges.find((e) => e.outcome === 'elapsed').outcome_name);
+    if (lang === 'cs') for (const id of ['elapsed', 'confirmed', 'unknown', 'escalate', 'unmet']) await expect(text).not.toContainText(id);
+    await text.locator('button', { hasText: g.nodes.find((n) => n.id === 'window').kind_name }).click();
+    await expect(page.locator('[data-graph-inspector]')).toContainText(g.edges.find((e) => e.id === 'window:elapsed').outcome_name);
+  }
+});
+
+test('the scrollbars and the slider follow the theme, and the slider shows what was played', async ({ page }) => {
+  for (const theme of ['dark', 'light']) {
+    await page.addInitScript((t) => localStorage.setItem('color-theme', t), theme);
+    await page.goto(`${BASE}jak-to-funguje/?case=silent-release&step=1`);
+    await ready(page);
+    const root = await page.evaluate(() => { const s = getComputedStyle(document.documentElement); return [s.colorScheme, s.scrollbarWidth]; });
+    expect(root).toEqual([theme, 'thin']);
+    const fill = () => page.locator('[data-scrubber] input').evaluate((e) => Number.parseFloat(e.style.getPropertyValue('--fill')));
+    expect(await fill()).toBe(0);
+    await page.locator('[data-scrubber] input').press('End');
+    await expect.poll(fill).toBe(100);
+  }
+});
+
+// One select chooses the situation at every width.
 test.describe('one select', () => {
   test.use({ viewport: { width: 1024, height: 900 } });
 
@@ -368,7 +456,7 @@ test.describe('no JavaScript', () => {
         await expect(row).toContainText(c.decided.label);
         if (c.story) await expect(row.locator('a')).toHaveAttribute('href', new RegExp(`${c.story.path}$`));
       }
-      await expect(page.locator('#ref ~ ol > li')).toHaveCount(kase('silent-release', lang).steps.length);
+      await expect(page.locator('[data-reference] [data-step]')).toHaveCount(kase('silent-release', lang).steps.length);
     }
   });
 });

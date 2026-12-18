@@ -909,19 +909,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
 
 [extra.text]
 configure = ["Rozhodni, u kterých účinků plán doklad vyžaduje; u soukromého doručení blízkým často není potřeba.", "Urči, kdo smí doklad předložit a kdo ho posoudí, a domluv se s nimi předem.", "Napiš pro pozůstalé krátký pokyn, co mají udělat a co už udělat nemusí."]

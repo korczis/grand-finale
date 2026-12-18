@@ -272,11 +272,6 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
 [extra.text]
 configure = ["Napiš článek a nech ho přečíst někoho, komu věříš, u reportáže editora.", "Projdi, jestli neprozrazuje zdroje nebo lidi, které by mohl ohrozit.", "Rozhodni, jestli koncept bude čekat zašifrovaný u plánu, nebo v redakčním systému.", "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé doručení.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]
 demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu v nejasné situaci zvolí bezpečnější cestu a nic nezveřejní. Samotné publikování simulace zatím nemodeluje."

@@ -39,17 +39,17 @@ sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 10
 offset = "+10d"
 
@@ -61,12 +61,12 @@ sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 5
 offset = "+7d"
 
@@ -78,17 +78,17 @@ sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 10
 offset = "+10d"
 
@@ -100,17 +100,17 @@ sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 10
 offset = "+10d"
 
@@ -122,17 +122,17 @@ sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 10
 offset = "+10d"
 
@@ -144,12 +144,12 @@ sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 5
 offset = "+7d"
 
@@ -161,17 +161,17 @@ sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 15
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 16
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 19
 offset = "+24d"
 
@@ -183,17 +183,17 @@ sim = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 8
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 9
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 12
 offset = "+10d"
 
@@ -205,22 +205,22 @@ sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 9
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 15
 offset = "+26d"
 
@@ -232,17 +232,17 @@ sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 10
 offset = "+10d"
 
@@ -254,17 +254,17 @@ sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 9
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 15
 offset = "+24d"
 
@@ -310,9 +310,19 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -359,7 +369,7 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -369,8 +379,13 @@ then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
 offset = "+7d"
 
 [extra.cases.story]
@@ -422,9 +437,19 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
 
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"

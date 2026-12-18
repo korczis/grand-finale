@@ -62,7 +62,7 @@ path = "en/rules/node-agreement/"
 title = "Node agreement on the same state"
 
 [[extra.cases.hits]]
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 14
 offset = "+10d1h"
 

@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 39
+count = 37
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json", "gen/graph/maintainer-founder.cs.json"]
 id = "handover"
 kind = "topic"
@@ -265,15 +265,6 @@ path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.groups]]
-at = "simulace/"
-title = "Simulace"
-
-[[extra.groups.items]]
-description = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: počet kroků 20, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/obnova-po-ztrate-spojeni/"
-title = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo"
-
-[[extra.groups]]
 at = "funkce/"
 title = "Funkce"
 
@@ -354,6 +345,11 @@ path = "konektory/detekce/doklad-o-umrti/"
 title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
 
 [[extra.groups.items]]
+description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+
+[[extra.groups.items]]
 description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
 path = "konektory/predani/sifrovany-archiv/"
 title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
@@ -377,20 +373,6 @@ title = "Zveřejnění připraveného prohlášení nebo dokumentu"
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
 path = "konektory/predani/predani-kryptografickych-klicu/"
 title = "Předání PGP a kryptografických klíčů nástupci"
-
-[[extra.groups]]
-at = "o-projektu/"
-title = "O projektu"
-
-[[extra.groups.items]]
-description = "Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném odborném článku."
-path = "o-projektu/"
-title = "O projektu"
-
-[[extra.groups.items]]
-description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
-path = "o-projektu/clanek/"
-title = "Ticho není důkaz: návrh a ověření Grand Finale"
 
 [[extra.groups]]
 at = "lide/"

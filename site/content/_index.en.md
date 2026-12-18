@@ -364,7 +364,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
-then = "The policy proposes, the host checked bounds"
+then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.timeline.rule]
@@ -384,7 +384,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
-then = "A friend attests: no contact"
+then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+8d)"
 
 [[extra.timeline]]

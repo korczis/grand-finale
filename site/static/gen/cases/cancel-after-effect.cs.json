@@ -51,7 +51,7 @@
       "at": "2027-01-12T09:00:00Z",
       "first": 7,
       "last": 7,
-      "name": "Přítel potvrzuje: nezastihl/a",
+      "name": "Přítel potvrzuje: nezastihl/a (Ana)",
       "offset": "+8d",
       "refused": false,
       "waited": "1d"
@@ -60,7 +60,7 @@
       "at": "2027-01-12T15:00:00Z",
       "first": 8,
       "last": 8,
-      "name": "Přítel potvrzuje: nezastihl/a",
+      "name": "Přítel potvrzuje: nezastihl/a (Ben)",
       "offset": "+8d6h",
       "refused": false,
       "waited": "6h"
@@ -229,7 +229,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "then": "Pravidlo vybralo další krok",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
     {
@@ -243,7 +243,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo vybralo další krok",
       "n": 4,
       "node": "policy",
       "node_kind": "branch",
@@ -253,7 +253,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
     {
@@ -267,7 +267,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, jak dlouho čekat na přátele",
       "n": 5,
       "node": "friends",
       "node_kind": "attestation",
@@ -297,7 +297,7 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+7d",
-      "then": "Přítel potvrzuje: nezastihl/a",
+      "then": "Přítel potvrzuje: nezastihl/a (Ana)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
     {
@@ -311,7 +311,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Přítel potvrzuje: nezastihl/a",
+      "label": "Přítel potvrzuje: nezastihl/a (Ana)",
       "n": 7,
       "node": "friends",
       "node_kind": "attestation",
@@ -321,7 +321,7 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
-      "then": "Přítel potvrzuje: nezastihl/a",
+      "then": "Přítel potvrzuje: nezastihl/a (Ben)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d6h)"
     },
     {
@@ -335,7 +335,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Přítel potvrzuje: nezastihl/a",
+      "label": "Přítel potvrzuje: nezastihl/a (Ben)",
       "n": 8,
       "node": "friends",
       "node_kind": "attestation",
@@ -365,7 +365,7 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+10d",
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "then": "Pravidlo určilo, kolik přátel se musí shodnout",
       "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
     },
     {
@@ -379,7 +379,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, kolik přátel se musí shodnout",
       "n": 10,
       "node": "quorum",
       "node_kind": "quorum",
@@ -433,7 +433,7 @@
       "node_kind": "action",
       "node_name": "Předem schválený účinek",
       "offset": "+10d",
-      "then": "Server plánu potvrzuje stejný stav",
+      "then": "Server plánu potvrzuje stejný stav (server A)",
       "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
     },
     {
@@ -447,13 +447,13 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server A)",
       "n": 13,
       "node": "release",
       "node_kind": "action",
       "node_name": "Předem schválený účinek",
       "offset": "+10d1h",
-      "then": "Server plánu potvrzuje stejný stav",
+      "then": "Server plánu potvrzuje stejný stav (server B)",
       "waiting": "Důkaz odmítnut (+10d6h)"
     },
     {
@@ -467,7 +467,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server B)",
       "n": 14,
       "node": "release",
       "node_kind": "action",

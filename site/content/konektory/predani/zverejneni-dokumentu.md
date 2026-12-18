@@ -316,6 +316,11 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
 id = "stopping"
 path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
@@ -324,11 +329,6 @@ title = "Kdy jde vše zastavit"
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
 
 [extra.text]
 configure = ["Napiš dokument a nech ho přečíst editora nebo právníka.", "Odstraň metadata souborů a podrobnosti, podle kterých by šlo poznat zdroje nebo jiné lidi.", "Nastav nejdřív soukromé předání a zveřejnění až po něm.", "Nastav pro zveřejnění přísnější a nezávislé podmínky, třeba potvrzení editora.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]

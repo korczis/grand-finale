@@ -116,6 +116,350 @@ state = "paused"
 state_label = "Pozastaveno"
 title = "Podvržená a znovu použitá odpověď"
 
+[[extra.record]]
+at = "2027-01-04T09:00:00Z"
+date = "4. 1. 2027, 9:00"
+first = 1
+gap = ""
+intervene = "Ty (kódem nebo podpisem)"
+last = 2
+name = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Důkaz odmítnut (+3h)"
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+then = "Důkaz odmítnut"
+waiting = "Důkaz odmítnut (+3h)"
+
+[[extra.record]]
+at = "2027-01-04T12:00:00Z"
+date = "4. 1. 2027, 12:00"
+first = 3
+gap = "3 hodiny bez události"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+last = 3
+name = "Důkaz odmítnut"
+offset = "+3h"
+refused = true
+waited = "3h"
+
+[[extra.record.steps]]
+at = "2027-01-04T12:00:00Z"
+cycle = 0
+detail = "a link fetch on ch.email is automated, not deliberate"
+engine_rule = "evidence.rejected.automated_link_fetch"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+kind = "rejected"
+kind_label = "odmítnuto"
+label = "Důkaz odmítnut"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+3h"
+then = "Aktivita zaznamenána, nepotvrzuje"
+waiting = "Aktivita zaznamenána, nepotvrzuje (+1d)"
+
+[extra.record.steps.rule]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.record]]
+at = "2027-01-05T09:00:00Z"
+date = "5. 1. 2027, 9:00"
+first = 4
+gap = "21 hodin bez události"
+intervene = ""
+last = 4
+name = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+1d"
+refused = false
+waited = "21h"
+
+[[extra.record.steps]]
+at = "2027-01-05T09:00:00Z"
+cycle = 0
+detail = "activity (git_commit) does not answer a challenge"
+engine_rule = "evidence.ignored.activity_is_not_confirmation"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+kind = "ignored"
+kind_label = "ignorováno"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 4
+node = "window"
+node_kind = "window"
+offset = "+1d"
+then = "Aktivita zaznamenána, nepotvrzuje"
+waiting = "Aktivita zaznamenána, nepotvrzuje (+2d)"
+
+[extra.record.steps.rule]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.record]]
+at = "2027-01-06T09:00:00Z"
+date = "6. 1. 2027, 9:00"
+first = 5
+gap = "1 den bez události"
+intervene = ""
+last = 5
+name = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+2d"
+refused = false
+waited = "1d"
+
+[[extra.record.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "activity (scheduled_social_post) does not answer a challenge"
+engine_rule = "evidence.ignored.activity_is_not_confirmation"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+kind = "ignored"
+kind_label = "ignorováno"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 5
+node = "window"
+node_kind = "window"
+offset = "+2d"
+then = "Aktivita zaznamenána, nepotvrzuje"
+waiting = "Aktivita zaznamenána, nepotvrzuje (+4d)"
+
+[extra.record.steps.rule]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.record]]
+at = "2027-01-08T09:00:00Z"
+date = "8. 1. 2027, 9:00"
+first = 6
+gap = "2 dny bez události"
+intervene = ""
+last = 6
+name = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+4d"
+refused = false
+waited = "2d"
+
+[[extra.record.steps]]
+at = "2027-01-08T09:00:00Z"
+cycle = 0
+detail = "activity (chain_transaction) does not answer a challenge"
+engine_rule = "evidence.ignored.activity_is_not_confirmation"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
+kind = "ignored"
+kind_label = "ignorováno"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 6
+node = "window"
+node_kind = "window"
+offset = "+4d"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+
+[extra.record.steps.rule]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.record]]
+at = "2027-01-11T09:00:00Z"
+date = "11. 1. 2027, 9:00"
+first = 7
+gap = "3 dny bez události"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+last = 10
+name = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+refused = false
+waited = "3d"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
+engine_rule = "window.elapsed_healthy"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 7
+node = "window"
+node_kind = "window"
+offset = "+7d"
+then = "Pravidlo vybralo další krok"
+waiting = "Okno přátel skončilo (+10d)"
+
+[extra.record.steps.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "policy chose route 'escalate' (missed cycles 0, activity 3)"
+engine_rule = "rhai.policy.escalate.route"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo vybralo další krok"
+n = 8
+node = "policy"
+node_kind = "branch"
+offset = "+7d"
+then = "Pravidlo určilo, jak dlouho čekat na přátele"
+waiting = "Okno přátel skončilo (+10d)"
+
+[extra.record.steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "grace period 3d (bounds 1d..7d)"
+engine_rule = "rhai.policy.escalate.grace_hours"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 9
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+then = "Požádáni registrovaní přátelé"
+waiting = "Okno přátel skončilo (+10d)"
+
+[extra.record.steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.record.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "request"
+kind_label = "požadavek"
+label = "Požádáni registrovaní přátelé"
+n = 10
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+then = "Okno přátel skončilo"
+waiting = "Okno přátel skončilo (+10d)"
+
+[[extra.record]]
+at = "2027-01-14T09:00:00Z"
+date = "14. 1. 2027, 9:00"
+first = 11
+gap = "3 dny bez události"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+last = 14
+name = "Shoda přátel nesplněna"
+offset = "+10d"
+refused = false
+waited = "3d"
+
+[[extra.record.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "0 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Okno přátel skončilo"
+n = 11
+node = "friends"
+node_kind = "attestation"
+offset = "+10d"
+then = "Pravidlo určilo, kolik přátel se musí shodnout"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.record.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "threshold 2 of 3"
+engine_rule = "rhai.policy.escalate.threshold"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 12
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+then = "Shoda přátel nesplněna"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.record.steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.record.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "0 of 2 required; a missing quorum never authorizes"
+engine_rule = "quorum.unmet"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel nesplněna"
+n = 13
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.record.steps.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.record.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "status"
+kind_label = "stav"
+label = "Plán pozastaven"
+n = 14
+node = "review"
+node_kind = "pause"
+offset = "+10d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
 id = "activity-is-not-confirmation"
@@ -284,7 +628,7 @@ n = 7
 node = "window"
 node_kind = "window"
 offset = "+7d"
-then = "Pravidlo navrhuje, hostitel ověřil meze"
+then = "Pravidlo vybralo další krok"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
@@ -299,12 +643,12 @@ engine_rule = "rhai.policy.escalate.route"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 8
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
-then = "Pravidlo navrhuje, hostitel ověřil meze"
+then = "Pravidlo určilo, jak dlouho čekat na přátele"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
@@ -319,7 +663,7 @@ engine_rule = "rhai.policy.escalate.grace_hours"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 9
 node = "friends"
 node_kind = "attestation"
@@ -360,7 +704,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
-then = "Pravidlo navrhuje, hostitel ověřil meze"
+then = "Pravidlo určilo, kolik přátel se musí shodnout"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [[extra.steps]]
@@ -371,7 +715,7 @@ engine_rule = "rhai.policy.escalate.threshold"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "policy"
 kind_label = "politika"
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 n = 12
 node = "quorum"
 node_kind = "quorum"

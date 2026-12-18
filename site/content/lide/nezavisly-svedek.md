@@ -67,14 +67,24 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Požádáni registrovaní přátelé"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "Okno přátel skončilo"
@@ -155,6 +165,11 @@ n = 14
 offset = "+21d"
 
 [[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 16
+offset = "+21d"
+
+[[extra.cases.hits]]
 label = "Požádáni registrovaní přátelé"
 n = 17
 offset = "+21d"
@@ -199,7 +214,7 @@ gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -214,12 +229,17 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Požádáni registrovaní přátelé"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 offset = "+8d"
 

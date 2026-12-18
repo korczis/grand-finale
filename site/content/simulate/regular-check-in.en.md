@@ -116,6 +116,230 @@ state = "paused"
 state_label = "Paused"
 title = "The same silence, a more cautious rule"
 
+[[extra.record]]
+at = "2027-01-04T09:00:00Z"
+date = "4 Jan 2027, 9:00"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+then = "Challenge issued (simulated)"
+waiting = "Deliberate confirmation accepted (+2d)"
+
+[[extra.record.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+then = "Deliberate confirmation accepted"
+waiting = "Deliberate confirmation accepted (+2d)"
+
+[[extra.record]]
+at = "2027-01-06T09:00:00Z"
+date = "6 Jan 2027, 9:00"
+first = 3
+gap = "2 days with no event"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+last = 5
+name = "The cycle closes"
+offset = "+2d"
+refused = false
+waited = "2d"
+
+[[extra.record.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "deliberate response on ch.git answers this cycle's challenge"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "Deliberate confirmation accepted"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+2d"
+then = "The window ends confirmed"
+waiting = "A new cycle opens (+14d)"
+
+[extra.record.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.record.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "1 valid confirmation(s), 1 required"
+engine_rule = "window.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The window ends confirmed"
+n = 4
+node = "window"
+node_kind = "window"
+offset = "+2d"
+then = "The cycle closes"
+waiting = "A new cycle opens (+14d)"
+
+[extra.record.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.record.steps]]
+at = "2027-01-06T09:00:00Z"
+cycle = 0
+detail = "cycle 0 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The cycle closes"
+n = 5
+node = "confirmed"
+node_kind = "complete"
+offset = "+2d"
+then = "A new cycle opens"
+waiting = "A new cycle opens (+14d)"
+
+[[extra.record]]
+at = "2027-01-18T09:00:00Z"
+date = "18 Jan 2027, 9:00"
+first = 6
+gap = "12 days with no event"
+intervene = "You (with the code or a signature)"
+last = 7
+name = "Challenge issued (simulated)"
+offset = "+14d"
+refused = false
+waited = "12d"
+
+[[extra.record.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "cycle 1 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 6
+node = "schedule"
+node_kind = "schedule"
+offset = "+14d"
+then = "Challenge issued (simulated)"
+waiting = "Deliberate confirmation accepted (+15d)"
+
+[[extra.record.steps]]
+at = "2027-01-18T09:00:00Z"
+cycle = 1
+detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 7
+node = "challenge"
+node_kind = "challenge"
+offset = "+14d"
+then = "Deliberate confirmation accepted"
+waiting = "Deliberate confirmation accepted (+15d)"
+
+[[extra.record]]
+at = "2027-01-19T09:00:00Z"
+date = "19 Jan 2027, 9:00"
+first = 8
+gap = "1 day with no event"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+last = 10
+name = "The cycle closes"
+offset = "+15d"
+refused = false
+waited = "1d"
+
+[[extra.record.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "deliberate response on ch.sms answers this cycle's challenge"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "Deliberate confirmation accepted"
+n = 8
+node = "window"
+node_kind = "window"
+offset = "+15d"
+then = "The window ends confirmed"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.record.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.record.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "1 valid confirmation(s), 1 required"
+engine_rule = "window.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The window ends confirmed"
+n = 9
+node = "window"
+node_kind = "window"
+offset = "+15d"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.record.steps.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.record.steps]]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "cycle 1 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The cycle closes"
+n = 10
+node = "confirmed"
+node_kind = "complete"
+offset = "+15d"
+then = "Waiting for the next cycle or evidence"
+waiting = "Waiting for the next cycle or evidence"
+
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 id = "deliberate-confirmation"

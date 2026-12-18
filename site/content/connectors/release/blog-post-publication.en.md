@@ -272,11 +272,6 @@ id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
 [extra.text]
 configure = ["Write the post and have someone you trust read it, an editor for an investigation.", "Check that it reveals no sources or people it could endanger.", "Decide whether the draft waits encrypted with the plan or inside the content management system.", "Give this effect a stricter quorum and a longer hold than a private delivery.", "Try the cautious policy in the simulation, which picks the safer route when things are unclear."]
 demo = "The cautious policy simulation shows the plan's rule choosing the safer route when things are unclear, and publishing nothing. The simulator does not model the publishing itself yet."

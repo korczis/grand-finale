@@ -51,7 +51,7 @@
       "at": "2027-01-12T09:00:00Z",
       "first": 7,
       "last": 7,
-      "name": "A friend attests: no contact",
+      "name": "A friend attests: no contact (Ana)",
       "offset": "+8d",
       "refused": false,
       "waited": "1d"
@@ -60,7 +60,7 @@
       "at": "2027-01-12T10:00:00Z",
       "first": 8,
       "last": 8,
-      "name": "Evidence rejected",
+      "name": "Evidence rejected (Ben)",
       "offset": "+8d1h",
       "refused": true,
       "waited": "1h"
@@ -69,7 +69,7 @@
       "at": "2027-01-12T11:00:00Z",
       "first": 9,
       "last": 9,
-      "name": "Evidence rejected",
+      "name": "Evidence rejected (Cyril)",
       "offset": "+8d2h",
       "refused": true,
       "waited": "1h"
@@ -78,7 +78,7 @@
       "at": "2027-01-12T12:00:00Z",
       "first": 10,
       "last": 10,
-      "name": "Evidence rejected",
+      "name": "Evidence rejected (Mallory)",
       "offset": "+8d3h",
       "refused": true,
       "waited": "1h"
@@ -194,7 +194,7 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "then": "The policy chose the next step",
       "waiting": "A friend attests: no contact (+8d)"
     },
     {
@@ -208,7 +208,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy chose the next step",
       "n": 4,
       "node": "policy",
       "node_kind": "branch",
@@ -218,7 +218,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "then": "The policy set how long to wait for friends",
       "waiting": "A friend attests: no contact (+8d)"
     },
     {
@@ -232,7 +232,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how long to wait for friends",
       "n": 5,
       "node": "friends",
       "node_kind": "attestation",
@@ -262,7 +262,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+7d",
-      "then": "A friend attests: no contact",
+      "then": "A friend attests: no contact (Ana)",
       "waiting": "A friend attests: no contact (+8d)"
     },
     {
@@ -276,7 +276,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A friend attests: no contact",
+      "label": "A friend attests: no contact (Ana)",
       "n": 7,
       "node": "friends",
       "node_kind": "attestation",
@@ -286,7 +286,7 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
-      "then": "Evidence rejected",
+      "then": "Evidence rejected (Ben)",
       "waiting": "Evidence rejected (+8d1h)"
     },
     {
@@ -300,7 +300,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "rejected",
       "kind_label": "rejected",
-      "label": "Evidence rejected",
+      "label": "Evidence rejected (Ben)",
       "n": 8,
       "node": "friends",
       "node_kind": "attestation",
@@ -310,7 +310,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
-      "then": "Evidence rejected",
+      "then": "Evidence rejected (Cyril)",
       "waiting": "Evidence rejected (+8d2h)"
     },
     {
@@ -324,7 +324,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "rejected",
       "kind_label": "rejected",
-      "label": "Evidence rejected",
+      "label": "Evidence rejected (Cyril)",
       "n": 9,
       "node": "friends",
       "node_kind": "attestation",
@@ -334,7 +334,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
-      "then": "Evidence rejected",
+      "then": "Evidence rejected (Mallory)",
       "waiting": "Evidence rejected (+8d3h)"
     },
     {
@@ -348,7 +348,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "rejected",
       "kind_label": "rejected",
-      "label": "Evidence rejected",
+      "label": "Evidence rejected (Mallory)",
       "n": 10,
       "node": "friends",
       "node_kind": "attestation",
@@ -378,7 +378,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+10d",
-      "then": "The policy proposes, the host checked bounds",
+      "then": "The policy set how many friends must agree",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
     {
@@ -392,7 +392,7 @@
       "intervene": "Only you, with a new authorized plan revision",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how many friends must agree",
       "n": 12,
       "node": "quorum",
       "node_kind": "quorum",

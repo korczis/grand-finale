@@ -253,12 +253,12 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "A node sees a different state"
+label = "A node sees a different state (server B)"
 n = 14
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "The round fails"
+label = "The round fails (server B)"
 n = 15
 offset = "+11d"
 

@@ -234,19 +234,19 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [extra.text]
 configure = ["Keep only what the matter needs, and compute a fingerprint for every file.", "Strip metadata, blur faces and remove names and details that would identify sources.", "Set up a private handover to a lawyer or a newsroom first.", "Require an independent confirmation from the recipient of the private copy before publication.", "Check in the simulation that nothing happens without coordinator agreement."]

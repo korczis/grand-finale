@@ -71,7 +71,7 @@ n = 13
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 n = 14
 offset = "+10d1h"
 
@@ -133,19 +133,24 @@ n = 12
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 n = 13
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "Server plánu vidí jiný stav"
+label = "Server plánu vidí jiný stav (server B)"
 n = 14
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "Kolo bez shody"
+label = "Kolo bez shody (server B)"
 n = 15
 offset = "+11d"
+
+[[extra.cases.hits]]
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 18
+offset = "+11d1h"
 
 [[extra.cases.hits]]
 label = "Servery plánu se shodly, běží ochranná lhůta"

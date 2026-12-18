@@ -353,19 +353,9 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [extra.text]
 configure = ["Agree with each recipient beforehand where they would collect a message and how they prove it is them.", "Write a short text with no content and no secret: who is writing, that something is waiting, and where.", "Check the numbers with a test SMS and agree how the recipient will recognise the real one.", "Attach the SMS to the effect it announces, so it goes out only together with it."]

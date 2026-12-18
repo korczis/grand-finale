@@ -279,12 +279,12 @@ offset = "+21d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 offset = "+22d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
 offset = "+22d6h"
 times = 1
 
@@ -304,9 +304,14 @@ offset = "+24d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 offset = "+24d1h"
-times = 2
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav (server B)"
+offset = "+24d1h"
+times = 1
 
 [[extra.sheet.moments]]
 label = "Servery plánu se shodly, běží ochranná lhůta"

@@ -1,0 +1,30 @@
+id: I0208
+title: "The whole plan, its controls and one timeline of the run are on one screen"
+slug: whole-plan-player
+milestone: M008
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A player of a run shows the whole plan at once on a desktop, with the choice of situation, the steps and the explanation beside it, in the language of the page."
+why: "The owner rejected /jak-to-funguje/ on 2026-12-18, verbatim: 'ten graf vypada hrozne, neni cely, spatna navigace, i to cele okolo je countter-intuitive'. Measured on production that day: the drawing was cut at 620 px with nothing saying that it goes on, the controls stood below it, a second list of 15 situations stood beside the sidebar, the outcomes were engine ids in English on a Czech page, and the scrollbars and the slider ignored the dark theme. The same day about a simulation page: 'proc jsou ty karty tak obrovsky ... proc neni lepsi timelien, proc to neni kompoenntizovane? a .ai enforced? je to neprehledne'; 16 cards took 4,116 px."
+scope:
+  - "crates/gf-model/src/graph.rs"
+  - "registry/site.toml"
+  - "site/static/js/gf-graph.js"
+  - "site/styles/app.css"
+  - "site/templates/gf/"
+  - "tests/e2e/"
+depends_on: [I0068]
+acceptance_criteria:
+  - "At 1280x800, 1440x900 and 1920x1080 every node and edge of the plan is inside the canvas and the canvas inside the screen, at 0.72 scale or more"
+  - "The controls and the choice of situation stand beside the drawing, and a situation is chosen in one place"
+  - "Every outcome the engine defines is worded in Czech and English in the drawing, the text version and the inspector"
+  - "Scrollbars and the slider follow the theme"
+  - "The steps of a run are one timeline component grouped by moment, with nothing said twice (project.a-run-is-one-timeline)"
+validation:
+  - "cargo test -p gf-model graph"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and screenshots of production at 390 and 1440 px"
+created_at: 2026-12-18
+updated_at: 2026-12-18

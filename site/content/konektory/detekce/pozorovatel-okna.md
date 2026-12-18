@@ -229,9 +229,9 @@ path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
 [[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [extra.text]
 configure = ["Zvol délku okna tak, aby ses do něj vešel i ve špatném týdnu.", "Rozhodni, kterými kanály výzva přijde a kdo hlídá jejich zdraví.", "Vyzkoušej v simulaci odpověď včas, odpověď pozdě a výpadek kanálu."]

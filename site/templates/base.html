@@ -64,6 +64,8 @@
 <link rel="icon" href="{{ base }}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ get_url(path='css/app.css', cachebust=true) }}">
 <script>
+  // A part that folds only where a script can open it again asks for this class.
+  document.documentElement.classList.add('gf-js');
   // Flowbite dark-mode contract: localStorage 'color-theme', system preference when absent.
   try {
     var t = localStorage.getItem('color-theme');

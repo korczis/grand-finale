@@ -502,7 +502,7 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "then": "The policy chose the next step",
       "waiting": "The friends' window ends (+24d)"
     },
     {
@@ -516,7 +516,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy chose the next step",
       "n": 15,
       "node": "policy",
       "node_kind": "branch",
@@ -526,7 +526,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "then": "The policy set how long to wait for friends",
       "waiting": "The friends' window ends (+24d)"
     },
     {
@@ -540,7 +540,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how long to wait for friends",
       "n": 16,
       "node": "friends",
       "node_kind": "attestation",
@@ -590,7 +590,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+24d",
-      "then": "The policy proposes, the host checked bounds",
+      "then": "The policy set how many friends must agree",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
     {
@@ -604,7 +604,7 @@
       "intervene": "Only you, with a new authorized plan revision",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how many friends must agree",
       "n": 19,
       "node": "quorum",
       "node_kind": "quorum",

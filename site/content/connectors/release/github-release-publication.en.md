@@ -258,24 +258,14 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [extra.text]
 configure = ["Prepare the version tag, release notes and files, and have someone read them.", "Check the files: no passwords, keys or third-party personal data.", "Say in the notes who took the project over, or that nobody maintains it any more.", "Give this effect a stricter quorum and a longer hold than a private delivery.", "Check in the simulation that a signed stand-down during the hold stops the release."]

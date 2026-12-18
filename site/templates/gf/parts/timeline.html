@@ -1,0 +1,33 @@
+{#- The record of one run as one timeline (rule project.a-run-is-one-timeline): `ex.record`, its
+    moments in order, each with the steps it holds. The silent time between two moments is said on
+    the rail, not drawn to scale; a fact that did not change is not said again. Inside a gfSim
+    component. `t_play`: stands beside the graph, so with JavaScript only the current moment is
+    open; otherwise every moment is. `t_ids`: the steps carry the page's anchors (#sN), so at most
+    one timeline of a page sets it. Without JavaScript every moment is open in both.
+    Markup: Flowbite's timeline (semantic tokens). -#}
+<ol class="relative ms-1.5 border-s border-default" aria-label="{{ trans(key='timeline', lang=lang) }}" data-timeline{% if t_play %}="play"{% endif %}>
+  {%- for m in ex.record %}
+  {%- set many = m.steps | length > 1 %}
+  <li class="relative ps-5{% if not loop.last %} pb-2{% endif %}" data-moment="{{ m.first }}">
+    {%- if m.gap %}<p class="pb-1 text-sm text-body-subtle" data-gap>{{ m.gap }}</p>{% endif %}
+    <a href="#s{{ m.first }}" @click.prevent="{% if t_play %}pause(); go({{ m.first }}){% else %}show('flow', () => go({{ m.first }})){% endif %}" class="group flex min-h-11 items-start gap-3 rounded-base py-1 focus-visible:outline-2 focus-visible:outline-brand">
+      <span class="absolute -start-[7px] mt-1.5 size-3.5 rounded-full border-2 border-buffer{% if m.refused %} bg-warning{% else %} bg-neutral-quaternary{% endif %}" :class="step >= {{ m.first }} && '!bg-brand'{% if t_play %} + (step >= {{ m.first }} && step <= {{ m.last }} ? ' ring-4 ring-brand-medium' : ''){% endif %}" aria-hidden="true"></span>
+      <span class="min-w-0 flex-1"><strong class="block text-base font-semibold text-heading group-hover:text-fg-brand">{{ m.name }}{% if m.refused %} <span class="text-sm font-normal text-body">({{ trans(key="moment_refused", lang=lang) }})</span>{% endif %}</strong>
+        <span class="block text-sm text-body"><time datetime="{{ m.at }}">{{ m.date }}</time> · <span class="font-mono">{{ m.offset }}</span></span></span>
+    </a>
+    <div data-moment-body{% if not t_play or loop.first %} data-open{% endif %}{% if t_play %} :data-open="step >= {{ m.first }} && step <= {{ m.last }}"{% endif %}>
+      {%- if m.intervene %}<p class="mt-1 text-sm text-body" data-intervene><span class="text-body-subtle">{{ trans(key="sim_intervene", lang=lang) }}:</span> {{ m.intervene }}</p>{% endif %}
+      <ol class="mt-1">
+        {%- for s in m.steps %}
+        <li{% if t_ids %} id="s{{ s.n }}"{% endif %} class="rounded-base{% if not many and not s.rule %} sr-only{% endif %}" data-step="{{ s.n }}" :aria-current="step === {{ s.n }} ? 'step' : false" :class="step === {{ s.n }} && 'bg-neutral-secondary-medium ring-2 ring-inset ring-brand'">
+          <a href="#s{{ s.n }}" @click.prevent="{% if t_play %}go({{ s.n }}){% else %}show('flow', () => go({{ s.n }})){% endif %}" class="{% if many %}flex min-h-11 items-center gap-3 px-2 text-base sm:text-sm text-heading hover:text-fg-brand{% else %}sr-only{% endif %}"{% if not many %} tabindex="-1"{% endif %}><span class="w-5 shrink-0 text-end font-mono text-body-subtle">{{ s.n }}</span><span data-step-label>{{ s.label }}</span></a>
+          {%- if s.rule %}
+          <p class="px-2{% if many %} ps-10{% endif %}"{% if t_play %} x-show="step === {{ s.n }}"{% endif %}><a class="inline-flex min-h-11 items-center text-sm text-fg-brand hover:underline" href="{{ base }}{{ s.rule.path }}">{{ s.rule.title }} →</a></p>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

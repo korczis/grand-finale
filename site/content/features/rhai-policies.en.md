@@ -75,9 +75,19 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -124,7 +134,7 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -134,8 +144,13 @@ then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
 offset = "+7d"
 
 [extra.cases.story]
@@ -187,9 +202,19 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
 
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
@@ -243,7 +268,7 @@ path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
 [[extra.presence]]
-count = 3
+count = 8
 href = "en/features/rhai-policies/#moments"
 surface = "moments"
 

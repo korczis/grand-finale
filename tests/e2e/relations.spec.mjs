@@ -78,7 +78,8 @@ for (const journey of [
     await expect(current).toBeInViewport();
 
     if (width < 1024) await page.keyboard.press('Escape');
-    await page.locator(`#scenario-connectors + ul a[href="${BASE + connector}"]`).click();
+    await page.locator('#scenario-connectors ~ details > summary').click();
+    await page.locator(`#scenario-connectors ~ details a[href="${BASE + connector}"]`).click();
     await expect(page).toHaveURL(BASE + connector);
     await openSidebar();
     await expect(current).toHaveAttribute('href', BASE + connector);
@@ -97,7 +98,8 @@ for (const journey of [
     await expect(page.locator('[data-match="true"]')).toBeVisible();
     await expect(page.locator(`#features + ul a[href="${BASE + feature}"]`)).toBeVisible();
     await expect(page.locator(`[data-use-case-link][href="${BASE + scenario}"]`)).toBeVisible();
-    await page.locator(`#scenario-connectors ~ ul a[href="${BASE + connector}"]`).click();
+    await page.locator('#scenario-connectors ~ details > summary').click();
+    await page.locator(`#scenario-connectors ~ details a[href="${BASE + connector}"]`).click();
     await expect(page).toHaveURL(BASE + connector);
     expect(page.consoleErrors).toEqual([]);
   });

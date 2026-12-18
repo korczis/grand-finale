@@ -441,19 +441,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
-
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
 
 [extra.text]
 configure = ["Write down what you run, where it runs and what it depends on.", "Agree with your successor and prepare least-privilege roles for them at each service.", "Handle server and API access separately, with their own keys.", "Keep the map current; every change is a new authorized revision of the plan."]

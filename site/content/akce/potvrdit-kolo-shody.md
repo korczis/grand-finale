@@ -62,7 +62,7 @@ path = "pravidla/shoda-uzlu/"
 title = "Shoda serverů na stejném stavu"
 
 [[extra.cases.hits]]
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 n = 14
 offset = "+10d1h"
 

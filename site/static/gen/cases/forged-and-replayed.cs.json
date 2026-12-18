@@ -502,7 +502,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "then": "Pravidlo vybralo další krok",
       "waiting": "Okno přátel skončilo (+24d)"
     },
     {
@@ -516,7 +516,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo vybralo další krok",
       "n": 15,
       "node": "policy",
       "node_kind": "branch",
@@ -526,7 +526,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Okno přátel skončilo (+24d)"
     },
     {
@@ -540,7 +540,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, jak dlouho čekat na přátele",
       "n": 16,
       "node": "friends",
       "node_kind": "attestation",
@@ -590,7 +590,7 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+24d",
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "then": "Pravidlo určilo, kolik přátel se musí shodnout",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
     {
@@ -604,7 +604,7 @@
       "intervene": "Jen ty, novou autorizovanou revizí plánu",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, kolik přátel se musí shodnout",
       "n": 19,
       "node": "quorum",
       "node_kind": "quorum",

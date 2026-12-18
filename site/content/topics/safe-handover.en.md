@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 39
+count = 37
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json", "gen/graph/maintainer-founder.en.json"]
 id = "handover"
 kind = "topic"
@@ -265,15 +265,6 @@ path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.groups]]
-at = "en/simulate/"
-title = "Simulation"
-
-[[extra.groups.items]]
-description = "Recovery after a lost connection: 20 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/recovery-after-lost-connection/"
-title = "Simulation: Recovery after a lost connection"
-
-[[extra.groups]]
 at = "en/features/"
 title = "Features"
 
@@ -354,6 +345,11 @@ path = "en/connectors/detection/death-record-evidence/"
 title = "Death record evidence: a careful condition for final effects"
 
 [[extra.groups.items]]
+description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
+path = "en/connectors/release/multi-recipient-package/"
+title = "An encrypted package with a separate part for each recipient"
+
+[[extra.groups.items]]
 description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 path = "en/connectors/release/encrypted-archive/"
 title = "An encrypted evidence archive for an editor or a lawyer"
@@ -377,20 +373,6 @@ title = "Releasing a prepared statement or document to the public"
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
 path = "en/connectors/release/cryptographic-key-handover/"
 title = "Handing over PGP and cryptographic keys to a successor"
-
-[[extra.groups]]
-at = "en/about/"
-title = "About"
-
-[[extra.groups.items]]
-description = "What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a detailed paper."
-path = "en/about/"
-title = "About"
-
-[[extra.groups.items]]
-description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
-path = "en/about/paper/"
-title = "Silence Is Not Evidence: The Design of Grand Finale"
 
 [[extra.groups]]
 at = "en/people/"

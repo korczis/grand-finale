@@ -290,19 +290,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [extra.text]
 configure = ["Vyber repozitáře a připrav jejich úplnou kopii včetně historie a issues.", "Projdi historii a odstraň hesla, klíče a cizí osobní údaje.", "Zaregistruj veřejné klíče nástupců a ověř je s nimi přímo.", "Domluv si, jak často archiv obnovíš, aby nezastaral.", "Vyzkoušej v simulaci celé předání: ticho, přátelé, kvorum, zadržení, doručení."]

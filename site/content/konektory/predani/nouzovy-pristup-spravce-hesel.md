@@ -273,11 +273,6 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
 [extra.text]
 configure = ["Ve svém správci hesel nastav nouzový kontakt a čekací lhůtu, třeba týden.", "V plánu zaregistruj tentýž kontakt a krátkou zprávu, co má udělat.", "Nastav pravidlo efektu tak, aby zpráva odešla až po potvrzení přátel a ochranné lhůtě.", "Vyzkoušej si v simulaci, že opatrná politika plán při nejistotě raději pozastaví."]
 demo = "Simulace opatrné politiky ukáže, jak plán v nejasné situaci zvolí opatrnou cestu a kontakt nevyzve."

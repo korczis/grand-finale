@@ -270,19 +270,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 
 [extra.text]
 configure = ["Zjisti, jestli služba nemá dědický nebo obnovovací kontakt; pokud ano, nastav ho tam.", "Pro ostatní účty vygeneruj čerstvé kódy a zašifruj je na svém zařízení pro příjemce.", "Do plánu ulož jen šifrovaný balíček a poznamenej si, kdy kódy obnovit.", "V simulaci si vyzkoušej, že potvrzení přítele cyklus uzavře a nic se nepředá."]

@@ -51,7 +51,7 @@
       <h3 id="editor-graph-h" class="text-lg font-semibold text-heading">{{ trans(key="editor_graph_h", lang=lang) }}</h3>
       <p class="mb-3 mt-1 max-w-3xl text-base text-body">{{ trans(key="editor_graph_hint", lang=lang) }}</p>
       <p role="status" :class="trouble && 'mb-3 rounded-base border border-warning-subtle bg-warning-soft p-3 text-base text-fg-warning'" x-text="trouble ? $el.dataset[trouble] : ''" data-plan="{{ trans(key='editor_graph_stale', lang=lang) }}" data-load="{{ trans(key='editor_load_failed', lang=lang) }}" data-editor="stale"></p>
-      {% set g_src = ex.graph_src %}{% set g_max = 560 %}{% set g_live = true %}{% set g_label = trans(key="editor_graph_h", lang=lang) %}
+      {% set g_src = ex.graph_src %}{% set g_max = 1 %}{% set g_live = true %}{% set g_label = trans(key="editor_graph_h", lang=lang) %}
       <div x-show="trouble !== 'load'">{% include "gf/parts/graph.html" %}</div>
     </section>
     <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">

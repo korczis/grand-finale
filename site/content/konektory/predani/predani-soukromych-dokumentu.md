@@ -309,6 +309,11 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
@@ -317,11 +322,6 @@ title = "Ticho a nejistota"
 id = "stopping"
 path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
 
 [extra.text]
 configure = ["Sepiš, které dokumenty patří kterému příjemci, a nahraj jejich aktuální verze.", "U právních dokumentů napiš, kde je originál; plán předává kopii a informaci, ne právní úkon.", "Zvol, jak se příjemce o dokumentech dozví: e-mail, SMS s oznámením o vyzvednutí, messenger.", "Projdi si v simulaci celé předání a jednou i odvolání během ochranné lhůty."]

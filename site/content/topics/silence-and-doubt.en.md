@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 114
+count = 108
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "silence"
 kind = "topic"
@@ -103,7 +103,7 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -283,11 +283,6 @@ at = "en/simulate/"
 title = "Simulation"
 
 [[extra.groups.items]]
-description = "Passing a digital archive to a designated recipient: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/digital-archive-handover/"
-title = "Simulation: Passing a digital archive to a designated recipient"
-
-[[extra.groups.items]]
 description = "A friend's confirmation closes the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
 path = "en/simulate/friend-confirmation/"
 title = "Simulation: A friend's confirmation closes the cycle"
@@ -303,19 +298,9 @@ path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
 
 [[extra.groups.items]]
-description = "Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/project-handover-to-successor/"
-title = "Simulation: Handing a project to a named successor"
-
-[[extra.groups.items]]
 description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
 path = "en/simulate/evening-walk-home/"
 title = "Simulation: An evening walk home: one notice and nothing more"
-
-[[extra.groups.items]]
-description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
-path = "en/simulate/"
-title = "Simulation"
 
 [[extra.groups]]
 at = "en/features/"
@@ -657,11 +642,6 @@ path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
 
 [[extra.groups.items]]
-description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
-path = "en/connectors/release/source-code-archive/"
-title = "An encrypted source code archive for named successors"
-
-[[extra.groups.items]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
 path = "en/connectors/release/infrastructure-runbook-handover/"
 title = "A server runbook for whoever takes your infrastructure over"
@@ -672,11 +652,6 @@ path = "en/connectors/release/operational-handover/"
 title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
-description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
-path = "en/connectors/release/team-escalation/"
-title = "Alerting your team when a member stops checking in"
-
-[[extra.groups.items]]
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
 path = "en/connectors/release/private-document-handover/"
 title = "Handing your will, contracts and instructions to named people"
@@ -685,16 +660,6 @@ title = "Handing your will, contracts and instructions to named people"
 description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
 path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
-
-[[extra.groups.items]]
-description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
-path = "en/connectors/release/email-message/"
-title = "An automatic email to your people if you stop checking in"
-
-[[extra.groups.items]]
-description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
-path = "en/connectors/release/sms-retrieval-notice/"
-title = "An SMS that says where to collect a message securely"
 
 [[extra.groups.items]]
 description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
@@ -720,6 +685,11 @@ title = "A prepared blog or CMS post, published by your plan"
 description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
 path = "en/connectors/release/social-media-post/"
 title = "A prepared social media post, published by your plan"
+
+[[extra.groups.items]]
+description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
 
 [[extra.groups.items]]
 description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."

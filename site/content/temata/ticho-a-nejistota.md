@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 114
+count = 108
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "silence"
 kind = "topic"
@@ -103,7 +103,7 @@ gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
@@ -283,11 +283,6 @@ at = "simulace/"
 title = "Simulace"
 
 [[extra.groups.items]]
-description = "Předání digitálního archivu určenému příjemci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/predani-digitalniho-archivu/"
-title = "Simulace: Předání digitálního archivu určenému příjemci"
-
-[[extra.groups.items]]
 description = "Potvrzení přítelem uzavře cyklus: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/potvrzeni-pritelem/"
 title = "Simulace: Potvrzení přítelem uzavře cyklus"
@@ -303,19 +298,9 @@ path = "simulace/pozdni-odpoved/"
 title = "Simulace: Pozdní odpověď cyklus zastaví"
 
 [[extra.groups.items]]
-description = "Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/predani-projektu-nastupci/"
-title = "Simulace: Předání projektu jmenovanému nástupci"
-
-[[extra.groups.items]]
 description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/vecerni-cesta-domu/"
 title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
-
-[[extra.groups.items]]
-description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
-path = "simulace/"
-title = "Simulace"
 
 [[extra.groups]]
 at = "funkce/"
@@ -657,11 +642,6 @@ path = "konektory/detekce/nezavisly-svedek/"
 title = "Nezávislý svědek, který na výsledku nic nezíská"
 
 [[extra.groups.items]]
-description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
-path = "konektory/predani/archiv-zdrojoveho-kodu/"
-title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
-
-[[extra.groups.items]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
 path = "konektory/predani/provozni-prirucka-infrastruktury/"
 title = "Provozní příručka k serverům pro toho, kdo je převezme"
@@ -672,11 +652,6 @@ path = "konektory/predani/provozni-predani/"
 title = "Provozní předání: kdo převezme servery a služby"
 
 [[extra.groups.items]]
-description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
-path = "konektory/predani/upozorneni-tymu/"
-title = "Upozornění týmu, když se člen přestane ozývat"
-
-[[extra.groups.items]]
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 path = "konektory/predani/predani-soukromych-dokumentu/"
 title = "Předání závěti, smluv a pokynů jmenovaným lidem"
@@ -685,16 +660,6 @@ title = "Předání závěti, smluv a pokynů jmenovaným lidem"
 description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
 path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
 title = "Časově omezené odkazy k souborům v úložišti typu S3"
-
-[[extra.groups.items]]
-description = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
-path = "konektory/predani/e-mailova-zprava/"
-title = "Automatický e-mail blízkým, když se přestaneš ozývat"
-
-[[extra.groups.items]]
-description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
-path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
-title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
 
 [[extra.groups.items]]
 description = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
@@ -720,6 +685,11 @@ title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
 description = "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
 path = "konektory/predani/prispevek-na-socialni-siti/"
 title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+
+[[extra.groups.items]]
+description = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
 
 [[extra.groups.items]]
 description = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."

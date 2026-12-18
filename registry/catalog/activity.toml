@@ -349,7 +349,7 @@ activity = ["response-received", "channel-health-recorded"]
 rules = ["unknown-is-not-silence", "policy-proposes-host-enforces"]
 use_cases = ["cautious-policy", "contact-outage"]
 academy = ["unknown-is-a-state"]
-trace = ["window.confirmed", "window.elapsed_healthy", "window.unknown_observation", "window.no_challenge", "rhai.", "pause."]
+trace = ["window.confirmed", "window.elapsed_healthy", "window.unknown_observation", "window.no_challenge", "rhai.", ".route", "pause."]
 
 [entry.cs]
 title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
@@ -420,7 +420,7 @@ activity = ["quorum-evaluated"]
 rules = ["friend-attestation", "quorum-of-friends"]
 use_cases = ["friend-confirmation"]
 academy = ["trusted-people"]
-trace = ["attestation.escalated", "attestation.no_contact", "attestation.contact", "attestation.contact_confirmed", "attestation.conflicting", "attestation.collected", "evidence.counted_once"]
+trace = ["attestation.escalated", ".grace_hours", "attestation.no_contact", "attestation.contact", "attestation.contact_confirmed", "attestation.conflicting", "attestation.collected", "evidence.counted_once"]
 
 [entry.cs]
 title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
@@ -479,7 +479,7 @@ rules = ["quorum-of-friends", "policy-proposes-host-enforces"]
 features = ["trusted-contacts", "rhai-policies"]
 use_cases = ["cautious-policy"]
 academy = ["unknown-is-a-state"]
-trace = ["quorum.met", "quorum.unmet", "quorum.conflict", "rhai."]
+trace = ["quorum.met", "quorum.unmet", "quorum.conflict", "rhai.", ".threshold"]
 
 [entry.cs]
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"

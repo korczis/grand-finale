@@ -282,19 +282,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [extra.text]
 configure = ["Pick a channel that the people who must take over actually read.", "Write the message: that you are unreachable, who takes over what, and where the runbook is. No secrets.", "Create a webhook for this channel only and keep its address on the plan's host.", "Post a test message and tell the team what it would one day mean."]

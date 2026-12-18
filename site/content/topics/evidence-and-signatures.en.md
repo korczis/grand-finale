@@ -398,11 +398,6 @@ path = "en/connectors/detection/group/crypto/"
 title = "Group: Cryptographic proof · Detection connectors"
 
 [[extra.groups.items]]
-description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: detection connectors."
-path = "en/connectors/detection/role/"
-title = "What it does · Detection connectors"
-
-[[extra.groups.items]]
 description = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries. Detection connectors with this value: 7."
 path = "en/connectors/detection/role/transport/"
 title = "What it does: transport · Detection connectors"
@@ -416,11 +411,6 @@ title = "What it does: authentication · Detection connectors"
 description = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own. Detection connectors with this value: 3."
 path = "en/connectors/detection/role/evidence/"
 title = "What it does: external evidence · Detection connectors"
-
-[[extra.groups.items]]
-description = "Watches whether the channels and the watching itself worked. Without it, silence is only unknown. Detection connectors with this value: 2."
-path = "en/connectors/detection/role/observer/"
-title = "What it does: observation · Detection connectors"
 
 [[extra.groups.items]]
 description = "How far the connector really is. Never estimated: derived from what the engine really has, and never stated higher. Overview: detection connectors."
@@ -518,9 +508,19 @@ path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
 
 [[extra.groups.items]]
+description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.groups.items]]
 description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
 path = "en/connectors/release/secure-messenger-notice/"
 title = "A Matrix or Telegram message if you go silent"
+
+[[extra.groups.items]]
+description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
 
 [[extra.groups.items]]
 description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."

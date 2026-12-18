@@ -37,11 +37,13 @@
   // Node sizes (a compact set below 640 px of canvas) and the narrowest scale at which a
   // layout still reads; below it the other orientation is tried, and the canvas grows in height
   // rather than ever scrolling sideways.
-  const SIZES = { wide: { w: 188, h: 60, font: 13, gap: 64 }, compact: { w: 140, h: 58, font: 12, gap: 52 } };
+  const SIZES = { wide: { w: 188, h: 60, font: 13, gap: 64, pad: 20 }, compact: { w: 140, h: 58, font: 12, gap: 52, pad: 10 } };
   const READABLE = 0.85;
+  // The smallest scale a player may shrink a drawing to so that it fits the screen.
+  const LEAST = 0.72;
   const PORT = 26;
-  // The width of one character of a port label (10.5 px monospace).
-  const CHAR = 6.4;
+  // The width of one character of a port label (12 px).
+  const CHAR = 6;
   const KIND_ACCENT = {
     schedule: '--color-fg-brand', challenge: '--color-fg-brand', window: '--color-fg-brand',
     branch: '--color-fg-purple', attestation: '--color-fg-warning', quorum: '--color-fg-warning',
@@ -51,10 +53,17 @@
     control: '--color-fg-success', effect: '--color-fg-danger', threat: '--color-fg-danger',
   };
 
+  /** An outcome as the reader reads it; a projection without words says its id. */
+  const said = (n, outcome) => n.outcome_names?.[n.outcomes.indexOf(outcome)] ?? outcome;
+
   /** The ELK input: a node per plan node with one input port and one output port per outcome
    * (typed ports, in the kind's outcome order), so every edge leaves from its own outcome. */
   function elkGraph(g, dir, size) {
     const [inSide, outSide] = dir === 'RIGHT' ? ['WEST', 'EAST'] : ['NORTH', 'SOUTH'];
+    // Left to right an outcome's words stand between two layers, so the longest sets the gap; top
+    // to bottom they take one line, so the layers stand closer.
+    const longest = Math.max(0, ...g.nodes.flatMap((n) => n.outcomes.map((o) => said(n, o).length)));
+    const gap = dir === 'RIGHT' ? Math.max(size.gap, longest * CHAR + 18) : size.gap - 18;
     return {
       id: 'root',
       layoutOptions: {
@@ -67,15 +76,15 @@
         'elk.spacing.nodeNode': '24',
         'elk.spacing.edgeNode': '14',
         'elk.spacing.edgeEdge': '10',
-        'elk.layered.spacing.nodeNodeBetweenLayers': String(size.gap),
+        'elk.layered.spacing.nodeNodeBetweenLayers': String(gap),
         'elk.layered.spacing.edgeNodeBetweenLayers': '16',
-        'elk.padding': '[top=20,left=20,bottom=20,right=20]',
+        'elk.padding': `[top=20,left=${size.pad},bottom=20,right=${size.pad}]`,
       },
       children: g.nodes.map((n) => {
         const outs = n.outcomes.length;
         // Side by side (top to bottom) each port is as wide as its label, so ELK spaces them
         // apart; stacked (left to right) each takes one line.
-        const label = (o) => o.length * CHAR + 10;
+        const label = (o) => said(n, o).length * CHAR + 8;
         const need = dir === 'RIGHT' ? outs * PORT + 16 : n.outcomes.reduce((sum, o) => sum + label(o) + 6, 16);
         const w = dir === 'RIGHT' ? size.w : Math.max(size.w, need);
         const h = Math.max(dir === 'RIGHT' ? need : 0, textHeight(n, w, size));
@@ -103,6 +112,12 @@
     const steps = new Set(g.nodes.map((n) => n.id));
     const ports = new Set(g.nodes.flatMap((n) => n.outcomes.map((o) => `${n.id}:${o}`)));
     return g.edges.filter((e) => steps.has(e.to) && ports.delete(`${e.from}:${e.outcome}`));
+  }
+
+  /** A finished plan without the outcomes it leads nowhere; only the editor shows those. */
+  function wired(g) {
+    const keep = (n) => n.outcomes.filter((o) => !n.unwired.includes(o));
+    return { ...g, nodes: g.nodes.map((n) => ({ ...n, outcomes: keep(n), outcome_names: keep(n).map((o) => said(n, o)), unwired: [] })) };
   }
 
   /** A node's height: the kind's name and the plan's label, wrapped to the node's width. */
@@ -145,7 +160,7 @@
         const outcome = p.id.slice(n.id.length + 1);
         els.push({
           group: 'nodes',
-          data: { id: `port:${p.id}`, text: outcome, node: n.id, edge: `${n.id}:${outcome}` },
+          data: { id: `port:${p.id}`, text: said(n, outcome), node: n.id, edge: `${n.id}:${outcome}` },
           position: { x: c.x + p.x + p.width / 2, y: c.y + p.y + p.height / 2 },
           classes: `port ${dir === 'RIGHT' ? 'port-right' : 'port-down'}${n.unwired.includes(outcome) ? ' open' : ''}`,
           grabbable: false,
@@ -191,6 +206,7 @@
     const ink = token('--color-heading', '#111827');
     const body = token('--color-body', '#4b5563');
     const card = token('--color-neutral-primary', '#ffffff');
+    const ground = token('--color-neutral-primary-soft', '#ffffff');
     const line = token('--color-default-medium', '#d1d5db');
     const edge = token('--color-body-subtle', '#6b7280');
     const brand = token('--color-fg-brand', '#1d4ed8');
@@ -207,9 +223,10 @@
       { selector: 'node.simulated', style: { 'border-style': 'dashed' } },
       { selector: 'node.port', style: {
         shape: 'ellipse', width: 7, height: 7, 'background-color': edge, 'border-width': 0,
-        label: 'data(text)', color: body, 'font-size': 10.5,
-        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace', events: 'no',
-        'text-background-color': card, 'text-background-opacity': 0.85, 'text-background-padding': 1,
+        label: 'data(text)', color: body, 'font-size': 12,
+        'font-family': 'Inter, ui-sans-serif, system-ui, sans-serif', events: 'no',
+        // Above the edges, on the canvas's own colour, so no line runs through a word.
+        'text-background-color': ground, 'text-background-opacity': 1, 'text-background-padding': 2, 'z-index': 12,
       } },
       { selector: 'node.port-right', style: { 'text-halign': 'right', 'text-valign': 'top', 'text-margin-x': 3, 'text-margin-y': -1 } },
       { selector: 'node.port-down', style: { 'text-halign': 'center', 'text-valign': 'bottom', 'text-margin-y': 3 } },
@@ -225,7 +242,9 @@
       } },
       { selector: 'edge.fallback', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4], opacity: 0.7 } },
       { selector: 'node.node:selected', style: { 'border-width': 3, 'border-color': brand } },
-      { selector: '.dim', style: { opacity: 0.22 } },
+      { selector: '.dim', style: { opacity: 0.4 } },
+      // What did not happen stays readable: the reader compares it with what did.
+      { selector: 'node.port.dim', style: { opacity: 0.75 } },
       { selector: 'node.on', style: { 'border-width': 2.5, 'border-color': brand } },
       { selector: 'edge.on', style: { width: 3, 'line-color': brand, 'target-arrow-color': brand, opacity: 1 } },
       { selector: 'node.port.on', style: { 'background-color': brand, color: brand, opacity: 1 } },
@@ -272,6 +291,8 @@
       // What the validator says about the plan drawn: each finding with its step and outcome.
       found: [],
       home: 1,
+      // The canvas holds the whole drawing; otherwise it follows the current step.
+      whole: true,
       from: null,
       pinch: null,
       finger: { x: 0, y: 0, swiped: false },
@@ -293,6 +314,12 @@
           if (this.selected && this.selected.id !== ev.detail.node) this.select('', false);
           this.mark(ev.detail.node, ev.detail.edge);
         });
+        // A player on a wide screen fits the screen's height, which changes without the width.
+        let tall = innerHeight;
+        window.addEventListener('resize', () => {
+          if (innerHeight !== tall && max && this.whole && this.cy) this.draw();
+          tall = innerHeight;
+        });
         // A trace or a step may arrive before the drawing exists; it is kept and applied after.
         window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
         if (live) {
@@ -311,7 +338,7 @@
             return r.json();
           })]);
           // A projection of the plan being edited may have arrived while the libraries loaded.
-          this.graph = this.graph || g;
+          this.graph = this.graph || (live ? g : wired(g));
           const cy = cytoscape({
             container: this.$refs.canvas, style: style(), elements: [],
             userZoomingEnabled: false, userPanningEnabled: false, boxSelectionEnabled: false,
@@ -378,11 +405,15 @@
           }
         }
         if (run !== this.seq) return;
-        const scale = Math.min(1, width / laid.width);
+        let scale = Math.min(1, width / laid.width);
+        // A player on a wide screen shows the whole drawing at once: it shrinks to the screen as
+        // far as its words stay readable, and past that the page scrolls. Nothing is ever cut.
+        this.whole = !max || innerWidth >= 1024;
+        if (max && this.whole) scale = Math.min(scale, Math.max(LEAST, this.screen() / laid.height));
         let h = this.full ? window.innerHeight - 72 : Math.max(220, Math.ceil(laid.height * scale) + 4);
         // On a phone or tablet the drawing takes about half the screen, so the narration beside
         // it stays in view, and never reaches under the bar of the player it stands in.
-        if (max && !this.full) h = Math.min(h, innerWidth < 1024 ? Math.max(220, Math.min(Math.round(innerHeight / 2), this.room())) : max);
+        if (!this.whole && !this.full) h = Math.min(h, Math.max(220, Math.min(Math.round(innerHeight / 2), this.room())));
         this.$refs.canvas.style.height = `${h}px`;
         const sel = this.selected && this.selected.id;
         const els = elements(this.graph, laid, dir, size);
@@ -399,6 +430,13 @@
         this.flag(this.found);
         this.fig.dataset.dir = dir;
         this.fig.dataset.scale = this.cy.zoom().toFixed(2);
+      },
+      /** The height left for the canvas once its player (or the figure itself) stands right under
+       * the site's bar, where a deep link and every step bring the page. */
+      screen() {
+        const top = (this.fig.closest('#player') ?? this.fig).getBoundingClientRect().top;
+        const above = this.$refs.canvas.getBoundingClientRect().top - top;
+        return innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - above - 16;
       },
       /** The controls of the player this drawing stands in; null outside of one. */
       bar() {
@@ -423,7 +461,7 @@
         // reaches past the canvas.
         const pad = 12;
         const z = Math.min(1, (w - 2 * pad) / bb.w);
-        if (!this.full && bb.h * z > this.cy.height() - 2 * pad) {
+        if (!this.whole && !this.full && bb.h * z > this.cy.height() - 2 * pad) {
           this.cy.zoom(z);
           this.cy.pan({ x: (w - bb.w * z) / 2 - bb.x1 * z, y: pad - bb.y1 * z });
         } else {

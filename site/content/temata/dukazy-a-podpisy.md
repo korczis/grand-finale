@@ -398,11 +398,6 @@ path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 title = "Skupina: Kryptografické potvrzení · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory detekce."
-path = "konektory/detekce/co-dela/"
-title = "Co dělá · Konektory detekce"
-
-[[extra.groups.items]]
 description = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší. Konektory detekce s touto hodnotou: 7."
 path = "konektory/detekce/co-dela/prenos/"
 title = "Co dělá: přenos · Konektory detekce"
@@ -416,11 +411,6 @@ title = "Co dělá: ověření identity · Konektory detekce"
 description = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí. Konektory detekce s touto hodnotou: 3."
 path = "konektory/detekce/co-dela/vnejsi-dukaz/"
 title = "Co dělá: vnější důkaz · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav. Konektory detekce s touto hodnotou: 2."
-path = "konektory/detekce/co-dela/pozorovani/"
-title = "Co dělá: pozorování · Konektory detekce"
 
 [[extra.groups.items]]
 description = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy se neuvádí výš. Přehled pro konektory detekce."
@@ -518,9 +508,19 @@ path = "konektory/detekce/pravidelny-heartbeat/"
 title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
 
 [[extra.groups.items]]
+description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.groups.items]]
 description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
 path = "konektory/predani/oznameni-v-messengeru/"
 title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+
+[[extra.groups.items]]
+description = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
 
 [[extra.groups.items]]
 description = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."

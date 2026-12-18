@@ -294,19 +294,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [extra.text]
 configure = ["Vyber repozitáře a pro každý jednoho nástupce.", "Ověř účet nástupce přímo s ním, ne podle jména na profilu.", "Pokud forge nabízí vlastní nastavení nástupce účtu, použij ho; plán ho jen doplní.", "Domluv se s nástupcem, že převod přijme, a jak dlouho na to podle forge má.", "Vyzkoušej v simulaci, co se stane, když se koordinátoři neshodnou."]

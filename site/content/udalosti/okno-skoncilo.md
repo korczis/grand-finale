@@ -66,9 +66,19 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 10
+offset = "+21d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 15
+offset = "+26d"
 
 [[extra.cases.hits]]
 label = "Plán pozastaven"
@@ -291,6 +301,10 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.trace]]
+id = ".route"
+label = "Pravidlo vybralo další krok"
 
 [[extra.trace]]
 id = "pause."

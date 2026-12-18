@@ -4,7 +4,7 @@ version: 1
 kind: rule
 title: Every node graph is the one graph component, fits its reader's width and zooms by hand
 description: A node graph on the site is drawn only by the gfGraph component (Cytoscape.js laid out by ELK, js/gf-graph.js) from a grand-finale.graph/v1 projection that cargo xtask gen derives; it chooses its orientation by width, never makes the page scroll sideways, reads at full size on a desktop, keeps the page's own scrolling and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag, buttons and keys, with a text version derived from the same projection.
-statement: A change that shows a graph of nodes and edges mounts it through site/templates/gf/parts/graph.html with a projection from cargo xtask gen, never as a hand-drawn or generated SVG of the topology, a second graph library or a typed list of positions; tests/e2e/graph.spec.mjs keeps every graph page at no sideways scroll, no overlapping nodes, at least 0.85 scale from 768 px and 0.65 at 390 px, and every gesture working, and the coverage gate keeps gf-graph.js at 100 % of its lines.
+statement: A change that shows a graph of nodes and edges mounts it through site/templates/gf/parts/graph.html with a projection from cargo xtask gen, never as a hand-drawn or generated SVG of the topology, a second graph library or a typed list of positions; tests/e2e/graph.spec.mjs keeps every graph page at no sideways scroll, no overlapping nodes, at least 0.85 scale from 768 px and 0.65 at 390 px (a player may go down to 0.72 on a wide but low screen, to show the whole drawing), tests/e2e/how.spec.mjs keeps a player's whole drawing on one screen with its controls beside it, and every gesture working, and the coverage gate keeps gf-graph.js at 100 % of its lines.
 status: active
 class: blocking
 depends_on: [project.visual-stack@1, project.bilingual-parity@1]
@@ -41,5 +41,13 @@ on other pages the same SVG shrank to unreadable labels.
    line and dims the rest.
 5. **A text version** of every node and edge, rendered at build time from the same projection,
    works without JavaScript and by keyboard, and selects its node in the drawing.
-6. **Load on use.** Cytoscape.js and ELK are self-hosted and load when the figure nears the
+6. **A player shows everything at once.** From 1024 px the canvas holds the whole drawing: it
+   shrinks to the height of the screen as far as its words stay readable (0.72) and is never cut.
+   What the reader operates (the choice of situation, the steps, the explanation) stands beside
+   it, never below it, and a thing is chosen in one place, never in a second menu. A phone shows
+   about half a screen of the drawing that follows the step, with the controls at its bottom.
+7. **Outcomes in words.** An outcome is drawn, listed and inspected in the language of the page
+   (`outcome_<id>` in `registry/site.toml`, carried by the projection); a route the principal
+   named keeps its name. A finished plan draws only the outcomes that lead somewhere.
+8. **Load on use.** Cytoscape.js and ELK are self-hosted and load when the figure nears the
    viewport; a failure is said and the text version stays.

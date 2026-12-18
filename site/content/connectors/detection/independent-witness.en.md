@@ -914,24 +914,24 @@ kind = "evidence type"
 ref = "evidence.attestation"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
 id = "handover"
 path = "en/topics/safe-handover/"
 title = "Safe handover"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [extra.text]
 configure = ["Choose someone who gains nothing from the plan and does not know the beneficiaries.", "Register their public key and mark them independent.", "Decide which effects require at least one independent voice.", "Try the archive handover in the simulation, with friends and a witness agreeing."]

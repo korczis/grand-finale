@@ -27,10 +27,10 @@ for (const url of ALL) {
     await open(page, url);
     expect(await shown(page), url).toEqual(['story']);
     await expect(page.getByRole('tab'), url).toHaveCount(VIEWS.length);
-    const steps = await page.locator('#view-audit ol > li').count();
+    const steps = await page.locator('#view-audit [data-record-step]').count();
     expect(steps, url).toBeGreaterThan(0);
-    await expect(page.locator('[data-timeline] a'), url).toHaveCount(steps);
-    await expect(page.locator('[data-narrate]'), url).toHaveCount(steps);
+    await expect(page.locator('#view-timeline [data-step]'), url).toHaveCount(steps);
+    await expect(page.locator('#view-flow [data-step]'), url).toHaveCount(steps);
     // Every row says how the engine ended it; an unproved claim never reaches the page.
     for (const end of await page.locator('[data-engine-end]').allTextContents()) expect(end.trim(), url).not.toBe('');
     expect(page.consoleErrors).toEqual([]);
@@ -116,13 +116,13 @@ test('back and forward walk the views, and an address opens its view, step or re
   await page.goto('about:blank');
   await open(page, `${ARCHIVE.en}?view=flow&step=99`);
   await expect(page.locator('[data-adjusted]')).toBeVisible();
-  expect(await step(page)).toBe(await page.locator('[data-timeline] a').count());
+  expect(await step(page)).toBe(await page.locator('#view-timeline [data-step]').count());
 });
 
 test('a step without a view opens where steps are played, also when the run has no such step', async ({ page }) => {
   await open(page, `${ARCHIVE.en}?step=5`);
   expect(await shown(page)).toEqual(['flow']);
-  await expect(page.locator('[data-narrate="5"]')).toBeVisible();
+  await expect(page.locator('#view-flow [data-step="5"]')).toBeVisible();
   await page.goto('about:blank');
   await open(page, `${ARCHIVE.en}?step=99`);
   expect(await shown(page)).toEqual(['flow']);
@@ -132,9 +132,9 @@ test('a step without a view opens where steps are played, also when the run has 
 test('the arrow keys and the space bar drive the flow', async ({ page }) => {
   await open(page, `${ARCHIVE.en}?view=flow&step=3`);
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('[data-narrate="4"]')).toBeVisible();
+  await expect(page.locator('#view-flow [data-step="4"]')).toBeVisible();
   await page.keyboard.press('ArrowLeft');
-  await expect(page.locator('[data-narrate="3"]')).toBeVisible();
+  await expect(page.locator('#view-flow [data-step="3"]')).toBeVisible();
   await page.keyboard.press(' ');
   await expect(page.locator('[data-play-small]')).toHaveAttribute('aria-label', 'Pause');
 });
@@ -144,13 +144,13 @@ test('back brings the step of that address, not only its view', async ({ page })
   await page.locator('[data-tab="timeline"]').click();
   // The tabs own the arrows while one has focus, and the keys work where the step is in sight.
   await page.evaluate(() => document.activeElement.blur());
-  await page.locator('[data-timeline] [aria-current=step]').scrollIntoViewIfNeeded();
+  await page.locator('#view-timeline [aria-current=step]').scrollIntoViewIfNeeded();
   for (let i = 0; i < 3; i += 1) await page.keyboard.press('ArrowRight');
   expect(await step(page)).toBe(8);
   await page.goBack();
   await expect.poll(() => shown(page)).toEqual(['flow']);
   await expect.poll(() => step(page)).toBe(5);
-  await expect(page.locator('[data-narrate="5"]')).toBeVisible();
+  await expect(page.locator('#view-flow [data-step="5"]')).toBeVisible();
 });
 
 test('a tab leaves the keys of the browser alone', async ({ page }) => {
@@ -176,30 +176,30 @@ for (const url of ALL) {
     const id = (await page.locator('#view-developer [data-scenario]').textContent()).trim();
     const { events } = JSON.parse(execFileSync(process.env.GF_CLI || 'target/debug/grand-finale',
       ['simulate', `fixtures/scenarios/${id}.scenario.json`, '--json'], { cwd: ROOT, encoding: 'utf8' })).trace;
-    const said = await page.locator('#view-audit ol > li').evaluateAll((all) => all.map((li) => [li.dataset.rule, li.querySelector('dd').textContent.trim()]));
+    const said = await page.locator('#view-audit [data-record-step]').evaluateAll((all) => all.map((tr) => [tr.dataset.rule, tr.querySelector('[data-at]').dateTime]));
     expect(said, url).toEqual(events.map((e) => [e.rule, e.at]));
     // The timeline has the same steps at the same times, in the words of the record.
-    const line = await page.locator('[data-timeline] a').evaluateAll((all) => all.map((a) => a.textContent.replace(/\s+/g, ' ').trim()));
-    const words = await page.locator('#view-audit ol > li').evaluateAll((all) => all.map((li) => [...li.firstElementChild.children].map((x) => x.textContent.trim())));
-    words.forEach(([, at, , label], i) => expect(line[i].includes(at) && line[i].includes(label), `${url} ${i + 1}: ${line[i]}`).toBe(true));
+    const line = await page.locator('#view-timeline [data-step]').evaluateAll((all) => all.map((li) => [li.closest('[data-moment]').querySelector('time').dateTime, li.querySelector('[data-step-label]').textContent.trim()]));
+    const words = await page.locator('#view-audit [data-record-step]').evaluateAll((all) => all.map((tr) => [tr.querySelector('[data-at]').dateTime, tr.querySelector('[data-record-label]').textContent.trim()]));
+    expect(line, url).toEqual(words);
   });
 }
 
 test('a step keeps its place in every view, and keys move it only where a step is shown', async ({ page }) => {
   await open(page, `${ARCHIVE.en}?view=timeline&step=4`);
-  const now = page.locator('[data-timeline] [aria-current=step]');
-  await expect(now).toHaveAttribute('href', '#s4');
+  const now = page.locator('#view-timeline [aria-current=step]');
+  await expect(now).toHaveAttribute('data-step', '4');
   await page.keyboard.press('ArrowRight');
-  await expect(now).toHaveAttribute('href', '#s5');
+  await expect(now).toHaveAttribute('data-step', '5');
   await page.locator('[data-tab="story"]').click();
   await page.evaluate(() => document.activeElement.blur());
   await page.keyboard.press('ArrowRight');
   expect(await step(page), 'the story shows no step').toBe(5);
   // A moment chosen on the timeline is shown in the graph.
   await page.locator('[data-tab="timeline"]').click();
-  await page.locator('[data-timeline] a[href="#s7"]').click();
+  await page.locator('#view-timeline [data-step="7"] a').first().click();
   await expect.poll(() => shown(page)).toEqual(['flow']);
-  await expect(page.locator('[data-narrate="7"]')).toBeVisible();
+  await expect(page.locator('#view-flow [data-step="7"]')).toBeVisible();
   await page.waitForSelector('[data-graph][data-dir]');
   const node = await page.evaluate(() => document.querySelector('[data-scenario-views]').parentElement._x_dataStack[0].nodes[6]);
   await expect.poll(() => page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.now').map((n) => n.id()))).toEqual([node]);

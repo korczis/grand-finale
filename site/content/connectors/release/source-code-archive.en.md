@@ -290,19 +290,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 
 [extra.text]
 configure = ["Pick the repositories and prepare a full copy with history and issues.", "Review the history and remove passwords, keys and third-party personal data.", "Register your successors' public keys and verify them with them directly.", "Decide how often you refresh the archive so it does not go stale.", "Run the whole handover in the simulation: silence, friends, quorum, hold, delivery."]

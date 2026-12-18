@@ -258,24 +258,14 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 
 [extra.text]
 configure = ["Vyber repozitáře, které se smí zveřejnit; ostatní nech stranou.", "Projdi celou historii: žádná hesla, klíče, tokeny ani soukromá nastavení.", "Odstraň nebo anonymizuj osobní údaje třetích lidí v kódu, issues i commitech.", "Doplň licenci a README, aby bylo jasné, co smí ostatní s kódem dělat.", "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé předání.", "V simulaci si vyzkoušej, že podepsané odvolání během zadržení efekt zastaví."]

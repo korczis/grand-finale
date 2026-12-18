@@ -294,19 +294,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 
 [extra.text]
 configure = ["Pick the repositories and one successor for each.", "Verify the successor's account with them directly, not by the name on a profile.", "If the forge offers its own account successor setting, use it; the plan only complements it.", "Agree with the successor that they will accept, and how long the forge gives them to do so.", "Try in the simulation what happens when the coordinators do not agree."]

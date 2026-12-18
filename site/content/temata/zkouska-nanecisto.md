@@ -174,12 +174,12 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [[extra.cases.hits]]
-label = "Server plánu vidí jiný stav"
+label = "Server plánu vidí jiný stav (server B)"
 n = 14
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "Kolo bez shody"
+label = "Kolo bez shody (server B)"
 n = 15
 offset = "+11d"
 

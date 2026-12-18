@@ -209,7 +209,8 @@
         this.$nextTick(() => {
           window.dispatchEvent(new CustomEvent('gf:trace', { detail: path }));
           this.mark();
-          if (asked()) this.focus(false);
+          // A link to a step opens on the player, wherever the browser put the anchor.
+          if (asked()) this.focus(false, true);
         });
       },
     }));
