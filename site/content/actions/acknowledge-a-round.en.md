@@ -11,7 +11,9 @@ catalog_key = "actions"
 consequences = ["Enough matching acknowledgments open the hold, during which the plan's author can still stand everything down.", 'A different view or a "hold" vote fails the round; with no agreement in any round, the plan pauses.', "An acknowledgment cannot be used for another cycle, action or round."]
 example = """After Petra's friends reach their quorum, a round opens for the action "hand over the archive". Two of three simulated coordinators sign the same evidence position, the threshold is met, and a two-day hold begins."""
 faq = []
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: Acknowledge a round: a coordinator signs what it sees"
+graph_src = "gen/graph/guide-actions-acknowledge-round.en.json"
+graphs = ["gen/graph/run-no-agreement.en.json"]
 id = "acknowledge-round"
 kind = "entry"
 kind_path = "en/actions/"
@@ -29,19 +31,19 @@ title_tag = "Acknowledge a round: a coordinator signs what it sees"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-no-agreement.en.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.en.json"
-start = 14
+start = 13
 title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -49,12 +51,12 @@ intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Check"
 offset = "+12d"
-then = "Paused: waiting for a person and a new authorized revision"
+then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.cases.decided.rule]
@@ -63,7 +65,7 @@ title = "Node agreement on the same state"
 
 [[extra.cases.hits]]
 label = "A node acknowledges the same state"
-n = 14
+n = 13
 offset = "+10d1h"
 
 [extra.cases.story]

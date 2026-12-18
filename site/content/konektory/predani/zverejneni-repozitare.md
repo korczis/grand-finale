@@ -8,9 +8,10 @@ title = "Zveřejnění soukromého repozitáře, když se neozveš"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/repository-visibility-change/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=repository-visibility,source-archive,repository-succession,github-release"
 family = "release"
-graph = "gen/connector-repository-visibility-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Autorizace a kontrola historie → Změna viditelnosti → Záznam výsledku"
+graph_src = "gen/graph/connector-repository-visibility.cs.json"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"
 id = "repository-visibility"
@@ -193,7 +194,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Archiv zdrojového kódu"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -213,7 +214,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Předání repozitáře nástupci"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -277,6 +278,10 @@ id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
 
+[extra.task]
+path = "konektory/predani/#zverejnit-pripraveny-obsah"
+title = "Zveřejnit připravený obsah"
+
 [extra.text]
 configure = ["Vyber repozitáře, které se smí zveřejnit; ostatní nech stranou.", "Projdi celou historii: žádná hesla, klíče, tokeny ani soukromá nastavení.", "Odstraň nebo anonymizuj osobní údaje třetích lidí v kódu, issues i commitech.", "Doplň licenci a README, aby bylo jasné, co smí ostatní s kódem dělat.", "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé předání.", "V simulaci si vyzkoušej, že podepsané odvolání během zadržení efekt zastaví."]
 demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: když během zadržení dorazí tvoje podepsané odvolání, efekt se nespustí. Samotnou změnu viditelnosti simulace zatím nemodeluje."
@@ -329,4 +334,46 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++

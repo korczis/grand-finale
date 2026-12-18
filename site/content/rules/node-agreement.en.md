@@ -9,7 +9,10 @@ weight = 7
 alt = "pravidla/shoda-uzlu/"
 alt_lang = "cs"
 engine_rules = ["coordination.agreed", "coordination.disagreement", "coordination.round_failed", "coordination.pause"]
-graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
+graph_alt = "How it decides: Node agreement on the same state"
+graph_focus = ""
+graph_src = "gen/graph/rule-node-agreement.en.json"
+graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-partition-recovery.en.json"]
 id = "node-agreement"
 kind = "rule"
 lang = "en"
@@ -91,17 +94,17 @@ sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.applied.steps]]
-label = "No node agreement: pause"
-n = 13
-offset = "+10d"
-
-[[extra.applied.steps]]
 label = "The round fails"
-n = 15
+n = 14
 offset = "+11d"
 
 [[extra.applied.steps]]
 label = "The round fails"
+n = 17
+offset = "+12d"
+
+[[extra.applied.steps]]
+label = "No node agreement: pause"
 n = 18
 offset = "+12d"
 
@@ -165,7 +168,7 @@ title = "Walking home at night: a missed check-in tells your people"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -176,7 +179,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -185,9 +188,9 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
@@ -227,7 +230,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -239,18 +242,18 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -280,7 +283,7 @@ title = "A confidential bundle and a stand-down in the hold"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-partition-recovery.en.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.en.json"
@@ -291,7 +294,7 @@ title = "The network splits and heals"
 at = "2027-01-16T10:00:00Z"
 cycle = 0
 detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.4:release.5"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -300,9 +303,9 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 20
-node = "release"
+node = "release.5"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+12d1h"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"

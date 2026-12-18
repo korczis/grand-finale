@@ -8,9 +8,10 @@ title = "Zveřejnění připraveného prohlášení nebo dokumentu"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/public-document-release/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=public-document,public-evidence-archive,blog-post,static-website"
 family = "release"
-graph = "gen/connector-public-document-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Nezávislá autorizace → Zveřejnění dokumentu → Záznam výsledku"
+graph_src = "gen/graph/connector-public-document.cs.json"
 group = "publication"
 group_label = "Zveřejnění"
 id = "public-document"
@@ -321,14 +322,18 @@ path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
 
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+[extra.task]
+path = "konektory/predani/#zverejnit-pripraveny-obsah"
+title = "Zveřejnit připravený obsah"
 
 [extra.text]
 configure = ["Napiš dokument a nech ho přečíst editora nebo právníka.", "Odstraň metadata souborů a podrobnosti, podle kterých by šlo poznat zdroje nebo jiné lidi.", "Nastav nejdřív soukromé předání a zveřejnění až po něm.", "Nastav pro zveřejnění přísnější a nezávislé podmínky, třeba potvrzení editora.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]
@@ -382,4 +387,46 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
 +++

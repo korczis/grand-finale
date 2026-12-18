@@ -8,9 +8,10 @@ title = "Check in from Slack or Discord"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=team-chat-check-in,matrix-check-in,telegram-bot"
 family = "detection"
-graph = "gen/connector-team-chat-check-in-en.svg"
 graph_alt = "Signal path: You and your account → Slack or Discord and the bot → Platform signature and code check → Challenge and window check → The plan's rule"
+graph_src = "gen/graph/connector-team-chat-check-in.en.json"
 group = "channels"
 group_label = "Communication channels"
 id = "team-chat-check-in"
@@ -91,7 +92,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -111,7 +112,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -242,6 +243,10 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
+[extra.task]
+path = "en/connectors/detection/#answer-the-challenge"
+title = "Answer the challenge"
+
 [extra.text]
 configure = ["Ask the admin to allow the plan's bot.", "Pair your account with the plan using the code from setup.", "Choose how often a challenge comes and how long you have to answer.", "Add a channel that stays with you after you leave the workspace, such as email."]
 demo = "No simulation covers this channel yet. That routine activity does not confirm the cycle is shown by the automated activity simulation with commits, scheduled posts and a link scanner."
@@ -293,4 +298,46 @@ id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "activity-not-proof"
+label = "Activity recorded, confirms nothing"
+n = 4
+offset = "+1d"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+step = "en/simulate/activity-is-not-proof/?step=4#s4"
+title = "Activity is not confirmation"
+watch = "Mere activity is recorded, and does not count as a confirmation."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
 +++

@@ -11,7 +11,7 @@
     the URL (?case=<scenario>&step=N). Graph, timeline, explanation, rule and the run in the
     browser all show the same step of the same trace (gfCases in js/gf-sim.js). Without
     JavaScript the comparison below and the reference run carry every fact. -#}
-<div x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.reference }}')" @keydown.window="key($event)" data-cases>
+<div x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.reference }}', true)" @keydown.window="key($event)" data-cases>
 <section aria-labelledby="cases-h">
   <h2 id="cases-h" class="text-2xl font-bold text-heading"><a href="#cases-h" class="hover:text-fg-brand">{{ trans(key="how_cases_h", lang=lang) }}</a></h2>
   <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="how_cases_lead", lang=lang) }}</p>

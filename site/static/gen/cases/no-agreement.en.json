@@ -4,7 +4,7 @@
     "at": "2027-01-16T09:00:00Z",
     "cycle": 0,
     "detail": "round 1 failed: 1/2 acknowledgments by the deadline",
-    "edge": "quorum:met",
+    "edge": "release.3:release.4",
     "engine_rule": "coordination.round_failed",
     "gate": "stopped",
     "gate_label": "No, the cycle ended without it",
@@ -12,21 +12,21 @@
     "kind": "outcome",
     "kind_label": "outcome",
     "label": "The round fails",
-    "n": 18,
-    "node": "release",
+    "n": 17,
+    "node": "release.4",
     "node_kind": "action",
-    "node_name": "A pre-approved effect",
+    "node_name": "Check",
     "offset": "+12d",
     "rule": {
       "path": "en/rules/node-agreement/",
       "title": "Node agreement on the same state"
     },
-    "then": "Paused: waiting for a person and a new authorized revision",
+    "then": "No node agreement: pause",
     "waiting": "Paused: waiting for a person and a new authorized revision"
   },
   "end": "paused",
   "end_label": "The system stops and waits for a person",
-  "graph": "gen/graph/journalist.en.json",
+  "graph": "gen/graph/run-no-agreement.en.json",
   "id": "no-agreement",
   "moments": [
     {
@@ -68,7 +68,7 @@
     {
       "at": "2027-01-14T09:00:00Z",
       "first": 9,
-      "last": 13,
+      "last": 12,
       "name": "The friends' quorum is met",
       "offset": "+10d",
       "refused": false,
@@ -76,8 +76,8 @@
     },
     {
       "at": "2027-01-14T10:00:00Z",
-      "first": 14,
-      "last": 14,
+      "first": 13,
+      "last": 13,
       "name": "A node acknowledges the same state",
       "offset": "+10d1h",
       "refused": false,
@@ -85,8 +85,8 @@
     },
     {
       "at": "2027-01-15T09:00:00Z",
-      "first": 15,
-      "last": 16,
+      "first": 14,
+      "last": 15,
       "name": "The round fails",
       "offset": "+11d",
       "refused": false,
@@ -94,8 +94,8 @@
     },
     {
       "at": "2027-01-15T10:00:00Z",
-      "first": 17,
-      "last": 17,
+      "first": 16,
+      "last": 16,
       "name": "A node acknowledges the same state",
       "offset": "+11d1h",
       "refused": false,
@@ -103,7 +103,7 @@
     },
     {
       "at": "2027-01-16T09:00:00Z",
-      "first": 18,
+      "first": 17,
       "last": 18,
       "name": "The round fails",
       "offset": "+12d",
@@ -111,41 +111,104 @@
       "waited": "23h"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "elapsed"
-          },
-          {
-            "node": "policy",
-            "outcome": "escalate"
-          },
-          {
-            "node": "friends",
-            "outcome": "collected"
-          },
-          {
-            "node": "quorum",
-            "outcome": "met"
-          },
-          {
-            "node": "release",
-            "outcome": "paused"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:elapsed",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "friends:collected",
+      "friends:collected",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met"
+    ],
+    "graph": "gen/graph/journalist.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "A rule decides",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends agree",
+      "Friends agree",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "policy",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "quorum",
+      "quorum",
+      "release",
+      "release",
+      "release",
+      "release",
+      "release",
+      "release",
+      "release"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "policy",
+              "outcome": "escalate"
+            },
+            {
+              "node": "friends",
+              "outcome": "collected"
+            },
+            {
+              "node": "quorum",
+              "outcome": "met"
+            },
+            {
+              "node": "release",
+              "outcome": "paused"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -164,9 +227,9 @@
       "kind_label": "cycle",
       "label": "A new cycle opens",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "The schedule",
+      "node_name": "A check-in request",
       "offset": "+0m",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+7d)"
@@ -175,7 +238,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -195,7 +258,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.elapsed_healthy",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -219,7 +282,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "policy chose route 'escalate' (missed cycles 0, activity 0)",
-      "edge": "window:elapsed",
+      "edge": "window:policy",
       "engine_rule": "rhai.policy.escalate.route",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -243,7 +306,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "grace period 3d (bounds 1d..7d)",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "rhai.policy.escalate.grace_hours",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -267,7 +330,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "registered friends asked to attest until 2027-01-14T09:00:00Z",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "attestation.escalated",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -287,7 +350,7 @@
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "friend.ana attests no contact (basis recorded as digest only)",
-      "edge": "policy:escalate",
+      "edge": "step-7:friends.2",
       "engine_rule": "attestation.no_contact",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -296,9 +359,9 @@
       "kind_label": "accepted",
       "label": "A friend attests: no contact",
       "n": 7,
-      "node": "friends",
+      "node": "step-7",
       "node_kind": "attestation",
-      "node_name": "Friends are asked",
+      "node_name": "Accepted",
       "offset": "+8d",
       "rule": {
         "path": "en/rules/friend-attestation/",
@@ -311,7 +374,7 @@
       "at": "2027-01-12T15:00:00Z",
       "cycle": 0,
       "detail": "friend.ben attests no contact (basis recorded as digest only)",
-      "edge": "policy:escalate",
+      "edge": "step-8:friends.2",
       "engine_rule": "attestation.no_contact",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -320,9 +383,9 @@
       "kind_label": "accepted",
       "label": "A friend attests: no contact",
       "n": 8,
-      "node": "friends",
+      "node": "step-8",
       "node_kind": "attestation",
-      "node_name": "Friends are asked",
+      "node_name": "Accepted",
       "offset": "+8d6h",
       "rule": {
         "path": "en/rules/friend-attestation/",
@@ -335,7 +398,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "2 no-contact attestation(s), 0 conflicted",
-      "edge": "policy:escalate",
+      "edge": "friends:friends.2",
       "engine_rule": "attestation.collected",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -344,9 +407,9 @@
       "kind_label": "outcome",
       "label": "The friends' window ends",
       "n": 9,
-      "node": "friends",
+      "node": "friends.2",
       "node_kind": "attestation",
-      "node_name": "Friends are asked",
+      "node_name": "The friends' replies",
       "offset": "+10d",
       "then": "The policy proposes, the host checked bounds",
       "waiting": "A node acknowledges the same state (+10d1h)"
@@ -355,7 +418,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "threshold 2 of 3",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "rhai.policy.escalate.threshold",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -366,7 +429,7 @@
       "n": 10,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Friends agree",
+      "node_name": "Did enough friends confirm?",
       "offset": "+10d",
       "rule": {
         "path": "en/rules/policy-proposes-host-enforces/",
@@ -379,7 +442,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "2 distinct friends of 2 required attest no contact",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "quorum.met",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -390,7 +453,7 @@
       "n": 11,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Friends agree",
+      "node_name": "Did enough friends confirm?",
       "offset": "+10d",
       "rule": {
         "path": "en/rules/friends-quorum/",
@@ -403,7 +466,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z",
-      "edge": "quorum:met",
+      "edge": "quorum:release",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -414,32 +477,8 @@
       "n": 12,
       "node": "release",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Servers are asked",
       "offset": "+10d",
-      "then": "No node agreement: pause",
-      "waiting": "A node acknowledges the same state (+10d1h)"
-    },
-    {
-      "at": "2027-01-14T09:00:00Z",
-      "cycle": 0,
-      "detail": "no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)",
-      "edge": "quorum:met",
-      "engine_rule": "coordination.pause",
-      "gate": "waiting",
-      "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
-      "intervene": "You (late reply or stand-down) and the servers (acknowledge or hold)",
-      "kind": "status",
-      "kind_label": "status",
-      "label": "No node agreement: pause",
-      "n": 13,
-      "node": "release",
-      "node_kind": "action",
-      "node_name": "A pre-approved effect",
-      "offset": "+10d",
-      "rule": {
-        "path": "en/rules/node-agreement/",
-        "title": "Node agreement on the same state"
-      },
       "then": "A node acknowledges the same state",
       "waiting": "A node acknowledges the same state (+10d1h)"
     },
@@ -447,7 +486,7 @@
       "at": "2027-01-14T10:00:00Z",
       "cycle": 0,
       "detail": "coord.a acknowledges (1/2)",
-      "edge": "quorum:met",
+      "edge": "step-13:release.2",
       "engine_rule": "coordination.ack",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -455,10 +494,10 @@
       "kind": "accepted",
       "kind_label": "accepted",
       "label": "A node acknowledges the same state",
-      "n": 14,
-      "node": "release",
+      "n": 13,
+      "node": "step-13",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Accepted",
       "offset": "+10d1h",
       "then": "The round fails",
       "waiting": "The round fails (+11d)"
@@ -467,7 +506,7 @@
       "at": "2027-01-15T09:00:00Z",
       "cycle": 0,
       "detail": "round 0 failed: 1/2 acknowledgments by the deadline",
-      "edge": "quorum:met",
+      "edge": "release:release.2",
       "engine_rule": "coordination.round_failed",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -475,10 +514,10 @@
       "kind": "outcome",
       "kind_label": "outcome",
       "label": "The round fails",
-      "n": 15,
-      "node": "release",
+      "n": 14,
+      "node": "release.2",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Check",
       "offset": "+11d",
       "rule": {
         "path": "en/rules/node-agreement/",
@@ -491,7 +530,7 @@
       "at": "2027-01-15T09:00:00Z",
       "cycle": 0,
       "detail": "round 1: coordinators must acknowledge evidence position 6 by 2027-01-16T09:00:00Z",
-      "edge": "quorum:met",
+      "edge": "release.2:release.3",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -499,10 +538,10 @@
       "kind": "request",
       "kind_label": "request",
       "label": "A node-agreement round opens",
-      "n": 16,
-      "node": "release",
+      "n": 15,
+      "node": "release.3",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Servers are asked",
       "offset": "+11d",
       "then": "A node acknowledges the same state",
       "waiting": "A node acknowledges the same state (+11d1h)"
@@ -511,7 +550,7 @@
       "at": "2027-01-15T10:00:00Z",
       "cycle": 0,
       "detail": "coord.a acknowledges (1/2)",
-      "edge": "quorum:met",
+      "edge": "step-16:release.4",
       "engine_rule": "coordination.ack",
       "gate": "waiting",
       "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
@@ -519,10 +558,10 @@
       "kind": "accepted",
       "kind_label": "accepted",
       "label": "A node acknowledges the same state",
-      "n": 17,
-      "node": "release",
+      "n": 16,
+      "node": "step-16",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Accepted",
       "offset": "+11d1h",
       "then": "The round fails",
       "waiting": "The round fails (+12d)"
@@ -531,7 +570,7 @@
       "at": "2027-01-16T09:00:00Z",
       "cycle": 0,
       "detail": "round 1 failed: 1/2 acknowledgments by the deadline",
-      "edge": "quorum:met",
+      "edge": "release.3:release.4",
       "engine_rule": "coordination.round_failed",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -539,10 +578,34 @@
       "kind": "outcome",
       "kind_label": "outcome",
       "label": "The round fails",
-      "n": 18,
-      "node": "release",
+      "n": 17,
+      "node": "release.4",
       "node_kind": "action",
-      "node_name": "A pre-approved effect",
+      "node_name": "Check",
+      "offset": "+12d",
+      "rule": {
+        "path": "en/rules/node-agreement/",
+        "title": "Node agreement on the same state"
+      },
+      "then": "No node agreement: pause",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-16T09:00:00Z",
+      "cycle": 0,
+      "detail": "no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)",
+      "edge": "release.4:release.5",
+      "engine_rule": "coordination.pause",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "status",
+      "kind_label": "status",
+      "label": "No node agreement: pause",
+      "n": 18,
+      "node": "release.5",
+      "node_kind": "action",
+      "node_name": "Pause",
       "offset": "+12d",
       "rule": {
         "path": "en/rules/node-agreement/",
