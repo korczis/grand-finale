@@ -117,6 +117,32 @@ test('the reader changes an example and the engine decides again', async ({ page
   expect(page.consoleErrors).toEqual([]);
 });
 
+// A result on the screen is the answer to the example and the events the reader sees (I0217).
+test('a result goes when the events change, and one that comes late is not shown', async ({ page }) => {
+  await page.goto(`${BASE}en/rules/deliberate-confirmation/`);
+  const box = page.locator('[data-rule-run]');
+  const run = box.locator('[data-rule-run-button]');
+  const result = box.locator('[data-rule-result]');
+  // The data of the first run is held back, as on a slow line, until the reader has moved on.
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await page.route('**/sim/rule/deliberate-confirmation.json', async (route) => { await held; await route.fallback(); });
+  const asked = page.waitForRequest('**/sim/rule/deliberate-confirmation.json');
+  await run.click();
+  await asked;
+  await expect(run).toBeDisabled();
+  await box.locator('[data-pick="refuses"]').check();
+  release();
+  await expect(run).toBeEnabled();
+  await expect(result).toBeHidden();
+  // Asked again, the example on the screen is answered; switching one of its events off takes the answer away.
+  await run.click();
+  await expect(result).toBeVisible();
+  await box.locator('[data-events-of="1"] [data-event-n]').first().uncheck();
+  await expect(result).toBeHidden();
+  expect(page.consoleErrors).toEqual([]);
+});
+
 test('a plan that never opens a cycle is shown without a time, and a refused proposal says it was refused', async ({ page }) => {
   await page.goto(`${BASE}en/rules/authorized-revision/`);
   await expect(page.locator('[data-example="refuses"] [data-event]')).toHaveText('status · plan.unauthorized');

@@ -789,14 +789,20 @@
       toggle(example, n, on) {
         const off = this.off[example].filter((x) => x !== n);
         this.off[example] = on ? off : [...off, n];
+        this.result = null; // it was the answer to the events as they were
       },
       async run() {
+        const { pick } = this;
+        const off = this.off[pick];
+        // toggle() writes a new list, so the same list means the same events.
+        const asked = () => this.pick === pick && this.off[pick] === off;
         this.busy = true;
         this.error = '';
         try {
           const [call, data] = await Promise.all([load(), fetchJson(url)]);
-          const ex = data.examples[this.pick];
-          const events = ex.scenario.events.filter((_, i) => !this.off[this.pick].includes(i));
+          if (!asked()) return;
+          const ex = data.examples[pick];
+          const events = ex.scenario.events.filter((_, i) => !off.includes(i));
           const r = call({ op: 'simulate', plan: ex.plan, scenario: { ...ex.scenario, events } });
           const own = (e) => data.engine_rules.some((x) => x === e.rule || (x.endsWith('.') && e.rule.startsWith(x)));
           const named = (e) => e.rule === ex.expect.rule && e.kind === ex.expect.kind;
@@ -807,7 +813,7 @@
           };
         } catch (e) {
           this.result = null;
-          this.error = String(e.message || e);
+          if (asked()) this.error = String(e.message || e);
         } finally {
           this.busy = false;
         }

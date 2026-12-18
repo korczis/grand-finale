@@ -1,7 +1,9 @@
 // No control of a graph stands on one of its nodes (I0217, rule project.graphs-are-responsive). A
 // player on a wide screen lays the figure's buttons over the canvas; the drawing keeps clear of
 // them. The pages come from the sitemap: every page with a graph, and of the pages of one section
-// that draw the same graph the same way, the first.
+// that draw the same graph the same way, the first. A scenario opens on another view and the plan
+// editor draws once the reader is there, so the test goes there; a page whose graph was never drawn
+// fails.
 import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const WIDTHS = [390, 1024, 1280, 1440, 1920];
@@ -43,14 +45,23 @@ for (let lane = 0; lane < LANES; lane++) {
     const mine = urls.filter((_, i) => i % LANES === lane);
     test.setTimeout(20_000 + mine.length * 10_000);
     const found = [];
+    const undrawn = [];
     for (const url of mine) {
       await page.setViewportSize({ width: WIDTHS[0], height: 900 });
       await page.goto(url);
+      const shown = page.locator('[data-graph]:visible');
+      if (!(await shown.count())) {
+        if (await page.locator('[data-view="flow"]').count()) await page.goto(`${url}?view=flow`);
+        else await page.locator('#editor').scrollIntoViewIfNeeded({ timeout: 5000 }).catch(() => {});
+        await shown.first().waitFor({ timeout: 10_000 }).catch(() => {});
+      }
+      if (!(await shown.count())) {
+        undrawn.push(rel(url));
+        continue;
+      }
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
-        const fig = page.locator('[data-graph]:visible').first();
-        // A graph that waits for the reader (the plan editor) is not drawn yet.
-        if (!(await fig.count())) continue;
+        const fig = shown.first();
         await fig.scrollIntoViewIfNeeded();
         // The component says for which canvas width the drawing on the screen was laid out.
         await expect.poll(() => fig.evaluate((f) => Number(f.dataset.width) === f.querySelector('[data-graph-canvas]').clientWidth), { message: `${rel(url)} drawn at ${width}`, timeout: 15_000 }).toBe(true);
@@ -59,6 +70,7 @@ for (let lane = 0; lane < LANES; lane++) {
       }
     }
     expect(found, 'nodes under a button').toEqual([]);
+    expect(undrawn, 'pages whose graph was never drawn').toEqual([]);
     expect(page.consoleErrors).toEqual([]);
   });
 }

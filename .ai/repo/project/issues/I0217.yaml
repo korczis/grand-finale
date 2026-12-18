@@ -15,6 +15,7 @@ scope:
   - "site/templates/gf/own_keys.html"
   - "site/templates/base.html"
   - "site/static/js/gf-graph.js"
+  - "site/static/js/gf-sim.js"
   - "tests/e2e/"
   - ".ai/repo/rules/project/"
   - ".ai/repo/project/issues/I0217.yaml"
@@ -25,6 +26,8 @@ acceptance_criteria:
   - "Every target is a page of the build, and an anchor target exists on its page"
   - "No button of the figure covers a node at 390, 1024, 1280, 1440 and 1920 px on any page with a graph; without the fix the test lists contact-outage and silence-and-uncertainty in both languages at 1280 and 1440 px"
   - "project.every-heading-and-card-leads-to-its-page has a new version that names these page families"
+  - "The graph test opens the view a scenario draws its graph in and the plan editor, and a page whose graph was never drawn fails it"
+  - "On a rule page a result stands only for the example and the events on the screen: a switched event takes it away, and an answer that comes after the reader moved on is not shown; the test fails without either half"
 validation:
   - "cargo xtask gen --check"
   - "npm run test:e2e"
