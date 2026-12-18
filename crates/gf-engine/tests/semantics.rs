@@ -542,6 +542,40 @@ fn an_effect_once_given_is_not_taken_back_by_a_later_entry() {
     }
 }
 
+/// Also where the hold lasts no time at all, as the safety notices of a ride do: the deadline the status
+/// names is enough to reach the effect, and the effect keeps the end of the hold as its time.
+#[test]
+fn a_host_that_wakes_at_the_named_deadline_reaches_the_effect() {
+    let mut holds = std::collections::BTreeSet::new();
+    for s in all_scenarios() {
+        if s.expect.as_ref().is_none_or(|x| x.state != "effected") {
+            continue;
+        }
+        let p = plan(&s.plan);
+        let r = run(&p, &s);
+        let effect = r.trace.intents.last().unwrap();
+        let end = parse_instant(&effect.at).unwrap();
+        let hold = p.nodes.iter().find_map(|n| match &n.spec {
+            NodeSpec::Action { hold, .. } if n.id == effect.node => Some(hold.clone()),
+            _ => None,
+        });
+        holds.insert(hold.unwrap());
+        let seen = |now: i64| {
+            let mut log = r.log.clone();
+            log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+            evaluate(&p, &log, now)
+        };
+        let waiting = seen(end);
+        assert_eq!(waiting.status.state, "awaiting", "{}", s.id);
+        assert!(waiting.intents.iter().all(|i| i != effect), "{}", s.id);
+        let wake = waiting.status.next_deadline.unwrap();
+        let done = seen(parse_instant(&wake).unwrap());
+        assert_eq!(done.status.state, "effected", "{}", s.id);
+        assert_eq!(done.intents.last(), Some(effect), "{}", s.id);
+    }
+    assert!(holds.contains("0m") && holds.len() > 1, "{holds:?}");
+}
+
 /// The plan that acts on the second miss in a row, with the friends' quorum met in the second cycle.
 fn two_misses() -> (Plan, Scenario) {
     let mut s = scenario("cautious-policy");

@@ -103,7 +103,8 @@ one with its future time (I0210).
   `a_miss_that_was_an_outage_never_counts_towards_a_release`,
   `an_answer_forgives_a_miss_that_was_an_outage`,
   `a_report_cannot_be_received_before_it_is_true`,
-  `an_effect_once_given_is_not_taken_back_by_a_later_entry`.
+  `an_effect_once_given_is_not_taken_back_by_a_later_entry`,
+  `a_host_that_wakes_at_the_named_deadline_reaches_the_effect`.
 - Point 10 and the two consequences before the last come from the review of #110, which ran 6,000 random
   logs against the engine and found the miss that still counted.
 - `registry/exceptions.toml`: `contact-outage`, rows `outage-said-late` (the friends, the rounds, the
