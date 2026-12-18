@@ -285,6 +285,45 @@ mod tests {
         assert!(v["result"]["node_kinds"].as_array().unwrap().len() >= 9);
     }
 
+    /// The preview the editor shows: worded from the request's own strings, and an edit changes the
+    /// sentence it is about and no other. Without the words the call names what is missing.
+    #[test]
+    fn describe_says_the_plan_in_the_request() {
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let read = |p: &str| -> Value {
+            serde_json::from_str(&std::fs::read_to_string(root.join(p)).unwrap()).unwrap()
+        };
+        let words = read("site/static/gen/words.en.json");
+        let mut plan = read("fixtures/plans/journalist.plan.json");
+        let ask = |plan: &Value, words: &Value| -> Value {
+            let req = json!({"op": "describe", "plan": plan, "words": words});
+            serde_json::from_str(&call(&req.to_string())).unwrap()
+        };
+        let lines = |v: &Value| -> Vec<String> {
+            v["result"]["sections"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|s| s["lines"].as_array().unwrap())
+                .map(|l| l["text"].as_str().unwrap().to_string())
+                .collect()
+        };
+        let before = ask(&plan, &words);
+        assert_eq!(before["result"]["schema"], "grand-finale.plan-in-words/v1");
+        assert_eq!(before["result"]["valid"], true);
+        for n in plan["nodes"].as_array_mut().unwrap() {
+            if n["id"] == "window" {
+                n["spec"]["duration"] = json!("8d");
+            }
+        }
+        let (before, after) = (lines(&before), lines(&ask(&plan, &words)));
+        let changed: Vec<&String> = after.iter().filter(|l| !before.contains(l)).collect();
+        assert_eq!(changed.len(), 1, "{changed:?}");
+        assert!(changed[0].contains("8 days"), "{changed:?}");
+        let missing = ask(&plan, &json!({}));
+        assert!(missing["error"].as_str().unwrap().contains("say_"));
+    }
+
     /// The drawing the editor shows is the one the site build writes: same plan, same words, same
     /// projection; an edit changes the node it touched and nothing else that is drawn.
     #[test]
