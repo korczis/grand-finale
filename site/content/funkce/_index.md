@@ -75,11 +75,11 @@ status_label = "implementováno v simulovaném jádře"
 title = "Vlastní pravidla plánu"
 
 [[extra.items]]
-description = "Sestav si plán jako schéma: kdo, kdy, za jakých podmínek. Ulož ho, vyexportuj a nech si hned spočítat, co by se stalo."
+description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
 path = "funkce/vizualni-editor/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
-title = "Vizuální editor plánu"
+title = "Editor plánu"
 
 [[extra.items]]
 description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."

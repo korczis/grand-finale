@@ -26,9 +26,9 @@ path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
 [extra.adr]
-id = "0003"
-path = ".ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
+id = "0007"
+path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
 description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
