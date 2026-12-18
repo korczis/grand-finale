@@ -1,0 +1,25 @@
+id: M009
+title: "Honest claims: every overclaim the 100e21b audit found is fixed before any feature grows on it"
+slug: m009
+order: 15
+priority: p0
+problem: "An independent claims-vs-code audit of production 100e21b found seven overclaims and four gaps where a page, README or machine channel says more than the code, tests or proofs show."
+outcome: "Each claim on every public surface states what the engine, a test or a Lean theorem shows, and the build refuses the classes of overclaim found."
+scope:
+  - "registry/"
+  - "xtask/"
+  - "site/"
+  - "crates/"
+  - "formal/"
+  - "README.md"
+  - ".github/workflows/"
+acceptance_criteria:
+  - "Every finding below is fixed on production"
+  - "A check refuses each class of overclaim where one can be derived"
+validation:
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+depends_on: []
+created_at: 2026-12-18
+updated_at: 2026-12-18

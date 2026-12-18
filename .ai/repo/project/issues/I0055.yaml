@@ -1,0 +1,25 @@
+id: I0055
+milestone: M009
+title: "Meta descriptions, og:description and llms.txt carry each connector's status"
+slug: status-in-machine-channels
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Search engines and language models read the same status as the page: every connector's meta and og description and its llms.txt line start with its honest-status label."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+scope:
+  - "xtask/"
+  - "site/templates/"
+  - "scripts/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Every connector page's meta and og description carries its status"
+  - "Every connector line in llms.txt carries its status"
+  - "A test checks all 60"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
