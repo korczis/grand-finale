@@ -553,12 +553,12 @@ test('findings are marked in the drawing at the step, the outcome and the connec
   expect(await marked('bad')).toEqual([]);
   expect(await marked('warn')).toEqual([]);
 
-  // Silence straight to the effect is refused at the effect.
+  // Silence straight to the effect is refused at the effect and at the connection that did it.
   await page.locator('[data-wires=window] summary').click();
   const elapsed = page.locator('[data-field="window.on:elapsed"]');
   const before = await elapsed.inputValue();
   await elapsed.selectOption('release');
-  await expect.poll(() => marked('bad')).toEqual(['release']);
+  await expect.poll(() => marked('bad')).toEqual(['release', 'window', 'window:elapsed', 'window:elapsed']);
   await figure.locator('[data-graph-text] summary').click();
   await expect(said.filter({ hasText: 'Fix: A route to the effect skips one of the safeguards' })).toHaveCount(1);
   await figure.locator('[data-graph-live]').getByRole('button', { name: /^A pre-approved effect/ }).click();
@@ -629,6 +629,145 @@ test('a step and its copy are told apart in the drawing', async ({ page }) => {
     .toEqual(['7 days to answer (window)', '7 days to answer (window-2)']);
   await page.locator('[data-node-fields="window-2"] [data-step-remove]').click();
   await expect.poll(() => canvas(page, "cy.nodes('.kind-window').map((n) => n.data('sub'))")).toEqual(['7 days to answer']);
+});
+
+/** Where a step or an outcome's port is on the screen. */
+async function spot(page, id) {
+  const at = await canvas(page, `cy.$id(${JSON.stringify(id)}).renderedPosition()`);
+  const box = await page.locator('[data-editor=graph] [x-ref=canvas]').boundingBox();
+  return { x: box.x + at.x, y: box.y + at.y };
+}
+
+// I0071: a connection is drawn in the graph, and one that skips a safeguard is refused there.
+test('a connection is drawn with the mouse, and one that skips a safeguard is refused where it is drawn', async ({ page }) => {
+  const figure = await openGraph(page);
+  const auth = page.locator('[data-editor=auth]');
+  const undo = page.locator('[data-editor=undo]');
+  const line = figure.locator('[data-graph-line]');
+  const prompt = figure.locator('[data-graph-unwire]');
+  const elapsed = page.locator('[data-field="window.on:elapsed"]');
+  const marked = () => canvas(page, "cy.elements('.bad').map((x) => x.data('edge') || x.id()).sort()");
+  await expect(auth).toHaveText('valid');
+  await expect.poll(() => canvas(page, "cy.nodes('.port').length")).toBeGreaterThan(5);
+  // The whole drawing is in view, so every step can be reached.
+  await figure.locator('[data-graph-full]').click();
+  await expect(figure).toHaveClass(/fixed!/);
+  await expect.poll(() => canvas(page, 'cy.height()')).toBeGreaterThan(500);
+
+  // Moving the drawing changes nothing that was signed.
+  const pan = await canvas(page, 'cy.pan()');
+  const blank = await page.locator('[data-editor=graph] [x-ref=canvas]').boundingBox();
+  await page.mouse.move(blank.x + 5, blank.y + 5);
+  await page.mouse.down();
+  await page.mouse.move(blank.x + 25, blank.y + 15, { steps: 4 });
+  await page.mouse.up();
+  expect(await canvas(page, 'cy.pan()')).not.toEqual(pan);
+  await expect(undo).toBeDisabled();
+  await figure.locator('[data-graph-fit]').click();
+
+  // From the port to the effect: the line follows, the step lights up, steps it may not lead to dim.
+  const from = await spot(page, 'port:window>elapsed');
+  const to = await spot(page, 'release');
+  const still = await canvas(page, 'cy.pan()');
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(to.x, to.y, { steps: 6 });
+  await expect(line).toBeVisible();
+  expect(await canvas(page, "cy.nodes('.aim').map((n) => n.id())")).toEqual(['release']);
+  expect(await canvas(page, "cy.nodes('.far').map((n) => n.id()).sort()")).toEqual(['schedule', 'window']);
+  expect(await canvas(page, 'cy.pan()'), 'the drawing stays while a line is drawn').toEqual(still);
+  await page.mouse.up();
+  await expect(line).toBeHidden();
+  await expect.poll(marked).toEqual(['release', 'window', 'window:elapsed', 'window:elapsed']);
+  await expect(figure.locator('[data-graph-inspector] [data-found=bad]')).toContainText('This connection cannot be used. A route to the effect skips one of the safeguards');
+  await page.keyboard.press('Escape');
+  await expect(figure).not.toHaveClass(/fixed!/);
+  await expect(elapsed).toHaveValue('release');
+  await expect(auth).toContainText('invalid');
+  await undo.click();
+  await expect(auth).toHaveText('valid');
+  await expect.poll(marked).toEqual([]);
+
+  // A release beside every step ends the line; so does Escape, without leaving full screen.
+  await figure.locator('[data-graph-full]').click();
+  // The step chosen before is still explained below the drawing, which keeps the larger part.
+  await expect(figure.locator('[data-graph-inspector]')).toBeVisible();
+  await expect.poll(() => canvas(page, 'cy.height()')).toBeGreaterThan(300);
+  expect(await figure.locator('[data-graph-inspector]').evaluate((el) => el.offsetHeight / window.innerHeight)).toBeLessThanOrEqual(0.36);
+  const again = await spot(page, 'port:window>elapsed');
+  await page.mouse.move(again.x, again.y);
+  await page.mouse.down();
+  await page.mouse.move(blank.x + 5, again.y + 60, { steps: 3 });
+  await page.mouse.up();
+  await expect(prompt).toHaveCount(0);
+  expect(await canvas(page, "cy.nodes('.far').length")).toBe(0);
+  await page.mouse.move(again.x, again.y);
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(prompt, 'a click on the port leaves the choice to the next click').toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(prompt).toHaveCount(0);
+  await expect(figure).toHaveClass(/fixed!/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-editor=redo]')).toBeEnabled();
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('a connection is made without drawing, and one that changes nothing keeps the signature', async ({ page }) => {
+  const figure = await openGraph(page);
+  const auth = page.locator('[data-editor=auth]');
+  const prompt = figure.locator('[data-graph-wiring]');
+  const text = figure.locator('[data-graph-live]');
+  await figure.locator('[data-graph-text] summary').click();
+  const choose = (name) => text.getByRole('button', { name }).click();
+  await choose(/^Friends are asked/);
+  const start = figure.locator('[data-graph-wire=collected]');
+  await start.click();
+  await expect(prompt).toContainText('collected: choose the step it leads to');
+  await expect(figure.locator('[data-graph-unwire]')).toBeFocused();
+  // A step it may not lead to is no choice, and a new width keeps what may be chosen.
+  await choose(/^The schedule/);
+  await expect(prompt).toContainText('collected');
+  await page.setViewportSize({ width: 700, height: 900 });
+  await expect(figure).toHaveAttribute('data-dir', 'DOWN');
+  await expect.poll(() => canvas(page, "cy.nodes('.far').map((n) => n.id()).sort()")).toEqual(['friends', 'schedule']);
+  await figure.locator('[data-graph-unwire]').click();
+  await expect(prompt).toBeEmpty();
+  await expect(figure.locator('[x-ref=canvas]')).toBeFocused();
+
+  // Where it already leads: the plan and its signature stay.
+  await start.click();
+  await text.locator('button').filter({ hasText: /^Friends agree/ }).click();
+  await expect(prompt).toBeEmpty();
+  await expect(auth).toHaveText('valid');
+  await expect(page.locator('[data-editor=undo]')).toBeDisabled();
+
+  // A click on a card in the drawing chooses it as well.
+  await start.click();
+  await page.evaluate(() => { document.querySelector('[data-editor=graph] [x-ref=canvas]').__gf.cy.$id('release').emit('tap'); });
+  await expect(page.locator('[data-field="friends.on:collected"]')).toHaveValue('release');
+  await expect(auth).toContainText('invalid');
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('on a phone a connection is asked for in a readable box and nothing reaches past the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const figure = await openGraph(page);
+  await expect(page.locator('[data-editor=scenario] option')).not.toHaveCount(0);
+  const past = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(await past(), 'the scenarios are loaded, whose long names set the width of their list').toBe(0);
+  await figure.locator('[data-graph-text] summary').click();
+  await figure.locator('[data-graph-live]').getByRole('button', { name: /^Time to reply/ }).click();
+  const start = figure.locator('[data-graph-wire=elapsed]');
+  const code = await start.locator('code').evaluate((c) => c.getClientRects().length && c.offsetHeight / parseFloat(getComputedStyle(c).lineHeight));
+  expect(code, 'the code stays on one line').toBeLessThan(1.5);
+  await start.click();
+  const box = figure.locator('[data-graph-wiring]');
+  const said = box.locator('p');
+  await expect(said).toContainText('choose the step it leads to');
+  expect((await said.boundingBox()).width).toBeGreaterThan((await box.boundingBox()).width * 0.85);
+  expect(await past()).toBe(0);
+  expect(page.consoleErrors).toEqual([]);
 });
 
 // What is wrong must be readable where it is said: every word and link of the findings reaches
