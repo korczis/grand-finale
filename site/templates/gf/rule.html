@@ -39,8 +39,10 @@
       <dl class="mt-1 grid gap-x-3 gap-y-1 text-base sm:text-sm sm:grid-cols-[11rem_1fr]">
         <dt class="text-body-subtle">{{ w.engine_wrote }}</dt>
         <dd><code class="break-all rounded-base bg-neutral-secondary-medium px-1.5 py-0.5 text-heading" data-event>{{ e.event.kind }} · {{ e.event.rule }}</code><span class="mt-1 block break-words font-mono text-sm text-body" lang="en" data-detail>{{ e.event.detail }}</span></dd>
+        {%- if e.event.offset %}
         <dt class="text-body-subtle">{{ w.when }}</dt>
-        <dd class="font-mono">{{ e.event.offset }}</dd>
+        <dd class="font-mono" data-when>{{ w.cycle }} {{ e.event.cycle }} · {{ e.event.offset }}</dd>
+        {%- endif %}
         <dt class="text-body-subtle">{{ w.ended }}</dt>
         <dd>{% set sv = e.end %}{% set svl = e.end_label %}{% include "gf/parts/state.html" %}{% if e.cycles | length > 1 %} <span class="text-sm text-body-subtle">({{ w.cycles }}: {{ e.cycles | join(sep=", ") }})</span>{% endif %}</dd>
       </dl>
@@ -97,8 +99,10 @@
 <section class="mt-8" id="evidence" aria-labelledby="evd">
   <h2 id="evd" class="mb-2 text-xl font-bold text-heading">{{ trans(key="evidence", lang=lang) }}</h2>
   <dl class="grid gap-x-4 gap-y-2 text-base sm:text-sm sm:grid-cols-[12rem_1fr]">
-    {%- if ex.enforced is defined %}
+    {%- if ex.enforced.function is defined %}
     <dt class="text-body-subtle">{{ w.function }}</dt><dd><a class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand underline hover:no-underline" href="{{ ex.enforced.function.url }}" data-enforced="function">{{ ex.enforced.function.name }} ({{ ex.enforced.function.path }}:{{ ex.enforced.function.line }})</a></dd>
+    {%- endif %}
+    {%- if ex.enforced.test is defined %}
     <dt class="text-body-subtle">{{ w.test }}</dt><dd><a class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand underline hover:no-underline" href="{{ ex.enforced.test.url }}" data-enforced="test">{{ ex.enforced.test.name }} ({{ ex.enforced.test.path }}:{{ ex.enforced.test.line }})</a></dd>
     {%- endif %}
     <dt class="text-body-subtle">{{ trans(key="source", lang=lang) }}</dt><dd><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ ex.source.url }}">{{ ex.source.path }}</a></dd>

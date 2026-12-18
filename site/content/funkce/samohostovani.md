@@ -310,7 +310,7 @@ href = "funkce/samohostovani/#rules"
 surface = "rules"
 
 [[extra.presence]]
-count = 2
+count = 3
 href = "funkce/samohostovani/#tests"
 surface = "tests"
 
@@ -352,6 +352,10 @@ title = "Servery se musí shodnout"
 [extra.task]
 path = "funkce/#vyzkouset-a-provozovat"
 title = "Vyzkoušet a provozovat"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.tests]]
 path = "fixtures/scenarios/no-agreement.scenario.json"

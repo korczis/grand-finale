@@ -83,6 +83,7 @@ verdict = "accepts"
 verdict_label = "Accepts"
 
 [extra.examples.event]
+cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 kind = "request"
 offset = "+0m"
@@ -117,7 +118,6 @@ verdict_label = "Refuses"
 [extra.examples.event]
 detail = "revision 1 is not authorized by the principal (missing): paused"
 kind = "status"
-offset = "+20822d9h"
 rule = "plan.unauthorized"
 
 [[extra.examples.events]]
@@ -282,6 +282,7 @@ example = "Example"
 examples_h = "What the rule accepts and what it refuses"
 examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
 function = "Function"
+kind_violation = "The host refused what the policy proposed"
 left_out = "left out"
 nothing = "This rule decided nothing in this run."
 open_sim = "Open the scenario's simulation"
@@ -297,5 +298,5 @@ test = "Test"
 try_h = "Change the example and run the engine"
 try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
 unsigned = "the plan without the principal's signature"
-when = "When, from the cycle's start"
+when = "Cycle, and time from its start"
 +++

@@ -8,13 +8,20 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { parse } from 'smol-toml';
 import { BASE, ROOT, expect, fileFor, LIVE, siteText, sitemapUrls, test } from './fixtures.mjs';
 
+const rules = parse(fs.readFileSync(path.join(ROOT, 'registry/rules.toml'), 'utf8')).rule;
+/** The registry's rule a page shows, by the last part of its address. */
+const ruleOf = (url) => {
+  const slug = url.split('/').at(-2);
+  return rules.find((r) => (url.includes('/en/') ? r.slug_en : r.slug_cs) === slug);
+};
 const rulePages = sitemapUrls().filter((u) => /\/(pravidla|en\/rules)\/[^/]+\/$/.test(u));
 
 test('every rule has a page in both languages', () => {
   const cs = rulePages.filter((u) => !u.includes('/en/'));
-  expect(cs.length).toBeGreaterThan(5);
+  expect(cs.length).toBe(rules.length);
   expect(rulePages.length).toBe(cs.length * 2);
 });
 
@@ -43,12 +50,17 @@ for (const url of rulePages) {
       // A changed run is not the simulation itself: the card says what was changed.
       else await expect(card.locator('[data-changes] li').first()).toBeVisible();
     }
-    // The function and the test that enforce it, linked to the line their `fn` stands on.
-    for (const which of ['function', 'test']) {
+    // The page links exactly what the registry names for this rule, no less and no more, each at
+    // the line its `fn` stands on.
+    const { function: fn, source, test: proof } = ruleOf(url);
+    const [proofFile, proofName] = proof?.split('::') ?? [];
+    for (const [which, name, file] of [['function', fn, source], ['test', proofName, proofFile]]) {
       const a = page.locator(`[data-enforced="${which}"]`);
-      if (!(await a.count())) continue;
-      const [, file, line] = /\/blob\/main\/(.+)#L(\d+)$/.exec(await a.getAttribute('href'));
-      const name = (await a.textContent()).trim().split(' ')[0];
+      await expect(a, `${which} of ${url}`).toHaveCount(name ? 1 : 0);
+      if (!name) continue;
+      const [, linked, line] = /\/blob\/main\/(.+)#L(\d+)$/.exec(await a.getAttribute('href'));
+      expect(linked).toBe(file);
+      await expect(a).toHaveText(`${name} (${file}:${line})`);
       const text = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n')[Number(line) - 1];
       expect(text, `${file}:${line}`).toMatch(new RegExp(`\\bfn ${name}\\b`));
     }
@@ -62,12 +74,6 @@ for (const url of rulePages) {
     expect(page.consoleErrors).toEqual([]);
   });
 }
-
-test('an implemented rule names its function and test', async ({ page }) => {
-  await page.goto(`${BASE}en/rules/deliberate-confirmation/`);
-  await expect(page.locator('[data-enforced="function"]')).toHaveText(/^check_response \(crates\/gf-engine\/src\/eval\.rs:\d+\)$/);
-  await expect(page.locator('[data-enforced="test"]')).toHaveText(/^no_release_without_the_full_path \(/);
-});
 
 test('the reader changes an example and the engine decides again', async ({ page }) => {
   const url = `${BASE}en/rules/deliberate-confirmation/`;
@@ -96,6 +102,9 @@ test('the reader changes an example and the engine decides again', async ({ page
   }, data.examples[1]);
   expect(refusedReplies).toHaveLength(1);
   const [forged] = refusedReplies;
+  // The card times the refusal where that reply was sent: in its own cycle, not from the first one.
+  const { cycle, after } = data.examples[1].scenario.events[forged];
+  await expect(page.locator('[data-example="refuses"] [data-when]')).toHaveText(`cycle ${cycle} · +${after}`);
   await events.locator(`[data-event-n="${forged}"]`).uncheck();
   await box.locator('[data-rule-run-button]').click();
   await expect(box.locator('[data-result-differs]')).toBeVisible();
@@ -106,6 +115,16 @@ test('the reader changes an example and the engine decides again', async ({ page
   await expect(box.locator('[data-result-same]')).toBeVisible();
   await expect(box.locator('[data-result-decisions]')).toContainText('evidence.rejected.bad_code');
   expect(page.consoleErrors).toEqual([]);
+});
+
+test('a plan that never opens a cycle is shown without a time, and a refused proposal says it was refused', async ({ page }) => {
+  await page.goto(`${BASE}en/rules/authorized-revision/`);
+  await expect(page.locator('[data-example="refuses"] [data-event]')).toHaveText('status · plan.unauthorized');
+  await expect(page.locator('[data-example="refuses"] [data-when]')).toHaveCount(0);
+  // One rule id both accepts and refuses a policy's proposal: the two titles must differ.
+  await page.goto(`${BASE}en/rules/policy-proposes-host-enforces/`);
+  await expect(page.locator('[data-example="refuses"] [data-example-link]')).toHaveText('The host refused what the policy proposed');
+  await expect(page.locator('[data-example="accepts"] [data-example-link]')).not.toHaveText('The host refused what the policy proposed');
 });
 
 test('a rule whose engine does not load says so', async ({ page, context }) => {

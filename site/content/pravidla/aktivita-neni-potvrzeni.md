@@ -169,6 +169,7 @@ verdict = "accepts"
 verdict_label = "Přijme"
 
 [extra.examples.event]
+cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 kind = "accepted"
 offset = "+2d"
@@ -202,6 +203,7 @@ verdict = "refuses"
 verdict_label = "Odmítne"
 
 [extra.examples.event]
+cycle = 0
 detail = "activity (git_commit) does not answer a challenge"
 kind = "ignored"
 offset = "+1d"
@@ -374,6 +376,7 @@ example = "Příklad"
 examples_h = "Co pravidlo přijme a co odmítne"
 examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
 function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
 left_out = "vynecháno"
 nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
 open_sim = "Otevřít simulaci scénáře"
@@ -389,5 +392,5 @@ test = "Test"
 try_h = "Změň příklad a spusť jádro"
 try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
 unsigned = "plán bez podpisu autora"
-when = "Kdy od začátku cyklu"
+when = "Cyklus a čas od jeho začátku"
 +++

@@ -310,7 +310,7 @@ href = "en/features/self-hosting/#rules"
 surface = "rules"
 
 [[extra.presence]]
-count = 2
+count = 3
 href = "en/features/self-hosting/#tests"
 surface = "tests"
 
@@ -352,6 +352,10 @@ title = "Servers must agree"
 [extra.task]
 path = "en/features/#try-it-and-run-it"
 title = "Try it and run it"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.tests]]
 path = "fixtures/scenarios/no-agreement.scenario.json"

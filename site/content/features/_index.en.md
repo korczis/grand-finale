@@ -439,7 +439,7 @@ href = "en/features/self-hosting/#rules"
 surface = "rules"
 
 [[extra.groups.items.presence]]
-count = 2
+count = 3
 href = "en/features/self-hosting/#tests"
 surface = "tests"
 
@@ -859,7 +859,7 @@ href = "en/features/self-hosting/#rules"
 surface = "rules"
 
 [[extra.items.presence]]
-count = 2
+count = 3
 href = "en/features/self-hosting/#tests"
 surface = "tests"
 

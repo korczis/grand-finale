@@ -302,6 +302,7 @@ verdict = "accepts"
 verdict_label = "Accepts"
 
 [extra.examples.event]
+cycle = 0
 detail = "the principal's signed stand-down for this cycle"
 kind = "accepted"
 offset = "+10d12h"
@@ -350,6 +351,7 @@ verdict = "refuses"
 verdict_label = "Refuses"
 
 [extra.examples.event]
+cycle = 0
 detail = "stand-down received after the simulated effect: recorded, the effect stands"
 kind = "late"
 offset = "+11d2h"
@@ -580,6 +582,7 @@ example = "Example"
 examples_h = "What the rule accepts and what it refuses"
 examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
 function = "Function"
+kind_violation = "The host refused what the policy proposed"
 left_out = "left out"
 nothing = "This rule decided nothing in this run."
 open_sim = "Open the scenario's simulation"
@@ -595,5 +598,5 @@ test = "Test"
 try_h = "Change the example and run the engine"
 try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
 unsigned = "the plan without the principal's signature"
-when = "When, from the cycle's start"
+when = "Cycle, and time from its start"
 +++

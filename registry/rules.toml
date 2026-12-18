@@ -4,8 +4,9 @@
 #
 # What a rule page shows (I0173, xtask/src/rule_examples.rs):
 # function  the fn of `source` that enforces the rule, linked to its line
-# test      a #[test] of one of `tests` that exercises it, as <file>::<fn>; both are required from
-#           `implemented` on, and the generator refuses one it cannot find
+# test      a #[test] of one of `tests` that fails when that function is broken, as <file>::<fn>
+#           (break it and run the test before you name it); both are required from `implemented` on,
+#           and the generator refuses one it cannot find or that #[ignore] keeps from running
 # accepts   what the rule accepts and what it refuses, each an engine run: a fixture scenario that
 # refuses   a use case plays, the engine rule (and, where one id is both, the kind) whose trace event
 #           the page shows, and at most a small change in exceptions.toml's terms (without, with,
@@ -81,7 +82,7 @@ engine_rules = ["evidence.rejected.wrong_nonce", "evidence.rejected.wrong_cycle"
 source = "crates/gf-model/src/evidence.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/forged-and-replayed.scenario.json"]
 function = "response_statement"
-test = "crates/gf-engine/tests/semantics.rs::a_statement_to_sign_is_the_statement_that_is_verified"
+test = "crates/gf-engine/tests/semantics.rs::every_fixture_scenario_meets_its_expectation"
 accepts = { scenario = "forged-and-replayed", rule = "evidence.accepted.deliberate_confirmation" }
 refuses = { scenario = "forged-and-replayed", rule = "evidence.rejected.wrong_nonce" }
 adr = "0007"
@@ -110,7 +111,7 @@ status = "implemented"
 engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
 source = "crates/gf-engine/src/eval.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/channel-outage.scenario.json"]
-function = "pause_unverified"
+function = "settled"
 test = "crates/gf-engine/tests/semantics.rs::every_scenario_with_verified_silence_has_reports_from_after_the_window"
 accepts = { scenario = "trusted-person-reaches", rule = "window.elapsed_healthy" }
 refuses = { scenario = "channel-outage", rule = "window.unknown_observation" }
@@ -171,7 +172,7 @@ engine_rules = ["quorum.met", "quorum.unmet", "quorum.conflict"]
 source = "crates/gf-engine/src/eval.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/silent-release.scenario.json", "fixtures/scenarios/cautious-policy.scenario.json"]
 function = "run_cycle"
-test = "crates/gf-engine/tests/semantics.rs::a_weaker_quorum_behind_a_failed_one_is_reported"
+test = "crates/gf-engine/tests/semantics.rs::every_fixture_scenario_meets_its_expectation"
 accepts = { scenario = "family-archive-handover", rule = "quorum.met" }
 refuses = { scenario = "automated-activity", rule = "quorum.unmet" }
 adr = "0008"
@@ -199,8 +200,9 @@ slug_en = "node-agreement"
 status = "simulated"
 engine_rules = ["coordination.agreed", "coordination.disagreement", "coordination.round_failed", "coordination.pause"]
 source = "crates/gf-engine/src/eval.rs"
-tests = ["fixtures/scenarios/partition-recovery.scenario.json", "fixtures/scenarios/no-agreement.scenario.json"]
+tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/partition-recovery.scenario.json", "fixtures/scenarios/no-agreement.scenario.json"]
 function = "action"
+test = "crates/gf-engine/tests/semantics.rs::every_fixture_scenario_meets_its_expectation"
 accepts = { scenario = "family-archive-handover", rule = "coordination.agreed" }
 refuses = { scenario = "no-agreement", rule = "coordination.round_failed" }
 adr = "0008"
@@ -347,7 +349,7 @@ examples_h = "Co pravidlo přijme a co odmítne"
 examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
 accepts = "Přijme"
 refuses = "Odmítne"
-when = "Kdy od začátku cyklu"
+when = "Cyklus a čas od jeho začátku"
 engine_wrote = "Jádro zapsalo"
 ended = "Jak běh skončil"
 cycles = "cykly"
@@ -356,6 +358,7 @@ left_out = "vynecháno"
 added = "přidáno"
 policy_replaced = "nahrazena politika"
 unsigned = "plán bez podpisu autora"
+kind_violation = "Hostitel odmítl, co politika navrhla"
 open_step = "Otevřít tento krok v simulaci"
 open_sim = "Otevřít simulaci scénáře"
 try_h = "Změň příklad a spusť jádro"
@@ -390,7 +393,7 @@ examples_h = "What the rule accepts and what it refuses"
 examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
 accepts = "Accepts"
 refuses = "Refuses"
-when = "When, from the cycle's start"
+when = "Cycle, and time from its start"
 engine_wrote = "The engine wrote"
 ended = "How the run ended"
 cycles = "cycles"
@@ -399,6 +402,7 @@ left_out = "left out"
 added = "added"
 policy_replaced = "policy replaced"
 unsigned = "the plan without the principal's signature"
+kind_violation = "The host refused what the policy proposed"
 open_step = "Open this step in the simulation"
 open_sim = "Open the scenario's simulation"
 try_h = "Change the example and run the engine"

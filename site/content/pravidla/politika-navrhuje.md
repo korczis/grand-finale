@@ -505,9 +505,10 @@ verdict = "accepts"
 verdict_label = "Přijme"
 
 [extra.examples.event]
+cycle = 1
 detail = "grace period 5d (bounds 1d..7d)"
 kind = "policy"
-offset = "+21d"
+offset = "+7d"
 rule = "rhai.policy.cautious.grace_hours"
 
 [[extra.examples.events]]
@@ -554,16 +555,17 @@ changes = ["nahrazena politika: policy.cautious"]
 cycles = ["missed", "paused"]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-label = "Pravidlo určilo, jak dlouho čekat na přátele"
+label = "Hostitel odmítl, co politika navrhla"
 n = 1
 scenario = "cautious-policy"
 verdict = "refuses"
 verdict_label = "Odmítne"
 
 [extra.examples.event]
+cycle = 1
 detail = "policy proposed 500h outside 1d..7d; host refuses"
 kind = "violation"
-offset = "+21d"
+offset = "+7d"
 rule = "rhai.policy.cautious.grace_hours"
 
 [[extra.examples.events]]
@@ -740,6 +742,7 @@ example = "Příklad"
 examples_h = "Co pravidlo přijme a co odmítne"
 examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
 function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
 left_out = "vynecháno"
 nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
 open_sim = "Otevřít simulaci scénáře"
@@ -755,5 +758,5 @@ test = "Test"
 try_h = "Změň příklad a spusť jádro"
 try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
 unsigned = "plán bez podpisu autora"
-when = "Kdy od začátku cyklu"
+when = "Cyklus a čas od jeho začátku"
 +++

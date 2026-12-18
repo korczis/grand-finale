@@ -169,10 +169,10 @@ path = "crates/gf-model/src/evidence.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
 
 [extra.enforced.test]
-line = 1081
-name = "a_statement_to_sign_is_the_statement_that_is_verified"
+line = 60
+name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1081"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
 
 [[extra.examples]]
 changes = []
@@ -187,6 +187,7 @@ verdict = "accepts"
 verdict_label = "Přijme"
 
 [extra.examples.event]
+cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 kind = "accepted"
 offset = "+1d"
@@ -252,9 +253,10 @@ verdict = "refuses"
 verdict_label = "Odmítne"
 
 [extra.examples.event]
+cycle = 1
 detail = "response on ch.email rejected: wrong_nonce"
 kind = "rejected"
-offset = "+17d"
+offset = "+3d"
 rule = "evidence.rejected.wrong_nonce"
 
 [[extra.examples.events]]
@@ -490,6 +492,7 @@ example = "Příklad"
 examples_h = "Co pravidlo přijme a co odmítne"
 examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
 function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
 left_out = "vynecháno"
 nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
 open_sim = "Otevřít simulaci scénáře"
@@ -505,5 +508,5 @@ test = "Test"
 try_h = "Změň příklad a spusť jádro"
 try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
 unsigned = "plán bez podpisu autora"
-when = "Kdy od začátku cyklu"
+when = "Cyklus a čas od jeho začátku"
 +++

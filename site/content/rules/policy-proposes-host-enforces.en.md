@@ -505,9 +505,10 @@ verdict = "accepts"
 verdict_label = "Accepts"
 
 [extra.examples.event]
+cycle = 1
 detail = "grace period 5d (bounds 1d..7d)"
 kind = "policy"
-offset = "+21d"
+offset = "+7d"
 rule = "rhai.policy.cautious.grace_hours"
 
 [[extra.examples.events]]
@@ -554,16 +555,17 @@ changes = ["policy replaced: policy.cautious"]
 cycles = ["missed", "paused"]
 end = "paused"
 end_label = "The system stops and waits for a person"
-label = "The policy set how long to wait for friends"
+label = "The host refused what the policy proposed"
 n = 1
 scenario = "cautious-policy"
 verdict = "refuses"
 verdict_label = "Refuses"
 
 [extra.examples.event]
+cycle = 1
 detail = "policy proposed 500h outside 1d..7d; host refuses"
 kind = "violation"
-offset = "+21d"
+offset = "+7d"
 rule = "rhai.policy.cautious.grace_hours"
 
 [[extra.examples.events]]
@@ -740,6 +742,7 @@ example = "Example"
 examples_h = "What the rule accepts and what it refuses"
 examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
 function = "Function"
+kind_violation = "The host refused what the policy proposed"
 left_out = "left out"
 nothing = "This rule decided nothing in this run."
 open_sim = "Open the scenario's simulation"
@@ -755,5 +758,5 @@ test = "Test"
 try_h = "Change the example and run the engine"
 try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
 unsigned = "the plan without the principal's signature"
-when = "When, from the cycle's start"
+when = "Cycle, and time from its start"
 +++

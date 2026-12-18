@@ -367,10 +367,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L720"
 
 [extra.enforced.test]
-line = 1278
-name = "a_weaker_quorum_behind_a_failed_one_is_reported"
+line = 60
+name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1278"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
 
 [[extra.examples]]
 changes = []
@@ -385,6 +385,7 @@ verdict = "accepts"
 verdict_label = "Přijme"
 
 [extra.examples.event]
+cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 kind = "outcome"
 offset = "+10d"
@@ -430,6 +431,7 @@ verdict = "refuses"
 verdict_label = "Odmítne"
 
 [extra.examples.event]
+cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
 kind = "outcome"
 offset = "+10d"
@@ -646,6 +648,7 @@ example = "Příklad"
 examples_h = "Co pravidlo přijme a co odmítne"
 examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
 function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
 left_out = "vynecháno"
 nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
 open_sim = "Otevřít simulaci scénáře"
@@ -661,5 +664,5 @@ test = "Test"
 try_h = "Změň příklad a spusť jádro"
 try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
 unsigned = "plán bez podpisu autora"
-when = "Kdy od začátku cyklu"
+when = "Cyklus a čas od jeho začátku"
 +++

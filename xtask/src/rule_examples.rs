@@ -16,7 +16,7 @@
 //! - a pair of examples neither of which reaches one of the rule's own engine rules.
 
 use super::exceptions::{run_changed, Change, Policy};
-use super::{steps, Ctx, EffectClass, Lang, NodeSpec, Plan, Rule};
+use super::{steps, Ctx, EffectClass, Event, Lang, NodeSpec, Plan, Rule, Trace};
 use gf_model::time::{format_span, parse_instant};
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
@@ -94,7 +94,8 @@ pub struct Derived {
     ran: Vec<Ran>,
 }
 
-/// The 1-based line of `fn <name>` in `text`, and for a test, only one that `#[test]` marks.
+/// The 1-based line of `fn <name>` in `text`, and for a test, only one that `#[test]` marks and
+/// no `#[ignore]` keeps from running: CI never runs an ignored test, so it proves nothing.
 pub fn locate(text: &str, name: &str, test: bool) -> Option<usize> {
     let lines: Vec<&str> = text.lines().collect();
     lines.iter().enumerate().find_map(|(i, l)| {
@@ -106,13 +107,14 @@ pub fn locate(text: &str, name: &str, test: bool) -> Option<usize> {
             return None;
         }
         // A test's attributes and doc comments stand right above its `fn`.
-        let marked = lines[..i]
+        let above: Vec<&str> = lines[..i]
             .iter()
             .rev()
             .map(|l| l.trim())
             .take_while(|l| l.starts_with("#[") || l.starts_with("///"))
-            .any(|l| l == "#[test]");
-        (!test || marked).then_some(i + 1)
+            .collect();
+        let runs = above.contains(&"#[test]") && !above.iter().any(|l| l.starts_with("#[ignore"));
+        (!test || runs).then_some(i + 1)
     })
 }
 
@@ -169,7 +171,9 @@ fn derive(ctx: &Ctx, r: &Rule) -> (Derived, Vec<String>) {
                     line,
                 })
             }
-            None => problems.push(format!("test '{name}' is not a #[test] fn of {path}")),
+            None => problems.push(format!(
+                "test '{name}' is not a #[test] fn of {path} that CI runs"
+            )),
         },
     }
     let pair = [("accepts", &r.accepts), ("refuses", &r.refuses)];
@@ -321,6 +325,14 @@ fn said(words: &Words, lang: &str, ev: &Value) -> String {
     }
 }
 
+/// When an event happened: its own cycle and how far into that cycle. An event outside a cycle (a
+/// plan nobody signed never opens one) has no such time, and the page shows none.
+fn when(t: &Trace, ev: &Event) -> Option<(u32, String)> {
+    let c = t.cycles.iter().find(|c| Some(c.cycle) == ev.cycle)?;
+    let at = parse_instant(&ev.at).ok()? - parse_instant(&c.opened_at).ok()?;
+    Some((c.cycle, format!("+{}", format_span(at))))
+}
+
 fn link(ctx: &Ctx, f: &Found) -> Value {
     json!({"path": f.path, "name": f.name, "line": f.line,
            "url": format!("{}#L{}", ctx.gh(&f.path), f.line)})
@@ -339,11 +351,13 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
     extra.insert("words".into(), json!(w));
     extra.insert("proposed".into(), json!(r.status == PROPOSED));
     let (d, _) = derive(ctx, r);
-    if let (Some(f), Some(t)) = (&d.function, &d.test) {
-        extra.insert(
-            "enforced".into(),
-            json!({"function": link(ctx, f), "test": link(ctx, t)}),
-        );
+    // Whichever is named is shown: a rule below `implemented` may name only its function.
+    let enforced: Map<String, Value> = [("function", &d.function), ("test", &d.test)]
+        .into_iter()
+        .filter_map(|(k, f)| Some((k.to_string(), link(ctx, f.as_ref()?))))
+        .collect();
+    if !enforced.is_empty() {
+        extra.insert("enforced".into(), Value::Object(enforced));
     }
     let mut examples = Vec::new();
     for (n, x) in d.ran.into_iter().enumerate() {
@@ -351,12 +365,7 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
         let t = &x.out.trace;
         let ev = &t.events[x.event];
         let cycles: Vec<&String> = t.cycles.iter().map(|c| &c.result).collect();
-        let opened = t
-            .cycles
-            .first()
-            .and_then(|c| parse_instant(&c.opened_at).ok())
-            .unwrap_or(0);
-        let at = parse_instant(&ev.at).unwrap_or(opened);
+        let (cycle, offset) = when(t, ev).unzip();
         let events: Vec<Value> = x.scenario["events"]
             .as_array()
             .into_iter()
@@ -405,7 +414,12 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
         if e.unsigned {
             changes.push(word(words, lang, "unsigned").into());
         }
-        let label = reg.label(&ev.rule, lang).unwrap_or_else(|| ev.rule.clone());
+        // One rule id that both accepts and refuses has one label, and it tells the acceptance.
+        // The words name the other kind (`kind_violation`).
+        let label = match word(words, lang, &format!("kind_{}", ev.kind)) {
+            "" => reg.label(&ev.rule, lang).unwrap_or_else(|| ev.rule.clone()),
+            w => w.to_string(),
+        };
         examples.push(json!({
             "n": n,
             "verdict": verdict,
@@ -416,7 +430,7 @@ pub fn extend(ctx: &mut Ctx, r: &Rule, lang: &str, extra: &mut Map<String, Value
             "step": step,
             "changes": changes,
             "event": {"kind": ev.kind, "rule": ev.rule, "detail": ev.detail,
-                      "offset": format!("+{}", format_span(at - opened))},
+                      "cycle": cycle, "offset": offset},
             "end": end,
             "end_label": reg.ui(lang, &format!("case_end_{end}")),
             "cycles": cycles,
@@ -571,13 +585,44 @@ mod tests {
         );
     }
 
+    /// Each example of a rule with the time its page shows.
+    fn times(rule: &str) -> Vec<(String, Option<(u32, String)>)> {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let reg = super::super::Registry::load(root).unwrap();
+        let r = reg.rules.iter().find(|r| r.id == rule).unwrap();
+        let ctx = Ctx {
+            reg: &reg,
+            root,
+            sims: BTreeMap::new(),
+            problems: Vec::new(),
+            paths: BTreeMap::new(),
+        };
+        let (d, p) = derive(&ctx, r);
+        assert_eq!(p, Vec::<String>::new());
+        let time = |x: &Ran| when(&x.out.trace, &x.out.trace.events[x.event]);
+        d.ran
+            .iter()
+            .map(|x| (x.example.rule.clone(), time(x)))
+            .collect()
+    }
+
+    #[test]
+    fn an_event_is_timed_in_its_own_cycle_and_one_outside_a_cycle_is_not_timed() {
+        // The forged reply comes two days into the second cycle, not sixteen days into the first.
+        let t = times("deliberate-confirmation");
+        assert_eq!(t[1].0, "evidence.rejected.bad_code");
+        assert_eq!(t[1].1, Some((1, "+2d".to_string())));
+        // A plan without its signature never opens a cycle.
+        let t = times("authorized-revision");
+        assert_eq!(t[1], ("plan.unauthorized".to_string(), None));
+    }
+
     const SRC: &str = "/// Doc.\npub fn enforce(x: u8) {}\nfn other() {}\n\n#[test]\nfn proves_it() {}\n\nfn helper() {}\n#[test]\n#[ignore]\nfn later<T>() {}\n";
 
     #[test]
     fn a_function_and_a_test_are_found_on_their_line() {
         assert_eq!(locate(SRC, "enforce", false), Some(2));
         assert_eq!(locate(SRC, "proves_it", true), Some(6));
-        assert_eq!(locate(SRC, "later", true), Some(11));
     }
 
     #[test]
@@ -587,6 +632,12 @@ mod tests {
         // `helper` is a fn, but no #[test] marks it.
         assert_eq!(locate(SRC, "helper", false), Some(8));
         assert_eq!(locate(SRC, "helper", true), None);
+        // `later` is a #[test] that #[ignore] keeps from running: a fn, but no proof, with a
+        // reason or without one.
+        assert_eq!(locate(SRC, "later", false), Some(11));
+        assert_eq!(locate(SRC, "later", true), None);
+        let why = SRC.replace("#[ignore]", "#[ignore = \"slow\"]");
+        assert_eq!(locate(&why, "later", true), None);
     }
 
     fn words() -> Words {

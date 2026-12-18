@@ -416,10 +416,10 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 494
-name = "pause_unverified"
+line = 684
+name = "settled"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L494"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L684"
 
 [extra.enforced.test]
 line = 112
@@ -440,6 +440,7 @@ verdict = "accepts"
 verdict_label = "Přijme"
 
 [extra.examples.event]
+cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
 kind = "outcome"
 offset = "+7d"
@@ -477,6 +478,7 @@ verdict = "refuses"
 verdict_label = "Odmítne"
 
 [extra.examples.event]
+cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
 kind = "outcome"
 offset = "+7d1h"
@@ -684,6 +686,7 @@ example = "Příklad"
 examples_h = "Co pravidlo přijme a co odmítne"
 examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
 function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
 left_out = "vynecháno"
 nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
 open_sim = "Otevřít simulaci scénáře"
@@ -699,5 +702,5 @@ test = "Test"
 try_h = "Změň příklad a spusť jádro"
 try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
 unsigned = "plán bez podpisu autora"
-when = "Kdy od začátku cyklu"
+when = "Cyklus a čas od jeho začátku"
 +++

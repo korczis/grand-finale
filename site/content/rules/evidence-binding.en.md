@@ -169,10 +169,10 @@ path = "crates/gf-model/src/evidence.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
 
 [extra.enforced.test]
-line = 1081
-name = "a_statement_to_sign_is_the_statement_that_is_verified"
+line = 60
+name = "every_fixture_scenario_meets_its_expectation"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1081"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
 
 [[extra.examples]]
 changes = []
@@ -187,6 +187,7 @@ verdict = "accepts"
 verdict_label = "Accepts"
 
 [extra.examples.event]
+cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 kind = "accepted"
 offset = "+1d"
@@ -252,9 +253,10 @@ verdict = "refuses"
 verdict_label = "Refuses"
 
 [extra.examples.event]
+cycle = 1
 detail = "response on ch.email rejected: wrong_nonce"
 kind = "rejected"
-offset = "+17d"
+offset = "+3d"
 rule = "evidence.rejected.wrong_nonce"
 
 [[extra.examples.events]]
@@ -490,6 +492,7 @@ example = "Example"
 examples_h = "What the rule accepts and what it refuses"
 examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
 function = "Function"
+kind_violation = "The host refused what the policy proposed"
 left_out = "left out"
 nothing = "This rule decided nothing in this run."
 open_sim = "Open the scenario's simulation"
@@ -505,5 +508,5 @@ test = "Test"
 try_h = "Change the example and run the engine"
 try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
 unsigned = "the plan without the principal's signature"
-when = "When, from the cycle's start"
+when = "Cycle, and time from its start"
 +++
