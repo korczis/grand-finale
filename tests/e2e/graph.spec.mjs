@@ -134,11 +134,13 @@ test('the text version and the inspector select nodes and follow outcomes', asyn
   await inspector.locator('button', { hasText: 'elapsed' }).click();
   await expect(inspector.locator('h3')).toHaveText('Escalation policy');
   await expect(inspector.locator('a[href$="how-it-works/#kind-branch"]')).toHaveCount(1);
-  await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.$id('release').emit('tap'));
+  // A block body: an evaluate that returns the collection `emit` gives back serialises the
+  // whole graph, seconds on a slow runner.
+  await page.evaluate(() => { document.querySelector('[data-graph-canvas]').__gf.cy.$id('release').emit('tap'); });
   await expect(inspector).toContainText('simulated effect');
   await page.evaluate(() => { const g = document.querySelector('[data-graph-canvas]').__gf; g.cy.emit('tap'); });
   await expect(inspector).toBeHidden();
-  await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.select('no-such-node', false));
+  await page.evaluate(() => { document.querySelector('[data-graph-canvas]').__gf.select('no-such-node', false); });
   await expect(inspector).toBeHidden();
 });
 
