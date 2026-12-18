@@ -6,7 +6,8 @@
 //!
 //! Decision rules (see the wiki page "Evidence and Trust"):
 //! - A node decides on evidence received in its own interval `[start, end)`; evidence received at
-//!   or after `end` never changes that decision (it is late for that node).
+//!   or after `end` never changes that decision (it is late for that node). What a node asks for at
+//!   its start is chosen from what was received before it, so no later entry takes a request back.
 //! - Entries received after `now` do not exist yet. An entry whose receive time is earlier than the
 //!   entry before it is refused as `non_monotonic`; an identical entry seen before is a duplicate
 //!   (a stand-down, an SOS and a health report are never counted, so a repeat of one is read).
@@ -1537,9 +1538,11 @@ impl<'p> Ev<'p> {
         }
     }
 
+    /// No report received before `t` says that channel `c` is down at `t`. One received in that very
+    /// second comes after the request: the window reads it, and what was asked stays asked (I0213).
     fn channel_up_at(&self, c: &str, t: Instant) -> bool {
         !self.log.iter().any(|e| {
-            e.at <= t
+            e.at < t
                 && matches!(e.ev, Evidence::ChannelHealth { channel, from, to, status: HealthStatus::Down, .. }
                     if channel == c && parse_instant(from).map(|f| f <= t).unwrap_or(false) && parse_instant(to).map(|x| x > t).unwrap_or(false))
         })
