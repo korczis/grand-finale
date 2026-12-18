@@ -228,5 +228,6 @@ test.describe('without JavaScript', () => {
     await page.goto(BASE + PAGES.en);
     for (const t of tools) await expect(card(page, t.name)).toContainText(t.description);
     await expect(page.locator('[data-file=openapi]')).toBeVisible();
+    await expect(page.locator('[data-file=text]')).toHaveAttribute('href', `${new URL(BASE).pathname}llms-full.txt`);
   });
 });
