@@ -95,12 +95,22 @@ should require a signature channel.
 
 A window decides on evidence received in its own interval `[start, end)`. If it ends without
 enough confirmations, the engine asks how many challenged channels were reported `healthy` and
-`complete` for the **whole** window, with no gap, by `channel_health` entries received before the
-window ended. Any `degraded`, `down` or incomplete report on a channel disqualifies that channel.
+`complete` for the **whole** window, with no gap, by its `channel_health` entries. Any `degraded`,
+`down` or incomplete report on a channel disqualifies that channel.
+
+**A report vouches for no moment after it was received.** A monitor that promises a week and then
+falls silent has covered only the time before its report. So a report that covers the whole window
+can arrive only when the window has ended, and the window waits for it: it decides as soon as every
+challenged channel is accounted for (covered, or reported otherwise), and at the latest one hour
+after its end. A stand-down or a late answer in that hour still stands the cycle down
+(`cancel.stand_down`, `evidence.accepted.late_confirmation`). The decision, and every deadline that
+follows it, carries the instant it was made.
 
 - At least `min_healthy_channels` verified: `elapsed` (`window.elapsed_healthy`), the verified
   silence an escalation may follow.
 - Fewer: `unknown` (`window.unknown_observation`), which pauses.
+
+A report that arrives after the window has decided does not change that decision.
 
 A challenge whose channels are all reported down when it is due is `unknown`
 (`challenge.no_channel`).

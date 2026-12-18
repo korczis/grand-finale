@@ -485,13 +485,15 @@ fn materialize(
             complete,
         } => {
             let to = at + parse_span(span).map_err(|x| x.0)?;
-            Evidence::ChannelHealth {
+            let report = Evidence::ChannelHealth {
                 channel: channel.clone(),
                 from: format_instant(at),
                 to: format_instant(to),
                 status: *status,
                 complete: *complete,
-            }
+            };
+            // A monitor can say what it saw only once the span is over.
+            return Ok(vec![(to, report)]);
         }
         Act::Attest {
             friend,

@@ -138,7 +138,7 @@ src = "gen/cases/channel-outage.en.json"
 title = "A provider goes down"
 
 [extra.cases.decided]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 edge = "challenge:issued"
@@ -153,7 +153,7 @@ n = 3
 node = "window"
 node_kind = "window"
 node_name = "Time to reply"
-offset = "+7d"
+offset = "+7d1h"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

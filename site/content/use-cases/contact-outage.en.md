@@ -22,7 +22,7 @@ path = "en/use-cases/contact-outage/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/contact-outage/"
 situation = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
-table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released.", ["The system stops and waits for a person"]], ["Exception", "The principal answers by e-mail", "Confirmed", ["The cycle closes calmly"]], ["Exception", "All channels healthy, no answer", "Verified silence, escalation", ["The cycle keeps running"]]]
+table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released.", ["The system stops and waits for a person"]], ["Exception", "The principal answers by e-mail", "Confirmed", ["The cycle closes calmly"]], ["Exception", "All channels healthy, no answer", "Verified silence, escalation", ["The cycle keeps running"]], ["Exception", "The channels were healthy, but reports about them stop after three days", "Unknown, the plan pauses", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
 title_tag = "Contact outage: unknown, not escalation · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
@@ -364,7 +364,7 @@ title = "The window closes: confirmed, verified silence, or unknown"
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
 nodes = ["schedule", "challenge", "window", "review"]
-offsets = ["+0m", "+0m", "+7d", "+7d"]
+offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
 
 [[extra.player.path.cycles]]
 
@@ -405,6 +405,10 @@ when = "The principal answers by e-mail"
 then = "Verified silence, escalation"
 when = "All channels healthy, no answer"
 
+[[extra.sheet.else]]
+then = "Unknown, the plan pauses"
+when = "The channels were healthy, but reports about them stop after three days"
+
 [[extra.sheet.moments]]
 label = "A new cycle opens"
 offset = "+0m"
@@ -417,12 +421,12 @@ times = 1
 
 [[extra.sheet.moments]]
 label = "Unknown: the observation is incomplete"
-offset = "+7d"
+offset = "+7d1h"
 times = 1
 
 [[extra.sheet.moments]]
 label = "The plan pauses"
-offset = "+7d"
+offset = "+7d1h"
 times = 1
 
 [[extra.sheet.parts]]
@@ -446,7 +450,7 @@ text = ["A pause is not protection. The plan does not look for Tomáš, warns no
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+digest = "sha256:821e26324ed2434170194bf150121336e63e23a489708a056062cac2fc71a23e"
 scenario = "channel-outage"
 
 [extra.sim]
@@ -462,7 +466,7 @@ scenario = "channel-outage"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-channel-outage.svg"
-trace_digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+trace_digest = "sha256:821e26324ed2434170194bf150121336e63e23a489708a056062cac2fc71a23e"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -488,7 +492,7 @@ node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
 then = "Challenge issued (simulated)"
-waiting = "Unknown: the observation is incomplete (+7d)"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
 
 [[extra.steps]]
 at = "2027-01-04T09:00:00Z"
@@ -504,10 +508,10 @@ node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
 then = "Unknown: the observation is incomplete"
-waiting = "Unknown: the observation is incomplete (+7d)"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
 
 [[extra.steps]]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.unknown_observation"
@@ -518,7 +522,7 @@ label = "Unknown: the observation is incomplete"
 n = 3
 node = "window"
 node_kind = "window"
-offset = "+7d"
+offset = "+7d1h"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -527,7 +531,7 @@ path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
 [[extra.steps]]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
 engine_rule = "pause.declared"
@@ -538,7 +542,7 @@ label = "The plan pauses"
 n = 4
 node = "review"
 node_kind = "pause"
-offset = "+7d"
+offset = "+7d1h"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

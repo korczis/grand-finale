@@ -79,29 +79,30 @@ theorem inv002_missed_checkin_never_asserts_death {cfg : Cfg} {k m fuel : Nat} {
   exact hsilent f hf
 
 /-- **INV-003 Unknown completeness never satisfies a verified-completeness predicate; unknown
-pauses.** Models `crates/gf-engine/src/eval.rs`, fn `Ev::healthy` and the window branch of fn
+pauses.** Models `crates/gf-engine/src/eval.rs`, fn `Ev::observed` and the window branch of fn
 `Ev::run_cycle`, with fn `Ev::action` (R1 refuses any path with `unknown`).
 
-(1) One overlapping health report received before the decision that is not healthy, or whose
+(1) One overlapping health report among the entries the decision reads that is not healthy, or whose
 completeness is not established, makes the channel unverified for the window. (2) A channel is
-verified only by a healthy and complete report in the log, never by silence. (3) When no health
+verified only by a healthy and complete report received when the window was over, never by silence
+and never by a report that promised the rest of it. (3) When no health
 report in the log is healthy and complete, no cycle ends with an effect. Hypothesis of (3):
 windows last a positive span and need at least one healthy channel (`validate.rs`, fn
 `validate`: `span(duration, HOUR, ..)`, `bad_health_threshold`). -/
 theorem inv003_unknown_completeness_pauses (cfg : Cfg) :
-    (∀ (c : Ident) (a b : Instant) (e : Entry) (f x : Instant) (st : HealthStatus)
-      (complete : Bool), e ∈ cfg.log → e.recv < b →
+    (∀ (c : Ident) (a b : Instant) (seen : List Entry) (e : Entry) (f x : Instant) (st : HealthStatus)
+      (complete : Bool), e ∈ seen →
       e.ev = .channelHealth c (some f) (some x) st complete → a < x → f < b →
-      (st ≠ .healthy ∨ complete = false) → healthy cfg c a b b = false) ∧
-    (∀ (c : Ident) (a b d : Instant), healthy cfg c a b d = true → a < b →
-      ∃ e ∈ cfg.log, ∃ f x, e.ev = .channelHealth c (some f) (some x) .healthy true) ∧
+      (st ≠ .healthy ∨ complete = false) → healthy c a b seen = false) ∧
+    (∀ (c : Ident) (a b : Instant) (seen : List Entry), healthy c a b seen = true → a < b →
+      ∃ e ∈ seen, ∃ f x, e.ev = .channelHealth c (some f) (some x) .healthy true ∧ b ≤ e.recv) ∧
     (WindowsPositive cfg.plan → ¬ VerifiedReport cfg →
       ∀ (k m fuel : Nat) (sched : Ident) (opn he : Instant) (ints : List Intent) (s' : St),
         runCycle cfg k m fuel (St.init sched opn ints) ≠ (.effected he, s')) := by
   refine ⟨?_, ?_, ?_⟩
-  · intro c a b e f x st complete he hr hev hx hf hbad
-    exact healthy_false_of_unverified cfg c a b e he hr hev hx hf hbad
-  · intro c a b d h hab
+  · intro c a b seen e f x st complete he hev hx hf hbad
+    exact healthy_false_of_unverified c a b seen e he hev hx hf hbad
+  · intro c a b seen h hab
     exact healthy_report h hab
   · intro hw hnv k m fuel sched opn he ints s' h
     obtain ⟨hinv, hr1, -⟩ := runCycle_effected (inv_init cfg k sched opn ints) h
@@ -403,7 +404,7 @@ theorem inv011_cancel_before_hold_end_wins (cfg : Cfg) (k : Nat) (s : St) (eff :
 
 /-- **INV-012 Insufficient evidence never authorizes an irreversible effect.**
 Models `crates/gf-engine/src/eval.rs`, fn `Ev::run_cycle` (window, attestation, quorum) and fn
-`Ev::action` (R1), with fn `Ev::healthy`.
+`Ev::action` (R1), with fn `Ev::observed`.
 
 An effect needs all of: a health report in the log that is healthy and complete; a window on the
 path whose silence counted because at least `minHealthy` channels were verified for a whole window

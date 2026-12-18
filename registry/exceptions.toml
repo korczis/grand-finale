@@ -98,6 +98,17 @@ with = [
 expect = { state = "awaiting", cycles = ["pending"], intents = { simulated_escalation_notice = 1, simulated_release = 0 }, rules = ["window.elapsed_healthy", "attestation.escalated"] }
 
 [[run]]
+use_case = "contact-outage"
+row = "monitor-stops"
+without = [{ do = "health" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "3d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "3d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "3d", status = "healthy" },
+]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_escalation_notice = 0, simulated_release = 0 }, rules = ["window.unknown_observation"], absent_rules = ["window.elapsed_healthy"] }
+
+[[run]]
 use_case = "confidential-bundle"
 row = "stand-down-other-key"
 without = [{ do = "cancel" }]

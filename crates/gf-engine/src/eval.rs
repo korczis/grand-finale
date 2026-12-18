@@ -10,7 +10,8 @@
 //! - Entries received after `now` do not exist yet. An entry whose receive time is earlier than the
 //!   entry before it is refused as `non_monotonic`; an identical entry seen before is a duplicate.
 //! - Silence counts as an elapsed healthy observation only when channel health and completeness are
-//!   verified for the whole window; otherwise the window is `unknown`, and unknown pauses.
+//!   verified for the whole window; otherwise the window is `unknown`, and unknown pauses. A report
+//!   vouches for no moment after it was received, so the window waits up to an hour for true ones.
 //! - Activity, link fetches and malformed input are never confirmation.
 //! - A verified SOS from the principal inside a window is that window's `sos` outcome when the
 //!   plan routes one; it can lead only to a class A safety notice (runtime invariant R1a), never to
@@ -204,6 +205,10 @@ pub fn effect_id(digest: &str, cycle: u32, node: &str, kind: &str) -> String {
     )
 }
 
+/// How long after its end a window waits for the reports that cover its whole span. A true report
+/// about the whole window cannot arrive before the window ends.
+const HEALTH_SETTLE: Instant = HOUR;
+
 struct Ev<'p> {
     plan: &'p Plan,
     digest: String,
@@ -346,10 +351,19 @@ impl<'p> Ev<'p> {
         from: Instant,
         to_inclusive: Instant,
     ) -> Option<Instant> {
-        let idx: Vec<usize> = (0..self.log.len())
-            .filter(|&i| self.log[i].at >= from && self.log[i].at <= to_inclusive)
-            .collect();
-        for i in idx {
+        let first = self.log.partition_point(|e| e.at < from);
+        let end = self.log.partition_point(|e| e.at <= to_inclusive);
+        self.cancel_among(cycle, node, first..end)
+    }
+
+    /// The first stand-down among these positions of the log.
+    fn cancel_among(
+        &mut self,
+        cycle: u32,
+        node: &str,
+        positions: std::ops::Range<usize>,
+    ) -> Option<Instant> {
+        for i in positions {
             let (seq, at) = (self.log[i].seq, self.log[i].at);
             match self.stand_down(cycle, self.log[i].ev) {
                 Some(Ok((rule, detail))) => {
@@ -448,13 +462,13 @@ impl<'p> Ev<'p> {
         Ok(channel.clone())
     }
 
-    /// Channel `c` is verifiably healthy and complete for all of [from, to).
-    fn healthy(&self, c: &str, from: Instant, to: Instant, decided_at: Instant) -> bool {
+    /// What the first `seen` log entries say about channel `c` over [from, to): `Some(true)` when
+    /// healthy and complete reports cover all of it, `Some(false)` when one report says otherwise,
+    /// `None` while neither holds. A report vouches for no moment after it was received (I0204):
+    /// a monitor that promises a week and then falls silent has covered nothing of the rest.
+    fn observed(&self, c: &str, from: Instant, to: Instant, seen: usize) -> Option<bool> {
         let mut good: Vec<(Instant, Instant)> = Vec::new();
-        for e in &self.log {
-            if e.at >= decided_at {
-                continue;
-            }
+        for e in &self.log[..seen] {
             if let Evidence::ChannelHealth {
                 channel,
                 from: f,
@@ -473,9 +487,9 @@ impl<'p> Ev<'p> {
                     continue;
                 }
                 if *status != HealthStatus::Healthy || !complete {
-                    return false;
+                    return Some(false);
                 }
-                good.push((f, t));
+                good.push((f, t.min(e.at)));
             }
         }
         good.sort();
@@ -486,7 +500,40 @@ impl<'p> Ev<'p> {
             }
             covered = covered.max(t);
         }
-        covered >= to
+        (covered >= to).then_some(true)
+    }
+
+    /// When a window over [from, to) that ended without a confirmation is decided, how many log
+    /// entries that decision reads, and the channels verified healthy by them: as soon as every challenged channel is accounted for, and at the
+    /// latest [`HEALTH_SETTLE`] after the end. `None` while the reports are still awaited. Entries
+    /// are taken in the order of the log, so one that arrives later never changes the answer.
+    fn settled(
+        &self,
+        channels: &[String],
+        from: Instant,
+        to: Instant,
+    ) -> Option<(Instant, usize, Vec<String>)> {
+        let limit = to + HEALTH_SETTLE;
+        let ended = self.log.partition_point(|e| e.at < to);
+        let last = self.log.partition_point(|e| e.at < limit);
+        for seen in ended..=last {
+            let said: Vec<_> = channels
+                .iter()
+                .map(|c| (c, self.observed(c, from, to, seen)))
+                .collect();
+            let all = said.iter().all(|(_, s)| s.is_some());
+            if !all && (seen < last || limit > self.now) {
+                continue;
+            }
+            let at = match (all, seen == ended) {
+                (false, _) => limit,
+                (true, true) => to,
+                (true, false) => self.log[seen - 1].at,
+            };
+            let healthy = said.into_iter().filter(|(_, s)| *s == Some(true));
+            return Some((at, seen, healthy.map(|(c, _)| c.clone()).collect()));
+        }
+        None
     }
 
     fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End {
@@ -789,13 +836,24 @@ impl<'p> Ev<'p> {
                             why: "waiting for a deliberate confirmation".into(),
                         };
                     } else {
-                        t = we;
-                        let healthy: Vec<String> = ch
-                            .channels
-                            .iter()
-                            .filter(|c| self.healthy(c, ws, we, we))
-                            .cloned()
-                            .collect();
+                        let settled = self.settled(&ch.channels, ws, we);
+                        // What the principal sends while the reports are awaited still counts: the
+                        // next step reads the log from the decision on.
+                        let ended = self.log.partition_point(|e| e.at < we);
+                        let read = settled
+                            .as_ref()
+                            .map_or(self.log.len(), |(_, seen, _)| *seen);
+                        if let Some(at) = self.cancel_among(k, &node, ended..read) {
+                            return End::Cancelled { at };
+                        }
+                        let Some((decided, _, healthy)) = settled else {
+                            return End::Pending {
+                                node: node.clone(),
+                                deadline: we + HEALTH_SETTLE,
+                                why: "waiting for the channels' reports on the whole window".into(),
+                            };
+                        };
+                        t = decided;
                         let need = *min_healthy_channels as usize;
                         let detail = format!(
                             "no confirmation; channels verified healthy and complete for the whole window: {}/{} ({} needed); activity {activity}, rejected {rejected}",
@@ -811,7 +869,7 @@ impl<'p> Ev<'p> {
                         ));
                         if healthy.len() >= need {
                             self.ev(
-                                we,
+                                t,
                                 Some(k),
                                 Some(&node),
                                 "outcome",
@@ -822,7 +880,7 @@ impl<'p> Ev<'p> {
                             "elapsed".into()
                         } else {
                             self.ev(
-                                we,
+                                t,
                                 Some(k),
                                 Some(&node),
                                 "outcome",

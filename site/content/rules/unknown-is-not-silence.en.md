@@ -64,7 +64,7 @@ title = "Contact outage: unknown, not escalation"
 [[extra.applied.steps]]
 label = "Unknown: the observation is incomplete"
 n = 3
-offset = "+7d"
+offset = "+7d1h"
 
 [[extra.applied]]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."

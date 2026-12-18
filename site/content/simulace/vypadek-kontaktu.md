@@ -78,7 +78,7 @@ title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
 nodes = ["schedule", "challenge", "window", "review"]
-offsets = ["+0m", "+0m", "+7d", "+7d"]
+offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
 
 [[extra.player.path.cycles]]
 
@@ -124,7 +124,7 @@ scenario = "channel-outage"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 timeline = "gen/timeline-channel-outage.svg"
-trace_digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+trace_digest = "sha256:821e26324ed2434170194bf150121336e63e23a489708a056062cac2fc71a23e"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -150,7 +150,7 @@ node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
 then = "Výzva odeslána (simulovaně)"
-waiting = "Neznámý stav: pozorování neúplné (+7d)"
+waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
 
 [[extra.steps]]
 at = "2027-01-04T09:00:00Z"
@@ -166,10 +166,10 @@ node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
 then = "Neznámý stav: pozorování neúplné"
-waiting = "Neznámý stav: pozorování neúplné (+7d)"
+waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
 
 [[extra.steps]]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.unknown_observation"
@@ -180,7 +180,7 @@ label = "Neznámý stav: pozorování neúplné"
 n = 3
 node = "window"
 node_kind = "window"
-offset = "+7d"
+offset = "+7d1h"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -189,7 +189,7 @@ path = "pravidla/neznamy-stav/"
 title = "Neznámý stav není mlčení"
 
 [[extra.steps]]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
 engine_rule = "pause.declared"
@@ -200,7 +200,7 @@ label = "Plán pozastaven"
 n = 4
 node = "review"
 node_kind = "pause"
-offset = "+7d"
+offset = "+7d1h"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 

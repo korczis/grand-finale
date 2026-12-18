@@ -581,12 +581,12 @@ times = 1
 
 [[extra.sheet.moments]]
 label = "Neznámý stav: pozorování neúplné"
-offset = "+7d"
+offset = "+7d1h"
 times = 1
 
 [[extra.sheet.moments]]
 label = "Plán pozastaven"
-offset = "+7d"
+offset = "+7d1h"
 times = 1
 
 [[extra.sheet.parts]]
@@ -615,7 +615,7 @@ text = ["Grand Finale nechrání tebe ani tvé zdroje: nešifruje komunikaci, ne
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+digest = "sha256:821e26324ed2434170194bf150121336e63e23a489708a056062cac2fc71a23e"
 scenario = "channel-outage"
 
 [extra.story]

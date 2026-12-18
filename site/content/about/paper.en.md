@@ -423,21 +423,21 @@ The engine is checked against 19 scenarios. Each states in advance how its cycle
 
 | Situation | How it ended | What decided | When | Trace digest |
 |---|---|---|---|---|
-| [Only automation is active](https://korczis.github.io/grand-finale/en/how-it-works/?case=automated-activity) | The system stops and waits for a person | The friends' quorum is not met | +10d | `34dcc6fd707d` |
+| [Only automation is active](https://korczis.github.io/grand-finale/en/how-it-works/?case=automated-activity) | The system stops and waits for a person | The friends' quorum is not met | +10d | `f5eaa78c247d` |
 | [You try to stop it after the handover](https://korczis.github.io/grand-finale/en/how-it-works/?case=cancel-after-effect) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `a03db5bd9335` |
 | [You stop it during the hold](https://korczis.github.io/grand-finale/en/how-it-works/?case=cancel-during-hold) | Stopped by you | The principal stands down: nothing happens | +10d12h | `655c81e25e2c` |
 | [A more cautious rule stops the plan](@/simulate/cautious-policy.en.md) | The system stops and waits for a person | The friends' quorum is not met | +26d | `fe5a4b3a9e78` |
-| [A provider goes down](https://korczis.github.io/grand-finale/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d | `5af73f77a1cc` |
+| [A provider goes down](https://korczis.github.io/grand-finale/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `821e26324ed2` |
 | [A friend contradicts themselves](https://korczis.github.io/grand-finale/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
 | [You send the stand-down early, then again in time](https://korczis.github.io/grand-finale/en/how-it-works/?case=early-stand-down) | Stopped by you | The principal stands down: nothing happens | +24d12h | `a2c4aeb6a7d6` |
 | [The designated recipient gets the archive](@/simulate/digital-archive-handover.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `56c39fb425e0` |
-| [Someone forges your reply](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `3e4538d52f46` |
+| [Someone forges your reply](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `9aad5c92b46f` |
 | [Someone poses as your friends](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |
 | [A friend reaches you](https://korczis.github.io/grand-finale/en/how-it-works/?case=friend-confirms-contact) | The cycle closes calmly | A friend attests: contact | +8d | `cca47b75173a` |
 | [Friends disagree](https://korczis.github.io/grand-finale/en/how-it-works/?case=friends-disagree) | The cycle closes calmly | A friend attests: contact | +8d6h | `0fb24368dc89` |
 | [You reply late](https://korczis.github.io/grand-finale/en/how-it-works/?case=late-confirmation) | Stopped by you | Valid late reply: stand-down | +8d | `659da8acd88c` |
 | [The named successor takes over the project](@/simulate/project-handover-to-successor.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +13d1h | `396c72eba151` |
-| [A damaged message and a duplicate arrive](https://korczis.github.io/grand-finale/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `872a91efa657` |
+| [A damaged message and a duplicate arrive](https://korczis.github.io/grand-finale/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `0683f98e0f35` |
 | [Too few servers answer](https://korczis.github.io/grand-finale/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `363e680e083a` |
 | [The network splits and heals](https://korczis.github.io/grand-finale/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
 | [Two friends cannot reach you](https://korczis.github.io/grand-finale/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |

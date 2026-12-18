@@ -1,7 +1,7 @@
 {
   "data": "sim/channel-outage.json",
   "decided": {
-    "at": "2027-01-11T09:00:00Z",
+    "at": "2027-01-11T10:00:00Z",
     "cycle": 0,
     "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
     "edge": "challenge:issued",
@@ -16,7 +16,7 @@
     "node": "window",
     "node_kind": "window",
     "node_name": "Time to reply",
-    "offset": "+7d",
+    "offset": "+7d1h",
     "rule": {
       "path": "en/rules/unknown-is-not-silence/",
       "title": "Unknown is not silence"
@@ -39,13 +39,13 @@
       "waited": ""
     },
     {
-      "at": "2027-01-11T09:00:00Z",
+      "at": "2027-01-11T10:00:00Z",
       "first": 3,
       "last": 4,
       "name": "Unknown: the observation is incomplete",
-      "offset": "+7d",
+      "offset": "+7d1h",
       "refused": false,
-      "waited": "7d"
+      "waited": "7d1h"
     }
   ],
   "path": {
@@ -94,7 +94,7 @@
       "node_name": "The schedule",
       "offset": "+0m",
       "then": "Challenge issued (simulated)",
-      "waiting": "Unknown: the observation is incomplete (+7d)"
+      "waiting": "Unknown: the observation is incomplete (+7d1h)"
     },
     {
       "at": "2027-01-04T09:00:00Z",
@@ -114,10 +114,10 @@
       "node_name": "A check-in request",
       "offset": "+0m",
       "then": "Unknown: the observation is incomplete",
-      "waiting": "Unknown: the observation is incomplete (+7d)"
+      "waiting": "Unknown: the observation is incomplete (+7d1h)"
     },
     {
-      "at": "2027-01-11T09:00:00Z",
+      "at": "2027-01-11T10:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0",
       "edge": "challenge:issued",
@@ -132,7 +132,7 @@
       "node": "window",
       "node_kind": "window",
       "node_name": "Time to reply",
-      "offset": "+7d",
+      "offset": "+7d1h",
       "rule": {
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
@@ -141,7 +141,7 @@
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
     {
-      "at": "2027-01-11T09:00:00Z",
+      "at": "2027-01-11T10:00:00Z",
       "cycle": 0,
       "detail": "Uncertain observation: wait for the principal or a new authorized revision",
       "edge": "window:unknown",
@@ -156,7 +156,7 @@
       "node": "review",
       "node_kind": "pause",
       "node_name": "Pause",
-      "offset": "+7d",
+      "offset": "+7d1h",
       "then": "Paused: waiting for a person and a new authorized revision",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     }
@@ -168,5 +168,5 @@
     "title": "Contact outage: unknown, not escalation"
   },
   "title": "A provider goes down",
-  "trace_digest": "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+  "trace_digest": "sha256:821e26324ed2434170194bf150121336e63e23a489708a056062cac2fc71a23e"
 }

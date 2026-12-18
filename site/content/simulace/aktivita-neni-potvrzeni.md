@@ -130,7 +130,7 @@ scenario = "automated-activity"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 timeline = "gen/timeline-automated-activity.svg"
-trace_digest = "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac489e343a8"
+trace_digest = "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

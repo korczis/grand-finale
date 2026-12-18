@@ -202,20 +202,20 @@ def channelUpAt (cfg : Cfg) (c : Ident) (t : Instant) : Bool :=
     | .channelHealth ch (some f) (some x) .down _ => ch == c && decide (f ≤ t) && decide (x > t)
     | _ => false)
 
-/-- `Ev::healthy`, first loop: the healthy and complete intervals of channel `c` overlapping
-`[a, b)` that were received before `decided`, or `none` when one overlapping report is not
-healthy or not complete (`return false`). -/
-def healthScan (c : Ident) (a b decided : Instant) : List Entry → Option (List (Instant × Instant))
+/-- `Ev::observed`, the loop over the reports: the healthy and complete intervals of channel `c`
+overlapping `[a, b)`, or `none` when one overlapping report is not healthy or not complete
+(`return Some(false)`). An interval is cut at the receive time of its report: a report vouches for
+no moment after it was received. -/
+def healthScan (c : Ident) (a b : Instant) : List Entry → Option (List (Instant × Instant))
   | [] => some []
   | e :: rest =>
-    if e.recv ≥ decided then healthScan c a b decided rest else
     match e.ev with
     | .channelHealth ch (some f) (some x) st complete =>
-      if ch != c then healthScan c a b decided rest
-      else if x ≤ a || f ≥ b then healthScan c a b decided rest
+      if ch != c then healthScan c a b rest
+      else if x ≤ a || f ≥ b then healthScan c a b rest
       else if st != .healthy || !complete then none
-      else (healthScan c a b decided rest).map ((f, x) :: ·)
-    | _ => healthScan c a b decided rest
+      else (healthScan c a b rest).map ((f, min x e.recv) :: ·)
+    | _ => healthScan c a b rest
 
 /-- Insert into intervals sorted by start, then end (`good.sort()`). -/
 def insertPair (p : Instant × Instant) : List (Instant × Instant) → List (Instant × Instant)
@@ -228,16 +228,35 @@ def sortPairs : List (Instant × Instant) → List (Instant × Instant)
   | [] => []
   | p :: ps => insertPair p (sortPairs ps)
 
-/-- `Ev::healthy`, second loop: how far sorted intervals cover from `covered` without a gap. -/
+/-- `Ev::observed`, the cover: how far sorted intervals cover from `covered` without a gap. -/
 def coverFrom (covered : Instant) : List (Instant × Instant) → Instant
   | [] => covered
   | (f, x) :: rest => if f > covered then covered else coverFrom (max covered x) rest
 
-/-- `Ev::healthy`: channel `c` is verifiably healthy and complete for all of `[a, b)`. -/
-def healthy (cfg : Cfg) (c : Ident) (a b decided : Instant) : Bool :=
-  match healthScan c a b decided cfg.log with
-  | none => false
-  | some good => decide (coverFrom a (sortPairs good) ≥ b)
+/-- `Ev::observed`: what the entries `seen` say about channel `c` over `[a, b)`: verified healthy
+and complete, verified not to be, or nothing yet. -/
+def observed (c : Ident) (a b : Instant) (seen : List Entry) : Option Bool :=
+  match healthScan c a b seen with
+  | none => some false
+  | some good => if coverFrom a (sortPairs good) ≥ b then some true else none
+
+/-- Channel `c` is verifiably healthy and complete for all of `[a, b)` by the entries `seen`. -/
+def healthy (c : Ident) (a b : Instant) (seen : List Entry) : Bool := observed c a b seen == some true
+
+/-- `HEALTH_SETTLE`: how long after its end a window waits for the reports that cover it. -/
+def healthSettle : Span := 3600
+
+/-- `Ev::settled`: when a window over `[a, b)` that ended without a confirmation is decided, and the
+entries after its end that the decision reads (`got`, in the order of the log). It is decided as
+soon as every channel is accounted for, at the latest at `limit`; `none` while reports are awaited.
+`early` holds the entries received before `b`, the list those received in `[b, limit)`. -/
+def settled (chs : List Ident) (a b limit now : Instant) (early : List Entry) :
+    Instant → List Entry → List Entry → Option (Instant × List Entry)
+  | t, got, rest =>
+    if chs.all (fun c => (observed c a b (early ++ got)).isSome) then some (t, got) else
+    match rest with
+    | [] => if limit > now then none else some (limit, got)
+    | e :: rest => settled chs a b limit now early e.recv (got ++ [e]) rest
 
 /-- Push a step onto the path and take the edge for the outcome (`Ev::next`): no edge is an
 implicit safe pause. -/
@@ -301,9 +320,15 @@ def scanWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (requir
       else scanWindow cfg k ch we required rest conf
     | _ => scanWindow cfg k ch we required rest conf
 
+/-- `Ev::find_cancel`: the first stand-down in the list. -/
+def findCancel (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) : List Entry → Option Instant
+  | [] => none
+  | e :: rest => if standDown cfg k chs e.ev == some true then some e.recv else findCancel cfg k chs rest
+
 /-- `run_cycle`, `NodeSpec::Window`: confirmed, pending, `elapsed` only when at least
-`minHealthy` challenged channels were verified healthy and complete for the whole window, and
-`unknown` otherwise. -/
+`minHealthy` challenged channels were verified healthy and complete for the whole window by the
+entries the decision read, and `unknown` otherwise. A stand-down among the entries read after the
+window's end ends the cycle. -/
 def windowStep (cfg : Cfg) (k : Nat) (s : St) (challenge : Ident) (dur : Span) (required : Nat)
     (minHealthy : Nat) : Res :=
   match lk challenge s.challenges with
@@ -316,9 +341,20 @@ def windowStep (cfg : Cfg) (k : Nat) (s : St) (challenge : Ident) (dur : Span) (
     | .confirmed at_ => advance cfg s .window .confirmed at_
     | .silent =>
       if we > cfg.now then .stop (.pending s.node we) s else
-      let h := (ch.channels.filter (fun c => healthy cfg c ws we we)).length
-      if h ≥ minHealthy then advance cfg s .window .elapsed we
-      else advance cfg s .window .unknown we
+      let early := cfg.log.filter (fun e => decide (e.recv < we))
+      let limit := we + healthSettle
+      match settled ch.channels ws we limit cfg.now early we [] (entriesIn cfg.log we limit) with
+      | none =>
+        match findCancel cfg k s.challenges (cfg.log.filter (fun e => decide (we ≤ e.recv))) with
+        | some at_ => .stop (.cancelled at_) s
+        | none => .stop (.pending s.node limit) s
+      | some (t, got) =>
+        match findCancel cfg k s.challenges got with
+        | some at_ => .stop (.cancelled at_) s
+        | none =>
+          if (ch.channels.filter (fun c => healthy c ws we (early ++ got))).length ≥ minHealthy
+          then advance cfg s .window .elapsed t
+          else advance cfg s .window .unknown t
 
 /-- `run_cycle`, `NodeSpec::Branch`: the policy proposes a route; an undeclared route or a
 policy failure is `unknown`. -/
@@ -463,11 +499,6 @@ inductive RoundScan
   | disputed
   | open_
   deriving DecidableEq, Repr
-
-/-- `Ev::find_cancel`: the first stand-down in the list. -/
-def findCancel (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) : List Entry → Option Instant
-  | [] => none
-  | e :: rest => if standDown cfg k chs e.ev == some true then some e.recv else findCancel cfg k chs rest
 
 /-- A disputed round (`disputed.is_some()`): no acknowledgment counts any more, but the rest of the
 round is still read for a stand-down. -/

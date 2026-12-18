@@ -6,7 +6,7 @@ use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Stor
 use gf_engine::eval::{evaluate, evaluate_with, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
 use gf_model::crypto::verify_statement;
-use gf_model::time::{parse_instant, parse_span, DAY, HOUR};
+use gf_model::time::{format_instant, parse_instant, parse_span, DAY, HOUR};
 use gf_model::validate::{parse_and_validate, validate, AuthState, Issue};
 use gf_model::*;
 use proptest::prelude::*;
@@ -71,6 +71,254 @@ fn every_fixture_scenario_meets_its_expectation() {
             r.unmaterialized
         );
     }
+}
+
+/// Every window that elapsed did so on enough channels with a healthy report received when the
+/// window was over: no report is taken at its word about time that had not passed (I0204).
+fn vouched(p: &Plan, t: &Trace, log: &[LogEntry]) -> bool {
+    let elapsed = t
+        .events
+        .iter()
+        .filter(|e| e.rule == "window.elapsed_healthy");
+    elapsed.into_iter().all(|e| {
+        let node = e.node.as_deref().unwrap();
+        let NodeSpec::Window {
+            min_healthy_channels,
+            ..
+        } = &p.node(node).unwrap().spec
+        else {
+            unreachable!()
+        };
+        let cycle = t.cycles.iter().find(|c| Some(c.cycle) == e.cycle).unwrap();
+        let end = &cycle.deadlines[&format!("{node}.window_end")];
+        let channels: std::collections::BTreeSet<&String> = log
+            .iter()
+            .filter(|l| l.at.as_str() >= end.as_str() && l.at <= e.at)
+            .filter_map(|l| match &l.evidence {
+                Evidence::ChannelHealth {
+                    channel,
+                    status: HealthStatus::Healthy,
+                    complete: true,
+                    ..
+                } => Some(channel),
+                _ => None,
+            })
+            .collect();
+        channels.len() >= *min_healthy_channels as usize
+    })
+}
+
+#[test]
+fn every_scenario_with_verified_silence_has_reports_from_after_the_window() {
+    let mut seen = 0;
+    for s in all_scenarios() {
+        let p = plan(&s.plan);
+        let r = run(&p, &s);
+        assert!(vouched(&p, &r.trace, &r.log), "{}", s.id);
+        seen += rules(&r.trace).contains(&"window.elapsed_healthy") as usize;
+    }
+    assert!(seen > 5, "only {seen} scenarios reach a verified silence");
+}
+
+const MINUTE: i64 = HOUR / 60;
+const CHANNELS: [&str; 3] = ["ch.email", "ch.sms", "ch.git"];
+
+/// One report: the channel, when it was received, and the span it covers, from the first opening.
+type Said = (&'static str, i64, i64, i64, HealthStatus);
+
+/// The journalist plan's first window (7 days, 2 of 3 channels healthy) over these reports and
+/// nothing else, `at` after it opened.
+fn window_over(said: &[Said], at: i64) -> Trace {
+    let p = plan("journalist");
+    let t0 = first(&p);
+    let mut said = said.to_vec();
+    said.sort_by_key(|s| s.1);
+    let log: Vec<LogEntry> = said
+        .iter()
+        .enumerate()
+        .map(|(i, (channel, received, from, to, status))| LogEntry {
+            seq: i as u64,
+            at: format_instant(t0 + received),
+            source: "simulator".into(),
+            evidence: Evidence::ChannelHealth {
+                channel: channel.to_string(),
+                from: format_instant(t0 + from),
+                to: format_instant(t0 + to),
+                status: *status,
+                complete: *status == HealthStatus::Healthy,
+            },
+        })
+        .collect();
+    evaluate(&p, &log, t0 + at)
+}
+
+/// The window's decision and how long after the opening it was made, if it was.
+fn decided(t: &Trace) -> Option<(&str, i64)> {
+    let e = t.events.iter().find(|e| e.rule.starts_with("window."))?;
+    Some((
+        e.rule.as_str(),
+        parse_instant(&e.at).unwrap() - first(&plan("journalist")),
+    ))
+}
+
+const WEEK: i64 = 7 * DAY;
+const LAST: i64 = WEEK + HOUR;
+const ELAPSED: &str = "window.elapsed_healthy";
+const UNKNOWN: &str = "window.unknown_observation";
+
+/// A report of the whole window, received at `at`.
+fn whole(channel: &'static str, at: i64) -> Said {
+    (channel, at, 0, WEEK, HealthStatus::Healthy)
+}
+
+#[test]
+fn a_report_vouches_for_no_moment_after_it_was_received() {
+    let promise: Vec<Said> = CHANNELS.iter().map(|c| whole(c, 0)).collect();
+    let t = window_over(&promise, LAST);
+    assert_eq!(decided(&t), Some((UNKNOWN, LAST)));
+    assert_eq!(t.status.state, "paused");
+    assert!(t.intents.iter().all(|i| i.kind == "simulated_challenge"));
+    // Until then the window says what it waits for, and decides nothing.
+    let waiting = window_over(&promise, LAST - 1);
+    assert_eq!(decided(&waiting), None);
+    assert_eq!(waiting.status.state, "awaiting");
+    assert_eq!(
+        waiting.status.next_deadline,
+        t.cycles[0].path.last().map(|s| s.at.clone())
+    );
+    // The same words said when the window has ended are evidence, and nobody waits.
+    let honest: Vec<Said> = CHANNELS.iter().map(|c| whole(c, WEEK)).collect();
+    assert_eq!(decided(&window_over(&honest, WEEK)), Some((ELAPSED, WEEK)));
+    // A report cut at its receive time still counts up to it.
+    let halves = CHANNELS.iter().flat_map(|c| {
+        let rest = (*c, WEEK, 3 * DAY, WEEK, HealthStatus::Healthy);
+        [(*c, 3 * DAY, 0, WEEK, HealthStatus::Healthy), rest]
+    });
+    assert_eq!(
+        decided(&window_over(&halves.collect::<Vec<_>>(), WEEK)),
+        Some((ELAPSED, WEEK))
+    );
+}
+
+#[test]
+fn reports_in_pieces_must_leave_no_gap() {
+    let pieces = |gap: i64| -> Vec<Said> {
+        CHANNELS
+            .iter()
+            .flat_map(|c| {
+                (0..28).map(move |i| {
+                    let from = i * 6 * HOUR + if i == 10 { gap } else { 0 };
+                    (
+                        *c,
+                        (i + 1) * 6 * HOUR,
+                        from,
+                        (i + 1) * 6 * HOUR,
+                        HealthStatus::Healthy,
+                    )
+                })
+            })
+            .collect()
+    };
+    assert_eq!(
+        decided(&window_over(&pieces(0), WEEK)),
+        Some((ELAPSED, WEEK))
+    );
+    assert_eq!(
+        decided(&window_over(&pieces(MINUTE), LAST)),
+        Some((UNKNOWN, LAST))
+    );
+}
+
+#[test]
+fn the_window_waits_for_every_channel_and_at_most_an_hour() {
+    let two = [whole("ch.email", WEEK), whole("ch.sms", WEEK)];
+    assert_eq!(decided(&window_over(&two, LAST - 1)), None);
+    assert_eq!(decided(&window_over(&two, LAST)), Some((ELAPSED, LAST)));
+    let late = WEEK + 20 * MINUTE;
+    let mut three = two.to_vec();
+    three.push(whole("ch.git", late));
+    assert_eq!(decided(&window_over(&three, LAST)), Some((ELAPSED, late)));
+    // One channel down is accounted for; with two down silence cannot be verified any more.
+    let down = |c| (c, 3 * DAY, 2 * DAY, 3 * DAY, HealthStatus::Down);
+    let mut one_down = two.to_vec();
+    one_down.push(down("ch.git"));
+    assert_eq!(
+        decided(&window_over(&one_down, WEEK)),
+        Some((ELAPSED, WEEK))
+    );
+    let two_down = [whole("ch.email", WEEK), down("ch.sms"), down("ch.git")];
+    assert_eq!(
+        decided(&window_over(&two_down, WEEK)),
+        Some((UNKNOWN, WEEK))
+    );
+    // What was decided on a shorter log stays decided on a longer one.
+    let whole_log = window_over(&three, LAST);
+    for at in [WEEK, WEEK + MINUTE, late] {
+        let known: Vec<Said> = three.iter().filter(|s| s.1 <= at).copied().collect();
+        let t = window_over(&known, at);
+        assert_eq!(t.events[..], whole_log.events[..t.events.len()]);
+    }
+}
+
+#[test]
+fn an_answer_while_the_reports_are_awaited_stands_the_cycle_down() {
+    let p = plan("journalist");
+    let silent = scenario("silent-release");
+    let is = |e: &SimEvent, c: &str| matches!(&e.act, Act::Health { channel, .. } if channel == c);
+    for (minutes, decision) in [(1, false), (59, false), (60, true), (61, true)] {
+        for (act, rule) in [
+            (r#""do": "cancel""#, "cancel.stand_down"),
+            (
+                r#""do": "confirm", "channel": "ch.git""#,
+                "evidence.accepted.late_confirmation",
+            ),
+        ] {
+            let mut s = silent.clone();
+            // One channel never reports, so the window waits the full hour.
+            s.events.retain(|e| !is(e, "ch.git"));
+            let after = 7 * 24 * 60 + minutes;
+            let event = format!(r#"{{"cycle": 0, "after": "{after}m", {act}}}"#);
+            s.events.push(serde_json::from_str(&event).unwrap());
+            s.expect = None;
+            let r = run(&p, &s);
+            let rs = rules(&r.trace);
+            assert_eq!(
+                r.trace.cycles[0].result, "cancelled",
+                "{act} at +{minutes} min"
+            );
+            assert!(rs.contains(&rule), "{act} at +{minutes} min: {rs:?}");
+            assert_eq!(rs.contains(&ELAPSED), decision, "{act} at +{minutes} min");
+        }
+    }
+    // Asked for at the very instant a report arrives after it, the stand-down was first.
+    let mut s = silent;
+    s.events.retain(|e| !is(e, "ch.git"));
+    let late = r#"{"cycle": 0, "after": "7d30m", "do": "cancel"}"#;
+    s.events.push(serde_json::from_str(late).unwrap());
+    s.expect = None;
+    let r = run(&p, &s);
+    let mut log = r.log.clone();
+    let at = log
+        .iter()
+        .position(|e| e.evidence.kind() == "cancel")
+        .unwrap();
+    let report = log
+        .iter()
+        .find(|e| e.evidence.kind() == "channel_health")
+        .unwrap();
+    let mut report = report.clone();
+    if let Evidence::ChannelHealth { channel, .. } = &mut report.evidence {
+        *channel = "ch.git".into();
+    }
+    report.at = log[at].at.clone();
+    log.insert(at + 1, report);
+    for (i, e) in log.iter_mut().enumerate() {
+        e.seq = i as u64;
+    }
+    let now = parse_instant(&r.trace.now).unwrap();
+    let t = evaluate(&p, &log, now);
+    assert_eq!(t.cycles[0].result, "cancelled");
+    assert!(!rules(&t).contains(&ELAPSED));
 }
 
 #[test]
@@ -793,6 +1041,7 @@ proptest! {
             prop_assert!(rs.contains(&"coordination.agreed"));
             prop_assert!(!rs.contains(&"window.unknown_observation"));
         }
+        prop_assert!(vouched(&p, &r.trace, &r.log));
         // Only untampered responses exist nowhere in the noise, so nothing may confirm.
         prop_assert!(!rs.contains(&"window.confirmed"));
         prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));

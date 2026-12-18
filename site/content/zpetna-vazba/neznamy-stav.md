@@ -37,7 +37,7 @@ start = 3
 title = "Vypadne poskytovatel spojení"
 
 [extra.cases.decided]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 edge = "challenge:issued"
@@ -52,7 +52,7 @@ n = 3
 node = "window"
 node_kind = "window"
 node_name = "Čas na odpověď"
-offset = "+7d"
+offset = "+7d1h"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -63,12 +63,12 @@ title = "Neznámý stav není mlčení"
 [[extra.cases.hits]]
 label = "Neznámý stav: pozorování neúplné"
 n = 3
-offset = "+7d"
+offset = "+7d1h"
 
 [[extra.cases.hits]]
 label = "Plán pozastaven"
 n = 4
-offset = "+7d"
+offset = "+7d1h"
 
 [extra.cases.story]
 path = "simulace/vypadek-kontaktu/"
