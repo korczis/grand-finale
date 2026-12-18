@@ -104,6 +104,18 @@ label = "Kolo bez shody"
 n = 18
 offset = "+12d"
 
+[[extra.applied]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
 [[extra.audiences]]
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
 id = "conflict-zones"
@@ -220,4 +232,11 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.use_cases]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
 +++

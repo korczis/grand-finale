@@ -20,8 +20,10 @@ limit = "Grand Finale does not protect you in the field: it calls no help, warns
 og_alt = "When infrastructure fails and then comes back: How the system handles a divided network, delayed events and recovery in an uncertain situation."
 og_image = "social/en/audience-conflict-zones.png"
 path = "en/for/conflict-zones/"
+portrait = "img/persona-conflict-zones.webp"
 situation = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
 steps = ["Node C is unreachable; node B acknowledges an older state of the evidence.", "The first round fails at its deadline because the nodes each see something different.", "The network recovers; in the second round two of three nodes see the same state and agree.", "The 24-hour hold passes with no stand-down, and the simulated effect runs."]
+templates = []
 title_tag = "When infrastructure fails and then comes back · Grand Finale"
 
 [[extra.academy_links]]
@@ -319,18 +321,18 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.related_audiences]]
+description = "Shares: Missing node agreement leads to a pause · Self-hosted independent nodes"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle"
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
-
-[[extra.related_audiences]]
-description = "Shares: Unknown is not silence"
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

@@ -20,8 +20,10 @@ limit = "Tvůj podpis nepotvrzuje, že je Jana v pořádku, jen to, zda jsi ji z
 og_alt = "Co uvidí přítel, když ho požádáš o potvrzení: Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
 og_image = "social/cs/audience-family-friends.png"
 path = "pro-koho/rodina-a-pratele/"
+portrait = "img/persona-family-friends.webp"
 situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 steps = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
+templates = []
 title_tag = "Co uvidí přítel, když ho požádáš o potvrzení · Grand Finale"
 
 [[extra.academy_links]]
@@ -483,6 +485,13 @@ title = "Důvěryhodné kontakty"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
+
+[[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď · Shoda přátel: aspoň tolik přátel, kolik plán žádá · Důvěryhodné kontakty"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
 description = "Sdílí: Eskalace a ochranná lhůta"

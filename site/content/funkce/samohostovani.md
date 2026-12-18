@@ -50,6 +50,13 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
+[[extra.audiences]]
+description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

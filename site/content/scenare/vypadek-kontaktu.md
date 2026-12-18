@@ -350,6 +350,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Neznámý stav: pozorování neúplné (+7d)"
 
 [[extra.steps]]
@@ -365,6 +366,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Neznámý stav: pozorování neúplné"
 waiting = "Neznámý stav: pozorování neúplné (+7d)"
 
 [[extra.steps]]
@@ -380,6 +382,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
@@ -399,5 +402,6 @@ n = 4
 node = "review"
 node_kind = "pause"
 offset = "+7d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 +++

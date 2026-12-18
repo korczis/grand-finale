@@ -24,6 +24,7 @@ Simulator scenarios (grand-finale.scenario/v1): each one plays a situation and s
 | [forged-attestations.scenario.json](forged-attestations.scenario.json) | Forged attestations |
 | [friend-confirms-contact.scenario.json](friend-confirms-contact.scenario.json) | A friend confirms contact |
 | [late-confirmation.scenario.json](late-confirmation.scenario.json) | A late confirmation stands the cycle down |
+| [maintainer-handover.scenario.json](maintainer-handover.scenario.json) | A handover runbook reaches the named successor after verified silence |
 | [malformed-and-duplicates.scenario.json](malformed-and-duplicates.scenario.json) | Malformed input and duplicates |
 | [no-agreement.scenario.json](no-agreement.scenario.json) | Coordinators never reach agreement |
 | [partition-recovery.scenario.json](partition-recovery.scenario.json) | Divided network, then recovery |

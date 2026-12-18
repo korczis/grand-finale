@@ -20,6 +20,7 @@ limit = "Grand Finale is not a will: it transfers no ownership or inheritance ri
 og_alt = "A digital legacy you stay in control of: Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
 og_image = "social/en/audience-digital-legacy.png"
 path = "en/for/digital-legacy/"
+portrait = "img/persona-digital-legacy.webp"
 situation = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
 steps = ["Every 14 days a challenge reaches Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
 title_tag = "A digital legacy you stay in control of · Grand Finale"
@@ -522,18 +523,18 @@ path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.related_audiences]]
+description = "Shares: The hold and the stand-down · Separate conditions per effect"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.related_audiences]]
 description = "Shares: Escalation and grace periods"
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
-
-[[extra.related_audiences]]
-description = "Shares: A late reply stops the cycle"
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "en/for/conflict-zones/"
-title = "When infrastructure fails and then comes back"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
@@ -548,6 +549,82 @@ id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
+
+[[extra.templates]]
+id = "family-legacy"
+persona = "Jana (a made-up character) is preparing a family archive for her brother and a personal letter for her daughter. She wants to decide in advance who gets what, and what must hold before anything moves."
+status = "simulated"
+status_label = "simulated"
+title = "A family archive for a brother"
+
+[extra.templates.plan]
+id = "family-legacy"
+path = "fixtures/plans/family-legacy.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/family-legacy.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge reaches Jana by email, SMS and in a Git repository (simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has seven days for a deliberate reply with a code or a signature. Silence counts only when at least two channels verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "Her rule decides: escalate, check again next cycle, or hand it to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril receive a request to confirm, valid for three days."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "The quorum: two of three must sign that they could not reach Jana. One confirmed contact closes the cycle."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "Only after the plan's servers agree and a 24-hour hold does her brother receive the family archive, exactly once (simulated). The letter for her daughter waits for its own rule."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Jana or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Jana replied, or a friend verifiably reached her: the cycle closes and nothing is handed over."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The cycle closes as missed and the plan tries again next cycle."
 
 [extra.use_case]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."

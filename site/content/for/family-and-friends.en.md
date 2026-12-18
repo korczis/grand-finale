@@ -20,8 +20,10 @@ limit = "Your signature does not confirm that Jana is well, only whether you rea
 og_alt = "What a friend sees when asked to confirm: How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
 og_image = "social/en/audience-family-friends.png"
 path = "en/for/family-and-friends/"
+portrait = "img/persona-family-friends.webp"
 situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
 steps = ["Jana's window elapsed and the channels verifiably worked.", "Ana, Ben and Cyril receive a request valid for three days.", "Ana signs: I reached her (her basis stays with her; only a digest is stored).", "The cycle closes as confirmed; the next challenge comes on schedule."]
+templates = []
 title_tag = "What a friend sees when asked to confirm · Grand Finale"
 
 [[extra.academy_links]]
@@ -483,6 +485,13 @@ title = "Trusted contacts"
 path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
+
+[[extra.related_audiences]]
+description = "Shares: Forged and replayed replies · Friends' quorum: at least as many friends as the plan asks · Trusted contacts"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
 description = "Shares: Escalation and grace periods"

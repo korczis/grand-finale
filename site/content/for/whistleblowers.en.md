@@ -20,8 +20,10 @@ limit = "Grand Finale protects neither your anonymity nor your documents, and re
 og_alt = "A confidential bundle with its own handover conditions: Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 og_image = "social/en/audience-whistleblowers.png"
 path = "en/for/whistleblowers/"
+portrait = "img/persona-whistleblowers.webp"
 situation = "Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."
 steps = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, two of three friends attest they could not reach her, and the plan's nodes agree.", "A 24-hour hold runs; until it ends, Petra can stop everything.", "Petra signs a stand-down with her key: nothing is handed over and the cycle closes."]
+templates = []
 title_tag = "A confidential bundle with its own handover conditions"
 
 [[extra.academy_links]]
@@ -289,6 +291,13 @@ text = "Watching the health of real channels is still only proposed."
 title = "Evidence verification"
 
 [[extra.related_audiences]]
+description = "Shares: Forged and replayed replies · The hold and the stand-down · Only an authorized plan revision runs · Separate conditions per effect"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.related_audiences]]
 description = "Shares: The hold and the stand-down · Separate conditions per effect · Encrypted bundle handover"
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
@@ -301,13 +310,6 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
-
-[[extra.related_audiences]]
-description = "Shares: Evidence verification"
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

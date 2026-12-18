@@ -45,10 +45,17 @@
     const Alpine = window.Alpine;
 
     // A simulation page: step through the static trace, and replay the fixture in the browser.
-    Alpine.data('gfSim', (data, total) => ({
+    // One simulation page: the step (kept in the URL), the player (play, pause, keys) and the
+    // engine run. Every step change says which plan node it is on (`gf:step`), so the graph
+    // marks it; `nodes` and `offsets` come from the trace computed when the site was built.
+    Alpine.data('gfSim', (data, total, nodes = [], offsets = []) => ({
       ready: true,
       total,
+      offsets,
       step: 1,
+      playing: false,
+      timer: null,
+      speed: 1,
       busy: false,
       error: '',
       digest: '',
@@ -59,7 +66,16 @@
         const h = /^#s(\d+)$/.exec(location.hash);
         const n = Number(q || (h && h[1]) || 1);
         this.step = Math.min(Math.max(1, n || 1), total);
-        if (q || h) this.$nextTick(() => this.focus(false));
+        // Both ways: a node chosen in the graph moves to the next step on it.
+        window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
+        this.$nextTick(() => {
+          this.mark();
+          if (q || h) this.focus(false);
+        });
+      },
+      /** Tell the graph which node the current step is on. */
+      mark() {
+        window.dispatchEvent(new CustomEvent('gf:step', { detail: { n: this.step, node: nodes[this.step - 1] || '' } }));
       },
       go(n) {
         if (n < 1 || n > total) return;
@@ -68,13 +84,65 @@
         url.searchParams.set('step', String(n));
         url.hash = `s${n}`;
         history.replaceState(null, '', url);
+        this.mark();
         this.focus(true);
       },
-      focus(smooth) {
-        const el = document.getElementById(`s${this.step}`);
+      /** The next step on `node` after the current one (wrapping to the start); a node the
+       * trace never reached moves nothing. */
+      seek(node) {
+        const after = nodes.findIndex((x, i) => i >= this.step && x === node);
+        const i = after >= 0 ? after : nodes.indexOf(node);
+        if (i < 0) return;
+        this.pause();
+        this.go(i + 1);
+      },
+      /** Keep the player in view: stepping moves the page only when the player is off screen;
+       * playing (`start`) brings it to the top. */
+      focus(smooth, start = false) {
+        const el = this.$refs.player || document.getElementById(`s${this.step}`);
         if (!el) return;
+        const r = el.getBoundingClientRect();
+        if (start ? r.top >= 0 && r.top < 120 : r.top < innerHeight - 120 && r.bottom > 120) return;
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        el.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'center' });
+        el.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
+      },
+      /** Play steps one by one from the current one (from the start when at the end); the
+       * engine runs once in the browser so the graph also shows the path it took. */
+      play() {
+        if (this.playing) return this.pause();
+        this.playing = true;
+        if (!this.digest && !this.busy) this.run();
+        if (this.step >= total) this.go(1);
+        this.focus(true, true);
+        this.tick();
+      },
+      tick() {
+        clearInterval(this.timer);
+        this.timer = setInterval(() => (this.step >= total ? this.pause() : this.go(this.step + 1)), 1600 / this.speed);
+      },
+      /** 1×, 2× and 4×, in a loop; a running player keeps playing at the new pace. */
+      faster() {
+        this.speed = this.speed >= 4 ? 1 : this.speed * 2;
+        if (this.playing) this.tick();
+      },
+      pause() {
+        clearInterval(this.timer);
+        this.timer = null;
+        this.playing = false;
+      },
+      /** ← and → move a step, the space bar plays and pauses; never while typing, inside the
+       * graph (its arrows pan) or over a control that the space bar already presses. */
+      key(ev) {
+        const t = ev.target;
+        if (ev.altKey || ev.ctrlKey || ev.metaKey || t.isContentEditable) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph]')) return;
+        if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          this.go(this.step + (ev.key === 'ArrowRight' ? 1 : -1));
+        } else if (ev.key === ' ' && !/^(BUTTON|A|SUMMARY)$/.test(t.tagName)) {
+          ev.preventDefault();
+          this.play();
+        }
       },
       async run() {
         this.busy = true;
@@ -111,6 +179,9 @@
       branches: [],
       scenario: '',
       result: null,
+      // A template is a fixture scenario named in the URL (`?template=<scenario>`): its plan
+      // opens in the editor and its own scenario is the one offered first.
+      template: null,
       // The editor offers only the scenarios written for the plan it holds: a scenario of
       // another plan would replay evidence that plan never asked for.
       fit() {
@@ -121,11 +192,14 @@
         }
       },
       async init() {
-        // The editor loads the engine when it scrolls into view.
+        const t = new URLSearchParams(location.search).get('template');
+        this.template = this.all.find((b) => b.scenario === t) || null;
+        // The editor loads the engine when it scrolls into view; a template asked for in the URL
+        // wins over a plan saved in this browser, which stays saved until the reader loads it.
         const io = new IntersectionObserver(async (entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
           io.disconnect();
-          const saved = this.read();
+          const saved = this.template ? null : this.read();
           if (saved) this.plan = saved;
           else await this.reset();
           await this.check();
@@ -180,8 +254,12 @@
           await this.check();
         }
       },
+      /** Back to the template the page was opened with, or to the reference plan. */
       async reset() {
-        this.plan = await fetchJson(`${siteBase}sim/plan.json`);
+        if (this.template) {
+          this.plan = (await fetchJson(`${siteBase}sim/${this.template.scenario}.json`)).plan;
+          this.scenario = this.template.scenario;
+        } else this.plan = await fetchJson(`${siteBase}sim/plan.json`);
         this.result = null;
         this.note = '';
         this.errors = '';
@@ -212,6 +290,12 @@
         }
         this.result = null;
         await this.check();
+      },
+      /** The command that replays the same plan and scenario in the CLI: the exported file under
+       * its own name, the scenario as the repository holds it. */
+      cli() {
+        if (!this.plan || !this.scenario) return '';
+        return `grand-finale simulate fixtures/scenarios/${this.scenario}.scenario.json --plan ${this.plan.id}.plan.json --json`;
       },
       async simulate() {
         this.note = '';

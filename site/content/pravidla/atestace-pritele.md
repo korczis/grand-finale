@@ -139,6 +139,23 @@ label = "Přítel potvrzuje: nezastihl/a"
 n = 13
 offset = "+22d6h"
 
+[[extra.applied]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 7
+offset = "+8d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 8
+offset = "+8d6h"
+
 [[extra.audiences]]
 description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
 id = "family-friends"
