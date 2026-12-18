@@ -16,7 +16,7 @@ group_label = "Communication channels"
 id = "team-chat-check-in"
 kind = "connector"
 lang = "en"
-og_alt = "Check in from Slack or Discord"
+og_alt = "Check in from Slack or Discord – A Grand Finale card illustrating the made-up people the page is for: A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction…"
 og_image = "social/en/connector-team-chat-check-in.png"
 path = "en/connectors/detection/slack-discord-check-in/"
 role = "transport"
@@ -58,6 +58,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/channels/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/transport/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/low/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/proposed/"
 
 [[extra.other_family]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."

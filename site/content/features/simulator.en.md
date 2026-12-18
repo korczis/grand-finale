@@ -25,7 +25,7 @@ id = "simulator"
 kind = "feature"
 lang = "en"
 limits = "Test keys are public and valid for no service."
-og_alt = "Simulator with virtual time"
+og_alt = "Simulator with virtual time – A Grand Finale card illustrating the made-up people the page is for: A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI…"
 og_image = "social/en/feature-simulator.png"
 path = "en/features/simulator/"
 status = "implemented"
@@ -60,6 +60,14 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.questions]]
+path = "en/faq/#ready"
+title = "Can I use it today to protect someone at risk?"
+
+[[extra.questions]]
+path = "en/faq/#same"
+title = "Does the browser give the same result as the command line?"
+
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
 id = "evidence-binding"
@@ -75,7 +83,7 @@ status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

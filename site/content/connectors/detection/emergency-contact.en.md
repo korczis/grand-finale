@@ -16,7 +16,7 @@ group_label = "People and evidence"
 id = "emergency-contact"
 kind = "connector"
 lang = "en"
-og_alt = "An emergency contact in your family reports what they know"
+og_alt = "An emergency contact in your family reports what they know – A Grand Finale card illustrating the made-up people the page is for: A family member you named as emergency contact can sign what they…"
 og_image = "social/en/connector-emergency-contact.png"
 path = "en/connectors/detection/emergency-contact/"
 role = "attestation"
@@ -57,6 +57,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/people/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/attestation/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/simulated/"
 
 [[extra.other_family]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."

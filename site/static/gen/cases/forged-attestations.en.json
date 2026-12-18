@@ -19,7 +19,7 @@
     "offset": "+10d",
     "rule": {
       "path": "en/rules/friends-quorum/",
-      "title": "Friends' quorum: enough distinct friends, each with their own key"
+      "title": "Friends' quorum: at least as many friends as the plan asks"
     },
     "then": "The plan pauses",
     "waiting": "Paused: waiting for a person and a new authorized revision"
@@ -387,7 +387,7 @@
       "offset": "+10d",
       "rule": {
         "path": "en/rules/friends-quorum/",
-        "title": "Friends' quorum: enough distinct friends, each with their own key"
+        "title": "Friends' quorum: at least as many friends as the plan asks"
       },
       "then": "The plan pauses",
       "waiting": "Paused: waiting for a person and a new authorized revision"

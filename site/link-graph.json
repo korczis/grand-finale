@@ -1,0 +1,8 @@
+{
+  "min_in": 2,
+  "min_out": 3,
+  "exempt": {
+    "/jak-to-funguje/": "Reached only from the home page until every graph's text version links its node kinds here (84767, the gfGraph follow-up to PR #48); the gate asks for this line's removal once it passes.",
+    "/en/how-it-works/": "Reached only from the home page until every graph's text version links its node kinds here (84767, the gfGraph follow-up to PR #48); the gate asks for this line's removal once it passes."
+  }
+}

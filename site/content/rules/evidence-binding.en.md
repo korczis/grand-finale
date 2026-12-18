@@ -12,9 +12,10 @@ engine_rules = ["evidence.rejected.wrong_nonce", "evidence.rejected.wrong_cycle"
 id = "evidence-binding"
 kind = "rule"
 lang = "en"
-og_alt = "Evidence is bound to plan, cycle, purpose and challenge"
+og_alt = "Evidence is bound to plan, cycle, purpose and challenge – A Grand Finale card illustrating the made-up people the page is for: Every signed statement carries the plan digest, cycle, nonce and expiry…"
 og_image = "social/en/rule-evidence-binding.png"
 path = "en/rules/evidence-binding/"
+questions = []
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Evidence is bound to plan, cycle, purpose and challenge"
@@ -68,11 +69,11 @@ n = 13
 offset = "+19d"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.crumbs]]
 label = "Home"

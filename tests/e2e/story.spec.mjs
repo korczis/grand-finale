@@ -15,6 +15,10 @@ const graphReady = async (page) => {
   await expect(page.locator('[data-graph]')).toHaveAttribute('data-dir', /RIGHT|DOWN/, { timeout: 15000 });
 };
 
+/** From here the page's clock moves only by runFor: an installed clock also runs on by itself, so a
+ * slow machine would play further than the test told it to. */
+const hold = async (page) => page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+
 test('the story comes first: who, what happened, how it ended, and a way straight to it', async ({ page }) => {
   await page.goto(ARCHIVE);
   await expect(page.locator('[data-ribbon]')).toHaveText(/nic se neodesílá/);
@@ -64,6 +68,7 @@ test('play steps through the trace, the graph marks each step and the engine pat
   await page.clock.install();
   await page.goto(ARCHIVE);
   await graphReady(page);
+  await hold(page);
   await page.evaluate(() => scrollTo(0, 0));
   await page.locator('[data-play]').click();
   await expect(page.locator('[data-graph]')).toHaveAttribute('data-traced', /\d+/);
@@ -169,6 +174,7 @@ test('both ways and at three speeds: a node in the graph moves to its step', asy
   await page.clock.install();
   await page.goto(ARCHIVE);
   await graphReady(page);
+  await hold(page);
   const nodes = await page.evaluate(() => JSON.parse(document.querySelector('[data-story]').getAttribute('x-data').match(/(\[.*?\])/)[1]));
   const target = nodes[2];
   await page.locator(`[data-graph-text] button`).filter({ hasText: /./ }).first().waitFor({ state: 'attached' });

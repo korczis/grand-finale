@@ -17,7 +17,7 @@ id = "social-post"
 idempotent = false
 kind = "connector"
 lang = "cs"
-og_alt = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+og_alt = "Připravený příspěvek na sociální síti, zveřejněný plánem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán zveřejní krátký příspěvek, který sis připravil, na sociální…"
 og_image = "social/cs/connector-social-post.png"
 path = "konektory/predani/prispevek-na-socialni-siti/"
 reversibility = "irreversible"
@@ -35,25 +35,11 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "pro-koho/rodina-a-pratele/"
-title = "Co uvidí přítel, když ho požádáš o potvrzení"
-
-[[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
-
-[[extra.audiences]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -70,6 +56,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/zverejneni/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/zverejneni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/verejne/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

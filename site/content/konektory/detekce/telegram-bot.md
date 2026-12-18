@@ -16,7 +16,7 @@ group_label = "Komunikační kanály"
 id = "telegram-bot"
 kind = "connector"
 lang = "cs"
-og_alt = "Potvrzení přes Telegram bota"
+og_alt = "Potvrzení přes Telegram bota – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic…"
 og_image = "social/cs/connector-telegram-bot.png"
 path = "konektory/detekce/telegram-bot/"
 role = "transport"
@@ -48,7 +48,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -65,6 +65,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/prenos/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
 
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."

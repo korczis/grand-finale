@@ -95,7 +95,7 @@
       "at": "2027-01-15T10:00:00Z",
       "first": 17,
       "last": 19,
-      "name": "The plan's servers agree; the hold runs",
+      "name": "The plan's nodes agree; the hold runs",
       "offset": "+11d1h",
       "refused": false,
       "waited": "1h"
@@ -374,7 +374,7 @@
       "offset": "+10d",
       "rule": {
         "path": "en/rules/friends-quorum/",
-        "title": "Friends' quorum: enough distinct friends, each with their own key"
+        "title": "Friends' quorum: at least as many friends as the plan asks"
       },
       "then": "A node-agreement round opens",
       "waiting": "A node acknowledges the same state (+10d1h)"
@@ -524,7 +524,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+11d1h",
-      "then": "The plan's servers agree; the hold runs",
+      "then": "The plan's nodes agree; the hold runs",
       "waiting": "Simulated effect (nothing is sent) (+12d1h)"
     },
     {
@@ -538,7 +538,7 @@
       "intervene": "You (late reply or stand-down until the hold ends)",
       "kind": "outcome",
       "kind_label": "outcome",
-      "label": "The plan's servers agree; the hold runs",
+      "label": "The plan's nodes agree; the hold runs",
       "n": 19,
       "node": "release",
       "node_kind": "action",

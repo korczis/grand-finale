@@ -13,7 +13,7 @@ id = "cautious-policy"
 inputs = ["Verified silence in two cycles", "Two no-contact attestations"]
 kind = "use_case"
 lang = "en"
-og_alt = "The same silence, a more cautious rule"
+og_alt = "The same silence, a more cautious rule – A Grand Finale card illustrating the made-up people the page is for: A more cautious rule: friends are asked only after the second missed cycle, and all of…"
 og_image = "social/en/use-case-cautious-policy.png"
 outcome = "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses."
 path = "en/use-cases/cautious-policy/"
@@ -551,11 +551,11 @@ status = "implemented"
 title = "The policy proposes, the host enforces"
 
 [[extra.rules]]
-description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [extra.sim]
 cycles = 2
@@ -892,7 +892,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.steps]]
 at = "2027-01-30T09:00:00Z"

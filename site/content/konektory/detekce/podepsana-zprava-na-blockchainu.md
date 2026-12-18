@@ -16,7 +16,7 @@ group_label = "Kryptografické potvrzení"
 id = "blockchain-signed-message"
 kind = "connector"
 lang = "cs"
-og_alt = "Potvrzení zprávou podepsanou klíčem peněženky"
+og_alt = "Potvrzení zprávou podepsanou klíčem peněženky – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z…"
 og_image = "social/cs/connector-blockchain-signed-message.png"
 path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
 role = "authenticator"
@@ -24,8 +24,8 @@ role_label = "ověření identity"
 role_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title_tag = "Potvrzení zprávou podepsanou klíčem peněženky · Grand Finale"
 
 [extra.adapter]
@@ -40,13 +40,6 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
-
-[[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -63,6 +56,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/overeni-identity/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/stredni-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/popsano/"
 
 [[extra.other_family]]
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."

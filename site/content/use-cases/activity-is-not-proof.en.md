@@ -14,7 +14,7 @@ id = "activity-not-proof"
 inputs = ["A Git commit", "A scheduled post", "A chain transaction", "A link fetch by a scanner"]
 kind = "use_case"
 lang = "en"
-og_alt = "Activity is not confirmation"
+og_alt = "Activity is not confirmation – A Grand Finale card illustrating the made-up people the page is for: Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms…"
 og_image = "social/en/use-case-activity-not-proof.png"
 outcome = "Activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses."
 path = "en/use-cases/activity-is-not-proof/"
@@ -36,7 +36,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.connectors_detection]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -97,8 +97,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
@@ -449,7 +449,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"

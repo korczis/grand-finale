@@ -17,7 +17,7 @@ id = "emergency-escalation"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Upozornění nouzovému kontaktu, že se neozýváš"
+og_alt = "Upozornění nouzovému kontaktu, že se neozýváš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí…"
 og_image = "social/cs/connector-emergency-escalation.png"
 path = "konektory/predani/nouzova-eskalace/"
 reversibility = "irreversible"
@@ -69,6 +69,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/zpravy-a-upozorneni/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/upozorneni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/simulovano/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 
 [[extra.other_family]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."

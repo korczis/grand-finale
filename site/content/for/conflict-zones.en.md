@@ -9,19 +9,20 @@ weight = 5
 alt = "pro-koho/konfliktni-oblasti/"
 alt_lang = "cs"
 at_risk = true
-decision = "What decides is whether Amira's servers agree on the same plan, cycle, effect, round, state of the evidence and deadline."
-helps = "When the servers each see something different, nothing is swept under the carpet: the round fails, the plan waits, and after recovery a new round decides over the same verifiable state."
+decision = "What decides is whether at least two of Amira's three nodes agree on the same plan, cycle, effect, round, state of the evidence and deadline."
+helps = "When the nodes each see something different, nothing is swept under the carpet: the round fails, the plan waits, and after recovery a new round decides over the same verifiable state."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 kind = "audience"
 lang = "en"
-og_alt = "When infrastructure fails and then comes back"
+limit = "Grand Finale does not protect you in the field: it calls no help, warns no one in real time and knows nothing about your safety."
+og_alt = "When infrastructure fails and then comes back – A Grand Finale card illustrating the made-up people the page is for: How the system handles a divided network, delayed events and recovery in an…"
 og_image = "social/en/audience-conflict-zones.png"
 path = "en/for/conflict-zones/"
 portrait = "img/persona-conflict-zones.webp"
-situation = "Amira travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
-steps = ["Server C is unreachable; server B acknowledges an older state of the evidence.", "The first round fails because the servers each see something different.", "The network recovers; the second round sees the same state on every server.", "Only agreement and the hold allow the simulated effect."]
+situation = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
+steps = ["Node C is unreachable; node B acknowledges an older state of the evidence.", "The first round fails at its deadline because the nodes each see something different.", "The network recovers; in the second round two of three nodes see the same state and agree.", "The 24-hour hold passes with no stand-down, and the simulated effect runs."]
 templates = []
 title_tag = "When infrastructure fails and then comes back · Grand Finale"
 
@@ -261,80 +262,20 @@ use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
-[[extra.connectors_release]]
-description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "public-document"
-path = "en/connectors/release/public-document-release/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Public document release"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "public-evidence-archive"
-path = "en/connectors/release/public-evidence-archive/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "critical"
-sensitivity_label = "critical sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Public evidence archive"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "external-workflow-webhook"
-path = "en/connectors/release/external-workflow-webhook/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "notification"
-role_label = "notification"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "External workflow webhook"
-use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
-visibility = "restricted"
-visibility_label = "restricted"
-
 [[extra.consequences]]
 key = "confirm"
 label = "After a valid confirmation"
-text = "A confirmation or stand-down during the rounds stops the action."
+text = "A valid reply or stand-down from Amira at any time until the hold ends stops the action, even when it arrives late."
 
 [[extra.consequences]]
 key = "unknown"
 label = "When the state is unknown"
-text = "If the servers do not agree even in the last round, the plan pauses."
+text = "If the nodes do not agree even in the last round, the plan pauses."
 
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "The effect happens only after agreement in some round and the end of the hold."
+text = "The effect happens only after agreement and the hold. In this scenario no message from Amira arrives. A message that arrived only after the effect would merely be recorded as late: the effect stands and history is not rewritten."
 
 [[extra.crumbs]]
 label = "Home"
@@ -361,6 +302,37 @@ id = "simulator"
 path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
+
+[[extra.limits]]
+path = "en/features/self-hosting/"
+text = "No network traffic between nodes."
+title = "Self-hosted independent nodes"
+
+[[extra.limits]]
+path = "en/features/simulator/"
+text = "Test keys are public and valid for no service."
+title = "Simulator with virtual time"
+
+[[extra.related_audiences]]
+description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"
+id = "self-hosters"
+image = "gen/audience-nodes.svg"
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.related_audiences]]
+description = "Shares: Missing node agreement leads to a pause · Self-hosted independent nodes"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.related_audiences]]
+description = "Shares: A late reply stops the cycle"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

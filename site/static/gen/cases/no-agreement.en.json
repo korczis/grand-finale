@@ -357,7 +357,7 @@
       "offset": "+10d",
       "rule": {
         "path": "en/rules/friends-quorum/",
-        "title": "Friends' quorum: enough distinct friends, each with their own key"
+        "title": "Friends' quorum: at least as many friends as the plan asks"
       },
       "then": "A node-agreement round opens",
       "waiting": "A node acknowledges the same state (+10d1h)"

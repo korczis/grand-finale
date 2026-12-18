@@ -16,7 +16,7 @@ group_label = "Komunikační kanály"
 id = "email-check-in"
 kind = "connector"
 lang = "cs"
-og_alt = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+og_alt = "Pravidelné potvrzení e-mailem: odpověď na výzvu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí…"
 og_image = "social/cs/connector-email-check-in.png"
 path = "konektory/detekce/potvrzeni-e-mailem/"
 role = "transport"
@@ -69,6 +69,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/prenos/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
 
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."

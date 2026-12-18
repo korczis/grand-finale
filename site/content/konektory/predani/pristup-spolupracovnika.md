@@ -17,7 +17,7 @@ id = "collaborator-access"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+og_alt = "Přístup k repozitářům pro důvěryhodného spolupracovníka – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu s…"
 og_image = "social/cs/connector-collaborator-access.png"
 path = "konektory/predani/pristup-spolupracovnika/"
 reversibility = "revocable"
@@ -42,13 +42,6 @@ path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
-
-[[extra.audiences]]
 description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
@@ -70,6 +63,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/odvolatelne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/rizeny-pristup/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

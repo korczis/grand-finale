@@ -1,0 +1,105 @@
+{
+  "schema": "grand-finale.safety-scenario/v1",
+  "id": "possible-incident",
+  "title": "Possible incident",
+  "summary": "At 10:52 the phone's detector reports an impact. Jonas does not dismiss it within a minute, so his contacts are told of an unconfirmed incident candidate.",
+  "session": "motorcycle-ride-2027-06-12",
+  "steps": [
+    {
+      "at": "10:00",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:10",
+      "act": {
+        "fix": {
+          "lat_e7": 1800000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:15",
+      "act": "heartbeat"
+    },
+    {
+      "at": "10:20",
+      "act": {
+        "fix": {
+          "lat_e7": 2600000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:30",
+      "act": {
+        "fix": {
+          "lat_e7": 3400000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:30",
+      "act": "heartbeat"
+    },
+    {
+      "at": "10:40",
+      "act": {
+        "fix": {
+          "lat_e7": 4200000,
+          "lon_e7": 1100000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:45",
+      "act": "heartbeat"
+    },
+    {
+      "at": "10:50",
+      "act": {
+        "fix": {
+          "lat_e7": 5000000,
+          "lon_e7": 1200000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "10:52",
+      "act": {
+        "candidate": {
+          "detector": "impact_detector"
+        }
+      }
+    }
+  ],
+  "now": "11:00",
+  "expect": {
+    "phase": "escalating",
+    "alerts": {
+      "incident_candidate": 2
+    },
+    "located": true,
+    "rules": [
+      "candidate.raised",
+      "candidate.escalated"
+    ],
+    "absent_rules": [
+      "sos.verified",
+      "candidate.dismissed"
+    ]
+  }
+}

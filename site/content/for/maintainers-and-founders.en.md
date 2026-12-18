@@ -16,7 +16,8 @@ image = "gen/audience-successor.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
 kind = "audience"
 lang = "en"
-og_alt = "A project that is not left without a maintainer"
+limit = "Grand Finale does not transfer a repository, registry rights or deploy keys today; it only simulates the handover."
+og_alt = "A project that is not left without a maintainer – A Grand Finale card illustrating the made-up people the page is for: Name a successor for your repository, package registry and deploys in advance…"
 og_image = "social/en/audience-maintainers-founders.png"
 path = "en/for/maintainers-and-founders/"
 portrait = "gen/persona-successor.svg"
@@ -218,12 +219,48 @@ path = "en/features/self-hosting/"
 status = "proposed"
 title = "Self-hosted independent nodes"
 
+[[extra.limits]]
+path = "en/features/trusted-contacts/"
+text = "Rotating friends' keys mid-cycle is a design."
+title = "Trusted contacts"
+
+[[extra.limits]]
+path = "en/features/separate-effect-conditions/"
+text = "One action per path; public publication is not modeled."
+title = "Separate conditions per effect"
+
+[[extra.limits]]
+path = "en/features/self-hosting/"
+text = "No network traffic between nodes."
+title = "Self-hosted independent nodes"
+
+[[extra.related_audiences]]
+description = "Shares: Forged and replayed replies · The hold and the stand-down · Only an authorized plan revision runs · Separate conditions per effect"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.related_audiences]]
+description = "Shares: Forged and replayed replies · Friends' quorum: at least as many friends as the plan asks · Trusted contacts"
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.related_audiences]]
+description = "Shares: The hold and the stand-down · Separate conditions per effect"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
 [[extra.rules]]
-description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

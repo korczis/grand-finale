@@ -17,7 +17,7 @@ id = "emergency-escalation"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Alerting your emergency contact when you stop answering"
+og_alt = "Alerting your emergency contact when you stop answering – A Grand Finale card illustrating the made-up people the page is for: When you are silent on healthy channels, the plan asks your emergency…"
 og_image = "social/en/connector-emergency-escalation.png"
 path = "en/connectors/release/emergency-escalation/"
 reversibility = "irreversible"
@@ -69,6 +69,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/messages/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/notification/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/simulated/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/recipients/"
 
 [[extra.other_family]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."

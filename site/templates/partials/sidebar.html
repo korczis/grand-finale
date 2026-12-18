@@ -1,10 +1,10 @@
 {#- Flowbite Pro application shell: the sidebar. A Flowbite drawer on phones (opened by the
-    navbar's toggle), persistent from lg except on the full-bleed landing, where it stays a drawer. The product sections come first, from nav_order; the
+    navbar's toggle), persistent from lg on every page. The product sections come first, from nav_order; the
     sections listed in engineers_keys (registry/site.toml) form the engineers' door at the bottom,
     so the pitch stays product-first and every technical page stays one click away. site.js
     bridges the drawer's aria-hidden and inert to the viewport. -#}
 {%- set cur = ex.path | default(value="") %}
-<aside id="sidebar" class="fixed start-0 top-0 z-40 h-screen w-64 -translate-x-full border-e border-default bg-neutral-primary pt-16 transition-transform{% if not landing %} lg:z-20 lg:translate-x-0{% endif %}"{% if not landing %} data-persistent="lg"{% endif %} aria-label="Sidebar" tabindex="-1">
+<aside id="sidebar" class="fixed start-0 top-0 z-40 h-screen w-64 -translate-x-full border-e border-default bg-neutral-primary pt-16 transition-transform lg:z-20 lg:translate-x-0" data-persistent="lg" aria-label="Sidebar" tabindex="-1">
   <div class="flex h-full flex-col overflow-y-auto px-3 py-4">
     <ul class="space-y-1 font-medium">
       {%- set eng = trans(key="engineers_keys", lang=lang) | split(pat=" ") %}

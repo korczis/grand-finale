@@ -189,6 +189,105 @@ pub enum Effect {
         recipients: Vec<String>,
         message: String,
     },
+    /// Publish a synthetic document to the public (simulated: written to a local outbox). Class D:
+    /// it names no recipients, because everyone is.
+    SimulatedPublish { document: String },
+    /// A class A private safety notice (simulated). Its text is derived from `reason`, never
+    /// written by the plan, so it states only what the evidence shows.
+    SafetyNotice {
+        recipients: Vec<String>,
+        reason: NoticeReason,
+    },
+}
+
+/// Why a class A notice is raised; each reason has exactly one trigger.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum NoticeReason {
+    /// A verified SOS from the principal (a window's `sos` outcome), without a friend quorum.
+    Sos,
+    /// A missed check-in (a window's `elapsed` outcome): unable to establish contact, nothing
+    /// more.
+    ContactLost,
+}
+
+impl NoticeReason {
+    /// The notice text: what is known, what is not, labelled SIMULATED (ADR 0015 decision 5).
+    pub fn message(self) -> &'static str {
+        match self {
+            NoticeReason::Sos => {
+                "SIMULATED safety notice: the principal sent a verified SOS. This is an incident \
+                 candidate; the cause is unknown."
+            }
+            NoticeReason::ContactLost => {
+                "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+            }
+        }
+    }
+}
+
+/// The four authorization classes of ADR 0015 decision 4, each enforced separately.
+///
+/// A class is derived from the effect's type, never declared by the plan, so an author cannot
+/// lower an effect's class by labelling it. Every effect of `grand-finale.plan/v1` before Safety
+/// Sessions is class C or D and keeps the static invariant S1 and the runtime invariant R1
+/// exactly as before.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum EffectClass {
+    /// (a) A time-bounded private safety notice.
+    SafetyNotice,
+    /// (b) A private location disclosure.
+    LocationDisclosure,
+    /// (c) The release of a sensitive document.
+    SensitiveRelease,
+    /// (d) A public disclosure.
+    PublicDisclosure,
+}
+
+impl EffectClass {
+    pub const ALL: [EffectClass; 4] = [
+        EffectClass::SafetyNotice,
+        EffectClass::LocationDisclosure,
+        EffectClass::SensitiveRelease,
+        EffectClass::PublicDisclosure,
+    ];
+
+    /// The letter ADR 0015 names the class by.
+    pub fn letter(self) -> char {
+        match self {
+            EffectClass::SafetyNotice => 'a',
+            EffectClass::LocationDisclosure => 'b',
+            EffectClass::SensitiveRelease => 'c',
+            EffectClass::PublicDisclosure => 'd',
+        }
+    }
+
+    /// Classes C and D: guarded by S1 and R1 (window elapsed, friends' quorum met, no unknown,
+    /// coordination and a hold), and never reachable from a safety trigger.
+    pub fn guarded(self) -> bool {
+        matches!(
+            self,
+            EffectClass::SensitiveRelease | EffectClass::PublicDisclosure
+        )
+    }
+}
+
+impl Effect {
+    /// The authorization class of this effect, derived from its type.
+    pub fn class(&self) -> EffectClass {
+        match self {
+            // Both existing effects run only behind the full S1/R1 path: a release hands over a
+            // document, and a notify tells recipients that the plan acted. Both are class C.
+            Effect::SimulatedRelease { .. } | Effect::SimulatedNotify { .. } => {
+                EffectClass::SensitiveRelease
+            }
+            Effect::SimulatedPublish { .. } => EffectClass::PublicDisclosure,
+            Effect::SafetyNotice { .. } => EffectClass::SafetyNotice,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -286,7 +385,7 @@ pub struct Edge {
 pub const NODE_KINDS: &[NodeKindInfo] = &[
     NodeKindInfo { kind: "schedule", outcomes: &["due"], terminal: false, summary: "Opens every cycle on the recurrence it declares." },
     NodeKindInfo { kind: "challenge", outcomes: &["issued", "unknown"], terminal: false, summary: "Issues a fresh, cycle-bound challenge on the chosen channels." },
-    NodeKindInfo { kind: "window", outcomes: &["confirmed", "elapsed", "unknown"], terminal: false, summary: "Waits for deliberate confirmation; silence counts only when channel health is verified for the whole window." },
+    NodeKindInfo { kind: "window", outcomes: &["confirmed", "elapsed", "unknown", "sos"], terminal: false, summary: "Waits for deliberate confirmation; silence counts only when channel health is verified for the whole window." },
     NodeKindInfo { kind: "branch", outcomes: &["unknown"], terminal: false, summary: "A Rhai policy picks one declared route; any failure is unknown." },
     NodeKindInfo { kind: "attestation", outcomes: &["contact", "collected", "unknown"], terminal: false, summary: "Escalates to registered friends and collects signed attestations." },
     NodeKindInfo { kind: "quorum", outcomes: &["met", "unmet", "unknown"], terminal: false, summary: "Counts distinct friends attesting no contact against the threshold." },

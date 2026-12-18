@@ -19,7 +19,7 @@
     "offset": "+10d",
     "rule": {
       "path": "pravidla/shoda-pratel/",
-      "title": "Shoda přátel: dost různých přátel s různými klíči"
+      "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
     },
     "then": "Plán pozastaven",
     "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -354,7 +354,7 @@
       "offset": "+10d",
       "rule": {
         "path": "pravidla/shoda-pratel/",
-        "title": "Shoda přátel: dost různých přátel s různými klíči"
+        "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
       },
       "then": "Plán pozastaven",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"

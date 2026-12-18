@@ -39,7 +39,7 @@ id = "escalation-grace"
 kind = "feature"
 lang = "en"
 limits = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
-og_alt = "Escalation and grace periods"
+og_alt = "Escalation and grace periods – A Grand Finale card illustrating the made-up people the page is for: You decide when your friends are asked and how long to wait. Before any effect a hold runs, and…"
 og_image = "social/en/feature-escalation-grace.png"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
@@ -80,6 +80,14 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.questions]]
+path = "en/faq/#death"
+title = "Does Grand Finale decide that someone died?"
+
+[[extra.questions]]
+path = "en/faq/#late"
+title = "What if I answer late?"
+
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 id = "policy-proposes-host-enforces"
@@ -95,7 +103,7 @@ status = "implemented"
 title = "The hold and the stand-down"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

@@ -16,7 +16,7 @@ group_label = "Lidé a důkazy"
 id = "death-record-evidence"
 kind = "connector"
 lang = "cs"
-og_alt = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+og_alt = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Úmrtní list může být podmínkou pro účinky, které nelze vzít zpět. Je to…"
 og_image = "social/cs/connector-death-record-evidence.png"
 path = "konektory/detekce/doklad-o-umrti/"
 role = "evidence"
@@ -58,6 +58,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/lide-a-dukazy/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/vnejsi-dukaz/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
 
 [[extra.other_family]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."

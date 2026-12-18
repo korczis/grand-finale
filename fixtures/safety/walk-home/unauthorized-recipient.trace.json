@@ -1,0 +1,15 @@
+{
+  "schema": "grand-finale.safety-trace/v1",
+  "session": "walk-home-2027-03-01",
+  "now": "2027-03-01T16:00:00Z",
+  "phase": "draft",
+  "transitions": [],
+  "events": [
+    {
+      "at": "2027-03-01T16:00:00Z",
+      "rule": "session.draft",
+      "code": "authorization_stale"
+    }
+  ],
+  "alerts": []
+}

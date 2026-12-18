@@ -1,0 +1,27 @@
+id: I0149
+milestone: M013
+title: "An audience page lists only the connectors its story uses"
+slug: audience-connector-relevance
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Each audience declares the connector groups its situation uses (connector_groups); the atlas refuses a connector tagged with an audience outside them, so an audience page lists only connectors its story can use."
+why: "Reader audit of 2026-12-18 (I0147): stories are 5-8 % of each audience page, buried under 13-34 connectors; journalists are tagged on 22 release connectors, including SSH key and crypto key handover. A cap tried in I0147 ranked infrastructure-runbook and ssh-key-handover first for journalists (both tagged contact-outage) and hid encrypted-archive, which journey 3 needs, so the tags must be fixed before any cap."
+scope:
+  - "registry/connectors/"
+  - "registry/audiences.toml"
+  - "xtask/src/connectors.rs"
+  - "site/templates/gf/audience.html"
+  - "tests/e2e/audiences.spec.mjs"
+depends_on: [I0147]
+acceptance_criteria:
+  - "cargo xtask gen --check refuses a connector tagged with an audience whose connector_groups lack its group (negative control: journalists on ssh-key-handover)"
+  - "No connector is left without an audience"
+  - "Journey 3 (journalists -> encrypted archive) still passes"
+validation:
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit and the production walk with GF_LIVE=1"
+created_at: 2026-12-18
+updated_at: 2026-12-18

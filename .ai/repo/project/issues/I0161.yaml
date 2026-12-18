@@ -1,0 +1,29 @@
+id: I0161
+milestone: M013
+title: "Every page shares with its own card, showing the people it is for"
+slug: social-cards-people
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every sitemap page carries the full Open Graph and Twitter set and its own 1200x630 card that shows the invented people the page is for, derived from the registry: one portrait, or a group of two or three like a group photograph."
+why: "Owner order 2026-12-18: every page, the home page included, needs OG and social tags and a good-looking photo-like picture for Facebook and X previews, at a top visual standard. On 001725e only the 12 audience cards showed a person; 256 were text on a gradient, the alt said 'page preview' and 22 simulation pages reused a use case's card."
+scope:
+  - "xtask/src/portrait.rs"
+  - "xtask/src/svg.rs"
+  - "xtask/src/site.rs"
+  - "xtask/src/connectors.rs"
+  - "registry/site.toml"
+  - "tests/e2e/social.spec.mjs"
+  - ".ai/repo/rules/project/every-page-has-its-own-social-card.v1.md"
+depends_on: [I0147]
+acceptance_criteria:
+  - "tests/e2e/social.spec.mjs passes on the build and on production: the full OG and Twitter set on every sitemap page, no shared card, every card a 1200x630 PNG with an illustration"
+  - "Every card shows at least one person, chosen from the registry's relations, never per card"
+  - "A one-letter Czech word never ends a line of a card, and a cut text ends at a whole word"
+validation:
+  - "cargo test -p xtask"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, GF_LIVE=1 social.spec on production, and the home card as Facebook and X would show it"
+created_at: 2026-12-18
+updated_at: 2026-12-18

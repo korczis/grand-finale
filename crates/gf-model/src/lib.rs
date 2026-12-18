@@ -6,11 +6,13 @@
 //! - [`crypto`]: Ed25519 statement signatures and the published test keys.
 //! - [`validate`]: the validator, the static safety invariant S1 and the inferred report.
 //! - [`time`]: virtual instants and spans.
+//! - [`safety`]: Safety Sessions (ADR 0015): integer positions, distance and geofences.
 
 pub mod canonical;
 pub mod crypto;
 pub mod evidence;
 pub mod plan;
+pub mod safety;
 pub mod time;
 pub mod validate;
 

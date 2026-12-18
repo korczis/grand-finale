@@ -1,0 +1,146 @@
+{
+  "schema": "grand-finale.safety-trace/v1",
+  "session": "motorcycle-ride-2027-06-12",
+  "now": "2027-06-12T11:00:00Z",
+  "phase": "escalating",
+  "transitions": [
+    {
+      "at": "2027-06-12T10:00:00Z",
+      "from": "scheduled",
+      "to": "active",
+      "rule": "session.start"
+    },
+    {
+      "at": "2027-06-12T10:53:00Z",
+      "from": "active",
+      "to": "escalating",
+      "rule": "candidate.escalated"
+    }
+  ],
+  "events": [
+    {
+      "at": "2027-06-12T10:00:00Z",
+      "rule": "session.start"
+    },
+    {
+      "seq": 0,
+      "at": "2027-06-12T10:00:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 0,
+      "at": "2027-06-12T10:00:00Z",
+      "rule": "geo.return"
+    },
+    {
+      "seq": 1,
+      "at": "2027-06-12T10:10:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 2,
+      "at": "2027-06-12T10:15:00Z",
+      "rule": "heartbeat.accepted"
+    },
+    {
+      "seq": 3,
+      "at": "2027-06-12T10:20:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 4,
+      "at": "2027-06-12T10:30:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 5,
+      "at": "2027-06-12T10:30:00Z",
+      "rule": "heartbeat.accepted"
+    },
+    {
+      "seq": 6,
+      "at": "2027-06-12T10:40:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 7,
+      "at": "2027-06-12T10:45:00Z",
+      "rule": "heartbeat.accepted"
+    },
+    {
+      "seq": 8,
+      "at": "2027-06-12T10:50:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 9,
+      "at": "2027-06-12T10:52:00Z",
+      "rule": "candidate.raised"
+    },
+    {
+      "at": "2027-06-12T10:53:00Z",
+      "rule": "candidate.escalated"
+    }
+  ],
+  "alerts": [
+    {
+      "schema": "grand-finale.safety-alert/v1",
+      "session": "motorcycle-ride-2027-06-12",
+      "session_digest": "sha256:127d5fab16062a64a5a7cdfa3678a8f189b4b1dd9dd3422af03cd92d8f005041",
+      "recipient": "partner",
+      "event": "incident_candidate",
+      "certainty": "unconfirmed",
+      "raised_at": "2027-06-12T10:53:00Z",
+      "last_observation_at": "2027-06-12T10:52:00Z",
+      "location": {
+        "point": {
+          "lat_e7": 5000000,
+          "lon_e7": 1200000
+        },
+        "precision": "exact",
+        "accuracy_m": 10,
+        "at": "2027-06-12T10:50:00Z"
+      },
+      "next_step": "Try to reach the subject now; contact emergency services if you believe there is danger.",
+      "delivery": "simulated"
+    },
+    {
+      "schema": "grand-finale.safety-alert/v1",
+      "session": "motorcycle-ride-2027-06-12",
+      "session_digest": "sha256:127d5fab16062a64a5a7cdfa3678a8f189b4b1dd9dd3422af03cd92d8f005041",
+      "recipient": "friend",
+      "event": "incident_candidate",
+      "certainty": "unconfirmed",
+      "raised_at": "2027-06-12T10:53:00Z",
+      "last_observation_at": "2027-06-12T10:52:00Z",
+      "next_step": "Try to reach the subject now; contact emergency services if you believe there is danger.",
+      "delivery": "simulated"
+    }
+  ],
+  "geo": {
+    "schema": "grand-finale.geo-trace/v1",
+    "session": "motorcycle-ride-2027-06-12",
+    "now": "2027-06-12T11:00:00Z",
+    "events": [
+      {
+        "seq": 0,
+        "at": "2027-06-12T10:00:00Z",
+        "kind": "enter",
+        "fence": "route",
+        "margin_m": 1000,
+        "observer": "phone"
+      }
+    ],
+    "fences": [
+      {
+        "fence": "route",
+        "known": "inside",
+        "latest": "inside",
+        "since": "2027-06-12T10:00:00Z",
+        "margin_m": 989
+      }
+    ],
+    "admitted": 6
+  },
+  "last_observation_at": "2027-06-12T10:52:00Z"
+}

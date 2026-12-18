@@ -8,13 +8,15 @@ weight = 4
 [extra]
 alt = "en/architecture/threat-model/"
 alt_lang = "en"
+arch_features = []
+arch_rules = []
 graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Model hrozeb a soukromí"
 graph_src = "gen/graph/journalist.cs.json"
 id = "threat-model"
 kind = "architecture"
 lang = "cs"
-og_alt = "Model hrozeb a soukromí"
+og_alt = "Model hrozeb a soukromí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co systém chrání a co ne: podvržené a znovu použité důkazy, výpadky, nátlak, kompromitace…"
 og_image = "social/cs/architecture-threat-model.png"
 path = "architektura/model-hrozeb/"
 question = "Proti čemu Grand Finale chrání a proti čemu ne?"
@@ -26,6 +28,31 @@ title_tag = "Model hrozeb a soukromí · Grand Finale"
 id = "0009"
 path = ".ai/repo/adrs/0009-threshold-custody.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md"
+
+[[extra.arch_more]]
+description = "Co deklaruješ, co se odvodí a co vynucuje běh"
+path = "architektura/model-planu/"
+title = "Kdo rozhoduje: formulář, graf, nebo runtime?"
+
+[[extra.arch_more]]
+description = "Rust, Rhai a WASM: kde co běží a proč"
+path = "architektura/rust-rhai-wasm/"
+title = "Proč stejný plán dává v CLI i v prohlížeči stejné rozhodnutí?"
+
+[[extra.arch_more]]
+description = "Distribuovaná koordinace: co je simulované a co je návrh"
+path = "architektura/distribuovana-koordinace/"
+title = "Co když se uzly neshodnou?"
+
+[[extra.arch_more]]
+description = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+path = "architektura/majordomus-prismatic-algoglyph/"
+title = "Co z ekosystému Grand Finale skutečně používá?"
+
+[[extra.arch_more]]
+description = "Pravidelné kontroly a eskalace na vlastním počítači"
+path = "architektura/samohostovane-kontroly/"
+title = "Jak to provozovat u sebe?"
 
 [[extra.crumbs]]
 label = "Domů"

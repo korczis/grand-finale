@@ -13,7 +13,7 @@ id = "contact-outage"
 inputs = ["E-mail zdravý celé okno", "SMS zdravá 2 dny, pak výpadek", "Git bez hlášení"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Výpadek kontaktu: neznámý stav místo eskalace"
+og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu…"
 og_image = "social/cs/use-case-contact-outage.png"
 outcome = "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá."
 path = "scenare/vypadek-kontaktu/"
@@ -41,7 +41,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.connectors_detection]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."

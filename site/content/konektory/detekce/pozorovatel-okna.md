@@ -16,7 +16,7 @@ group_label = "Technické pozorování"
 id = "monitoring-window-observer"
 kind = "connector"
 lang = "cs"
-og_alt = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+og_alt = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a…"
 og_image = "social/cs/connector-monitoring-window-observer.png"
 path = "konektory/detekce/pozorovatel-okna/"
 role = "observer"
@@ -46,7 +46,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
@@ -70,6 +70,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/pozorovani/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
 
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."

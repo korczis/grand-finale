@@ -19,7 +19,7 @@
     "offset": "+12d",
     "rule": {
       "path": "pravidla/shoda-uzlu/",
-      "title": "Shoda uzlů na stejném stavu"
+      "title": "Shoda serverů na stejném stavu"
     },
     "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
     "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -357,7 +357,7 @@
       "offset": "+10d",
       "rule": {
         "path": "pravidla/shoda-pratel/",
-        "title": "Shoda přátel: dost různých přátel s různými klíči"
+        "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
       },
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
@@ -401,7 +401,7 @@
       "offset": "+10d",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
-        "title": "Shoda uzlů na stejném stavu"
+        "title": "Shoda serverů na stejném stavu"
       },
       "then": "Server plánu potvrzuje stejný stav",
       "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
@@ -445,7 +445,7 @@
       "offset": "+11d",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
-        "title": "Shoda uzlů na stejném stavu"
+        "title": "Shoda serverů na stejném stavu"
       },
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+11d1h)"
@@ -509,7 +509,7 @@
       "offset": "+12d",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
-        "title": "Shoda uzlů na stejném stavu"
+        "title": "Shoda serverů na stejném stavu"
       },
       "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"

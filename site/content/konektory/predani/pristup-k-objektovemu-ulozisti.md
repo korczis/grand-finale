@@ -17,7 +17,7 @@ id = "object-storage-delivery"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Časově omezené odkazy k souborům v úložišti typu S3"
+og_alt = "Časově omezené odkazy k souborům v úložišti typu S3 – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti…"
 og_image = "social/cs/connector-object-storage-delivery.png"
 path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
 reversibility = "revocable"
@@ -35,18 +35,11 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
-id = "self-hosters"
-image = "gen/audience-nodes.svg"
-path = "pro-koho/integratori/"
-title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
-
-[[extra.audiences]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
@@ -70,6 +63,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/dokumenty-a-media/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/odvolatelne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/rizeny-pristup/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 
 [[extra.other_family]]
 description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."

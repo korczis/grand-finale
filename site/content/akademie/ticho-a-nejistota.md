@@ -13,7 +13,7 @@ id = "unknown-is-a-state"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 5
-og_alt = "Ticho není důkaz: co když vypadne spojení?"
+og_alt = "Ticho není důkaz: co když vypadne spojení? – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí…"
 og_image = "social/cs/lesson-unknown-is-a-state.png"
 path = "akademie/ticho-a-nejistota/"
 prompt = "SMS brána byla mimo provoz a nikdo neodpověděl. Je důvod zahájit předání?"
@@ -24,7 +24,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
@@ -130,11 +130,11 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.use_cases]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."

@@ -16,7 +16,7 @@ group_label = "Communication channels"
 id = "telegram-bot"
 kind = "connector"
 lang = "en"
-og_alt = "Check in through a Telegram bot"
+og_alt = "Check in through a Telegram bot – A Grand Finale card illustrating the made-up people the page is for: A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online…"
 og_image = "social/en/connector-telegram-bot.png"
 path = "en/connectors/detection/telegram-bot-check-in/"
 role = "transport"
@@ -48,7 +48,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"
@@ -65,6 +65,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/channels/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/transport/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/low/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/proposed/"
 
 [[extra.other_family]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."

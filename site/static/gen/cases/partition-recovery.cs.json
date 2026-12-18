@@ -374,7 +374,7 @@
       "offset": "+10d",
       "rule": {
         "path": "pravidla/shoda-pratel/",
-        "title": "Shoda přátel: dost různých přátel s různými klíči"
+        "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
       },
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+10d1h)"
@@ -438,7 +438,7 @@
       "offset": "+10d1h",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
-        "title": "Shoda uzlů na stejném stavu"
+        "title": "Shoda serverů na stejném stavu"
       },
       "then": "Kolo bez shody",
       "waiting": "Kolo bez shody (+11d)"
@@ -462,7 +462,7 @@
       "offset": "+11d",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
-        "title": "Shoda uzlů na stejném stavu"
+        "title": "Shoda serverů na stejném stavu"
       },
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+11d1h)"
@@ -546,7 +546,7 @@
       "offset": "+11d1h",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
-        "title": "Shoda uzlů na stejném stavu"
+        "title": "Shoda serverů na stejném stavu"
       },
       "then": "Simulovaný účinek (nic se neodešle)",
       "waiting": "Simulovaný účinek (nic se neodešle) (+12d1h)"

@@ -16,7 +16,7 @@ group_label = "Komunikační kanály"
 id = "mobile-push"
 kind = "connector"
 lang = "cs"
-og_alt = "Potvrzení přes oznámení v mobilu jedním dotykem"
+og_alt = "Potvrzení přes oznámení v mobilu jedním dotykem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem…"
 og_image = "social/cs/connector-mobile-push.png"
 path = "konektory/detekce/oznameni-v-telefonu/"
 role = "transport"
@@ -58,6 +58,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/prenos/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
 
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."

@@ -28,3 +28,106 @@ tasks) three times. Question and answer are quoted verbatim.
 - Consequence: milestone M005 and issues I0020-I0028 under `.ai/repo/project/`; each issue
   lands from its own `<type>/<slug>` branch and pull request with its own CI, and is stamped
   done only with its served commit and a real-browser check as evidence.
+
+## Standing order: interlink, derive, enforce, close (chat, same session)
+
+Written by the owner in chat on 2026-12-18, together with the PRE-ALPHA ship mission, quoted
+verbatim:
+
+> vsude kudy jdes, tak propojuj linky, pridavej interaktivotu, sjednocuj, unifikuj, uzavirej
+> issues, milestones / vse zhutnuj, propojuj, odvozuj, derive, infere, dynamic, generic,
+> documentuj v .ai, enforce, updatuj veskre pages, public homepage, hezky to promo, moc moc
+> pekny
+
+Applied as a working rule for every change in this repository:
+
+- Every change links what it touches: each mention leads to its page, source or record, and a
+  connection inside a page is a link to both ends.
+- Whatever data can give is derived through `cargo xtask gen`, never typed, and `gen --check`
+  refuses stale output.
+- A capability with state to show gets an interactive view on the page that explains it.
+- Each landed change stamps its issue done once production serves it and a real browser checked
+  it, and the milestone closes with its last issue.
+- Pages, the public homepage and its promotion are kept at the owner's bar with each change;
+  the mission's own record is `pre-alpha-mission-2026-12-18`.
+
+## Safety Sessions and geofencing: when
+
+Asked through the question dialog in session 0c79eb9d-1937-449e-be67-a377694e6c2f on
+2026-12-18, after the owner pasted "GRAND FINALE — SAFETY SESSIONS & GEOFENCING" (the text
+arrived cut off after its section 1). Question and answer verbatim:
+
+- Question: "Zadání „SAFETY SESSIONS & GEOFENCING“ přišlo useknuté (končí v sekci 1 u
+  „Previously observed HEAD“). Je to nová produktová oblast se sledováním polohy, novou knihovnou
+  MapLibre (blokující pravidlo visual-stack ji nezná) a výstrahami. Kdy ji máme začít?"
+- Answer: "Zapsat teď, stavět po pre-alpha (Recommended)"
+- Consequence: ADR 0015 (proposed) and milestone M014 with issues I0111-I0123, sliced in the
+  brief's delivery order once its full text arrived; no code before the pre-alpha journey test
+  passes on production.
+- Superseded later the same day: the owner ran `/orchestrate` with the full brief and the words
+  "udelej kompoennty, layoutu, sjednot, rozvin, paramtrizuj, derived, infered, dynamic, generic
+  + poctivivy pribeh" (session 0c79eb9d-1937-449e-be67-a377694e6c2f). Building M014 starts now,
+  in the brief's order, beside the pre-alpha queue; every page states what is built and what is
+  not.
+
+## Hosted CI stall: wait, no self-hosted runner
+
+2026-12-18 about 02:35Z, session 0c79eb9d-1937-449e-be67-a377694e6c2f. GitHub Actions had run
+almost no hosted job on the korczis account for about an hour (grand-finale: 37 runs queued, one
+job started in that hour; prismatic-majordomus and korczis.github.io stalled too). Actions were
+enabled and the account's Actions usage cost nothing. Question and answer verbatim:
+
+- Question: "GitHub Actions má na účtu korczis skoro hodinu 0 běžících jobů (grand-finale: 37 ve
+  frontě, za hodinu se rozběhl jediný job; prismatic-majordomus a korczis.github.io stojí taky).
+  Actions jsou zapnuté a vyúčtování ukazuje 0 Kč. Čekají na to #48 (graf), #52 (laťka
+  /pro-koho/) a 11 PR Safety enginu. Co s tím?"
+- Answer: "Čekat na hosted (Recommended)"
+- Consequence: no self-hosted runner is registered for this public repository and no queued run
+  is cancelled; the merge queue waits, and work continues locally with the site build and the
+  Playwright suite run as CI runs them.
+
+## Safety Sessions brief pasted into the homenet loop: handed to this repository
+
+2026-12-18, relayed by the homenet session ("Majordomus tailnet dokumentace"), which asked the
+owner through AskUserQuestion where the pasted Grand Finale Safety Sessions brief should run.
+Answer as relayed verbatim: "Hand it to that session (Recommended)", meaning the session that owns
+~/dev/grand-finale. The homenet session touches nothing here and records the same answer in its
+own repository. Consequence: the brief is the same mission already sliced as M014 (ADR 0015,
+issues I0111-I0146); its order, two reference scenarios first, is the order the engine stack
+(#47 to #59) follows.
+
+## The "next clean push" plan: branches, lanes and merges
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18
+at about 02:38Z, because the plan's rule 0.1 asks to stop on a conflict with a repository rule.
+The plan is quoted in [next-clean-push-2026-12-18](next-clean-push-2026-12-18.md).
+
+- Question: "The \"next clean push\" plan asks for one branch, push/clean-integration, with one
+  draft PR for S00–S50. The repo rule fleet.landed-work-names-its-issue requires one issue per
+  branch, with the issue's slug in the branch name. Which should win?"
+- Answer: "Small PRs per issue (Recommended)"
+- Question: "Three sessions work in the repo (engine/integrator, me on site/docs, the Lean/mesh
+  peer). Who takes which parts of the plan?"
+- Answer: "By current lanes (Recommended)"
+- Question: "The plan says to ask you before every merge or Pages deploy. Today the integrator
+  merges the queue and Pages deploys from main on its own. How should merges go for this plan's
+  PRs?"
+- Answer: "Ask at milestones (Recommended)"
+- Consequence: a branch and pull request per plan issue; the engine session takes S04 and
+  S06-S22 (S21 with the formal session), the site and docs session S00-S03, the site-side
+  derivations of S23-S34 and S35-S50; the owner approves before the safety fixes land and
+  before S49. The ADR the plan calls 0011 is 0016 (0011 is taken).
+
+## The "next clean push" plan: S03, the order of the site lane
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18
+at about 03:40Z, after a fifteen-point summary of S01-S02 ([Derivation Map](../../../../docs/wiki/Derivation-Map.md)),
+as the plan's S03 asks.
+
+- Question: "S03 of the \"next clean push\" plan: do you approve the summary above (15 points)
+  and this order for my lane?"
+- Answer: "First path, then derivations (Recommended)"
+- Consequence: the site lane first delivers the first person's path of the owner's brief of
+  2026-12-18 and S35/S36 (M001); then the derivations by staleness: S33 (Roadmap, ADR index,
+  status notes), S26a (the false "schemas generated" claim), S23, S24/S25, S27/S30, S28/S29, S32,
+  S34, then S37-S48.

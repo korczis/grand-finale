@@ -13,7 +13,7 @@ id = "confirmation-is-evidence"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 4
-og_alt = "Odpověď je víc než aktivita na internetu"
+og_alt = "Odpověď je víc než aktivita na internetu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou…"
 og_image = "social/cs/lesson-confirmation-is-evidence.png"
 path = "akademie/vedome-potvrzeni/"
 prompt = "Během čekání se na sociální síti objevil naplánovaný příspěvek. Uzavře tím plán cyklus?"
@@ -24,7 +24,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."

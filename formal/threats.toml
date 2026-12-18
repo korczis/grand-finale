@@ -1,0 +1,468 @@
+# Grand Finale threats: each threat, the attack or failure it causes when nothing answers it, the
+# engine's answer, the rule ids that answer leaves in the trace, the invariants it rests on and
+# the Rust tests and scenario fixtures that exercise it. formal/threats.py validates this file
+# against the code, joins it with formal/invariants.toml and writes formal/threats.json, the
+# threat -> failure -> mitigation -> invariant -> test -> status graph the architecture page draws.
+# Only the facts are written here; every join, count and flag is derived.
+#
+# category: one of the ten [categories.<id>] below (label, cs.label); every category holds at
+#   least one threat.
+# cs.threat, cs.failure, cs.mitigation, cs.gap: the Czech twins (project.bilingual-parity); a row
+#   lacks none of them, and cs.gap exists exactly when gap does.
+# status: a label of project.honest-status v2. Refused by threats.py: a row above `simulated`
+#   (this release runs only simulated carriers); a row above `documented` with no Rust test and
+#   no scenario; a row with `gap` above `documented`; a `proposed` row that names a Rust test,
+#   a scenario or a rule id (a control that is not built must not look operational).
+# rules: rule ids or rejection codes the engine writes; each must occur in crates/ as a string
+#   (`evidence.rejected.<code>` is written as its code).
+# gap: what no test, scenario or code answers.
+
+[categories.forgery]
+label = "Forgery"
+cs.label = "Padělání"
+
+[categories.replay]
+label = "Replay"
+cs.label = "Přehrání"
+
+[categories.lost-connectivity]
+label = "Lost connectivity"
+cs.label = "Ztráta spojení"
+
+[categories.compromised-key]
+label = "Compromised key"
+cs.label = "Kompromitovaný klíč"
+
+[categories.partition]
+label = "Partition"
+cs.label = "Rozdělení sítě"
+
+[categories.incomplete-observation]
+label = "Incomplete observation"
+cs.label = "Neúplné pozorování"
+
+[categories.early-disclosure]
+label = "Early disclosure"
+cs.label = "Předčasné zveřejnění"
+
+[categories.plaintext-exposure]
+label = "Plaintext exposure"
+cs.label = "Odhalení otevřeného textu"
+
+[categories.malicious-coordinator]
+label = "Malicious coordinator"
+cs.label = "Zlovolný koordinátor"
+
+[categories.metadata-leakage]
+label = "Metadata leakage"
+cs.label = "Únik metadat"
+
+[[threat]]
+id = "T01"
+category = "forgery"
+threat = "A forged response: a wrong key, a guessed code or a wrong nonce"
+failure = "A forger confirms the principal's life, or a stand-down, in their name"
+mitigation = "Strict verification of the statement the challenge bound: key, code and nonce"
+rules = ["evidence.rejected.signature_mismatch", "evidence.rejected.bad_code", "evidence.rejected.wrong_nonce"]
+invariants = ["INV-005"]
+rust_tests = ["sign_and_verify_with_test_keys", "code_is_bound_to_the_statement"]
+scenarios = ["forged-and-replayed"]
+status = "simulated"
+cs.threat = "Padělaná odpověď: cizí klíč, uhodnutý kód nebo špatná nonce"
+cs.failure = "Padělatel potvrdí za principála, že žije, nebo jeho jménem odvolá účinek"
+cs.mitigation = "Přísné ověření výroku, který výzva svázala: klíče, kódu i nonce"
+
+[[threat]]
+id = "T02"
+category = "forgery"
+threat = "Forged or unregistered friend attestations"
+failure = "An outsider's attestation counts toward the quorum that authorizes a release"
+mitigation = "Friends are registered keys; each statement is bound to the plan digest and the cycle"
+rules = ["evidence.rejected.not_registered_friend", "evidence.rejected.signature_mismatch"]
+invariants = ["INV-005", "INV-012"]
+rust_tests = ["every_fixture_scenario_meets_its_expectation"]
+scenarios = ["forged-attestations"]
+status = "simulated"
+cs.threat = "Padělaná nebo neregistrovaná potvrzení přátel"
+cs.failure = "Potvrzení cizího člověka se započítá do kvóra, které povoluje uvolnění"
+cs.mitigation = "Přátelé jsou registrované klíče; každý výrok je svázaný s otiskem plánu a cyklem"
+
+[[threat]]
+id = "T03"
+category = "forgery"
+threat = "A tampered plan or a stale signature over it"
+failure = "The engine runs effects the principal never authorized"
+mitigation = "The digest covers everything except layout; an unauthorized or stale revision pauses the runtime"
+rules = ["plan.unauthorized"]
+invariants = ["INV-008"]
+rust_tests = ["unauthorized_or_stale_revisions_pause", "layout_does_not_change_the_digest_but_content_does"]
+scenarios = []
+status = "simulated"
+cs.threat = "Pozměněný plán nebo zastaralý podpis pod ním"
+cs.failure = "Engine spustí účinky, které principál nikdy nepovolil"
+cs.mitigation = "Otisk pokrývá vše kromě rozložení; nepovolená nebo zastaralá revize běh pozastaví"
+
+[[threat]]
+id = "T04"
+category = "forgery"
+threat = "A sender lying about time or position"
+failure = "A late response is placed inside a window it missed"
+mitigation = "The host assigns receive time and position; non-monotonic entries are refused"
+rules = ["evidence.rejected.non_monotonic"]
+invariants = ["INV-014"]
+rust_tests = ["non_monotonic_and_misnumbered_entries_are_refused"]
+scenarios = ["malformed-and-duplicates"]
+status = "simulated"
+cs.threat = "Odesílatel lže o čase nebo pořadí"
+cs.failure = "Pozdní odpověď se zařadí do okna, které zmeškala"
+cs.mitigation = "Čas přijetí a pořadí přiděluje hostitel; záznamy mimo pořadí jsou odmítnuty"
+
+[[threat]]
+id = "T05"
+category = "replay"
+threat = "A response replayed from an earlier cycle"
+failure = "An old confirmation keeps a plan quiet, or an old stand-down cancels a new release"
+mitigation = "Every response is bound to cycle and nonce; an identical entry counts once"
+rules = ["evidence.rejected.wrong_cycle", "evidence.duplicate"]
+invariants = ["INV-004"]
+rust_tests = ["code_is_bound_to_the_statement"]
+scenarios = ["forged-and-replayed", "cancel-after-effect"]
+status = "simulated"
+cs.threat = "Odpověď přehraná z dřívějšího cyklu"
+cs.failure = "Staré potvrzení udrží plán v klidu, nebo staré odvolání zruší nové uvolnění"
+cs.mitigation = "Každá odpověď je svázaná s cyklem a nonce; shodný záznam se počítá jednou"
+
+[[threat]]
+id = "T06"
+category = "replay"
+threat = "A restart that replays the log"
+failure = "An effect that already ran runs a second time"
+mitigation = "Effect intents are idempotent: the log replays to the same intents and the ledger runs each once"
+rules = []
+invariants = ["INV-013"]
+rust_tests = ["restart_replays_the_log_and_runs_each_effect_once", "store_is_append_only"]
+scenarios = ["silent-release", "partition-recovery"]
+status = "simulated"
+cs.threat = "Restart, který přehraje záznam"
+cs.failure = "Účinek, který už proběhl, proběhne podruhé"
+cs.mitigation = "Záměry účinků jsou idempotentní: záznam se přehraje na tytéž záměry a evidence každý spustí jednou"
+
+[[threat]]
+id = "T07"
+category = "replay"
+threat = "An authorized plan revision that re-evaluates a past cycle"
+failure = "An effect of a closed cycle runs again under the new plan's digest"
+mitigation = "Attestations and acknowledgments bind the plan digest, which makes a re-effect unlikely"
+rules = []
+invariants = ["INV-008"]
+rust_tests = []
+scenarios = []
+status = "documented"
+gap = "Nothing proves or runs that an authorized revision cannot re-effect a past cycle: evaluate_with replays the whole log under the new plan and effect ids hash the digest, so the ledger's dedupe does not span revisions."
+cs.threat = "Povolená revize plánu, která znovu vyhodnotí minulý cyklus"
+cs.failure = "Účinek uzavřeného cyklu proběhne znovu pod otiskem nového plánu"
+cs.mitigation = "Potvrzení přátel i koordinátorů se vážou na otisk plánu, takže opakovaný účinek je nepravděpodobný"
+cs.gap = "Nic nedokazuje ani nespouští, že povolená revize nemůže znovu vyvolat účinek minulého cyklu: evaluate_with přehraje celý záznam pod novým plánem a identifikátory účinků obsahují otisk, takže odstranění duplicit v evidenci revize nepřekračuje."
+
+[[threat]]
+id = "T08"
+category = "lost-connectivity"
+threat = "A provider outage that looks like silence"
+failure = "Missed check-ins on a dead channel are read as the principal's silence"
+mitigation = "Silence counts only on channels verified healthy and complete for the whole window; otherwise the window is unknown and the plan pauses"
+rules = ["window.unknown_observation"]
+invariants = ["INV-003", "INV-012"]
+rust_tests = ["every_fixture_scenario_meets_its_expectation"]
+scenarios = ["channel-outage"]
+status = "simulated"
+cs.threat = "Výpadek poskytovatele, který vypadá jako mlčení"
+cs.failure = "Zmeškaná potvrzení na mrtvém kanálu se vyloží jako mlčení principála"
+cs.mitigation = "Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno; jinak je okno nerozhodnutelné a plán se pozastaví"
+
+[[threat]]
+id = "T09"
+category = "compromised-key"
+threat = "A revoked or stolen key used after revocation"
+failure = "Proofs signed with a key the principal or a friend revoked are accepted"
+mitigation = "Proposed: key revocation; today invalid proofs are refused, but the engine has no revocation"
+rules = []
+invariants = ["INV-006"]
+rust_tests = []
+scenarios = []
+status = "proposed"
+gap = "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no code, test or scenario."
+cs.threat = "Odvolaný nebo ukradený klíč použitý po odvolání"
+cs.failure = "Důkazy podepsané klíčem, který principál nebo přítel odvolal, se přijmou"
+cs.mitigation = "Navrženo: odvolání klíčů; dnes se neplatné důkazy odmítají, ale engine odvolání nemá"
+cs.gap = "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu, testu i scénáře."
+
+[[threat]]
+id = "T10"
+category = "compromised-key"
+threat = "The public test keys"
+failure = "Anyone derives the fixtures' keys and signs as any verifier"
+mitigation = "The test keys are valid against no service and protect nothing real; real key custody and rotation are open (ADR 0008)"
+rules = []
+invariants = ["INV-005"]
+rust_tests = ["sign_and_verify_with_test_keys"]
+scenarios = []
+status = "documented"
+gap = "No real key is registered, and key custody and rotation of friends and nodes are not built."
+cs.threat = "Veřejné testovací klíče"
+cs.failure = "Kdokoli odvodí klíče z testovacích dat a podepíše se za libovolného ověřovatele"
+cs.mitigation = "Testovací klíče neplatí u žádné služby a nechrání nic skutečného; správa a rotace skutečných klíčů jsou otevřené (ADR 0008)"
+cs.gap = "Není registrovaný žádný skutečný klíč a správa ani rotace klíčů přátel a uzlů nejsou postavené."
+
+[[threat]]
+id = "T11"
+category = "partition"
+threat = "A partitioned or stale coordinator"
+failure = "Coordinators acknowledge different evidence and authorize on views that disagree"
+mitigation = "Acknowledgments bind the evidence position; a mismatch fails the round"
+rules = ["coordination.disagreement"]
+invariants = ["INV-001", "INV-013"]
+rust_tests = ["every_fixture_scenario_meets_its_expectation"]
+scenarios = ["partition-recovery"]
+status = "simulated"
+cs.threat = "Odříznutý nebo zastaralý koordinátor"
+cs.failure = "Koordinátoři potvrdí různé důkazy a povolí účinek nad pohledy, které se neshodují"
+cs.mitigation = "Potvrzení koordinátorů se vážou na pozici v důkazech; neshoda kolo shodí"
+
+[[threat]]
+id = "T12"
+category = "partition"
+threat = "Coordinators that never agree"
+failure = "An action waits forever, or one side acts alone"
+mitigation = "Rounds run out and the action pauses"
+rules = ["coordination.pause"]
+invariants = ["INV-007", "INV-001"]
+rust_tests = ["every_fixture_scenario_meets_its_expectation"]
+scenarios = ["no-agreement"]
+status = "simulated"
+cs.threat = "Koordinátoři, kteří se nikdy neshodnou"
+cs.failure = "Účinek čeká navždy, nebo jedna strana jedná sama"
+cs.mitigation = "Kola dojdou a účinek se pozastaví"
+
+[[threat]]
+id = "T13"
+category = "incomplete-observation"
+threat = "Automated activity mistaken for life: commits, scheduled posts, chain transactions"
+failure = "A plan never releases because bots keep the principal looking alive, or a policy reads activity as consent"
+mitigation = "Activity never confirms; it is recorded and passed to policies only as a count"
+rules = ["evidence.ignored.activity_is_not_confirmation"]
+invariants = ["INV-002", "INV-012"]
+rust_tests = ["every_fixture_scenario_meets_its_expectation"]
+scenarios = ["automated-activity"]
+status = "simulated"
+cs.threat = "Automatická aktivita zaměněná za život: commity, plánované příspěvky, transakce na řetězci"
+cs.failure = "Plán se nikdy neuvolní, protože roboti udržují principála zdánlivě naživu, nebo politika vyloží aktivitu jako souhlas"
+cs.mitigation = "Aktivita nikdy nepotvrzuje; zaznamená se a politikám se předá jen jako počet"
+
+[[threat]]
+id = "T14"
+category = "incomplete-observation"
+threat = "A mail scanner or preview bot fetching the challenge link"
+failure = "The fetch is counted as the principal's reply"
+mitigation = "Rejected: a link fetch carries no code"
+rules = ["evidence.rejected.automated_link_fetch"]
+invariants = ["INV-002"]
+rust_tests = ["every_fixture_scenario_meets_its_expectation"]
+scenarios = ["automated-activity"]
+status = "simulated"
+cs.threat = "Skener pošty nebo robot náhledů, který otevře odkaz výzvy"
+cs.failure = "Otevření odkazu se započítá jako odpověď principála"
+cs.mitigation = "Odmítnuto: otevření odkazu nenese žádný kód"
+
+[[threat]]
+id = "T15"
+category = "incomplete-observation"
+threat = "A friend who changes their answer"
+failure = "The quorum counts the same friend for both outcomes"
+mitigation = "The friend counts as an abstention and is flagged; the quorum becomes unknown"
+rules = ["attestation.conflicting", "quorum.conflict"]
+invariants = ["INV-007", "INV-012"]
+rust_tests = ["every_fixture_scenario_meets_its_expectation"]
+scenarios = ["conflicting-attestations"]
+status = "simulated"
+cs.threat = "Přítel, který změní odpověď"
+cs.failure = "Kvórum započítá téhož přítele pro oba výsledky"
+cs.mitigation = "Přítel se počítá jako zdržení se a je označen; kvórum je nerozhodnutelné"
+
+[[threat]]
+id = "T16"
+category = "early-disclosure"
+threat = "A missed check-in read as a death"
+failure = "Material is released while the principal lives"
+mitigation = "A missed check-in never yields a death assertion; release needs the plan's whole path"
+rules = []
+invariants = ["INV-002", "INV-012"]
+rust_tests = ["no_release_without_the_full_path"]
+scenarios = ["timely-confirmation", "automated-activity"]
+status = "simulated"
+cs.threat = "Zmeškané potvrzení vyložené jako smrt"
+cs.failure = "Materiál se uvolní, zatímco principál žije"
+cs.mitigation = "Zmeškané potvrzení nikdy nevede k tvrzení o smrti; uvolnění vyžaduje celou cestu plánu"
+
+[[threat]]
+id = "T17"
+category = "early-disclosure"
+threat = "A stand-down that arrives during the hold"
+failure = "A release runs although the principal cancelled it in time"
+mitigation = "A signed stand-down before the end of the hold wins, inclusive of a tie"
+rules = []
+invariants = ["INV-011"]
+rust_tests = ["cancellation_versus_decision_ordering"]
+scenarios = ["cancel-during-hold", "late-confirmation"]
+status = "simulated"
+cs.threat = "Odvolání, které dorazí během ochranné lhůty"
+cs.failure = "Uvolnění proběhne, ačkoli je principál včas odvolal"
+cs.mitigation = "Podepsané odvolání přijaté před koncem ochranné lhůty vyhrává, i při shodném čase"
+
+[[threat]]
+id = "T18"
+category = "early-disclosure"
+threat = "An unsafe plan graph or noise in the log"
+failure = "A path reaches an effect without the authorization the plan requires"
+mitigation = "Static invariant S1 refuses the graph; runtime invariant R1 catches it again"
+rules = ["unsafe_path", "invariant.r1"]
+invariants = ["INV-001"]
+rust_tests = ["static_invariant_s1_refuses_unsafe_graphs", "runtime_invariant_r1_holds_even_if_validation_is_bypassed", "no_release_without_the_full_path"]
+scenarios = ["silent-release"]
+status = "simulated"
+cs.threat = "Nebezpečný graf plánu nebo šum v záznamu"
+cs.failure = "Cesta dojde k účinku bez povolení, které plán vyžaduje"
+cs.mitigation = "Statický invariant S1 graf odmítne; běhový invariant R1 ho zachytí znovu"
+
+[[threat]]
+id = "T19"
+category = "early-disclosure"
+threat = "A malicious or buggy policy"
+failure = "A policy authorizes a release the evidence does not support"
+mitigation = "No host function, bounded operations and sizes, answers checked against bounds; a failure is unknown"
+rules = []
+invariants = ["INV-012"]
+rust_tests = ["policies_only_propose_and_the_host_enforces_bounds"]
+scenarios = ["cautious-policy"]
+status = "simulated"
+cs.threat = "Zlovolná nebo chybná politika"
+cs.failure = "Politika povolí uvolnění, které důkazy nepodporují"
+cs.mitigation = "Žádná hostitelská funkce, omezené operace a velikosti, odpovědi kontrolované proti mezím; selhání je nerozhodnutelné"
+
+[[threat]]
+id = "T20"
+category = "plaintext-exposure"
+threat = "An operator who holds plaintext and a credential that can publish"
+failure = "The operator skips every quorum and agreement check and publishes"
+mitigation = "Proposed: threshold custody, so no single operator holds plaintext; today the logical quorum is advisory against the operator (ADR 0009)"
+rules = []
+invariants = ["INV-001"]
+rust_tests = []
+scenarios = []
+status = "proposed"
+gap = "Threshold custody is not built; every check runs inside software an operator runs."
+cs.threat = "Provozovatel, který drží otevřený text a oprávnění publikovat"
+cs.failure = "Provozovatel přeskočí každou kontrolu kvóra a shody a zveřejní"
+cs.mitigation = "Navrženo: prahová úschova, aby otevřený text nedržel žádný jednotlivý provozovatel; dnes je logické kvórum proti provozovateli jen poradní (ADR 0009)"
+cs.gap = "Prahová úschova není postavená; každá kontrola běží v softwaru, který provozovatel spouští."
+
+[[threat]]
+id = "T21"
+category = "plaintext-exposure"
+threat = "A secret released through a public connector"
+failure = "Classified material is published without a declassification"
+mitigation = "The validator refuses a real or unknown document; classification and declassification are a modelled extension"
+rules = ["real_document"]
+invariants = ["INV-015"]
+rust_tests = []
+scenarios = []
+status = "documented"
+gap = "validate.rs refuses a real document, but no Rust test or scenario feeds one; the engine has no classification or declassification."
+cs.threat = "Tajemství uvolněné přes veřejný konektor"
+cs.failure = "Utajovaný materiál se zveřejní bez odtajnění"
+cs.mitigation = "Validátor odmítne skutečný nebo neznámý dokument; utajení a odtajnění jsou modelované rozšíření"
+cs.gap = "validate.rs odmítne skutečný dokument, ale žádný test v Rustu ani scénář ho nepodá; engine nemá utajení ani odtajnění."
+
+[[threat]]
+id = "T22"
+category = "plaintext-exposure"
+threat = "A release to an undeclared recipient"
+failure = "Material reaches someone the plan never named"
+mitigation = "The validator refuses an undeclared recipient"
+rules = ["unknown_recipient"]
+invariants = ["INV-009"]
+rust_tests = []
+scenarios = []
+status = "documented"
+gap = "No Rust test or scenario feeds an undeclared recipient."
+cs.threat = "Uvolnění neohlášenému příjemci"
+cs.failure = "Materiál se dostane k někomu, koho plán nikdy nejmenoval"
+cs.mitigation = "Validátor odmítne neohlášeného příjemce"
+cs.gap = "Žádný test v Rustu ani scénář nepodá neohlášeného příjemce."
+
+[[threat]]
+id = "T23"
+category = "plaintext-exposure"
+threat = "A private delivery that becomes public"
+failure = "Material meant for one recipient reaches a public audience"
+mitigation = "Proposed: delivery audiences and grants, modelled in Lean only"
+rules = []
+invariants = ["INV-010"]
+rust_tests = []
+scenarios = []
+status = "proposed"
+gap = "The engine has no delivery audience; Audience, Grant and permits exist only in Extensions.lean."
+cs.threat = "Soukromé doručení, které se stane veřejným"
+cs.failure = "Materiál určený jednomu příjemci se dostane k veřejnosti"
+cs.mitigation = "Navrženo: okruhy doručení a oprávnění, zatím jen modelované v Leanu"
+cs.gap = "Engine nemá okruh doručení; Audience, Grant a permits existují jen v Extensions.lean."
+
+[[threat]]
+id = "T24"
+category = "malicious-coordinator"
+threat = "Byzantine coordinators"
+failure = "Colluding coordinators acknowledge evidence that was never received"
+mitigation = "Agreement needs a threshold above half; the validator warns at half or less"
+rules = []
+invariants = ["INV-007"]
+rust_tests = []
+scenarios = []
+status = "documented"
+gap = "Bounded only by the threshold; no test or scenario runs a coordinator that lies."
+cs.threat = "Byzantští koordinátoři"
+cs.failure = "Spolčení koordinátoři potvrdí důkazy, které nikdy nepřišly"
+cs.mitigation = "Shoda vyžaduje práh nad polovinou; validátor varuje při polovině a méně"
+cs.gap = "Omezeno jen prahem; žádný test ani scénář nespouští koordinátora, který lže."
+
+[[threat]]
+id = "T25"
+category = "malicious-coordinator"
+threat = "The operator of every coordinator"
+failure = "One party running all nodes satisfies any agreement it wants"
+mitigation = "Proposed: independent operators and threshold custody (ADR 0009)"
+rules = []
+invariants = ["INV-007"]
+rust_tests = []
+scenarios = []
+status = "proposed"
+gap = "Every node runs software one operator can run; the agreement is advisory against that operator."
+cs.threat = "Provozovatel všech koordinátorů"
+cs.failure = "Jeden subjekt, který provozuje všechny uzly, splní jakoukoli shodu, kterou chce"
+cs.mitigation = "Navrženo: nezávislí provozovatelé a prahová úschova (ADR 0009)"
+cs.gap = "Každý uzel běží v softwaru, který může spouštět jediný provozovatel; shoda je proti němu jen poradní."
+
+[[threat]]
+id = "T26"
+category = "metadata-leakage"
+threat = "Challenge timing, escalation and public coordination"
+failure = "Patterns reveal that a plan exists, how often it checks and when it escalates; a chain carrier makes response timing public"
+mitigation = "Proposed: confidentiality by default, never disclosure as the first step (ADR 0008, rule project.publication-safety); no timing defence is built"
+rules = []
+invariants = []
+rust_tests = []
+scenarios = []
+status = "proposed"
+gap = "No invariant, code or test covers metadata; the leak is stated, not answered."
+cs.threat = "Načasování výzev, eskalace a veřejná koordinace"
+cs.failure = "Vzorce prozradí, že plán existuje, jak často kontroluje a kdy eskaluje; kanál na řetězci zveřejní načasování odpovědí"
+cs.mitigation = "Navrženo: důvěrnost jako výchozí stav, zveřejnění nikdy jako první krok (ADR 0008, pravidlo project.publication-safety); žádná obrana proti načasování postavená není"
+cs.gap = "Metadata nepokrývá žádný invariant, kód ani test; únik je popsaný, ne zodpovězený."

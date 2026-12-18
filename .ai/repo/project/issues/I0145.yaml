@@ -1,0 +1,21 @@
+id: I0145
+milestone: M014
+title: "Browser and CLI give the same safety digest"
+slug: safety-parity
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Export from the browser, re-import, and replay in the CLI to the digest the browser showed."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "tests/e2e/"
+depends_on: ["I0119", "I0140", "I0142"]
+acceptance_criteria:
+  - "One Playwright test per reference scenario compares the two digests"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18
