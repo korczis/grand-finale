@@ -57,7 +57,7 @@
         <p class="text-sm text-body-subtle"><span x-text="chosen.title" class="font-medium text-heading" data-case-title></span> · {{ trans(key="sim_step", lang=lang) }} <span x-text="step"></span>/<span x-text="total"></span> · <span class="font-mono" x-text="now.offset"></span></p>
         <dl class="mt-3 space-y-3 text-base">
           <div><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="story_now", lang=lang) }}</dt><dd class="mt-0.5 font-semibold text-heading" x-text="now.label" data-now></dd><dd class="mt-0.5 text-sm text-body-subtle">{{ trans(key="how_in_graph", lang=lang) }}: <span x-text="now.node_name" data-now-node></span></dd></div>
-          <div><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="how_effect", lang=lang) }}</dt><dd class="mt-0.5 flex items-start gap-2 text-heading" :data-gate="now.gate"><span aria-hidden="true" x-text="{ shut: '○', waiting: '◐', released: '◆', stopped: '■' }[now.gate]"></span><span x-text="now.gate_label"></span></dd></div>
+          <div><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="how_effect", lang=lang) }}</dt><dd class="mt-0.5 flex items-start gap-2 text-heading" :data-gate="now.gate"><span aria-hidden="true" x-text="{ shut: '○', waiting: '◔', holding: '◑', released: '◆', stopped: '■' }[now.gate]"></span><span x-text="now.gate_label"></span></dd></div>
           <div><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="sim_intervene", lang=lang) }}</dt><dd class="mt-0.5 text-body" x-text="now.intervene" data-intervene></dd></div>
           <div><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="sim_waiting", lang=lang) }}</dt><dd class="mt-0.5 text-body" x-text="now.waiting"></dd></div>
           <div x-show="now.rule"><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="sim_rule", lang=lang) }}</dt><dd><a class="inline-flex min-h-11 items-center text-fg-brand hover:underline" :href="now.rule && '{{ base }}' + now.rule.path" x-text="now.rule && now.rule.title" data-rule-link></a></dd></div>
@@ -71,7 +71,7 @@
       </div></template>
     </aside>
   </div>
-  <div class="sticky bottom-0 z-30 mt-3 rounded-base border border-default bg-neutral-primary/95 p-2 backdrop-blur lg:static" x-cloak x-show="ready" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-scrubber>
+  <div class="sticky bottom-0 z-30 mt-3 rounded-base border border-default bg-neutral-primary/95 p-2 backdrop-blur lg:static [@media(max-height:500px)]:static" x-cloak x-show="ready" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-scrubber>
     <p class="truncate px-1 pb-2 text-base text-heading lg:hidden" aria-hidden="true" data-bar-now><span class="font-mono text-sm" x-text="offsets[step - 1]"></span> <strong x-text="labels[step - 1]"></strong></p>
     <div class="flex items-center gap-2">
       <button type="button" @click="go(step - 1)" :disabled="step <= 1" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_prev', lang=lang) }}">←</button>

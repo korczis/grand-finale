@@ -152,23 +152,20 @@ fn entered_by(t: &Trace, e: &Event) -> String {
         .unwrap_or_default()
 }
 
-/// What an effect is allowed to do at step `i`: `shut` (nothing may leave), `waiting` (the
-/// action is reached, agreement and the hold are still ahead), `released` (the simulated effect
-/// is in the trace) or `stopped` (the cycle closed without it).
+/// What an effect is allowed to do after step `i`: `shut` (nothing may leave), `waiting` (the
+/// action is reached, agreement and the hold are still ahead), `holding` (the servers agreed, the
+/// hold runs), `released` (the simulated effect is in the trace) or `stopped` (the cycle closed
+/// without it).
 fn gate(sim: &Sim, i: usize) -> &'static str {
-    let e = &sim.trace.events[i];
-    let same = |x: &&Event| x.cycle == e.cycle;
-    let past = &sim.trace.events[..=i];
-    if past.iter().filter(same).any(|x| x.kind == "intent") {
-        return "released";
-    }
-    let mine: Vec<&Event> = past.iter().filter(same).collect();
-    let closed = mine.iter().any(|x| x.rule.starts_with("cycle."));
-    if closed || super::paused(&sim.trace.events, &mine) {
-        return "stopped";
-    }
-    let action = |x: &Event| super::node_kind(&sim.plan, x.node.as_deref()) == Some("action");
-    if past.iter().filter(same).any(action) {
+    let past = super::so_far(&sim.trace.events, i);
+    let seen = |f: &dyn Fn(&Event) -> bool| past.iter().any(|x| f(x));
+    if seen(&|x| x.kind == "intent" && x.rule.starts_with("effect.")) {
+        "released"
+    } else if seen(&|x| x.rule.starts_with("cycle.")) || super::paused(&sim.trace.events, &past) {
+        "stopped"
+    } else if seen(&|x| x.rule == "coordination.agreed") {
+        "holding"
+    } else if seen(&|x| super::node_kind(&sim.plan, x.node.as_deref()) == Some("action")) {
         "waiting"
     } else {
         "shut"
@@ -239,21 +236,21 @@ mod tests {
     fn an_effect_is_released_only_after_the_wait_and_a_closed_cycle_stays_closed() {
         assert_eq!(
             gates(&sim("silent-release")),
-            ["shut", "waiting", "released"]
+            ["shut", "waiting", "holding", "released"]
         );
         assert_eq!(
             gates(&sim("partition-recovery")),
-            ["shut", "waiting", "released"]
+            ["shut", "waiting", "holding", "released"]
         );
         assert_eq!(
             gates(&sim("cancel-during-hold")),
-            ["shut", "waiting", "stopped"]
+            ["shut", "waiting", "holding", "stopped"]
         );
         assert_eq!(gates(&sim("channel-outage")), ["shut", "stopped"]);
         // A stand-down after the effect is recorded and does not rewrite it.
         assert_eq!(
             gates(&sim("cancel-after-effect")),
-            ["shut", "waiting", "released"]
+            ["shut", "waiting", "holding", "released"]
         );
         // The next cycle starts shut again.
         assert_eq!(
@@ -348,26 +345,24 @@ mod tests {
             "late-confirmation",
             "friends-disagree",
             "conflicting-attestations",
+            "malformed-and-duplicates",
+            "forged-and-replayed",
+            "automated-activity",
         ] {
             let s = sim(id);
             for i in 0..s.trace.events.len() {
                 let (g, who) = (gate(&s, i), super::super::who_can(&s, i));
+                let name = format!("{id} step {}: {who} while {g}", i + 1);
                 match g {
-                    "released" => assert_eq!(who, "after_effected", "{id} step {}", i + 1),
-                    "stopped" => assert!(
-                        who == "complete" || who == "after_paused",
-                        "{id} step {}: {who}",
-                        i + 1
-                    ),
-                    _ => assert!(
-                        // A step of the instant that closes the cycle already knows it.
-                        !who.starts_with("after_effected")
-                            || s.trace.events[i..]
-                                .iter()
-                                .any(|x| x.kind == "intent" && x.at == s.trace.events[i].at),
-                        "{id} step {}: {who} while {g}",
-                        i + 1
-                    ),
+                    "released" => assert_eq!(who, "after_effected", "{name}"),
+                    "stopped" => assert!(who == "complete" || who == "after_paused", "{name}"),
+                    "holding" => assert_eq!(who, "hold", "{name}"),
+                    _ => assert!(!who.starts_with("after_") && who != "complete", "{name}"),
+                }
+                // Steps of one instant of one cycle never contradict each other.
+                let next = s.trace.events.get(i + 1);
+                if next.is_some_and(|n| n.at == s.trace.events[i].at && n.cycle.is_none()) {
+                    assert_eq!(who, super::super::who_can(&s, i + 1), "{name}");
                 }
             }
             let last = s.trace.events.len() - 1;

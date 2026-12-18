@@ -35,8 +35,8 @@ description: "The situations of the how-it-works page: every engine run on the r
 | [late-confirmation.en.json](late-confirmation.en.json) | You reply late |
 | [malformed-and-duplicates.cs.json](malformed-and-duplicates.cs.json) | Přijde poškozená a zdvojená zpráva |
 | [malformed-and-duplicates.en.json](malformed-and-duplicates.en.json) | A damaged message and a duplicate arrive |
-| [no-agreement.cs.json](no-agreement.cs.json) | Servery neodpoví včas |
-| [no-agreement.en.json](no-agreement.en.json) | The servers do not answer in time |
+| [no-agreement.cs.json](no-agreement.cs.json) | Odpoví příliš málo serverů |
+| [no-agreement.en.json](no-agreement.en.json) | Too few servers answer |
 | [partition-recovery.cs.json](partition-recovery.cs.json) | Síť se rozdělí a zase spojí |
 | [partition-recovery.en.json](partition-recovery.en.json) | The network splits and heals |
 | [silent-release.cs.json](silent-release.cs.json) | Dva přátelé tě nezastihnou |
