@@ -19,7 +19,8 @@ imports and simulates. All decisions come from the module.
 | Field editing, validation report, re-sign with the test key, save, reload, export, import | implemented |
 | Simulating the edited plan with a fixture scenario | simulated |
 | Drawing the graph, adding or removing nodes and edges in the browser | proposed |
-| Signing with a real key in the browser | proposed (no real key handling exists) |
+| Running one path with Ed25519 keys the browser makes (`/simulate/own-keys/`) | implemented (I0097); the release stays simulated |
+| Signing an edited plan with a key its owner keeps | proposed |
 
 ## The gf-wasm interface
 
@@ -35,6 +36,8 @@ imports and simulates. All decisions come from the module.
 | `{"op": "simulate", "plan": {...}, "scenario": {...}, "until"?: "20d"}` | the simulation result |
 | `{"op": "project", "plan": {...}, "words": {...}}` | the plan as the graph the editor draws, `grand-finale.graph/v1` |
 | `{"op": "describe", "plan": {...}, "words": {...}}` | the plan in plain sentences, `grand-finale.plan-in-words/v1` |
+| `{"op": "evaluate", "plan": {...}, "log": [...], "now": "..."}` | the trace of a plan over an evidence log, as `grand-finale evaluate` gives it |
+| `{"op": "statement", "plan": {...}, "evidence"?: {...}}` | who signs this evidence (or, without it, the plan) and the exact text to sign |
 | `{"op": "registry"}` | the adapter registry |
 | `{"op": "test_public_key", "verifier": "id"}` | a verifier's test public key |
 
@@ -59,6 +62,20 @@ links to its step. A plan with mistakes is described as it stands, under a note 
 and without the promise that uncertainty never leads to a handover; a plan the engine cannot read
 has no description. `grand-finale describe <plan.json> --lang cs|en` prints the same sentences, and
 `tests/e2e/words.spec.mjs` compares the two on every template, before and after an edit.
+
+## Keys made in the browser
+
+The page `/simulate/own-keys/` (component `gfKeys` in `site/static/js/gf-keys.js`) runs the
+maintainer's plan with one Ed25519 key pair per verifier, made by WebCrypto:
+
+1. The component asks `statement` what is to be signed and by whom, and signs that text.
+2. It appends the signed evidence to a log and calls `evaluate`, which verifies every signature
+   and decides. The component itself decides nothing: what it offers next is read from the trace.
+3. The plan and the log can be downloaded; `grand-finale evaluate` reaches the same trace digest.
+
+The private keys are created as not extractable, no operation takes or returns one, and they go
+with the page. The virtual time and the health of the channels are given inputs, marked so on the
+page. Nothing is sent, and the release is simulated.
 
 ## The editor component
 

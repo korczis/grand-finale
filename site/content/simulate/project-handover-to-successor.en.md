@@ -34,6 +34,10 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A planned absence: a stand-down ahead is not enough"
 
+[extra.own]
+path = "en/simulate/own-keys/"
+title = "Walk a handover with your own keys"
+
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]

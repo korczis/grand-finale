@@ -1,7 +1,7 @@
 {
   "expect": {
     "state": "paused",
-    "trace_digest": "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+    "trace_digest": "sha256:222e329e3eaf964b6de72fc96e6acfff98509632653e25c548658a8c6fc3d28f"
   },
   "plan": {
     "authorization": {
