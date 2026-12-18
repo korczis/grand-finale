@@ -9,6 +9,7 @@ weight = 7
 alt = "en/rules/node-agreement/"
 alt_lang = "en"
 engine_rules = ["coordination.agreed", "coordination.disagreement", "coordination.round_failed", "coordination.pause"]
+examples_data = "sim/rule/node-agreement.json"
 graph_alt = "Jak se rozhoduje: Shoda serverů na stejném stavu"
 graph_focus = ""
 graph_src = "gen/graph/rule-node-agreement.cs.json"
@@ -19,6 +20,7 @@ lang = "cs"
 og_alt = "Shoda serverů na stejném stavu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín…"
 og_image = "social/cs/rule-node-agreement.png"
 path = "pravidla/shoda-uzlu/"
+proposed = false
 readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "simulated"
 status_label = "simulováno"
@@ -365,6 +367,110 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.enforced.function]
+line = 1638
+name = "action"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1638"
+
+[extra.enforced.test]
+line = 60
+name = "every_fixture_scenario_meets_its_expectation"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.examples]]
+changes = []
+cycles = ["effected"]
+end = "effected"
+end_label = "Dojde k předání (simulace)"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 0
+scenario = "family-archive-handover"
+step = 15
+verdict = "accepts"
+verdict_label = "Přijme"
+
+[extra.examples.event]
+cycle = 0
+detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
+kind = "outcome"
+offset = "+10d1h"
+rule = "coordination.agreed"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 0 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
+id = "archive-handover"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Kolo bez shody"
+n = 1
+scenario = "no-agreement"
+step = 14
+verdict = "refuses"
+verdict_label = "Odmítne"
+
+[extra.examples.event]
+cycle = 0
+detail = "round 0 failed: 1/2 acknowledgments by the deadline"
+kind = "outcome"
+offset = "+11d"
+rule = "coordination.round_failed"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 0 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
+id = "no-node-agreement"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
 [[extra.features]]
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
 id = "separate-effect-conditions"
@@ -477,6 +583,10 @@ path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
 
 [[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
 path = "fixtures/scenarios/partition-recovery.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
@@ -525,4 +635,48 @@ id = "evening-walk"
 path = "scenare/vecerni-cesta-domu/"
 sim = "simulace/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[extra.words]
+accepts = "Přijme"
+act_activity = "běžná aktivita"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_confirm = "odpověď autora plánu"
+act_health = "hlášení o stavu kanálu"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_malformed = "poškozený vstup"
+act_replay = "přehraná dřívější odpověď"
+act_sos = "SOS autora plánu"
+added = "přidáno"
+changed = "Proti scénáři změněno"
+cycle = "cyklus"
+cycles = "cykly"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+ended = "Jak běh skončil"
+enforced_h = "Kde se vynucuje"
+engine_wrote = "Jádro zapsalo"
+error = "Jádro se nepodařilo spustit"
+events = "Události scénáře"
+example = "Příklad"
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
+left_out = "vynecháno"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+open_sim = "Otevřít simulaci scénáře"
+open_step = "Otevřít tento krok v simulaci"
+policy_replaced = "nahrazena politika"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+refuses = "Odmítne"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+state = "Stav plánu"
+test = "Test"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unsigned = "plán bez podpisu autora"
+when = "Cyklus a čas od jeho začátku"
 +++
