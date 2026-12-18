@@ -29,7 +29,7 @@ id = "self-hosting"
 kind = "feature"
 lang = "en"
 limits = "No network traffic between nodes."
-og_alt = "Self-hosted independent nodes"
+og_alt = "Self-hosted independent nodes – A Grand Finale card illustrating the made-up people the page is for: The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated…"
 og_image = "social/en/feature-self-hosting.png"
 path = "en/features/self-hosting/"
 status = "proposed"
@@ -64,6 +64,14 @@ path = "en/"
 [[extra.crumbs]]
 label = "Features"
 path = "en/features/"
+
+[[extra.questions]]
+path = "en/faq/#ready"
+title = "Can I use it today to protect someone at risk?"
+
+[[extra.questions]]
+path = "en/faq/#operator"
+title = "Can the operator bypass the rules?"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

@@ -15,7 +15,7 @@ id = "maintainer-handover"
 inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná potvrzení „nezastihl/a jsem ho“", "Souhlas dvou ze tří serverů, pak 72 hodin ochranné lhůty"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Předání projektu jmenovanému nástupci"
+og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze…"
 og_image = "social/cs/use-case-maintainer-handover.png"
 outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo."
 path = "scenare/predani-projektu-nastupci/"
@@ -77,18 +77,18 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -360,7 +360,7 @@ waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -428,7 +428,7 @@ waiting = "Simulovaný účinek (nic se neodešle) (+13d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.steps]]
 at = "2027-01-17T10:00:00Z"

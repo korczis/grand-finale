@@ -29,7 +29,7 @@ id = "self-hosting"
 kind = "feature"
 lang = "cs"
 limits = "Žádný síťový provoz mezi servery."
-og_alt = "Nezávislé servery, které si provozuješ sám"
+og_alt = "Nezávislé servery, které si provozuješ sám – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního…"
 og_image = "social/cs/feature-self-hosting.png"
 path = "funkce/samohostovani/"
 status = "proposed"
@@ -65,12 +65,20 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#ready"
+title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
+
+[[extra.questions]]
+path = "otazky/#operator"
+title = "Může provozovatel obejít pravidla?"
+
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.use_cases]]
 description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."

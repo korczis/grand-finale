@@ -1,0 +1,22 @@
+id: I0113
+milestone: M014
+title: "Every effect carries a class, existing ones unchanged"
+slug: effect-classes
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Effect classes A safety notice, B location disclosure, C sensitive release, D public disclosure; every existing effect classified C or D; S1 and R1 behave exactly as before."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+depends_on: []
+acceptance_criteria:
+  - "Every existing fixture keeps its digest and trace, and a test fails if an existing effect is reclassified"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

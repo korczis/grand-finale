@@ -13,7 +13,7 @@ id = "no-node-agreement"
 inputs = ["Nodes B and C offline in rounds 0 and 1"]
 kind = "use_case"
 lang = "en"
-og_alt = "Missing node agreement leads to a pause"
+og_alt = "Missing node agreement leads to a pause – A Grand Finale card illustrating the made-up people the page is for: Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and…"
 og_image = "social/en/use-case-no-node-agreement.png"
 outcome = "Both rounds fail at their deadlines; the plan pauses."
 path = "en/use-cases/no-node-agreement/"
@@ -25,7 +25,7 @@ timeline_alt = "Timeline (derived from the simulation): Missing node agreement l
 title_tag = "Missing node agreement leads to a pause · Grand Finale"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -733,7 +733,7 @@ waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"

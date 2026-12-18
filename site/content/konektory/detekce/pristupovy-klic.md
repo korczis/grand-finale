@@ -16,7 +16,7 @@ group_label = "Kryptografické potvrzení"
 id = "passkey-webauthn"
 kind = "connector"
 lang = "cs"
-og_alt = "Potvrzení přístupovým klíčem bez hesla"
+og_alt = "Potvrzení přístupovým klíčem bez hesla – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo…"
 og_image = "social/cs/connector-passkey-webauthn.png"
 path = "konektory/detekce/pristupovy-klic/"
 role = "authenticator"
@@ -36,25 +36,11 @@ path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
-
-[[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "pro-koho/rodina-a-pratele/"
-title = "Co uvidí přítel, když ho požádáš o potvrzení"
-
-[[extra.audiences]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -71,6 +57,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/overeni-identity/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/stredni-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
 
 [[extra.other_family]]
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."

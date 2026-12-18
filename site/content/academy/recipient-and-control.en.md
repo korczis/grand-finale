@@ -12,7 +12,7 @@ id = "recipient-and-control"
 kind = "academy-lesson"
 lang = "en"
 minutes = 6
-og_alt = "Choose the recipient, boundaries and right to cancel"
+og_alt = "Choose the recipient, boundaries and right to cancel – A Grand Finale card illustrating the made-up people the page is for: Learn to distinguish private handover from publication and why a hold…"
 og_image = "social/en/lesson-recipient-and-control.png"
 path = "en/academy/recipient-and-control/"
 prompt = "Checks have passed, but a valid cancellation arrives during the hold. Should delivery continue?"
@@ -26,11 +26,11 @@ path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.choices]]
 right = false
@@ -116,7 +116,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.lessons]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"
@@ -137,7 +137,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [extra.previous]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"
@@ -166,7 +166,7 @@ status = "implemented"
 title = "A safe path to an effect"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

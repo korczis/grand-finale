@@ -16,7 +16,7 @@ group_label = "Technické pozorování"
 id = "distributed-node-observation"
 kind = "connector"
 lang = "cs"
-og_alt = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+og_alt = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Několik nezávislých koordinátorů musí potvrdit totéž, než plán…"
 og_image = "social/cs/connector-distributed-node-observation.png"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
@@ -70,6 +70,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/shoda-serveru/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
 
 [[extra.other_family]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."

@@ -1,0 +1,20 @@
+id: I0111
+milestone: M014
+title: "The safety session contract and its validation"
+slug: session-contract
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "grand-finale.safety-session/v1 with every field ADR 0015 decision 1 lists, deny_unknown_fields, and validate() refusing expiry before start, a duration over its maximum and an empty recipient list."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+depends_on: []
+acceptance_criteria:
+  - "Unit tests refuse each invalid session, and every existing plan/v1 fixture keeps its digest"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

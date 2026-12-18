@@ -1,0 +1,26 @@
+id: I0147
+milestone: M013
+title: "Every who-it-is-for page meets one measured bar"
+slug: audience-pages-bar
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each audience page tells a fictional story above a measured floor, links up to three similar situations derived from what audiences share, says what the product does not do for that person yet (derived from its features' limits), and passes one browser walk in both languages."
+why: "The owner, 2026-12-18: 'každá https://korczis.github.io/grand-finale/pro-koho/** musí být kodifikovaná a splňovat lepší kvality, lepší příběhy, lepší prolinky, lepší QA ... globálně zlepšeno, poraď se, walk an extra mile a do budoucna enforce globálně via .ai/'."
+scope:
+  - "xtask/src/site.rs"
+  - "registry/"
+  - "site/templates/gf/audience.html"
+  - "tests/e2e/audiences.spec.mjs"
+  - ".ai/repo/rules/project/audience-pages-meet-the-bar.v1.md"
+depends_on: []
+acceptance_criteria:
+  - "cargo xtask gen --check refuses a situation under 25 words (negative control on the old self-hosters text)"
+  - "tests/e2e/audiences.spec.mjs passes on every audience page of the sitemap in cs and en"
+validation:
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, a green Pages run and the production walk with GF_LIVE=1"
+created_at: 2026-12-18
+updated_at: 2026-12-18

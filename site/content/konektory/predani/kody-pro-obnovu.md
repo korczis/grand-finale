@@ -17,7 +17,7 @@ id = "recovery-codes"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Kódy pro obnovu a záložní klíče pro blízké"
+og_alt = "Kódy pro obnovu a záložní klíče pro blízké – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na…"
 og_image = "social/cs/connector-recovery-codes.png"
 path = "konektory/predani/kody-pro-obnovu/"
 reversibility = "revocable"
@@ -63,6 +63,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/klice-a-pristupy/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/odvolatelne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/soukrome-doruceni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

@@ -17,7 +17,7 @@ id = "external-workflow-webhook"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "A signed event that triggers someone else's system or workflow"
+og_alt = "A signed event that triggers someone else's system or workflow – A Grand Finale card illustrating the made-up people the page is for: The plan sends a signed, minimal event to a system you named…"
 og_image = "social/en/connector-external-workflow-webhook.png"
 path = "en/connectors/release/external-workflow-webhook/"
 reversibility = "irreversible"
@@ -35,25 +35,11 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
-id = "self-hosters"
-image = "gen/audience-nodes.svg"
-path = "en/for/self-hosters/"
-title = "For integrators and self-hosters: one plan, one decision"
-
-[[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "en/for/conflict-zones/"
-title = "When infrastructure fails and then comes back"
-
-[[extra.audiences]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"
@@ -70,6 +56,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/publication/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/notification/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -244,7 +254,7 @@ id = "q2"
 q = "What if the receiver accepts the event and does nothing?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -258,7 +268,7 @@ sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

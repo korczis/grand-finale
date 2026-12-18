@@ -10,7 +10,7 @@ alt_lang = "cs"
 family = "detection"
 kind = "connectors-detection"
 lang = "en"
-og_alt = "Detection connectors"
+og_alt = "Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What…"
 og_image = "social/en/page-connectors_detection.png"
 path = "en/connectors/detection/"
 title_tag = "Detection connectors · Grand Finale"
@@ -26,81 +26,123 @@ path = "en/connectors/"
 [[extra.facets]]
 label = "Group"
 name = "group"
+path = "en/connectors/detection/group/"
 
 [[extra.facets.values]]
+count = 6
 label = "Communication channels"
+path = "en/connectors/detection/group/channels/"
 value = "channels"
 
 [[extra.facets.values]]
+count = 5
 label = "Cryptographic proof"
+path = "en/connectors/detection/group/crypto/"
 value = "crypto"
 
 [[extra.facets.values]]
+count = 5
 label = "People and evidence"
+path = "en/connectors/detection/group/people/"
 value = "people"
 
 [[extra.facets.values]]
+count = 5
 label = "Technical observation"
+path = "en/connectors/detection/group/observation/"
 value = "observation"
 
 [[extra.facets]]
 label = "What it does"
 name = "role"
+path = "en/connectors/detection/role/"
 
 [[extra.facets.values]]
+count = 7
 label = "transport"
+path = "en/connectors/detection/role/transport/"
 value = "transport"
 
 [[extra.facets.values]]
+count = 5
 label = "authentication"
+path = "en/connectors/detection/role/authenticator/"
 value = "authenticator"
 
 [[extra.facets.values]]
+count = 3
+label = "a person's attestation"
+path = "en/connectors/detection/role/attestation/"
+value = "attestation"
+
+[[extra.facets.values]]
+count = 3
 label = "external evidence"
+path = "en/connectors/detection/role/evidence/"
 value = "evidence"
 
 [[extra.facets.values]]
+count = 2
 label = "observation"
+path = "en/connectors/detection/role/observer/"
 value = "observer"
 
 [[extra.facets.values]]
+count = 1
 label = "node agreement"
+path = "en/connectors/detection/role/agreement/"
 value = "agreement"
-
-[[extra.facets.values]]
-label = "a person's attestation"
-value = "attestation"
 
 [[extra.facets]]
 label = "Status"
 name = "status"
+path = "en/connectors/detection/status/"
 
 [[extra.facets.values]]
+count = 10
 label = "proposed"
+path = "en/connectors/detection/status/proposed/"
 value = "proposed"
 
 [[extra.facets.values]]
+count = 1
+label = "documented"
+path = "en/connectors/detection/status/documented/"
+value = "documented"
+
+[[extra.facets.values]]
+count = 10
 label = "simulated"
+path = "en/connectors/detection/status/simulated/"
 value = "simulated"
 
 [[extra.facets]]
 label = "Sensitivity"
 name = "sensitivity"
+path = "en/connectors/detection/sensitivity/"
 
 [[extra.facets.values]]
+count = 9
 label = "low sensitivity"
+path = "en/connectors/detection/sensitivity/low/"
 value = "low"
 
 [[extra.facets.values]]
+count = 6
 label = "medium sensitivity"
+path = "en/connectors/detection/sensitivity/medium/"
 value = "medium"
 
 [[extra.facets.values]]
+count = 4
 label = "high sensitivity"
+path = "en/connectors/detection/sensitivity/high/"
 value = "high"
 
 [[extra.facets.values]]
+count = 2
 label = "critical sensitivity"
+path = "en/connectors/detection/sensitivity/critical/"
 value = "critical"
 
 [[extra.facets]]
@@ -108,60 +150,84 @@ label = "Use case"
 name = "use_case"
 
 [[extra.facets.values]]
+count = 13
 label = "A regular check-in: you answer and nothing happens"
+path = "en/use-cases/regular-check-in/"
 value = "regular-check-in"
 
 [[extra.facets.values]]
+count = 7
 label = "Activity is not confirmation"
+path = "en/use-cases/activity-is-not-proof/"
 value = "activity-not-proof"
 
 [[extra.facets.values]]
+count = 6
 label = "A late reply stops the cycle"
+path = "en/use-cases/late-reply/"
 value = "late-reply"
 
 [[extra.facets.values]]
+count = 9
 label = "Forged and replayed replies"
+path = "en/use-cases/forged-replies/"
 value = "forged-replies"
 
 [[extra.facets.values]]
+count = 10
 label = "Contact outage: unknown, not escalation"
+path = "en/use-cases/contact-outage/"
 value = "contact-outage"
 
 [[extra.facets.values]]
+count = 3
 label = "Recovery after a lost connection"
+path = "en/use-cases/recovery-after-lost-connection/"
 value = "recovery-after-outage"
 
 [[extra.facets.values]]
+count = 1
 label = "Missing node agreement leads to a pause"
+path = "en/use-cases/no-node-agreement/"
 value = "no-node-agreement"
 
 [[extra.facets.values]]
+count = 5
 label = "Passing a digital archive to a designated recipient"
+path = "en/use-cases/digital-archive-handover/"
 value = "archive-handover"
 
 [[extra.facets.values]]
+count = 2
 label = "A friend's confirmation closes the cycle"
+path = "en/use-cases/friend-confirmation/"
 value = "friend-confirmation"
 
 [[extra.facets.values]]
+count = 4
 label = "The same silence, a more cautious rule"
+path = "en/use-cases/cautious-policy/"
 value = "cautious-policy"
 
 [[extra.groups]]
 group = "channels"
 label = "Communication channels"
+path = "en/connectors/detection/group/channels/"
 
 [[extra.groups]]
 group = "crypto"
 label = "Cryptographic proof"
+path = "en/connectors/detection/group/crypto/"
 
 [[extra.groups]]
 group = "people"
 label = "People and evidence"
+path = "en/connectors/detection/group/people/"
 
 [[extra.groups]]
 group = "observation"
 label = "Technical observation"
+path = "en/connectors/detection/group/observation/"
 
 [[extra.items]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -356,8 +422,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_case_titles = ["Activity is not confirmation", "Forged and replayed replies", "A regular check-in: you answer and nothing happens"]
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]

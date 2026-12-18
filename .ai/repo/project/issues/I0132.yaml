@@ -1,0 +1,20 @@
+id: I0132
+milestone: M014
+title: "The geo engine in the browser through WASM"
+slug: geo-wasm
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "gf-wasm ops geo_evaluate, geo_to_geojson, geo_from_geojson and safety_validate through the existing JSON entry point."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-wasm/"
+depends_on: ["I0124", "I0130", "I0131"]
+acceptance_criteria:
+  - "Each op answers a fixture with the same JSON the native call returns"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

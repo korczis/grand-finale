@@ -12,7 +12,7 @@ id = "trusted-people"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 5
-og_alt = "Co mohou potvrdit lidé, kterým věříš"
+og_alt = "Co mohou potvrdit lidé, kterým věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč…"
 og_image = "social/cs/lesson-trusted-people.png"
 path = "akademie/duveryhodni-lide/"
 prompt = "Dva servery se shodují, ale žádný přítel nepotvrdil kontakt. Je strojová shoda svědectvím?"
@@ -30,7 +30,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.choices]]
 right = false
@@ -139,18 +139,18 @@ status = "implemented"
 title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.use_cases]]
 description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."

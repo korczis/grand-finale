@@ -12,7 +12,7 @@ engine_rules = ["cancel.stand_down", "cancel.after_effect", "evidence.accepted.l
 id = "hold-and-stand-down"
 kind = "rule"
 lang = "cs"
-og_alt = "Ochranná lhůta a odvolání"
+og_alt = "Ochranná lhůta a odvolání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího…"
 og_image = "social/cs/rule-hold-and-stand-down.png"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
@@ -97,6 +97,10 @@ path = "funkce/sifrovany-balik/"
 status = "proposed"
 title = "Předání šifrovaného balíku"
 
+[[extra.questions]]
+path = "otazky/#late"
+title = "Co když odpovím pozdě?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
@@ -104,7 +108,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Shoda uzlů."
+text = "Shoda serverů."
 
 [[extra.table]]
 key = "conditions"
@@ -119,7 +123,7 @@ text = "Jen autor plánu."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Konec ochranné lhůty; shoda časů připadne odvolání."
+text = "Konec ochranné lhůty; odvolání, které přijde přesně v tu chvíli, ještě platí."
 
 [[extra.table]]
 key = "result"

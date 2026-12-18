@@ -1,0 +1,26 @@
+id: I0101
+milestone: M008
+title: "One shell on every page: the sidebar everywhere, nothing jumps between pages"
+slug: one-shell
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Remove the landing's separate shell (top section links, menu button at lg, narrow search, drawer-only sidebar) so every page has the same navbar and persistent sidebar, enforced by a test that compares the shell across pages."
+why: "Owner decision 2026-12-18 (knowledge one-shell-decision-2026-12-18): the logo, menu and search jumped between the landing and inner pages."
+scope:
+  - "site/templates/base.html"
+  - "site/templates/partials/navbar.html"
+  - "site/templates/partials/sidebar.html"
+  - "site/static/js/site.js"
+  - "tests/e2e/reader.spec.mjs"
+depends_on: []
+acceptance_criteria:
+  - "At 1024 and 1440 px the navbar, logo, search and sidebar boxes and the content edge are identical on the landing and inner pages, in both languages"
+  - "At 390 px every page shows the same menu button, which opens the same drawer"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check of / and /jak-to-funguje/ at desktop and phone width"
+created_at: 2026-12-18
+updated_at: 2026-12-18

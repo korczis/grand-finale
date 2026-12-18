@@ -194,7 +194,12 @@ pub const REGISTRY: &[AdapterInfo] = &[
         id: "action.outbox",
         kind: "action",
         status: "synthetic",
-        provides: &["effect.simulated_release", "effect.simulated_notify"],
+        provides: &[
+            "effect.simulated_release",
+            "effect.simulated_notify",
+            "effect.simulated_publish",
+            "effect.simulated_safety_notice",
+        ],
         summary: "Writes simulated effects to a local outbox, once per effect id.",
     },
     AdapterInfo {

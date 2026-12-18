@@ -1,4 +1,4 @@
-# Plan templates: one per fixture plan in fixtures/plans/, each a persona and a plain-language text for every node of its plan, in Czech and English.
+# Plan templates: one per fixture plan in fixtures/plans/ that a cycle scenario replays, each a persona and a plain-language text for every node of its plan, in Czech and English.
 # `plan` is the fixture plan's path, `scenario` the fixture scenario that replays it (a use case
 # shows its simulation), `audience` an id of audiences.toml, and `steps.<node id>` the text of each
 # plan node, keyed by the ids the graph projection draws. cargo xtask gen refuses a fixture plan

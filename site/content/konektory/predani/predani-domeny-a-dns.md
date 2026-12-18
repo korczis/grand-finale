@@ -17,7 +17,7 @@ id = "domain-dns-handover"
 idempotent = false
 kind = "connector"
 lang = "cs"
-og_alt = "Předání domény a správy DNS nástupci podle registrátora"
+og_alt = "Předání domény a správy DNS nástupci podle registrátora – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán připraví a zahájí předání domény nebo správy DNS nástupci podle…"
 og_image = "social/cs/connector-domain-dns-handover.png"
 path = "konektory/predani/predani-domeny-a-dns/"
 reversibility = "irreversible"
@@ -41,13 +41,6 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
-[[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -63,6 +56,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/delegovani/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

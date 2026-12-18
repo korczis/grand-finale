@@ -20,8 +20,8 @@
 // A README.md is: YAML front matter (title, description, optional weight; the keys Zola reads),
 // the author's prose, and one generated region between the markers below. Text outside the
 // region is never touched. A description derivable from the folder's own sources (a crate's
-// Cargo.toml `description`, the `//!` doc of a `src/` root) is derived on every run, so it cannot
-// drift; any other folder's description is written by hand once, and --check refuses an empty one.
+// Cargo.toml `description`, the `//!` doc of a `src/` root, the rows of an `invariants.toml`) is
+// derived on every run, so it cannot drift; any other folder's description is written by hand once, and --check refuses an empty one.
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -205,7 +205,14 @@ export function fileSummary(rel) {
   if (ext === '.json') {
     try {
       const v = JSON.parse(text);
-      if (v && typeof v === 'object' && !Array.isArray(v)) return v.description || v.title || '';
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        // A recorded trace is named after the scenario beside it.
+        if (base.endsWith('.trace.json')) {
+          const of = fileSummary(rel.replace(/\.trace\.json$/, '.scenario.json'));
+          if (of) return `Recorded trace: ${of}`;
+        }
+        return v.description || v.title || (v.schema && v.id ? `${v.schema}: ${v.id}` : '');
+      }
     } catch {
       return '';
     }
@@ -224,7 +231,33 @@ export function fileSummary(rel) {
   return '';
 }
 
+// The formal model's claim, derived from its invariants.toml (I0056): how many invariants carry a
+// Lean theorem, and which have a recorded gap (a part no Rust test or scenario exercises, or that
+// the engine does not implement), so the README never says more than the rows do.
+export function invariantsDescription(text) {
+  const rows = text.split(/^\[\[invariant\]\]\s*$/m).slice(1).map((block) => ({
+    id: /^id\s*=\s*"([^"]+)"/m.exec(block)?.[1],
+    theorem: /^theorem\s*=\s*"[^"]+"/m.test(block),
+    gap: /^gap\s*=/m.test(block),
+  }));
+  if (!rows.length) return '';
+  const proved = rows.filter((r) => r.theorem).length;
+  const gaps = rows.filter((r) => r.gap).map((r) => r.id);
+  const first = rows[0].id;
+  const last = rows[rows.length - 1].id;
+  const range = rows.length === 1 ? first : `${first} to ${last}`;
+  const tail = gaps.length
+    ? `${rows.length - gaps.length} exercised by the engine's Rust tests and scenarios, ${gaps.length} with a recorded gap (${gaps.join(', ')}) that no test exercises or the engine does not implement.`
+    : `all ${rows.length} exercised by the engine's Rust tests and scenarios.`;
+  return `A Lean 4 model of the engine: ${proved} of the ${rows.length} safety invariants ${range} carry a theorem the CI builds; ${tail}`;
+}
+
 function derivedDescription(dir, node) {
+  const inv = dir ? `${dir}/invariants.toml` : 'invariants.toml';
+  if (node.files.has(inv)) {
+    const d = invariantsDescription(read(inv) ?? '');
+    if (d) return d;
+  }
   const cargo = node.files.has(dir ? `${dir}/Cargo.toml` : 'Cargo.toml') ? read(path.join(dir, 'Cargo.toml')) ?? '' : '';
   if (cargo && /^\s*\[package\]/m.test(cargo)) return cargoDescription(cargo);
   for (const root of ['lib.rs', 'main.rs', 'mod.rs']) {

@@ -12,7 +12,7 @@ id = "unknown-is-a-state"
 kind = "academy-lesson"
 lang = "en"
 minutes = 5
-og_alt = "Silence is not proof: what if contact fails?"
+og_alt = "Silence is not proof: what if contact fails? – A Grand Finale card illustrating the made-up people the page is for: Distinguish a completed observation window with healthy channels from a loss of…"
 og_image = "social/en/lesson-unknown-is-a-state.png"
 path = "en/academy/silence-and-uncertainty/"
 prompt = "The SMS gateway was down and nobody replied. Is that grounds to start a delivery?"
@@ -23,7 +23,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
@@ -102,7 +102,7 @@ path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
 [[extra.lessons]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"
@@ -123,7 +123,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [extra.next]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"

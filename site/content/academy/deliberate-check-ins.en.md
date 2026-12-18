@@ -12,7 +12,7 @@ id = "confirmation-is-evidence"
 kind = "academy-lesson"
 lang = "en"
 minutes = 4
-og_alt = "A check-in is more than online activity"
+og_alt = "A check-in is more than online activity – A Grand Finale card illustrating the made-up people the page is for: Learn why a valid response must answer a fresh challenge and why ordinary activity or…"
 og_image = "social/en/lesson-confirmation-is-evidence.png"
 path = "en/academy/deliberate-check-ins/"
 prompt = "A scheduled social media post appears during the waiting window. Does it close the cycle?"
@@ -23,7 +23,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
@@ -102,7 +102,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.lessons]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"

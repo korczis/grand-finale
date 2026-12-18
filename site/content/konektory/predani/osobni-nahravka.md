@@ -17,7 +17,7 @@ id = "personal-recording"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Zvukový nebo video vzkaz pro blízké na později"
+og_alt = "Zvukový nebo video vzkaz pro blízké na později – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán…"
 og_image = "social/cs/connector-personal-recording.png"
 path = "konektory/predani/osobni-nahravka/"
 reversibility = "irreversible"
@@ -62,6 +62,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/dokumenty-a-media/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/soukrome-doruceni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/simulovano/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 
 [[extra.other_family]]
 description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."

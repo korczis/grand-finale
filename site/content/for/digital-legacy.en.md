@@ -9,19 +9,20 @@ weight = 1
 alt = "pro-koho/digitalni-pozustalost/"
 alt_lang = "cs"
 at_risk = false
-decision = "The end of the hold decides: until then Jana can stop everything with a signed stand-down or a valid, even late, reply."
-helps = "You decide in advance who gets what and what must hold before anything moves. Any valid confirmation from you closes the cycle, even a late one."
+decision = "The end of the 24-hour hold decides: until then Jana stops everything with a signed stand-down or a valid, even late, reply."
+helps = "You decide in advance who gets what and what must hold before anything moves. Any valid confirmation from you closes the cycle, even a late one, until the hold ends."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then two separate paths: a letter to one recipient, a sealed archive to another."
 kind = "audience"
 lang = "en"
-og_alt = "A digital legacy you stay in control of"
+limit = "Grand Finale is not a will: it transfers no ownership or inheritance rights and replaces neither a notary nor inheritance proceedings."
+og_alt = "A digital legacy you stay in control of – A Grand Finale card illustrating the made-up people the page is for: Decide in advance who receives a personal letter or a family archive, and under which…"
 og_image = "social/en/audience-digital-legacy.png"
 path = "en/for/digital-legacy/"
 portrait = "img/persona-digital-legacy.webp"
-situation = "Jana is sorting family photographs and preparing a personal letter for her daughter. She wants her brother to receive the archive and only her daughter to receive the letter – never by mistake or before her own conditions are met."
-steps = ["Every 14 days a challenge reaches Jana (in the simulation today; later by email, SMS or a Git repository).", "Jana has seven days for a deliberate reply with a code or a signature.", "If she does not answer and the ways to reach her verifiably worked, the plan asks three of her friends.", "Only when the friends agree, the servers agree and a hold passes does her brother receive the archive (simulated for now)."]
+situation = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
+steps = ["Every 14 days a challenge reaches Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
 title_tag = "A digital legacy you stay in control of · Grand Finale"
 
 [[extra.academy_links]]
@@ -90,54 +91,6 @@ status = "proposed"
 status_label = "proposed"
 title = "Phone notification"
 use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
-
-[[extra.connectors_detection]]
-description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
-family = "detection"
-group = "crypto"
-group_label = "Cryptographic proof"
-id = "passkey-webauthn"
-path = "en/connectors/detection/passkey-check-in/"
-role = "authenticator"
-role_label = "authentication"
-sensitivity = "medium"
-sensitivity_label = "medium sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Passkey"
-use_cases = ["regular-check-in", "forged-replies", "late-reply"]
-
-[[extra.connectors_detection]]
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
-family = "detection"
-group = "crypto"
-group_label = "Cryptographic proof"
-id = "blockchain-signed-message"
-path = "en/connectors/detection/blockchain-signed-message/"
-role = "authenticator"
-role_label = "authentication"
-sensitivity = "medium"
-sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "Signed blockchain message"
-use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
-
-[[extra.connectors_detection]]
-description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
-family = "detection"
-group = "observation"
-group_label = "Technical observation"
-id = "scheduled-heartbeat"
-path = "en/connectors/detection/scheduled-heartbeat/"
-role = "evidence"
-role_label = "external evidence"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "Scheduled heartbeat"
-use_cases = ["activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
@@ -218,126 +171,6 @@ status = "proposed"
 status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
-
-[[extra.connectors_release]]
-description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
-family = "release"
-group = "code"
-group_label = "Code, repositories and infrastructure"
-id = "repository-succession"
-path = "en/connectors/release/repository-transfer-to-successor/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "state-change"
-role_label = "state change"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Repository transfer to a successor"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "restricted"
-visibility_label = "restricted"
-
-[[extra.connectors_release]]
-description = "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
-family = "release"
-group = "code"
-group_label = "Code, repositories and infrastructure"
-id = "github-release"
-path = "en/connectors/release/github-release-publication/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "GitHub release"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
-family = "release"
-group = "code"
-group_label = "Code, repositories and infrastructure"
-id = "source-archive"
-path = "en/connectors/release/source-code-archive/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "private-delivery"
-role_label = "private delivery"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "Source code archive"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "recipients"
-visibility_label = "recipients only"
-
-[[extra.connectors_release]]
-description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
-family = "release"
-group = "code"
-group_label = "Code, repositories and infrastructure"
-id = "pages-publication"
-path = "en/connectors/release/github-pages-publication/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "GitHub Pages publication"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
-family = "release"
-group = "code"
-group_label = "Code, repositories and infrastructure"
-id = "domain-dns-handover"
-path = "en/connectors/release/domain-and-dns-handover/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "delegation"
-role_label = "delegation"
-sensitivity = "critical"
-sensitivity_label = "critical sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Domain and DNS handover"
-use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
-visibility = "restricted"
-visibility_label = "restricted"
-
-[[extra.connectors_release]]
-description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
-family = "release"
-group = "continuity"
-group_label = "Continuity and operations"
-id = "multi-recipient-package"
-path = "en/connectors/release/multi-recipient-package/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "private-delivery"
-role_label = "private delivery"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "Multi-recipient package"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "recipients"
-visibility_label = "recipients only"
 
 [[extra.connectors_release]]
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
@@ -520,66 +353,6 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "static-website"
-path = "en/connectors/release/static-website-publication/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Static website publication"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "blog-post"
-path = "en/connectors/release/blog-post-publication/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Blog post"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "social-post"
-path = "en/connectors/release/social-media-post/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Social media post"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
 family = "release"
 group = "secrets"
@@ -687,12 +460,12 @@ text = "The cycle closes and nothing is sent."
 [[extra.consequences]]
 key = "unknown"
 label = "When the state is unknown"
-text = "If the channels cannot be shown to have worked, the plan pauses and waits for a person."
+text = "If the ways to reach Jana cannot be shown to have worked, the state is unknown: the plan pauses and waits for a person."
 
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "Once every condition holds, her brother receives the archive exactly once (simulated for now). The letter for her daughter waits for its own rule."
+text = "Once every condition holds, her brother receives the archive exactly once (simulated for now). This plan hands the letter to nobody: its one effect is the archive. Separate conditions for the letter are only proposed so far."
 
 [[extra.crumbs]]
 label = "Home"
@@ -726,6 +499,42 @@ id = "escalation-grace"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
+
+[[extra.limits]]
+path = "en/features/separate-effect-conditions/"
+text = "One action per path; public publication is not modeled."
+title = "Separate conditions per effect"
+
+[[extra.limits]]
+path = "en/features/encrypted-bundle/"
+text = "Not implemented; the simulation releases a synthetic document."
+title = "Encrypted bundle handover"
+
+[[extra.limits]]
+path = "en/features/escalation-and-grace/"
+text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
+title = "Escalation and grace periods"
+
+[[extra.related_audiences]]
+description = "Shares: The hold and the stand-down · Encrypted bundle handover · Separate conditions per effect"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.related_audiences]]
+description = "Shares: The hold and the stand-down · Separate conditions per effect"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.related_audiences]]
+description = "Shares: Escalation and grace periods"
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
@@ -818,7 +627,7 @@ node = "missed"
 text = "The cycle closes as missed and the plan tries again next cycle."
 
 [extra.use_case]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

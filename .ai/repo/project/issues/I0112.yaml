@@ -1,0 +1,20 @@
+id: I0112
+milestone: M014
+title: "The geo observation contract, bound to one session"
+slug: geo-observation
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "grand-finale.geo-evidence/v1 per ADR 0015 decision 8 (integers only), refused when its session or plan digest differs from the session it is evaluated in."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+depends_on: ["I0111"]
+acceptance_criteria:
+  - "A test refuses an observation replayed from another session or plan digest"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

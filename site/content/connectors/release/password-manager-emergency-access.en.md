@@ -17,7 +17,7 @@ id = "password-manager-emergency-access"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Password manager emergency access, with no password handed over"
+og_alt = "Password manager emergency access, with no password handed over – A Grand Finale card illustrating the made-up people the page is for: The safest route to your passwords: emergency access in the…"
 og_image = "social/en/connector-password-manager-emergency-access.png"
 path = "en/connectors/release/password-manager-emergency-access/"
 reversibility = "revocable"
@@ -70,6 +70,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/secrets/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/revocable/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/delegation/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -260,7 +284,7 @@ id = "q2"
 q = "What if my password manager has no emergency access?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

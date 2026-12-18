@@ -16,6 +16,9 @@ for (const [lang, index, first, simulation, counterpart] of [
     await expect(page.locator('[data-academy-article] h2')).toHaveCount(3);
     for (const heading of await page.locator('[data-academy-article] h2 .zola-anchor').all()) {
       await expect(heading).toHaveCSS('opacity', '1');
+      // The heading's own text names its link (WCAG 2.5.3), and it is a 44 px tap target.
+      await expect(heading).not.toHaveAttribute('aria-label', /.*/);
+      expect((await heading.boundingBox()).height).toBeGreaterThanOrEqual(44);
     }
     // The question: every answer is closed until it is chosen, and opening one closes the other.
     const wrong = page.locator('[data-academy-choice=wrong]');

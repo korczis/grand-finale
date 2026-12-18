@@ -1,0 +1,68 @@
+{
+  "schema": "grand-finale.safety-scenario/v1",
+  "id": "gps-unavailable",
+  "title": "GPS unavailable",
+  "summary": "At 15:20 the phone reports that it has no position. The session pauses as unknown, never as danger; the 15:50 alert names the last known position and its age.",
+  "session": "walk-home-2027-03-01",
+  "steps": [
+    {
+      "at": "15:00",
+      "act": {
+        "fix": {
+          "lat_e7": 1200000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:05",
+      "act": {
+        "fix": {
+          "lat_e7": 1175000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:10",
+      "act": {
+        "fix": {
+          "lat_e7": 1150000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:15",
+      "act": {
+        "fix": {
+          "lat_e7": 1125000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:20",
+      "act": "unavailable"
+    }
+  ],
+  "now": "16:00",
+  "expect": {
+    "phase": "escalating",
+    "alerts": {
+      "reminder": 1,
+      "overdue": 2
+    },
+    "located": true,
+    "rules": [
+      "geo.unavailable"
+    ],
+    "absent_rules": [
+      "geo.arrival"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+id: I0130
+milestone: M014
+title: "Stale, unavailable, revoked and implausible fixes stay unknown"
+slug: geo-unknowns
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Stale fixes, an unavailable signal, a revoked permission and an implied speed above the session's bound become their own events and never an exit."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+depends_on: ["I0129"]
+acceptance_criteria:
+  - "A lost or stale fix at a boundary yields unknown, never exit, in a test per case"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

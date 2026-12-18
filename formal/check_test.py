@@ -62,6 +62,20 @@ class CheckTest(unittest.TestCase):
         self.edit('status = "simulated"', 'status = "verified"')
         self.refused("is not one of")
 
+    def test_missing_czech_title(self):
+        self.edit('cs.title = "Žádný účinek bez povolení (běhový invariant R1)"\n', '')
+        self.refused("INV-001: missing cs.title")
+
+    def test_czech_gap_without_gap(self):
+        self.edit('cs.title = "Žádný účinek bez povolení (běhový invariant R1)"\n',
+                  'cs.title = "Žádný účinek bez povolení (běhový invariant R1)"\ncs.gap = "x"\n')
+        self.refused("INV-001: cs.gap must exist exactly when gap does")
+
+    def test_unknown_czech_key(self):
+        self.edit('cs.title = "Žádný účinek bez povolení (běhový invariant R1)"\n',
+                  'cs.title = "Žádný účinek bez povolení (běhový invariant R1)"\ncs.note = "x"\n')
+        self.refused("INV-001: unknown key cs.note")
+
     def test_missing_theorem(self):
         self.edit("inv014_wellformed_state_preserved", "inv014_absent")
         self.refused("is not declared")

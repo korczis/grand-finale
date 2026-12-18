@@ -21,9 +21,10 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [academy.html](academy.html) | A lesson: educational copy, a question whose answers explain themselves without JavaScript, the engine step that decides it, and linked real simulation scenarios. |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
 | [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules. |
+| [connector-facet.html](connector-facet.html) | A facet of the connector atlas (kind connector-facet: every value with its explanation and count) and one value of it (kind connector-facet-value: what it means, its connectors, how they divide along the family's other facets, the sibling values, the same value in the other family and their use cases), each with a way into the explorer filtered to it. |
 | [connector.html](connector.html) | One connector, customer first: what it does for you, who it is for, what counts (or what triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next, a way into the simulation, and its derived status. |
 | [connectors-family.html](connectors-family.html) | One connector family: every connector as a card grouped by its group (complete without JavaScript), plus the explorer (search, facet filters, comparison) from js/gf-atlas.js, whose state lives in the URL. |
-| [connectors.html](connectors.html) | The connector atlas: the two families (detection, release), each with its groups and counts, derived from registry/connectors/*.toml by cargo xtask gen. |
+| [connectors.html](connectors.html) | The connector atlas: the two families (detection, release), each with its groups and counts, derived from registry/connectors/*.toml by cargo xtask gen; each group links to its own page. |
 | [faq.html](faq.html) | FAQ: every question has its own anchor. |
 | [feature.html](feature.html) | A feature: its real status, what it does, the plan graph with its node highlighted, its limits and where it is used; the configuration fragment read from the reference plan sits behind the "For engineers" disclosure. |
 | [home.html](home.html) | Customer-first landing. |

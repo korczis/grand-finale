@@ -16,7 +16,7 @@ group_label = "Komunikační kanály"
 id = "team-chat-check-in"
 kind = "connector"
 lang = "cs"
-og_alt = "Potvrzení přes Slack nebo Discord"
+og_alt = "Potvrzení přes Slack nebo Discord – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce…"
 og_image = "social/cs/connector-team-chat-check-in.png"
 path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
 role = "transport"
@@ -58,6 +58,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/prenos/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
 
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."

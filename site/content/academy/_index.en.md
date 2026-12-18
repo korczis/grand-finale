@@ -9,7 +9,7 @@ alt = "akademie/"
 alt_lang = "cs"
 kind = "list-academy"
 lang = "en"
-og_alt = "Academy"
+og_alt = "Academy – A Grand Finale card illustrating the made-up people the page is for: Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions…"
 og_image = "social/en/page-academy.png"
 path = "en/academy/"
 title_tag = "Academy · Grand Finale"
@@ -41,7 +41,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.items]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"
