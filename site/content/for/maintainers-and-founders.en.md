@@ -10,7 +10,7 @@ alt = "pro-koho/spravci-a-zakladatele/"
 alt_lang = "cs"
 at_risk = false
 decision = "The end of the 72-hour hold decides. Until then Marek stops everything with a signed stand-down or a valid, even late, reply."
-helps = "You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts confirming, the plan's servers agreeing and a hold. Silence alone proves nothing. The xz-utils case (2024) showed that taking over a project is itself an attack path; so no single voice decides it."
+helps = "You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts confirming, the plan's servers agreeing and a hold. Silence alone proves nothing. Taking over a project can itself be an attack, so no single voice can start it. A single voice can stop it, though: once one trusted contact confirms having reached Marek, the cycle closes and nothing is handed over."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
@@ -21,7 +21,7 @@ og_image = "social/en/audience-maintainers-founders.png"
 path = "en/for/maintainers-and-founders/"
 portrait = "gen/persona-successor.svg"
 situation = "Marek maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
-steps = ["Every 14 days a challenge reaches Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer and the ways to reach him verifiably worked, the plan asks Eva, Filip and Gita.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
+steps = ["Every 14 days a challenge reaches Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
 title_tag = "A project that is not left without a maintainer · Grand Finale"
 
 [[extra.also]]
@@ -178,7 +178,7 @@ text = "The cycle closes and nothing is handed over."
 [[extra.consequences]]
 key = "unknown"
 label = "When the state is unknown"
-text = "If the channels cannot be shown to have worked, the state is unknown: the plan pauses and waits for a person."
+text = "If at least two of the three ways to reach Marek cannot be shown to have worked, the state is unknown: the plan pauses and waits for a person."
 
 [[extra.consequences]]
 key = "effect"
@@ -240,6 +240,7 @@ status = "implemented"
 title = "Only an authorized plan revision runs"
 
 [[extra.templates]]
+editor = "en/simulate/?template=maintainer-handover#editor"
 id = "maintainer-founder"
 persona = "Marek (a made-up character) maintains a library on his own that other projects depend on. Only he holds the forge, package registry and deploy rights. He wants neither a project left without a maintainer nor a takeover by anyone just because he is quiet for a while. This is NOT a will. This IS a procedure signed in advance: Marek decides who takes the project over, and on which conditions."
 status = "simulated"

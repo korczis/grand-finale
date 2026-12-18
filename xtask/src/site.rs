@@ -962,6 +962,18 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
     })
 }
 
+/// The prefixes of the strings `gen/words.<lang>.json` carries to the plan editor.
+const EDITOR_WORDS: [&str; 8] = [
+    "nodename_",
+    "node_",
+    "graph_sub_",
+    "unit_",
+    "field_",
+    "issue_",
+    "story_",
+    "result_",
+];
+
 /// An audience's portrait: its editorial photograph when one exists, else the invented person of
 /// its motif that `cargo xtask gen` draws (`svg::portrait`).
 fn portrait(ctx: &Ctx, a: &Audience) -> String {
@@ -1528,6 +1540,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 home.clone(),
             );
             p.template = "gf/simulate.html";
+            // The editor's drawing before the engine loads: the reference plan it opens with.
+            p.extra.insert(
+                "graph_src".into(),
+                json!(graph_src(&ctx.sims["silent-release"], lang)),
+            );
             p.extra.insert("plan".into(), json!("sim/plan.json"));
             p.extra.insert("wasm".into(), json!("wasm/gf_wasm.wasm"));
             pages.push(p);
@@ -2546,13 +2563,29 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         let source = format!("fixtures/plans/{stem}.plan.json");
         let digest = gf_model::validate::plan_digest(&sim.plan);
         for lang in ["cs", "en"] {
-            let g = crate::graph::project(&sim.plan, &digest, &source, |k| reg.ui(lang, k));
+            let g = gf_model::graph::project(&sim.plan, &digest, &source, |k| reg.ui(lang, k));
             out.write(
                 root,
                 &format!("site/static/gen/graph/{stem}.{lang}.json"),
                 &json_pretty(&g),
             )?;
         }
+    }
+    // The strings the plan editor needs in the browser: how the projection words a node, a
+    // field's name and what a validator code means.
+    for lang in ["cs", "en"] {
+        let words: BTreeMap<&String, &String> = reg
+            .site
+            .ui
+            .get(lang)
+            .iter()
+            .filter(|(k, _)| EDITOR_WORDS.iter().any(|p| k.starts_with(p)))
+            .collect();
+        out.write(
+            root,
+            &format!("site/static/gen/words.{lang}.json"),
+            &json_pretty(&json!(words)),
+        )?;
     }
     out.write(
         root,
@@ -2743,4 +2776,64 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         connectors::cards(&reg, lang, &mut write)?;
     }
     Ok(n)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The editor explains every code the validator can report and names every field it lets a
+    /// reader change, in both languages: a new code or field without its words fails here.
+    #[test]
+    fn the_editor_has_words_for_every_code_and_field() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let read = |p: &str| std::fs::read_to_string(root.join(p)).unwrap();
+        let site: SiteFile = toml::from_str(&read("registry/site.toml")).unwrap();
+        let validator = read("crates/gf-model/src/validate.rs");
+        let mut keys: BTreeSet<String> = validator
+            .split("issue(")
+            .skip(1)
+            .filter_map(|s| s.trim_start().strip_prefix('"')?.split('"').next())
+            .map(|code| format!("issue_{code}"))
+            .collect();
+        assert!(keys.len() > 40, "the codes are read from the validator");
+        // The fields the editor leaves out, read from the editor itself.
+        let script = read("site/static/js/gf-sim.js");
+        let skip = script
+            .split("const SKIP = new Set([")
+            .nth(1)
+            .and_then(|s| s.split("])").next())
+            .expect("gf-sim.js names the fields it leaves out");
+        let hidden: Vec<&str> = skip
+            .split(',')
+            .map(|s| s.trim().trim_matches('\''))
+            .collect();
+        assert!(hidden.contains(&"type"), "{hidden:?}");
+        for f in std::fs::read_dir(root.join("fixtures/plans")).unwrap() {
+            let path = f.unwrap().path();
+            if !path.to_string_lossy().ends_with(".plan.json") {
+                continue;
+            }
+            let plan: Value =
+                serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+            for n in plan["nodes"].as_array().unwrap() {
+                for (k, v) in n["spec"].as_object().unwrap() {
+                    let text_list = v
+                        .as_array()
+                        .is_some_and(|a| a.iter().all(|x| x.is_string()));
+                    if (v.is_string() || v.is_number() || text_list) && !hidden.contains(&&**k) {
+                        keys.insert(format!("field_{k}"));
+                    }
+                }
+            }
+        }
+        for lang in ["cs", "en"] {
+            let ui = site.ui.get(lang);
+            let missing: Vec<&String> = keys
+                .iter()
+                .filter(|k| ui.get(*k).is_none_or(|w| w.trim().is_empty()))
+                .collect();
+            assert!(missing.is_empty(), "{lang}: {missing:?}");
+        }
+    }
 }

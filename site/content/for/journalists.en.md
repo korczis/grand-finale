@@ -689,6 +689,7 @@ status = "implemented"
 title = "Neither activity nor a link fetch is a confirmation"
 
 [[extra.templates]]
+editor = "en/simulate/?template=channel-outage#editor"
 id = "journalist"
 persona = "Tomáš (a made-up character) is on assignment and does not always have signal. His material may be decided on evidence only: a missed challenge means nothing by itself, and an unknown state pauses the plan."
 status = "simulated"
@@ -765,6 +766,7 @@ node = "missed"
 text = "The cycle closes as missed and the plan tries again next cycle."
 
 [[extra.templates]]
+editor = "en/simulate/?template=cautious-policy#editor"
 id = "journalist-cautious"
 persona = "Tomáš (a made-up character) wants the same plan, only more cautious: escalate only after a second missed cycle, ask all three friends to confirm, and hand any unclear activity to a person to review."
 status = "simulated"

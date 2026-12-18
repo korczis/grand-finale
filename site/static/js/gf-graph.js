@@ -90,8 +90,16 @@
           ],
         };
       }),
-      edges: g.edges.map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
+      edges: drawable(g).map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
     };
+  }
+
+  /** The edges that have both ends. A plan being edited may wire an outcome or a step it no longer
+   * has, or one outcome twice: the validator names it, and the text version still lists it. */
+  function drawable(g) {
+    const steps = new Set(g.nodes.map((n) => n.id));
+    const ports = new Set(g.nodes.flatMap((n) => n.outcomes.map((o) => `${n.id}:${o}`)));
+    return g.edges.filter((e) => steps.has(e.to) && ports.delete(e.id));
   }
 
   /** A node's height: the kind's name and the plan's label, wrapped to the node's width. */
@@ -231,11 +239,14 @@
   }
 
   document.addEventListener('alpine:init', () => {
-    window.Alpine.data('gfGraph', (src, focus = '', max = 0) => ({
+    window.Alpine.data('gfGraph', (src, focus = '', max = 0, live = false) => ({
+      live,
       state: 'idle',
       error: '',
       dir: '',
       full: false,
+      // The newest projection could not be drawn, so the canvas shows an earlier one.
+      behind: false,
       hint: false,
       graph: null,
       selected: null,
@@ -249,10 +260,11 @@
           this.mount();
         }, { rootMargin: '400px' });
         io.observe(this.fig);
-        this.ro = new ResizeObserver(() => this.cy && this.layout());
+        this.ro = new ResizeObserver(() => this.cy && this.draw());
         window.addEventListener('gf:step', (ev) => this.mark(ev.detail.node));
         // A trace or a step may arrive before the drawing exists; it is kept and applied after.
         window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
+        if (live) window.addEventListener('gf:graph', (ev) => this.show(ev.detail));
         new MutationObserver(() => this.cy && this.cy.style(style()))
           .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
       },
@@ -264,7 +276,8 @@
             if (!r.ok) throw new Error(`${src}: HTTP ${r.status}`);
             return r.json();
           })]);
-          this.graph = g;
+          // A projection of the plan being edited may have arrived while the libraries loaded.
+          this.graph = this.graph || g;
           const cy = cytoscape({
             container: this.$refs.canvas, style: style(), elements: [],
             userZoomingEnabled: false, userPanningEnabled: false, boxSelectionEnabled: false,
@@ -277,13 +290,37 @@
           this.cy.on('tap', 'node.node', (ev) => this.pick(ev.target.id(), false));
           this.cy.on('tap', (ev) => ev.target === ev.cy && this.select(null, false));
           this.$refs.canvas.__gf = this;
-          await this.layout();
-          this.ro.observe(this.$refs.canvas);
+          await this.draw();
           if (focus) this.select(focus, false);
-          this.state = 'ready';
         } catch (e) {
           this.state = 'error';
           this.error = String(e.message || e);
+        }
+      },
+      /** Draw another projection: the plan in the editor after an edit. The path an earlier
+       * simulation took belongs to the earlier plan, so it goes. */
+      async show(g) {
+        this.graph = g;
+        this.trace(null);
+        if (!this.cy) return;
+        await this.draw();
+        if (this.selected) this.select(this.selected.id, false);
+      },
+      /** Lay out and say how it went: the first drawing that succeeds makes the figure ready
+       * (also after a failure), a later failure leaves the previous one and marks it behind. */
+      async draw() {
+        const done = this.layout();
+        const run = this.seq;
+        try {
+          await done;
+          if (run !== this.seq) return;
+          this.behind = false;
+          if (this.state !== 'ready') this.ro.observe(this.$refs.canvas);
+          this.state = 'ready';
+        } catch (e) {
+          this.behind = this.state === 'ready';
+          this.error = String(e.message || e);
+          if (!this.behind) this.state = 'error';
         }
       },
       /** Lay out for the current width: left to right when that reads at full size, else top
@@ -310,9 +347,10 @@
         if (max && !this.full) h = Math.min(h, innerWidth < 1024 ? Math.max(220, Math.round(innerHeight / 2)) : max);
         this.$refs.canvas.style.height = `${h}px`;
         const sel = this.selected && this.selected.id;
+        const els = elements(this.graph, laid, dir, size);
         this.cy.batch(() => {
           this.cy.elements().remove();
-          this.cy.add(elements(this.graph, laid, dir, size));
+          this.cy.add(els);
         });
         this.cy.resize();
         this.dir = dir;
@@ -408,7 +446,12 @@
         document.documentElement.classList.toggle('overflow-hidden', this.full);
         this.cy.userZoomingEnabled(this.full);
         this.cy.userPanningEnabled(this.full);
-        this.$nextTick(() => this.layout());
+        this.$nextTick(() => this.draw());
+      },
+      /** To the selected step's fields, which full screen would cover. */
+      editStep() {
+        if (this.full) this.toggleFull();
+        window.dispatchEvent(new CustomEvent('gf:edit', { detail: { node: this.selected.id } }));
       },
       /** Select a node (or none), show it in the inspector and, when asked, centre it. */
       select(id, center) {
@@ -441,12 +484,26 @@
         const b = n.renderedBoundingBox();
         if (b.x1 >= 0 && b.y1 >= 0 && b.x2 <= this.cy.width() && b.y2 <= this.cy.height()) return;
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        this.cy.animate({ center: { eles: n } }, { duration: reduce ? 0 : 300 });
+        this.cy.animate({ pan: this.towards(n.position()) }, { duration: reduce ? 0 : 300 });
       },
-      /** Mark the path an engine trace took; everything it did not touch is dimmed. */
+      /** The pan that centres a point without leaving the canvas half empty: the drawing's edge
+       * stops at the canvas's edge, and a direction in which it fits whole stays centred. */
+      towards(at) {
+        const z = this.cy.zoom();
+        const bb = this.cy.elements().boundingBox();
+        const pad = 12;
+        const axis = (size, from, to, p) => ((to - from) * z <= size - 2 * pad
+          ? (size - (from + to) * z) / 2
+          : Math.min(pad - from * z, Math.max(size - pad - to * z, size / 2 - p * z)));
+        return { x: axis(this.cy.width(), bb.x1, bb.x2, at.x), y: axis(this.cy.height(), bb.y1, bb.y2, at.y) };
+      },
+      /** Mark the path an engine trace took; everything it did not touch is dimmed. No trace
+       * clears the marks. */
       trace(t) {
         this.traced = t;
-        if (!this.cy) return;
+        if (!t) delete this.fig.dataset.traced;
+        if (!t && this.cy) this.cy.elements().removeClass('on dim');
+        if (!t || !this.cy) return;
         const on = new Set();
         const edges = new Set();
         for (const c of t.cycles) {

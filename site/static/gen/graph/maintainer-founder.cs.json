@@ -204,7 +204,7 @@
       ],
       "source": "fixtures/plans/maintainer-founder.plan.json#/nodes/4",
       "status": "implemented",
-      "sub": "3 přátelé, 3 dny",
+      "sub": "3 přátelé, 1 den až 7 dní podle politiky",
       "terminal": false,
       "unwired": []
     },
@@ -221,7 +221,7 @@
       ],
       "source": "fixtures/plans/maintainer-founder.plan.json#/nodes/5",
       "status": "implemented",
-      "sub": "stačí 2 z 3",
+      "sub": "aspoň 2 z 3, politika může žádat víc",
       "terminal": false,
       "unwired": []
     },

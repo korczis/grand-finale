@@ -181,5 +181,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-partition-recovery.svg](timeline-partition-recovery.svg) | — |
 | [timeline-silent-release.svg](timeline-silent-release.svg) | — |
 | [timeline-timely-confirmation.svg](timeline-timely-confirmation.svg) | — |
+| [words.cs.json](words.cs.json) | — |
+| [words.en.json](words.en.json) | — |
 
 <!-- readme-index:end -->

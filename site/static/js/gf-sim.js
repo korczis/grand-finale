@@ -175,6 +175,15 @@
       auth: '',
       errors: '',
       note: '',
+      // What the validator refuses and what it only warns about, each with the step and field it
+      // is about; the site's words for fields and codes; why the graph does not show the plan
+      // (`plan`: the engine cannot read it, `load`: a part of the editor did not load).
+      issues: [],
+      warnings: [],
+      words: {},
+      trouble: '',
+      // The edit after which the engine could no longer read the plan: its report names no field.
+      cause: null,
       all: branches,
       branches: [],
       scenario: '',
@@ -192,6 +201,7 @@
         }
       },
       async init() {
+        window.addEventListener('gf:edit', (ev) => this.goTo(ev.detail.node));
         const t = new URLSearchParams(location.search).get('template');
         this.template = this.all.find((b) => b.scenario === t) || null;
         // The editor loads the engine when it scrolls into view; a template asked for in the URL
@@ -222,26 +232,84 @@
       shown(n, f) {
         return Array.isArray(n.spec[f]) ? n.spec[f].join(', ') : n.spec[f];
       },
-      async check() {
+      /** The site's word for a field or a code; an imported plan may hold a field it has none for. */
+      word(key, fallback) {
+        return this.words[key] || fallback;
+      },
+      /** A field's label: its meaning may depend on the kind of step it belongs to. */
+      label(n, f) {
+        return this.word(`field_${n.spec.type}_${f}`, this.word(`field_${f}`, f));
+      },
+      /** A validator finding in the reader's words, with the value and the range it names, and the
+       * step and field its path leads to: `nodes[<n>].spec.<field>`, `nodes.<id>` or `edges[<n>]`. */
+      explain(e) {
+        const at = /^(nodes|edges)\[(\d+)\](?:\.spec\.([\w.]+))?/.exec(e.path);
+        const item = at ? this.plan[at[1]][Number(at[2])] : {};
+        const cause = (e.code === 'schema' && this.cause) || {};
+        const id = cause.node || (at ? item.from || item.id : e.path.replace(/^nodes\./, ''));
+        const n = this.plan.nodes.find((x) => x.id === id);
+        const key = cause.field || (at && at[3]);
+        const field = n && this.fields(n).includes(key) ? key : '';
+        const [, value = ''] = /'([^']*)'/.exec(e.message) || [];
+        const range = (/(\w+)\.\.=(\w+)/.exec(e.message) || []).slice(1).join('–');
+        const text = this.word(`issue_${e.code}`, e.message).replace('{value}', () => value).replace('{range}', range);
+        const where = n ? `${this.word(`nodename_${n.spec.type}`, n.spec.type)} (${n.id})${field ? `, ${this.label(n, field)}` : ''}` : '';
+        return { ...e, text, where, node: n ? n.id : '', field };
+      },
+      /** The id of the message that explains what is wrong with a field, or nothing. */
+      wrong(node, field) {
+        const k = this.issues.findIndex((e) => e.node === node && e.field === field);
+        return k < 0 ? null : `editor-issues-${k}`;
+      },
+      /** Move to a node's field: the named one, else its first. */
+      goTo(node, field = '') {
+        const box = this.$root.querySelector(`[data-node-fields="${CSS.escape(node)}"]`);
+        const input = box && (box.querySelector(`[data-field$=".${field}"]`) || box.querySelector('input, select'));
+        if (input) input.focus();
+      },
+      /** The graph marks the node whose field the reader is in. */
+      here(node) {
+        window.dispatchEvent(new CustomEvent('gf:step', { detail: { node } }));
+      },
+      /** A result belongs to the plan and the scenario it was computed from: when either changes,
+       * it goes, and so does the path it marked in the graph. */
+      forget() {
+        this.result = null;
+        window.dispatchEvent(new CustomEvent('gf:trace', { detail: null }));
+      },
+      async check(cause = null) {
         this.fit();
+        this.forget();
+        this.cause = cause;
+        let call;
         try {
-          const call = await load();
-          this.report = call({ op: 'validate', plan: this.plan });
-          this.errors = this.report.errors.map((e) => `${e.code}: ${e.message}`).join('; ');
-          const a = this.report.authorization || {};
-          this.auth = a.reason ? `${a.state}: ${a.reason}` : a.state || '';
+          call = await load();
         } catch (e) {
-          this.report = { ok: false, errors: [] };
-          this.errors = String(e.message || e);
-          this.auth = '';
+          // Nothing was checked, so nothing is said about the plan.
+          Object.assign(this, { report: null, issues: [], warnings: [], auth: '', trouble: 'load', errors: String(e.message || e) });
+          return;
+        }
+        // Without the site's words the plan is still checked, in the engine's own.
+        if (!this.words.issue_bad_span) this.words = await fetchJson(`${siteBase}gen/words.${document.documentElement.lang}.json`).catch(() => ({}));
+        this.report = call({ op: 'validate', plan: this.plan });
+        this.issues = this.report.errors.map((e) => this.explain(e));
+        this.warnings = this.report.warnings.map((e) => this.explain(e));
+        this.errors = this.issues.map((e) => `${e.where ? `${e.where}: ` : ''}${e.text} (${e.code})`).join(' ');
+        const a = this.report.authorization;
+        this.auth = a.reason ? `${a.state}: ${a.reason}` : a.state;
+        this.trouble = this.report.digest ? '' : 'plan';
+        if (this.trouble) return;
+        try {
+          window.dispatchEvent(new CustomEvent('gf:graph', { detail: call({ op: 'project', plan: this.plan, words: this.words }) }));
+        } catch (e) {
+          this.trouble = 'load';
         }
       },
       async edit(i, f, value) {
         const n = this.plan.nodes[i];
         if (Array.isArray(n.spec[f])) n.spec[f] = value.split(',').map((x) => x.trim()).filter(Boolean);
         else n.spec[f] = typeof n.spec[f] === 'number' ? Number(value) : value;
-        this.result = null;
-        await this.check();
+        await this.check(this.report && this.report.digest ? { node: n.id, field: f } : this.cause);
       },
       save() {
         localStorage.setItem(KEY, JSON.stringify(this.plan));
@@ -260,7 +328,6 @@
           this.plan = (await fetchJson(`${siteBase}sim/${this.template.scenario}.json`)).plan;
           this.scenario = this.template.scenario;
         } else this.plan = await fetchJson(`${siteBase}sim/plan.json`);
-        this.result = null;
         this.note = '';
         this.errors = '';
         await this.check();
@@ -281,14 +348,17 @@
       async importJson(ev) {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
-        this.errors = '';
+        // A file the engine cannot read as a plan is refused, and the plan in the editor stays.
         try {
-          this.plan = JSON.parse(await file.text());
+          const call = await load();
+          const text = await file.text();
+          const { digest, errors: [e] } = call({ op: 'validate', plan: text });
+          if (!digest) throw new Error(`${this.word(`issue_${e.code}`, '')} (${e.code}: ${e.message})`);
+          this.plan = JSON.parse(text);
         } catch (e) {
           this.errors = String(e.message || e);
           return;
         }
-        this.result = null;
         await this.check();
       },
       /** The command that replays the same plan and scenario in the CLI: the exported file under
@@ -303,6 +373,11 @@
           const call = await load();
           const fixture = await fetchJson(`${siteBase}sim/${this.scenario}.json`);
           this.result = call({ op: 'simulate', plan: this.plan, scenario: fixture.scenario });
+          const { trace } = this.result;
+          window.dispatchEvent(new CustomEvent('gf:trace', { detail: trace }));
+          // The step the plan ended on comes into view, so the drawing shows the outcome too; an
+          // unsigned plan takes no step at all.
+          for (const end of trace.cycles.flatMap((c) => c.path).slice(-1)) this.here(end.node);
         } catch (e) {
           this.errors = String(e.message || e);
         }

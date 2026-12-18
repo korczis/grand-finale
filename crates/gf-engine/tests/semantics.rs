@@ -233,6 +233,40 @@ fn static_invariant_s1_refuses_unsafe_graphs() {
     assert!(validate(&p).errors.iter().any(|e| e.code == "cycle"));
 }
 
+/// Confirmations are counted once per channel, so a plan that asks for more of them than its
+/// challenge has channels could never be confirmed; the validator refuses it.
+#[test]
+fn confirmations_never_exceed_the_channels_that_can_carry_them() {
+    for (channels, needed, ok) in [(3, 3, true), (2, 2, true), (2, 3, false), (1, 2, false)] {
+        let mut p = plan("journalist");
+        for n in &mut p.nodes {
+            match &mut n.spec {
+                NodeSpec::Challenge { channels: c, .. } => c.truncate(channels),
+                NodeSpec::Window {
+                    required_confirmations,
+                    min_healthy_channels,
+                    ..
+                } => {
+                    *required_confirmations = needed;
+                    *min_healthy_channels = 1;
+                }
+                _ => {}
+            }
+        }
+        let r = validate(&p);
+        let found = r.errors.iter().find(|e| e.code == "bad_confirmations");
+        assert_eq!(
+            found.is_none(),
+            ok,
+            "{needed} of {channels}: {:?}",
+            r.errors
+        );
+        if let Some(e) = found {
+            assert_eq!(e.message, format!("1..={channels}"));
+        }
+    }
+}
+
 #[test]
 fn runtime_invariant_r1_holds_even_if_validation_is_bypassed() {
     let mut p = plan("journalist");

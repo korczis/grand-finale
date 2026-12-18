@@ -742,6 +742,7 @@ status = "implemented"
 title = "A safe path to an effect"
 
 [[extra.templates]]
+editor = "en/simulate/?template=family-archive-handover#editor"
 id = "family-legacy"
 persona = "Jana (a made-up character) is preparing a family archive for her brother and a personal letter for her daughter. She wants to decide in advance who gets what, and what must hold before anything moves."
 status = "simulated"

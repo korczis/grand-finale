@@ -99,6 +99,10 @@ test('the engine failing is reported in the editor', async ({ page, context }) =
   await page.goto(`${BASE}en/simulate/#editor`);
   await page.locator('#editor').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-editor=status]')).toContainText('HTTP 500');
+  // Nothing was checked, so the page neither calls the plan invalid nor draws another one.
+  await expect(page.locator('[data-editor=status]')).not.toContainText('The plan is invalid.', { useInnerText: true });
+  await expect(page.locator('[data-editor=stale]')).toContainText('did not load');
+  await expect(page.locator('[data-editor=graph] figure')).toBeHidden();
 });
 
 // Every story opens its own plan in the editor: the template comes from the URL, wins over a
@@ -193,3 +197,202 @@ for (const lang of ['cs', 'en']) {
     }
   });
 }
+
+// The editor's graph: the engine's projection of the plan being edited, with its text version, and
+// a way from a drawn step to its field and back.
+test('the graph follows the plan, leads to a field and keeps the last readable version', async ({ page }) => {
+  await openEditor(page);
+  const figure = page.locator('[data-editor=graph] figure');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-dir', /RIGHT|DOWN/);
+  const text = figure.locator('[data-graph-live]');
+  await figure.locator('[data-graph-text] summary').click();
+  await expect(text).toContainText('7 days to answer');
+
+  // From the drawing to the field, and the field's step marked in the drawing.
+  await text.getByRole('button', { name: /7 days to answer/ }).click();
+  await expect(figure.locator('[data-graph-inspector]')).toContainText('7 days to answer');
+  await figure.locator('[data-graph-edit]').click();
+  await expect(page.locator('[data-field="window.duration"]')).toBeFocused();
+  const now = () => figure.evaluate((f) => f.querySelector('[x-ref=canvas]').__gf.cy.nodes('.now').map((n) => n.id()));
+  await expect.poll(now).toEqual(['window']);
+
+  // An edit redraws the step, its text and the open inspector, and drops the older path.
+  await page.locator('[data-editor=simulate]').click();
+  await expect(figure).toHaveAttribute('data-traced', /\d+/);
+  await page.locator('[data-field="window.duration"]').fill('9d');
+  await page.locator('[data-field="window.duration"]').press('Tab');
+  await expect(text).toContainText('9 days to answer');
+  await expect(figure.locator('[data-graph-inspector]')).toContainText('9 days to answer');
+  await expect(figure).not.toHaveAttribute('data-traced', /.*/);
+
+  // A value of the wrong type, typed by the reader: the engine cannot read the plan, so the
+  // finding names the field just edited, the drawing stays and the page says so.
+  const threshold = page.locator('[data-field="quorum.threshold"]');
+  await threshold.fill('1.5');
+  await threshold.press('Tab');
+  await expect(page.locator('[data-issue=schema]')).toContainText('How many friends must confirm they could not reach you');
+  await expect(page.locator('[data-editor=stale]')).toContainText('The engine cannot read the plan');
+  await expect(threshold).toHaveAttribute('aria-invalid', 'true');
+  const why = await threshold.getAttribute('aria-describedby');
+  await expect(page.locator(`#${why}`)).toContainText('A value has a type the plan does not allow.');
+  await expect(page.locator('[data-editor=sign]')).toBeDisabled();
+  await expect(text).toContainText('9 days to answer');
+  await page.locator('[data-field="release.hold"]').fill('2d');
+  await page.locator('[data-field="release.hold"]').press('Tab');
+  await expect(threshold, 'the cause stays the first edit').toHaveAttribute('aria-invalid', 'true');
+  await page.locator('[data-editor=reset]').click();
+  await expect(page.locator('[data-editor=stale]')).toBeHidden();
+  await expect(text).toContainText('7 days to answer');
+
+  // A finding about the whole plan names no field, so it offers no jump.
+  await page.evaluate(() => {
+    const d = window.Alpine.$data(document.getElementById('editor'));
+    d.plan.revision = 0;
+    return d.check();
+  });
+  await expect(page.locator('[data-issue=bad_revision]')).toBeVisible();
+  await expect(page.locator('[data-issue=bad_revision] [data-issue-go]')).toBeHidden();
+  expect(page.consoleErrors).toEqual([]);
+});
+
+const canvas = (page, f) => page.locator('[data-editor=graph] figure').evaluate((fig, src) => new Function('cy', `return ${src}`)(fig.querySelector('[x-ref=canvas]').__gf.cy), f);
+async function put(page, field, value) {
+  await page.locator(`[data-field="${field}"]`).fill(value);
+  await page.locator(`[data-field="${field}"]`).press('Tab');
+}
+async function openGraph(page) {
+  await openEditor(page);
+  const figure = page.locator('[data-editor=graph] figure');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-dir', /RIGHT|DOWN/);
+  return figure;
+}
+
+// Removing or renaming a branch route leaves a connection without its outcome: the drawing follows
+// all the same, and the finding names the step and the outcome.
+test('a route taken away or added is drawn and explained', async ({ page }) => {
+  const figure = await openGraph(page);
+  const wired = () => canvas(page, "cy.edges().map((e) => e.id()).filter((id) => id.startsWith('policy:')).sort().join()");
+  const all = await wired();
+  expect(all).toContain('policy:review');
+  await put(page, 'policy.routes', 'escalate, recheck');
+  await expect.poll(wired).not.toContain('policy:review');
+  const issue = page.locator('[data-issue=bad_outcome]');
+  await expect(issue).toContainText('A rule decides (policy)');
+  await expect(issue).toContainText('“review”');
+  await expect(figure.locator('[data-graph-behind]')).toBeHidden();
+  await expect(page.locator('[data-editor=simulate]')).toBeDisabled();
+
+  await put(page, 'policy.routes', 'escalate, recheck, review, extra');
+  const open = page.locator('[data-issue=unhandled_outcome]');
+  await expect(open).toContainText('Nothing follows the outcome “extra”. The plan cannot run until something does.');
+  await expect(open.locator('[data-issue-go]')).toContainText('Go to the step');
+  await open.locator('[data-issue-go]').click();
+  await expect(page.locator('[data-field="policy.routes"]')).toBeFocused();
+  await expect.poll(() => canvas(page, "cy.$id('port:policy>extra').hasClass('open')")).toBe(true);
+
+  await put(page, 'policy.routes', 'escalate, recheck, review');
+  await expect(page.locator('[data-editor=issues]')).toBeHidden();
+  await expect.poll(wired).toBe(all);
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('a drawing that fails says it is behind and recovers', async ({ page }) => {
+  const figure = await openGraph(page);
+  const behind = figure.locator('[data-graph-behind]');
+  await page.evaluate(() => {
+    const g = structuredClone(JSON.parse(JSON.stringify(document.querySelector('[data-editor=graph] [x-ref=canvas]').__gf.graph)));
+    delete g.nodes[0].kind_name;
+    window.dispatchEvent(new CustomEvent('gf:graph', { detail: g }));
+  });
+  await expect(behind).toContainText('could not be drawn');
+  expect(Number(await canvas(page, 'cy.nodes().length')), 'the previous drawing stays').toBeGreaterThan(5);
+  await put(page, 'window.duration', '8d');
+  await expect(behind).toBeHidden();
+  await expect.poll(() => canvas(page, "cy.$id('window').data('sub')")).toBe('8 days to answer');
+});
+
+test('a first drawing that fails is repaired by the next edit', async ({ page }) => {
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await page.route('**/gen/graph/*.json', async (r) => { await held; await r.fallback(); });
+  await openEditor(page);
+  const figure = page.locator('[data-editor=graph] figure');
+  await figure.scrollIntoViewIfNeeded();
+  await page.evaluate(() => {
+    const d = window.Alpine.$data(document.querySelector('[data-editor=graph] figure'));
+    const g = JSON.parse(JSON.stringify(d.graph));
+    delete g.nodes[0].kind_name;
+    window.dispatchEvent(new CustomEvent('gf:graph', { detail: g }));
+  });
+  release();
+  await expect(figure.locator('[data-graph-error]')).toBeVisible();
+  await put(page, 'window.duration', '8d');
+  await expect(figure.locator('[data-graph-error]')).toBeHidden();
+  await expect(figure.locator('[data-graph-full]')).toBeVisible();
+  await expect.poll(() => canvas(page, "cy.$id('window').data('sub')")).toBe('8 days to answer');
+});
+
+test('full screen gives way to the field being edited', async ({ page }) => {
+  const figure = await openGraph(page);
+  await figure.locator('[data-graph-full]').click();
+  await expect(figure).toHaveClass(/fixed!/);
+  await page.evaluate(() => document.querySelector('[data-editor=graph] [x-ref=canvas]').__gf.pick('release', true));
+  await figure.locator('[data-graph-edit]').click();
+  await expect(figure).not.toHaveClass(/fixed!/);
+  await expect(page.locator('[data-field="release.hold"]')).toBeFocused();
+});
+
+// A result never stands beside a plan, a signature or a scenario it was not computed from.
+test('a result goes when the scenario or the plan changes, and a warning is not an error', async ({ page }) => {
+  const figure = await openGraph(page);
+  const result = page.locator('[data-editor=result]');
+  await page.locator('[data-editor=save]').click();
+  await page.locator('[data-editor=simulate]').click();
+  await expect(page.locator('[data-editor=verdict]')).not.toBeEmpty();
+  // The last step is in view, and the drawing still reaches the canvas's lower edge.
+  const below = () => canvas(page, '(() => { const b = cy.elements().renderedBoundingBox(); const n = cy.nodes(".now").renderedBoundingBox(); return n.y1 >= 0 && n.y2 <= cy.height() && b.y2 >= cy.height() - 24; })()');
+  await expect.poll(below).toBe(true);
+  await expect(figure).toHaveAttribute('data-traced', /\d+/);
+  const other = await page.locator('[data-editor=scenario] option').last().getAttribute('value');
+  await page.locator('[data-editor=scenario]').selectOption(other);
+  await expect(result).toBeHidden();
+  await expect(figure).not.toHaveAttribute('data-traced', /.*/);
+  expect(await canvas(page, "cy.elements('.on, .dim').length")).toBe(0);
+
+  // An unsigned revision is valid and says what that means; it runs to a pause with no step.
+  await page.locator('[data-field="confirmed.result"]').selectOption('missed');
+  await expect(page.locator('[data-editor=status]')).toContainText('The plan is valid');
+  await expect(page.locator('[data-editor=issues]')).toBeHidden();
+  await expect(page.locator('[data-editor=warnings] [data-issue=unauthorized]')).toContainText('Without a signature it only pauses.');
+  await page.locator('[data-editor=simulate]').click();
+  await expect(page.locator('[data-editor=state]')).toHaveText('paused');
+  await page.locator('[data-editor=sign]').click();
+  await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
+  await expect(result).toBeHidden();
+  await expect(page.locator('[data-editor=warnings]')).toBeHidden();
+
+  await page.locator('[data-editor=simulate]').click();
+  await expect(result).toBeVisible();
+  await page.locator('[data-editor=load]').click();
+  await expect(page.locator('[data-field="confirmed.result"]')).toHaveValue('confirmed');
+  await expect(result).toBeHidden();
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('an import the engine cannot read leaves the plan in place', async ({ page }) => {
+  await openEditor(page);
+  await page.locator('[data-editor=import]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from('{"nodes": 1}') });
+  await expect(page.locator('[data-editor=status]')).toContainText('A value has a type the plan does not allow.');
+  await expect(page.locator('[data-field="window.duration"]')).toHaveValue('7d');
+});
+
+test('without its words the editor still checks the plan', async ({ page }) => {
+  await page.route('**/gen/words.*.json', (r) => r.fulfill({ status: 404, body: '' }));
+  await openEditor(page);
+  await expect(page.locator('[data-editor=status]')).toContainText('The plan is valid');
+  await expect(page.locator('[data-editor=stale]')).toContainText('did not load');
+  await put(page, 'window.duration', 'P8D');
+  await expect(page.locator('[data-issue=bad_span]')).toContainText("'P8D' is not a span");
+});

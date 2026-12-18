@@ -7,6 +7,7 @@ title = "Simulace"
 [extra]
 alt = "en/simulate/"
 alt_lang = "en"
+graph_src = "gen/graph/journalist.cs.json"
 kind = "list-simulate"
 lang = "cs"
 og_alt = "Simulace"
