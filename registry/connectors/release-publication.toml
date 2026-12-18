@@ -38,7 +38,7 @@ configure = [
   "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé doručení.",
   "V simulaci si vyzkoušej, že podepsané odvolání během zadržení zveřejnění zastaví.",
 ]
-failure = "Když hosting nasazení odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí. Plán nehledá jiný hosting sám od sebe."
+failure = "Když hosting nasazení odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se připravené soubory webu liší od otisku v plánu, nenasadí se. Plán nehledá jiný hosting sám od sebe."
 timing = "Stránka je veřejná hned po nasazení. Zůstane online, dokud běží hosting a doména; plán už nic dalšího nedělá, o prodloužení se starají lidé, které jsi určil."
 retention = "Do neměnného deníku efektů se zapíše otisk obsahu, kam se nasadil, čas, důkazy a odpověď hostingu. Každý efekt se zapíše jen jednou."
 interacts = "Často jde po soukromém doručení dopisů blízkým: ti se mají dozvědět první, ne z internetu. Stránka na vlastní adrese potřebuje, aby doména nevypršela, proto se pojí s předáním domény a DNS."
@@ -67,7 +67,7 @@ description = "A prepared page or small site, such as a memorial or a statement,
 what = "You prepare a page or a small site in advance: a memorial, a farewell, a statement, an explanation of what happened to your projects. The plan neither writes nor edits it; when it decides, it publishes exactly the version you approved, on the hosting you chose."
 who = "Anyone. Anyone who knows the address can find the page, and search engines index it. Typically family, friends, acquaintances and people who knew you only online."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery. Silence on a channel whose health is not proven is unknown, and the plan waits."
-threats = "Publishing is irreversible: search engines, archives and readers keep the page, and deleting it later does not recall their copies. Someone may force you to publish early, or want it published while you are merely out of signal; independent conditions and a signed stand-down during the hold guard against that. A page can endanger other people: names, photos, places or details that identify them, so review it with them in mind before you approve it. Prepared text stored with a hosting provider can be read by that provider before it goes live."
+threats = "A published site cannot be taken back: search engines, archives and readers keep copies that a later deletion does not reach. Someone may force you to publish early, or want it published while you are merely out of signal; independent conditions and a signed stand-down during the hold guard against that. A page can endanger other people: names, photos, places or details that identify them, so review it with them in mind before you approve it. Prepared text stored with a hosting provider can be read by that provider before it goes live."
 permissions = [
   "Access to the hosting allowed to deploy this one page or site only.",
   "The credential is encrypted for the plan's host and never sits on a public page.",
@@ -80,7 +80,7 @@ configure = [
   "Give this effect a stricter quorum and a longer hold than a private delivery.",
   "Check in the simulation that a signed stand-down during the hold stops the publication.",
 ]
-failure = "When the hosting refuses the deployment or is down, nothing is published and the plan records the outcome with its reason. When the content does not match the fingerprint in the plan, the effect does not start. The plan does not look for another hosting on its own."
+failure = "When the hosting refuses the deployment or is down, nothing is published and the plan records the outcome with its reason. When the prepared files of the site differ from the fingerprint in the plan, they are not deployed. The plan does not look for another hosting on its own."
 timing = "The page is public as soon as it is deployed. It stays online for as long as the hosting and the domain run; the plan does nothing more, and renewals are up to the people you named."
 retention = "The append-only effect log records the content fingerprint, where it was deployed, the time, the evidence and the hosting's answer. Each effect is recorded once."
 interacts = "Often follows the private delivery of letters to those closest to you: they should hear first, not from the internet. A page on your own address needs the domain to stay registered, so it pairs with the domain and DNS handover."
@@ -139,7 +139,7 @@ configure = [
   "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé doručení.",
   "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu.",
 ]
-failure = "Když redakční systém publikování odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí."
+failure = "Když redakční systém publikování odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když článek po schválení někdo upraví, otisk nesedí a článek nevyjde."
 timing = "Článek je veřejný hned a čtečky si ho stáhnou během minut. Plán už nic dalšího nedělá; komentáře ani opravy nespravuje."
 retention = "Do neměnného deníku efektů se zapíše otisk článku, kde vyšel, čas, důkazy a odpověď systému. Každý efekt se zapíše jen jednou."
 interacts = "U novinářů obvykle přichází až po soukromém předání materiálu editorovi nebo právníkovi, nikdy jako první krok. Příspěvek na sociální síti může na článek odkázat."
@@ -181,7 +181,7 @@ configure = [
   "Give this effect a stricter quorum and a longer hold than a private delivery.",
   "Try the cautious policy in the simulation, which picks the safer route when things are unclear.",
 ]
-failure = "When the content management system refuses or is down, nothing is published and the plan records the outcome with its reason. When the content does not match the fingerprint in the plan, the effect does not start."
+failure = "When the content management system refuses or is down, nothing is published and the plan records the outcome with its reason. When someone edits the post after approval, the fingerprint no longer matches and the post does not go out."
 timing = "The post is public at once and feed readers fetch it within minutes. The plan does nothing more; it manages neither comments nor corrections."
 retention = "The append-only effect log records the post's fingerprint, where it appeared, the time, the evidence and the system's answer. Each effect is recorded once."
 interacts = "For journalists it usually comes only after the private handover of the material to an editor or a lawyer, never as the first step. A social post can link to it."
@@ -442,7 +442,7 @@ configure = [
   "Vyžaduj pro zveřejnění nezávislé potvrzení od příjemce soukromé kopie.",
   "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane.",
 ]
-failure = "Když místo zveřejnění nahrání odmítne nebo je nedostupné, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se obsah neshoduje s otisky v plánu nebo chybí nezávislé potvrzení, efekt se nespustí."
+failure = "Když archiv soubory nepřijme nebo neodpovídá, důkazy zůstanou nezveřejněné a plán zapíše proč. Když se obsah neshoduje s otisky v plánu nebo chybí nezávislé potvrzení, efekt se nespustí."
 timing = "Archiv je veřejný hned po nahrání a jeho kopie se začnou šířit. Plán už nic dalšího nedělá."
 retention = "Do neměnného deníku efektů se zapíší otisky souborů, kde archiv vyšel, čas, důkazy, nezávislé potvrzení a odpověď místa zveřejnění. Každý efekt se zapíše jen jednou."
 interacts = "Vždy až po soukromém předání téhož materiálu právníkovi nebo redakci. Krátké prohlášení k archivu nese zveřejnění dokumentu; trvalou dostupnost může doplnit obsahově adresované úložiště, které už nejde smazat."
@@ -484,7 +484,7 @@ configure = [
   "Require an independent confirmation from the recipient of the private copy before publication.",
   "Check in the simulation that nothing happens without coordinator agreement.",
 ]
-failure = "When the publishing place refuses the upload or is down, nothing is published and the plan records the outcome with its reason. When the content does not match the fingerprints in the plan, or the independent confirmation is missing, the effect does not start."
+failure = "When the archive does not take the files or does not answer, the evidence stays unpublished and the plan records why. When the content does not match the fingerprints in the plan, or the independent confirmation is missing, the effect does not start."
 timing = "The archive is public as soon as it is uploaded, and its copies start to spread. The plan does nothing more."
 retention = "The append-only effect log records the files' fingerprints, where the archive appeared, the time, the evidence, the independent confirmation and the publishing place's answer. Each effect is recorded once."
 interacts = "Always after the private handover of the same material to a lawyer or a newsroom. A short statement about it goes out as a public document; content-addressed storage can add lasting availability, which can then no longer be deleted."
@@ -543,7 +543,7 @@ configure = [
   "Nastav pro tento efekt nejpřísnější kvorum a nejdelší zadržení v celém plánu.",
   "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane.",
 ]
-failure = "Když server nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí."
+failure = "Když server nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Obsah, který nesedí s otiskem v plánu, se do sítě vůbec nepošle."
 timing = "Obsah je dostupný, jakmile ho nabídne první počítač v síti. Jak dlouho ho bude nabízet tvoje služba, rozhoduje její nastavení a platba; ostatní počítače ho mohou držet, jak dlouho chtějí."
 retention = "Do neměnného deníku efektů se zapíše adresa obsahu, čas, důkazy a odpověď služby. Každý efekt se zapíše jen jednou; stejný obsah má vždy stejnou adresu, takže opakované nahrání nic nového nezveřejní."
 interacts = "Obvykle doplňuje veřejný archiv důkazů nebo dokument, aby přežily zánik jednoho místa. Nikdy by nemělo jít jako první krok ani bez soukromého předání téhož materiálu."
@@ -585,7 +585,7 @@ configure = [
   "Give this effect the strictest quorum and the longest hold in the whole plan.",
   "Check in the simulation that nothing happens without coordinator agreement.",
 ]
-failure = "When the node or service refuses the upload or is down, the plan records the outcome with its reason. Note that when an upload only partly succeeded, parts of the content may already have reached the network, and the plan records it that way. When the content does not match the fingerprint in the plan, the effect does not start."
+failure = "When the node or service refuses the upload or is down, the plan records the outcome with its reason. Note that when an upload only partly succeeded, parts of the content may already have reached the network, and the plan records it that way. Content that does not match the fingerprint in the plan is not sent to the network at all."
 timing = "The content is available as soon as the first node offers it. How long your service keeps offering it depends on its settings and payment; other nodes may keep it for as long as they like."
 retention = "The append-only effect log records the content's address, the time, the evidence and the service's answer. Each effect is recorded once; the same content always has the same address, so a repeated upload publishes nothing new."
 interacts = "Usually complements a public evidence archive or a document so they survive the loss of any one place. It should never be the first step, nor go without a private handover of the same material."

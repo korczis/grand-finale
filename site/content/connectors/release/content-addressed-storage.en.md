@@ -263,7 +263,7 @@ title = "Publish prepared content"
 [extra.text]
 configure = ["Prepare the content and review it as if it were public for ever, because it will be.", "Strip metadata and anything that could endanger sources or other people.", "Upload nothing in advance; the plan uploads the content only at publication.", "Give this effect the strictest quorum and the longest hold in the whole plan.", "Check in the simulation that nothing happens without coordinator agreement."]
 demo = "The simulation in which the coordinators do not agree shows the rule that matters most here: without agreement nothing is published. The simulator does not model the upload to the network itself yet."
-failure = "When the node or service refuses the upload or is down, the plan records the outcome with its reason. Note that when an upload only partly succeeded, parts of the content may already have reached the network, and the plan records it that way. When the content does not match the fingerprint in the plan, the effect does not start."
+failure = "When the node or service refuses the upload or is down, the plan records the outcome with its reason. Note that when an upload only partly succeeded, parts of the content may already have reached the network, and the plan records it that way. Content that does not match the fingerprint in the plan is not sent to the network at all."
 inputs = ["an authorized plan with a rule for this effect", "the encrypted prepared content with its fingerprint"]
 interacts = "Usually complements a public evidence archive or a document so they survive the loss of any one place. It should never be the first step, nor go without a private handover of the same material."
 name = "Content-addressed storage"

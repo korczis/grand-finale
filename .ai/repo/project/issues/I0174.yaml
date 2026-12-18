@@ -14,7 +14,7 @@ scope:
   - "tests/e2e/"
 depends_on: []
 acceptance_criteria:
-  - "The generator refuses a connector that lacks a required field or repeats a generic limit sentence"
+  - "The generator refuses a connector that lacks a required field or repeats a sentence of another about its threats, its failure or what is not built"
   - "A connector whose capability a fixture runs shows that run; any other shows a labelled explanation and no form"
   - "Detection and release pages keep their different questions"
 validation:

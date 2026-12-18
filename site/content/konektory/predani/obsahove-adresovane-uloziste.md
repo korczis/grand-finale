@@ -263,7 +263,7 @@ title = "Zveřejnit připravený obsah"
 [extra.text]
 configure = ["Připrav obsah a projdi ho tak přísně, jako by měl být veřejný navždy, protože bude.", "Odstraň metadata a všechno, co by mohlo ohrozit zdroje nebo jiné lidi.", "Nic nenahrávej předem; plán nahraje obsah až při zveřejnění.", "Nastav pro tento efekt nejpřísnější kvorum a nejdelší zadržení v celém plánu.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tu záleží nejvíc: bez shody se nic nezveřejní. Samotné nahrání do sítě simulace zatím nemodeluje."
-failure = "Když server nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí."
+failure = "Když server nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Obsah, který nesedí s otiskem v plánu, se do sítě vůbec nepošle."
 inputs = ["schválený plán s pravidlem pro tento efekt", "zašifrovaný připravený obsah s otiskem"]
 interacts = "Obvykle doplňuje veřejný archiv důkazů nebo dokument, aby přežily zánik jednoho místa. Nikdy by nemělo jít jako první krok ani bez soukromého předání téhož materiálu."
 name = "Obsahově adresované úložiště"

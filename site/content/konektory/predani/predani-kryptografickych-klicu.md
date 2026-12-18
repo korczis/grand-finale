@@ -426,7 +426,7 @@ title = "Předat přístup nebo obnovu"
 [extra.text]
 configure = ["Zvaž, jestli nestačí zašifrovat potřebné archivy rovnou i pro příjemce; pak klíč předávat nemusíš.", "Připrav si odvolací certifikát a ulož ho odděleně.", "Zašifruj soukromý klíč na svém zařízení pro jmenovaného příjemce a do plánu ulož jen balíček.", "Nastav pravidlo přísněji než u zpráv: více potvrzení a delší ochrannou lhůtu."]
 demo = "Simulace důvěrného balíčku ukáže, jak tvé podepsané odvolání během ochranné lhůty předání zastaví dřív, než je nevratné. Dokument je syntetický, žádný skutečný klíč v něm není."
-failure = "Bez dostatečných důkazů nebo shody koordinátorů se nic nepředá. Selhané doručení se zkusí znovu se stejným balíčkem; deník zajistí, že se předání zapíše jen jednou."
+failure = "Bez dostatečných důkazů nebo shody koordinátorů se balíček s klíčem nevydá. Selhané doručení se zkusí znovu se stejným balíčkem; deník zajistí, že se předání zapíše jen jednou."
 inputs = ["šifrovaný balíček se soukromým klíčem pro jmenovaného příjemce", "rozhodnutí plánu podle přísnějšího pravidla"]
 interacts = "Patří k balíčku pro obnovu, kam se dá svázat s dalšími tajemstvími. Podpisové klíče, kterými se ozýváš plánu, se nepředávají: příjemce by pak mohl odpovídat za tebe."
 name = "Předání kryptografických klíčů"

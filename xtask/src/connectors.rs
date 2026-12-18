@@ -966,10 +966,39 @@ pub fn check(ctx: &mut Ctx) {
             }
         }
     }
+    probs.extend(repeated_limits(&reg.connectors));
     check_facets(ctx, &mut probs);
     for p in probs {
         ctx.problem(p);
     }
+}
+
+/// The sentences about limits that two connectors share (I0174). What can go wrong, what happens
+/// then and what is not built belong to one connector: a sentence that fits two says nothing
+/// about either. The rules every plan keeps (what triggers an effect, what is recorded) may repeat.
+fn repeated_limits(connectors: &[Connector]) -> Vec<String> {
+    let mut probs = Vec::new();
+    for lang in LANGS {
+        let mut said: BTreeMap<&str, &str> = BTreeMap::new();
+        for c in connectors {
+            let t = c.get(lang);
+            for (field, text) in [
+                ("threats", &t.threats),
+                ("failure", &t.failure),
+                ("not_built", &t.not_built),
+            ] {
+                for s in text.split_inclusive(['.', '!', '?']).map(str::trim) {
+                    if let Some(first) = said.insert(s, &c.id).filter(|f| *f != c.id) {
+                        probs.push(format!(
+                            "connector {} ({lang}): {field} repeats a sentence of '{first}': \"{s}\"",
+                            c.id
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    probs
 }
 
 /// A crude guard: text that looks like a live credential (a private-key armour, a cloud key id,
@@ -1830,6 +1859,23 @@ mod tests {
             problems: Vec::new(),
             paths: BTreeMap::new(),
         }
+    }
+
+    /// A limit of one connector is written for it; a sentence taken from another is named (I0174).
+    #[test]
+    fn a_limit_shared_by_two_connectors_is_refused() {
+        let mut all = load(&root()).unwrap();
+        assert_eq!(repeated_limits(&all), Vec::<String>::new());
+        let (from, taken) = (all[0].id.clone(), all[0].en.failure.clone());
+        let first = taken.split_inclusive('.').next().unwrap().to_string();
+        all[1].en.not_built = format!("Not built. {first}");
+        let probs = repeated_limits(&all);
+        assert_eq!(probs.len(), 1, "{probs:?}");
+        assert!(probs[0].contains(&all[1].id) && probs[0].contains("(en): not_built"));
+        assert!(probs[0].contains(&format!("'{from}'")) && probs[0].contains(&first));
+        // A connector may say its own sentence twice.
+        all[1].en.not_built = "Not built. Not built.".into();
+        assert_eq!(repeated_limits(&all), Vec::<String>::new());
     }
 
     #[test]
