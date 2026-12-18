@@ -46,7 +46,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
 description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."

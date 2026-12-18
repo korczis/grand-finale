@@ -59,7 +59,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.crumbs]]
 label = "Domů"

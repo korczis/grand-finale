@@ -75,7 +75,7 @@ image = "gen/audience-outage.svg"
 image_alt = "Ilustrace: přeškrtnutý signál, otazník neznámého stavu a symbol pauzy místo eskalace."
 path = "pro-koho/novinari/"
 situation = "Tomáš je na reportáži. Uprostřed týdne přestane fungovat SMS brána a monitor Git kanálu nic nehlásí. Důvěryhodná osoba potřebuje vědět, jestli Tomáš mlčí, nebo jestli se jen nedá ověřit."
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
 description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
