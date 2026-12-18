@@ -60,13 +60,6 @@ image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
-[[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

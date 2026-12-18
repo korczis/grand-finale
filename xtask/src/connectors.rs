@@ -337,7 +337,6 @@ pub fn check(ctx: &mut Ctx) {
     let mut ids = BTreeSet::new();
     let mut paths = BTreeSet::new();
     let use_cases: BTreeSet<&str> = reg.use_cases.iter().map(|u| u.id.as_str()).collect();
-    let audiences: BTreeSet<&str> = reg.audiences.iter().map(|a| a.id.as_str()).collect();
     let all: BTreeSet<&str> = reg.connectors.iter().map(|c| c.id.as_str()).collect();
     for c in &reg.connectors {
         let at = format!("connector {}", c.id);
@@ -419,9 +418,19 @@ pub fn check(ctx: &mut Ctx) {
         if !use_cases.contains(c.demo.as_str()) {
             probs.push(format!("{at}: demo '{}' is not a use case", c.demo));
         }
+        if c.audiences.is_empty() {
+            probs.push(format!("{at}: names no audience"));
+        }
         for a in &c.audiences {
-            if !audiences.contains(a.as_str()) {
-                probs.push(format!("{at}: unknown audience '{a}'"));
+            match reg.audiences.iter().find(|x| &x.id == a) {
+                None => probs.push(format!("{at}: unknown audience '{a}'")),
+                // An audience lists the connector groups its situation uses; a tag outside them
+                // puts an unrelated connector on its page (journalists listed SSH key handover).
+                Some(x) if !x.connector_groups.contains(&c.group) => probs.push(format!(
+                    "{at}: audience '{a}' uses no '{}' connectors (its connector_groups)",
+                    c.group
+                )),
+                Some(_) => {}
             }
         }
         for r in &c.related {

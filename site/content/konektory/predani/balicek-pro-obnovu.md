@@ -60,13 +60,6 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
-[[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""

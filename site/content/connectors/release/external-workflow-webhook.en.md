@@ -35,20 +35,6 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
-id = "self-hosters"
-image = "gen/audience-nodes.svg"
-path = "en/for/self-hosters/"
-title = "For integrators and self-hosters: one plan, one decision"
-
-[[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "en/for/conflict-zones/"
-title = "When infrastructure fails and then comes back"
-
-[[extra.audiences]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 id = "journalists"
 image = "gen/audience-outage.svg"

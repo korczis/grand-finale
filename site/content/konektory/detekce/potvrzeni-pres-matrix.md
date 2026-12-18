@@ -43,13 +43,6 @@ image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář bez signálu: výpadek není mlčení"
 
-[[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
-id = "whistleblowers"
-image = "gen/audience-bundle.svg"
-path = "pro-koho/whistlebloweri/"
-title = "Důvěrný balík s vlastními podmínkami předání"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""

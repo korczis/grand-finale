@@ -54,13 +54,6 @@ image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
-[[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "pro-koho/konfliktni-oblasti/"
-title = "Když vypadne infrastruktura a pak se obnoví"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""

@@ -48,13 +48,6 @@ image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist off the grid: an outage is not silence"
 
-[[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
-id = "self-hosters"
-image = "gen/audience-nodes.svg"
-path = "en/for/self-hosters/"
-title = "For integrators and self-hosters: one plan, one decision"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

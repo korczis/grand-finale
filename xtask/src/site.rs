@@ -124,6 +124,9 @@ struct Audience {
     slug_cs: String,
     slug_en: String,
     use_case: String,
+    /// The connector groups this audience's situation uses; the atlas refuses a connector tagged
+    /// with the audience outside them.
+    connector_groups: Vec<String>,
     also: Vec<String>,
     rules: Vec<String>,
     features: Vec<String>,

@@ -129,22 +129,6 @@ title = "Slack or Discord check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
-description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
-family = "detection"
-group = "crypto"
-group_label = "Cryptographic proof"
-id = "passkey-webauthn"
-path = "en/connectors/detection/passkey-check-in/"
-role = "authenticator"
-role_label = "authentication"
-sensitivity = "medium"
-sensitivity_label = "medium sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Passkey"
-use_cases = ["regular-check-in", "forged-replies", "late-reply"]
-
-[[extra.connectors_detection]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
 family = "detection"
 group = "people"
@@ -207,26 +191,6 @@ status = "proposed"
 status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
-
-[[extra.connectors_release]]
-description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
-family = "release"
-group = "continuity"
-group_label = "Continuity and operations"
-id = "multi-recipient-package"
-path = "en/connectors/release/multi-recipient-package/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "private-delivery"
-role_label = "private delivery"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "Multi-recipient package"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "recipients"
-visibility_label = "recipients only"
 
 [[extra.connectors_release]]
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
@@ -387,46 +351,6 @@ title = "Personal letters"
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 visibility = "recipients"
 visibility_label = "recipients only"
-
-[[extra.connectors_release]]
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "static-website"
-path = "en/connectors/release/static-website-publication/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Static website publication"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "social-post"
-path = "en/connectors/release/social-media-post/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Social media post"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
 
 [[extra.connectors_release]]
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."

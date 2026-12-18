@@ -37,22 +37,6 @@ sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
 [[extra.connectors_detection]]
-description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "matrix-check-in"
-path = "en/connectors/detection/matrix-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Matrix check-in"
-use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
-
-[[extra.connectors_detection]]
 description = "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
 family = "detection"
 group = "crypto"
@@ -99,26 +83,6 @@ status = "simulated"
 status_label = "simulated"
 title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
-
-[[extra.connectors_release]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
-family = "release"
-group = "code"
-group_label = "Code, repositories and infrastructure"
-id = "repository-visibility"
-path = "en/connectors/release/repository-visibility-change/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "state-change"
-role_label = "state change"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Repository visibility change"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
 
 [[extra.connectors_release]]
 description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
@@ -259,26 +223,6 @@ title = "Content-addressed storage"
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "public"
 visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
-family = "release"
-group = "secrets"
-group_label = "Keys and credentials"
-id = "crypto-key-handover"
-path = "en/connectors/release/cryptographic-key-handover/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "private-delivery"
-role_label = "private delivery"
-sensitivity = "critical"
-sensitivity_label = "critical sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Cryptographic key handover"
-use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
-visibility = "recipients"
-visibility_label = "recipients only"
 
 [[extra.consequences]]
 key = "confirm"

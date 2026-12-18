@@ -129,22 +129,6 @@ title = "Potvrzení přes Slack nebo Discord"
 use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
-description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
-family = "detection"
-group = "crypto"
-group_label = "Kryptografické potvrzení"
-id = "passkey-webauthn"
-path = "konektory/detekce/pristupovy-klic/"
-role = "authenticator"
-role_label = "ověření identity"
-sensitivity = "medium"
-sensitivity_label = "střední citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Přístupový klíč (passkey)"
-use_cases = ["regular-check-in", "forged-replies", "late-reply"]
-
-[[extra.connectors_detection]]
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
 family = "detection"
 group = "people"
@@ -207,26 +191,6 @@ status = "proposed"
 status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
-
-[[extra.connectors_release]]
-description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
-family = "release"
-group = "continuity"
-group_label = "Kontinuita a provoz"
-id = "multi-recipient-package"
-path = "konektory/predani/balicek-pro-vice-prijemcu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "private-delivery"
-role_label = "soukromé doručení"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
-title = "Balíček pro více příjemců"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "recipients"
-visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
@@ -387,46 +351,6 @@ title = "Osobní dopisy"
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
-
-[[extra.connectors_release]]
-description = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "static-website"
-path = "konektory/predani/zverejneni-webove-stranky/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Zveřejnění webové stránky"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "social-post"
-path = "konektory/predani/prispevek-na-socialni-siti/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Příspěvek na sociální síti"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
 
 [[extra.connectors_release]]
 description = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."

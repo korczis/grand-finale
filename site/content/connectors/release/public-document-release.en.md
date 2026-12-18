@@ -54,13 +54,6 @@ image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own release conditions"
 
-[[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "en/for/conflict-zones/"
-title = "When infrastructure fails and then comes back"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
