@@ -37,43 +37,55 @@ test('the story comes first: who, what happened, how it ended, and a way straigh
   await expect(page.locator('[data-neighbours] a[rel=next]')).toHaveAttribute('href', /\/simulace\//);
 });
 
-test('every outcome has its own words, a pause says it is a safeguard', async ({ page }) => {
-  test.slow(); // walks a whole section of the site
-  const seen = new Set();
-  for (const url of simulationUrls().filter((u) => !u.includes('/en/'))) {
+// One test per page: a slow page is named, and no test grows with the number of scenarios (I0205).
+const short = (url) => url.slice(BASE.length);
+const html = (url) => siteText(`${short(url)}index.html`);
+const scenarioOf = (url) => html(url).match(/data-scenario>([^<]+)</)[1].trim();
+
+test('the simulations show every outcome a run can have', () => {
+  const seen = new Set(simulationUrls().map((url) => html(url).match(/data-outcome="([^"]+)"/)[1]));
+  expect([...seen].sort()).toEqual(['awaiting', 'effected', 'paused']);
+});
+
+for (const url of simulationUrls().filter((u) => !u.includes('/en/'))) {
+  test(`an outcome has its own words, a pause says it is a safeguard: ${short(url)}`, async ({ page }) => {
     await page.goto(url);
     const sv = await page.locator('[data-outcome]').getAttribute('data-outcome');
-    seen.add(sv);
     await expect(page.locator('[data-paused-note]')).toHaveCount(sv === 'paused' ? 1 : 0);
     const counter = page.locator('[data-counter] a');
     for (const a of await counter.all()) {
       await expect(a.locator('[data-state]')).not.toHaveAttribute('data-state', sv);
     }
-  }
-  expect([...seen].sort()).toEqual(['awaiting', 'effected', 'paused']);
-});
+  });
+}
 
 // A plan that waits for its next cycle has closed one: somebody answered, was reached or stood the
 // plan down. Until 2026-12-18 these pages said "Waiting. Nothing has happened yet."
 for (const lang of ['cs', 'en']) {
-  test(`a run whose cycle closed says how it closed, in the words of the engine (${lang})`, async ({ page }) => {
-    test.slow(); // walks every simulation in one language
-    const ends = new Set();
-    const words = JSON.parse(siteText(`gen/words.${lang}.json`));
-    for (const url of simulationUrls().filter((u) => u.includes('/en/') === (lang === 'en'))) {
+  const mine = simulationUrls().filter((u) => u.includes('/en/') === (lang === 'en'));
+  for (const url of mine) {
+    test(`a run whose cycle closed says how it closed, in the words of the engine: ${short(url)}`, async ({ page }) => {
+      const words = JSON.parse(siteText(`gen/words.${lang}.json`));
       await page.goto(url);
       const scenario = (await page.locator('[data-scenario]').textContent()).trim();
       const { ending, trace } = await page.evaluate(async (src) => {
         const [call, f] = await Promise.all([window.gfEngine(), fetch(src).then((r) => r.json())]);
         return call({ op: 'simulate', plan: f.plan, scenario: f.scenario });
       }, `${BASE}sim/${scenario}.json`);
-      ends.add(ending);
       await expect(page.locator('[data-verdict]'), url).toContainText(words[`story_${ending}_line`]);
       const outcome = page.locator('[data-outcome]');
       for (const part of ['title', 'line', 'who']) await expect(outcome, url).toContainText(words[`story_${ending}_${part}`]);
       if (trace.cycles.at(-1).closed_at) expect(ending, url).not.toBe('awaiting');
+    });
+  }
+
+  test(`the simulations end in every way a cycle can close (${lang})`, () => {
+    const words = JSON.parse(siteText(`gen/words.${lang}.json`));
+    const plain = (t) => t.replace(/<[^>]+>/g, ' ').replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replace(/\s+/g, ' ');
+    const pages = mine.map((url) => plain(html(url)));
+    for (const ending of ['cancelled', 'confirmed', 'effected', 'notified', 'paused']) {
+      expect(pages.some((t) => t.includes(words[`story_${ending}_line`])), ending).toBe(true);
     }
-    expect([...ends].sort()).toEqual(['cancelled', 'confirmed', 'effected', 'notified', 'paused']);
   });
 }
 
@@ -91,21 +103,26 @@ test('no card of a run whose cycle closed says that it waits', async ({ page }) 
 // A plan whose only effects are safety notices (class A) hands nothing over, so no page about its
 // run may say that it did. Which runs these are comes from the plans themselves.
 for (const [list, title] of [['simulace', 'Upozorněno'], ['en/simulate', 'People told']]) {
-  test(`a run that only warns people says who was told, never that something was handed over (${list})`, async ({ page }) => {
-    test.slow(); // walks every simulation in one language
-    let warned = 0;
-    for (const url of simulationUrls().filter((u) => u.startsWith(`${BASE}${list}/`))) {
+  const run = (url) => {
+    const { plan, expect: end } = JSON.parse(siteText(`sim/${scenarioOf(url)}.json`));
+    const effects = plan.nodes.filter((n) => n.spec.type === 'action').map((n) => n.spec.effect);
+    return { effects, only: end.state === 'effected' && effects.every((e) => e.type === 'safety_notice') };
+  };
+  const mine = simulationUrls().filter((u) => u.startsWith(`${BASE}${list}/`));
+
+  test(`a plan that only warns people has a page (${list})`, () => {
+    expect(mine.filter((url) => run(url).only).length).toBeGreaterThanOrEqual(1);
+  });
+
+  for (const url of mine) {
+    test(`a run that only warns people says who was told, never that something was handed over: ${short(url)}`, async ({ page }) => {
+      const { effects, only } = run(url);
       await page.goto(url);
-      const scenario = (await page.locator('[data-scenario]').textContent()).trim();
-      const { plan, expect: end } = JSON.parse(siteText(`sim/${scenario}.json`));
-      const effects = plan.nodes.filter((n) => n.spec.type === 'action').map((n) => n.spec.effect);
-      const only = end.state === 'effected' && effects.every((e) => e.type === 'safety_notice');
       const verdict = page.locator('[data-verdict] [data-state]');
       if (!only) {
         await expect(verdict, url).not.toContainText(title);
-        continue;
+        return;
       }
-      warned += 1;
       await expect(verdict, url).toContainText(title);
       await expect(page.locator('[data-received] li'), url).toHaveCount(1);
       const who = await page.locator('[data-received] li p').last().innerText();
@@ -114,9 +131,8 @@ for (const [list, title] of [['simulace', 'Upozorněno'], ['en/simulate', 'Peopl
       const normal = page.locator('#view-decisions [data-row]').first();
       await expect(normal, url).toContainText(list === 'simulace' ? 'upozornění (simulace)' : 'notice (simulated)');
       await expect(page.locator('[data-legal-shows]'), url).toContainText(who);
-    }
-    expect(warned, 'a class A plan has a page in this language').toBeGreaterThanOrEqual(1);
-  });
+    });
+  }
 }
 
 test('the proof is last: the command line, the digest and the input the browser ran', async ({ page }) => {

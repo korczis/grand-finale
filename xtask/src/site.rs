@@ -4912,6 +4912,25 @@ mod tests {
     }
 
     #[test]
+    fn a_use_case_without_its_story_or_with_two_is_refused() {
+        let mut reg = Registry::load(&crate::root()).expect("the registry parses");
+        let again = Registry::load(&crate::root()).expect("the registry parses");
+        let told = reg.stories.pop().expect("a story");
+        let said = |reg: &Registry| assemble(&crate::root(), reg).err().unwrap_or_default();
+        let gone = format!(
+            "registry/stories.toml: {} has 0 stories, not one",
+            told.use_case
+        );
+        assert!(said(&reg).contains(&gone));
+        let id = told.use_case.clone();
+        reg.stories.push(told);
+        reg.stories
+            .extend(again.stories.into_iter().filter(|s| s.use_case == id));
+        let twice = format!("registry/stories.toml: {id} has 2 stories, not one");
+        assert!(said(&reg).contains(&twice));
+    }
+
+    #[test]
     fn an_audience_starting_with_a_view_no_scenario_has_is_refused() {
         let reg = Registry::load(&crate::root()).expect("the registry parses");
         for mut a in reg.audiences {
