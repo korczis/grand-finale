@@ -153,8 +153,14 @@ id = "INV-011"
 title = "Cancel before the end of the hold wins (inclusive tie)"
 cs.title = "Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
 theorem = "GrandFinale.inv011_cancel_before_hold_end_wins"
-rust_tests = ["cancellation_versus_decision_ordering", "every_fixture_scenario_meets_its_expectation"]
-scenarios = ["cancel-during-hold", "cancel-after-effect", "late-confirmation"]
+rust_tests = [
+  "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release",
+  "cancellation_versus_decision_ordering",
+  "every_fixture_scenario_meets_its_expectation",
+]
+scenarios = ["cancel-during-hold",
+  "cancel-after-effect",
+  "late-confirmation"]
 # simulated: the ordering test and three scenarios exercise find_cancel's inclusive end on a
 # simulated release; the Lean witness checks the tie at exactly the end of the hold.
 status = "simulated"
