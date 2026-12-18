@@ -291,6 +291,12 @@
         this.result = null;
         await this.check();
       },
+      /** The command that replays the same plan and scenario in the CLI: the exported file under
+       * its own name, the scenario as the repository holds it. */
+      cli() {
+        if (!this.plan || !this.scenario) return '';
+        return `grand-finale simulate fixtures/scenarios/${this.scenario}.scenario.json --plan ${this.plan.id}.plan.json --json`;
+      },
       async simulate() {
         this.note = '';
         try {
