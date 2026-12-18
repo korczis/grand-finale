@@ -73,6 +73,12 @@ state = "awaiting"
 state_label = "Čeká"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
+[[extra.counter]]
+path = "simulace/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -155,6 +161,7 @@ state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-partition-recovery.svg"
 trace_digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

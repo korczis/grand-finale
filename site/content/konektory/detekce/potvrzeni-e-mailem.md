@@ -54,6 +54,27 @@ image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
+[[extra.audiences]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.audiences]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -142,7 +163,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -200,7 +221,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.related]]
 description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."

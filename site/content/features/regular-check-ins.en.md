@@ -52,6 +52,34 @@ image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.audiences]]
+description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.audiences]]
+description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -165,5 +193,12 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.use_cases]]
+description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."
+id = "evening-walk"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
 +++
 Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/grand-finale/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/grand-finale/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/grand-finale/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/grand-finale/en/glossary/#inert-adapter).

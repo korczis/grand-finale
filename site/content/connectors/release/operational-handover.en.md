@@ -48,6 +48,13 @@ image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
+[[extra.audiences]]
+description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -118,7 +125,7 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "SMS check-in"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.other_family]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
@@ -262,7 +269,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."

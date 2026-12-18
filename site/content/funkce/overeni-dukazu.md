@@ -75,6 +75,20 @@ image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

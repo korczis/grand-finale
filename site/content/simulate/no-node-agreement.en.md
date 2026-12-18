@@ -55,6 +55,12 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.counter]]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -131,6 +137,7 @@ state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-no-agreement.svg"
 trace_digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

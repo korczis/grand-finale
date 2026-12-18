@@ -323,18 +323,18 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď · Předání důvěrného balíku a odvolání v ochranné lhůtě · Důkaz je vázaný na plán, cyklus, účel a výzvu · Ověření důkazů"
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.related_audiences]]
 description = "Sdílí: Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Předání šifrovaného balíku"
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
-
-[[extra.related_audiences]]
-description = "Sdílí: Podvržená a znovu použitá odpověď"
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "pro-koho/rodina-a-pratele/"
-title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

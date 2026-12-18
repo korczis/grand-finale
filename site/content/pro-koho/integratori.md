@@ -669,11 +669,11 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
-description = "Sdílí: Bezpečná cesta k účinku"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
+description = "Sdílí: Shoda serverů na stejném stavu · Simulátor s virtuálním časem"
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

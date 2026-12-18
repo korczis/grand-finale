@@ -29,10 +29,10 @@ label = "Simulace"
 path = "simulace/"
 
 [extra.next]
-path = "simulace/predani-digitalniho-archivu/"
-state = "effected"
-state_label = "Předáno"
-title = "Předání digitálního archivu určenému příjemci"
+path = "simulace/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
@@ -123,6 +123,7 @@ state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-maintainer-handover.svg"
 trace_digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

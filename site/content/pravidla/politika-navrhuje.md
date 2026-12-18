@@ -245,6 +245,28 @@ label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 offset = "+10d"
 
+[[extra.applied]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.applied.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 9
+offset = "+21d"
+
+[[extra.applied.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 10
+offset = "+21d"
+
+[[extra.applied.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 15
+offset = "+24d"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"

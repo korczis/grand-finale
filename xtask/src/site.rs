@@ -32,8 +32,9 @@ use crate::svg;
 use crate::util::{json_pretty, Out};
 use gf_engine::eval::{Event, Trace};
 use gf_engine::sim::{parse_scenario, run as run_scenario};
+use gf_model::plan::EffectClass;
 use gf_model::time::{format_span, parse_instant};
-use gf_model::{Plan, NODE_KINDS};
+use gf_model::{NodeSpec, Plan, NODE_KINDS};
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -906,6 +907,26 @@ pub struct Sim {
     pub opened: i64,
 }
 
+/// The word key for how a run ended: an effect that only told people something (a safety notice)
+/// is `notified`, because nothing was handed over; every other state keeps its name.
+fn worded<'a>(sim: &Sim, state: &'a str) -> &'a str {
+    let told = sim.plan.nodes.iter().all(|n| match &n.spec {
+        NodeSpec::Action { effect, .. } => effect.class() == EffectClass::SafetyNotice,
+        _ => true,
+    });
+    if state == "effected" && told {
+        "notified"
+    } else {
+        state
+    }
+}
+
+/// The intents that leave the plan for a person: everything but a challenge to the principal and
+/// the question to the friends.
+fn leaves(kind: &str) -> bool {
+    !["simulated_challenge", "simulated_escalation_notice"].contains(&kind)
+}
+
 /// The graph projection (grand-finale.graph/v1) of a simulation's plan in one language.
 fn graph_src(sim: &Sim, lang: &str) -> String {
     format!("gen/graph/{}.{lang}.json", graph_stem(sim))
@@ -1040,9 +1061,10 @@ impl Ctx<'_> {
     }
     /// A use case's simulation page: its title, how the run ended and where it is.
     fn link_simulation(&self, u: &UseCase, lang: &str) -> Value {
-        let state = &self.sims[&u.scenario].trace.status.state;
+        let sim = &self.sims[&u.scenario];
+        let state = &sim.trace.status.state;
         json!({"title": u.get(lang).title, "state": state,
-               "state_label": self.reg.ui(lang, &format!("story_{state}_title")),
+               "state_label": self.reg.ui(lang, &format!("story_{}_title", worded(sim, state))),
                "path": route(Kind::Simulation, lang, Some(slug(lang, &u.slug_cs, &u.slug_en)))})
     }
     fn link_rule(&self, id: &str, lang: &str) -> Value {
@@ -1416,6 +1438,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
         "scenario": sim.scenario,
         "state": st.state,
         "state_label": reg.ui(lang, &format!("state_{}", st.state)),
+        "worded": worded(sim, &st.state),
         "reason": st.reason,
         "now": sim.trace.now,
         "trace_digest": sim.trace.trace_digest,
@@ -1424,7 +1447,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
         "data": format!("sim/{}.json", sim.scenario),
         "graph": graph_src(sim, lang),
         "timeline": format!("gen/timeline-{}.svg", sim.scenario),
-        "released": intents.iter().filter(|i| i["kind"] == "simulated_release").cloned().collect::<Vec<_>>(),
+        "released": intents.iter().filter(|i| i["kind"].as_str().is_some_and(leaves)).cloned().collect::<Vec<_>>(),
         "intents": intents,
         "cycles": sim.trace.cycles.len(),
     })
@@ -1971,7 +1994,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             // A story is about someone else, so a stopped cycle is not "stopped by you" here.
             let end = |e: &str| match e {
                 "cancelled" => ui("view_end_cancelled"),
-                _ => ui(&format!("case_end_{e}")),
+                _ => ui(&format!("case_end_{}", worded(&ctx.sims[&u.scenario], e))),
             };
             let normal = cases::ending(&ctx.sims[&u.scenario].trace);
             let mut table = vec![json!([
@@ -3285,6 +3308,14 @@ fn check_pages(ctx: &mut Ctx, pages: &[Page], rendered: &BTreeMap<String, String
     }
 }
 
+/// Every audience motif of the registry, for the tests of the drawings.
+#[cfg(test)]
+pub fn motifs() -> Vec<String> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let file = load::<AudienceFile>(&root, "registry/audiences.toml").unwrap();
+    file.audience.into_iter().map(|a| a.motif).collect()
+}
+
 // ---------------------------------------------------------------------------------------------
 // Config: the Zola configuration with the translation strings, derived.
 
@@ -4052,6 +4083,24 @@ mod tests {
                 .collect();
             assert!(missing.is_empty(), "{lang}: {missing:?}");
         }
+    }
+
+    #[test]
+    fn a_run_that_only_warns_people_is_not_called_a_handover() {
+        let sim = |id: &str| simulate(&root(), id).unwrap();
+        let walk = sim("evening-walk-missed");
+        assert_eq!(walk.trace.status.state, "effected");
+        assert_eq!(worded(&walk, "effected"), "notified");
+        assert_eq!(worded(&walk, "paused"), "paused");
+        assert_eq!(worded(&sim("silent-release"), "effected"), "effected");
+        let left: Vec<&str> = walk
+            .trace
+            .intents
+            .iter()
+            .map(|i| i.kind.as_str())
+            .filter(|k| leaves(k))
+            .collect();
+        assert_eq!(left, ["simulated_safety_notice"]);
     }
 
     fn audiences_toml() -> String {

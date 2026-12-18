@@ -82,4 +82,58 @@ path = "pro-koho/spravci-a-zakladatele/"
 persona = "Správce projektu · Marek"
 title = "Projekt, který nezůstane bez správce"
 you_if = "Tohle jsi ty, pokud na tobě stojí projekt, vydání nebo firma a práva k nim má jen jeden člověk."
+
+[[extra.items]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+fiction = "vymyšlená postava"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+persona = "Senior, který žije sám · Karel"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+you_if = "Tohle jsi ty, pokud žiješ bez spolubydlících a chceš, aby si někdo všiml delšího ticha, ale nechceš se nikomu denně hlásit."
+
+[[extra.items]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+fiction = "vymyšlená postava"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+persona = "Majitelka malé dílny · Ester"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+you_if = "Tohle jsi ty, pokud firma stojí na tobě, občas nestíháš odpovídat a nechceš, aby jeden zmeškaný termín něco spustil."
+
+[[extra.items]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+fiction = "vymyšlená postava"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+persona = "Vědec v terénu · Arjun"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+you_if = "Tohle jsi ty, pokud za tebe data posílají přístroje a nechceš, aby jejich provoz někdo vyložil jako tvou odpověď."
+
+[[extra.items]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+fiction = "vymyšlená postava"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+persona = "Právnička a obhájkyně lidských práv · Lucía"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+you_if = "Tohle jsi ty, pokud by se za tebe mohl někdo vydávat a chceš, aby plán poznal tvou odpověď od cizí."
+
+[[extra.items]]
+description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
+fiction = "vymyšlená postava"
+image = "gen/audience-ridge.svg"
+path = "pro-koho/na-cestach-bez-doprovodu/"
+persona = "Turistka, která chodí sama · Klára"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+you_if = "Tohle jsi ty, pokud jezdíš pryč bez doprovodu a chceš vědět, co plán dělá, když jsi mimo signál."
+
+[[extra.items]]
+description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
+fiction = "vymyšlená postava"
+image = "gen/audience-lamplight.svg"
+path = "pro-koho/cesta-domu-v-noci/"
+persona = "Žena na cestě domů · Mai"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+you_if = "Tohle jsi ty, pokud se večer vracíš bez doprovodu a chceš, aby dva blízcí věděli, že se neozýváš, a nic víc."
 +++

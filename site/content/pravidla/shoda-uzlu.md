@@ -116,6 +116,30 @@ label = "Servery plánu se shodly, běží ochranná lhůta"
 n = 15
 offset = "+10d1h"
 
+[[extra.applied]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 20
+offset = "+24d1h"
+
+[[extra.applied]]
+description = "Mai se po cestě domů neozve a její sestra a spolubydlící dostanou jedno upozornění, nic víc."
+id = "evening-walk"
+path = "scenare/vecerni-cesta-domu/"
+sim = "simulace/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.applied.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+1h32m"
+
 [[extra.audiences]]
 description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
@@ -129,6 +153,13 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.audiences]]
+description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -286,4 +317,11 @@ id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.use_cases]]
+description = "Mai se po cestě domů neozve a její sestra a spolubydlící dostanou jedno upozornění, nic víc."
+id = "evening-walk"
+path = "scenare/vecerni-cesta-domu/"
+sim = "simulace/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
 +++

@@ -245,6 +245,28 @@ label = "The policy proposes, the host checked bounds"
 n = 10
 offset = "+10d"
 
+[[extra.applied]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.applied.steps]]
+label = "The policy proposes, the host checked bounds"
+n = 9
+offset = "+21d"
+
+[[extra.applied.steps]]
+label = "The policy proposes, the host checked bounds"
+n = 10
+offset = "+21d"
+
+[[extra.applied.steps]]
+label = "The policy proposes, the host checked bounds"
+n = 15
+offset = "+24d"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"

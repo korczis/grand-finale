@@ -8,7 +8,6 @@ weight = 1
 [extra]
 alt = "pravidla/vedome-potvrzeni/"
 alt_lang = "cs"
-audiences = []
 engine_rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"]
 id = "deliberate-confirmation"
 kind = "rule"
@@ -74,6 +73,51 @@ offset = "+15d"
 label = "The window ends confirmed"
 n = 9
 offset = "+15d"
+
+[[extra.applied]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 4
+offset = "+1d"
+
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.audiences]]
+description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.crumbs]]
 label = "Home"

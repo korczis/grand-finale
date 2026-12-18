@@ -156,6 +156,23 @@ label = "Přítel potvrzuje: nezastihl/a"
 n = 8
 offset = "+8d6h"
 
+[[extra.applied]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 12
+offset = "+22d"
+
+[[extra.applied.steps]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 13
+offset = "+22d6h"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"

@@ -76,10 +76,10 @@ node = "release"
 outcome = "effected"
 
 [extra.prev]
-path = "simulace/predani-projektu-nastupci/"
+path = "simulace/vecerni-cesta-domu/"
 state = "effected"
-state_label = "Předáno"
-title = "Předání projektu jmenovanému nástupci"
+state_label = "Upozorněno"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
@@ -129,6 +129,7 @@ state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-family-archive-handover.svg"
 trace_digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

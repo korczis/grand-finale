@@ -20,7 +20,7 @@ limit = "Grand Finale dnes předání jen simuluje. Repozitář, práva v regist
 og_alt = "Projekt, který nezůstane bez správce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo…"
 og_image = "social/cs/audience-maintainers-founders.png"
 path = "pro-koho/spravci-a-zakladatele/"
-portrait = "gen/persona-successor.svg"
+portrait = "img/persona-maintainers-founders.webp"
 steps = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když do 7 dnů neodpoví a aspoň dvě ze tří cest k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity. Na odpověď mají 3 dny.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
 title_tag = "Projekt, který nezůstane bez správce · Grand Finale"
 views = ["story", "a4"]
@@ -69,7 +69,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_release]]
 description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
@@ -249,11 +249,11 @@ path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.related_audiences]]
-description = "Sdílí: Ochranná lhůta a odvolání · Samostatné podmínky každého účinku"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
+description = "Sdílí: Předání projektu jmenovanému nástupci · Ochranná lhůta a odvolání · Důvěryhodné kontakty"
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
 
 [[extra.rules]]
 description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."

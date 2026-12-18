@@ -76,6 +76,14 @@ path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.groups.terms.uses]]
 path = "en/features/trusted-contacts/"
 title = "Trusted contacts"
 
@@ -168,6 +176,14 @@ title = "A regular check-in: you answer and nothing happens"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
 
 [[extra.groups.terms.uses]]
 path = "en/features/escalation-and-grace/"
@@ -370,6 +386,10 @@ path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.terms.uses]]
 path = "en/features/regular-check-ins/"
 title = "Regular check-ins"
 
@@ -454,6 +474,10 @@ path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.groups.terms.uses]]
 path = "en/features/regular-check-ins/"
 title = "Regular check-ins"
 
@@ -502,6 +526,10 @@ title = "A late reply stops the cycle"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/deliberate-confirmation/"
@@ -756,6 +784,10 @@ path = "en/use-cases/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.terms.uses]]
 path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
@@ -884,6 +916,10 @@ path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.terms.uses]]
 path = "en/features/escalation-and-grace/"
 title = "Escalation and grace periods"
 
@@ -916,6 +952,10 @@ other = "odvolání"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/deliberate-confirmation/"

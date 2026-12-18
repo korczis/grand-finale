@@ -156,6 +156,23 @@ label = "A friend attests: no contact"
 n = 8
 offset = "+8d6h"
 
+[[extra.applied]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact"
+n = 12
+offset = "+22d"
+
+[[extra.applied.steps]]
+label = "A friend attests: no contact"
+n = 13
+offset = "+22d6h"
+
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
