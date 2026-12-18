@@ -65,12 +65,15 @@ for (const c of contract.pages) {
   });
 }
 
-test('every page an article cites leads back to it', async ({ page }) => {
-  test.slow(); // walks every cited page
-  expect(contract.backlinks.length).toBeGreaterThan(20);
-  for (const b of contract.backlinks) {
-    await page.goto(BASE + b.path);
-    const back = new Set(await page.locator('#read-in + ul a').evaluateAll((as) => as.map((a) => a.href)));
-    for (const by of b.by) expect(back.has(BASE + by), `${b.path} -> ${by}`).toBe(true);
-  }
-});
+// Eight cited pages a test, so one more page adds work to the workers, not to one test's time.
+test('the articles cite pages of this site', () => expect(contract.backlinks.length).toBeGreaterThan(20));
+for (let i = 0; i < contract.backlinks.length; i += 8) {
+  const some = contract.backlinks.slice(i, i + 8);
+  test(`a cited page leads back to its articles: ${some[0].path} and ${some.length - 1} more`, async ({ page }) => {
+    for (const b of some) {
+      await page.goto(BASE + b.path);
+      const back = new Set(await page.locator('#read-in + ul a').evaluateAll((as) => as.map((a) => a.href)));
+      for (const by of b.by) expect(back.has(BASE + by), `${b.path} -> ${by}`).toBe(true);
+    }
+  });
+}
