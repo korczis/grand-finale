@@ -8,9 +8,10 @@ title = "Releasing a prepared statement or document to the public"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/zverejneni-dokumentu/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=public-document,public-evidence-archive,blog-post,static-website"
 family = "release"
-graph = "gen/connector-public-document-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Independent authorization → Document publication → Outcome record"
+graph_src = "gen/graph/connector-public-document.en.json"
 group = "publication"
 group_label = "Publication"
 id = "public-document"
@@ -321,14 +322,18 @@ path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
 
 [[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
 id = "handover"
 path = "en/topics/safe-handover/"
 title = "Safe handover"
 
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+[extra.task]
+path = "en/connectors/release/#publish-prepared-content"
+title = "Publish prepared content"
 
 [extra.text]
 configure = ["Write the document and have an editor or a lawyer read it.", "Strip file metadata and details that would identify sources or other people.", "Set up the private handover first and the publication after it.", "Give the publication stricter, independent conditions, such as an editor's confirmation.", "Try the cautious policy in the simulation, which picks the safer route when things are unclear."]
@@ -382,4 +387,46 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "confidential-bundle"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
 +++

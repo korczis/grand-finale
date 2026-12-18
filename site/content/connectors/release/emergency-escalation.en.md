@@ -8,9 +8,10 @@ title = "Alerting your emergency contact when you stop answering"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/nouzova-eskalace/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=emergency-escalation,sms-retrieval-notice,email-message,personal-letters"
 family = "release"
-graph = "gen/connector-emergency-escalation-en.svg"
 graph_alt = "Signal path: Authorized plan → Verified silence → Escalation authorization → Message to the contact → Outcome record"
+graph_src = "gen/graph/connector-emergency-escalation.en.json"
 group = "messages"
 group_label = "Messages and notices"
 id = "emergency-escalation"
@@ -449,6 +450,15 @@ id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[extra.task]
+path = "en/connectors/release/#alert-a-person-or-a-team"
+title = "Alert a person or a team"
+
 [extra.text]
 configure = ["Ask the contact whether they accept the role, and explain what the message means and what it does not.", "Write a calm message: that you are not answering, how to try to reach you, and how to tell the plan the outcome.", "Choose after how many missed cycles to escalate and how long the contact has.", "Try in the simulation how a friend's confirmation closes the cycle."]
 demo = "The friend confirmation simulation shows the escalation: the window expires on healthy channels, a friend, Ana, signs that she reached you, and the cycle closes with nothing handed over. The contact outage simulation shows that without verified silence nobody is alarmed."
@@ -508,4 +518,60 @@ id = "evening-walk"
 path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "friend-confirmation"
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+step = "en/simulate/friend-confirmation/?step=8#s8"
+title = "A friend's confirmation closes the cycle"
+watch = "A friend confirms, under their own identity, that they reached you, and the cycle ends."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "evening-walk"
+label = "Simulated effect (nothing is sent)"
+n = 8
+offset = "+1h32m"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+step = "en/simulate/evening-walk-home/?step=8#s8"
+title = "An evening walk home: one notice and nothing more"
+watch = "The simulated notice to two people chosen in advance that contact is lost; no document moves."
 +++

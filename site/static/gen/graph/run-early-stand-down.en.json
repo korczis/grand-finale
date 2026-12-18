@@ -1,0 +1,455 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "Git: Deliberate confirmation accepted",
+      "id": "step-3:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "The window ends confirmed"
+    },
+    {
+      "from": "challenge",
+      "from_label": "A journalist on assignment: Challenge issued (simulated)",
+      "id": "challenge:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "The window ends confirmed"
+    },
+    {
+      "from": "window",
+      "from_label": "The window ends confirmed",
+      "id": "window:confirmed",
+      "outcome": "+1d",
+      "to": "confirmed",
+      "to_label": "The cycle closed in peace"
+    },
+    {
+      "from": "confirmed",
+      "from_label": "The cycle closed in peace",
+      "id": "confirmed:challenge.2",
+      "outcome": "+14d",
+      "to": "challenge.2",
+      "to_label": "Challenge issued (simulated)"
+    },
+    {
+      "from": "challenge.2",
+      "from_label": "Challenge issued (simulated)",
+      "id": "challenge.2:window.2",
+      "outcome": "+21d",
+      "to": "window.2",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "window.2",
+      "from_label": "Verified silence: channels healthy all window",
+      "id": "window.2:policy",
+      "outcome": "+21d",
+      "to": "policy",
+      "to_label": "The rule: ask the friends"
+    },
+    {
+      "from": "policy",
+      "from_label": "The rule: ask the friends",
+      "id": "policy:friends",
+      "outcome": "+21d",
+      "to": "friends",
+      "to_label": "Registered friends asked"
+    },
+    {
+      "from": "step-12",
+      "from_label": "Ana: A friend attests: no contact",
+      "id": "step-12:friends.2",
+      "outcome": "+22d",
+      "to": "friends.2",
+      "to_label": "The friends' window ends"
+    },
+    {
+      "from": "step-13",
+      "from_label": "Ben: A friend attests: no contact",
+      "id": "step-13:friends.2",
+      "outcome": "+22d6h",
+      "to": "friends.2",
+      "to_label": "The friends' window ends"
+    },
+    {
+      "from": "friends",
+      "from_label": "Registered friends asked",
+      "id": "friends:friends.2",
+      "outcome": "+24d",
+      "to": "friends.2",
+      "to_label": "The friends' window ends"
+    },
+    {
+      "from": "friends.2",
+      "from_label": "The friends' window ends",
+      "id": "friends.2:quorum",
+      "outcome": "+24d",
+      "to": "quorum",
+      "to_label": "The friends' quorum is met (confirmed: 2, needed: 2)"
+    },
+    {
+      "from": "quorum",
+      "from_label": "The friends' quorum is met (confirmed: 2, needed: 2)",
+      "id": "quorum:release",
+      "outcome": "+24d",
+      "to": "release",
+      "to_label": "A node-agreement round opens"
+    },
+    {
+      "from": "step-18",
+      "from_label": "Server A: A node acknowledges the same state",
+      "id": "step-18:release.2",
+      "outcome": "+24d1h",
+      "to": "release.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "step-19",
+      "from_label": "Server B: A node acknowledges the same state",
+      "id": "step-19:release.2",
+      "outcome": "+24d1h",
+      "to": "release.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "release",
+      "from_label": "A node-agreement round opens",
+      "id": "release:release.2",
+      "outcome": "+24d1h",
+      "to": "release.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "step-21",
+      "from_label": "You stand down: nothing happens",
+      "id": "step-21:release.3",
+      "outcome": "+24d12h",
+      "to": "release.3",
+      "to_label": "Stopped by you, nothing happens"
+    },
+    {
+      "from": "release.2",
+      "from_label": "The plan's nodes agree; the hold runs",
+      "id": "release.2:release.3",
+      "outcome": "+24d12h",
+      "to": "release.3",
+      "to_label": "Stopped by you, nothing happens"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A journalist on assignment: Challenge issued (simulated)",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A journalist on assignment: Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Git: Deliberate confirmation accepted",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Git: Deliberate confirmation accepted",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "The window ends confirmed",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The window ends confirmed",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "The cycle closed in peace",
+      "outcomes": [
+        "+14d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The cycle closed in peace",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge.2",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "Challenge issued (simulated)",
+      "outcomes": [
+        "+21d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window.2",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Verified silence: channels healthy all window",
+      "outcomes": [
+        "+21d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Verified silence: channels healthy all window",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "policy",
+      "kind": "branch",
+      "kind_name": "A rule decides",
+      "kind_text": "Your rule picks one of the routes set in advance; any failure means unknown.",
+      "label": "The rule: ask the friends",
+      "outcomes": [
+        "+21d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The rule: ask the friends",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "Registered friends asked",
+      "outcomes": [
+        "+24d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Registered friends asked",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "friends",
+      "id": "step-12",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Ana: A friend attests: no contact",
+      "outcomes": [
+        "+22d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Ana: A friend attests: no contact",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "friends",
+      "id": "step-13",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Ben: A friend attests: no contact",
+      "outcomes": [
+        "+22d6h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Ben: A friend attests: no contact",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends.2",
+      "kind": "attestation",
+      "kind_name": "The friends' replies",
+      "kind_text": "What came of the friends' answers that arrived in time.",
+      "label": "The friends' window ends",
+      "outcomes": [
+        "+24d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The friends' window ends",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "quorum",
+      "kind": "quorum",
+      "kind_name": "Did enough friends confirm?",
+      "kind_text": "The plan counts the friends who signed that they could not reach you. The plan and its rule say how many are enough.",
+      "label": "The friends' quorum is met (confirmed: 2, needed: 2)",
+      "outcomes": [
+        "+24d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The friends' quorum is met (confirmed: 2, needed: 2)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "release",
+      "kind": "component",
+      "kind_name": "Servers are asked",
+      "kind_text": "The plan's servers confirm whether they see the same state. Without their agreement nothing happens.",
+      "label": "A node-agreement round opens",
+      "outcomes": [
+        "+24d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A node-agreement round opens",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "release",
+      "id": "step-18",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server A: A node acknowledges the same state",
+      "outcomes": [
+        "+24d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server A: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "release",
+      "id": "step-19",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server B: A node acknowledges the same state",
+      "outcomes": [
+        "+24d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server B: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "release.2",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "The plan's nodes agree; the hold runs",
+      "outcomes": [
+        "+24d12h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan's nodes agree; the hold runs",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "release.2",
+      "id": "step-21",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "You stand down: nothing happens",
+      "outcomes": [
+        "+24d12h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "You stand down: nothing happens",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "release.3",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "Stopped by you, nothing happens",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Stopped by you, nothing happens",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-early-stand-down",
+  "schema": "grand-finale.graph/v1"
+}

@@ -8,9 +8,10 @@ title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/collaborator-access-grant/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=collaborator-access,repository-succession,infrastructure-runbook,source-archive"
 family = "release"
-graph = "gen/connector-collaborator-access-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Autorizace přístupu → Pozvánka a přijetí → Záznam výsledku"
+graph_src = "gen/graph/connector-collaborator-access.cs.json"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"
 id = "collaborator-access"
@@ -200,7 +201,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Předání repozitáře nástupci"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -220,7 +221,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -240,7 +241,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Archiv zdrojového kódu"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -283,6 +284,10 @@ title = "Kdy jde vše zastavit"
 id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
+
+[extra.task]
+path = "konektory/predani/#predat-pristup-nebo-obnovu"
+title = "Předat přístup nebo obnovu"
 
 [extra.text]
 configure = ["Vyber repozitáře nebo tým a pro každého člověka nejmenší roli, která stačí.", "Ověř účet spolupracovníka přímo s ním.", "Řekni mu předem, že pozvánka může přijít, a jak dlouho podle forge platí.", "Zvaž, jestli přístup nemá v plánu sám vypršet, když se znovu ozveš.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]
@@ -336,4 +341,46 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
 +++

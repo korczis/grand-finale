@@ -8,9 +8,10 @@ title = "Check in over Matrix in an encrypted room"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/potvrzeni-pres-matrix/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=matrix-check-in,telegram-bot,team-chat-check-in,distributed-node-observation"
 family = "detection"
-graph = "gen/connector-matrix-check-in-en.svg"
 graph_alt = "Signal path: You and a verified device → Matrix servers → Device and code check → Challenge and window check → The plan's rule"
+graph_src = "gen/graph/connector-matrix-check-in.en.json"
 group = "channels"
 group_label = "Communication channels"
 id = "matrix-check-in"
@@ -91,7 +92,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -111,7 +112,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -383,6 +384,10 @@ id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
 
+[extra.task]
+path = "en/connectors/detection/#answer-the-challenge"
+title = "Answer the challenge"
+
 [extra.text]
 configure = ["Create a private encrypted room with the plan's bot.", "Verify your devices and the bot with each other.", "Choose how often a challenge comes and how long you have to answer.", "If you run your own server, add a second channel in case it goes down."]
 demo = "No simulation covers this channel yet. How delayed events are processed in the right order once a connection heals is shown by the recovery after outage simulation on simulated email, SMS and Git."
@@ -441,4 +446,60 @@ id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "recovery-after-outage"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+11d1h"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+step = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+title = "Recovery after a lost connection"
+watch = "After a disagreement a new round runs and the servers agree."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "forged-replies"
+label = "Evidence rejected"
+n = 11
+offset = "+17d"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+step = "en/simulate/forged-replies/?step=11#s11"
+title = "Forged and replayed replies"
+watch = "A reply carrying another challenge's code is rejected and closes nothing."
 +++

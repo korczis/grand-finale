@@ -8,9 +8,10 @@ title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/public-evidence-archive/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=public-evidence-archive,public-document,content-addressed-storage,blog-post"
 family = "release"
-graph = "gen/connector-public-evidence-archive-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Nezávislé potvrzení → Zveřejnění archivu → Záznam výsledku"
+graph_src = "gen/graph/connector-public-evidence-archive.cs.json"
 group = "publication"
 group_label = "Zveřejnění"
 id = "public-evidence-archive"
@@ -248,6 +249,10 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
+[extra.task]
+path = "konektory/predani/#zverejnit-pripraveny-obsah"
+title = "Zveřejnit připravený obsah"
+
 [extra.text]
 configure = ["Vyber jen to, co je pro věc nutné, a ke každému souboru spočítej otisk.", "Odstraň metadata, začerni tváře, jména a podrobnosti, podle kterých by šlo poznat zdroje.", "Nastav nejdřív soukromé předání právníkovi nebo redakci.", "Vyžaduj pro zveřejnění nezávislé potvrzení od příjemce soukromé kopie.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tady záleží nejvíc: bez shody se nic nezveřejní. Samotné zveřejnění archivu simulace zatím nemodeluje."
@@ -300,4 +305,46 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "no-node-agreement"
+label = "Kolo bez shody"
+n = 17
+offset = "+12d"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+step = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
+title = "Nedosažená shoda serverů vede na pauzu"
+watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
 +++

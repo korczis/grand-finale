@@ -1,0 +1,466 @@
+# How a visitor finds things: the sidebar's areas, the task groups of the features and of both
+# connector families, the catalogue tree, and the words the search understands. Presentation only,
+# attached by stable id: titles, routes, statuses and descriptions come from the entities' own
+# registries. The generator refuses an unknown id, an id in two groups and an entity in none, so
+# a new connector is one line here and no template changes.
+
+# The sidebar, top to bottom. An item is a section key (its route and title come from the site).
+[[area]]
+id = "start"
+cs = "Začít"
+en = "Get started"
+items = ["how", "audiences"]
+
+[[area]]
+id = "plan"
+cs = "Plán a konektory"
+en = "Plan and connectors"
+items = ["features", "connectors_detection", "connectors_release", "rules"]
+
+[[area]]
+id = "explore"
+cs = "Vyzkoušet"
+en = "Explore"
+items = ["use_cases", "simulate", "editor"]
+
+[[area]]
+id = "learn"
+cs = "Nápověda a technické detaily"
+en = "Learn and reference"
+items = ["academy", "faq", "topics", "guide", "architecture", "api", "about"]
+
+# Names the navigation uses where the visitor's word differs from the page's own title. The page
+# title stays searchable.
+[[name]]
+item = "connectors_detection"
+cs = "Vstupní konektory"
+en = "Input connectors"
+all_cs = "Všechny vstupní konektory"
+all_en = "All input connectors"
+
+[[name]]
+item = "connectors_release"
+cs = "Výstupní konektory"
+en = "Output connectors"
+all_cs = "Všechny výstupní konektory"
+all_en = "All output connectors"
+
+[[name]]
+item = "features"
+cs = "Funkce"
+en = "Features"
+all_cs = "Všechny funkce"
+all_en = "All features"
+
+[[name]]
+item = "editor"
+cs = "Editor plánu"
+en = "Plan editor"
+
+[[name]]
+item = "guide"
+cs = "Průvodce"
+en = "Guide"
+
+# Features by what you want to do.
+[[task]]
+section = "features"
+id = "set-up"
+slug_cs = "nastavit-plan"
+slug_en = "set-up-the-plan"
+cs = "Nastavit plán"
+en = "Set up the plan"
+items = ["visual-editor", "regular-challenges", "trusted-contacts"]
+
+[[task]]
+section = "features"
+id = "decide"
+slug_cs = "rozhodnout-kdy-zasahnout"
+slug_en = "decide-when-to-act"
+cs = "Rozhodnout, kdy zasáhnout"
+en = "Decide when to act"
+items = ["evidence-verification", "escalation-grace", "rhai-policies"]
+
+[[task]]
+section = "features"
+id = "effects"
+slug_cs = "urcit-co-se-stane"
+slug_en = "choose-what-happens"
+cs = "Určit, co se stane"
+en = "Choose what happens"
+items = ["separate-effect-conditions", "encrypted-bundle"]
+
+[[task]]
+section = "features"
+id = "try-and-run"
+slug_cs = "vyzkouset-a-provozovat"
+slug_en = "try-it-and-run-it"
+cs = "Vyzkoušet a provozovat"
+en = "Try it and run it"
+items = ["simulator", "self-hosting"]
+
+# Input connectors by the question they answer.
+[[task]]
+section = "detection"
+id = "answer"
+slug_cs = "odpovedet-na-vyzvu"
+slug_en = "answer-the-challenge"
+cs = "Odpovědět na výzvu"
+en = "Answer the challenge"
+items = ["email-check-in", "sms-check-in", "mobile-push", "telegram-bot", "matrix-check-in", "team-chat-check-in"]
+
+[[task]]
+section = "detection"
+id = "sign"
+slug_cs = "potvrdit-podepsanou-odpovedi"
+slug_en = "confirm-with-a-signature"
+cs = "Potvrdit podepsanou odpovědí"
+en = "Confirm with a signature"
+items = ["git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "blockchain-signed-message", "signed-webhook"]
+
+[[task]]
+section = "detection"
+id = "vouch"
+slug_cs = "dolozit-stav-clovekem-nebo-dokumentem"
+slug_en = "a-person-or-a-document"
+cs = "Doložit stav člověkem nebo dokumentem"
+en = "A person or a document vouches"
+items = ["trusted-friend-attestation", "emergency-contact", "independent-witness", "legal-document-verification", "death-record-evidence"]
+
+[[task]]
+section = "detection"
+id = "watch"
+slug_cs = "sledovat-systemy-a-dostupnost"
+slug_en = "watch-systems-and-availability"
+cs = "Sledovat systémy a dostupnost"
+en = "Watch systems and availability"
+items = ["event-webhook", "scheduled-heartbeat", "monitoring-window-observer", "provider-health-observer"]
+
+[[task]]
+section = "detection"
+id = "agree"
+slug_cs = "overit-shodu-serveru"
+slug_en = "check-that-servers-agree"
+cs = "Ověřit shodu serverů"
+en = "Check that servers agree"
+items = ["distributed-node-observation"]
+
+# Output connectors by what should happen to whom.
+[[task]]
+section = "release"
+id = "alert"
+slug_cs = "upozornit-cloveka-nebo-tym"
+slug_en = "alert-a-person-or-a-team"
+cs = "Upozornit člověka nebo tým"
+en = "Alert a person or a team"
+items = ["email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "emergency-escalation", "team-escalation"]
+
+[[task]]
+section = "release"
+id = "deliver"
+slug_cs = "soukrome-dorucit-obsah"
+slug_en = "deliver-content-privately"
+cs = "Soukromě doručit obsah"
+en = "Deliver content privately"
+items = ["personal-letters", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "source-archive", "infrastructure-runbook", "multi-recipient-package"]
+
+[[task]]
+section = "release"
+id = "access"
+slug_cs = "predat-pristup-nebo-obnovu"
+slug_en = "hand-over-access-or-recovery"
+cs = "Předat přístup nebo obnovu"
+en = "Hand over access or recovery"
+items = ["cloud-drive-delegation", "object-storage-delivery", "collaborator-access", "credential-handover", "api-token-handover", "ssh-key-handover", "crypto-key-handover", "recovery-codes", "password-manager-emergency-access", "recovery-package"]
+
+[[task]]
+section = "release"
+id = "operate"
+slug_cs = "predat-spravu-nebo-spustit-postup"
+slug_en = "hand-over-control-or-run-a-procedure"
+cs = "Předat správu nebo spustit postup"
+en = "Hand over control or run a procedure"
+items = ["repository-succession", "domain-dns-handover", "operational-handover", "authorized-workflow", "recovery-procedure", "external-workflow-webhook"]
+
+[[task]]
+section = "release"
+id = "publish"
+slug_cs = "zverejnit-pripraveny-obsah"
+slug_en = "publish-prepared-content"
+cs = "Zveřejnit připravený obsah"
+en = "Publish prepared content"
+items = ["static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "content-addressed-storage", "repository-visibility", "github-release", "pages-publication"]
+
+# A leaf's own name in the navigation, where two names say the same and the contracts differ.
+# team-notification writes to a whole channel (whoever is in it, now or later) and may repeat;
+# team-escalation alerts named people and must not repeat.
+[[label]]
+id = "team-notification"
+cs = "Zpráva do týmového kanálu"
+en = "Message to a team channel"
+
+[[label]]
+id = "team-escalation"
+cs = "Upozornění vybraných lidí v týmu"
+en = "Alert to named teammates"
+
+# Words that mean the same to a reader, in both languages. An entity whose name, title or words
+# contain one of a set answers to all of them.
+[[synonym]]
+words = ["e-mail", "email", "mail", "pošta"]
+
+[[synonym]]
+words = ["podpis", "podepsaný", "podepsaná", "podepsanou", "signature", "signed", "podpisem"]
+
+[[synonym]]
+words = ["výpadek", "outage", "spadne", "nedostupnost", "downtime"]
+
+[[synonym]]
+words = ["ochranná lhůta", "grace period", "hold", "ochranné lhůtě"]
+
+[[synonym]]
+words = ["webhook", "http callback"]
+
+[[synonym]]
+words = ["heslo", "password", "hesel", "hesla", "přihlašovací údaje"]
+
+[[synonym]]
+words = ["přítel", "přátel", "přátelé", "friend", "friends"]
+
+[[synonym]]
+words = ["simulace", "simulátor", "simulator", "simulation"]
+
+[[synonym]]
+words = ["passkey", "webauthn", "přístupový klíč"]
+
+# Providers and everyday words the registry's names do not carry.
+[[words]]
+id = "repository-visibility"
+words = ["GitHub", "GitLab", "repo"]
+
+[[words]]
+id = "repository-succession"
+words = ["GitHub", "GitLab", "repo"]
+
+[[words]]
+id = "collaborator-access"
+words = ["GitHub", "GitLab", "repo"]
+
+[[words]]
+id = "git-signed-commit"
+words = ["GitHub", "GitLab", "GPG", "SSH"]
+
+[[words]]
+id = "secure-messenger-notice"
+words = ["Matrix", "Telegram"]
+
+[[words]]
+id = "team-notification"
+words = ["Slack", "Discord"]
+
+[[words]]
+id = "object-storage-delivery"
+words = ["S3", "MinIO"]
+
+[[words]]
+id = "content-addressed-storage"
+words = ["IPFS"]
+
+[[words]]
+id = "provider-health-observer"
+words = ["výpadek", "outage", "SMTP"]
+
+[[words]]
+id = "contact-outage"
+words = ["výpadek", "outage", "spojení"]
+
+[[words]]
+id = "distributed-node-observation"
+words = ["kvórum", "quorum", "uzly", "nodes"]
+
+[[words]]
+id = "mobile-push"
+words = ["push", "mobil", "notification"]
+
+# The questions visitors come with, in their own words, and the page that answers each. The finder
+# offers them before anything is typed and answers to their words.
+[[question]]
+cs = "Jak se mám ozývat?"
+en = "How should I check in?"
+to = "connectors_detection"
+words = ["ozvat", "ozvu", "ozvat se", "hlásit se", "potvrdit", "odpovědět", "check in", "confirm", "reply", "answer"]
+
+[[question]]
+cs = "Komu se co předá?"
+en = "Who gets what?"
+to = "connectors_release"
+words = ["kdo dostane", "kdo co dostane", "příjemce", "komu", "předat", "předání", "who gets", "recipient", "hand over", "deliver"]
+
+[[question]]
+cs = "Co se stane, když vypadne spojení?"
+en = "What happens when the connection drops?"
+to = "contact-outage"
+words = ["výpadek spojení", "výpadek připojení", "spadne připojení", "nemám internet", "bez internetu", "bez signálu", "offline", "no internet", "no signal", "connection lost", "disconnected"]
+
+[stop]
+cs = ["a", "ale", "co", "do", "jak", "je", "kdy", "kdyz", "kdo", "mam", "me", "mi", "na", "nebo", "o", "po", "pro", "s", "se", "si", "stane", "ten", "to", "v", "z", "ze", "za"]
+en = ["a", "an", "and", "are", "can", "do", "does", "for", "from", "happens", "how", "i", "if", "in", "is", "it", "my", "of", "or", "should", "the", "to", "what", "when", "will", "with"]
+
+# What a connector stands for when the engine cannot tell it from others of its kind: there is one
+# simulated release, one kind of attestation and one kind of activity. A run uses the connector
+# only when its plan hands over one of these documents. None: no fixture plan has such a person,
+# signal or content yet, so a run only shows the rule it follows.
+[[stands_for]]
+id = "private-document-handover"
+documents = ["doc.archive", "doc.dossier"]
+
+[[stands_for]]
+id = "photo-video-delivery"
+documents = ["doc.archive"]
+
+[[stands_for]]
+id = "infrastructure-runbook"
+documents = ["doc.runbook"]
+
+[[stands_for]]
+id = "encrypted-archive"
+documents = []
+
+[[stands_for]]
+id = "personal-letters"
+documents = []
+
+[[stands_for]]
+id = "personal-recording"
+documents = []
+
+[[stands_for]]
+id = "source-archive"
+documents = []
+
+[[stands_for]]
+id = "multi-recipient-package"
+documents = []
+
+[[stands_for]]
+id = "recovery-package"
+documents = []
+
+[[stands_for]]
+id = "scheduled-heartbeat"
+documents = []
+
+[[stands_for]]
+id = "emergency-contact"
+documents = []
+
+[[stands_for]]
+id = "independent-witness"
+documents = []
+
+# The moment of each scenario a reader should look at: the engine rule whose first record the
+# simulation opens on, and what it shows. The step number is read from the engine's trace.
+[[moment]]
+scenario = "regular-check-in"
+rule = "evidence.accepted.deliberate_confirmation"
+cs = "Platná odpověď na výzvu je přijata a uzavře cyklus."
+en = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[moment]]
+scenario = "friend-confirmation"
+rule = "attestation.contact_confirmed"
+cs = "Přítel pod vlastní identitou potvrdí, že tě zastihl, a cyklus končí."
+en = "A friend confirms, under their own identity, that they reached you, and the cycle ends."
+
+[[moment]]
+scenario = "late-reply"
+rule = "evidence.accepted.late_confirmation"
+cs = "Pozdní, ale platná odpověď zastaví už zahájenou eskalaci."
+en = "A late but valid answer stops the escalation already under way."
+
+[[moment]]
+scenario = "forged-replies"
+rule = "evidence.rejected.wrong_nonce"
+cs = "Odpověď s cizím kódem výzvy je odmítnuta a nic neuzavře."
+en = "A reply carrying another challenge's code is rejected and closes nothing."
+
+[[moment]]
+scenario = "activity-not-proof"
+rule = "evidence.ignored.activity_is_not_confirmation"
+cs = "Pouhá aktivita se zaznamená, ale jako potvrzení neplatí."
+en = "Mere activity is recorded, and does not count as a confirmation."
+
+[[moment]]
+scenario = "contact-outage"
+rule = "window.unknown_observation"
+cs = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
+en = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[moment]]
+scenario = "no-node-agreement"
+rule = "coordination.round_failed"
+last = true
+cs = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
+en = "The last round fails too: one of the two needed servers answered, so the plan pauses."
+
+[[moment]]
+scenario = "recovery-after-outage"
+rule = "coordination.agreed"
+cs = "Po neshodě proběhne nové kolo a servery se shodnou."
+en = "After a disagreement a new round runs and the servers agree."
+
+[[moment]]
+scenario = "confidential-bundle"
+rule = "cancel.stand_down"
+cs = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
+en = "The author stands the plan down during the hold and nothing is handed over."
+
+[[moment]]
+scenario = "cautious-policy"
+rule = "rhai.policy.cautious.route"
+cs = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
+en = "The more cautious rule lets the first missed cycle pass and waits for the next."
+
+[[moment]]
+scenario = "planned-absence"
+rule = "cancel.stand_down"
+cs = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
+en = "The same stand-down, sent again during the hold, stops the plan and nothing is handed over."
+
+[[moment]]
+scenario = "evening-walk"
+rule = "effect.simulated_safety_notice"
+cs = "Simulované upozornění dvěma předem vybraným lidem, že kontakt chybí; žádný dokument se nepředá."
+en = "The simulated notice to two people chosen in advance that contact is lost; no document moves."
+
+[[moment]]
+scenario = "archive-handover"
+rule = "effect.simulated_release"
+cs = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+en = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[moment]]
+scenario = "maintainer-handover"
+rule = "effect.simulated_release"
+cs = "Simulované předání provozní příručky jmenovanému nástupci; nic se neodešle."
+en = "The simulated handover of the runbook to the named successor; nothing is sent."
+
+# Which scenario a feature opens first. Every scenario that names the feature is offered. A
+# connector opens the run that really uses it; one is named here only when another answers the
+# reader's question better (an e-mail that is rejected does not show how to answer).
+[first]
+regular-challenges = "regular-check-in"
+trusted-contacts = "friend-confirmation"
+escalation-grace = "late-reply"
+evidence-verification = "forged-replies"
+separate-effect-conditions = "confidential-bundle"
+encrypted-bundle = "confidential-bundle"
+simulator = "recovery-after-outage"
+rhai-policies = "cautious-policy"
+visual-editor = "cautious-policy"
+self-hosting = "no-node-agreement"
+email-check-in = "regular-check-in"
+sms-check-in = "regular-check-in"
+encrypted-archive = "archive-handover"
+repository-succession = "maintainer-handover"
+operational-handover = "maintainer-handover"

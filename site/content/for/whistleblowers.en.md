@@ -431,7 +431,7 @@ offset = "+10d1h"
 times = 1
 
 [[extra.sheet.moments]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 offset = "+10d12h"
 times = 1
 

@@ -207,6 +207,8 @@
   "story_received_h": "Kdo by co dostal",
   "story_record": "Celý záznam kroků",
   "story_ribbon": "Simulace · nic se neodesílá",
+  "story_run_graph": "Průběh této simulace",
+  "story_run_note": "Graf ukazuje jen to, co se v této simulaci stalo. Plán, podle kterého běží, najdeš na stránce Jak to funguje.",
   "story_scrub": "Posun v čase simulace",
   "story_skip": "Rovnou k výsledku",
   "story_speed": "Rychlost přehrávání",

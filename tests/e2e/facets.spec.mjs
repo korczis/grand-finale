@@ -63,15 +63,18 @@ for (const f of facets) {
   });
 }
 
-test('the explorer labels lead to the value pages and the checkboxes still filter', async ({ page }) => {
+test('a filter is chosen by its name, and every value page is one link away', async ({ page }) => {
   await page.goto(`${BASE}en/connectors/detection/`);
-  const label = page.locator('[data-facet="group"] [data-facet-link="channels"]');
+  const label = page.locator('[data-browse-facet="group"] [data-browse-value="channels"]');
   await expect(label).toHaveAttribute('href', valueUrl('detection', 'group', 'channels'));
-  await page.locator('[data-facet="status"] input[value="simulated"]').check();
+  await page.locator('[data-facet-open="status"]').click();
+  // The words beside the box tick it; they never leave the catalogue.
+  await page.locator('[data-facet="status"] label', { hasText: 'simulated' }).locator('span').first().click();
   await expect(page).toHaveURL(/\?status=simulated$/);
   await expect(page.locator('[data-atlas-count]')).toHaveText(String(having('detection', 'status', 'simulated').length));
-  const uc = page.locator('[data-facet="use_case"] [data-facet-link]').first();
+  const uc = page.locator('[data-browse-facet="use_case"] [data-browse-value]').first();
   await expect(uc).toHaveAttribute('href', /\/en\/use-cases\/[^/]+\/$/);
+  await page.keyboard.press('Escape');
   await label.click();
   await expect(page).toHaveURL(valueUrl('detection', 'group', 'channels'));
   await expect(page.locator('h1')).toContainText('Communication channels');
