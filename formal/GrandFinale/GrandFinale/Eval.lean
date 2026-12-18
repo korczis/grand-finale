@@ -464,6 +464,18 @@ inductive RoundScan
   | open_
   deriving DecidableEq, Repr
 
+/-- `Ev::find_cancel`: the first stand-down in the list. -/
+def findCancel (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) : List Entry → Option Instant
+  | [] => none
+  | e :: rest => if standDown cfg k chs e.ev == some true then some e.recv else findCancel cfg k chs rest
+
+/-- A disputed round (`disputed.is_some()`): no acknowledgment counts any more, but the rest of the
+round is still read for a stand-down. -/
+def scanDisputed (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) (rest : List Entry) : RoundScan :=
+  match findCancel cfg k chs rest with
+  | some t => .cancelled t
+  | none => .disputed
+
 /-- `Ev::action`, the loop over one round's `entries_in(open, deadline)`. -/
 def scanRound (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (r pos : Nat)
     (deadline : Instant) (chs : List (Ident × ChallengeInfo)) : List Entry → List Ident → RoundScan
@@ -474,8 +486,8 @@ def scanRound (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (r pos
     | .ack c cyc act rd epos dl vote _ =>
       if !(cyc == k && act == node && rd == r) then scanRound cfg k node coord r pos deadline chs rest proceed
       else if !ackOk cfg coord e.ev then scanRound cfg k node coord r pos deadline chs rest proceed
-      else if !(epos == pos && dl == deadline) then .disputed
-      else if vote == .hold then .disputed
+      else if !(epos == pos && dl == deadline) then scanDisputed cfg k chs rest
+      else if vote == .hold then scanDisputed cfg k chs rest
       else
         let p' := insertId c proceed
         if p'.length ≥ coord.threshold then .agreed e.recv
@@ -504,11 +516,6 @@ def runRounds (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (t : I
     | .cancelled at_ => .cancelled at_
     | .disputed => runRounds cfg k node coord t chs n (r + 1)
     | .open_ => if dl > cfg.now then .pending dl else runRounds cfg k node coord t chs n (r + 1)
-
-/-- `Ev::find_cancel`: the first stand-down in the list. -/
-def findCancel (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) : List Entry → Option Instant
-  | [] => none
-  | e :: rest => if standDown cfg k chs e.ev == some true then some e.recv else findCancel cfg k chs rest
 
 /-- The intent kind, recipients and document of an effect (`Ev::action`). -/
 def effectParts : Effect → IntentKind × List Ident × Option Ident
