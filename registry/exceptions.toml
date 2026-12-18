@@ -254,6 +254,15 @@ until = "13d"
 expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["rhai.policy.cautious.threshold"], absent_rules = ["quorum.met", "quorum.unmet"] }
 
 [[run]]
+use_case = "cautious-policy"
+row = "miss-was-an-outage"
+with = [
+  { cycle = 0, after = "2d", do = "health", channel = "ch.sms", span = "1d", status = "down", complete = false, received = "9d" },
+  { cycle = 0, after = "2d", do = "health", channel = "ch.email", span = "1d", status = "down", complete = false, received = "9d" },
+]
+expect = { state = "paused", cycles = ["missed", "paused"], intents = { simulated_release = 0, simulated_escalation_notice = 0 }, rules = ["evidence.accepted.late_outage", "pause.silence_withdrawn"], absent_rules = ["quorum.met"] }
+
+[[run]]
 use_case = "regular-check-in"
 row = "old-challenge"
 without = [{ do = "confirm", cycle = 1 }]

@@ -237,8 +237,8 @@ cs.actors = ["Autor plánu", "Přátelé", "Pravidlo plánu"]
 en.actors = ["Principal", "Friends", "The plan's rule"]
 cs.inputs = ["Ověřené mlčení ve dvou cyklech", "Dvě potvrzení přátel „nezastihl/a jsem“"]
 en.inputs = ["Verified silence in two cycles", "Two no-contact attestations"]
-cs.exceptions = [["lower-threshold", "Pravidlo navrhne nižší práh", "Hostitel odmítne, pauza"]]
-en.exceptions = [["lower-threshold", "The policy proposes a lower threshold", "The host refuses, pause"]]
+cs.exceptions = [["lower-threshold", "Pravidlo navrhne nižší práh", "Hostitel odmítne, pauza"], ["miss-was-an-outage", "Po prvním zmeškaném cyklu se ukáže, že v jeho okně nefungovaly dva kanály", "První cyklus přestane platit jako mlčení: plán se zeptá ještě jednou, pak se pozastaví a přátel se neptá"]]
+en.exceptions = [["lower-threshold", "The policy proposes a lower threshold", "The host refuses, pause"], ["miss-was-an-outage", "After the first missed cycle it turns out that two channels were down in its window", "The first cycle no longer counts as silence: the plan asks once more, then pauses and does not ask the friends"]]
 cs.recipients = "Příjemci nic nedostanou."
 en.recipients = "Recipients receive nothing."
 
