@@ -134,6 +134,7 @@ state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 timeline = "gen/timeline-friend-confirms-contact.svg"
 trace_digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -325,6 +326,21 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [extra.use_case]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."

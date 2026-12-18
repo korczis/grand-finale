@@ -140,10 +140,15 @@ pub fn timeline(sim: &Sim) -> String {
         .filter_map(|e| parse_instant(&e.at).ok())
         .max()
         .unwrap_or(t0);
-    let span = (last - t0).max(86_400);
-    let days = (span as f64 / 86_400.0).ceil() as i64;
+    // A run shorter than a day (a walk home) is read in hours, every other one in days.
+    let (unit, mark) = if last - t0 < 86_400 {
+        (3_600, "h")
+    } else {
+        (86_400, "d")
+    };
+    let units = ((last - t0).max(unit) as f64 / unit as f64).ceil() as i64;
     let (w, left, right) = (960.0_f64, 40.0_f64, 30.0_f64);
-    let x = |t: i64| left + (t - t0) as f64 / (days * 86_400) as f64 * (w - left - right);
+    let x = |t: i64| left + (t - t0) as f64 / (units * unit) as f64 * (w - left - right);
     // Each marker takes the lowest row whose previous marker is at least one marker width away, so
     // events hours apart never print over each other (they did at d7 and d10 of the reference).
     const GAP: f64 = 30.0;
@@ -170,22 +175,22 @@ pub fn timeline(sim: &Sim) -> String {
         "<rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"{PAPER}\"/>"
     );
     let _ = writeln!(s, "<line x1=\"{left}\" y1=\"{axis}\" x2=\"{}\" y2=\"{axis}\" stroke=\"{MUTED}\" stroke-width=\"2\"/>", w - right);
-    let step = if days <= 16 {
+    let step = if units <= 16 {
         1
-    } else if days <= 40 {
+    } else if units <= 40 {
         2
     } else {
         7
     };
     let mut d = 0;
-    while d <= days {
-        let xx = x(t0 + d * 86_400);
+    while d <= units {
+        let xx = x(t0 + d * unit);
         let _ = writeln!(
             s,
             "<line x1=\"{xx:.1}\" y1=\"{axis}\" x2=\"{xx:.1}\" y2=\"{}\" stroke=\"{MUTED}\"/>",
             axis + 6.0
         );
-        let _ = writeln!(s, "<text x=\"{xx:.1}\" y=\"{}\" font-size=\"14\" fill=\"{MUTED}\" text-anchor=\"middle\">d{d}</text>", axis + 24.0);
+        let _ = writeln!(s, "<text x=\"{xx:.1}\" y=\"{}\" font-size=\"14\" fill=\"{MUTED}\" text-anchor=\"middle\">{mark}{d}</text>", axis + 24.0);
         d += step;
     }
     // Cycle openings as bands.
@@ -552,6 +557,76 @@ pub fn motif(name: &str) -> Result<String, String> {
             path(&mut s, "M516 196 H556");
             person(&mut s, 590.0, 172.0, INK);
             check(&mut s, 612.0, 142.0, GREEN);
+        }
+        // A calm month of one person's check-ins: every ring of the calendar line closes green.
+        "steady" => {
+            phone(&mut s, 50.0, 140.0);
+            check(&mut s, 122.0, 150.0, GREEN);
+            let _ = writeln!(s, "<path d=\"M176 210 H590\" stroke=\"{MUTED}\" stroke-width=\"3\" stroke-linecap=\"round\"/>");
+            for (i, x) in [230.0, 340.0, 450.0, 560.0].iter().enumerate() {
+                let col = if i < 2 { GREEN } else { "#cbd5e1" };
+                let _ = writeln!(s, "<circle cx=\"{x}\" cy=\"210\" r=\"24\" fill=\"#fff\" stroke=\"{col}\" stroke-width=\"4\"/>");
+                if i < 2 {
+                    let _ = writeln!(s, "<path d=\"M{} 211 l7 7 l13 -15\" fill=\"none\" stroke=\"{GREEN}\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", x - 10.0);
+                }
+            }
+            let _ = writeln!(s, "<path d=\"M300 320 h60 v18 a22 22 0 0 1 -22 22 h-16 a22 22 0 0 1 -22 -22 Z M360 326 h10 a10 10 0 0 1 0 20 h-11\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\"/><path d=\"M318 306 q6 -8 0 -16 M340 306 q6 -8 0 -16\" fill=\"none\" stroke=\"{MUTED}\" stroke-width=\"3\" stroke-linecap=\"round\"/>");
+        }
+        // A workshop's ledger, the deadline that passed and the late reply that still counts.
+        "workshop" => {
+            let _ = writeln!(s, "<path d=\"M60 150 C90 134 130 134 150 150 C170 134 210 134 240 150 V270 C210 256 170 256 150 272 C130 256 90 256 60 270 Z\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M150 150 V272\" stroke=\"{INK}\" stroke-width=\"2.5\"/><path d=\"M78 176 h52 M78 196 h44 M170 176 h52 M170 196 h44\" stroke=\"{MUTED}\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M196 140 V178 L206 169 L216 178 V142\" fill=\"{BRAND}\"/>");
+            path(&mut s, "M252 210 H320");
+            hourglass(&mut s, 330.0, 180.0);
+            let _ = writeln!(s, "<path d=\"M410 120 V300\" stroke=\"{AMBER}\" stroke-width=\"3\" stroke-dasharray=\"8 7\"/>");
+            path(&mut s, "M376 210 H452");
+            let _ = writeln!(s, "<rect x=\"460\" y=\"160\" width=\"130\" height=\"96\" rx=\"12\" fill=\"#fff\" stroke=\"{BRAND}\" stroke-width=\"3\"/><path d=\"M480 222 C492 190 502 236 514 206 C522 190 530 226 546 210\" fill=\"none\" stroke=\"{INK}\" stroke-width=\"3\" stroke-linecap=\"round\"/>");
+            check(&mut s, 590.0, 160.0, GREEN);
+        }
+        // A station keeps sending by itself; its traces reach the plan and stop short of a reply.
+        "station" => {
+            let _ = writeln!(s, "<path d=\"M84 300 L120 150 L156 300 M94 258 H146 M104 216 H136\" fill=\"none\" stroke=\"{INK}\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"138\" r=\"12\" fill=\"{BRAND}\"/><path d=\"M146 116 a34 34 0 0 1 0 44 M164 100 a58 58 0 0 1 0 76\" fill=\"none\" stroke=\"{BRAND}\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M40 326 q20 -12 40 0 t40 0 t40 0 t40 0\" fill=\"none\" stroke=\"{MUTED}\" stroke-width=\"3\"/>");
+            for (i, y) in [130.0, 200.0, 270.0].iter().enumerate() {
+                path(&mut s, &format!("M210 {y} H300"));
+                let _ = writeln!(s, "<rect x=\"310\" y=\"{}\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#fff\" stroke=\"{MUTED}\" stroke-width=\"3\"/><path d=\"M326 {y} h{}\" stroke=\"{MUTED}\" stroke-width=\"6\" stroke-linecap=\"round\"/>", y - 22.0, 62 - i * 14);
+            }
+            let _ = writeln!(s, "<path d=\"M440 104 V300\" stroke=\"{AMBER}\" stroke-width=\"4\" stroke-linecap=\"round\"/>");
+            question(&mut s, 520.0, 200.0);
+        }
+        // Forged replies meet the check: each one is refused, and the sealed file stays shut.
+        "forgery" => {
+            for (i, y) in [110.0, 200.0, 290.0].iter().enumerate() {
+                let _ = writeln!(s, "<rect x=\"60\" y=\"{}\" width=\"120\" height=\"64\" rx=\"10\" fill=\"#fff\" stroke=\"{MUTED}\" stroke-width=\"3\"/><path d=\"M78 {y} c10 -24 18 18 30 -8 s16 18 {} 0\" fill=\"none\" stroke=\"{MUTED}\" stroke-width=\"3\" stroke-linecap=\"round\"/>", y - 32.0, 34 + i * 8);
+                path(&mut s, &format!("M186 {y} H262"));
+                let _ = writeln!(s, "<circle cx=\"284\" cy=\"{y}\" r=\"18\" fill=\"{RED}\"/><path d=\"M277 {} l14 14 m0 -14 l-14 14\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/>", y - 7.0);
+            }
+            let _ = writeln!(s, "<path d=\"M400 92 L468 116 V198 C468 254 436 286 400 304 C364 286 332 254 332 198 V116 Z\" fill=\"#fff\" stroke=\"{BRAND}\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"390\" cy=\"186\" r=\"15\" fill=\"none\" stroke=\"{INK}\" stroke-width=\"5\"/><path d=\"M405 186 h34 v14 m-14 -14 v10\" fill=\"none\" stroke=\"{INK}\" stroke-width=\"5\" stroke-linecap=\"round\"/>");
+            sealed(&mut s, 494.0, 170.0);
+        }
+        // A stand-down sent before its cycle opens stops nothing; the one sent in time does.
+        "ridge" => {
+            let _ = writeln!(s, "<path d=\"M30 330 L150 170 L220 250 L320 120 L430 260 L500 190 L610 330 Z\" fill=\"#dbe6ff\" stroke=\"{INK}\" stroke-width=\"3\" stroke-linejoin=\"round\"/>");
+            path(&mut s, "M70 330 C160 300 210 320 300 290 S470 310 560 280");
+            let _ = writeln!(s, "<path d=\"M330 70 V340\" stroke=\"{AMBER}\" stroke-width=\"3\" stroke-dasharray=\"8 7\"/>");
+            let _ = writeln!(s, "<rect x=\"110\" y=\"80\" width=\"90\" height=\"56\" rx=\"8\" fill=\"#fff\" stroke=\"{MUTED}\" stroke-width=\"3\"/><path d=\"M112 84 l43 30 l43 -30\" fill=\"none\" stroke=\"{MUTED}\" stroke-width=\"3\"/><path d=\"M208 108 h70\" stroke=\"#cbd5e1\" stroke-width=\"4\" stroke-dasharray=\"4 9\" stroke-linecap=\"round\"/>");
+            let _ = writeln!(s, "<rect x=\"450\" y=\"80\" width=\"90\" height=\"56\" rx=\"8\" fill=\"#fff\" stroke=\"{BRAND}\" stroke-width=\"3\"/><path d=\"M452 84 l43 30 l43 -30\" fill=\"none\" stroke=\"{BRAND}\" stroke-width=\"3\"/>");
+            check(&mut s, 540.0, 80.0, GREEN);
+        }
+        // An evening street: the time to answer runs out, and two chosen people get one notice.
+        "lamplight" => {
+            for x in [80.0, 220.0] {
+                let _ = writeln!(s, "<path d=\"M{x} 320 V130 c0 -30 44 -30 44 0\" fill=\"none\" stroke=\"{INK}\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M{a} 146 L{b} 320 H{c} Z\" fill=\"{AMBER}\" opacity=\"0.14\"/><path d=\"M{d} 146 a14 14 0 0 1 28 0 Z\" fill=\"{AMBER}\"/>", a = x + 44.0, b = x + 6.0, c = x + 84.0, d = x + 30.0);
+            }
+            let _ = writeln!(s, "<path d=\"M40 322 H600\" stroke=\"{MUTED}\" stroke-width=\"3\" stroke-linecap=\"round\"/>");
+            phone(&mut s, 330.0, 130.0);
+            path(
+                &mut s,
+                "M400 190 C450 190 450 120 490 120 M400 190 C450 190 450 260 490 260",
+            );
+            person(&mut s, 520.0, 96.0, INK);
+            person(&mut s, 520.0, 236.0, INK);
+            for y in [96.0, 236.0] {
+                let _ = writeln!(s, "<path d=\"M566 {} a10 10 0 0 1 20 0 v12 h4 h-28 h4 Z M572 {} a4 4 0 0 0 8 0\" fill=\"#fff\" stroke=\"{BRAND}\" stroke-width=\"3\" stroke-linejoin=\"round\"/>", y, y + 16.0);
+            }
         }
         other => {
             return Err(format!(

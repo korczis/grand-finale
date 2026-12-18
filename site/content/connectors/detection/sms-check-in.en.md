@@ -61,6 +61,27 @@ image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.audiences]]
+description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.audiences]]
+description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -149,7 +170,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -269,6 +290,26 @@ ref = "channel.sms.simulated"
 kind = "evidence type"
 ref = "evidence.response"
 
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
 [extra.text]
 configure = ["Enter your number and confirm the test code.", "Save the number the challenges come from, so you recognise them.", "Choose how often a challenge comes and how long you have to answer.", "Add a second channel, such as email, in case the network goes down."]
 demo = "The contact outage simulation shows the SMS gateway failing after two days. The window then ends not as silence but as unknown, the plan stops and nobody receives anything."
@@ -327,4 +368,18 @@ id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[[extra.use_cases]]
+description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."
+id = "evening-walk"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.use_cases]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
 +++

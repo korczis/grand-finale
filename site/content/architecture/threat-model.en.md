@@ -64,6 +64,26 @@ path = "en/architecture/"
 [[extra.sources]]
 path = ".ai/repo/adrs/0009-threshold-custody.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 +++
 Implemented: evidence bound to [plan](/grand-finale/en/glossary/#plan), [cycle](/grand-finale/en/glossary/#cycle), purpose and [challenge](/grand-finale/en/glossary/#challenge); refusal of replays, duplicates, foreign keys and unregistered people; an [unknown](/grand-finale/en/glossary/#unknown) state instead of assumed silence; a safe path to an [effect](/grand-finale/en/glossary/#action); a [stand-down](/grand-finale/en/glossary/#stand-down) during the [hold](/grand-finale/en/glossary/#hold).
 

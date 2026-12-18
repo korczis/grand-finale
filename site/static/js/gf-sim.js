@@ -1,6 +1,6 @@
 // The simulation pages' Alpine components. The engine is the Rust core compiled to WASM
-// (crates/gf-wasm, raw C ABI: gf_alloc, gf_free, gf_call returning (ptr << 32) | len); it is
-// fetched only when a reader runs a simulation or opens the editor (load on use).
+// (crates/gf-wasm, called through gf-wasm.js); it is fetched only when a reader runs a simulation
+// or opens the editor (load on use).
 (() => {
   const base = () => document.body.dataset.base || '/';
   let engine = null;
@@ -10,24 +10,8 @@
     engine = (async () => {
       const res = await fetch(`${base()}wasm/gf_wasm.wasm`);
       if (!res.ok) throw new Error(`gf_wasm.wasm: HTTP ${res.status}`);
-      const { instance } = await WebAssembly.instantiate(await res.arrayBuffer(), {});
-      const x = instance.exports;
-      const enc = new TextEncoder();
-      const dec = new TextDecoder();
-      return (request) => {
-        const bytes = enc.encode(JSON.stringify(request));
-        const ptr = x.gf_alloc(bytes.length);
-        new Uint8Array(x.memory.buffer, ptr, bytes.length).set(bytes);
-        const packed = BigInt.asUintN(64, BigInt(x.gf_call(ptr, bytes.length)));
-        x.gf_free(ptr, bytes.length);
-        const outPtr = Number(packed >> 32n);
-        const outLen = Number(packed & 0xffffffffn);
-        const text = dec.decode(new Uint8Array(x.memory.buffer, outPtr, outLen).slice());
-        x.gf_free(outPtr, outLen);
-        const reply = JSON.parse(text);
-        if (!reply.ok) throw new Error(reply.error);
-        return reply.result;
-      };
+      const [{ engineFrom }, bytes] = await Promise.all([import(`${base()}js/gf-wasm.js`), res.arrayBuffer()]);
+      return engineFrom(bytes);
     })();
     // A failed load is forgotten, so the next run fetches the engine again.
     engine.catch(() => { engine = null; });
@@ -443,6 +427,8 @@
       heard: null,
       // The edit after which the engine could no longer read the plan: its report names no field.
       cause: null,
+      // The last connection made and the refusals it brought, so it is marked where it was drawn.
+      made: null,
       all: branches,
       branches: [],
       scenario: '',
@@ -461,6 +447,7 @@
       },
       async init() {
         window.addEventListener('gf:edit', (ev) => this.goTo(ev.detail.node));
+        window.addEventListener('gf:wire', ({ detail: { node, outcome, to } }) => this.connect(node, outcome, to));
         const t = new URLSearchParams(location.search).get('template');
         this.template = this.all.find((b) => b.scenario === t) || null;
         // The editor loads the engine when it scrolls into view; a template asked for in the URL
@@ -577,7 +564,9 @@
         // Without the site's words the plan is still checked, in the engine's own.
         if (!this.words.issue_bad_span) this.words = await fetchJson(`${siteBase}gen/words.${document.documentElement.lang}.json`).catch(() => ({}));
         this.report = call({ op: 'validate', plan: this.plan });
+        const before = this.issues.map(this.same);
         this.issues = this.report.errors.map((e) => this.explain(e, true));
+        if (this.made && !this.made.brought) this.made.brought = this.issues.map(this.same).filter((k) => !before.includes(k));
         this.warnings = this.report.warnings.map((e) => this.explain(e, false));
         this.errors = this.issues.map((e) => `${e.where ? `${e.where}: ` : ''}${e.text} (${e.code})`).join(' ');
         const a = this.report.authorization;
@@ -587,7 +576,7 @@
         // The same findings in the drawing, at the step and the outcome they are about.
         const at = (kind) => (e) => ({ kind, node: e.node, outcome: e.field.startsWith('on:') ? e.field.slice(3) : '', text: e.text });
         window.dispatchEvent(new CustomEvent('gf:found', {
-          detail: [...this.warnings.map(at('warn')), ...this.issues.map(at('bad'))].filter((f) => f.node),
+          detail: [...this.warnings.map(at('warn')), ...this.issues.map(at('bad')), ...this.refused()].filter((f) => f.node),
         }));
         if (this.trouble) return;
         try {
@@ -596,11 +585,28 @@
           const read = (n) => `${n.kind}: ${n.sub}`;
           const all = drawing.nodes.map(read);
           drawing.nodes.filter((n, i) => all.indexOf(all[i]) !== all.lastIndexOf(all[i])).forEach((n) => { n.sub += ` (${n.id})`; });
+          // What a connection drawn in the graph may start from and lead to, by the editor's rule.
+          for (const n of drawing.nodes) {
+            n.next = this.followers(n).map((x) => x.id);
+            n.says = Object.fromEntries(n.outcomes.map((o) => [o, this.label(n, `on:${o}`)]));
+          }
           this.drawing = drawing;
           window.dispatchEvent(new CustomEvent('gf:graph', { detail: this.drawing }));
         } catch (e) {
           this.trouble = 'load';
         }
+      },
+      /** A finding's identity across two checks; its path counts places that a change shifts. */
+      same(e) {
+        return `${e.code} ${e.node} ${e.field}`;
+      },
+      /** The refusals the last connection brought, said at that connection as long as the plan has
+       * both; one that already stands there is not said twice. */
+      refused() {
+        const { from, on, to, brought } = this.made || { brought: [] };
+        if (!(this.plan.edges || []).some((e) => e.from === from && e.on === on && e.to === to)) return [];
+        return this.issues.filter((e) => brought.includes(this.same(e)) && !(e.node === from && e.field === `on:${on}`))
+          .map((e) => ({ kind: 'bad', node: from, outcome: on, text: `${this.word('wire_refused', on)} ${e.text}` }));
       },
       /** Keep the plan as it is, before a change to it. */
       remember() {
@@ -632,8 +638,11 @@
       },
       /** Lead an outcome to another step, or nowhere; the validator judges the plan that results. */
       async connect(from, on, to) {
-        this.remember();
         const at = this.plan.edges.findIndex((e) => e.from === from && e.on === on);
+        // Drawn where it already leads: nothing changes, the signature stays.
+        if (at >= 0 && this.plan.edges[at].to === to) return;
+        this.remember();
+        this.made = { from, on, to };
         if (at >= 0) this.plan.edges.splice(at, 1);
         if (to) this.plan.edges.splice(at >= 0 ? at : this.plan.edges.length, 0, { from, to, on });
         await this.check();

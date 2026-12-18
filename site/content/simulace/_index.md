@@ -146,4 +146,42 @@ scenario = "maintainer-handover"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.items]]
+description = "Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře."
+path = "simulace/planovana-nepritomnost/"
+plan = "journalist"
+scenario = "early-stand-down"
+state = "awaiting"
+state_label = "Čeká na další cyklus nebo důkaz"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items]]
+description = "Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá."
+path = "simulace/vecerni-cesta-domu/"
+plan = "evening-walk"
+scenario = "evening-walk-missed"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 +++

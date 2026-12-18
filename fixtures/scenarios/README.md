@@ -20,6 +20,7 @@ Simulator scenarios (grand-finale.scenario/v1): each one plays a situation and s
 | [channel-outage.scenario.json](channel-outage.scenario.json) | Channel outage: unknown, not silence |
 | [conflicting-attestations.scenario.json](conflicting-attestations.scenario.json) | Conflicting attestations |
 | [early-stand-down.scenario.json](early-stand-down.scenario.json) | A stand-down sent early and again during the hold |
+| [evening-walk-missed.scenario.json](evening-walk-missed.scenario.json) | A missed check-in on an evening walk raises one safety notice |
 | [family-archive-handover.scenario.json](family-archive-handover.scenario.json) | A family archive reaches the brother after verified silence |
 | [forged-and-replayed.scenario.json](forged-and-replayed.scenario.json) | Forged and replayed responses |
 | [forged-attestations.scenario.json](forged-attestations.scenario.json) | Forged attestations |

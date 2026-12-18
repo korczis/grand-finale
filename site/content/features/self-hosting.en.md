@@ -25,6 +25,7 @@ graph = "gen/plan-release.svg"
 graph_alt = "Graph of the reference plan: Self-hosted independent nodes"
 graph_focus = "release"
 graph_src = "gen/graph/journalist.en.json"
+graphs = ["gen/graph/motorcycle-ride.en.json", "gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "self-hosting"
 kind = "feature"
 lang = "en"
@@ -56,6 +57,179 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The chosen people get a notice (simulated)"
+graph = "gen/graph/motorcycle-ride.en.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.en.json"
+start = 7
+title = "No answer after a motorcycle ride"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "window:elapsed"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "The notice went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+node = "notice-contact"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+3h12m"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.cases.hits]]
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+3h12m"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "A safety notice (simulated)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "en/simulate/no-answer-after-a-ride/"
+state = "effected"
+state_label = "People told"
+title = "No answer after a motorcycle ride"
+
+[extra.cases.use_case]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/family-legacy.en.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.en.json"
+start = 15
+title = "The designated recipient gets the archive"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "It went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+11d1h"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.hits]]
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the brother"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "en/simulate/digital-archive-handover/"
+state = "effected"
+state_label = "Handed over"
+title = "Passing a digital archive to a designated recipient"
+
+[extra.cases.use_case]
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+id = "archive-handover"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.en.json"
+start = 15
+title = "You stop it during the hold"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+10d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[extra.cases.story]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[extra.cases.use_case]
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
+id = "confidential-bundle"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.crumbs]]
 label = "Home"
@@ -103,6 +277,41 @@ id = "coordination-round"
 path = "en/activity/coordination-round/"
 title = "A coordinators' round: each confirms the same state"
 
+[[extra.presence]]
+count = 3
+href = "en/features/self-hosting/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 2
+href = "en/features/self-hosting/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 1
+href = "en/features/self-hosting/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 2
+href = "en/features/self-hosting/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 3
+href = "en/features/self-hosting/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/self-hosting.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#ready"
 title = "Can I use it today to protect someone at risk?"
@@ -117,6 +326,19 @@ id = "node-agreement"
 path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tests]]
+path = "fixtures/scenarios/no-agreement.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/partition-recovery.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.use_cases]]
 description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."

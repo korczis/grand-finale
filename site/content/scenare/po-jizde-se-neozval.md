@@ -24,7 +24,7 @@ path = "scenare/po-jizde-se-neozval/"
 recipients = "Partnerka a kamarád by se dozvěděli jediné: kontakt se ztratil a příčina není známá. Dnes je to simulace a nic se neposílá."
 sim_path = "simulace/po-jizde-se-neozval/"
 situation = "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala."
-table = [["Běžný průběh", "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala.", "Dva ze tří serverů podepíšou, že viděly totéž. Plán pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá.", ["Dojde k předání (simulace)"]], ["Výjimka", "Jonas odpoví do 3 hodin", "Cyklus se uzavře a nikdo se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Jonas se ozve, když už se servery domlouvají", "Chystané upozornění se zruší", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Jonas cestou pošle podepsané SOS", "Upozornění se chystá hned a nečeká na konec okna", ["Dojde k předání (simulace)"]], ["Výjimka", "SOS podepíše cizí klíč", "Podpis se odmítne a upozornění nevznikne", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Nejde ověřit, že cesta k Jonasovi fungovala", "Neznámý stav: plán se zastaví a nikoho neosloví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Shodu potvrdí jen jeden server", "Plán se zastaví a upozornění nevznikne", ["Systém se zastaví a čeká na člověka"]]]
+table = [["Běžný průběh", "Jonas vyjel v sobotu na motorce. Na otázku, jestli je zpátky, do 3 hodin neodpověděl a cesta k němu přitom celou dobu prokazatelně fungovala.", "Dva ze tří serverů podepíšou, že viděly totéž. Plán pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Jonas odpoví do 3 hodin", "Cyklus se uzavře a nikdo se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Jonas se ozve, když už se servery domlouvají", "Chystané upozornění se zruší", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Jonas cestou pošle podepsané SOS", "Upozornění se chystá hned a nečeká na konec okna", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "SOS podepíše cizí klíč", "Podpis se odmítne a upozornění nevznikne", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Nejde ověřit, že cesta k Jonasovi fungovala", "Neznámý stav: plán se zastaví a nikoho neosloví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Shodu potvrdí jen jeden server", "Plán se zastaví a upozornění nevznikne", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Po jízdě na motorce se neozval"
 title_tag = "Po jízdě na motorce se neozval · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
@@ -211,12 +211,12 @@ now = "2027-06-12T16:00:00Z"
 plan = "motorcycle-ride"
 plan_digest = "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41"
 reason = "the simulated effect was produced; the plan ends"
-released = []
 scenario = "ride-without-a-return"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-ride-without-a-return.svg"
 trace_digest = "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2"
+worded = "notified"
 
 [[extra.sim.intents]]
 at = "2027-06-12T10:00:00Z"
@@ -229,6 +229,16 @@ recipient_labels = ["rider"]
 recipients = ["rider"]
 
 [[extra.sim.intents]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "Bezpečnostní upozornění (simulovaně)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[[extra.sim.released]]
 at = "2027-06-12T13:12:00Z"
 effect_id = "fx-e3c7436572c53ca6"
 kind = "simulated_safety_notice"
@@ -379,4 +389,19 @@ name = "Jonas"
 paragraph = "Výzva odešla v sobotu v deset dopoledne a Jonas na ni do 3 hodin neodpověděl. Cesta k němu přitom celou dobu fungovala, takže nešlo o výpadek. Plán z toho nevyvodil, že se něco stalo. Zeptal se tří serverů, jestli viděly totéž, a dva z nich to brzy podepsaly. Teprve pak zapsal upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá. Všechno proběhlo jen v simulaci a nikomu nic nepřišlo."
 perex = "Jonas vyjel na motorce a do 3 hodin měl odpovědět, že je zpátky. Neodpověděl. Plán nehádá proč. Ověří, že cesta k němu fungovala, počká na shodu serverů a v simulaci připraví upozornění pro partnerku a kamaráda."
 sentence = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 +++

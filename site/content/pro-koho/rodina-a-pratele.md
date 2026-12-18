@@ -81,7 +81,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -145,7 +145,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
@@ -331,7 +331,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -512,11 +512,11 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
-description = "Sdílí: Eskalace a ochranná lhůta"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
+description = "Sdílí: Podvržená a znovu použitá odpověď · Shoda přátel: aspoň tolik přátel, kolik plán žádá · Důvěryhodné kontakty"
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
@@ -619,6 +619,11 @@ name = "Ana"
 paragraph = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana jí zavolá a zastihne ji. Ví, co potvrzuje, o kom to je a že její podpis platí jen pro tento cyklus."
 perex = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana jí zavolá, zastihne ji, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
 sentence = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 
 [extra.use_case]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."

@@ -92,12 +92,12 @@ now = "2027-06-12T16:00:00Z"
 plan = "motorcycle-ride"
 plan_digest = "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41"
 reason = "the simulated effect was produced; the plan ends"
-released = []
 scenario = "ride-without-a-return"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-ride-without-a-return.svg"
 trace_digest = "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2"
+worded = "notified"
 
 [[extra.sim.intents]]
 at = "2027-06-12T10:00:00Z"
@@ -110,6 +110,16 @@ recipient_labels = ["rider"]
 recipients = ["rider"]
 
 [[extra.sim.intents]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "Bezpečnostní upozornění (simulovaně)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[[extra.sim.released]]
 at = "2027-06-12T13:12:00Z"
 effect_id = "fx-e3c7436572c53ca6"
 kind = "simulated_safety_notice"
@@ -265,6 +275,26 @@ id = "motorcycle-riders"
 image = "gen/audience-ride.svg"
 path = "pro-koho/motorkari/"
 title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [extra.use_case]
 description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."

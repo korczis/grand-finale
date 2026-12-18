@@ -31,7 +31,7 @@ path = "simulace/"
 [extra.next]
 path = "simulace/po-jizde-se-neozval/"
 state = "effected"
-state_label = "Předáno"
+state_label = "Upozorněno"
 title = "Po jízdě na motorce se neozval"
 
 [extra.player]
@@ -62,10 +62,10 @@ node = "confirmed"
 outcome = "closed"
 
 [extra.prev]
-path = "simulace/predani-projektu-nastupci/"
+path = "simulace/vecerni-cesta-domu/"
 state = "effected"
-state_label = "Předáno"
-title = "Předání projektu jmenovanému nástupci"
+state_label = "Upozorněno"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
@@ -95,6 +95,7 @@ state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 timeline = "gen/timeline-trusted-person-reaches.svg"
 trace_digest = "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-06-07T09:00:00Z"
@@ -246,6 +247,16 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 
 [extra.use_case]
 description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."

@@ -17,6 +17,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 
 | File | What it is |
 |---|---|
+| [api-gate.mjs](api-gate.mjs) | The gate of the public API and the tools on the built site (rule project.public-data-has-an-api). |
+| [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |
 | [front-matter.mjs](front-matter.mjs) | Every page under site/content carries front matter that site/front-matter.schema.json accepts, plus what no schema can state about one page alone: no two pages share a title tag, description, social card or card text; a page's language counterpart exists and points back; the card is in the page's own language. |
 | [front-matter.test.mjs](front-matter.test.mjs) | The front-matter gate refuses each kind of bad page on its own fixture and passes a sound pair. |
 | [illustrations.mjs](illustrations.mjs) | Illustrations of Grand Finale, generated as deterministic SVG (seeded, no clock): the README banner, the hero background, the four cycle slides of the landing carousel and an animated macOS-style terminal playing scripts/terminal-session.json, light and dark. |
@@ -24,11 +26,14 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [language-parity.test.mjs](language-parity.test.mjs) | node --test scripts/language-parity.test.mjs: the language-parity gate on a planted pair, each defect alone. |
 | [link-graph.mjs](link-graph.mjs) | The link-graph gate of the built site (rule project.pages-are-linked-both-ways): every page the sitemap lists is reached from at least `min_in` other pages and leads to at least `min_out` pages, counting only links inside <main> (never the navigation, sidebar or footer, which link everything and so prove nothing). |
 | [link-graph.test.mjs](link-graph.test.mjs) | node --test scripts/link-graph.test.mjs: the link-graph gate on planted sites, each defect alone. |
+| [mcp-server.mjs](mcp-server.mjs) | The MCP server of the public tools (I0065, I0080): newline-delimited JSON-RPC on stdin and stdout, over the files of the built site and the WASM engine, with no dependency. |
+| [mcp-server.test.mjs](mcp-server.test.mjs) | The MCP server over the built site: both protocol eras, every refusal, and a real client-side conversation over stdio under Node's permission model (reads allowed, writes and programs not). |
 | [page-inventory.mjs](page-inventory.mjs) | The page inventory of the built site: one record per entity, measured from the pages as built and from the front matter `cargo xtask gen` derives, never typed. |
 | [page-inventory.test.mjs](page-inventory.test.mjs) | node --test scripts/page-inventory.test.mjs: the page inventory on planted sites, each defect alone. |
 | [readme-index.mjs](readme-index.mjs) | readme-index: every folder of the repository carries a README.md that is the signpost to its subfolders and files, with Zola-compatible front matter, kept current by this script. |
 | [site-build.mjs](site-build.mjs) | The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the tested build is the deployed build. |
 | [terminal-session.json](terminal-session.json) | The terminal session the README's animated SVG and the landing's live terminal both play: real commands with their real closing lines (counts omitted so the recording stays true as the repository grows). |
+| [tools.test.mjs](tools.test.mjs) | The public tools over the built site (rule project.public-data-has-an-api): every tool does what its schemas say on every entry and every scenario, the command line gives the same digests, and no tool can reach further than its record. |
 | [typography.mjs](typography.mjs) | The site's typography, derived: typography.js (https://github.com/KyleAMathews/typography.js) over registry/typography.json writes site/styles/typography.gen.css. |
 | [wiki-sync.sh](wiki-sync.sh) | Publish docs/wiki and the README tree's folder pages to the GitHub wiki: show each page's diff, apply only that diff, gate drift. |
 | [wiki-sync.test.sh](wiki-sync.test.sh) | Self-test of scripts/wiki-sync.sh and of `readme-index.mjs --wiki`, hermetic: a seeded local bare repository stands in for the GitHub wiki, so nothing is cloned or pushed over the network. |

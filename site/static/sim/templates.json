@@ -288,6 +288,46 @@
           "en": "He has seven days for a deliberate reply with a code or a signature. Silence alone proves nothing: it counts only when at least two channels verifiably worked the whole time."
         }
       }
+    },
+    {
+      "audience": "walking-home",
+      "fixture": "sim/evening-walk-missed.json",
+      "id": "evening-walk",
+      "persona": {
+        "cs": "Mai (vymyšlená postava) chodí v pátek večer domů pěšky. Dva lidé, kterým věří, mají vědět, když se neozve. Plán nic nepředává, nezná její polohu a netvrdí, že se něco stalo.",
+        "en": "Mai (a made-up character) walks home on Friday nights. Two people she trusts should know when she does not check in. The plan hands nothing over, does not know her position and does not claim that anything happened."
+      },
+      "plan": "evening-walk",
+      "steps": {
+        "challenge": {
+          "cs": "Plán pošle Mai přes SMS otázku, jestli je doma (dnes jen v simulaci).",
+          "en": "The plan sends Mai an SMS asking whether she is home (simulated today)."
+        },
+        "confirmed": {
+          "cs": "Mai odpověděla: cyklus se zavře a nikdo se nic nedozví.",
+          "en": "Mai answered: the cycle closes and nobody hears a thing."
+        },
+        "notice-contact": {
+          "cs": "Když odpověď nepřijde, dostanou sestra a spolubydlící po shodě serverů jedno upozornění, že kontakt chybí (simulace).",
+          "en": "If no answer comes, her sister and her flatmate get one notice that contact is lost, once the nodes agree (simulated)."
+        },
+        "notice-sos": {
+          "cs": "Když Mai sama pošle tísňové volání, dostanou sestra a spolubydlící upozornění hned po shodě serverů (simulace).",
+          "en": "If Mai sends a call for help herself, her sister and her flatmate get a notice as soon as the nodes agree (simulated)."
+        },
+        "review": {
+          "cs": "Když nejde ověřit, že SMS fungovaly, plán se zastaví a neupozorní nikoho.",
+          "en": "If it cannot be shown that SMS worked, the plan stops and tells nobody."
+        },
+        "schedule": {
+          "cs": "Každý pátek ve 22:30 začne nový cyklus.",
+          "en": "Every Friday at 22:30 a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 90 minut na odpověď kódem. Ticho se počítá, jen když cesta přes SMS po celou dobu prokazatelně fungovala.",
+          "en": "She has 90 minutes to answer with the code. Silence counts only when the way by SMS verifiably worked the whole time."
+        }
+      }
     }
   ]
 }

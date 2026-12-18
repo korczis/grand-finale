@@ -57,6 +57,7 @@ test.beforeAll(() => eachOf(urls, async (url, i) => {
 }));
 
 test('every page carries the full Open Graph and Twitter set', () => {
+  test.slow(); // walks a whole section of the site
   for (const [i, url] of urls.entries()) {
     const m = tags[i];
     for (const [, key] of REQUIRED) expect(m[key], `${url} ${key}`).toBeTruthy();

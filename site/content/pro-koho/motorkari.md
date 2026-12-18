@@ -100,11 +100,11 @@ path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.related_audiences]]
-description = "Sdílí: Shoda serverů na stejném stavu · Neznámý stav není mlčení"
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "pro-koho/konfliktni-oblasti/"
-title = "Když vypadne infrastruktura a pak se obnoví"
+description = "Sdílí: Vědomé potvrzení uzavře cyklus · Neznámý stav není mlčení · Pravidelné výzvy"
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
@@ -219,6 +219,26 @@ name = "Jonas"
 paragraph = "Jonas, vymyšlená postava, vyráží v sobotu ráno sám na motorce. Výzva odejde v deset dopoledne a na odpověď má 3 hodiny. Když se vrátí, opíše kód ze zprávy a tím to končí. Když se neozve, nemá to hned znamenat nehodu. Může mít vybitý telefon nebo se jen zapovídal. Partnerka a kamarád se ale mají dozvědět, že je čas mu zavolat."
 perex = "Jonas jezdí v sobotu sám na motorce. Za jízdy na telefon nesahá a nechce, aby se doma báli kvůli každé zastávce. Domluvil si proto čas, do kdy se ozve. Když ho zmešká, plán nejdřív ověří, že cesta k němu fungovala, a teprve pak chystá upozornění."
 sentence = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.templates]]
 editor = "simulace/?template=ride-without-a-return#editor"

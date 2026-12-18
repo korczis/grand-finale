@@ -42,6 +42,13 @@ image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -157,6 +164,16 @@ status = "simulated"
 status_label = "simulated"
 title = "Email check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [extra.text]
 configure = ["Create a passkey on the plan's page and name it.", "Add a second key on another device or a security key as a backup.", "Choose how often a challenge comes and how long you have to answer.", "Set the channel that reminds you of a challenge, such as email."]

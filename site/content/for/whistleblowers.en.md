@@ -323,18 +323,18 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
+description = "Shares: Forged and replayed replies · A confidential bundle and a stand-down in the hold · Evidence is bound to plan, cycle, purpose and challenge · Evidence verification"
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.related_audiences]]
 description = "Shares: The hold and the stand-down · Separate conditions per effect · Encrypted bundle handover"
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
-
-[[extra.related_audiences]]
-description = "Shares: Separate conditions per effect"
-id = "motorcycle-riders"
-image = "gen/audience-ride.svg"
-path = "en/for/motorcycle-riders/"
-title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
@@ -474,6 +474,21 @@ name = "Petra"
 paragraph = "Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."
 perex = "Petra prepared a confidential bundle for an editor and a lawyer. Then she ends up in hospital without her phone and the plan starts to move. She is back while the hold is still running. One signature of hers is enough and nothing is handed over."
 sentence = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.use_case]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."

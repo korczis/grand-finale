@@ -176,7 +176,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
@@ -524,6 +524,13 @@ text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
 title = "Ověření důkazů"
 
 [[extra.related_audiences]]
+description = "Sdílí: Aktivita není potvrzení · Výpadek kontaktu: neznámý stav místo eskalace · Aktivita ani otevření odkazu nejsou potvrzení · Ověření důkazů · Pravidelné výzvy"
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.related_audiences]]
 description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"
 id = "away-for-a-while"
 image = "gen/audience-away.svg"
@@ -536,13 +543,6 @@ id = "motorcycle-riders"
 image = "gen/audience-ride.svg"
 path = "pro-koho/motorkari/"
 title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
-
-[[extra.related_audiences]]
-description = "Sdílí: Ověření důkazů"
-id = "whistleblowers"
-image = "gen/audience-bundle.svg"
-path = "pro-koho/whistlebloweri/"
-title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
@@ -630,6 +630,21 @@ name = "Tomáš"
 paragraph = "Tomáš, vymyšlená postava, je na reportáži daleko od redakce. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešný poplach by pro něj znamenal, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, a to jen kvůli rozbité bráně."
 perex = "Tomáš je na reportáži a brána na jeho SMS vypadla. Plán nehádá, jestli mlčí on, nebo síť: zastaví se a přátel se neptá. Kdyby ale cesty fungovaly a jen Tomáš neměl signál, bral by to jako ticho."
 sentence = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [[extra.templates]]
 editor = "simulace/?template=channel-outage#editor"

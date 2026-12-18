@@ -220,6 +220,16 @@ paragraph = "Klára, a made-up character, is crossing the mountains alone for a 
 perex = "Klára will spend a month in the mountains with hardly any signal. She does not want her family to worry at once, nor her silence to go unnoticed. So the plan waits for her first, and only then asks her sister, a friend and a neighbour to call."
 sentence = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
 
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
 [[extra.templates]]
 editor = "en/simulate/?template=trusted-person-reaches#editor"
 id = "away-for-a-while"

@@ -228,6 +228,21 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.text]
 configure = ["Describe the one step the workflow takes, and what about it is irreversible.", "Grant permission in your system for that step only.", "Make the rule stricter: a higher threshold of attestations and coordinators, a longer hold.", "In the simulation, see that nothing starts without the coordinators' agreement."]
 demo = "The no node agreement simulation shows that without agreement nothing starts and the plan stays where it is."

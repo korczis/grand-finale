@@ -220,6 +220,16 @@ paragraph = "Klára, vymyšlená postava, jde na měsíc sama přes hory. V údo
 perex = "Klára bude měsíc v horách a signál tam skoro není. Nechce, aby se doma hned báli, ani aby si jejího ticha nikdo nevšiml. Plán proto nejdřív čeká na ni a teprve pak požádá sestru, kamaráda a sousedku, aby jí zavolali."
 sentence = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
 
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
 [[extra.templates]]
 editor = "simulace/?template=trusted-person-reaches#editor"
 id = "away-for-a-while"

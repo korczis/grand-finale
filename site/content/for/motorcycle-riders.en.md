@@ -100,11 +100,11 @@ path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.related_audiences]]
-description = "Shares: Node agreement on the same state · Unknown is not silence"
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "en/for/conflict-zones/"
-title = "When infrastructure fails and then comes back"
+description = "Shares: A deliberate confirmation closes the cycle · Unknown is not silence · Regular check-ins"
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -219,6 +219,26 @@ name = "Jonas"
 paragraph = "Jonas, a made-up character, sets out alone on his motorcycle on Saturday morning. The challenge goes out at 10:00 and he has 3 hours to answer. Once he is back he copies the code from the message, and that is the end of it. If he is silent, that should not mean an accident at once. His battery may be empty, or he may have stayed to talk. But his partner and a friend should learn that it is time to call him."
 perex = "Jonas rides his motorcycle alone on Saturdays and does not touch his phone on the way. So he agreed on a time to check in. If he misses it, the plan first checks that the way to him worked, and only then prepares a notice."
 sentence = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.templates]]
 editor = "en/simulate/?template=ride-without-a-return#editor"

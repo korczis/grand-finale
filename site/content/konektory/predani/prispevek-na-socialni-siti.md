@@ -111,7 +111,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
@@ -236,6 +236,26 @@ title = "Zveřejnění dokumentu"
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 visibility = "public"
 visibility_label = "veřejné"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 
 [extra.text]
 configure = ["Napiš příspěvek a nech ho přečíst někoho blízkého.", "Zjisti, jestli síť nemá vlastní kontakt pro pozůstalost nebo správu účtu po smrti, a nastav ho.", "Ujisti se, že příspěvek neprozrazuje místo, kontakty ani nic, co by mohlo ohrozit tebe nebo jiné.", "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé doručení.", "V simulaci si vyzkoušej, že podepsané odvolání během zadržení zveřejnění zastaví."]
