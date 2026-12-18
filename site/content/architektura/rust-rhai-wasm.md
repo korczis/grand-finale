@@ -189,6 +189,26 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 [[extra.sources]]
 path = "crates/gf-wasm/src/lib.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-wasm/src/lib.rs"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 +++
 Hodnotitel `evaluate(plán, log, teď)` je čistá funkce: žádné hodiny, náhoda ani I/O. CLI i prohlížeč volají stejný kód; prohlížeč přes jediný vstup `gf_call(json) -> json` nad surovým C ABI (vzor z AlgoGlyphu, bez wasm-bindgen). Testy porovnávají otisk [rozhodovací stopy](/grand-finale/slovnik/#trace) obou cest.
 

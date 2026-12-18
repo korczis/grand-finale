@@ -6,7 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { PRIORITY, REPAIR, decode, depths, inventory, journeys, measure, readRecords, refusals, relations, summary, textOf, untranslated } from './page-inventory.mjs';
+import { PRIORITY, REPAIR, bar, covered, decode, depths, inventory, journeys, measure, readRecords, refusals, relations, summary, textOf, untranslated } from './page-inventory.mjs';
 
 const SITE = 'https://x.test/s/';
 const policy = { min_in: 1, min_out: 1, exempt: {} };
@@ -116,7 +116,7 @@ test('missing and redundant visuals: an entity page shows one of its own', () =>
   const plan = (focus, sim) => (s) => {
     if (!['a', 'b'].includes(s.id)) return;
     if (sim) s.extra.sim = { scenario: s.id };
-    s.main += `<figure x-data="gfGraph('p.json', '${focus ? s.id : ''}')" data-graph="p"></figure>`;
+    s.main += `<figure x-data="gfGraph('p.json', '${focus ? s.id : ''}', 0, false)" data-graph="p"></figure>`;
   };
   const shared = (edit) => findings(edit).filter((f) => f.class === 'redundant' && f.lang === 'cs').map((f) => f.detail);
   assert.deepEqual(shared(plan(false, false)), ['visual p also shown by rule:b']);
@@ -164,6 +164,36 @@ test('inaccessible, redundant, non-interactive and untested', () => {
   const { rows } = inventory(s);
   assert.deepEqual(classes(rows.find((r) => r.entity === 'rule:a').findings), ['untested']);
   assert.deepEqual(rows.find((r) => r.entity === 'home').pages.cs.tests, ['home.spec.mjs']);
+});
+
+test('a spec may name the kind of page it walks, and only one that exists', () => {
+  assert.deepEqual(covered('// @covers entry catalog\nx\n// @covers topic\n'), ['entry', 'catalog', 'topic']);
+  const s = (specs) => inventory({ ...site(on('a', null, (x) => { x.main += '<div x-data="gfSim(1)"></div>'; })), specs });
+  assert.deepEqual(s({ 'a.spec.mjs': '// @covers rule' }).rows.find((r) => r.entity === 'rule:a').findings, []);
+  assert.deepEqual(refusals(s({ 'a.spec.mjs': '// @covers rule ghost' })), ['a browser spec says @covers ghost, and no page is of that kind']);
+});
+
+test('a list is named by its guide kind or facet, and shared pictures of a person are no finding', () => {
+  const named = (extra) => inventory(site(on('a', null, (s) => { delete s.extra.id; Object.assign(s.extra, extra); }))).rows.map((r) => r.entity);
+  assert.ok(named({ kind: 'catalog', catalog_key: 'people' }).includes('catalog:people'));
+  assert.ok(named({ kind: 'facet', family: 'release', facet: 'role', value: 'x' }).includes('facet:release/role/x'));
+  const person = (s) => { if (['a', 'b'].includes(s.id)) s.main += '<img src="/s/gen/audience-nodes.svg" alt="">'; };
+  assert.deepEqual(findings(person), []);
+});
+
+test('code and text marked as English are not left untranslated', () => {
+  const said = (html) => findings(on('a', null, (s) => { s.extra.note = 'the next cycle opens'; s.main += html; }));
+  assert.deepEqual(said('<p>the next cycle opens</p>').map((f) => f.class), ['inconsistent']);
+  assert.deepEqual(said('<p lang="en">the next cycle opens</p>'), []);
+  assert.deepEqual(said('<code>the next cycle opens</code>'), []);
+});
+
+test('the bar refuses a new finding and an allowance that is no longer needed', () => {
+  const worse = inventory(site(on('a', 'cs', (s) => { s.title = 'cs title b'; })));
+  assert.deepEqual(bar(worse, {}), ['rule:a (cs) redundant: title shared with things/b/', 'rule:b (cs) redundant: title shared with things/a/']);
+  assert.deepEqual(bar(worse, { 'rule:a': ['redundant'], 'rule:b': ['redundant'] }), []);
+  assert.deepEqual(bar(inventory(site()), { 'rule:a': ['redundant'], gone: ['missing'] }),
+    ['site/page-bar.json still allows rule:a redundant, which is gone; remove it', 'site/page-bar.json still allows gone missing, which is gone; remove it']);
 });
 
 // A reader's path in one language, every step in place; `cut` breaks one page's links.

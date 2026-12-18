@@ -206,6 +206,16 @@ path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
 title = "Vědomé potvrzení uzavře cyklus"
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
 [[extra.trace]]
 id = "evidence.ignored.activity_is_not_confirmation"
 label = "Aktivita zaznamenána, nepotvrzuje"

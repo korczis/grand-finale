@@ -189,6 +189,26 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 [[extra.sources]]
 path = "crates/gf-wasm/src/lib.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-wasm/src/lib.rs"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 +++
 The evaluator `evaluate(plan, log, now)` is a pure function: no clock, randomness or I/O. The CLI and the browser call the same code; the browser through one entry point `gf_call(json) -> json` over a raw C ABI (the AlgoGlyph pattern, no wasm-bindgen). Tests compare the decision-trace digest of both paths.
 

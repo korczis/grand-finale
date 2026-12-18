@@ -704,6 +704,7 @@ state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-no-agreement.svg"
 trace_digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -1058,4 +1059,19 @@ name = "Vít"
 paragraph = "Vít set up a bad day in the simulation. The window passed, the ways to reach him worked and two friends signed that they could not reach him. Then he turned off two of the three nodes. The last one confirmed the state in both rounds, but its vote alone is not enough. After 2 days both rounds had ended with no agreement. The plan stopped and waits for a person. Nobody received anything, and the last node could not change that."
 perex = "Vít wants to run the plan on his own machines and tries out what a serious fault does. He turns off two nodes of three. Every other condition is met, but the plan stops and hands nothing over."
 sentence = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++

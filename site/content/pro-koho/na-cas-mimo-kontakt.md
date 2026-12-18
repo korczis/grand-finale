@@ -112,11 +112,11 @@ path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.related_audiences]]
-description = "Sdílí: Eskalace a ochranná lhůta"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
+description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy · Důvěryhodné kontakty"
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
@@ -219,6 +219,16 @@ name = "Klára"
 paragraph = "Klára, vymyšlená postava, jde na měsíc sama přes hory. V údolích signál je, nahoře ne. Nastavila si jednoduchou věc: jednou za 14 dní odejde výzva a ona má 7 dní na odpověď. Když ji zmešká, nemá z toho být poplach. Má se jí jen ozvat někdo, komu věří: sestra Lenka, kamarád Ondra nebo sousedka Hana."
 perex = "Klára bude měsíc v horách a signál tam skoro není. Nechce, aby se doma hned báli, ani aby si jejího ticha nikdo nevšiml. Plán proto nejdřív čeká na ni a teprve pak požádá sestru, kamaráda a sousedku, aby jí zavolali."
 sentence = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 
 [[extra.templates]]
 editor = "simulace/?template=trusted-person-reaches#editor"

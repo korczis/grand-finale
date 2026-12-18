@@ -62,10 +62,10 @@ node = "confirmed"
 outcome = "closed"
 
 [extra.prev]
-path = "en/simulate/project-handover-to-successor/"
+path = "en/simulate/evening-walk-home/"
 state = "effected"
-state_label = "Handed over"
-title = "Handing a project to a named successor"
+state_label = "People told"
+title = "An evening walk home: one notice and nothing more"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
@@ -95,6 +95,7 @@ state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 timeline = "gen/timeline-trusted-person-reaches.svg"
 trace_digest = "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-06-07T09:00:00Z"
@@ -246,6 +247,16 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [extra.use_case]
 description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
