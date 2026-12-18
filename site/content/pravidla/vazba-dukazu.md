@@ -20,9 +20,9 @@ status_label = "implementováno v simulovaném jádře"
 title_tag = "Důkaz je vázaný na plán, cyklus, účel a výzvu · Grand Finale"
 
 [extra.adr]
-id = "0003"
-path = ".ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
+id = "0007"
+path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
 description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."

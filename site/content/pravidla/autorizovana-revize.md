@@ -21,9 +21,9 @@ status_label = "implementováno v simulovaném jádře"
 title_tag = "Běží jen autorizovaná revize plánu · Grand Finale"
 
 [extra.adr]
-id = "0002"
-path = ".ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
+id = "0006"
+path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.audiences]]
 description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."

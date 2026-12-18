@@ -20,9 +20,9 @@ status_label = "implemented in the simulated core"
 title_tag = "A friend attests under their own identity · Grand Finale"
 
 [extra.adr]
-id = "0003"
-path = ".ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
+id = "0007"
+path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."

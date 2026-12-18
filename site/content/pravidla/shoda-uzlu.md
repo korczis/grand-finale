@@ -20,9 +20,9 @@ status_label = "simulováno"
 title_tag = "Shoda uzlů na stejném stavu · Grand Finale"
 
 [extra.adr]
-id = "0004"
-path = ".ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
+id = "0008"
+path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.applied]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."

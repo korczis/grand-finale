@@ -20,9 +20,9 @@ status_label = "implemented in the simulated core"
 title_tag = "Friends' quorum: k distinct friends with distinct keys"
 
 [extra.adr]
-id = "0004"
-path = ".ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
+id = "0008"
+path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.applied]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
