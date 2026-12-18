@@ -24,6 +24,7 @@
     "elkjs": "0.12.2",
     "flowbite": "4.0.2",
     "flowbite-typography": "1.0.5",
+    "smol-toml": "1.9.1",
     "tailwindcss": "4.3.5"
   }
 }
