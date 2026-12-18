@@ -85,3 +85,14 @@ test('the live card reports an engine that fails to load', async ({ page }) => {
   await expect(card.locator('[data-demo-status]')).toContainText('HTTP 404');
   await expect(card.locator('[data-demo-run]')).toBeEnabled();
 });
+
+test('every sidebar entry carries its icon', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const lang of ['', 'en/']) {
+    await page.goto(`${BASE}${lang}`);
+    const bare = await page.locator('#sidebar a').evaluateAll((as) => as
+      .filter((a) => !a.querySelector('svg > *'))
+      .map((a) => a.textContent.trim()));
+    expect(bare, `${lang || 'cs'}: sidebar entries without an icon`).toEqual([]);
+  }
+});
