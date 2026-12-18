@@ -1,0 +1,23 @@
+id: I0096
+milestone: M013
+title: "Grand Finale publishes its own succession plan as a simulation"
+slug: dogfood-own-succession
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The project's own single-maintainer risk is answered by a Grand Finale plan for the repository's succession, published as a simulation with its trace, as proof and example."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - "registry/"
+  - "tests/e2e/"
+depends_on:
+  - "I0090"
+acceptance_criteria:
+  - "The plan validates and its simulation replays byte-identically"
+  - "The page links the plan and its trace"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

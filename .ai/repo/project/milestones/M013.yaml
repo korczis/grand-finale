@@ -1,0 +1,24 @@
+id: M013
+title: "Productization: the maintainer path, honest positioning and one real path in shadow mode"
+slug: m013
+order: 110
+priority: p1
+problem: "The atlas explains the engine, but no page tells a first audience why Grand Finale and not a free alternative, what it is not (a will), how to take part, or what is real; and no path runs anything beyond a simulation."
+outcome: "Maintainers and founders find their own path, a sourced comparison and the legal boundary; a design partner can raise their hand without the site collecting data; and one path runs as local key operations with release simulated, as ADR 0013 decides."
+scope:
+  - "registry/"
+  - "xtask/"
+  - "site/"
+  - "crates/"
+  - ".github/ISSUE_TEMPLATE/"
+  - ".ai/repo/"
+acceptance_criteria:
+  - "Every issue of the milestone is DONE on production"
+  - "No page states a price, offers hosting or claims a capability above its status tier"
+validation:
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+depends_on: []
+created_at: 2026-12-18
+updated_at: 2026-12-18

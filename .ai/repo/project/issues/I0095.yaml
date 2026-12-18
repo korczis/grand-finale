@@ -1,0 +1,25 @@
+id: I0095
+milestone: M013
+title: "A page for Czech lawyers and notaries: the boundary with a will and the custodian role"
+slug: lawyers-and-notaries
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A Czech-first page explains Grand Finale beside a will or an advance declaration, a professional's role as a quorum member or share custodian, and what remains a hypothesis (eIDAS 2 attestations)."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - "registry/"
+  - ".ai/repo/why/audiences/"
+  - "tests/e2e/"
+depends_on:
+  - "I0092"
+acceptance_criteria:
+  - "The page exists in cs and en"
+  - "Each role names its status tier"
+  - "No copy calls the product a legal instrument"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

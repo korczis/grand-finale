@@ -1,0 +1,24 @@
+id: I0097
+milestone: M013
+title: "One real path in shadow mode: signed challenge, browser-key attestations, hold; release simulated"
+slug: shadow-mode-path
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A signed-challenge check-in and 2-of-3 attestations signed with browser-generated keys run as local key operations, through the hold and stand-down, with release simulated; every carrier stays inert in the public app."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - "crates/"
+  - "registry/"
+  - "tests/"
+depends_on: []
+acceptance_criteria:
+  - "Signatures are verified, not length-checked"
+  - "No carrier sends anything from the public app"
+  - "The trace is identical in WASM and the CLI"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
