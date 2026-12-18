@@ -1,13 +1,20 @@
-{#- A titled list of links: `ltitle`, `litems`, `lid`. -#}
+{#- A titled list of links, with an optional index for atlas ids and a short note. -#}
 {%- if litems | length > 0 %}
 <section class="mt-10" aria-labelledby="{{ lid }}">
   <h2 id="{{ lid }}" class="mb-3 text-xl font-bold text-heading">{{ ltitle }}</h2>
-  <ul class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
-    {%- for it in litems %}
-    <li><a href="{{ base }}{{ it.path }}" class="flex min-h-11 flex-col gap-1 p-4 hover:bg-neutral-secondary-soft">
+  {%- if lnote is defined and lnote %}<p class="mb-3 max-w-3xl text-sm text-body">{{ lnote }}</p>{% endif %}
+  <ul class="{% if lid == 'scenario-connectors' %}grid gap-px overflow-hidden rounded-base border border-default bg-neutral-secondary-medium sm:grid-cols-2{% else %}divide-y divide-default rounded-base border border-default bg-neutral-primary{% endif %}">
+    {%- for item in litems %}
+    {%- set it = item %}{% if lindex is defined and lindex %}{% set it = lindex[item] %}{% endif %}
+    <li{% if lid == "use-cases" and it.sim %} class="flex flex-wrap items-center justify-between gap-x-3 pe-4"{% endif %}>
+      <a href="{{ base }}{{ it.path }}" class="flex min-h-11 min-w-0 flex-col gap-1 bg-neutral-primary p-4 hover:bg-neutral-secondary-soft">
       <span class="flex flex-wrap items-center gap-2 font-medium text-fg-brand">{{ it.title }}</span>
       {%- if it.description %}<span class="text-base sm:text-sm text-body">{{ it.description }}</span>{% endif %}
-    </a></li>
+      </a>
+      {%- if lid == "use-cases" and it.sim %}
+      <a href="{{ base }}{{ it.sim }}" class="ms-4 mb-3 inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-3 text-sm font-medium text-fg-brand hover:bg-neutral-secondary-soft sm:my-2" aria-label="{{ trans(key='open_simulation', lang=lang) }} · {{ it.title }}" data-scenario-simulation>{{ trans(key="open_simulation", lang=lang) }} <span aria-hidden="true">→</span></a>
+      {%- endif %}
+    </li>
     {%- endfor %}
   </ul>
 </section>

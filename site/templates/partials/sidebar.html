@@ -1,35 +1,69 @@
-{#- Flowbite Pro application shell: the sidebar. A Flowbite drawer on phones (opened by the
-    navbar's toggle), persistent from lg on every page. The product sections come first, from nav_order; the
-    sections listed in engineers_keys (registry/site.toml) form the engineers' door at the bottom,
-    so the pitch stays product-first and every technical page stays one click away. site.js
-    bridges the drawer's aria-hidden and inert to the viewport. -#}
+{#- One localized sidebar on every page. The generator projects the links from the same
+    pages that power the indexes; disclosure buttons keep those overview pages clickable. -#}
 {%- set cur = ex.path | default(value="") %}
-<aside id="sidebar" class="fixed start-0 top-0 z-40 h-screen w-64 -translate-x-full border-e border-default bg-neutral-primary pt-16 transition-transform lg:z-20 lg:translate-x-0" data-persistent="lg" aria-label="Sidebar" tabindex="-1">
-  <div class="flex h-full flex-col overflow-y-auto px-3 py-4">
-    <ul class="space-y-1 font-medium">
-      {%- set eng = trans(key="engineers_keys", lang=lang) | split(pat=" ") %}
-      {%- for k in trans(key="nav_order", lang=lang) | split(pat=" ") %}{% if k in eng %}{% continue %}{% endif %}{% set p = trans(key="path_" ~ k, lang=lang) %}
-      {%- set active = cur != "" and cur is starting_with(pat=p) %}
-      <li><a href="{{ base }}{{ p }}" class="group flex min-h-11 items-center gap-3 rounded-base px-3 {% if active %}bg-neutral-secondary-medium text-heading{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if active %} aria-current="page"{% endif %}>
-        <svg class="h-5 w-5 shrink-0 {% if active %}text-fg-brand{% else %}text-body-subtle group-hover:text-fg-brand{% endif %}" aria-hidden="true" fill="none" viewBox="0 0 24 24">{% if k == "how" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>{% elif k == "audiences" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 19h4a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-2m-2.236-4a3 3 0 1 0 0-4M3 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>{% elif k == "use_cases" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.03v13m0-13c-2.819-.831-4.715-1.076-8.029-1.023A.99.99 0 0 0 3 6v11c0 .563.466 1.014 1.03 1.007 3.122-.043 5.018.212 7.97 1.023m0-13c2.819-.831 4.715-1.076 8.029-1.023A.99.99 0 0 1 21 6v11c0 .563-.466 1.014-1.03 1.007-3.122-.043-5.018.212-7.97 1.023"/>{% elif k == "academy" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9l9-5 9 5-9 5-9-5Zm4 2.2V16c2.8 2.6 7.2 2.6 10 0v-4.8M21 9v7"/>{% elif k == "features" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.143 4H4.857A.857.857 0 0 0 4 4.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 10 9.143V4.857A.857.857 0 0 0 9.143 4Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 20 9.143V4.857A.857.857 0 0 0 19.143 4Zm-10 10H4.857a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286A.857.857 0 0 0 9.143 14Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286a.857.857 0 0 0-.857-.857Z"/>{% elif k == "rules" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4"/>{% elif k == "simulate" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 18V6l8 6-8 6Z"/>{% elif k == "architecture" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>{% elif k == "faq" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>{% endif %}</svg>
-        <span>{{ trans(key="nav_" ~ k, lang=lang) }}</span></a></li>
-      {%- endfor %}
+{%- set branches = config.extra.sidebar[lang] %}
+{%- set engineers = trans(key="engineers_keys", lang=lang) | split(pat=" ") %}
+{%- set base_link = "flex min-h-11 items-center gap-3 rounded-base px-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand" %}
+{%- set highlight = "bg-neutral-secondary-medium font-semibold text-heading" %}
+{%- set idle = "text-body hover:bg-neutral-secondary-soft hover:text-heading" %}
+{%- set toggle = "absolute end-0 top-0 flex size-11 cursor-pointer list-none items-center justify-center rounded-base text-body hover:bg-neutral-secondary-soft focus-visible:outline-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden" %}
+{%- set chevron = '<svg class="size-4 group-open:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg>' %}
+<aside id="sidebar" class="invisible fixed start-0 top-0 z-40 flex h-dvh w-80 max-w-[90vw] -translate-x-full flex-col border-e border-default bg-neutral-primary transition-transform aria-[modal=true]:visible motion-reduce:transition-none lg:visible lg:z-20 lg:w-64 lg:translate-x-0 lg:pt-16" aria-labelledby="sidebar-title" tabindex="-1">
+  <div class="flex h-16 shrink-0 items-center justify-between border-b border-default px-4 lg:sr-only">
+    <h2 id="sidebar-title" class="font-semibold text-heading">{{ trans(key="sidebar", lang=lang) }}</h2>
+    <button type="button" class="{{ base_link }} {{ idle }} min-w-11 justify-center lg:hidden" data-drawer-hide="sidebar" aria-label="{{ trans(key='sidebar_close', lang=lang) }}">
+      <svg class="size-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4" aria-labelledby="sidebar-title" data-sidebar-scroll>
+    {%- for group in ["product", "project"] %}
+    {%- if group == "project" %}<p class="mt-4 border-t border-default px-3 pt-4 pb-2 text-sm font-semibold text-body-subtle">{{ trans(key="project", lang=lang) }}</p>{% endif %}
+    <ul class="space-y-1">
+    {%- for k in trans(key="nav_order", lang=lang) | split(pat=" ") %}
+      {%- if (group == "product" and k in engineers) or (group == "project" and k not in engineers) %}{% continue %}{% endif %}
+      {%- set p = trans(key="path_" ~ k, lang=lang) %}
+      {%- set title = trans(key="nav_" ~ k, lang=lang) %}
+      {%- set expanded = cur != "" and cur is starting_with(pat=p) %}
+      {%- set children = branches[k] | default(value=[]) %}
+      <li class="relative" data-sidebar-section="{{ k }}">
+        <a href="{{ base }}{{ p }}" class="group {{ base_link }} {% if expanded %}{{ highlight }}{% else %}{{ idle }}{% endif %}{% if children | length > 0 %} pe-12{% endif %}"{% if cur == p %} aria-current="page"{% endif %}>
+        <svg class="h-5 w-5 shrink-0 {% if expanded %}text-fg-brand{% else %}text-body-subtle group-hover:text-fg-brand{% endif %}" aria-hidden="true" fill="none" viewBox="0 0 24 24">{% if k == "how" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>{% elif k == "audiences" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 19h4a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-2m-2.236-4a3 3 0 1 0 0-4M3 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>{% elif k == "use_cases" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.03v13m0-13c-2.819-.831-4.715-1.076-8.029-1.023A.99.99 0 0 0 3 6v11c0 .563.466 1.014 1.03 1.007 3.122-.043 5.018.212 7.97 1.023m0-13c2.819-.831 4.715-1.076 8.029-1.023A.99.99 0 0 1 21 6v11c0 .563-.466 1.014-1.03 1.007-3.122-.043-5.018.212-7.97 1.023"/>{% elif k == "academy" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9l9-5 9 5-9 5-9-5Zm4 2.2V16c2.8 2.6 7.2 2.6 10 0v-4.8M21 9v7"/>{% elif k == "features" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.143 4H4.857A.857.857 0 0 0 4 4.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 10 9.143V4.857A.857.857 0 0 0 9.143 4Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286A.857.857 0 0 0 20 9.143V4.857A.857.857 0 0 0 19.143 4Zm-10 10H4.857a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286A.857.857 0 0 0 9.143 14Zm10 0h-4.286a.857.857 0 0 0-.857.857v4.286c0 .473.384.857.857.857h4.286a.857.857 0 0 0 .857-.857v-4.286a.857.857 0 0 0-.857-.857Z"/>{% elif k == "connectors" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-5.7-5.7L12 5.6m0 12.8-1.3 1.3A4 4 0 0 1 5 14l3-3a4 4 0 0 1 6 0"/>{% elif k == "rules" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4"/>{% elif k == "simulate" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 18V6l8 6-8 6Z"/>{% elif k == "architecture" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>{% elif k == "faq" %}<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>{% endif %}</svg>
+          <span>{{ title }}</span>
+        </a>
+        {%- if children | length > 0 %}
+        <details{% if expanded %} open{% endif %}>
+          <summary class="group {{ toggle }}" aria-label="{{ trans(key='sidebar_children', lang=lang) }} · {{ title }}">{{ chevron | safe }}</summary>
+          <ul class="ms-4 mt-1 space-y-0.5 border-s border-default ps-2">
+          {%- for child in children %}
+            {%- set sub = child.children | default(value=[]) %}
+            <li class="relative">
+              <a href="{{ base }}{{ child.path }}" class="{{ base_link }} {% if cur is starting_with(pat=child.path) %}{{ highlight }}{% else %}{{ idle }}{% endif %}{% if sub | length > 0 %} pe-12{% endif %}"{% if cur == child.path %} aria-current="page"{% endif %}>{{ child.title }}</a>
+              {%- if sub | length > 0 %}
+              <details{% if cur is starting_with(pat=child.path) %} open{% endif %}>
+                <summary class="group {{ toggle }}" aria-label="{{ trans(key='sidebar_children', lang=lang) }} · {{ child.title }}">{{ chevron | safe }}</summary>
+                <ul class="ms-3 mt-1 space-y-0.5 border-s border-default ps-2">
+                {%- for leaf in sub %}
+                  <li><a href="{{ base }}{{ leaf.path }}" class="{{ base_link }} {% if cur == leaf.path %}{{ highlight }}{% else %}{{ idle }}{% endif %}"{% if cur == leaf.path %} aria-current="page"{% endif %}>{{ leaf.title }}</a></li>
+                {%- endfor %}
+                </ul>
+              </details>
+              {%- endif %}
+            </li>
+          {%- endfor %}
+          </ul>
+        </details>
+        {%- endif %}
+      </li>
+    {%- endfor %}
     </ul>
-    <div class="mt-auto border-t border-default pt-4">
-      <p class="mb-2 px-3 text-sm font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="project", lang=lang) }}</p>
-      <ul class="space-y-1 font-medium">
-        {%- for k in eng %}{% set p = trans(key="path_" ~ k, lang=lang) %}{% set active = cur != "" and cur is starting_with(pat=p) %}
-        <li><a href="{{ base }}{{ p }}" class="group flex min-h-11 items-center gap-3 rounded-base px-3 {% if active %}bg-neutral-secondary-medium text-heading{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if active %} aria-current="page"{% endif %}>
-          <svg class="h-5 w-5 shrink-0 {% if active %}text-fg-brand{% else %}text-body-subtle group-hover:text-fg-brand{% endif %}" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 8-4 4 4 4m8 0 4-4-4-4m-2-3-4 14"/></svg>
-          <span>{{ trans(key="nav_" ~ k, lang=lang) }}</span></a></li>
-        {%- endfor %}
+    {%- endfor %}
+    <ul class="mt-2 space-y-1 border-t border-default pt-2">
         <li><a href="{{ config.extra.repo_url }}" class="group flex min-h-11 items-center gap-3 rounded-base px-3 text-body hover:bg-neutral-secondary-soft hover:text-heading">
           <svg class="h-5 w-5 shrink-0 text-body-subtle group-hover:text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14 21 3m0 0h-6m6 0v6M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
           <span>{{ trans(key="engineers_source", lang=lang) }}</span></a></li>
         <li><a href="{{ config.extra.repo_url }}/wiki" class="group flex min-h-11 items-center gap-3 rounded-base px-3 text-body hover:bg-neutral-secondary-soft hover:text-heading">
           <svg class="h-5 w-5 shrink-0 text-body-subtle group-hover:text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.03v13m0-13c-2.82-.83-4.72-1.08-8.03-1.02A.99.99 0 0 0 3 6v11c0 .56.47 1.01 1.03 1.01 3.12-.05 5.02.21 7.97 1.02m0-13c2.82-.83 4.72-1.08 8.03-1.02A.99.99 0 0 1 21 6v11c0 .56-.47 1.01-1.03 1.01-3.12-.05-5.02.21-7.97 1.02"/></svg>
           <span>{{ trans(key="engineers_wiki", lang=lang) }}</span></a></li>
-      </ul>
-    </div>
-  </div>
+    </ul>
+  </nav>
 </aside>
