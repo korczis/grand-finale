@@ -3324,6 +3324,8 @@ fn sidebar(pages: &[Page], lang: &str) -> Value {
             .map(move |p| json!({"title": p.title, "path": p.path, "children": entries(detail)}))
     })
     .collect();
+    // The API page stands with the technical pages.
+    let technical = [entries(Kind::ArchPage), entries(Kind::Api)].concat();
     json!({
         "audiences": entries(Kind::Audience),
         "use_cases": entries(Kind::UseCase),
@@ -3332,7 +3334,7 @@ fn sidebar(pages: &[Page], lang: &str) -> Value {
         "connectors": families,
         "rules": entries(Kind::Rule),
         "simulate": entries(Kind::Simulation),
-        "architecture": entries(Kind::ArchPage),
+        "architecture": technical,
     })
 }
 
@@ -3555,7 +3557,7 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
         all.insert("guide_order".into(), keys.join(" "));
         all.insert(
             "nav_order".into(),
-            "how audiences use_cases academy features connectors rules simulate architecture api faq about"
+            "how audiences use_cases academy features connectors rules simulate architecture faq about"
                 .into(),
         );
         for (k, v) in &all {
