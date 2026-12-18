@@ -9,6 +9,7 @@ weight = 1
 alt = "en/how-it-works/"
 alt_lang = "en"
 graph = "gen/plan.svg"
+graph_src = "gen/graph/journalist.cs.json"
 intro = "Plán je graf jednoho cyklu. Plánovač ho opakuje, systém ho vyhodnocuje nad deníkem podepsaných důkazů a vytváří jen záměry; sám nikdy nic neodešle."
 kind = "how"
 lang = "cs"
@@ -196,6 +197,7 @@ label = "Missed: check again next cycle"
 [extra.sim]
 cycles = 1
 data = "sim/silent-release.json"
+graph = "gen/graph/journalist.cs.json"
 now = "2027-01-16T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
