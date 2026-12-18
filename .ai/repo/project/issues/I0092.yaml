@@ -1,0 +1,23 @@
+id: I0092
+milestone: M013
+title: "The FAQ answers legal status: not a will, the advance declaration, data of the deceased, hosting intent"
+slug: faq-legal-status
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The FAQ says Grand Finale is not a will and transfers no ownership, links the Czech advance declaration (§ 38) and the will register, explains GDPR recital 27, and states that hosting and prices are undecided."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - "registry/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Each answer exists in cs and en"
+  - "Each legal answer links its source"
+  - "A test refuses 'závěť' or 'will' claimed as what the product is"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

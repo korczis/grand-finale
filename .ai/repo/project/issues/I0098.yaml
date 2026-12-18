@@ -1,0 +1,23 @@
+id: I0098
+milestone: M013
+title: "ADR 0009's encrypted bundle is the first real release"
+slug: threshold-bundle
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Per-recipient encryption on the principal's device and a k-of-n content key, so an operator holds ciphertext only, implemented before any hosted release exists."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - "crates/"
+  - "tests/"
+depends_on:
+  - "I0097"
+acceptance_criteria:
+  - "The operator holds ciphertext only, proven by a test"
+  - "k-1 shares reveal nothing, proven by a test"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
