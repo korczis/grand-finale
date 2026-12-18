@@ -44,11 +44,11 @@ path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.connectors_detection]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -638,7 +638,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.steps]]
 at = "2027-01-28T09:00:00Z"

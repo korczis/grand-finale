@@ -56,7 +56,7 @@ id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak dvě oddělené cesty: dopis k jednomu příjemci, zapečetěný archiv k druhému."
 path = "pro-koho/digitalni-pozustalost/"
-situation = "Jana třídí rodinné fotografie a připravuje osobní dopis pro dceru. Chce, aby se archiv dostal k bratrovi a dopis jen k dceři – ale nikdy omylem nebo bez splnění jejích podmínek."
+situation = "Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
@@ -65,7 +65,7 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Ilustrace: telefon s otazníkem a přítelkyně, která podepsaným potvrzením odpovídá, že tě zastihla."
 path = "pro-koho/rodina-a-pratele/"
-situation = "Ana dostane žádost: potvrď do tří dnů, jestli jsi Janu zastihla. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
+situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
@@ -74,7 +74,7 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Ilustrace: přeškrtnutý signál, otazník neznámého stavu a symbol pauzy místo eskalace."
 path = "pro-koho/novinari/"
-situation = "Tomáš je na reportáži. Uprostřed týdne přestane fungovat SMS brána a monitor Git kanálu nic nehlásí. Důvěryhodná osoba potřebuje vědět, jestli Tomáš mlčí, nebo jestli se jen nedá ověřit."
+situation = "Tomáš, vymyšlená postava, je na reportáži v místě se slabým signálem. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešná eskalace by pro něj znamenala, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, zatímco on jen nemá signál."
 title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
@@ -83,7 +83,7 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Ilustrace: zapečetěná obálka se zámkem, ochranná lhůta a jediný určený příjemce."
 path = "pro-koho/whistlebloweri/"
-situation = "Petra připravila balík pro jednoho konkrétního novináře. Chce, aby ho nikdo nepředal dřív, než všechny podmínky platí, a aby ho mohla kdykoli během ochranné lhůty zastavit."
+situation = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka, které si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
@@ -92,7 +92,7 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
 path = "pro-koho/konfliktni-oblasti/"
-situation = "Amira jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
+situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
@@ -101,7 +101,7 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
 path = "pro-koho/integratori/"
-situation = "Vít spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
+situation = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.connector_families]]
@@ -248,7 +248,7 @@ waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.timeline]]
 at = "2027-01-14T10:00:00Z"
@@ -267,7 +267,7 @@ waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.timeline]]
 at = "2027-01-15T10:00:00Z"

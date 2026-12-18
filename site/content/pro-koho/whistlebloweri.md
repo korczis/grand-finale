@@ -9,18 +9,19 @@ weight = 4
 alt = "en/for/whistleblowers/"
 alt_lang = "en"
 at_risk = true
-decision = "Rozhoduje okamžik konce ochranné lhůty; shoda při stejné časové značce připadne odvolání."
+decision = "Rozhoduje okamžik konce ochranné lhůty: podepsané odvolání, které dorazí do té chvíle, vyhraje. Přijde-li přesně v tu chvíli, platí také odvolání."
 helps = "Uvidíš, kdo co smí a kdy se rozhoduje. Odvolání podepsané tvým klíčem během ochranné lhůty vždy vyhraje; podvržené odvolání se odmítne."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Ilustrace: zapečetěná obálka se zámkem, ochranná lhůta a jediný určený příjemce."
 kind = "audience"
 lang = "cs"
+limit = "Grand Finale nechrání tvou anonymitu ani tvé dokumenty a nenahradí bezpečný kanál pro oznámení ani právní radu."
 og_alt = "Důvěrný balík s vlastními podmínkami předání: Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
 og_image = "social/cs/audience-whistleblowers.png"
 path = "pro-koho/whistlebloweri/"
-situation = "Petra připravila balík pro jednoho konkrétního novináře. Chce, aby ho nikdo nepředal dřív, než všechny podmínky platí, a aby ho mohla kdykoli během ochranné lhůty zastavit."
-steps = ["Plán je podepsaný Petřiným klíčem; každá změna vyžaduje nový podpis.", "Okno vyprší, přátelé dosáhnou shody, servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta.", "Petra podepíše odvolání: nic se nepředá."]
+situation = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka, které si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
+steps = ["Plán je podepsaný Petřiným klíčem; každá změna vyžaduje nový podpis.", "Okno vyprší, dva ze tří přátel potvrdí, že ji nezastihli, a servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta; do jejího konce může Petra vše zastavit.", "Petra podepíše odvolání svým klíčem: nic se nepředá a cyklus se uzavře."]
 title_tag = "Důvěrný balík s vlastními podmínkami předání · Grand Finale"
 
 [[extra.academy_links]]
@@ -237,7 +238,7 @@ text = "Neshoda serverů plánu nebo neúplné pozorování plán pozastaví."
 [[extra.consequences]]
 key = "effect"
 label = "Když jsou splněné podmínky účinku"
-text = "Předání šifrovaného balíku je zatím návrh; v této verzi se simuluje předání syntetického dokumentu."
+text = "Předání šifrovaného balíku je zatím jen navržené; v této verzi se simuluje předání syntetického dokumentu."
 
 [[extra.crumbs]]
 label = "Domů"

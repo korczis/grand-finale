@@ -8,19 +8,20 @@ weight = 3
 [extra]
 alt = "pro-koho/novinari/"
 alt_lang = "cs"
-at_risk = false
-decision = "The number of channels verified healthy for the whole window decides (here at least two of three)."
-helps = "Silence counts only when the channels are verifiably healthy and complete for the whole window. Otherwise the state is unknown and no irreversible step starts."
+at_risk = true
+decision = "What decides is how many channels were verified healthy for the whole seven-day window: the plan wants at least two of three, and here there is only one."
+helps = "Silence alone proves nothing. Silence counts only when the channels are verifiably healthy and complete for the whole window. Otherwise the state is unknown and no irreversible step starts."
 id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
 kind = "audience"
 lang = "en"
+limit = "Grand Finale protects neither you nor your sources: it does not encrypt your communication, hide your location or warn anyone in real time."
 og_alt = "A journalist off the grid: an outage is not silence: What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 og_image = "social/en/audience-journalists.png"
 path = "en/for/journalists/"
-situation = "Tomáš is on assignment. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A trusted person needs to know whether Tomáš is silent or simply cannot be verified."
-steps = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses instead of escalating."]
+situation = "Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."
+steps = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses, the friends are not asked and nothing is handed over."]
 title_tag = "A journalist off the grid: an outage is not silence"
 
 [[extra.academy_links]]
@@ -36,7 +37,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -465,7 +466,7 @@ text = "An unknown observation leads to a pause and human review, never to an ef
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "Only verified silence, the friends' quorum, the plan's servers agreeing and the hold could lead to an effect."
+text = "Only verified silence, the friends' quorum, the plan's nodes agreeing and the hold could lead to an effect."
 
 [[extra.crumbs]]
 label = "Home"
@@ -508,7 +509,7 @@ description = "Shares: Evidence verification"
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.related_audiences]]
 description = "Shares: Unknown is not silence"

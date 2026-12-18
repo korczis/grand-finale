@@ -39,11 +39,11 @@ status = "implemented"
 title = "Unknown is not silence"
 
 [[extra.rules]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
@@ -311,7 +311,7 @@ waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -366,7 +366,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 node = "release"
 node_kind = "action"
@@ -397,7 +397,7 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [extra.use_case]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

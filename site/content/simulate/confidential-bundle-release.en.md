@@ -278,7 +278,7 @@ waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -333,7 +333,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 node = "release"
 node_kind = "action"
@@ -379,7 +379,7 @@ offset = "+10d12h"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.use_case]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

@@ -51,7 +51,7 @@ status_label = "implemented in the simulated core"
 title_tag = "Trusted contacts · Grand Finale"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -83,11 +83,11 @@ status = "implemented"
 title = "A friend attests under their own identity"
 
 [[extra.rules]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.use_cases]]
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."

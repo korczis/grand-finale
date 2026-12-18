@@ -135,6 +135,8 @@ struct Audience {
     /// protects no one yet.
     #[serde(default)]
     at_risk: bool,
+    /// The story's made-up character, named on the hub's card beside the persona.
+    name: String,
     cs: AudienceText,
     en: AudienceText,
 }
@@ -152,6 +154,32 @@ struct AudienceText {
     on_unknown: String,
     on_effect: String,
     cta: String,
+    /// Who the character is, in a word or two: the hub card's label before the name.
+    persona: String,
+    /// The hub card's one line: "Tohle jsi ty, pokud..." / "This is you if...".
+    you_if: String,
+    /// What Grand Finale does not do for this person; `limit_problems` refuses a missing or short
+    /// one. The page opens its "not yet" section with it.
+    #[serde(default)]
+    limit: String,
+}
+
+/// The fewest words an audience's `limit` may have in each language.
+const LIMIT_MIN_WORDS: usize = 8;
+
+/// An audience whose page would not say what Grand Finale does not do for its person: a `limit`
+/// missing, or under `LIMIT_MIN_WORDS` words, in either language.
+fn limit_problems(a: &Audience) -> Vec<String> {
+    LANGS
+        .iter()
+        .filter(|l| a.get(l).limit.split_whitespace().count() < LIMIT_MIN_WORDS)
+        .map(|l| {
+            format!(
+                "audience '{}' ({l}): the limit (what Grand Finale does not do for this person) is missing or under {LIMIT_MIN_WORDS} words",
+                a.id
+            )
+        })
+        .collect()
 }
 
 #[derive(Deserialize)]
@@ -1435,6 +1463,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                                     "path": route(Kind::Feature, lang, Some(slug(lang, &f.slug_cs, &f.slug_en)))}))
                     .collect::<Vec<_>>()),
             );
+            extra.insert("limit".into(), json!(t.limit));
             extra.insert(
                 "related_audiences".into(),
                 json!(related_audiences(ctx, reg, a, lang)),
@@ -1446,7 +1475,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("image_alt".into(), json!(ui(&format!("alt_{}", a.motif))));
             items.push(
                 json!({"title": t.title, "description": t.description, "path": path,
-                              "image": format!("gen/audience-{}.svg", a.motif)}),
+                              "image": format!("gen/audience-{}.svg", a.motif),
+                              "persona": format!("{} · {}", t.persona, a.name),
+                              "fiction": ui("fictional"), "you_if": t.you_if}),
             );
             pages.push(Page {
                 kind: Kind::Audience,
@@ -1470,14 +1501,12 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 body: String::new(),
             });
         }
-        pages.push(list_page(
-            reg,
-            lang,
-            Kind::Audiences,
-            "audiences",
-            items,
-            home.clone(),
-        ));
+        // The hub opens with the owner's intro and, above the fold, the simulation-only note.
+        let mut hub = list_page(reg, lang, Kind::Audiences, "audiences", items, home.clone());
+        hub.extra
+            .insert("intro".into(), json!(sec("audiences_intro")));
+        hub.extra.insert("notice".into(), json!(h.status_note));
+        pages.push(hub);
 
         // Use cases and their simulations.
         let mut items = Vec::new();
@@ -2301,6 +2330,7 @@ fn check_registry(ctx: &mut Ctx) {
                 ));
             }
         }
+        probs.extend(limit_problems(a));
         for u in std::iter::once(&a.use_case).chain(&a.also) {
             if !has("use_case", u) {
                 probs.push(format!("audience '{}': unknown use case '{u}'", a.id));
@@ -2954,4 +2984,56 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         connectors::cards(&reg, lang, &mut write)?;
     }
     Ok(n)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn audiences_toml() -> String {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        std::fs::read_to_string(root.join("registry/audiences.toml")).expect("audiences.toml")
+    }
+
+    fn audiences(text: &str) -> Vec<Audience> {
+        toml::from_str::<AudienceFile>(text)
+            .expect("parses")
+            .audience
+    }
+
+    #[test]
+    fn every_registered_audience_says_what_it_does_not_do() {
+        for a in audiences(&audiences_toml()) {
+            assert_eq!(limit_problems(&a), Vec::<String>::new(), "{}", a.id);
+        }
+    }
+
+    #[test]
+    fn a_limit_left_out_of_the_registry_is_refused_in_its_language() {
+        let without: String = audiences_toml()
+            .lines()
+            .filter(|l| !l.starts_with("cs.limit = "))
+            .map(|l| format!("{l}\n"))
+            .collect();
+        let all = audiences(&without);
+        assert!(!all.is_empty());
+        for a in &all {
+            assert_eq!(
+                limit_problems(a),
+                vec![format!(
+                    "audience '{}' (cs): the limit (what Grand Finale does not do for this person) is missing or under {LIMIT_MIN_WORDS} words",
+                    a.id
+                )]
+            );
+        }
+    }
+
+    #[test]
+    fn a_limit_under_eight_words_is_refused() {
+        let mut a = audiences(&audiences_toml()).remove(0);
+        a.en.limit = "It does not do this for you.".into();
+        let problems = limit_problems(&a);
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].contains("(en)"), "{problems:?}");
+    }
 }

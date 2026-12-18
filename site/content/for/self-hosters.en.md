@@ -16,10 +16,11 @@ image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
 kind = "audience"
 lang = "en"
+limit = "Grand Finale runs nothing for you: no hosted service, no backups and no monitoring of your machines."
 og_alt = "For integrators and self-hosters: one plan, one decision: Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 og_image = "social/en/audience-self-hosters.png"
 path = "en/for/self-hosters/"
-situation = "Vít runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
 title_tag = "For integrators and self-hosters: one plan, one decision"
 

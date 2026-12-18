@@ -9,18 +9,19 @@ weight = 5
 alt = "pro-koho/konfliktni-oblasti/"
 alt_lang = "cs"
 at_risk = true
-decision = "What decides is whether Amira's servers agree on the same plan, cycle, effect, round, state of the evidence and deadline."
-helps = "When the servers each see something different, nothing is swept under the carpet: the round fails, the plan waits, and after recovery a new round decides over the same verifiable state."
+decision = "What decides is whether at least two of Amira's three nodes agree on the same plan, cycle, effect, round, state of the evidence and deadline."
+helps = "When the nodes each see something different, nothing is swept under the carpet: the round fails, the plan waits, and after recovery a new round decides over the same verifiable state."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 kind = "audience"
 lang = "en"
+limit = "Grand Finale does not protect you in the field: it calls no help, warns no one in real time and knows nothing about your safety."
 og_alt = "When infrastructure fails and then comes back: How the system handles a divided network, delayed events and recovery in an uncertain situation."
 og_image = "social/en/audience-conflict-zones.png"
 path = "en/for/conflict-zones/"
-situation = "Amira travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
-steps = ["Server C is unreachable; server B acknowledges an older state of the evidence.", "The first round fails because the servers each see something different.", "The network recovers; the second round sees the same state on every server.", "Only agreement and the hold allow the simulated effect."]
+situation = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
+steps = ["Node C is unreachable; node B acknowledges an older state of the evidence.", "The first round fails at its deadline because the nodes each see something different.", "The network recovers; in the second round two of three nodes see the same state and agree.", "The 24-hour hold passes with no stand-down, and the simulated effect runs."]
 title_tag = "When infrastructure fails and then comes back · Grand Finale"
 
 [[extra.academy_links]]
@@ -262,17 +263,17 @@ visibility_label = "recipients only"
 [[extra.consequences]]
 key = "confirm"
 label = "After a valid confirmation"
-text = "A confirmation or stand-down during the rounds stops the action."
+text = "A valid reply or stand-down from Amira at any time until the hold ends stops the action, even when it arrives late."
 
 [[extra.consequences]]
 key = "unknown"
 label = "When the state is unknown"
-text = "If the servers do not agree even in the last round, the plan pauses."
+text = "If the nodes do not agree even in the last round, the plan pauses."
 
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "The effect happens only after agreement in some round and the end of the hold."
+text = "The effect happens only after agreement and the hold. In this scenario no message from Amira arrives. A message that arrived only after the effect would merely be recorded as late: the effect stands and history is not rewritten."
 
 [[extra.crumbs]]
 label = "Home"

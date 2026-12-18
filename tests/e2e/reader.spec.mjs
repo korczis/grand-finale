@@ -164,15 +164,39 @@ test('how it works: pictures follow the theme at real size, markers never overla
   expect(page.consoleErrors).toEqual([]);
 });
 
-test('an audience at risk is told plainly that this release protects no one yet', async ({ page }) => {
-  await page.goto(`${BASE}pro-koho/novinari/`);
+test('an audience at risk is told plainly that this version protects no one yet', async ({ page }) => {
+  await page.goto(`${BASE}pro-koho/rodina-a-pratele/`);
   await expect(page.locator('[data-at-risk]')).toHaveCount(0);
-  for (const url of ['en/for/whistleblowers/', 'en/for/conflict-zones/']) {
+  for (const [url, says] of [['pro-koho/novinari/', 'Zatím nikoho nechrání.'], ['en/for/journalists/', 'protects no one yet'],
+    ['en/for/whistleblowers/', 'protects no one yet'], ['en/for/conflict-zones/', 'protects no one yet']]) {
     const r = await page.goto(`${BASE}${url}`);
     expect(r.status()).toBe(200);
-    await expect(page.locator('[data-at-risk]')).toContainText('protects no one yet');
+    const note = page.locator('[data-at-risk]');
+    await expect(note).toContainText(says);
+    // Generic and honest: it sends nobody to an organisation it does not name.
+    await expect(note).not.toContainText(/organi[sz]ac/i);
   }
   await expect(page.locator('#story ~ p').first()).toContainText('Amira');
+});
+
+test('the stories end honestly: what happens to late messages, the letter, and what it is not', async ({ page }) => {
+  // Conflict zones: no message arrives in the scenario; one after the effect is only recorded late.
+  await page.goto(`${BASE}en/for/conflict-zones/`);
+  await expect(page.locator('[data-consequence=effect]')).toContainText('recorded as late');
+  await expect(page.locator('[data-consequence=confirm]')).toContainText('until the hold ends');
+  // Digital legacy: the letter is resolved from the plan, and the page says it is not a will.
+  await page.goto(`${BASE}pro-koho/digitalni-pozustalost/`);
+  await expect(page.locator('[data-consequence=effect]')).toContainText('Dopis tento plán nepředá nikomu');
+  await expect(page.locator('[data-own-limit]')).toContainText('není závěť');
+  // Journalists: the stakes of a false escalation are stated.
+  await page.goto(`${BASE}en/for/journalists/`);
+  await expect(page.locator('#story ~ p').first()).toContainText('A false escalation would mean');
+  // Whistleblowers: Petra's stand-down has its motive, and the story never calls the handover a release.
+  await page.goto(`${BASE}en/for/whistleblowers/`);
+  await expect(page.locator('#story ~ p').first()).toContainText('wants to decide about the handover herself');
+  for (const part of ['header h1', 'header p', '#helps ~ p', '#story ~ p', '#story ~ ol', '#decision-h ~ p', '#cons ~ div', '#not-yet ~ p']) {
+    for (const text of await page.locator(part).allInnerTexts()) expect(text, part).not.toMatch(/\breleas/i);
+  }
 });
 
 test('theme toggle switches html.dark and keeps it across a reload', async ({ page }) => {

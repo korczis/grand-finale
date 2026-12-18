@@ -111,7 +111,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Jakákoli odpověď, potvrzení přítele, potvrzení uzlu nebo odvolání."
+text = "Jakákoli odpověď, potvrzení přítele, potvrzení serveru nebo odvolání."
 
 [[extra.table]]
 key = "conditions"

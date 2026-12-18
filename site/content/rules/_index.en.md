@@ -54,11 +54,11 @@ status_label = "implemented in the simulated core"
 title = "A friend attests under their own identity"
 
 [[extra.items]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 path = "en/rules/friends-quorum/"
 status = "implemented"
 status_label = "implemented in the simulated core"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.items]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

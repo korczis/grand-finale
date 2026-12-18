@@ -7,8 +7,10 @@ title = "Who it is for"
 [extra]
 alt = "pro-koho/"
 alt_lang = "cs"
+intro = "This is not a will. This is a plan for the moment you stop checking in: you decide who receives what, when, and what must hold first. Silence alone proves nothing. The plan wants evidence, friends' confirmation and a hold, and when something cannot be verified, it pauses. Below are the stories of made-up people, each with one deciding moment. Find the one closest to your situation."
 kind = "list-audiences"
 lang = "en"
+notice = "The project is at the simulation stage: every channel and effect is simulated, all data is synthetic. Do not use it to protect people at risk."
 og_alt = "Who it is for: Six situations, six stories: digital legacy, family and friends, journalists, whistleblowers, conflict zones, self-hosters."
 og_image = "social/en/page-audiences.png"
 path = "en/for/"
@@ -20,37 +22,55 @@ path = "en/"
 
 [[extra.items]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+fiction = "made-up character"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
+persona = "Keeper of the family archive · Jana"
 title = "A digital legacy you stay in control of"
+you_if = "This is you if you want to decide in advance who receives the family photographs and letters, and never by mistake."
 
 [[extra.items]]
 description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+fiction = "made-up character"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
+persona = "Friend · Ana"
 title = "What a friend sees when asked to confirm"
+you_if = "This is you if someone close asked you to confirm, and you want to know what your signature means and what it does not."
 
 [[extra.items]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+fiction = "made-up character"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
+persona = "Journalist · Tomáš"
 title = "A journalist off the grid: an outage is not silence"
+you_if = "This is you if you work where the signal drops out, and you do not want an outage read as your silence."
 
 [[extra.items]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+fiction = "made-up character"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+persona = "Whistleblower · Petra"
+title = "A confidential bundle with its own handover conditions"
+you_if = "This is you if you want confidential documents to reach only the people you choose, and only under the conditions you set."
 
 [[extra.items]]
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+fiction = "made-up character"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
+persona = "Aid worker · Amira"
 title = "When infrastructure fails and then comes back"
+you_if = "This is you if you work in an unstable region and want to know what the plan does when its nodes lose each other for a while."
 
 [[extra.items]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+fiction = "made-up character"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
+persona = "Server administrator · Vít"
 title = "For integrators and self-hosters: one plan, one decision"
+you_if = "This is you if you want to run the plan on your own machines and read every rule first."
 +++

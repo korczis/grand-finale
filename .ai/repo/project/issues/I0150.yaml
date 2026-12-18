@@ -1,0 +1,32 @@
+id: I0150
+milestone: M013
+title: "Every audience story meets the bar, with what Grand Finale does not do for its person"
+slug: audience-stories-meet-the-bar
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each audience page tells a story the registry and the engine back (journalists warned and told the stakes of a false escalation, Petra's stand-down given its motive and 'handover' for the document in English, Amira's ending read from the partition-recovery trace, Jana's letter resolved from the family-legacy plan and the page saying it is not a will, the friends' quorum title read as a count), uses one term for coordinators per language, opens its 'not yet' section with a per-audience limit the registry check enforces, and the /pro-koho/ hub opens with an intro, the simulation notice above the fold and a persona, name and 'this is you if' line per card."
+why: "A peer's reader audit of 2026-12-18 against the bar of PR #52 (rule project.audience-pages-meet-the-bar): the journalist page had no danger notice, Petra stood down with no motive, the conflict-zones ending fired an effect after 'the network recovers' and named an unnamed protecting organisation, the daughter's letter 'waited for its own rule' that no plan has, 'k různých přátel' read as the preposition k, and the hub had 170 words, no intro and bare cards."
+scope:
+  - "registry/"
+  - "xtask/src/site.rs"
+  - "site/templates/gf/"
+  - "site/content/"
+  - "site/config.toml"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/audience-pages-meet-the-bar.v1.md"
+depends_on: [I0147, I0148, I0149]
+acceptance_criteria:
+  - "The registry check refuses an audience whose limit is missing or under 8 words in either language, and a unit test proves it"
+  - "Every audience page opens 'what it does not do for you yet' with its own limit, once, repeating no derived feature limit"
+  - "The hub shows its intro, the simulation-only notice above the fold at 390 px, and a persona label, name and 'this is you if' line on every card"
+  - "The journalist, whistleblower and conflict-zone pages carry the 'it protects no one yet' notice, and it names no organisation"
+  - "No story states behaviour the engine does not have: the conflict-zones ending follows the partition-recovery trace and the letter follows the family-legacy plan"
+validation:
+  - "cargo test --workspace --locked"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit and the production walk with GF_LIVE=1"
+created_at: 2026-12-18
+updated_at: 2026-12-18
