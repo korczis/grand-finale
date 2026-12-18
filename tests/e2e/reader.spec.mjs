@@ -191,3 +191,25 @@ test('desktop landing: full-bleed, the sidebar a drawer behind the menu button',
     await expect(sidebar.locator('a').first()).toBeInViewport();
   }
 });
+
+// The landing is full-bleed (its sidebar is a drawer), so from lg up the navbar carries the
+// product sections and the drawer toggle is hidden (site-audit responsive.nav-collapse).
+for (const lang of ['', 'en/']) {
+  test(`landing ${lang || 'cs'}: a desktop nav replaces the drawer toggle from lg`, async ({ page }) => {
+    const toggle = page.locator('nav [data-drawer-toggle=sidebar]');
+    const nav = page.locator('[data-landing-nav]');
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.goto(`${BASE}${lang}`);
+    await expect(toggle).toBeHidden();
+    await expect(nav).toBeVisible();
+    const links = await nav.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    const side = await page.locator('#sidebar a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(links.length).toBeGreaterThanOrEqual(6);
+    for (const l of links) expect(side).toContain(l);
+    const over = await page.evaluate(() => document.querySelector('nav[aria-label=Main] > div').scrollWidth > innerWidth);
+    expect(over).toBe(false);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await expect(toggle).toBeVisible();
+    await expect(nav).toBeHidden();
+  });
+}
