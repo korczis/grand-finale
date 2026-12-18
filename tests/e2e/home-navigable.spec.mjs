@@ -4,10 +4,31 @@
 // of links (`data-link-index`): its heading titles the list, and every card in it must be a link.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, LIVE, ROOT, expect, fileFor, test } from './fixtures.mjs';
+import { BASE, LIVE, ROOT, expect, fileFor, hostAnswer, test } from './fixtures.mjs';
 
 // The promises of the registry, counted rather than typed.
 const PROMISES = fs.readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8').match(/^\[\[promise\]\]$/gm).length;
+
+// A host that answers with each status in turn and stays at the last one.
+const host = (...statuses) => {
+  const asked = [];
+  return {
+    asked,
+    get: async (url) => { asked.push(url); const s = statuses[Math.min(asked.length, statuses.length) - 1]; return { status: () => s }; },
+  };
+};
+
+test('the live check asks again after a 5xx, and refuses one that stays and any 404', async () => {
+  const url = `${BASE}en/`;
+  for (const [statuses, status, times] of [
+    [[200], 200, 1], [[503, 200], 200, 2], [[503, 502, 500, 200], 200, 4],
+    [[503], 503, 4], [[404, 200], 404, 1], [[503, 404, 200], 404, 2],
+  ]) {
+    const h = host(...statuses);
+    expect((await hostAnswer(h, url, { wait: 0 })).status(), statuses.join()).toBe(status);
+    expect(h.asked, statuses.join()).toEqual(Array(times).fill(url));
+  }
+});
 
 for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
   test(`every heading and card on the ${locale} home page leads to its page`, async ({ page }) => {
@@ -34,7 +55,7 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
     const hrefs = new Set(await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.href.split('#')[0])));
     for (const href of hrefs) {
       if (!href.startsWith(BASE)) expect(href, href).toMatch(/^https:\/\//);
-      else if (LIVE) expect((await page.request.get(href)).status(), href).toBe(200);
+      else if (LIVE) expect((await hostAnswer(page.request, href)).status(), href).toBe(200);
       else expect(fileFor(href), href).not.toBeNull();
     }
 
@@ -52,7 +73,7 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
       if (new RegExp(`^${BASE}${home}(pravidla|rules)/[a-z0-9-]+/$`).test(href)) continue;
       const [url, anchor] = href.split('#');
       expect(url, engine).toMatch(new RegExp(`^${BASE}${home}(simulace|simulate)/[a-z0-9-]+/$`));
-      const html = LIVE ? await (await page.request.get(url)).text() : fs.readFileSync(fileFor(url), 'utf8');
+      const html = LIVE ? await (await hostAnswer(page.request, url)).text() : fs.readFileSync(fileFor(url), 'utf8');
       expect(html, `${engine} at #${anchor}`).toMatch(new RegExp(`id="${anchor}"[^>]*data-rule="${engine}"`));
     }
     expect(page.consoleErrors).toEqual([]);

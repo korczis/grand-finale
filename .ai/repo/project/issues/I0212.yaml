@@ -1,0 +1,24 @@
+id: I0212
+milestone: M005
+title: "One 503 of the host does not turn the production check red"
+slug: live-check-asks-again
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The live check of the home page's links asks the host again after a 5xx, at most four times two seconds apart, as the suite's other requests already do; a 5xx that stays and any 404 still fail."
+why: "Production verify of pages run 50277281393 (5b39cbf) failed one test on a single 503 of GitHub Pages for /en/for/conflict-zones/, while two other tests of the same run opened that page with 200. A deploy is verified only by a green check, so a passing moment of the host leaves a good deploy unverified."
+scope:
+  - "tests/e2e/fixtures.mjs"
+  - "tests/e2e/home-navigable.spec.mjs"
+  - ".ai/repo/project/issues/I0212.yaml"
+depends_on: []
+acceptance_criteria:
+  - "A planted 503 followed by 200 passes after the second request; a 503 that stays is reported as 503 after four; a 404 is reported after the first"
+  - "The home page's test passes against production"
+validation:
+  - "npx playwright test -c tests/e2e/playwright.config.mjs home-navigable.spec"
+  - "GF_LIVE=1 npx playwright test -c tests/e2e/playwright.config.mjs home-navigable.spec"
+evidence_required:
+  - "the merged commit and a green verify job of its Pages run"
+created_at: 2026-12-18
+updated_at: 2026-12-18

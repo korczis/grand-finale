@@ -48,6 +48,18 @@ export function siteText(rel) {
   return execFileSync('curl', [...CURL, BASE + rel], { encoding: 'utf8' });
 }
 
+// The host's answer to one request of the live check, asked again in the same way: a 5xx that passes
+// is the host's moment, not a fault of the page (I0212). One that stays is returned, and so is a 404
+// at once, for the test to refuse.
+export async function hostAnswer(request, url, { tries = 4, wait = 2000 } = {}) {
+  let answer = await request.get(url);
+  for (let asked = 1; asked < tries && answer.status() >= 500; asked += 1) {
+    await new Promise((done) => { setTimeout(done, wait); });
+    answer = await request.get(url);
+  }
+  return answer;
+}
+
 // Every page the sitemap lists.
 export function sitemapUrls() {
   return [...siteText('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
