@@ -1,0 +1,127 @@
+# Testing and Reproduction: the gates, the fixtures, and how to reproduce any trace
+
+The engine is built to be checked by anyone: the same plan, log and `now` give a byte-identical
+trace and trace digest on any machine, in the command line and in the browser. This page lists
+what is tested, where, and how to reproduce a result yourself. Every scenario is simulated.
+
+> **Landing note.** The Rust tests, fixtures and CI land with PR #1 (`feat/engine-simulator`);
+> the browser tests land with PR #2 (`feat/bilingual-site`).
+> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
+
+## Status
+
+| Gate | Status |
+|---|---|
+| Rust tests, property tests, fixture expectations, WASM build, MSRV | implemented (CI on PR #1) |
+| Browser tests on the built site, WASM against CLI digests | implemented (PR #2) |
+| Wiki drift check (`scripts/wiki-sync.sh --check`) | implemented (this wiki's source branch) |
+
+## Continuous integration
+
+`.github/workflows/ci.yml` (PR #1), job `rust`, in this order:
+
+1. `Cargo.lock` names only crates.io and the pinned AlgoGlyph repository.
+2. `cargo fmt --all --check`
+3. `cargo clippy --workspace --all-targets --locked -- -D warnings`
+4. `cargo test --workspace --locked`
+5. `cargo xtask gen --check`: the generated fixture plans are current.
+6. `cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios`: every scenario meets its
+   expectation.
+7. `cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown --locked`
+
+Job `msrv`: `cargo +1.90 check --workspace --exclude gf-wasm --all-targets --locked`.
+
+## The fixture scenarios
+
+Each scenario (`fixtures/scenarios/*.scenario.json`, `grand-finale.scenario/v1`) plays one
+situation and states its expectation: the final state, the result of each cycle, exact intent
+counts, and rule ids that must or must not appear.
+
+| Scenario | Expected state | What it proves |
+|---|---|---|
+| `timely-confirmation` | awaiting | A signed Git response, then an SMS code: nothing escalates. |
+| `friend-confirms-contact` | awaiting | After verified silence, a friend's contact closes the cycle. |
+| `late-confirmation` | awaiting | A late valid reply during escalation stands the cycle down. |
+| `malformed-and-duplicates` | awaiting | Garbage is never interpreted; duplicates count once. |
+| `cancel-during-hold` | awaiting | A stand-down during the hold wins; nothing is released. |
+| `automated-activity` | paused | Commits, posts and a link fetch confirm nothing. |
+| `channel-outage` | paused | An outage is `unknown`, not silence. |
+| `conflicting-attestations` | paused | A friend who changes their answer abstains; the quorum is indeterminate. |
+| `forged-and-replayed` | paused | Replayed, wrong-key, guessed-code and wrong-nonce replies are rejected. |
+| `forged-attestations` | paused | Attestations for another revision, with a wrong key or by a stranger do not count. |
+| `no-agreement` | paused | One acknowledgment is not node agreement; the action pauses. |
+| `cautious-policy` | paused | A different Rhai policy changes behaviour without recompiling. |
+| `silent-release` | effected | The full path ends in the simulated release. |
+| `partition-recovery` | effected | A stale view fails round 0; round 1 agrees after the partition heals. |
+| `cancel-after-effect` | effected | A forged stand-down is rejected; the genuine one after the effect is recorded late. |
+
+## The Rust tests
+
+`crates/gf-engine/tests/semantics.rs`:
+
+| Test | Checks |
+|---|---|
+| `every_fixture_scenario_meets_its_expectation` | all fifteen scenarios |
+| `evaluation_is_deterministic_and_replays_from_the_log` | same inputs, same trace digest |
+| `event_order_in_the_input_does_not_change_decisions` | order independence |
+| `restart_replays_the_log_and_runs_each_effect_once` | recovery and idempotency |
+| `unauthorized_or_stale_revisions_pause` | authorization |
+| `static_invariant_s1_refuses_unsafe_graphs` | S1 |
+| `runtime_invariant_r1_holds_even_if_validation_is_bypassed` | R1 |
+| `policies_only_propose_and_the_host_enforces_bounds` | the policy host |
+| `two_policies_change_behavior_without_recompiling` | policies as data |
+| `cancellation_versus_decision_ordering` | stand-down timing, ties |
+| `export_and_reimport_keep_semantics` | a plan survives a round trip |
+| `unknown_fields_and_bad_inputs_are_refused` | `deny_unknown_fields` and bad input |
+| `non_monotonic_and_misnumbered_entries_are_refused` | ingestion rules |
+| `no_release_without_the_full_path` (property) | random noise never releases |
+| `past_decisions_are_stable_as_time_advances` (property) | decisions do not change as `now` moves |
+| `spans_in_fixtures_parse` | fixture spans |
+
+Unit tests sit next to the code in `gf-model` (canonical JSON, signatures, time) and
+`gf-engine` (policy sandbox, adapters).
+
+## The browser tests
+
+`tests/e2e/` (PR #2) runs Playwright against the built site, in both languages:
+
+- `simulation.spec.mjs`: every simulation page replays its fixture through the WASM build and
+  must reach the trace digest the native engine computed when the site was built, and, when
+  `GF_CLI` names the `grand-finale` binary, the digest the command line computes now. A failed
+  engine load and a digest mismatch are shown, not hidden.
+- `editor.spec.mjs`: the editor (see [[WASM and Browser Editor]]).
+- `journey.spec.mjs`, `reader.spec.mjs`, `routes.spec.mjs`: reader paths, phone width,
+  keyboard, no-JavaScript reading, every sitemap page, reciprocal language alternates, the 404.
+- `coverage.mjs`: a gate that every executable line of the site's own scripts ran.
+
+## Reproduce a trace
+
+1. Take the plan, the evidence log and the instant `now` the trace was computed for (every trace
+   records it in its `now` field).
+2. Run `grand-finale evaluate <plan.json> <log.jsonl> <now>`; `now` is an instant such as
+   `2027-01-16T09:00:00Z`.
+3. Compare `trace_digest`. Equal digests mean identical decisions; there is no tolerance and no
+   randomness to account for.
+
+A simulation result from `grand-finale simulate --json` carries its `log` and its `trace`, so
+the log can be written out one JSON entry per line and replayed with `evaluate`. Test keys are
+derived from verifier ids, and Ed25519 signatures are deterministic, so regenerating the fixtures
+(`cargo xtask gen`) writes identical bytes.
+
+## Reproduce a scenario in the browser
+
+Open a simulation at <https://korczis.github.io/grand-finale/en/simulate/> (PR #2). The page
+runs the fixture through the WASM engine in your browser and shows whether its trace digest
+matches the one computed by the native engine at build time.
+
+## The wiki itself
+
+The wiki's source is `docs/wiki/` in the repository. `scripts/wiki-sync.sh --check` exits
+non-zero when a page there differs from the live wiki, so it can gate drift; without flags it
+shows the diff of every page it would change, and `--apply <plan digest>` publishes exactly the
+diff that was shown. See [[Home]].
+
+## Related
+
+[[Build and Verify]] · [[Evidence and Trust]] · [[Actions and Recovery]] ·
+[Simulations](https://korczis.github.io/grand-finale/en/simulate/)
