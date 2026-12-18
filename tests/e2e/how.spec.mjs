@@ -480,3 +480,29 @@ for (const width of [390, 768, 1024, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
+
+// The drawing of the whole plan has each step once and a run may pass it in several cycles, so the
+// way back has to look for the earlier time, not for the next one.
+for (const id of ['timely-confirmation', 'early-stand-down', 'forged-and-replayed']) {
+  test(`P on the drawing never moves the run forward: ${id}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(`${BASE}en/how-it-works/?case=${id}`);
+    await ready(page);
+    const c = kase(id, 'en');
+    const canvas = page.locator('[data-graph-canvas]').first();
+    const at = () => page.evaluate(() => window.Alpine.$data(document.querySelector('[data-cases]')).step);
+    await page.evaluate((n) => window.Alpine.$data(document.querySelector('[data-cases]')).go(n), c.steps.length);
+    expect(await at()).toBe(c.steps.length);
+    await canvas.evaluate((el) => el.__gf.select(el.__gf.graph.nodes.at(-1).id, false));
+    await canvas.focus();
+    const back = [await at()];
+    const ids = await canvas.evaluate((el) => el.__gf.graph.nodes.map((n) => n.id));
+    for (let i = 1; i < ids.length; i++) {
+      await page.keyboard.press('p');
+      back.push(await at());
+    }
+    expect(back, 'only back or still').toEqual([...back].sort((a, b) => b - a));
+    expect(back.at(-1), 'and it did move').toBeLessThan(back[0]);
+    expect(page.consoleErrors).toEqual([]);
+  });
+}

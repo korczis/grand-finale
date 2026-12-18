@@ -111,9 +111,16 @@
         if (by) window.scrollBy({ top: by, behavior: reduce ? 'auto' : 'smooth' });
       },
       /** The next step on `node` after the current one (wrapping to the start); a node the
-       * trace never reached moves nothing. */
-      seek(node) {
+       * trace never reached moves nothing. A reader who walks `back` never goes forward: without
+       * an earlier step on the node the run stays where it is. */
+      seek(node, back = false) {
         if (!node) return false;
+        if (back && this.nodes.includes(node)) {
+          const before = this.nodes.slice(0, this.step - 1).lastIndexOf(node);
+          this.pause();
+          if (before >= 0) this.go(before + 1);
+          return true;
+        }
         const after = this.nodes.findIndex((x, i) => i >= this.step && x === node);
         const i = after >= 0 ? after : this.nodes.indexOf(node);
         if (i < 0) return false;
@@ -221,7 +228,7 @@
           this.mark();
         });
         // Both ways: a node chosen in the graph moves to the next step on it.
-        window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
+        window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node, ev.detail.back));
         this.$nextTick(() => {
           this.mark(Boolean(asked()));
           // A link to a step opens on the player, wherever the browser put the anchor.
@@ -299,7 +306,7 @@
       failed: '',
       init() {
         this.hear();
-        window.addEventListener('gf:node', (ev) => this.node(ev.detail.node));
+        window.addEventListener('gf:node', (ev) => this.node(ev.detail.node, ev.detail.back));
         // Back and forward; a plain in-page anchor fires it too, names the view already shown and
         // leaves it alone.
         window.addEventListener('popstate', () => {
@@ -408,9 +415,9 @@
         return this.cases.find((c) => c.id === this.id).graph;
       },
       /** A node was chosen in the graph: go to its step, or say which situations reach it. */
-      node(id) {
+      node(id, back) {
         this.missed = null;
-        if (!id || !this.ready || this.seek(id)) return;
+        if (!id || !this.ready || this.seek(id, back)) return;
         this.missed = this.cases.filter((c) => c.nodes.includes(id));
       },
     }));

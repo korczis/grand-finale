@@ -834,3 +834,29 @@ test('the keys of the drawing choose no step while a connection is being drawn',
   await page.keyboard.press('n');
   expect(await drawing.evaluate((el) => el.__gf.selected.id)).not.toBe(before);
 });
+
+// An imported plan may be broken in ways the editor itself never makes; the keys still work.
+test('the keys walk a plan with two steps of one name, and do nothing in a plan without steps', async ({ page }) => {
+  await openGraph(page);
+  const drawing = page.locator('[data-editor=graph] [data-graph-canvas]');
+  const broken = async (change) => {
+    const plan = JSON.parse(fs.readFileSync(new URL('../../fixtures/plans/journalist.plan.json', import.meta.url), 'utf8'));
+    change(plan);
+    await page.locator('[data-editor=import]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(plan)) });
+    await expect.poll(() => drawing.evaluate((el) => el.__gf.graph.nodes.map((n) => n.id).join())).toBe(plan.nodes.map((n) => n.id).join());
+    await drawing.evaluate((el) => el.__gf.select(null, false));
+    await drawing.focus();
+    return [...new Set(plan.nodes.map((n) => n.id))];
+  };
+  const ids = await broken((p) => { p.nodes[2].id = p.nodes[1].id; });
+  const walked = [];
+  for (let i = 0; i < ids.length; i++) {
+    await page.keyboard.press('n');
+    walked.push(await drawing.evaluate((el) => el.__gf.selected.id));
+  }
+  expect(walked, 'every name once').toEqual(ids);
+  await broken((p) => { p.nodes = []; });
+  for (const key of ['n', 'p', 'Enter']) await page.keyboard.press(key);
+  expect(await drawing.evaluate((el) => el.__gf.selected)).toBeNull();
+  expect(page.consoleErrors).toEqual([]);
+});

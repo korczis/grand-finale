@@ -326,6 +326,8 @@
       // The newest projection could not be drawn, so the canvas shows an earlier one.
       behind: false,
       hint: false,
+      // The focus came to the drawing by the keyboard, so its keys are shown.
+      keyed: false,
       graph: null,
       selected: null,
       seq: 0,
@@ -611,9 +613,11 @@
        * choice would end it, so the walk does nothing then. */
       walk(by) {
         if (this.wiring) return;
-        const all = this.graph.nodes;
-        const at = this.selected ? all.findIndex((n) => n.id === this.selected.id) : by > 0 ? -1 : 0;
-        this.pick(all[(at + by + all.length) % all.length].id, true);
+        // An imported plan may have no step, or two of one name, which are drawn as one.
+        const ids = [...new Set(this.graph.nodes.map((n) => n.id))];
+        if (!ids.length) return;
+        const at = this.selected ? ids.indexOf(this.selected.id) : by > 0 ? -1 : 0;
+        this.pick(ids[(at + by + ids.length) % ids.length], true, by < 0);
       },
       /** A mouse or pen drag pans, or draws a connection when it starts at an outcome's port; a
        * touch is left to touch(). */
@@ -749,8 +753,8 @@
         if (center) this.cy.animate({ center: { eles: n } }, { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250 });
       },
       /** A reader chose a node (a tap, the text version, the inspector): select it and say so,
-       * so a simulation on the page can move to the step on it. */
-      pick(id, center) {
+       * so a simulation on the page can move to the step on it, `back` to an earlier one. */
+      pick(id, center, back = false) {
         // While a connection is drawn, the choice is the step it leads to.
         if (this.wiring) {
           if (this.leads(id)) this.connect(id);
@@ -758,7 +762,7 @@
         }
         // Without the drawing the text version still moves the simulation.
         if (this.cy) this.select(id, center);
-        window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id } }));
+        window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id, back } }));
       },
       /** Mark the node the simulation's current step is on and the edge that led to it, and bring
        * the node into view when it is outside the canvas. */

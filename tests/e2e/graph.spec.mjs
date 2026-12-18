@@ -216,8 +216,13 @@ for (const [lang, url, about] of [['cs', 'jak-to-funguje/', 'N a P'], ['en', 'en
     await expect(canvas, lang).toHaveAccessibleDescription(new RegExp(about));
     // The last control above the drawing, then Tab: the drawing takes the focus.
     await fig.locator('[data-graph-full]').focus();
+    const keys = fig.locator('[data-graph-keys]');
+    await expect(keys).toHaveClass(/^sr-only *$/);
     await page.keyboard.press('Tab');
     await expect(canvas).toBeFocused();
+    // Who sees the page but uses no mouse reads the keys too, and the drawing stays in its place.
+    await expect(keys).toHaveClass(/not-sr-only/);
+    expect((await keys.boundingBox()).height).toBeGreaterThan(15);
     const at = () => canvas.evaluate((el) => ({ id: el.__gf.selected && el.__gf.selected.id, drawn: el.__gf.cy.$('.node:selected').map((n) => n.id()) }));
     const ids = await canvas.evaluate((el) => { el.__gf.select(null, false); return el.__gf.graph.nodes.map((n) => n.id); });
     expect(ids.length).toBeGreaterThan(2);
@@ -228,6 +233,8 @@ for (const [lang, url, about] of [['cs', 'jak-to-funguje/', 'N a P'], ['en', 'en
       expect(await at()).toEqual({ id, drawn: [id] });
       await page.keyboard.press('Enter');
       await expect(inspector).toBeFocused();
+      await expect(inspector).toHaveAccessibleName(lang === 'cs' ? 'O vybraném kroku' : 'About the chosen step');
+      await expect(keys).toHaveClass(/^sr-only *$/);
       const said = await canvas.evaluate((el) => el.__gf.selected.sub);
       await expect(inspector.locator('h3')).toHaveText(said);
       await canvas.focus();
