@@ -223,6 +223,7 @@
         'underlay-opacity': 0.16, 'underlay-padding': 8, 'underlay-shape': 'round-rectangle',
       } },
     ];
+    s.push({ selector: 'edge.now', style: { width: 4, 'line-color': brand, 'target-arrow-color': brand, opacity: 1, 'z-index': 9 } });
     for (const [kind, v] of Object.entries(KIND_ACCENT)) {
       const c = token(v, brand);
       s.push({ selector: `node.kind-${kind}`, style: { 'background-gradient-stop-colors': [c, c, card, card] } });
@@ -241,6 +242,17 @@
       selected: null,
       seq: 0,
       cy: null,
+      // Every field is declared here: an undeclared one would be read from, and written to, the
+      // component this graph is nested in.
+      fig: null,
+      ro: null,
+      now: '',
+      via: '',
+      traced: null,
+      home: 1,
+      from: null,
+      pinch: null,
+      hintTimer: null,
       init() {
         this.fig = this.$el;
         const io = new IntersectionObserver((seen) => {
@@ -250,7 +262,7 @@
         }, { rootMargin: '400px' });
         io.observe(this.fig);
         this.ro = new ResizeObserver(() => this.cy && this.layout());
-        window.addEventListener('gf:step', (ev) => this.mark(ev.detail.node));
+        window.addEventListener('gf:step', (ev) => this.mark(ev.detail.node, ev.detail.edge));
         // A trace or a step may arrive before the drawing exists; it is kept and applied after.
         window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
         new MutationObserver(() => this.cy && this.cy.style(style()))
@@ -319,7 +331,7 @@
         this.fit();
         if (sel) this.cy.$id(sel).select();
         if (this.traced) this.trace(this.traced);
-        if (this.now) this.mark(this.now);
+        if (this.now) this.mark(this.now, this.via);
         this.fig.dataset.dir = dir;
         this.fig.dataset.scale = this.cy.zoom().toFixed(2);
       },
@@ -429,24 +441,48 @@
         this.select(id, center);
         window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id } }));
       },
-      /** Mark the node the simulation's current step is on, and bring it into view when it is
-       * outside the canvas. */
-      mark(node) {
+      /** Mark the node the simulation's current step is on and the edge that led to it, and bring
+       * the node into view when it is outside the canvas. */
+      mark(node, edge = '') {
         this.now = node;
+        this.via = edge;
         if (!this.cy) return;
-        this.cy.nodes('.now').removeClass('now');
+        this.cy.elements('.now').removeClass('now');
+        if (edge) this.cy.$id(edge).addClass('now');
         const n = node && this.cy.$id(node);
         if (!n || n.empty()) return;
         n.addClass('now');
+        // A move still under way would fight the new one, so it ends where it is; then move only
+        // along the axis the node is outside of, so a drawing that fits the width is never pushed
+        // sideways.
+        this.cy.stop();
         const b = n.renderedBoundingBox();
-        if (b.x1 >= 0 && b.y1 >= 0 && b.x2 <= this.cy.width() && b.y2 <= this.cy.height()) return;
+        const w = this.cy.width();
+        const h = this.cy.height();
+        const all = this.cy.elements().renderedBoundingBox();
+        // Centre the node, but never past the end of the drawing.
+        const move = (lo, hi, size, first, last) => {
+          if (lo >= 0 && hi <= size) return 0;
+          const want = size / 2 - (lo + hi) / 2;
+          return Math.min(Math.max(want, Math.min(0, size - 12 - last)), Math.max(0, 12 - first));
+        };
+        const dx = move(b.x1, b.x2, w, all.x1, all.x2);
+        const dy = move(b.y1, b.y2, h, all.y1, all.y2);
+        if (!dx && !dy) return;
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        this.cy.animate({ center: { eles: n } }, { duration: reduce ? 0 : 300 });
+        const at = this.cy.pan();
+        this.cy.animate({ pan: { x: at.x + dx, y: at.y + dy } }, { duration: reduce ? 0 : 300 });
       },
-      /** Mark the path an engine trace took; everything it did not touch is dimmed. */
+      /** Mark the path an engine trace took; everything it did not touch is dimmed. No trace
+       * takes the marks back. */
       trace(t) {
         this.traced = t;
         if (!this.cy) return;
+        if (!t) {
+          this.cy.elements().removeClass('on dim');
+          delete this.fig.dataset.traced;
+          return;
+        }
         const on = new Set();
         const edges = new Set();
         for (const c of t.cycles) {

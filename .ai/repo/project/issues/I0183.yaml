@@ -1,0 +1,30 @@
+id: I0183
+title: "How it works plays every situation in step: graph, timeline, explanation, rule and simulation"
+slug: how-it-works-sync
+milestone: M011
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "On /jak-to-funguje/ and /en/how-it-works/ a reader chooses a situation (a timely, late or forged reply, a provider outage, a friend reaching them, friends contradicting each other, servers that do not agree, a stand-down during the hold, a healed partition) and the plan graph, the timeline, the explanation, the rule and the engine run in the browser all show the same step of the same trace, shared by a link."
+why: "The owner's atlas mission of 2026-12-18 (section 4B): the page must be the definitive interactive explanation, with graph, timeline, explanation, rule and simulation in sync, from canonical engine traces. Before this it showed one picture of the plan and one static run."
+scope:
+  - "site/"
+  - "xtask/"
+  - "registry/"
+  - "tests/e2e/"
+depends_on: [I0068, I0072]
+acceptance_criteria:
+  - "Every scenario of the reference plan is offered, grouped by how it ends, and derived from the engine's trace; only its plain name is written by hand"
+  - "Choosing a situation, a moment, a step or a node moves the graph, the timeline and the explanation together, forwards and backwards"
+  - "Each step says what an effect may do, who can intervene, what is awaited, the rule, and what the engine recorded"
+  - "The engine in the browser and the command line give the same trace digest for each situation"
+  - "The address restores the situation and the step; back returns to the one before"
+  - "Without JavaScript the comparison and the reference run carry every fact"
+validation:
+  - "cargo xtask gen --check"
+  - "cargo test -p xtask"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/jak-to-funguje/ and real-browser screenshots at phone and desktop width"
+created_at: 2026-12-18
+updated_at: 2026-12-18
