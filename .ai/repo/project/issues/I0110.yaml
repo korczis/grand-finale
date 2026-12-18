@@ -1,0 +1,20 @@
+id: I0110
+milestone: M012
+title: "xtask writes only into the checkout that ran it"
+slug: xtask-runtime-root
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "xtask resolves the workspace root from the run-time CARGO_MANIFEST_DIR, so a target directory shared by worktrees never writes generated files into another tree."
+why: "The owner's orders of 2026-12-18 (relayed verbatim by 84767; and in chat: dark and light inconsistent, charts look bad, handover pages unfinished), one five-minute deliverable per issue as the owner chose the same day."
+scope:
+  - "xtask/src/"
+depends_on: []
+acceptance_criteria:
+  - "A unit test pins that the run-time manifest directory wins over the compiled one"
+validation:
+  - "cargo test -p xtask"
+evidence_required:
+  - "the merged commit and a green rust job"
+created_at: 2026-12-18
+updated_at: 2026-12-18
