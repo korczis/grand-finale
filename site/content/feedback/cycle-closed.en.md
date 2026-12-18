@@ -290,6 +290,21 @@ path = "en/rules/friend-attestation/"
 status = "implemented"
 title = "A friend attests under their own identity"
 
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
 [[extra.trace]]
 id = "attestation.contact_confirmed"
 label = "A friend confirmed contact; the cycle closes"

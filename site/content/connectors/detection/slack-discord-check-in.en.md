@@ -131,7 +131,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -226,6 +226,21 @@ title = "Team escalation"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "restricted"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [extra.text]
 configure = ["Ask the admin to allow the plan's bot.", "Pair your account with the plan using the code from setup.", "Choose how often a challenge comes and how long you have to answer.", "Add a channel that stays with you after you leave the workspace, such as email."]

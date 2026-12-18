@@ -130,7 +130,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
@@ -312,13 +312,33 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.simulated_by]]
 kind = "effect type"
 ref = "effect.simulated_notify"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 
 [extra.text]
 configure = ["Write a message for each recipient separately and store it in the plan.", "Check the addresses: send each recipient a test message now and tell them who another one might one day come from, and why.", "Decide whether the email carries the whole text or only says that something is waiting and points to a secure pickup elsewhere.", "Walk through the whole path in the simulation, including a stand-down during the hold."]

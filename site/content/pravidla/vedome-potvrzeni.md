@@ -8,8 +8,8 @@ weight = 1
 [extra]
 alt = "en/rules/deliberate-confirmation/"
 alt_lang = "en"
-audiences = []
 engine_rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"]
+graphs = ["gen/graph/journalist.cs.json"]
 id = "deliberate-confirmation"
 kind = "rule"
 lang = "cs"
@@ -74,6 +74,225 @@ offset = "+15d"
 label = "Okno skončilo potvrzením"
 n = 9
 offset = "+15d"
+
+[[extra.applied]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[[extra.audiences]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.audiences]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
+id = "forged-and-replayed"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-and-replayed.cs.json"
+start = 3
+title = "Někdo podvrhne tvou odpověď"
+
+[extra.cases.decided]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel nesplněna"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+node_name = "Shoda přátel"
+offset = "+24d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.cases.hits]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[extra.cases.story]
+path = "simulace/podvrzene-odpovedi/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Podvržená a znovu použitá odpověď"
+
+[extra.cases.use_case]
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
+id = "forged-replies"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/journalist.cs.json"
+id = "timely-confirmation"
+nodes = ["schedule", "challenge", "window", "confirmed"]
+released = []
+src = "gen/cases/timely-confirmation.cs.json"
+start = 3
+title = "Ozveš se včas"
+
+[extra.cases.decided]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "deliberate response on ch.sms answers this cycle's challenge"
+edge = "challenge:issued"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Vědomé potvrzení přijato"
+n = 8
+node = "window"
+node_kind = "window"
+node_name = "Čas na odpověď"
+offset = "+15d"
+then = "Okno skončilo potvrzením"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.cases.hits]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+
+[[extra.cases.hits]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+2d"
+
+[extra.cases.story]
+path = "simulace/bezne-potvrzeni/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[extra.cases.use_case]
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
+id = "regular-check-in"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/journalist.cs.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.cs.json"
+start = 3
+title = "Odvolání pošleš předem a pak znovu včas"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 21
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+24d12h"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.cases.hits]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[extra.cases.story]
+path = "simulace/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[extra.cases.use_case]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -196,6 +415,16 @@ text = "Okno skončí výsledkem `confirmed`, [cyklus se uzavře](/grand-finale/
 key = "exceptions"
 label = "Výjimky"
 text = "Duplicitní doručení se počítá jednou; `required_confirmations` může vyžadovat víc kanálů."
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

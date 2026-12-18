@@ -48,6 +48,13 @@ image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
+[[extra.audiences]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -118,7 +125,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.other_family]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -262,7 +269,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
@@ -427,6 +434,26 @@ title = "Spuštění schváleného postupu"
 use_cases = ["cautious-policy", "no-node-agreement", "confidential-bundle"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [extra.text]
 configure = ["Sepiš, co provozuješ, kde to běží a na čem to závisí.", "Domluv se s nástupcem a připrav mu u služeb role s co nejmenšími právy.", "Přístupy k serverům a API řeš zvlášť, jeho vlastními klíči.", "Přehled pravidelně obnovuj; každá změna je nová schválená revize plánu."]

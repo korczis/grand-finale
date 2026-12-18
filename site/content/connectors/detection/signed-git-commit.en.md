@@ -217,6 +217,16 @@ ref = "channel.git.simulated"
 kind = "evidence type"
 ref = "evidence.response"
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
 [extra.text]
 configure = ["Pick the repository and branch you will answer in.", "Register the public half of the key you sign commits with.", "Choose how often a challenge comes and how long the window for an answer stays open.", "Try one timely, one late and one forged answer in the simulation."]
 demo = "The forged and replayed replies simulation shows the host refusing a reply with someone else's signature and an old reply to a past challenge, and why the cycle stays open."

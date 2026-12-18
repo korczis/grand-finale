@@ -14,7 +14,7 @@ function page(lang, p, alt, over = {}) {
     kind: 'page', lang, alt_lang: lang === 'cs' ? 'en' : 'cs', path: p, alt,
     title_tag: `Title ${p || 'home'} · GF`, crumbs: [{ label: 'Home', path: '' }],
     og_image: `social/${lang}/page-${(p || 'home').replace(/\W/g, '')}.png`,
-    og_alt: `The card of ${p || 'home'} in ${lang}`, ...over.extra,
+    og_alt: `The card of ${p || 'home'} in ${lang}`, tags: [{ id: 'topic', title: 'Topic', path: 'topics/topic/' }], ...over.extra,
   };
   const top = { title: `Title ${p}`, description: `${DESC} ${lang} ${p}`, template: 'page.html', ...over.top };
   const toml = (v) => JSON.stringify(v);
@@ -22,9 +22,10 @@ function page(lang, p, alt, over = {}) {
   lines.push('[extra]');
   for (const [k, v] of Object.entries(x)) {
     if (v === undefined) continue;
+    if (k === 'tags') v.forEach((t) => lines.push('[[extra.tags]]', ...Object.entries(t).map(([n, s]) => `${n} = ${toml(s)}`)));
     if (k === 'crumbs') v.forEach((c) => lines.push(`[[extra.crumbs]]`, `label = ${toml(c.label)}`, `path = ${toml(c.path)}`));
   }
-  const scalar = Object.entries(x).filter(([k, v]) => k !== 'crumbs' && v !== undefined).map(([k, v]) => `${k} = ${toml(v)}`);
+  const scalar = Object.entries(x).filter(([k, v]) => !['crumbs', 'tags'].includes(k) && v !== undefined).map(([k, v]) => `${k} = ${toml(v)}`);
   const head = lines.slice(0, lines.indexOf('[extra]') + 1);
   return `+++\n${[...head, ...scalar, ...lines.slice(lines.indexOf('[extra]') + 1)].join('\n')}\n+++\n\nBody.\n`;
 }
@@ -53,6 +54,8 @@ test('each kind of bad page is refused with its reason', () => {
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { top: { description: 'short' } }) }, /description must NOT have fewer than 50/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { top: { surprise: 1 } }) }, /must NOT have additional properties 'surprise'/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { og_image: 'social/cs/X.png' } }) }, /og_image must match pattern/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { tags: undefined } }) }, /must have required property 'tags'/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { tags: [{ id: 'x', title: 'Topic', path: 'Bad Path' }] } }) }, /tags\/0\/path must match pattern/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { alt_lang: 'cs' } }), 'en/_index.md': page('en', 'en/', '') }, /alt_lang equals lang/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { og_image: 'social/en/x.png' } }), 'en/_index.md': page('en', 'en/', '') }, /not in the page's language/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/', { top: { description: `${DESC} cs ` } }) }, /the same description as _index.md/],

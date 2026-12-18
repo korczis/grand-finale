@@ -365,6 +365,26 @@ path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
 title = "The policy proposes, the host enforces"
 
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
 [[extra.trace]]
 id = "plan.unauthorized"
 label = "Unauthorized revision: pause"

@@ -33,6 +33,7 @@ for (const faq of faqs) {
 }
 
 test('every architecture page links its siblings and only listed pages', async ({ page }) => {
+  test.slow(); // walks a whole section of the site
   expect(arch.length).toBeGreaterThan(3);
   for (const url of arch) {
     await page.goto(url);

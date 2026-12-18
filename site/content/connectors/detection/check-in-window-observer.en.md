@@ -143,7 +143,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -222,6 +222,16 @@ ref = "evidence.channel_health"
 [[extra.simulated_by]]
 kind = "plan node"
 ref = "node.window"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [extra.text]
 configure = ["Pick a window length you can meet even in a bad week.", "Decide which channels the challenge uses and who watches their health.", "Try a timely answer, a late answer and a channel outage in the simulation."]

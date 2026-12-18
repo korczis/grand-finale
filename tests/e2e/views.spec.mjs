@@ -20,13 +20,10 @@ const shown = (page) => page.locator('[data-view]').evaluateAll((all) => all.fil
 const step = (page) => page.evaluate(() => document.querySelector('[data-scenario-views]').parentElement._x_dataStack[0].step);
 const query = (page, key) => new URL(page.url()).searchParams.get(key);
 
-// One test per page: one test over all of them outgrows its time limit as scenarios are added.
-test('every scenario has its page in both languages', () => {
-  expect(ALL.length).toBeGreaterThanOrEqual(24);
-});
+test('the scenario pages are all here', () => { expect(ALL.length).toBeGreaterThanOrEqual(24); });
 
 for (const url of ALL) {
-  test(`the same views of one run: ${url}`, async ({ page }) => {
+  test(`a scenario page offers the same views of one run: ${url}`, async ({ page }) => {
     await open(page, url);
     expect(await shown(page), url).toEqual(['story']);
     await expect(page.getByRole('tab'), url).toHaveCount(VIEWS.length);

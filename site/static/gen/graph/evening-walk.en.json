@@ -1,0 +1,173 @@
+{
+  "edges": [
+    {
+      "from": "schedule",
+      "id": "schedule:due",
+      "outcome": "due",
+      "to": "challenge",
+      "to_label": "A check-in request"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:issued",
+      "outcome": "issued",
+      "to": "window",
+      "to_label": "Time to reply"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:unknown",
+      "outcome": "unknown",
+      "to": "review",
+      "to_label": "Pause"
+    },
+    {
+      "from": "window",
+      "id": "window:confirmed",
+      "outcome": "confirmed",
+      "to": "confirmed",
+      "to_label": "End of the cycle"
+    },
+    {
+      "from": "window",
+      "id": "window:elapsed",
+      "outcome": "elapsed",
+      "to": "notice-contact",
+      "to_label": "A pre-approved effect"
+    },
+    {
+      "from": "window",
+      "id": "window:sos",
+      "outcome": "sos",
+      "to": "notice-sos",
+      "to_label": "A pre-approved effect"
+    },
+    {
+      "from": "window",
+      "id": "window:unknown",
+      "outcome": "unknown",
+      "to": "review",
+      "to_label": "Pause"
+    }
+  ],
+  "kinds": [
+    "schedule",
+    "challenge",
+    "window",
+    "branch",
+    "attestation",
+    "quorum",
+    "action",
+    "pause",
+    "complete"
+  ],
+  "nodes": [
+    {
+      "id": "schedule",
+      "kind": "schedule",
+      "kind_name": "The schedule",
+      "kind_text": "Opens every cycle on the recurrence it declares.",
+      "label": "Every Friday at 22:30",
+      "outcomes": [
+        "due"
+      ],
+      "source": "fixtures/plans/evening-walk.plan.json#/nodes/0",
+      "status": "implemented",
+      "sub": "once every 7 days",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "Are you home?",
+      "outcomes": [
+        "issued",
+        "unknown"
+      ],
+      "source": "fixtures/plans/evening-walk.plan.json#/nodes/1",
+      "status": "implemented",
+      "sub": "on 1 channel",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "90 minutes to check in",
+      "outcomes": [
+        "confirmed",
+        "elapsed",
+        "unknown",
+        "sos"
+      ],
+      "source": "fixtures/plans/evening-walk.plan.json#/nodes/2",
+      "status": "implemented",
+      "sub": "90 minutes to answer",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "Tell the contacts about the SOS",
+      "outcomes": [],
+      "source": "fixtures/plans/evening-walk.plan.json#/nodes/3",
+      "status": "simulated",
+      "sub": "hold 0 days, 2 recipients",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "Tell the contacts that contact is lost",
+      "outcomes": [],
+      "source": "fixtures/plans/evening-walk.plan.json#/nodes/4",
+      "status": "simulated",
+      "sub": "hold 0 days, 2 recipients",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "Unknown: wait for a person",
+      "outcomes": [],
+      "source": "fixtures/plans/evening-walk.plan.json#/nodes/5",
+      "status": "implemented",
+      "sub": "waits safely",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "Home, confirmed",
+      "outcomes": [],
+      "source": "fixtures/plans/evening-walk.plan.json#/nodes/6",
+      "status": "implemented",
+      "sub": "confirmed, cycle closes",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "evening-walk",
+  "plan_digest": "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd6077f0",
+  "revision": 1,
+  "schema": "grand-finale.graph/v1",
+  "source": "fixtures/plans/evening-walk.plan.json",
+  "title": "Synthetic evening walk: a missed check-in or an SOS raises only a safety notice"
+}

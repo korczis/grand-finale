@@ -11,6 +11,8 @@
 
 #[path = "about.rs"]
 mod about;
+#[path = "api.rs"]
+mod api;
 #[path = "cases.rs"]
 mod cases;
 #[path = "catalog.rs"]
@@ -27,13 +29,17 @@ mod lessons;
 mod stories;
 #[path = "templates.rs"]
 pub mod templates;
+#[path = "topics.rs"]
+mod topics;
 
+use crate::presence;
 use crate::svg;
 use crate::util::{json_pretty, Out};
 use gf_engine::eval::{Event, Trace};
 use gf_engine::sim::{parse_scenario, run as run_scenario};
+use gf_model::plan::EffectClass;
 use gf_model::time::{format_span, parse_instant};
-use gf_model::{Plan, NODE_KINDS};
+use gf_model::{NodeSpec, Plan, NODE_KINDS};
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -574,12 +580,16 @@ struct Registry {
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
     terms: Vec<glossary::Term>,
+    /// The site's tags: every page inherits them from the rules and features it links to.
+    topics: Vec<topics::Topic>,
     connectors: Vec<connectors::Connector>,
     /// The guide: every kind and entry of registry/catalog/.
     catalog: catalog::Catalog,
     /// The engine capabilities the fixture corpus runs (I0054): a connector is `simulated` only
     /// when one of these runs what it names.
     exercised: std::collections::BTreeSet<String>,
+    /// The public tools, the kinds the API publishes and the page about them.
+    tools: api::ToolsFile,
     /// One plan template per fixture plan (`registry/templates.toml`), steps keyed by node id.
     pub templates: Vec<templates::Template>,
 }
@@ -604,10 +614,12 @@ impl Registry {
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             terms: load::<glossary::GlossaryFile>(root, "registry/glossary.toml")?.term,
+            topics: load::<topics::TopicFile>(root, "registry/topics.toml")?.topic,
             connectors: connectors::load(root)?,
             catalog: catalog::Catalog::load(root)?,
             exercised: connectors::exercised(root)?,
             templates: templates::load(root)?,
+            tools: api::load(root)?,
         })
     }
 
@@ -701,9 +713,14 @@ pub enum Kind {
     ReleaseConnector,
     ReleaseFacet,
     ReleaseFacetValue,
+    /// The topics every page is tagged with, and one page per topic.
+    Topics,
+    Topic,
     /// The project at five lengths, and its longest one, the paper, below it.
     About,
     Paper,
+    /// The JSON API and the tools, explained and tried.
+    Api,
     /// A list and an entry of the guide: their routes come from registry/catalog/.
     Catalog,
     CatalogEntry,
@@ -789,6 +806,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/about/paper/"
             }
         }
+        Kind::Api => {
+            if cs {
+                "api/"
+            } else {
+                "en/api/"
+            }
+        }
         Kind::Faq => {
             if cs {
                 "otazky/"
@@ -830,6 +854,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/connectors/release/"
             }
         }
+        Kind::Topics | Kind::Topic => {
+            if cs {
+                "temata/"
+            } else {
+                "en/topics/"
+            }
+        }
         Kind::Catalog | Kind::CatalogEntry => "",
     }
 }
@@ -865,6 +896,7 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::DetectionFacet
             | Kind::ReleaseFacet
             | Kind::About
+            | Kind::Topics
             | Kind::Catalog
     );
     if is_section {
@@ -904,6 +936,26 @@ pub struct Sim {
     pub scenario_json: Value,
     pub trace: Trace,
     pub opened: i64,
+}
+
+/// The word key for how a run ended: an effect that only told people something (a safety notice)
+/// is `notified`, because nothing was handed over; every other state keeps its name.
+fn worded<'a>(sim: &Sim, state: &'a str) -> &'a str {
+    let told = sim.plan.nodes.iter().all(|n| match &n.spec {
+        NodeSpec::Action { effect, .. } => effect.class() == EffectClass::SafetyNotice,
+        _ => true,
+    });
+    if state == "effected" && told {
+        "notified"
+    } else {
+        state
+    }
+}
+
+/// The intents that leave the plan for a person: everything but a challenge to the principal and
+/// the question to the friends.
+fn leaves(kind: &str) -> bool {
+    !["simulated_challenge", "simulated_escalation_notice"].contains(&kind)
 }
 
 /// The graph projection (grand-finale.graph/v1) of a simulation's plan in one language.
@@ -1040,9 +1092,10 @@ impl Ctx<'_> {
     }
     /// A use case's simulation page: its title, how the run ended and where it is.
     fn link_simulation(&self, u: &UseCase, lang: &str) -> Value {
-        let state = &self.sims[&u.scenario].trace.status.state;
+        let sim = &self.sims[&u.scenario];
+        let state = &sim.trace.status.state;
         json!({"title": u.get(lang).title, "state": state,
-               "state_label": self.reg.ui(lang, &format!("story_{state}_title")),
+               "state_label": self.reg.ui(lang, &format!("story_{}_title", worded(sim, state))),
                "path": route(Kind::Simulation, lang, Some(slug(lang, &u.slug_cs, &u.slug_en)))})
     }
     fn link_rule(&self, id: &str, lang: &str) -> Value {
@@ -1065,6 +1118,60 @@ fn faq_citing(reg: &Registry, lang: &str, cites: impl Fn(&Faq) -> bool) -> Vec<V
         .iter()
         .filter(|q| cites(q))
         .map(|q| json!({"title": q.get(lang).q, "path": format!("{}#{}", route(Kind::Faq, lang, None), q.id)}))
+        .collect()
+}
+
+/// The moments a reader can choose in a list of cases: a case may offer several.
+fn moments(cases: &[Value]) -> usize {
+    let offered = cases.iter().filter_map(|c| c["hits"].as_array());
+    offered.map(Vec::len).sum()
+}
+
+/// The tests of a feature: those its rules name, each once.
+fn feature_tests(reg: &Registry, f: &Feature) -> Vec<String> {
+    let rules = reg.rules.iter().filter(|r| f.rules.contains(&r.id));
+    let tests: BTreeSet<&String> = rules.flat_map(|r| &r.tests).collect();
+    tests.into_iter().cloned().collect()
+}
+
+/// The features as the wiki lists them, read back from their English pages.
+fn feature_rows(reg: &Registry, pages: &[Page]) -> Vec<presence::Row> {
+    let base = &reg.site.base_url;
+    let page = |id: &str| {
+        pages
+            .iter()
+            .find(|p| p.kind == Kind::Feature && p.lang == "en" && p.extra["id"] == id)
+            .expect("every feature has its page")
+    };
+    let text = |v: &Value| v.as_str().unwrap_or_default().to_string();
+    reg.features
+        .iter()
+        .map(|f| {
+            let p = page(&f.id);
+            let list = |key: &str| p.extra[key].as_array().cloned().unwrap_or_default();
+            presence::Row {
+                id: f.id.clone(),
+                title: p.title.clone(),
+                description: p.description.clone(),
+                limits: f.en.limits.clone(),
+                status: f.status.clone(),
+                url: format!("{base}{}", p.path),
+                rules: list("rules")
+                    .iter()
+                    .map(|r| (text(&r["title"]), format!("{base}{}", text(&r["path"]))))
+                    .collect(),
+                tests: feature_tests(reg, f),
+                cells: presence::SURFACES
+                    .iter()
+                    .zip(list("presence"))
+                    .map(|((surface, _), c)| presence::Cell {
+                        surface,
+                        count: c["count"].as_u64().unwrap_or(0) as usize,
+                        href: text(&c["href"]),
+                    })
+                    .collect(),
+            }
+        })
         .collect()
 }
 
@@ -1416,6 +1523,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
         "scenario": sim.scenario,
         "state": st.state,
         "state_label": reg.ui(lang, &format!("state_{}", st.state)),
+        "worded": worded(sim, &st.state),
         "reason": st.reason,
         "now": sim.trace.now,
         "trace_digest": sim.trace.trace_digest,
@@ -1424,7 +1532,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
         "data": format!("sim/{}.json", sim.scenario),
         "graph": graph_src(sim, lang),
         "timeline": format!("gen/timeline-{}.svg", sim.scenario),
-        "released": intents.iter().filter(|i| i["kind"] == "simulated_release").cloned().collect::<Vec<_>>(),
+        "released": intents.iter().filter(|i| i["kind"].as_str().is_some_and(leaves)).cloned().collect::<Vec<_>>(),
         "intents": intents,
         "cycles": sim.trace.cycles.len(),
     })
@@ -1971,7 +2079,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             // A story is about someone else, so a stopped cycle is not "stopped by you" here.
             let end = |e: &str| match e {
                 "cancelled" => ui("view_end_cancelled"),
-                _ => ui(&format!("case_end_{e}")),
+                _ => ui(&format!("case_end_{}", worded(&ctx.sims[&u.scenario], e))),
             };
             let normal = cases::ending(&ctx.sims[&u.scenario].trace);
             let mut table = vec![json!([
@@ -2235,11 +2343,48 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .map(|a| ctx.link_audience(a, lang))
                     .collect::<Vec<_>>()),
             );
+            // The feature plays the moments its rules decided.
+            let all: Vec<String> = reg.use_cases.iter().map(|u| u.id.clone()).collect();
+            let engine: Vec<String> = reg
+                .rules
+                .iter()
+                .filter(|r| f.rules.contains(&r.id))
+                .flat_map(|r| r.engine_rules.clone())
+                .collect();
+            let cases = catalog::playing(ctx, &all, lang, |e| topics::covers(&engine, e));
+            if cases.is_empty() {
+                ctx.problem(format!("feature '{}': no situation shows it", f.id));
+            }
+            let tests = feature_tests(reg, f);
+            let counts = BTreeMap::from([
+                ("moments", moments(&cases)),
+                ("situations", feature_use_cases(&f.id).len()),
+                ("rules", f.rules.len()),
+                ("tests", tests.len()),
+                ("audiences", feature_audiences(&f.id).len()),
+                ("data", 1),
+                ("docs", 1),
+            ]);
+            let cells = presence::cells(&path, &f.id, lang, &counts);
+            for gap in presence::gaps(&f.id, &cells) {
+                ctx.problem(gap);
+            }
+            extra.insert("presence".into(), presence::json(&cells));
+            extra.insert(
+                "tests".into(),
+                json!(tests
+                    .iter()
+                    .map(|t| json!({"path": t, "url": ctx.gh(t)}))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert("graphs".into(), json!(cases::graphs(&cases)));
+            extra.insert("cases".into(), json!(cases));
             extra.insert(
                 "graph_alt".into(),
                 json!(format!("{}: {}", ui("graph_alt"), t.title)),
             );
             items.push(json!({"title": t.title, "description": t.description, "path": path,
+                              "presence": presence::json(&cells),
                               "status": f.status, "status_label": status_label(reg, lang, &f.status)}));
             pages.push(Page {
                 kind: Kind::Feature,
@@ -2284,10 +2429,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 let hits: Vec<Value> = st
                     .iter()
                     .filter(|s| {
-                        let e = s["engine_rule"].as_str().unwrap_or("");
-                        r.engine_rules
-                            .iter()
-                            .any(|x| x == e || (x.ends_with('.') && e.starts_with(x.as_str())))
+                        topics::covers(&r.engine_rules, s["engine_rule"].as_str().unwrap_or(""))
                     })
                     .map(|s| json!({"n": s["n"], "label": s["label"], "offset": s["offset"]}))
                     .collect();
@@ -2335,6 +2477,22 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("adr".into(), json!({"id": r.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|a| ctx.gh(&a)).unwrap_or_default()}));
+            // The rule plays where it decided; one that never decides in a run shows the plan.
+            let all: Vec<String> = reg.use_cases.iter().map(|u| u.id.clone()).collect();
+            let cases = catalog::playing(ctx, &all, lang, |e| topics::covers(&r.engine_rules, e));
+            if cases.is_empty() {
+                extra.insert(
+                    "graph_src".into(),
+                    json!(graph_src(&ctx.sims["silent-release"], lang)),
+                );
+                extra.insert(
+                    "graph_alt".into(),
+                    json!(format!("{}: {}", ui("graph_alt"), t.title)),
+                );
+            } else {
+                extra.insert("graphs".into(), json!(cases::graphs(&cases)));
+                extra.insert("cases".into(), json!(cases));
+            }
             extra.insert("applied".into(), json!(applied));
             extra.insert(
                 "features".into(),
@@ -3201,6 +3359,11 @@ fn check_registry(ctx: &mut Ctx) {
         }
     }
     probs.extend(glossary::problems(&reg.terms));
+    probs.extend(topics::problems(
+        &reg.topics,
+        &reg.rules.iter().map(|r| r.id.as_str()).collect(),
+        &reg.features.iter().map(|f| f.id.as_str()).collect(),
+    ));
     // Translations: the same keys in both languages.
     for (what, m) in [("ui", &reg.site.ui), ("sections", &reg.site.sections)] {
         let cs: BTreeSet<_> = m.cs.keys().collect();
@@ -3285,6 +3448,14 @@ fn check_pages(ctx: &mut Ctx, pages: &[Page], rendered: &BTreeMap<String, String
     }
 }
 
+/// Every audience motif of the registry, for the tests of the drawings.
+#[cfg(test)]
+pub fn motifs() -> Vec<String> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let file = load::<AudienceFile>(&root, "registry/audiences.toml").unwrap();
+    file.audience.into_iter().map(|a| a.motif).collect()
+}
+
 // ---------------------------------------------------------------------------------------------
 // Config: the Zola configuration with the translation strings, derived.
 
@@ -3310,6 +3481,8 @@ fn sidebar(pages: &[Page], lang: &str) -> Value {
             .map(move |p| json!({"title": p.title, "path": p.path, "children": entries(detail)}))
     })
     .collect();
+    // The API page stands with the technical pages.
+    let technical = [entries(Kind::ArchPage), entries(Kind::Api)].concat();
     json!({
         "audiences": entries(Kind::Audience),
         "use_cases": entries(Kind::UseCase),
@@ -3318,7 +3491,7 @@ fn sidebar(pages: &[Page], lang: &str) -> Value {
         "connectors": families,
         "rules": entries(Kind::Rule),
         "simulate": entries(Kind::Simulation),
-        "architecture": entries(Kind::ArchPage),
+        "architecture": technical,
     })
 }
 
@@ -3437,6 +3610,12 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
         esc(&reg.site.repo),
         esc(SITE_NAME)
     ));
+    // The kind of API document a page of each kind has.
+    s.push_str("[extra.api]\n");
+    for (page, kind) in api::page_kinds(reg, pages).expect("checked by api::fill") {
+        s.push_str(&format!("{page} = {}\n", esc(&kind)));
+    }
+    s.push('\n');
     for lang in LANGS {
         s.push_str(&format!("[extra.sidebar.{lang}]\n"));
         let entries = toml::Value::try_from(sidebar(pages, lang)).expect("sidebar is TOML");
@@ -3470,6 +3649,7 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
             v.push((k.to_string(), sec.get(k).cloned().unwrap_or_default()));
         }
         v.push(("about".into(), reg.about.about.get(lang).title.clone()));
+        v.push(("api".into(), reg.tools.page.get(lang).nav.clone()));
         v
     };
     let paths = |lang: &str| -> Vec<(String, String)> {
@@ -3489,6 +3669,8 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
             ("faq", Kind::Faq),
             ("about", Kind::About),
             ("glossary", Kind::Glossary),
+            ("topics", Kind::Topics),
+            ("api", Kind::Api),
         ]
         .iter()
         .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
@@ -3549,8 +3731,8 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
 // ---------------------------------------------------------------------------------------------
 // Entry points
 
-pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
-    let reg = Registry::load(root)?;
+/// The checked registry's runs and every page, before anything is written.
+fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>), String> {
     // Every fixture scenario is simulated: the use cases show some, the rule checks read all.
     let mut scenarios: BTreeSet<String> = BTreeSet::new();
     let dir = root.join("fixtures/scenarios");
@@ -3568,7 +3750,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         sims.insert(s.clone(), simulate(root, s)?);
     }
     let mut ctx = Ctx {
-        reg: &reg,
+        reg,
         root,
         sims,
         problems: Vec::new(),
@@ -3612,6 +3794,28 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         }
     }
     link_terms(&mut ctx, &mut pages);
+    api::pages(&mut ctx, &mut pages)?;
+    topics::pages(&mut ctx, &mut pages);
+    // Last: the kinds and the tools are derived from every page above.
+    api::fill(&mut ctx, &mut pages)?;
+    Ok((ctx, pages))
+}
+
+/// The static JSON API (`site/static/api/`, ignored), from the pages the site is rendered from.
+/// `base_url` is where the site will be served from, when that is not the registry's address.
+pub fn api(root: &Path, base_url: Option<&str>) -> Result<usize, String> {
+    let mut reg = Registry::load(root)?;
+    if let Some(url) = base_url {
+        reg.site.base_url = url.to_string();
+    }
+    let (mut ctx, pages) = assemble(root, &reg)?;
+    let docs = api::documents(&mut ctx, &pages)?;
+    api::write(root, &docs)
+}
+
+pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
+    let reg = Registry::load(root)?;
+    let (mut ctx, pages) = assemble(root, &reg)?;
     let mut rendered = BTreeMap::new();
     for p in &pages {
         let file = content_file(p.kind, &p.path, &p.lang);
@@ -3645,6 +3849,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let doc = "docs/cs/slovnik.md";
     let text = std::fs::read_to_string(root.join(doc)).map_err(|e| format!("{doc}: {e}"))?;
     out.write(root, doc, &glossary::document(&text, &reg.terms)?)?;
+    out.write(
+        root,
+        presence::DOC,
+        &presence::document(&reg.site.base_url, &feature_rows(&reg, &pages)),
+    )?;
     let reference = &ctx.sims["silent-release"];
     out.write(
         root,
@@ -3864,9 +4073,11 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             &[],
         )?;
         let (about, paper) = (reg.about.about.get(lang), reg.about.paper.get(lang));
+        let api = reg.tools.page.get(lang);
         let project = [
             ("page-about", &about.title, &about.description),
             ("page-paper", &paper.title, &paper.description),
+            ("page-api", &api.title, &api.description),
         ];
         for (name, title, sub) in project {
             write(lang, name, SITE_NAME, title, sub, &[])?;
@@ -3881,6 +4092,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             "architecture",
             "faq",
             "glossary",
+            "topics",
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();
@@ -3969,6 +4181,19 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &cites(&|a| a.rules.contains(&r.id)),
             )?;
         }
+        for t in &reg.topics {
+            write(
+                lang,
+                &format!("topic-{}", t.id),
+                &k("topics"),
+                &t.get(lang).name,
+                &t.get(lang).description,
+                &cites(&|a| {
+                    a.rules.iter().any(|r| t.rules.contains(r))
+                        || a.features.iter().any(|f| t.features.contains(f))
+                }),
+            )?;
+        }
         for a in &reg.arch {
             let (rules, _) = arch_relations(&reg, a);
             write(
@@ -4052,6 +4277,24 @@ mod tests {
                 .collect();
             assert!(missing.is_empty(), "{lang}: {missing:?}");
         }
+    }
+
+    #[test]
+    fn a_run_that_only_warns_people_is_not_called_a_handover() {
+        let sim = |id: &str| simulate(&root(), id).unwrap();
+        let walk = sim("evening-walk-missed");
+        assert_eq!(walk.trace.status.state, "effected");
+        assert_eq!(worded(&walk, "effected"), "notified");
+        assert_eq!(worded(&walk, "paused"), "paused");
+        assert_eq!(worded(&sim("silent-release"), "effected"), "effected");
+        let left: Vec<&str> = walk
+            .trace
+            .intents
+            .iter()
+            .map(|i| i.kind.as_str())
+            .filter(|k| leaves(k))
+            .collect();
+        assert_eq!(left, ["simulated_safety_notice"]);
     }
 
     fn audiences_toml() -> String {

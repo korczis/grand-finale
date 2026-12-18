@@ -21,7 +21,7 @@
     "extra": {
       "type": "object",
       "description": "The keys every page has; a page kind adds its own, which its template reads.",
-      "required": ["kind", "lang", "alt_lang", "path", "alt", "title_tag", "crumbs", "og_image", "og_alt"],
+      "required": ["kind", "lang", "alt_lang", "path", "alt", "title_tag", "crumbs", "og_image", "og_alt", "tags"],
       "properties": {
         "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
         "lang": { "enum": ["cs", "en"] },
@@ -48,7 +48,21 @@
           "description": "The page's own social card, 1200x630, rendered by `cargo xtask cards`.",
           "type": "string", "pattern": "^social/(cs|en)/[a-z0-9_-]+\\.png$"
         },
-        "og_alt": { "type": "string", "minLength": 10, "maxLength": 200 }
+        "og_alt": { "type": "string", "minLength": 10, "maxLength": 200 },
+        "tags": {
+          "description": "The page's topics (registry/topics.toml), inherited from the rules and features it links to.",
+          "type": "array", "minItems": 1, "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title", "path"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "title": { "type": "string", "minLength": 3, "maxLength": 40 },
+              "path": { "$ref": "#/$defs/path" }
+            }
+          }
+        }
       }
     }
   }

@@ -1,0 +1,1390 @@
+//! The public data as a static JSON API (`api/v1/`), its OpenAPI description, the tools an
+//! assistant may call, and the page that explains them.
+//!
+//! There is no second model: a document is the projection of the page record the site is rendered
+//! from, so it cannot say anything its page does not. Only terms and scenarios, which are parts of
+//! a page, are projected from the record of that page and from the engine's run.
+//!
+//! The tools come from `registry/tools.toml`. They read and simulate, nothing else: the engine
+//! operations are a closed list, and a tool or a parameter named after a release, a signature, a
+//! transfer or a key is refused here, before anything is written.
+
+use super::{
+    cases, crumb_home, other, route, slug, social, Ctx, Kind, Lang, Page, Registry, LANGS,
+    SITE_NAME,
+};
+use crate::util::json_pretty;
+use serde::Deserialize;
+use serde_json::{json, Map, Value};
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
+
+const FILE: &str = "registry/tools.toml";
+/// Where the API lies on the site. A change that breaks a reader gets a new version beside it.
+const ROOT: &str = "api/v1/";
+const ENTITY: &str = "grand-finale.api-entity/v1";
+const DIALECT: &str = "https://json-schema.org/draft/2020-12/schema";
+/// Everything a tool may ask the engine for.
+const ENGINE_OPS: [&str; 2] = ["validate", "simulate"];
+/// A word of a tool's or parameter's name that starts with one of these names an effect or a
+/// secret, which no tool here may have.
+const REFUSED: [&str; 18] = [
+    "release", "execut", "sign", "send", "deliver", "notify", "publish", "export", "upload",
+    "download", "fetch", "write", "delete", "key", "secret", "token", "password", "authoriz",
+];
+/// Front matter that lays a page out and says nothing about the entry.
+const LAYOUT: [&str; 14] = [
+    "alt",
+    "alt_lang",
+    "crumbs",
+    "graph_alt",
+    "id",
+    "image_alt",
+    "kind",
+    "lang",
+    "og_alt",
+    "og_image",
+    "path",
+    "timeline_alt",
+    "title_tag",
+    "views",
+];
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ToolsFile {
+    tool: Vec<Tool>,
+    kind: Vec<EntryKind>,
+    page_kinds: BTreeMap<String, String>,
+    pub page: Lang<PageText>,
+    words: Lang<BTreeMap<String, String>>,
+    more: More,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Tool {
+    name: String,
+    engine: Vec<String>,
+    /// The result repeats text the caller gave.
+    untrusted: bool,
+    example: Map<String, Value>,
+    /// The Czech example, where the words differ.
+    example_cs: Option<Map<String, Value>>,
+    cs: ToolText,
+    en: ToolText,
+    output: String,
+    param: Vec<Param>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ToolText {
+    title: String,
+    description: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Param {
+    name: String,
+    #[serde(rename = "type")]
+    ty: String,
+    #[serde(default)]
+    required: bool,
+    fill: Option<String>,
+    pattern: Option<String>,
+    min_length: Option<u32>,
+    max_length: Option<u32>,
+    minimum: Option<i64>,
+    maximum: Option<i64>,
+    cs: ParamText,
+    en: ParamText,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ParamText {
+    label: String,
+    help: String,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct EntryKind {
+    id: String,
+    /// The page kind whose pages are the entries.
+    from: Option<String>,
+    cs: KindText,
+    en: KindText,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct KindText {
+    name: String,
+    text: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PageText {
+    /// The name in the navigation.
+    pub nav: String,
+    pub title: String,
+    pub description: String,
+    lead: String,
+    limit: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct More {
+    keys: Vec<String>,
+    rules: Vec<String>,
+    features: Vec<String>,
+}
+
+fn pick<'a, T>(lang: &str, cs: &'a T, en: &'a T) -> &'a T {
+    if lang == "cs" {
+        cs
+    } else {
+        en
+    }
+}
+
+pub fn load(root: &Path) -> Result<ToolsFile, String> {
+    let file: ToolsFile = super::load(root, FILE)?;
+    let problems = check(&file);
+    if problems.is_empty() {
+        Ok(file)
+    } else {
+        Err(format!("{FILE}:\n  {}", problems.join("\n  ")))
+    }
+}
+
+/// The first word of a name that names an effect or a secret.
+fn refused(name: &str) -> Option<&str> {
+    name.split(['_', '-', '.'])
+        .find(|w| REFUSED.iter().any(|r| w.to_lowercase().starts_with(r)))
+}
+
+fn check(file: &ToolsFile) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut names = BTreeSet::new();
+    let mut kinds = BTreeSet::new();
+    for k in file.kind.iter().filter(|k| !kinds.insert(&k.id)) {
+        out.push(format!("kind {} is declared twice", k.id));
+    }
+    for t in &file.tool {
+        let name = &t.name;
+        if !names.insert(name) {
+            out.push(format!("tool {name} is declared twice"));
+        }
+        let legal = |c: char| c.is_ascii_alphanumeric() || "_-.".contains(c);
+        if name.is_empty() || name.len() > 64 || !name.chars().all(legal) {
+            out.push(format!("tool '{name}': not a tool name"));
+        }
+        for op in t.engine.iter().filter(|o| !ENGINE_OPS.contains(&&***o)) {
+            out.push(format!(
+                "tool {name}: engine operation '{op}' is not one a tool may use ({})",
+                ENGINE_OPS.join(", ")
+            ));
+        }
+        let of_params = t.param.iter().map(|p| p.name.as_str());
+        for n in std::iter::once(name.as_str()).chain(of_params) {
+            if let Some(word) = refused(n) {
+                out.push(format!(
+                    "tool {name}: '{n}' names an effect or a secret ('{word}'); tools only read and simulate"
+                ));
+            }
+        }
+        for p in &t.param {
+            if !["string", "integer", "plan"].contains(&p.ty.as_str()) {
+                out.push(format!("tool {name}: {} has no type '{}'", p.name, p.ty));
+            }
+            if let Some(f) = p.fill.as_deref() {
+                if !["kinds", "langs", "scenarios"].contains(&f) {
+                    out.push(format!("tool {name}: {} is filled from '{f}'", p.name));
+                }
+            }
+            if p.required && !t.example.contains_key(&p.name) {
+                out.push(format!("tool {name}: the example has no {}", p.name));
+            }
+        }
+        match serde_json::from_str::<Value>(&t.output) {
+            Ok(Value::Object(o)) if o.get("type") == Some(&json!("object")) => {}
+            Ok(_) => out.push(format!("tool {name}: output is no schema of an object")),
+            Err(e) => out.push(format!("tool {name}: output is not JSON: {e}")),
+        }
+    }
+    out
+}
+
+/// The site's address with a trailing slash.
+fn base(reg: &Registry) -> String {
+    format!("{}/", reg.site.base_url.trim_end_matches('/'))
+}
+
+/// The site's own path (`/grand-finale/`), as Markdown links in the texts start with it.
+fn base_path(reg: &Registry) -> String {
+    let b = base(reg);
+    let after = b.find("://").map_or(0, |i| i + 3);
+    b[after..]
+        .find('/')
+        .map_or("/".into(), |i| b[after + i..].to_string())
+}
+
+/// Every kind the API publishes: those registry/tools.toml names, then each other family of pages
+/// whose entries have an id, named by the page that lists it. A new family joins with no record.
+fn kinds(reg: &Registry, pages: &[Page]) -> Result<Vec<EntryKind>, String> {
+    let mut out = reg.tools.kind.clone();
+    for p in pages.iter().filter(|p| p.lang == "cs") {
+        let kind = p.extra["kind"].as_str().unwrap_or_default();
+        let known = out.iter().any(|k| k.from.as_deref() == Some(kind));
+        if known || kind.starts_with("list-") || reg.tools.page_kinds.contains_key(kind) {
+            continue;
+        }
+        let at = |path: &str| pages.iter().find(|x| x.path == path);
+        let list = p.crumbs.last().and_then(|c| at(&c.1));
+        let key = list.and_then(|l| l.extra["kind"].as_str()?.strip_prefix("list-"));
+        let twin = list.and_then(|l| at(&l.alt));
+        let (true, Some(cs), Some(en), Some(key)) = (p.extra.contains_key("id"), list, twin, key)
+        else {
+            return Err(format!(
+                "{FILE}: pages of kind '{kind}' ({}) have no id or no list page to name them, and page_kinds gives no reason",
+                p.path
+            ));
+        };
+        let id = key.replace('_', "-");
+        if out.iter().any(|k| k.id == id) {
+            return Err(format!(
+                "{FILE}: pages of kind '{kind}' and a record both make {id}"
+            ));
+        }
+        let text = |l: &Page| KindText {
+            name: l.title.clone(),
+            text: l.description.clone(),
+        };
+        out.push(EntryKind {
+            id,
+            from: Some(kind.into()),
+            cs: text(cs),
+            en: text(en),
+        });
+    }
+    Ok(out)
+}
+
+/// Page kind and the kind of its documents, for the templates.
+pub fn page_kinds(reg: &Registry, pages: &[Page]) -> Result<Vec<(String, String)>, String> {
+    let all = kinds(reg, pages)?;
+    Ok(all
+        .into_iter()
+        .filter_map(|k| Some((k.from?, k.id)))
+        .collect())
+}
+
+fn file_of(lang: &str, kind: &str, id: &str) -> String {
+    format!("{ROOT}{lang}/{kind}/{id}.json")
+}
+
+/// One entry of the API before its links are resolved.
+struct Entry {
+    kind: String,
+    id: String,
+    lang: &'static str,
+    title: String,
+    description: String,
+    /// Where it stands on the site, with the fragment or query of a part of a page.
+    path: String,
+    alt: String,
+    /// The page that lists its kind.
+    list: String,
+    data: Value,
+    /// The record its links are read from.
+    source: Value,
+}
+
+/// A value of a page record as data: site paths become addresses, so a document stands alone.
+fn publish(v: &Value, base: &str, base_path: &str) -> Value {
+    match v {
+        Value::Object(m) => Value::Object(
+            m.iter()
+                .map(|(k, v)| {
+                    let site_path = v.is_string() && !m.contains_key("url");
+                    match (k.as_str(), v) {
+                        ("path", Value::String(p)) if site_path => {
+                            ("url".to_string(), json!(format!("{base}{p}")))
+                        }
+                        (k, Value::String(p)) if k.ends_with("_path") => (
+                            format!("{}_url", k.trim_end_matches("_path")),
+                            json!(format!("{base}{p}")),
+                        ),
+                        (k, v) => (k.to_string(), publish(v, base, base_path)),
+                    }
+                })
+                .collect(),
+        ),
+        Value::Array(a) => a.iter().map(|v| publish(v, base, base_path)).collect(),
+        Value::String(s) if ["gen/", "sim/", "img/"].iter().any(|p| s.starts_with(p)) => {
+            json!(format!("{base}{s}"))
+        }
+        Value::String(s) => json!(s.replace(&format!("]({base_path}"), &format!("]({base}"))),
+        v => v.clone(),
+    }
+}
+
+/// Every site path a record names: its `path` fields and the links in its texts.
+fn mentions(v: &Value, base: &str, base_path: &str, out: &mut Vec<String>) {
+    match v {
+        Value::Object(m) => {
+            for (k, v) in m {
+                match v {
+                    Value::String(p) if (k == "path" || k.ends_with("_path")) => {
+                        out.push(p.clone())
+                    }
+                    v => mentions(v, base, base_path, out),
+                }
+            }
+        }
+        Value::Array(a) => a.iter().for_each(|v| mentions(v, base, base_path, out)),
+        Value::String(s) => {
+            for part in s.split("](").skip(1) {
+                let target = part.split(')').next().unwrap_or("");
+                let here = target
+                    .strip_prefix(base)
+                    .or_else(|| target.strip_prefix(base_path));
+                out.extend(here.map(str::to_string));
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Every entry of one language, in the order of the kinds and of the pages.
+fn entries(ctx: &mut Ctx, pages: &[Page], lang: &'static str) -> Result<Vec<Entry>, String> {
+    let reg = ctx.reg;
+    let (base, base_path) = (base(reg), base_path(reg));
+    let mut out = Vec::new();
+    for k in &kinds(reg, pages)? {
+        let Some(from) = k.from.as_deref() else {
+            match k.id.as_str() {
+                "terms" => terms(pages, lang, &mut out),
+                "scenarios" => scenarios(ctx, lang, &mut out),
+                other => return Err(format!("{FILE}: kind {other} names no page kind")),
+            }
+            continue;
+        };
+        for p in pages
+            .iter()
+            .filter(|p| p.lang == lang && p.extra["kind"] == from)
+        {
+            let id = p.extra.get("id").and_then(Value::as_str);
+            let id = id.ok_or_else(|| format!("{}: a page of {from} without an id", p.path))?;
+            let mut record: Map<String, Value> = p
+                .extra
+                .iter()
+                .filter(|(k, v)| !LAYOUT.contains(&k.as_str()) && !v.is_null())
+                .map(|(k, v)| (k.clone(), v.clone()))
+                .collect();
+            if !p.body.trim().is_empty() {
+                record.insert("body".into(), json!(p.body.trim()));
+            }
+            let record = Value::Object(record);
+            out.push(Entry {
+                kind: k.id.clone(),
+                id: id.into(),
+                lang,
+                title: p.title.clone(),
+                description: p.description.clone(),
+                path: p.path.clone(),
+                alt: p.alt.clone(),
+                list: p.crumbs.last().map(|c| c.1.clone()).unwrap_or_default(),
+                data: publish(&record, &base, &base_path),
+                source: record,
+            });
+        }
+    }
+    let mut seen = BTreeSet::new();
+    for e in &out {
+        if !seen.insert((&e.kind, &e.id)) {
+            return Err(format!("api: two entries are {}/{}", e.kind, e.id));
+        }
+    }
+    Ok(out)
+}
+
+/// The terms of the glossary page, each at its own anchor.
+fn terms(pages: &[Page], lang: &'static str, out: &mut Vec<Entry>) {
+    let glossary = pages
+        .iter()
+        .filter(|p| p.lang == lang && p.kind == Kind::Glossary);
+    for p in glossary {
+        for g in p.extra["groups"].as_array().into_iter().flatten() {
+            for t in g["terms"].as_array().into_iter().flatten() {
+                let text = |k: &str| t[k].as_str().unwrap_or_default().to_string();
+                let uses: Vec<Value> = t["uses"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|u| json!({"title": u["title"], "path": u["path"]}))
+                    .collect();
+                let id = text("id");
+                out.push(Entry {
+                    kind: "terms".into(),
+                    lang,
+                    title: text("name"),
+                    description: text("definition"),
+                    path: format!("{}#{id}", p.path),
+                    alt: format!("{}#{id}", p.alt),
+                    list: p.path.clone(),
+                    data: json!({"group": g["id"], "group_title": g["title"], "in_other_language": t["other"]}),
+                    source: json!(uses),
+                    id,
+                });
+            }
+        }
+    }
+}
+
+/// Where a scenario is shown: the simulation of a use case, else the page that plays every
+/// situation.
+fn scenario_page(ctx: &Ctx, scenario: &str, lang: &str) -> String {
+    let reg = ctx.reg;
+    match reg.use_cases.iter().find(|u| u.scenario == scenario) {
+        Some(u) => route(
+            Kind::Simulation,
+            lang,
+            Some(slug(lang, &u.slug_cs, &u.slug_en)),
+        ),
+        None => format!("{}?case={scenario}", route(Kind::How, lang, None)),
+    }
+}
+
+/// Every scenario the site plays, from the same run its pages are written from.
+fn scenarios(ctx: &mut Ctx, lang: &'static str, out: &mut Vec<Entry>) {
+    let base = base(ctx.reg);
+    for id in cases::played(ctx, "silent-release") {
+        let case = cases::project(ctx, &id, lang);
+        let steps = case["steps"].as_array().map_or(0, Vec::len);
+        let text = |v: &Value| v.as_str().unwrap_or_default().to_string();
+        let description = ctx.reg.tools.words.get(lang)["scenario"]
+            .replace("{end}", &text(&case["end_label"]))
+            .replace("{decided}", &text(&case["decided"]["label"]))
+            .replace("{n}", &steps.to_string());
+        let sim = &ctx.sims[&id];
+        let data = json!({
+            "plan": sim.plan.id,
+            "plan_digest": sim.trace.plan_digest,
+            "trace_digest": sim.trace.trace_digest,
+            "state": sim.trace.status.state,
+            "end": case["end"],
+            "end_label": case["end_label"],
+            "steps": steps,
+            "run": format!("{base}sim/{id}.json"),
+            "explained": format!("{base}{}", cases::path(&id, lang)),
+            "cli": format!("grand-finale simulate fixtures/scenarios/{id}.scenario.json --json"),
+        });
+        let mut source = case.clone();
+        source["shown_path"] = json!(scenario_page(ctx, &id, lang));
+        out.push(Entry {
+            kind: "scenarios".into(),
+            lang,
+            title: text(&case["title"]),
+            description,
+            path: scenario_page(ctx, &id, lang),
+            alt: scenario_page(ctx, &id, other(lang)),
+            list: route(Kind::How, lang, None),
+            data,
+            source,
+            id,
+        });
+    }
+}
+
+fn item(e: &Entry, base: &str) -> Value {
+    json!({"kind": e.kind, "id": e.id, "title": e.title, "description": e.description,
+           "url": format!("{base}{}", e.path), "api": format!("{base}{}", file_of(e.lang, &e.kind, &e.id))})
+}
+
+/// The documents of one language: path below the site -> document.
+fn language(
+    ctx: &mut Ctx,
+    pages: &[Page],
+    kinds: &[EntryKind],
+    lang: &'static str,
+    out: &mut BTreeMap<String, Value>,
+) -> Result<(), String> {
+    let all = entries(ctx, pages, lang)?;
+    let reg = ctx.reg;
+    let (base, base_path) = (base(reg), base_path(reg));
+    let at: BTreeMap<&str, &Entry> = all.iter().map(|e| (e.path.as_str(), e)).collect();
+    for e in &all {
+        let mut named = Vec::new();
+        mentions(&e.source, &base, &base_path, &mut named);
+        // A simulation plays a scenario, which shares its page and so is named by its id.
+        let played = e.source["sim"]["scenario"].as_str().unwrap_or("");
+        let by_id = all.iter().find(|x| x.kind == "scenarios" && x.id == played);
+        let links: BTreeMap<(&str, &str), Value> = named
+            .iter()
+            .filter_map(|p| at.get(p.as_str()).copied())
+            .chain(by_id)
+            .filter(|x| (&x.kind, &x.id) != (&e.kind, &e.id))
+            .map(|x| ((x.kind.as_str(), x.id.as_str()), item(x, &base)))
+            .collect();
+        let links: Vec<Value> = links
+            .into_values()
+            .map(|mut l| {
+                l.as_object_mut().expect("an item").remove("description");
+                l
+            })
+            .collect();
+        let there = other(lang);
+        out.insert(
+            file_of(lang, &e.kind, &e.id),
+            json!({
+                "schema": ENTITY, "kind": e.kind, "id": e.id, "lang": lang,
+                "title": e.title, "description": e.description,
+                "url": format!("{base}{}", e.path),
+                "api": format!("{base}{}", file_of(lang, &e.kind, &e.id)),
+                "alternate": {"lang": there, "url": format!("{base}{}", e.alt),
+                              "api": format!("{base}{}", file_of(there, &e.kind, &e.id))},
+                "links": links, "data": e.data,
+            }),
+        );
+    }
+    let mut lists = Vec::new();
+    for k in kinds {
+        let items: Vec<Value> = all
+            .iter()
+            .filter(|e| e.kind == k.id)
+            .map(|e| item(e, &base))
+            .collect();
+        let t = pick(lang, &k.cs, &k.en);
+        let file = file_of(lang, &k.id, "index");
+        lists.push(json!({"kind": k.id, "name": t.name, "description": t.text,
+                          "count": items.len(), "api": format!("{base}{file}")}));
+        out.insert(
+            file,
+            json!({"schema": "grand-finale.api-index/v1", "lang": lang, "kind": k.id,
+                   "name": t.name, "description": t.text, "count": items.len(), "items": items}),
+        );
+    }
+    let items: Vec<Value> = all.iter().map(|e| item(e, &base)).collect();
+    out.insert(
+        format!("{ROOT}{lang}/index.json"),
+        json!({"schema": "grand-finale.api-index/v1", "lang": lang, "count": items.len(),
+               "kinds": lists, "items": items}),
+    );
+    out.insert(format!("{ROOT}{lang}/tools.json"), tools(ctx, kinds, lang));
+    Ok(())
+}
+
+/// The allowed values a parameter takes from the site.
+fn filled(ctx: &mut Ctx, kinds: &[EntryKind], fill: &str) -> Vec<String> {
+    match fill {
+        "kinds" => kinds.iter().map(|k| k.id.clone()).collect(),
+        "langs" => LANGS.iter().map(|l| l.to_string()).collect(),
+        _ => cases::played(ctx, "silent-release").into_iter().collect(),
+    }
+}
+
+/// The JSON Schema of a tool's arguments.
+fn input(ctx: &mut Ctx, kinds: &[EntryKind], t: &Tool, lang: &str) -> Value {
+    let mut props = Map::new();
+    for p in &t.param {
+        let text = pick(lang, &p.cs, &p.en);
+        let mut s = Map::new();
+        let ty = match p.ty.as_str() {
+            "plan" => json!(["object", "string"]),
+            ty => json!(ty),
+        };
+        s.insert("type".into(), ty);
+        s.insert("title".into(), json!(text.label));
+        s.insert("description".into(), json!(text.help));
+        if let Some(f) = &p.fill {
+            s.insert("enum".into(), json!(filled(ctx, kinds, f)));
+        }
+        for (k, v) in [
+            ("pattern", p.pattern.as_ref().map(|v| json!(v))),
+            ("minLength", p.min_length.map(|v| json!(v))),
+            ("maxLength", p.max_length.map(|v| json!(v))),
+            ("minimum", p.minimum.map(|v| json!(v))),
+            ("maximum", p.maximum.map(|v| json!(v))),
+        ] {
+            s.extend(v.map(|v| (k.to_string(), v)));
+        }
+        props.insert(p.name.clone(), Value::Object(s));
+    }
+    let required: Vec<&str> = t
+        .param
+        .iter()
+        .filter(|p| p.required)
+        .map(|p| p.name.as_str())
+        .collect();
+    json!({"type": "object", "additionalProperties": false, "required": required, "properties": props})
+}
+
+fn example<'a>(t: &'a Tool, lang: &str) -> &'a Map<String, Value> {
+    match &t.example_cs {
+        Some(cs) if lang == "cs" => cs,
+        _ => &t.example,
+    }
+}
+
+/// The tools in one language: what the browser, the console and the MCP server all read.
+fn tools(ctx: &mut Ctx, kinds: &[EntryKind], lang: &str) -> Value {
+    let reg = ctx.reg;
+    let list: Vec<Value> = reg
+        .tools
+        .tool
+        .iter()
+        .map(|t| {
+            let text = pick(lang, &t.cs, &t.en);
+            json!({
+                "name": t.name, "title": text.title, "description": text.description,
+                "inputSchema": input(ctx, kinds, t, lang),
+                "outputSchema": serde_json::from_str::<Value>(&t.output).expect("checked on load"),
+                "annotations": {
+                    "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true,
+                    "openWorldHint": false, "consequentialHint": false,
+                    "untrustedContentHint": t.untrusted,
+                },
+                "engine": t.engine, "example": example(t, lang),
+            })
+        })
+        .collect();
+    let page = reg.tools.page.get(lang);
+    json!({
+        "schema": "grand-finale.tools/v1", "lang": lang,
+        "server": {"name": "grand-finale", "title": SITE_NAME, "version": env!("CARGO_PKG_VERSION"),
+                   "websiteUrl": format!("{}{}", base(reg), route(Kind::Api, lang, None))},
+        "instructions": format!("{} {}", page.description, page.limit),
+        "tools": list,
+    })
+}
+
+/// The JSON Schema every one of `values` meets: the fields they have, and as required those all of
+/// them have. It is read from the data, so a field the site gains or loses shows in the API.
+fn infer(values: &[&Value]) -> Value {
+    let mut types: BTreeSet<&str> = BTreeSet::new();
+    let mut fields: BTreeMap<&str, Vec<&Value>> = BTreeMap::new();
+    let mut objects = 0;
+    let mut items = Vec::new();
+    for v in values {
+        types.insert(match v {
+            Value::Null => "null",
+            Value::Bool(_) => "boolean",
+            Value::Number(n) if n.is_f64() => "number",
+            Value::Number(_) => "integer",
+            Value::String(_) => "string",
+            Value::Array(a) => {
+                items.extend(a);
+                "array"
+            }
+            Value::Object(o) => {
+                objects += 1;
+                for (k, v) in o {
+                    fields.entry(k).or_default().push(v);
+                }
+                "object"
+            }
+        });
+    }
+    let mut s = Map::new();
+    let types: Vec<&str> = types.into_iter().collect();
+    s.insert(
+        "type".into(),
+        match types.as_slice() {
+            [one] => json!(one),
+            many => json!(many),
+        },
+    );
+    if !items.is_empty() {
+        s.insert("items".into(), infer(&items));
+    }
+    if objects > 0 {
+        let always: Vec<&str> = fields
+            .iter()
+            .filter(|(_, v)| v.len() == objects)
+            .map(|(k, _)| *k)
+            .collect();
+        s.insert("required".into(), json!(always));
+        let of: Map<String, Value> = fields
+            .iter()
+            .map(|(k, v)| (k.to_string(), infer(v)))
+            .collect();
+        s.insert("properties".into(), Value::Object(of));
+    }
+    Value::Object(s)
+}
+
+fn strict(required: &[&str], props: Value) -> Value {
+    json!({"type": "object", "additionalProperties": false, "required": required, "properties": props})
+}
+
+/// The schema of each document, beside the API: one per kind, one for the lists, one for the tools.
+fn schemas(
+    reg: &Registry,
+    kinds: &[EntryKind],
+    docs: &BTreeMap<String, Value>,
+) -> BTreeMap<String, Value> {
+    let base = base(reg);
+    let text = || json!({"type": "string", "minLength": 1});
+    let url = || json!({"type": "string", "format": "uri", "pattern": format!("^{base}")});
+    let lang = || json!({"enum": LANGS});
+    let link = |more: &[&str]| {
+        let mut p =
+            json!({"kind": text(), "id": text(), "title": text(), "url": url(), "api": url()});
+        let mut req = vec!["kind", "id", "title", "url", "api"];
+        for m in more {
+            p[*m] = text();
+            req.push(m);
+        }
+        strict(&req, p)
+    };
+    let head = |name: &str, title: String, mut s: Value| {
+        s["$schema"] = json!(DIALECT);
+        s["$id"] = json!(format!("{base}{ROOT}schemas/{name}.json"));
+        s["title"] = json!(title);
+        (format!("{ROOT}schemas/{name}.json"), s)
+    };
+    let mut out = BTreeMap::new();
+    for k in kinds {
+        let data: Vec<&Value> = docs
+            .values()
+            .filter(|d| d["schema"] == ENTITY && d["kind"] == json!(k.id))
+            .map(|d| &d["data"])
+            .collect();
+        let s = strict(
+            &[
+                "schema",
+                "kind",
+                "id",
+                "lang",
+                "title",
+                "description",
+                "url",
+                "api",
+                "alternate",
+                "links",
+                "data",
+            ],
+            json!({
+                "schema": {"const": ENTITY}, "kind": {"const": k.id}, "id": text(), "lang": lang(),
+                "title": text(), "description": text(), "url": url(), "api": url(),
+                "alternate": strict(&["lang", "url", "api"], json!({"lang": lang(), "url": url(), "api": url()})),
+                "links": {"type": "array", "items": link(&[])},
+                "data": infer(&data),
+            }),
+        );
+        out.extend([head(&k.id, format!("{}: {}", k.en.name, k.en.text), s)]);
+    }
+    let listed = strict(
+        &["kind", "name", "description", "count", "api"],
+        json!({"kind": text(), "name": text(), "description": text(), "count": {"type": "integer", "minimum": 1}, "api": url()}),
+    );
+    out.extend([head(
+        "index",
+        "A list of entries".into(),
+        strict(
+            &["schema", "lang", "count", "items"],
+            json!({
+                "schema": {"const": "grand-finale.api-index/v1"}, "lang": lang(), "kind": text(),
+                "name": text(), "description": text(), "count": {"type": "integer", "minimum": 1},
+                "kinds": {"type": "array", "minItems": 1, "items": listed},
+                "items": {"type": "array", "minItems": 1, "items": link(&["description"])},
+            }),
+        ),
+    )]);
+    let schema = || json!({"type": "object", "required": ["type", "properties"]});
+    let hint = || json!({"type": "boolean"});
+    let tool = strict(
+        &[
+            "name",
+            "title",
+            "description",
+            "inputSchema",
+            "outputSchema",
+            "annotations",
+            "engine",
+            "example",
+        ],
+        json!({
+            "name": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"}, "title": text(), "description": text(),
+            "inputSchema": schema(), "outputSchema": schema(),
+            "annotations": strict(
+                &["readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint", "consequentialHint", "untrustedContentHint"],
+                json!({"readOnlyHint": {"const": true}, "destructiveHint": {"const": false}, "idempotentHint": hint(),
+                       "openWorldHint": {"const": false}, "consequentialHint": {"const": false}, "untrustedContentHint": hint()})),
+            "engine": {"type": "array", "uniqueItems": true, "items": {"enum": ENGINE_OPS}},
+            "example": {"type": "object"},
+        }),
+    );
+    out.extend([head(
+        "tools",
+        "The tools an assistant may call".into(),
+        strict(
+            &["schema", "lang", "server", "instructions", "tools"],
+            json!({
+                "schema": {"const": "grand-finale.tools/v1"}, "lang": lang(), "instructions": text(),
+                "server": strict(&["name", "title", "version", "websiteUrl"],
+                    json!({"name": text(), "title": text(), "version": text(), "websiteUrl": url()})),
+                "tools": {"type": "array", "minItems": 1, "items": tool},
+            }),
+        ),
+    )]);
+    out
+}
+
+/// OpenAPI 3.1 over the files: one path per list and per kind, whose ids are enumerated.
+fn openapi(reg: &Registry, kinds: &[EntryKind], docs: &BTreeMap<String, Value>) -> Value {
+    let base = base(reg);
+    let reply = |schema: &str, text: &str| {
+        json!({"200": {"description": text, "content": {"application/json":
+            {"schema": {"$ref": format!("./schemas/{schema}.json")}}}}})
+    };
+    let get = |id: String, summary: &str, responses: Value| json!({"get": {"operationId": id, "summary": summary, "responses": responses}});
+    let lang = json!({"name": "lang", "in": "path", "required": true,
+                      "description": "The language of the texts.", "schema": {"enum": LANGS}});
+    let with = |mut p: Value, params: Vec<Value>| {
+        p["parameters"] = json!(params);
+        p
+    };
+    let mut paths = Map::new();
+    let any = json!({"200": {"description": "The document.", "content": {"application/json": {"schema": {"type": "object"}}}}});
+    paths.insert(
+        "/index.json".into(),
+        get("overview".into(), "What the API holds", any.clone()),
+    );
+    paths.insert(
+        "/openapi.json".into(),
+        get("openapi".into(), "This description", any.clone()),
+    );
+    let names: Vec<&str> = docs
+        .keys()
+        .filter_map(|f| {
+            f.strip_prefix(ROOT)?
+                .strip_prefix("schemas/")?
+                .strip_suffix(".json")
+        })
+        .collect();
+    paths.insert(
+        "/schemas/{name}.json".into(),
+        with(
+            get("schema".into(), "The JSON Schema of a document", any),
+            vec![
+                json!({"name": "name", "in": "path", "required": true, "schema": {"enum": names}}),
+            ],
+        ),
+    );
+    paths.insert(
+        "/{lang}/index.json".into(),
+        with(
+            get(
+                "list_all".into(),
+                "Every entry of every kind",
+                reply("index", "The list."),
+            ),
+            vec![lang.clone()],
+        ),
+    );
+    paths.insert(
+        "/{lang}/tools.json".into(),
+        with(
+            get(
+                "tools".into(),
+                "The tools an assistant may call",
+                reply("tools", "The tools."),
+            ),
+            vec![lang.clone()],
+        ),
+    );
+    for k in kinds {
+        let ids: BTreeSet<&str> = docs
+            .values()
+            .filter(|d| d["schema"] == ENTITY && d["kind"] == json!(k.id))
+            .filter_map(|d| d["id"].as_str())
+            .collect();
+        let op = k.id.replace('-', "_");
+        paths.insert(
+            format!("/{{lang}}/{}/index.json", k.id),
+            with(
+                get(
+                    format!("list_{op}"),
+                    &k.en.text,
+                    reply("index", "The list."),
+                ),
+                vec![lang.clone()],
+            ),
+        );
+        paths.insert(
+            format!("/{{lang}}/{}/{{id}}.json", k.id),
+            with(
+                get(format!("get_{op}"), &k.en.name, reply(&k.id, "The entry.")),
+                vec![lang.clone(), json!({"name": "id", "in": "path", "required": true,
+                                          "description": "The entry's id.", "schema": {"enum": ids}})],
+            ),
+        );
+    }
+    let page = &reg.tools.page.en;
+    json!({
+        "openapi": "3.1.1",
+        "info": {"title": format!("{SITE_NAME} API"), "version": env!("CARGO_PKG_VERSION"),
+                 "summary": page.title, "description": format!("{} {}", page.description, page.limit),
+                 "license": {"name": "MIT", "identifier": "MIT"}},
+        "jsonSchemaDialect": DIALECT,
+        "servers": [{"url": format!("{base}{}", ROOT.trim_end_matches('/'))}],
+        "externalDocs": {"url": format!("{base}{}", route(Kind::Api, "en", None))},
+        "paths": paths,
+    })
+}
+
+/// Every file of the API: path below the site -> document.
+pub fn documents(ctx: &mut Ctx, pages: &[Page]) -> Result<BTreeMap<String, Value>, String> {
+    let kinds = kinds(ctx.reg, pages)?;
+    let mut docs = BTreeMap::new();
+    for lang in LANGS {
+        language(ctx, pages, &kinds, lang, &mut docs)?;
+    }
+    docs.extend(schemas(ctx.reg, &kinds, &docs));
+    let base = base(ctx.reg);
+    let count = |k: &str| docs[&file_of("en", k, "index")]["count"].clone();
+    let listed: Vec<Value> = kinds
+        .iter()
+        .map(|k| {
+            let at = |lang: &str| format!("{base}{}", file_of(lang, &k.id, "index"));
+            json!({"kind": k.id, "count": count(&k.id), "schema": format!("{base}{ROOT}schemas/{}.json", k.id),
+                   "cs": {"name": k.cs.name, "api": at("cs")}, "en": {"name": k.en.name, "api": at("en")}})
+        })
+        .collect();
+    let page = |lang| format!("{base}{}", route(Kind::Api, lang, None));
+    let file = |name: &str| format!("{base}{ROOT}{name}");
+    let overview = json!({
+        "schema": "grand-finale.api/v1", "title": format!("{SITE_NAME} API"),
+        "note": ctx.reg.tools.page.en.limit,
+        "url": {"cs": page("cs"), "en": page("en")},
+        "openapi": file("openapi.json"),
+        "index": {"cs": file("cs/index.json"), "en": file("en/index.json")},
+        "tools": {"cs": file("cs/tools.json"), "en": file("en/tools.json")},
+        "kinds": listed,
+    });
+    docs.insert(format!("{ROOT}index.json"), overview);
+    let spec = openapi(ctx.reg, &kinds, &docs);
+    docs.insert(format!("{ROOT}openapi.json"), spec);
+    Ok(docs)
+}
+
+/// Writes the API into `site/static/api/`, which is ignored: the build makes it anew.
+pub fn write(root: &Path, docs: &BTreeMap<String, Value>) -> Result<usize, String> {
+    let dir = root.join("site/static/api");
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).map_err(|e| format!("site/static/api: {e}"))?;
+    }
+    for (file, doc) in docs {
+        let p = root.join("site/static").join(file);
+        std::fs::create_dir_all(p.parent().expect("a file in a folder"))
+            .and_then(|_| std::fs::write(&p, json_pretty(doc)))
+            .map_err(|e| format!("{file}: {e}"))?;
+    }
+    Ok(docs.len())
+}
+
+/// The page that explains the API, in both languages; `fill` adds what is derived from all pages.
+pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
+    let reg = ctx.reg;
+    let of = |ids: &[String], link: &dyn Fn(&str) -> Option<Value>| -> Result<Vec<Value>, String> {
+        ids.iter()
+            .map(|id| link(id).ok_or_else(|| format!("{FILE}: more names no entry '{id}'")))
+            .collect()
+    };
+    for lang in LANGS {
+        let text = reg.tools.page.get(lang);
+        let more: Vec<Value> = reg
+            .tools
+            .more
+            .keys
+            .iter()
+            .map(|key| {
+                let sec = reg.site.sections.get(lang);
+                let path = out
+                    .iter()
+                    .find(|p| p.lang == lang && p.extra["kind"] == json!(if key == "connectors" { key.clone() } else { format!("list-{key}") }))
+                    .map(|p| p.path.clone())
+                    .ok_or_else(|| format!("{FILE}: more names no section '{key}'"))?;
+                Ok(json!({"title": sec.get(key), "description": sec.get(&format!("{key}_desc")), "path": path}))
+            })
+            .collect::<Result<_, String>>()?;
+        // The plain words for the state a run ends in: the ones the simulations use.
+        let states: BTreeMap<&str, &String> = reg
+            .site
+            .ui
+            .get(lang)
+            .iter()
+            .filter_map(|(k, v)| Some((k.strip_prefix("state_")?, v)))
+            .filter(|(k, _)| !k.starts_with("short_"))
+            .collect();
+        let mut rests = of(&reg.tools.more.rules, &|id| {
+            ctx.rule(id).map(|_| ctx.link_rule(id, lang))
+        })?;
+        rests.extend(of(&reg.tools.more.features, &|id| {
+            ctx.feature(id).map(|_| ctx.link_feature(id, lang))
+        })?);
+        let config = json!({"mcpServers": {"grand-finale": {"command": "node",
+            "args": ["grand-finale/scripts/mcp-server.mjs", "--lang", lang]}}});
+        let extra: Map<String, Value> = [
+            ("kind", json!("api")),
+            ("lead", json!(text.lead)),
+            ("limit", json!(text.limit)),
+            ("words", json!(reg.tools.words.get(lang))),
+            ("rests", json!(rests)),
+            ("states", json!(states)),
+            ("more", json!(more)),
+            ("config", json!(json_pretty(&config).trim())),
+            (
+                "files",
+                json!({"openapi": format!("{ROOT}openapi.json"), "index": format!("{ROOT}{lang}/index.json"),
+                       "tools": format!("{ROOT}{lang}/tools.json")}),
+            ),
+        ]
+        .into_iter()
+        .map(|(k, v)| (k.to_string(), v))
+        .collect();
+        out.push(Page {
+            kind: Kind::Api,
+            lang: lang.into(),
+            path: route(Kind::Api, lang, None),
+            alt: route(Kind::Api, other(lang), None),
+            title: text.title.clone(),
+            description: text.description.clone(),
+            template: "gf/api.html",
+            weight: Some(11),
+            crumbs: vec![crumb_home(reg, lang)],
+            social: social("page", "api", lang, text.title.clone()),
+            extra,
+            body: String::new(),
+        });
+    }
+    Ok(())
+}
+
+/// The kinds and the tools on the page of the API. It runs last: they are derived from every page.
+pub fn fill(ctx: &mut Ctx, out: &mut [Page]) -> Result<(), String> {
+    let reg = ctx.reg;
+    let kinds = kinds(reg, out)?;
+    for lang in LANGS {
+        let all = entries(ctx, out, lang)?;
+        let shown: Vec<Value> = kinds
+            .iter()
+            .map(|k| {
+                let of: Vec<&Entry> = all.iter().filter(|e| e.kind == k.id).collect();
+                let first = of
+                    .first()
+                    .ok_or_else(|| format!("{FILE}: the site has no {}", k.id))?;
+                let t = pick(lang, &k.cs, &k.en);
+                Ok(json!({
+                    "id": k.id, "name": t.name, "text": t.text, "count": of.len(), "path": first.list,
+                    "index": file_of(lang, &k.id, "index"),
+                    "example": {"title": first.title, "file": file_of(lang, &k.id, &first.id)},
+                }))
+            })
+            .collect::<Result<_, String>>()?;
+        let names: BTreeMap<&str, &str> = kinds
+            .iter()
+            .map(|k| (k.id.as_str(), pick(lang, &k.cs, &k.en).name.as_str()))
+            .chain(if lang == "cs" {
+                [("cs", "čeština"), ("en", "angličtina")]
+            } else {
+                [("cs", "Czech"), ("en", "English")]
+            })
+            .chain(
+                all.iter()
+                    .filter(|e| e.kind == "scenarios")
+                    .map(|e| (e.id.as_str(), e.title.as_str())),
+            )
+            .collect();
+        let tools: Vec<Value> = reg
+            .tools
+            .tool
+            .iter()
+            .map(|t| {
+                let tt = pick(lang, &t.cs, &t.en);
+                let params: Vec<Value> = t
+                    .param
+                    .iter()
+                    .map(|p| {
+                        let pt = pick(lang, &p.cs, &p.en);
+                        let options: Vec<Value> = p
+                            .fill
+                            .as_deref()
+                            .map(|f| filled(ctx, &kinds, f))
+                            .unwrap_or_default()
+                            .iter()
+                            .map(|v| json!({"value": v, "label": names[v.as_str()]}))
+                            .collect();
+                        json!({"name": p.name, "type": p.ty, "required": p.required, "label": pt.label,
+                               "help": pt.help, "options": options, "pattern": p.pattern,
+                               "min": p.minimum, "max": p.maximum, "max_length": p.max_length,
+                               "value": example(t, lang).get(&p.name)})
+                    })
+                    .collect();
+                let types: BTreeMap<&str, &str> =
+                    t.param.iter().map(|p| (p.name.as_str(), p.ty.as_str())).collect();
+                json!({"name": t.name, "title": tt.title, "description": tt.description,
+                       "params": params, "types": types, "example": example(t, lang)})
+            })
+            .collect();
+        let page = out
+            .iter_mut()
+            .find(|p| p.kind == Kind::Api && p.lang == lang)
+            .expect("pages() made it");
+        page.extra.insert("kinds".into(), json!(shown));
+        page.extra.insert("tools".into(), json!(tools));
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::OnceLock;
+
+    const REPO: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/..");
+
+    type Built = (
+        BTreeMap<String, Value>,
+        Vec<(String, String, String, String)>,
+        BTreeMap<String, String>,
+    );
+
+    /// The documents of the repository and (kind, id, language, path) of every page with an id.
+    fn built() -> &'static Built {
+        static BUILT: OnceLock<Built> = OnceLock::new();
+        BUILT.get_or_init(|| {
+            let root = Path::new(REPO);
+            let reg = Registry::load(root).unwrap();
+            let (mut ctx, pages) = super::super::assemble(root, &reg).unwrap();
+            let docs = documents(&mut ctx, &pages).unwrap();
+            let of = pages
+                .iter()
+                .filter_map(|p| {
+                    let kind = p.extra["kind"].as_str()?.to_string();
+                    let id = p.extra.get("id")?.as_str()?.to_string();
+                    Some((kind, id, p.lang.clone(), p.path.clone()))
+                })
+                .collect();
+            let kinds = page_kinds(&reg, &pages).unwrap().into_iter().collect();
+            (docs, of, kinds)
+        })
+    }
+
+    fn file() -> ToolsFile {
+        load(Path::new(REPO)).unwrap()
+    }
+
+    fn refusal(change: impl FnOnce(&mut ToolsFile)) -> String {
+        let mut f = file();
+        change(&mut f);
+        check(&f).join("\n")
+    }
+
+    #[test]
+    fn every_page_of_an_entry_has_its_document_in_its_language() {
+        let (docs, pages, kinds) = built();
+        let reg = Registry::load(Path::new(REPO)).unwrap();
+        let base = base(&reg);
+        assert!(!pages.is_empty());
+        for (kind, id, lang, path) in pages {
+            let file = file_of(lang, &kinds[kind], id);
+            let doc = docs
+                .get(&file)
+                .unwrap_or_else(|| panic!("{file} is missing"));
+            assert_eq!(doc["url"], json!(format!("{base}{path}")), "{file}");
+            assert_eq!(doc["api"], json!(format!("{base}{file}")));
+        }
+        for t in &reg.terms {
+            for lang in LANGS {
+                let doc = &docs[&file_of(lang, "terms", &t.id)];
+                assert_eq!(doc["title"], json!(t.get(lang).name));
+            }
+        }
+    }
+
+    #[test]
+    fn a_document_names_its_twin_and_links_only_to_documents() {
+        let (docs, ..) = built();
+        let base = base(&Registry::load(Path::new(REPO)).unwrap());
+        let at = |url: &Value| docs.get(url.as_str().unwrap().strip_prefix(&base).unwrap());
+        for (file, d) in docs.iter().filter(|(_, d)| d["schema"] == ENTITY) {
+            let twin = at(&d["alternate"]["api"]).unwrap_or_else(|| panic!("{file}: no twin"));
+            assert_eq!(twin["alternate"]["api"], d["api"], "{file}");
+            for l in d["links"].as_array().unwrap() {
+                let to = at(&l["api"]).unwrap_or_else(|| panic!("{file}: {l}"));
+                assert_eq!(
+                    (&to["url"], &to["title"]),
+                    (&l["url"], &l["title"]),
+                    "{file}"
+                );
+                assert_ne!(l["api"], d["api"], "{file} links to itself");
+            }
+            for key in LAYOUT {
+                assert!(d["data"].get(key).is_none(), "{file}: layout field {key}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_scenario_carries_the_digest_of_its_run() {
+        let (docs, ..) = built();
+        let scenarios: Vec<&Value> = docs
+            .values()
+            .filter(|d| d["kind"] == "scenarios" && d["schema"] == ENTITY)
+            .collect();
+        assert!(!scenarios.is_empty());
+        for d in scenarios {
+            let sim = super::super::simulate(Path::new(REPO), d["id"].as_str().unwrap()).unwrap();
+            assert_eq!(d["data"]["trace_digest"], json!(sim.trace.trace_digest));
+            assert_eq!(d["data"]["steps"], json!(sim.trace.events.len()));
+        }
+    }
+
+    #[test]
+    fn an_effect_a_signature_a_key_or_an_unknown_operation_is_refused() {
+        assert_eq!(refusal(|_| ()), "");
+        for (name, word) in [
+            ("release_now", "release"),
+            ("sign_plan", "sign"),
+            ("execute", "execute"),
+            ("send-message", "send"),
+            ("keys.export", "keys"),
+            ("authorize_plan", "authorize"),
+        ] {
+            let said = refusal(|f| f.tool[0].name = name.into());
+            assert!(said.contains(&format!("('{word}')")), "{name}: {said}");
+        }
+        let said = refusal(|f| f.tool[0].param[0].name = "private_key".into());
+        assert!(said.contains("'private_key' names an effect or a secret"));
+        for op in ["sign_test", "test_public_key", "safety_sign_test"] {
+            let said = refusal(|f| f.tool[0].engine = vec![op.into()]);
+            assert!(said.contains(&format!("engine operation '{op}'")), "{said}");
+        }
+    }
+
+    #[test]
+    fn a_tool_that_does_not_fit_is_refused() {
+        let first = |f: &mut ToolsFile, name: &str| f.tool[0].name = name.into();
+        assert!(refusal(|f| first(f, "two words")).contains("not a tool name"));
+        assert!(refusal(|f| first(f, "")).contains("not a tool name"));
+        let second = file().tool[1].name.clone();
+        assert!(refusal(|f| first(f, &second)).contains("declared twice"));
+        assert!(refusal(|f| f.tool[0].param[0].ty = "date".into()).contains("no type 'date'"));
+        let fill = |f: &mut ToolsFile| f.tool[0].param[0].fill = Some("people".into());
+        assert!(refusal(fill).contains("filled from 'people'"));
+        assert!(refusal(|f| f.tool[0].example.clear()).contains("the example has no kind"));
+        assert!(refusal(|f| f.tool[0].output = "{".into()).contains("output is not JSON"));
+        assert!(refusal(|f| f.tool[0].output = "[]".into()).contains("no schema of an object"));
+    }
+
+    #[test]
+    fn a_page_kind_nobody_placed_and_a_kind_without_pages_are_refused() {
+        let root = Path::new(REPO);
+        let with = |change: &dyn Fn(&mut ToolsFile)| {
+            let mut reg = Registry::load(root).unwrap();
+            change(&mut reg.tools);
+            let (mut ctx, pages) = super::super::assemble(root, &reg)?;
+            documents(&mut ctx, &pages).map(|_| ())
+        };
+        let said = with(&|f| drop(f.page_kinds.remove("faq"))).unwrap_err();
+        assert!(said.contains("pages of kind 'faq'"), "{said}");
+        // A family of pages with no record is named by the page that lists it.
+        let mut reg = Registry::load(root).unwrap();
+        reg.tools.kind.retain(|k| k.id != "rules");
+        let (mut ctx, pages) = super::super::assemble(root, &reg).unwrap();
+        let docs = documents(&mut ctx, &pages).unwrap();
+        let list = pages
+            .iter()
+            .find(|p| p.lang == "en" && p.extra["kind"] == "list-rules")
+            .unwrap();
+        for lang in LANGS {
+            let file = file_of(lang, "rules", "index");
+            assert_eq!(docs[&file]["items"], built().0[&file]["items"]);
+        }
+        let rules = &docs[&file_of("en", "rules", "index")];
+        assert_eq!(rules["name"], json!(list.title));
+        let tools = docs["api/v1/en/tools.json"].to_string();
+        assert!(tools.contains("\"rules\""), "the tools offer it too");
+        let said = with(&|f| f.more.rules.push("moon".into())).unwrap_err();
+        assert!(said.contains("no entry 'moon'"), "{said}");
+        let said = with(&|f| f.kind[0].from = Some("nothing".into())).unwrap_err();
+        assert!(said.contains("both make audiences"), "{said}");
+        let moons = |f: &mut ToolsFile, from: &str| {
+            f.kind[0].id = "moons".into();
+            f.kind[0].from = Some(from.into());
+        };
+        let said = with(&|f| {
+            moons(f, "nothing");
+            f.kind[0].from = None;
+        })
+        .unwrap_err();
+        assert!(said.contains("moons names no page kind"), "{said}");
+        let said = with(&|f| moons(f, "nothing")).unwrap_err();
+        assert!(said.contains("the site has no moons"), "{said}");
+        let twice = |f: &mut ToolsFile| {
+            f.kind[1].id = f.kind[0].id.clone();
+            f.kind[1].from = f.kind[0].from.clone();
+        };
+        assert!(refusal(twice).contains("kind audiences is declared twice"));
+        let said = with(&twice).unwrap_err();
+        assert!(said.contains("two entries are audiences/"), "{said}");
+        let said = with(&|f| f.more.keys.push("moon".into())).unwrap_err();
+        assert!(said.contains("no section 'moon'"), "{said}");
+        let said = with(&|f| moons(f, "connectors")).unwrap_err();
+        assert!(said.contains("without an id"), "{said}");
+    }
+
+    #[test]
+    fn a_record_becomes_data_with_addresses() {
+        let (base, path) = ("https://example.org/x/", "/x/");
+        let v = json!({"path": "a/", "sim_path": "b/", "pic": "gen/c.svg", "n": [1, null],
+                       "text": "see [a](/x/a/#b)", "file": {"path": "src/a.rs", "url": "https://h/"}});
+        assert_eq!(
+            publish(&v, base, path),
+            json!({"url": "https://example.org/x/a/", "sim_url": "https://example.org/x/b/",
+                   "pic": "https://example.org/x/gen/c.svg", "n": [1, null],
+                   "text": "see [a](https://example.org/x/a/#b)",
+                   "file": {"path": "src/a.rs", "url": "https://h/"}})
+        );
+        let mut seen = Vec::new();
+        mentions(&v, base, path, &mut seen);
+        seen.sort();
+        assert_eq!(seen, ["a/", "a/#b", "b/", "src/a.rs"]);
+    }
+
+    #[test]
+    fn a_schema_is_read_from_the_values() {
+        let (a, b) = (
+            json!({"n": 1, "l": ["x"]}),
+            json!({"n": null, "f": 1.5, "b": true}),
+        );
+        let s = infer(&[&a, &b]);
+        assert_eq!(s["type"], "object");
+        assert_eq!(s["required"], json!(["n"]));
+        assert_eq!(s["properties"]["n"]["type"], json!(["integer", "null"]));
+        assert_eq!(s["properties"]["l"]["items"]["type"], "string");
+        assert_eq!(s["properties"]["f"]["type"], "number");
+        assert_eq!(s["properties"]["b"]["type"], "boolean");
+    }
+
+    #[test]
+    fn the_files_are_written_anew() {
+        let dir = std::env::temp_dir().join(format!("gf-api-{}", std::process::id()));
+        let docs = |id: &str| BTreeMap::from([(file_of("en", "rules", id), json!({"id": id}))]);
+        assert_eq!(write(&dir, &docs("old")).unwrap(), 1);
+        assert_eq!(write(&dir, &docs("new")).unwrap(), 1);
+        let rules = dir.join("site/static/api/v1/en/rules");
+        assert!(rules.join("new.json").exists());
+        assert!(!rules.join("old.json").exists());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}
