@@ -11,7 +11,9 @@ catalog_key = "feedback"
 consequences = ["Until the hold ends nothing is released and no recipient receives anything.", "A stand-down at the very last moment of the hold still counts: a tie goes to you.", "A stood-down cycle resets the miss counter and the plan goes on with the next cycle."]
 example = "“Petra, the coordinators agree. A hold runs until Tuesday 12:00. If you sign a stand-down or answer the challenge of cycle 9 before then, nothing happens. You can stand down with one signature.”"
 faq = []
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: Hold started: the last moment to stop everything"
+graph_src = "gen/graph/guide-feedback-hold-started.en.json"
+graphs = ["gen/graph/run-late-confirmation.en.json"]
 id = "hold-started"
 kind = "entry"
 kind_path = "en/feedback/"
@@ -29,7 +31,7 @@ title_tag = "Hold started: the last moment to stop everything · Grand Finale"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -41,7 +43,7 @@ title = "You reply late"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -50,9 +52,9 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -229,7 +231,7 @@ title = "When you can stop it"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 
 [[extra.trace]]
 id = "coordination.agreed"

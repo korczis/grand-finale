@@ -10,7 +10,9 @@ alt_lang = "en"
 catalog_key = "feedback"
 consequences = ["Dokud plán stojí, žádný účinek se nepřipravuje a přátelé se na nic neptají.", "Změna plánu bez tvého podpisu nic nespustí: jen ho zastaví.", "Plán z pauzy pokračuje jen s tvou podepsanou verzí. Kdo by ale držel nešifrovaný obsah a mohl ho zveřejnit, pravidla plánu by obešel; chránit před tím má zatím jen navržený šifrovaný balík."]
 example = "„Petro, tvůj plán je pozastavený: revize 4 nemá tvůj platný podpis. Nic se neděje a nic se nepředá. Až budeš chtít pokračovat, zkontroluj změny a podepiš je.“"
-graphs = ["gen/graph/journalist.cs.json", "gen/graph/journalist-cautious.cs.json"]
+graph_alt = "Co tomu předchází a co následuje: Plán pozastaven: bezpečné zastavení s důvodem"
+graph_src = "gen/graph/guide-feedback-plan-paused.cs.json"
+graphs = ["gen/graph/run-no-agreement.cs.json", "gen/graph/run-cautious-policy.cs.json"]
 id = "plan-paused"
 kind = "entry"
 kind_path = "zpetna-vazba/"
@@ -28,19 +30,19 @@ title_tag = "Plán pozastaven: bezpečné zastavení s důvodem · Grand Finale"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-no-agreement.cs.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
-start = 13
+start = 18
 title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -48,12 +50,12 @@ intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Kontrola"
 offset = "+12d"
-then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.cases.decided.rule]
@@ -62,8 +64,8 @@ title = "Shoda serverů na stejném stavu"
 
 [[extra.cases.hits]]
 label = "Servery se neshodly: pauza"
-n = 13
-offset = "+10d"
+n = 18
+offset = "+12d"
 
 [extra.cases.story]
 path = "simulace/nedosazena-shoda-uzlu/"
@@ -81,7 +83,7 @@ title = "Nedosažená shoda serverů vede na pauzu"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist-cautious.cs.json"
+graph = "gen/graph/run-cautious-policy.cs.json"
 id = "cautious-policy"
 nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
 released = []
@@ -93,7 +95,7 @@ title = "Opatrnější pravidlo plán zastaví"
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -104,7 +106,7 @@ label = "Shoda přátel nesplněna"
 n = 16
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+26d"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"

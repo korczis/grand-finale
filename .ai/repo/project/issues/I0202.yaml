@@ -1,0 +1,26 @@
+id: I0202
+milestone: M001
+title: "A stand-down that stops nothing is recorded in the trace"
+slug: early-stand-down-recorded
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "The engine records a stand-down that arrives for a cycle that is not open, with the reason it stops nothing, so the trace and every simulation can show it."
+why: "Finding of the independent review of the run flowcharts (2026-12-18): the fixture early-stand-down sends a stand-down for cycle 1 while cycle 0 runs, and its summary says so, but the trace holds 22 events and none of them names it. The simulation draws what the engine recorded, so a reader cannot see the one thing the scenario is named for. It changes a trace digest, so it is its own change."
+scope:
+  - "crates/gf-engine/"
+  - "fixtures/"
+  - "formal/"
+depends_on: [I0198]
+acceptance_criteria:
+  - "The trace of early-stand-down names the early stand-down at its own time, with a rule that says why it stops nothing"
+  - "A stand-down inside its cycle keeps its present events"
+  - "The flowchart of the run shows the early stand-down without a change to xtask's drawing code"
+  - "Only the digests of scenarios with such a stand-down change, and the change lists them"
+validation:
+  - "cargo test"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the merge commit and the list of changed digests"
+created_at: 2026-12-18
+updated_at: 2026-12-18

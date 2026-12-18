@@ -49,6 +49,8 @@ path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 family = "detection"
 group = "channels"
@@ -65,6 +67,8 @@ title = "Email check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
 family = "detection"
 group = "channels"
@@ -81,6 +85,8 @@ title = "Phone notification"
 use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
 family = "detection"
 group = "channels"
@@ -97,6 +103,8 @@ title = "Slack or Discord check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
@@ -113,6 +121,8 @@ title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
 family = "detection"
 group = "crypto"
@@ -129,6 +139,8 @@ title = "Signed webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
 family = "detection"
 group = "observation"
@@ -145,6 +157,8 @@ title = "Generic event webhook"
 use_cases = ["activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 family = "detection"
 group = "observation"
@@ -206,39 +220,9 @@ path = "en/activity/activity-ignored/"
 title = "Activity is recorded but confirms nothing"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
-nodes = ["schedule", "challenge", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+edges = ["", "", "step-3:window", "step-4:window", "step-5:window", "step-6:window", "challenge:window", "window:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "step-3", "step-4", "step-5", "step-6", "window", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "unmet"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
 
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
@@ -339,7 +323,7 @@ scenario = "automated-activity"
 [extra.sim]
 cycles = 1
 data = "sim/automated-activity.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-automated-activity.en.json"
 now = "2027-01-16T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

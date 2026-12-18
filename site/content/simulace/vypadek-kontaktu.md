@@ -82,27 +82,9 @@ state_label = "Čeká"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
-nodes = ["schedule", "challenge", "window", "review"]
+edges = ["", "", "challenge:window", "window:review"]
+nodes = ["challenge", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "unknown"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
 
 [extra.prev]
 path = "simulace/potvrzeni-pritelem/"
@@ -120,7 +102,7 @@ title = "Neznámý stav není mlčení"
 [extra.sim]
 cycles = 1
 data = "sim/channel-outage.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-channel-outage.cs.json"
 now = "2027-01-12T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

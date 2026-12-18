@@ -35,6 +35,8 @@ path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 family = "detection"
 group = "channels"
@@ -51,6 +53,8 @@ title = "SMS check-in"
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
 family = "release"
 group = "messages"
@@ -93,27 +97,9 @@ status = "implemented"
 title = "Simulator with virtual time"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed"]
-nodes = ["schedule", "challenge", "window", "notice-contact", "notice-contact", "notice-contact", "notice-contact", "notice-contact"]
+edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]
+nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6", "notice-contact.2", "notice-contact.3"]
 offsets = ["+0m", "+0m", "+1h30m", "+1h30m", "+1h31m", "+1h32m", "+1h32m", "+1h32m"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "notice-contact"
-outcome = "effected"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -214,7 +200,7 @@ scenario = "evening-walk-missed"
 [extra.sim]
 cycles = 1
 data = "sim/evening-walk-missed.json"
-graph = "gen/graph/evening-walk.en.json"
+graph = "gen/graph/run-evening-walk-missed.en.json"
 now = "2027-03-06T22:30:00Z"
 plan = "evening-walk"
 plan_digest = "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd6077f0"

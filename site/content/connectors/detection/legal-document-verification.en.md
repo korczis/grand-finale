@@ -8,9 +8,10 @@ title = "A legal document as a plan condition, never authorization"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/overeni-pravniho-dokumentu/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=legal-document-verification,death-record-evidence,independent-witness,emergency-contact"
 family = "detection"
-graph = "gen/connector-legal-document-verification-en.svg"
 graph_alt = "Signal path: The presented document → The named reviewer → Reviewer signature check → Effect condition check → The plan's rule"
+graph_src = "gen/graph/connector-legal-document-verification.en.json"
 group = "people"
 group_label = "People and evidence"
 id = "legal-document-verification"
@@ -111,7 +112,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Repository transfer to a successor"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -171,7 +172,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Source code archive"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -231,7 +232,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -251,7 +252,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -923,6 +924,10 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
+[extra.task]
+path = "en/connectors/detection/#a-person-or-a-document"
+title = "A person or a document vouches"
+
 [extra.text]
 configure = ["Decide which effects require a document and which do not.", "Name who may present the document and who reviews it.", "Write down what kind of document you expect, so the reviewer knows what to look for."]
 demo = "The cautious policy simulation shows how the plan takes the more cautious route when evidence is uncertain. It does not model documents yet."
@@ -967,4 +972,32 @@ id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
 +++

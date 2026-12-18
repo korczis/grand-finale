@@ -8,8 +8,8 @@ weight = 6
 [extra]
 alt = "en/topics/server-agreement/"
 alt_lang = "en"
-count = 82
-graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
+count = 74
+graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-partition-recovery.cs.json"]
 id = "server-agreement"
 kind = "topic"
 lang = "cs"
@@ -22,7 +22,7 @@ title_tag = "Servery se musí shodnout · Grand Finale"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/family-legacy.cs.json"
+graph = "gen/graph/run-family-archive-handover.cs.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.cs.json"
@@ -33,7 +33,7 @@ title = "Archiv převezme určený příjemce"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "Předání proběhlo (jen v simulaci)"
@@ -42,9 +42,9 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+11d1h"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
@@ -84,7 +84,7 @@ title = "Předání digitálního archivu určenému příjemci"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Zastaveno tebou"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-cancel-during-hold.cs.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -96,7 +96,7 @@ title = "Zastavíš to v ochranné lhůtě"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -105,9 +105,9 @@ kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Přijato"
 offset = "+10d12h"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
@@ -137,7 +137,7 @@ title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-partition-recovery.cs.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.cs.json"
@@ -148,7 +148,7 @@ title = "Síť se rozdělí a zase spojí"
 at = "2027-01-16T10:00:00Z"
 cycle = 0
 detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.4:release.5"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "Předání proběhlo (jen v simulaci)"
@@ -157,9 +157,9 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 20
-node = "release"
+node = "release.5"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+12d1h"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
@@ -372,11 +372,6 @@ path = "konektory/predani/skupina/zverejneni/"
 title = "Skupina: Zveřejnění · Konektory předání"
 
 [[extra.groups.items]]
-description = "Kdo převezme provoz, kdo dostane upozornění a co se bez tebe znovu rozběhne. Konektory předání s touto hodnotou: 5."
-path = "konektory/predani/skupina/kontinuita-a-provoz/"
-title = "Skupina: Kontinuita a provoz · Konektory předání"
-
-[[extra.groups.items]]
 description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory předání."
 path = "konektory/predani/co-dela/"
 title = "Co dělá · Konektory předání"
@@ -385,11 +380,6 @@ title = "Co dělá · Konektory předání"
 description = "Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto hodnotou: 7."
 path = "konektory/predani/co-dela/upozorneni/"
 title = "Co dělá: upozornění · Konektory předání"
-
-[[extra.groups.items]]
-description = "Doručí obsah jen určeným příjemcům, šifrovaný pro ně. Konektory předání s touto hodnotou: 12."
-path = "konektory/predani/co-dela/soukrome-doruceni/"
-title = "Co dělá: soukromé doručení · Konektory předání"
 
 [[extra.groups.items]]
 description = "Nic neposílá: zpřístupní obsah, který příjemce otevře sám, s omezením a záznamem. Konektory předání s touto hodnotou: 3."
@@ -410,11 +400,6 @@ title = "Co dělá: zveřejnění · Konektory předání"
 description = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy se neuvádí výš. Přehled pro konektory předání."
 path = "konektory/predani/stav/"
 title = "Stav · Konektory předání"
-
-[[extra.groups.items]]
-description = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí. Konektory předání s touto hodnotou: 24."
-path = "konektory/predani/stav/navrzeno/"
-title = "Stav: navrženo · Konektory předání"
 
 [[extra.groups.items]]
 description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory předání s touto hodnotou: 15."
@@ -447,11 +432,6 @@ path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 title = "Kdo uvidí: jen příjemci · Konektory předání"
 
 [[extra.groups.items]]
-description = "Výsledek uvidí omezený okruh: tým, správci nebo služba s přístupem. Nikdy veřejnost. Konektory předání s touto hodnotou: 14."
-path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
-title = "Kdo uvidí: omezený okruh · Konektory předání"
-
-[[extra.groups.items]]
 description = "Výsledek uvidí kdokoli. Proto vyžaduje nejpřísnější ověření a nikdy se netýká tajemství. Konektory předání s touto hodnotou: 9."
 path = "konektory/predani/kdo-uvidi/verejne/"
 title = "Kdo uvidí: veřejné · Konektory předání"
@@ -460,11 +440,6 @@ title = "Kdo uvidí: veřejné · Konektory předání"
 description = "Jestli jde účinek vzít zpět. Co vrátit nejde, potřebuje silnější důkazy a delší ochrannou lhůtu. Přehled pro konektory předání."
 path = "konektory/predani/vratnost/"
 title = "Vratnost · Konektory předání"
-
-[[extra.groups.items]]
-description = "Přístup nebo oprávnění jde později odebrat. Co už si někdo stihl prohlédnout nebo stáhnout, tím ale nezmizí. Konektory předání s touto hodnotou: 9."
-path = "konektory/predani/vratnost/odvolatelne/"
-title = "Vratnost: odvolatelné · Konektory předání"
 
 [[extra.groups.items]]
 description = "Jakmile se stane, nejde vzít zpět: zpráva odešla, obsah je venku. Proto přísné podmínky a ochranná lhůta. Konektory předání s touto hodnotou: 30."
@@ -520,16 +495,6 @@ title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
 description = "Plán připraví a zahájí předání domény nebo správy DNS nástupci podle pravidel registrátora. Rozhoduje registrátor; nic se nepředává mimo jeho postup."
 path = "konektory/predani/predani-domeny-a-dns/"
 title = "Předání domény a správy DNS nástupci podle registrátora"
-
-[[extra.groups.items]]
-description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
-path = "konektory/predani/provozni-prirucka-infrastruktury/"
-title = "Provozní příručka k serverům pro toho, kdo je převezme"
-
-[[extra.groups.items]]
-description = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
-path = "konektory/predani/provozni-predani/"
-title = "Provozní předání: kdo převezme servery a služby"
 
 [[extra.groups.items]]
 description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
@@ -590,11 +555,6 @@ title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
 description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
 path = "konektory/predani/oznameni-v-messengeru/"
 title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
-
-[[extra.groups.items]]
-description = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
-path = "konektory/predani/oznameni-tymu/"
-title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 
 [[extra.groups.items]]
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."

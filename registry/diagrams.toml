@@ -1,0 +1,413 @@
+# One diagram per feature and per rule, drawn for that page alone: what comes in, what is checked,
+# where it can go. Projected to site/static/gen/graph/<type>-<id>.<lang>.json for the one graph
+# component. `rule` ties a node to the engine: the generator refuses an engine rule that does not
+# exist, a rule page whose diagram leaves out one of its engine rules, two pages with the same
+# drawing, and an entity without one. A node's play link is the first simulation step its rule
+# decided. `status` is written where it is not `implemented`.
+
+# ------------------------------------------------------------------------------------ rules
+
+[[diagram]]
+entity = "rule:deliberate-confirmation"
+node = [
+  { id = "reply", kind = "challenge", cs = "Odpověď na výzvu", en = "A reply to the challenge" },
+  { id = "inside", kind = "check", cs = "Přišla v otevřeném okně?", en = "Did it arrive in the window?" },
+  { id = "valid", kind = "check", cs = "Kód nebo podpis sedí", en = "The code or signature holds", rule = "evidence.accepted.deliberate_confirmation" },
+  { id = "closed", kind = "complete", cs = "Okno končí potvrzením", en = "The window ends confirmed", rule = "window.confirmed" },
+  { id = "late", kind = "complete", cs = "Platí už jen jako odvolání", en = "Counts only as a stand-down", rule = "evidence.accepted.late_confirmation" },
+]
+edge = [
+  { from = "reply", to = "inside", cs = "přijata", en = "received" },
+  { from = "inside", to = "valid", cs = "ano", en = "yes" },
+  { from = "inside", to = "late", cs = "pozdě", en = "too late" },
+  { from = "valid", to = "closed", cs = "dost potvrzení", en = "enough of them" },
+]
+
+[[diagram]]
+entity = "rule:activity-is-not-confirmation"
+node = [
+  { id = "commit", kind = "activity", cs = "Commit, příspěvek, transakce", en = "A commit, a post, a transaction" },
+  { id = "fetch", kind = "activity", cs = "Skener otevře odkaz z e-mailu", en = "A scanner opens the mail link" },
+  { id = "ignored", kind = "control", cs = "Zaznamená se, nepotvrzuje", en = "Recorded, confirms nothing", rule = "evidence.ignored.activity_is_not_confirmation" },
+  { id = "rejected", kind = "control", cs = "Odmítne se jako automat", en = "Rejected as automated", rule = "evidence.rejected.automated_link_fetch" },
+  { id = "open", kind = "window", cs = "Okno dál čeká na odpověď", en = "The window still waits for you" },
+]
+edge = [
+  { from = "commit", to = "ignored", cs = "aktivita", en = "activity" },
+  { from = "fetch", to = "rejected", cs = "otevření odkazu", en = "link fetch" },
+  { from = "ignored", to = "open", cs = "nic nemění", en = "changes nothing" },
+  { from = "rejected", to = "open", cs = "nic nemění", en = "changes nothing" },
+]
+
+[[diagram]]
+entity = "rule:evidence-binding"
+node = [
+  { id = "in", kind = "challenge", cs = "Příchozí důkaz", en = "Incoming evidence" },
+  { id = "twice", kind = "check", cs = "Stejný záznam už tu je?", en = "Is the same entry here already?", rule = "evidence.duplicate" },
+  { id = "nonce", kind = "check", cs = "Kód patří jiné výzvě", en = "The code is another challenge's", rule = "evidence.rejected.wrong_nonce" },
+  { id = "cycle", kind = "check", cs = "Odpověď z jiného cyklu", en = "A reply from another cycle", rule = "evidence.rejected.wrong_cycle" },
+  { id = "signature", kind = "check", cs = "Podpis neodpovídá plánu", en = "The signature does not match", rule = "evidence.rejected.signature_mismatch" },
+  { id = "code", kind = "check", cs = "Chybný kód ze zprávy", en = "The typed code is wrong", rule = "evidence.rejected.bad_code" },
+  { id = "out", kind = "pause", cs = "Odmítnuto s důvodem", en = "Rejected, with the reason" },
+  { id = "once", kind = "complete", cs = "Započte se jen jednou", en = "Counted only once" },
+]
+edge = [
+  { from = "in", to = "twice", cs = "opakované", en = "repeated" },
+  { from = "in", to = "nonce", cs = "cizí výzva", en = "wrong challenge" },
+  { from = "in", to = "cycle", cs = "cizí cyklus", en = "wrong cycle" },
+  { from = "in", to = "signature", cs = "cizí podpis", en = "wrong key" },
+  { from = "in", to = "code", cs = "překlep", en = "mistyped" },
+  { from = "twice", to = "once", cs = "ano", en = "yes" },
+  { from = "nonce", to = "out", cs = "odmítnout", en = "reject" },
+  { from = "cycle", to = "out", cs = "odmítnout", en = "reject" },
+  { from = "signature", to = "out", cs = "odmítnout", en = "reject" },
+  { from = "code", to = "out", cs = "odmítnout", en = "reject" },
+]
+
+[[diagram]]
+entity = "rule:unknown-is-not-silence"
+node = [
+  { id = "quiet", kind = "window", cs = "Okno končí bez odpovědi", en = "The window ends with no answer" },
+  { id = "health", kind = "check", cs = "Byly kanály zdravé celou dobu?", en = "Were the channels healthy all along?" },
+  { id = "silence", kind = "branch", cs = "Ověřené mlčení, rozhodne pravidlo", en = "Verified silence, a rule decides", rule = "window.elapsed_healthy" },
+  { id = "unknown", kind = "control", cs = "Neznámý stav", en = "Unknown", rule = "window.unknown_observation" },
+  { id = "pause", kind = "pause", cs = "Plán čeká, nic se nespustí", en = "The plan waits, nothing runs", rule = "pause.declared" },
+  { id = "later", kind = "check", cs = "Kanál v okně přece jen nefungoval", en = "A channel was down in the window after all", rule = "evidence.accepted.late_outage" },
+  { id = "withdrawn", kind = "pause", cs = "Mlčení už neplatí, pauza", en = "The silence no longer holds, pause", rule = "pause.silence_withdrawn" },
+  { id = "recorded", kind = "control", cs = "Po účinku už jen záznam", en = "After the effect, only recorded", rule = "evidence.late_outage.after_effect" },
+]
+edge = [
+  { from = "silence", to = "later", cs = "pozdější zpráva", en = "a later report" },
+  { from = "later", to = "withdrawn", cs = "zbylo jich málo", en = "too few left" },
+  { from = "later", to = "recorded", cs = "pozdě", en = "too late" },
+  { from = "quiet", to = "health", cs = "ověřit", en = "check" },
+  { from = "health", to = "silence", cs = "ano, dost z nich", en = "yes, enough" },
+  { from = "health", to = "unknown", cs = "ne, nebo nevíme", en = "no, or not known" },
+  { from = "unknown", to = "pause", cs = "pauza", en = "pause" },
+]
+
+[[diagram]]
+entity = "rule:friend-attestation"
+node = [
+  { id = "ask", kind = "attestation", cs = "Plán osloví registrované přátele", en = "The plan asks registered friends", rule = "attestation.escalated" },
+  { id = "stranger", kind = "control", cs = "Kdo není registrovaný, neplatí", en = "An unregistered person does not count", rule = "evidence.rejected.not_registered_friend" },
+  { id = "reached", kind = "complete", cs = "„Zastihl jsem ho“ uzavře cyklus", en = "“I reached them” closes the cycle", rule = "attestation.contact_confirmed" },
+  { id = "missed", kind = "quorum", cs = "„Nezastihl“ se počítá do shody", en = "“No contact” counts toward the quorum", rule = "attestation.no_contact" },
+  { id = "both", kind = "check", cs = "Dvě různé odpovědi = zdržel se", en = "Two different answers = abstained", rule = "attestation.conflicting" },
+]
+edge = [
+  { from = "ask", to = "reached", cs = "kontakt", en = "contact" },
+  { from = "ask", to = "missed", cs = "bez kontaktu", en = "no contact" },
+  { from = "ask", to = "both", cs = "obojí", en = "both" },
+  { from = "ask", to = "stranger", cs = "cizí podpis", en = "stranger" },
+]
+
+[[diagram]]
+entity = "rule:quorum-of-friends"
+node = [
+  { id = "votes", kind = "attestation", cs = "Okno přátel skončilo", en = "The friends' window ended", rule = "attestation.collected" },
+  { id = "count", kind = "check", cs = "Kolik různých přátel nezastihlo?", en = "How many friends had no contact?" },
+  { id = "met", kind = "quorum", cs = "Dost: plán smí pokračovat", en = "Enough: the plan may go on", rule = "quorum.met" },
+  { id = "unmet", kind = "quorum", cs = "Málo přátel", en = "Too few friends", rule = "quorum.unmet" },
+  { id = "conflict", kind = "quorum", cs = "Přítel si odporuje", en = "A friend contradicts himself", rule = "quorum.conflict" },
+  { id = "servers", kind = "component", cs = "Servery musejí souhlasit", en = "The servers must agree next", status = "simulated" },
+  { id = "stop", kind = "pause", cs = "Pauza, účinek nenastane", en = "A pause, no effect happens" },
+]
+edge = [
+  { from = "votes", to = "count", cs = "sečíst", en = "count" },
+  { from = "count", to = "met", cs = "aspoň práh", en = "threshold met" },
+  { from = "count", to = "unmet", cs = "pod prahem", en = "below it" },
+  { from = "count", to = "conflict", cs = "rozpor", en = "conflict" },
+  { from = "met", to = "servers", cs = "dál", en = "next" },
+  { from = "unmet", to = "stop", cs = "pauza", en = "pause" },
+  { from = "conflict", to = "stop", cs = "pauza", en = "pause" },
+]
+
+[[diagram]]
+entity = "rule:node-agreement"
+node = [
+  { id = "round", kind = "component", cs = "Kolo shody s lhůtou", en = "A round with a deadline", rule = "coordination.round_opened", status = "simulated" },
+  { id = "same", kind = "component", cs = "Dost serverů vidí totéž", en = "Enough servers see the same", rule = "coordination.agreed", status = "simulated" },
+  { id = "differs", kind = "threat", cs = "Server vidí jiný stav", en = "A server sees another state", rule = "coordination.disagreement", status = "simulated" },
+  { id = "failed", kind = "control", cs = "Kolo skončí bez shody", en = "The round ends without agreement", rule = "coordination.round_failed", status = "simulated" },
+  { id = "hold", kind = "window", cs = "Začne ochranná lhůta", en = "The hold begins" },
+  { id = "pause", kind = "pause", cs = "Došla kola: pauza", en = "No rounds left: a pause", rule = "coordination.pause", status = "simulated" },
+]
+edge = [
+  { from = "round", to = "same", cs = "souhlasí", en = "agree" },
+  { from = "round", to = "differs", cs = "nesouhlasí", en = "differ" },
+  { from = "round", to = "failed", cs = "mlčí", en = "silent" },
+  { from = "same", to = "hold", cs = "shoda", en = "agreed" },
+  { from = "differs", to = "failed", cs = "bez shody", en = "no agreement" },
+  { from = "failed", to = "round", cs = "zbývá kolo", en = "a round is left" },
+  { from = "failed", to = "pause", cs = "poslední kolo", en = "last round" },
+]
+
+[[diagram]]
+entity = "rule:hold-and-stand-down"
+node = [
+  { id = "agreed", kind = "component", cs = "Servery se shodly", en = "The servers agreed", status = "simulated" },
+  { id = "hold", kind = "window", cs = "Ochranná lhůta běží", en = "The hold is running" },
+  { id = "stop", kind = "you", cs = "Tvoje podepsané odvolání", en = "Your signed stand-down", rule = "cancel.stand_down" },
+  { id = "late", kind = "you", cs = "Pozdní odpověď na výzvu", en = "A late answer to the challenge", rule = "evidence.accepted.late_confirmation" },
+  { id = "nothing", kind = "complete", cs = "Nic se nepředá", en = "Nothing is handed over" },
+  { id = "effect", kind = "effect", cs = "Účinek nastane", en = "The effect happens", status = "simulated" },
+  { id = "after", kind = "control", cs = "Odvolání po účinku nic nevrátí", en = "A stop afterwards undoes nothing", rule = "cancel.after_effect" },
+]
+edge = [
+  { from = "agreed", to = "hold", cs = "čekat", en = "wait" },
+  { from = "hold", to = "stop", cs = "odvoláš", en = "you stop it" },
+  { from = "hold", to = "late", cs = "ozveš se", en = "you answer" },
+  { from = "hold", to = "effect", cs = "lhůta uplyne", en = "it runs out" },
+  { from = "stop", to = "nothing", cs = "má přednost", en = "wins" },
+  { from = "late", to = "nothing", cs = "zastaví", en = "stops it" },
+  { from = "effect", to = "after", cs = "už pozdě", en = "too late" },
+]
+
+[[diagram]]
+entity = "rule:safe-path-to-action"
+node = [
+  { id = "silence", kind = "window", cs = "Ověřené mlčení", en = "Verified silence", rule = "window.elapsed_healthy" },
+  { id = "friends", kind = "quorum", cs = "Shoda přátel", en = "The friends' quorum", rule = "quorum.met" },
+  { id = "guard", kind = "control", cs = "Hostitel hlídá cestu k účinku", en = "The host guards the way to an effect", rule = "invariant.r1" },
+  { id = "still", kind = "component", cs = "Pak ještě shoda serverů a ochranná lhůta", en = "Then server agreement and the hold", status = "simulated" },
+  { id = "effect", kind = "effect", cs = "Účinek smí nastat", en = "The effect may happen", rule = "effect.simulated_release", status = "simulated" },
+  { id = "unknown", kind = "threat", cs = "Cokoli neznámého po cestě", en = "Anything unknown on the way" },
+  { id = "refused", kind = "pause", cs = "Odmítnuto, plán čeká", en = "Refused, the plan waits" },
+]
+edge = [
+  { from = "silence", to = "friends", cs = "nutné", en = "required" },
+  { from = "friends", to = "guard", cs = "nutné", en = "required" },
+  { from = "unknown", to = "guard", cs = "vyloučit", en = "ruled out" },
+  { from = "guard", to = "still", cs = "obojí splněno", en = "both hold" },
+  { from = "still", to = "effect", cs = "lhůta uplyne", en = "runs out" },
+  { from = "guard", to = "refused", cs = "něco chybí", en = "one is missing" },
+]
+
+[[diagram]]
+entity = "rule:policy-proposes-host-enforces"
+node = [
+  { id = "facts", kind = "contract", cs = "Zjištěná fakta cyklu", en = "The facts of the cycle" },
+  { id = "policy", kind = "branch", cs = "Tvoje pravidlo navrhne cestu", en = "Your rule proposes a route", rule = "rhai." },
+  { id = "bounds", kind = "check", cs = "Vejde se návrh do mezí plánu?", en = "Is it within the plan's bounds?" },
+  { id = "used", kind = "complete", cs = "Návrh se použije", en = "The proposal is used" },
+  { id = "unknown", kind = "pause", cs = "Neznámý stav, plán čeká", en = "Unknown, the plan waits" },
+]
+edge = [
+  { from = "facts", to = "policy", cs = "jen čtení", en = "read only" },
+  { from = "policy", to = "bounds", cs = "návrh", en = "proposal" },
+  { from = "bounds", to = "used", cs = "ano", en = "yes" },
+  { from = "bounds", to = "unknown", cs = "ne, nebo chyba", en = "no, or an error" },
+]
+
+[[diagram]]
+entity = "rule:authorized-revision"
+node = [
+  { id = "plan", kind = "contract", cs = "Obsah plánu", en = "The plan's content" },
+  { id = "digest", kind = "contract", cs = "Otisk obsahu", en = "The digest of the content" },
+  { id = "signature", kind = "check", cs = "Podepsal jsi tento otisk?", en = "Did you sign this digest?" },
+  { id = "runs", kind = "schedule", cs = "Revize běží", en = "The revision runs" },
+  { id = "stopped", kind = "pause", cs = "Nespustí se ani jeden krok", en = "Not a single step runs", rule = "plan.unauthorized" },
+]
+edge = [
+  { from = "plan", to = "digest", cs = "spočítat", en = "compute" },
+  { from = "digest", to = "signature", cs = "porovnat", en = "compare" },
+  { from = "signature", to = "runs", cs = "ano", en = "yes" },
+  { from = "signature", to = "stopped", cs = "ne, nebo změna", en = "no, or changed" },
+]
+
+# --------------------------------------------------------------------------------- features
+
+[[diagram]]
+entity = "feature:regular-challenges"
+node = [
+  { id = "rhythm", kind = "schedule", cs = "Nastavíš, jak často se ozveš", en = "You set how often you check in", rule = "schedule.due" },
+  { id = "ask", kind = "challenge", cs = "Výzva s novým kódem", en = "A request with a fresh code", rule = "challenge.issued", status = "simulated" },
+  { id = "email", kind = "channel", cs = "E-mail", en = "Email", status = "simulated" },
+  { id = "sms", kind = "channel", cs = "SMS", en = "SMS", status = "simulated" },
+  { id = "git", kind = "channel", cs = "Podepsaný Git commit", en = "A signed Git commit", status = "simulated" },
+  { id = "window", kind = "window", cs = "Stačí odpovědět na jednom", en = "Answering on one is enough", rule = "evidence.accepted.deliberate_confirmation" },
+]
+edge = [
+  { from = "rhythm", to = "ask", cs = "cyklus", en = "cycle" },
+  { from = "ask", to = "email", cs = "pošle", en = "sends" },
+  { from = "ask", to = "sms", cs = "pošle", en = "sends" },
+  { from = "ask", to = "git", cs = "pošle", en = "sends" },
+  { from = "email", to = "window", cs = "kód", en = "code" },
+  { from = "sms", to = "window", cs = "kód", en = "code" },
+  { from = "git", to = "window", cs = "podpis", en = "signature" },
+]
+
+[[diagram]]
+entity = "feature:trusted-contacts"
+node = [
+  { id = "choose", kind = "you", cs = "Vybereš lidi, kterým věříš", en = "You choose people you trust" },
+  { id = "key", kind = "contract", cs = "Každý má vlastní klíč", en = "Each has a key of their own" },
+  { id = "asked", kind = "attestation", cs = "Plán se jich zeptá", en = "The plan asks them", rule = "attestation.escalated" },
+  { id = "well", kind = "complete", cs = "Jeden tě zastihl: konec", en = "One reached you: it ends", rule = "attestation.contact_confirmed" },
+  { id = "enough", kind = "quorum", cs = "Dost jich nezastihlo: dál", en = "Enough could not: it goes on", rule = "quorum.met" },
+]
+edge = [
+  { from = "choose", to = "key", cs = "registrovat", en = "register" },
+  { from = "key", to = "asked", cs = "když mlčíš", en = "if you go quiet" },
+  { from = "asked", to = "well", cs = "zastihl", en = "reached you" },
+  { from = "asked", to = "enough", cs = "nezastihli", en = "no contact" },
+]
+
+[[diagram]]
+entity = "feature:escalation-grace"
+node = [
+  { id = "quiet", kind = "window", cs = "Ověřené mlčení", en = "Verified silence", rule = "window.elapsed_healthy" },
+  { id = "first", kind = "window", cs = "1. čas pro přátele", en = "1. Time for your friends", rule = "attestation.escalated" },
+  { id = "second", kind = "component", cs = "2. souhlas serverů", en = "2. The servers agree", rule = "coordination.agreed", status = "simulated" },
+  { id = "third", kind = "window", cs = "3. ochranná lhůta", en = "3. The hold" },
+  { id = "act", kind = "effect", cs = "Teprve teď účinek", en = "Only now the effect", rule = "effect.simulated_release", status = "simulated" },
+  { id = "you", kind = "complete", cs = "Kdykoli se ozveš: stop", en = "Answer any time: it stops", rule = "evidence.accepted.late_confirmation" },
+]
+edge = [
+  { from = "quiet", to = "first", cs = "požádat", en = "ask" },
+  { from = "first", to = "second", cs = "dost přátel", en = "enough friends" },
+  { from = "second", to = "third", cs = "čekat", en = "wait" },
+  { from = "third", to = "act", cs = "uplyne", en = "runs out" },
+  { from = "first", to = "you", cs = "ozveš se", en = "you answer" },
+  { from = "second", to = "you", cs = "ozveš se", en = "you answer" },
+  { from = "third", to = "you", cs = "ozveš se", en = "you answer" },
+]
+
+[[diagram]]
+entity = "feature:evidence-verification"
+node = [
+  { id = "reply", kind = "challenge", cs = "Podepsaná odpověď", en = "A signed reply" },
+  { id = "noise", kind = "activity", cs = "Aktivita na síti", en = "Activity online" },
+  { id = "silence", kind = "window", cs = "Ticho na kanálech", en = "Silence on the channels" },
+  { id = "yes", kind = "complete", cs = "Potvrzuje", en = "Confirms", rule = "evidence.accepted.deliberate_confirmation" },
+  { id = "bad", kind = "control", cs = "Odmítnuto", en = "Rejected", rule = "evidence.rejected.wrong_cycle" },
+  { id = "note", kind = "control", cs = "Jen poznámka", en = "Only a note", rule = "evidence.ignored.activity_is_not_confirmation" },
+  { id = "unknown", kind = "pause", cs = "Neznámý stav", en = "Unknown", rule = "window.unknown_observation" },
+  { id = "missed", kind = "branch", cs = "Ověřené mlčení", en = "Verified silence", rule = "window.elapsed_healthy" },
+]
+edge = [
+  { from = "reply", to = "yes", cs = "patří k výzvě", en = "fits the request" },
+  { from = "reply", to = "bad", cs = "nepatří", en = "does not fit" },
+  { from = "noise", to = "note", cs = "není odpověď", en = "not an answer" },
+  { from = "silence", to = "unknown", cs = "málo zdravých kanálů", en = "too few healthy" },
+  { from = "silence", to = "missed", cs = "dost zdravých kanálů", en = "enough healthy" },
+]
+
+[[diagram]]
+entity = "feature:separate-effect-conditions"
+node = [
+  { id = "quiet", kind = "window", cs = "Jedno ověřené mlčení", en = "One verified silence", rule = "window.elapsed_healthy" },
+  { id = "one", kind = "control", cs = "Dnes: jeden účinek, shoda serverů a lhůta", en = "Today: one effect, server agreement and a hold", rule = "coordination.agreed", status = "simulated" },
+  { id = "archive", kind = "effect", cs = "Předání příjemci", en = "The handover to a recipient", rule = "effect.simulated_release", status = "simulated" },
+  { id = "mild", kind = "control", cs = "Návrh: mírnější podmínka", en = "Proposed: a milder condition", status = "proposed" },
+  { id = "strict", kind = "control", cs = "Návrh: přísnější podmínka", en = "Proposed: a stricter condition", status = "proposed" },
+  { id = "team", kind = "effect", cs = "Upozornit tým", en = "Alert the team", status = "proposed" },
+  { id = "public", kind = "effect", cs = "Zveřejnit", en = "Publish", status = "proposed" },
+]
+edge = [
+  { from = "quiet", to = "one", cs = "po shodě přátel", en = "after the friends agree" },
+  { from = "quiet", to = "mild", cs = "návrh", en = "proposed" },
+  { from = "quiet", to = "strict", cs = "návrh", en = "proposed" },
+  { from = "one", to = "archive", cs = "splněno", en = "met" },
+  { from = "mild", to = "team", cs = "splněno", en = "met" },
+  { from = "strict", to = "public", cs = "splněno", en = "met" },
+]
+
+[[diagram]]
+entity = "feature:encrypted-bundle"
+node = [
+  { id = "files", kind = "you", cs = "Tvoje soubory", en = "Your files", status = "proposed" },
+  { id = "encrypt", kind = "component", cs = "Zašifrují se u tebe", en = "Encrypted on your side", status = "proposed" },
+  { id = "bundle", kind = "contract", cs = "Balík, který provozovatel nepřečte", en = "A bundle the operator cannot read", status = "proposed" },
+  { id = "shares", kind = "contract", cs = "Díly klíče u přátel nebo serverů", en = "Key shares with friends or servers", status = "proposed" },
+  { id = "enough", kind = "quorum", cs = "Spojí se dost dílů", en = "Enough shares come together", status = "proposed" },
+  { id = "open", kind = "effect", cs = "Otevře ho jen příjemce", en = "Only the recipient opens it", status = "proposed" },
+  { id = "sample", kind = "contract", cs = "Smyšlený dokument v plánu", en = "A made-up document in the plan", status = "simulated" },
+  { id = "today", kind = "effect", cs = "Dnes: simulace ho předá nezašifrovaný", en = "Today: the simulation hands it over unencrypted", rule = "effect.simulated_release", status = "simulated" },
+]
+edge = [
+  { from = "files", to = "encrypt", cs = "zašifrovat", en = "encrypt" },
+  { from = "encrypt", to = "bundle", cs = "obsah", en = "content" },
+  { from = "encrypt", to = "shares", cs = "klíč na díly", en = "key in shares" },
+  { from = "shares", to = "enough", cs = "podmínky plánu", en = "plan's conditions" },
+  { from = "bundle", to = "open", cs = "doručit", en = "deliver" },
+  { from = "enough", to = "open", cs = "odemknout", en = "unlock" },
+  { from = "sample", to = "today", cs = "v simulaci", en = "in the simulation" },
+]
+
+[[diagram]]
+entity = "feature:simulator"
+node = [
+  { id = "plan", kind = "contract", cs = "Podepsaný plán", en = "A signed plan" },
+  { id = "story", kind = "contract", cs = "Smyšlené události", en = "Made-up events" },
+  { id = "clock", kind = "schedule", cs = "Virtuální čas", en = "Virtual time" },
+  { id = "engine", kind = "component", cs = "Stejný engine v prohlížeči", en = "The same engine in the browser" },
+  { id = "trace", kind = "contract", cs = "Záznam každého kroku", en = "A record of every step" },
+  { id = "check", kind = "check", cs = "Otisk souhlasí s nativním během", en = "Its digest matches the native run" },
+]
+edge = [
+  { from = "plan", to = "engine", cs = "vstup", en = "input" },
+  { from = "story", to = "engine", cs = "vstup", en = "input" },
+  { from = "clock", to = "engine", cs = "vstup", en = "input" },
+  { from = "engine", to = "trace", cs = "vyhodnotí", en = "evaluates" },
+  { from = "trace", to = "check", cs = "porovnat", en = "compare" },
+]
+
+[[diagram]]
+entity = "feature:rhai-policies"
+node = [
+  { id = "write", kind = "you", cs = "Napíšeš vlastní pravidlo", en = "You write a rule of your own" },
+  { id = "sign", kind = "you", cs = "Podepíšeš ho s plánem", en = "You sign it with the plan" },
+  { id = "calm", kind = "branch", cs = "„Eskalovat“ hned", en = "“Escalate” straight away", rule = "rhai.policy.escalate.route" },
+  { id = "careful", kind = "branch", cs = "„Opatrně“: počkat cyklus", en = "“Cautious”: wait a cycle", rule = "rhai.policy.cautious.route" },
+  { id = "friends", kind = "attestation", cs = "Dotaz na přátele", en = "Friends are asked", rule = "attestation.escalated" },
+  { id = "next", kind = "complete", cs = "Zmeškáno, další cyklus", en = "Missed, the next cycle", rule = "cycle.missed" },
+]
+edge = [
+  { from = "write", to = "sign", cs = "součást plánu", en = "part of the plan" },
+  { from = "sign", to = "calm", cs = "jedna volba", en = "one choice" },
+  { from = "sign", to = "careful", cs = "jiná volba", en = "another choice" },
+  { from = "calm", to = "friends", cs = "po 1. mlčení", en = "after 1 silence" },
+  { from = "careful", to = "next", cs = "po 1. mlčení", en = "after 1 silence" },
+  { from = "careful", to = "friends", cs = "po 2. mlčení", en = "after 2 silences" },
+]
+
+[[diagram]]
+entity = "feature:visual-editor"
+node = [
+  { id = "form", kind = "you", cs = "Formulář pro každý krok", en = "A form for every step" },
+  { id = "check", kind = "check", cs = "Kontrola při psaní", en = "Checked as you type" },
+  { id = "shows", kind = "contract", cs = "Co z plánu plyne a kde se zastaví", en = "What follows and where it stops" },
+  { id = "problem", kind = "control", cs = "Chyba s vysvětlením", en = "A problem, explained" },
+  { id = "void", kind = "control", cs = "Starý podpis přestane platit", en = "The old signature is void", rule = "plan.unauthorized" },
+  { id = "sign", kind = "you", cs = "Nový podpis testovacím klíčem", en = "Signed again with a test key" },
+  { id = "run", kind = "component", cs = "Simulace tvé verze", en = "A simulation of your version" },
+]
+edge = [
+  { from = "form", to = "check", cs = "změna", en = "a change" },
+  { from = "check", to = "shows", cs = "v pořádku", en = "valid" },
+  { from = "check", to = "problem", cs = "nejde to", en = "invalid" },
+  { from = "form", to = "void", cs = "jiný obsah", en = "new content" },
+  { from = "void", to = "sign", cs = "podepsat", en = "sign" },
+  { from = "sign", to = "run", cs = "spustit", en = "run" },
+]
+
+[[diagram]]
+entity = "feature:self-hosting"
+node = [
+  { id = "cli", kind = "component", cs = "Dnes: příkaz na tvém počítači", en = "Today: a command on your machine" },
+  { id = "folder", kind = "contract", cs = "Dnes: záznam a výstup ve složce", en = "Today: the log and outbox in a folder" },
+  { id = "agree", kind = "component", cs = "Dnes: shoda serverů jen v simulaci", en = "Today: server agreement only simulated", rule = "coordination.agreed", status = "simulated" },
+  { id = "a", kind = "component", cs = "Návrh: server u tebe", en = "Proposed: a server at your place", status = "proposed" },
+  { id = "b", kind = "component", cs = "Návrh: server u přítele", en = "Proposed: a server at a friend's", status = "proposed" },
+  { id = "c", kind = "component", cs = "Návrh: server jinde", en = "Proposed: a server elsewhere", status = "proposed" },
+  { id = "protocol", kind = "contract", cs = "Návrh: protokol shody po síti", en = "Proposed: agreement over a network", status = "proposed" },
+]
+edge = [
+  { from = "cli", to = "folder", cs = "zapíše", en = "writes" },
+  { from = "cli", to = "agree", cs = "přehraje", en = "replays" },
+  { from = "a", to = "protocol", cs = "hlas", en = "vote" },
+  { from = "b", to = "protocol", cs = "hlas", en = "vote" },
+  { from = "c", to = "protocol", cs = "hlas", en = "vote" },
+]

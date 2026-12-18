@@ -35,27 +35,9 @@ state_label = "Předáno"
 title = "Předání digitálního archivu určenému příjemci"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed"]
-nodes = ["schedule", "challenge", "window", "notice-contact", "notice-contact", "notice-contact", "notice-contact", "notice-contact"]
+edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]
+nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6", "notice-contact.2", "notice-contact.3"]
 offsets = ["+0m", "+0m", "+1h30m", "+1h30m", "+1h31m", "+1h32m", "+1h32m", "+1h32m"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "notice-contact"
-outcome = "effected"
 
 [extra.prev]
 path = "simulace/planovana-nepritomnost/"
@@ -80,7 +62,7 @@ title = "Shoda serverů na stejném stavu"
 [extra.sim]
 cycles = 1
 data = "sim/evening-walk-missed.json"
-graph = "gen/graph/evening-walk.cs.json"
+graph = "gen/graph/run-evening-walk-missed.cs.json"
 now = "2027-03-06T22:30:00Z"
 plan = "evening-walk"
 plan_digest = "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd6077f0"

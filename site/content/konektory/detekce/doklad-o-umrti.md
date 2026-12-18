@@ -8,9 +8,10 @@ title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/death-record-evidence/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=death-record-evidence,legal-document-verification,emergency-contact,trusted-friend-attestation"
 family = "detection"
-graph = "gen/connector-death-record-evidence-cs.svg"
 graph_alt = "Cesta signálu: Předložený doklad → Určený posuzovatel → Ověření podpisu posuzovatele → Kontrola podmínky účinku → Pravidlo plánu"
+graph_src = "gen/graph/connector-death-record-evidence.cs.json"
 group = "people"
 group_label = "Lidé a důkazy"
 id = "death-record-evidence"
@@ -111,7 +112,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Předání repozitáře nástupci"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -171,7 +172,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Archiv zdrojového kódu"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -231,7 +232,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -251,7 +252,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -923,6 +924,10 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
+[extra.task]
+path = "konektory/detekce/#dolozit-stav-clovekem-nebo-dokumentem"
+title = "Doložit stav člověkem nebo dokumentem"
+
 [extra.text]
 configure = ["Rozhodni, u kterých účinků plán doklad vyžaduje; u soukromého doručení blízkým často není potřeba.", "Urči, kdo smí doklad předložit a kdo ho posoudí, a domluv se s nimi předem.", "Napiš pro pozůstalé krátký pokyn, co mají udělat a co už udělat nemusí."]
 demo = "Simulace opatrné politiky ukáže, jak plán při nejistých důkazech volí opatrnější cestu. Doklady sama zatím nemodeluje."
@@ -972,4 +977,32 @@ id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
 +++

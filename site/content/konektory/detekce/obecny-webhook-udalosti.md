@@ -8,9 +8,10 @@ title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/generic-event-webhook/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=event-webhook,scheduled-heartbeat,provider-health-observer,git-signed-commit"
 family = "detection"
-graph = "gen/connector-event-webhook-cs.svg"
 graph_alt = "Cesta signálu: Tvůj systém → Webhook → Kontrola adresy a formátu → Zápis jako činnost → Pravidlo plánu"
+graph_src = "gen/graph/connector-event-webhook.cs.json"
 group = "observation"
 group_label = "Technické pozorování"
 id = "event-webhook"
@@ -91,7 +92,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -111,7 +112,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -239,6 +240,10 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
+[extra.task]
+path = "konektory/detekce/#sledovat-systemy-a-dostupnost"
+title = "Sledovat systémy a dostupnost"
+
 [extra.text]
 configure = ["Vyber, které systémy mají události posílat a jaké.", "Vlož adresu webhooku do jejich nastavení.", "Rozhodni, jestli chceš události jen v deníku, nebo i jako zprávu o zdraví kanálu."]
 demo = "Simulace „činnost není důkaz“ ukáže, jak plán zapíše automatickou činnost, ale cyklus jí nepotvrdí."
@@ -283,4 +288,32 @@ id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "activity-not-proof"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 4
+offset = "+1d"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+step = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+title = "Aktivita není potvrzení"
+watch = "Pouhá aktivita se zaznamená, ale jako potvrzení neplatí."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
 +++
