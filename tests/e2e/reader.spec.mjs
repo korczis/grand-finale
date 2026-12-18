@@ -177,14 +177,17 @@ test('search opens on its button and closes on Escape', async ({ page }) => {
   await expect(page.locator('#site-search')).toBeHidden();
 });
 
-test('desktop landing: full-bleed, the sidebar a drawer behind the menu button', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+test('desktop landing: full-bleed, the sections in the navbar, the sidebar a drawer below lg', async ({ page }) => {
   for (const home of ['', 'en/']) {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${BASE}${home}`);
     const sidebar = page.locator('#sidebar');
     await expect(sidebar).toHaveJSProperty('inert', true);
     expect((await page.locator('#main-content').boundingBox()).x).toBe(0);
     const toggle = page.locator('nav[aria-label=Main] [data-drawer-toggle=sidebar]');
+    await expect(toggle).toBeHidden();
+    await expect(page.locator('[data-landing-nav]')).toBeVisible();
+    await page.setViewportSize({ width: 1000, height: 900 });
     await expect(toggle).toBeVisible();
     await toggle.click();
     await expect(sidebar).toHaveJSProperty('inert', false);
