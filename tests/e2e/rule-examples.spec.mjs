@@ -8,8 +8,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { parse } from 'smol-toml';
-import { BASE, ROOT, expect, fileFor, LIVE, siteText, sitemapUrls, test } from './fixtures.mjs';
+import { parse, stringify } from 'smol-toml';
+import { BASE, PUBLIC, ROOT, expect, fileFor, LIVE, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const rules = parse(fs.readFileSync(path.join(ROOT, 'registry/rules.toml'), 'utf8')).rule;
 /** The registry's rule a page shows, by the last part of its address. */
@@ -133,6 +133,47 @@ test('a rule whose engine does not load says so', async ({ page, context }) => {
   await page.locator('[data-rule-run-button]').click();
   await expect(page.locator('[data-rule-error]')).toContainText('gf_wasm.wasm: HTTP 503');
   await expect(page.locator('[data-rule-result]')).toBeHidden();
+});
+
+// No rule is proposed today, so no page of the site shows this branch of the template. The page is
+// built here: the site's own content and templates, with one rule turned into what the generator
+// writes for a proposed one (`a_proposed_rule_writes_its_notice_and_nothing_to_run`, xtask).
+test('a proposed rule says it has no run and offers none, in both languages', async ({ page, context }) => {
+  test.skip(LIVE, 'builds a page that production does not have');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-proposed-'));
+  try {
+    const site = path.join(dir, 'site');
+    // Every static file but the ones a build reads would only be copied to the output.
+    const read = ['css', 'js', 'gen'].map((d) => path.join(ROOT, 'site/static', d));
+    fs.cpSync(path.join(ROOT, 'site'), site, {
+      recursive: true,
+      filter: (f) => f !== PUBLIC && (path.dirname(f) !== path.join(ROOT, 'site/static') || read.includes(f)),
+    });
+    const { slug_cs: cs, slug_en: en } = rules[0];
+    const pages = { [`pravidla/${cs}/`]: `pravidla/${cs}.md`, [`en/rules/${en}/`]: `rules/${en}.en.md` };
+    for (const file of Object.values(pages)) {
+      const f = path.join(site, 'content', file);
+      const [, head, body] = /^\+\+\+\n([\s\S]*?)\n\+\+\+\n?([\s\S]*)$/.exec(fs.readFileSync(f, 'utf8'));
+      const data = parse(head);
+      Object.assign(data.extra, { status: 'proposed', proposed: true });
+      for (const key of ['examples', 'examples_data', 'enforced']) delete data.extra[key];
+      fs.writeFileSync(f, `+++\n${stringify(data)}\n+++\n${body}`);
+    }
+    execFileSync('zola', ['--root', site, 'build', '--output-dir', path.join(dir, 'out'), '--base-url', BASE.replace(/\/$/, '')], { stdio: 'pipe' });
+    const { words } = parse(fs.readFileSync(path.join(ROOT, 'registry/rules.toml'), 'utf8'));
+    for (const [rel, file] of Object.entries(pages)) {
+      const html = fs.readFileSync(path.join(dir, 'out', rel, 'index.html'));
+      await context.route(BASE + rel, (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }));
+      await page.goto(BASE + rel);
+      const section = page.locator('[data-rule-examples]');
+      await expect(section.locator('[data-proposed]')).toHaveText(words[file.endsWith('.en.md') ? 'en' : 'cs'].proposed);
+      await expect(section.locator('[data-proposed]')).toBeVisible();
+      await expect(page.locator('[data-example], [data-rule-run], [data-enforced]')).toHaveCount(0);
+    }
+    expect(page.consoleErrors).toEqual([]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('every example is the engine\'s: the native CLI reaches the same trace', () => {

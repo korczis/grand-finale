@@ -99,10 +99,10 @@
 <section class="mt-8" id="evidence" aria-labelledby="evd">
   <h2 id="evd" class="mb-2 text-xl font-bold text-heading">{{ trans(key="evidence", lang=lang) }}</h2>
   <dl class="grid gap-x-4 gap-y-2 text-base sm:text-sm sm:grid-cols-[12rem_1fr]">
-    {%- if ex.enforced.function is defined %}
+    {%- if ex.enforced is defined and ex.enforced.function is defined %}
     <dt class="text-body-subtle">{{ w.function }}</dt><dd><a class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand underline hover:no-underline" href="{{ ex.enforced.function.url }}" data-enforced="function">{{ ex.enforced.function.name }} ({{ ex.enforced.function.path }}:{{ ex.enforced.function.line }})</a></dd>
     {%- endif %}
-    {%- if ex.enforced.test is defined %}
+    {%- if ex.enforced is defined and ex.enforced.test is defined %}
     <dt class="text-body-subtle">{{ w.test }}</dt><dd><a class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand underline hover:no-underline" href="{{ ex.enforced.test.url }}" data-enforced="test">{{ ex.enforced.test.name }} ({{ ex.enforced.test.path }}:{{ ex.enforced.test.line }})</a></dd>
     {%- endif %}
     <dt class="text-body-subtle">{{ trans(key="source", lang=lang) }}</dt><dd><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ ex.source.url }}">{{ ex.source.path }}</a></dd>

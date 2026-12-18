@@ -477,6 +477,19 @@ mod tests {
     use super::*;
     use std::path::Path;
 
+    /// A rule of the test's own, with `extra` in its table.
+    fn rule(extra: &str) -> Rule {
+        let text = |l: &str| {
+            format!("{l} = {{ title = \"t\", description = \"d\", trigger = \"t\", conditions = \"c\", authority = \"a\", deadline = \"d\", result = \"r\", exceptions = \"e\" }}\n")
+        };
+        let base = format!(
+            "id = \"x\"\nslug_cs = \"x\"\nslug_en = \"x\"\nengine_rules = [\"evidence.accepted.deliberate_confirmation\"]\nsource = \"crates/gf-engine/src/eval.rs\"\ntests = [\"crates/gf-engine/tests/semantics.rs\"]\nadr = \"0007\"\n{}{}",
+            text("cs"),
+            text("en")
+        );
+        toml::from_str(&format!("{base}{extra}")).unwrap()
+    }
+
     /// The problems `derive` finds in one rule, against the real registry and engine.
     fn problems_of(extra: &str) -> (usize, Vec<String>) {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
@@ -488,15 +501,7 @@ mod tests {
             problems: Vec::new(),
             paths: BTreeMap::new(),
         };
-        let text = |l: &str| {
-            format!("{l} = {{ title = \"t\", description = \"d\", trigger = \"t\", conditions = \"c\", authority = \"a\", deadline = \"d\", result = \"r\", exceptions = \"e\" }}\n")
-        };
-        let base = format!(
-            "id = \"x\"\nslug_cs = \"x\"\nslug_en = \"x\"\nengine_rules = [\"evidence.accepted.deliberate_confirmation\"]\nsource = \"crates/gf-engine/src/eval.rs\"\ntests = [\"crates/gf-engine/tests/semantics.rs\"]\nadr = \"0007\"\n{}{}",
-            text("cs"),
-            text("en")
-        );
-        let r: Rule = toml::from_str(&format!("{base}{extra}")).unwrap();
+        let r = rule(extra);
         let (d, p) = derive(&ctx, &r);
         (d.ran.len(), p)
     }
@@ -523,6 +528,30 @@ mod tests {
             p[0].contains("a proposed rule offers no example run"),
             "{p:?}"
         );
+    }
+
+    /// What the page of a proposed rule is built from; `tests/e2e/rule-examples.spec.mjs` renders
+    /// a page with exactly these parts missing.
+    #[test]
+    fn a_proposed_rule_writes_its_notice_and_nothing_to_run() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let reg = super::super::Registry::load(root).unwrap();
+        let mut ctx = Ctx {
+            reg: &reg,
+            root,
+            sims: BTreeMap::new(),
+            problems: Vec::new(),
+            paths: BTreeMap::new(),
+        };
+        let r = rule("status = \"proposed\"\n");
+        for lang in ["cs", "en"] {
+            let mut extra = Map::new();
+            extend(&mut ctx, &r, lang, &mut extra);
+            assert_eq!(extra["proposed"], json!(true));
+            assert_ne!(extra["words"]["proposed"], json!(""));
+            assert_eq!(extra.len(), 2, "{:?}", extra.keys());
+        }
+        assert!(data(&ctx, &r).is_none());
     }
 
     #[test]
