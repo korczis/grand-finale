@@ -670,7 +670,7 @@ path = "en/connectors/release/status/proposed/"
 title = "Status: proposed · Release connectors"
 
 [[extra.groups.items]]
-description = "Its contract is written and registered: the engine knows what it would need, but refuses to construct it. Nothing runs. Release connectors with this value: 6."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 6."
 path = "en/connectors/release/status/documented/"
 title = "Status: documented · Release connectors"
 

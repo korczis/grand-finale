@@ -100,7 +100,7 @@ count = 1
 explore = "konektory/detekce/?status=documented"
 label = "popsáno"
 path = "konektory/detekce/stav/popsano/"
-text = "Rozhraní je popsané a zaregistrované: jádro ví, co by konektor potřeboval, ale odmítne ho spustit. Nic neběží."
+text = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič."
 value = "documented"
 
 [[extra.values]]

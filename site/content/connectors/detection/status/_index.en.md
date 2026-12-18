@@ -100,7 +100,7 @@ count = 1
 explore = "en/connectors/detection/?status=documented"
 label = "documented"
 path = "en/connectors/detection/status/documented/"
-text = "Its contract is written and registered: the engine knows what it would need, but refuses to construct it. Nothing runs."
+text = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier."
 value = "documented"
 
 [[extra.values]]

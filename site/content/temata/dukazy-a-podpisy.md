@@ -426,7 +426,7 @@ path = "konektory/detekce/stav/navrzeno/"
 title = "Stav: navrženo · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Rozhraní je popsané a zaregistrované: jádro ví, co by konektor potřeboval, ale odmítne ho spustit. Nic neběží. Konektory detekce s touto hodnotou: 1."
+description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory detekce s touto hodnotou: 1."
 path = "konektory/detekce/stav/popsano/"
 title = "Stav: popsáno · Konektory detekce"
 

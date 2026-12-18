@@ -426,7 +426,7 @@ path = "en/connectors/detection/status/proposed/"
 title = "Status: proposed · Detection connectors"
 
 [[extra.groups.items]]
-description = "Its contract is written and registered: the engine knows what it would need, but refuses to construct it. Nothing runs. Detection connectors with this value: 1."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Detection connectors with this value: 1."
 path = "en/connectors/detection/status/documented/"
 title = "Status: documented · Detection connectors"
 
