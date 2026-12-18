@@ -1425,6 +1425,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 cases::summary(&case, lang)
             })
             .collect();
+        extra.insert("graphs".into(), json!(cases::graphs(&cases)));
         extra.insert("cases".into(), json!(cases));
         extra.insert("reference".into(), json!(reference));
         extra.insert(
@@ -1687,6 +1688,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert(
                 "player".into(),
                 json!({"nodes": st.iter().map(|v| v["node"].clone()).collect::<Vec<_>>(),
+                       "edges": ctx.sims[&u.scenario].trace.events.iter()
+                           .map(|e| cases::entered_by(&ctx.sims[&u.scenario].trace, e)).collect::<Vec<_>>(),
+                       "path": cases::path_taken(&ctx.sims[&u.scenario].trace),
                        "offsets": st.iter().map(|v| v["offset"].clone()).collect::<Vec<_>>()}),
             );
             extra.insert("steps".into(), json!(st));
@@ -2095,14 +2099,16 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("minutes".into(), json!(lesson.minutes));
             extra.insert("prompt".into(), json!(t.prompt));
             extra.insert("answer".into(), json!(t.answer));
-            extra.insert(
-                "use_cases".into(),
-                json!(lesson
-                    .use_cases
-                    .iter()
-                    .map(|u| ctx.link_use_case(u, lang))
-                    .collect::<Vec<_>>()),
-            );
+            // Each rehearsed situation is played on the page itself, from its own engine run.
+            let mut cases: Vec<Value> = Vec::new();
+            for id in &lesson.use_cases {
+                let scenario = ctx.use_case(id).expect("checked").scenario.clone();
+                let mut case = cases::summary(&cases::project(ctx, &scenario, lang), lang);
+                case["use_case"] = ctx.link_use_case(id, lang);
+                cases.push(case);
+            }
+            extra.insert("graphs".into(), json!(cases::graphs(&cases)));
+            extra.insert("cases".into(), json!(cases));
             extra.insert(
                 "rules".into(),
                 json!(lesson
@@ -2830,7 +2836,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         expected.insert(file.clone());
     }
     out.write(root, "site/config.toml", &config(&reg))?;
-    for scenario in cases::on_plan_of(&mut ctx, "silent-release") {
+    for scenario in cases::played(&mut ctx, "silent-release") {
         for lang in LANGS {
             let case = cases::project(&mut ctx, &scenario, lang);
             out.write(

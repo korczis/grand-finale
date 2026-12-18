@@ -10,6 +10,7 @@ alt = "en/how-it-works/"
 alt_lang = "en"
 graph = "gen/plan.svg"
 graph_src = "gen/graph/journalist.cs.json"
+graphs = ["gen/graph/journalist.cs.json"]
 intro = "Plán je graf jednoho cyklu. Plánovač ho opakuje, systém ho vyhodnocuje nad deníkem podepsaných důkazů a vytváří jen záměry; sám nikdy nic neodešle."
 kind = "how"
 lang = "cs"
@@ -24,6 +25,7 @@ title_tag = "Jak to funguje · Grand Finale"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/journalist.cs.json"
 id = "malformed-and-duplicates"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -57,6 +59,7 @@ title = "Vědomé potvrzení uzavře cyklus"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/journalist.cs.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -92,6 +95,7 @@ title = "Potvrzení přítelem uzavře cyklus"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/journalist.cs.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -131,6 +135,7 @@ title = "Běžné potvrzení: odpovíš a nic se neděje"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Zastaveno tebou"
+graph = "gen/graph/journalist.cs.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -170,6 +175,7 @@ title = "Pozdní odpověď cyklus zastaví"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Zastaveno tebou"
+graph = "gen/graph/journalist.cs.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -209,6 +215,7 @@ title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -248,6 +255,7 @@ title = "Výpadek kontaktu: neznámý stav místo eskalace"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
 id = "conflicting-attestations"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -281,6 +289,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -320,6 +329,7 @@ title = "Aktivita není potvrzení"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
 id = "forged-attestations"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -353,6 +363,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -392,6 +403,7 @@ title = "Nedosažená shoda serverů vede na pauzu"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -431,6 +443,7 @@ title = "Podvržená a znovu použitá odpověď"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/journalist.cs.json"
 id = "silent-release"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/silent-release.cs.json"
@@ -473,6 +486,7 @@ recipients = ["rcpt.editor", "rcpt.lawyer"]
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/journalist.cs.json"
 id = "cancel-after-effect"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/cancel-after-effect.cs.json"
@@ -515,6 +529,7 @@ recipients = ["rcpt.editor", "rcpt.lawyer"]
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/journalist.cs.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.cs.json"

@@ -19,10 +19,14 @@ description: "The situations of the how-it-works page: every engine run on the r
 | [cancel-after-effect.en.json](cancel-after-effect.en.json) | You stop it after the handover |
 | [cancel-during-hold.cs.json](cancel-during-hold.cs.json) | Zastavíš to v ochranné lhůtě |
 | [cancel-during-hold.en.json](cancel-during-hold.en.json) | You stop it during the hold |
+| [cautious-policy.cs.json](cautious-policy.cs.json) | Opatrnější pravidlo plán zastaví |
+| [cautious-policy.en.json](cautious-policy.en.json) | A more cautious rule stops the plan |
 | [channel-outage.cs.json](channel-outage.cs.json) | Vypadne operátor |
 | [channel-outage.en.json](channel-outage.en.json) | A provider goes down |
 | [conflicting-attestations.cs.json](conflicting-attestations.cs.json) | Přátelé si odporují |
 | [conflicting-attestations.en.json](conflicting-attestations.en.json) | Friends contradict each other |
+| [family-archive-handover.cs.json](family-archive-handover.cs.json) | Archiv převezme určený příjemce |
+| [family-archive-handover.en.json](family-archive-handover.en.json) | The designated recipient gets the archive |
 | [forged-and-replayed.cs.json](forged-and-replayed.cs.json) | Někdo podvrhne tvou odpověď |
 | [forged-and-replayed.en.json](forged-and-replayed.en.json) | Someone forges your reply |
 | [forged-attestations.cs.json](forged-attestations.cs.json) | Někdo se vydává za přátele |

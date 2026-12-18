@@ -22,6 +22,7 @@
   },
   "end": "confirmed",
   "end_label": "Cyklus se v klidu uzavře",
+  "graph": "gen/graph/journalist.cs.json",
   "id": "friend-confirms-contact",
   "moments": [
     {
@@ -52,6 +53,38 @@
       "waited": "1d"
     }
   ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "elapsed"
+          },
+          {
+            "node": "policy",
+            "outcome": "escalate"
+          },
+          {
+            "node": "friends",
+            "outcome": "contact"
+          },
+          {
+            "node": "confirmed",
+            "outcome": "closed"
+          }
+        ]
+      }
+    ]
+  },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
   "schema": "grand-finale.case/v1",

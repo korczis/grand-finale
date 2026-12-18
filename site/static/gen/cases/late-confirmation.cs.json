@@ -26,6 +26,7 @@
   },
   "end": "cancelled",
   "end_label": "Zastaveno tebou",
+  "graph": "gen/graph/journalist.cs.json",
   "id": "late-confirmation",
   "moments": [
     {
@@ -65,6 +66,30 @@
       "waited": "22h"
     }
   ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "elapsed"
+          },
+          {
+            "node": "policy",
+            "outcome": "escalate"
+          }
+        ]
+      }
+    ]
+  },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
   "schema": "grand-finale.case/v1",

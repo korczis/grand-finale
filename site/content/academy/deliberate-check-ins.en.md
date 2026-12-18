@@ -9,6 +9,7 @@ weight = 2
 alt = "akademie/vedome-potvrzeni/"
 alt_lang = "cs"
 answer = "No. It does not prove a deliberate reply from an authorized person to this particular challenge and cycle."
+graphs = ["gen/graph/journalist.en.json"]
 id = "confirmation-is-evidence"
 kind = "academy-lesson"
 lang = "en"
@@ -32,6 +33,147 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes, all is well"
+graph = "gen/graph/journalist.en.json"
+id = "timely-confirmation"
+nodes = ["schedule", "challenge", "window", "confirmed"]
+released = []
+src = "gen/cases/timely-confirmation.en.json"
+title = "You reply in time"
+
+[extra.cases.decided]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "deliberate response on ch.sms answers this cycle's challenge"
+edge = "challenge:issued"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "The principal (with a code or signature until the window ends)"
+kind = "accepted"
+kind_label = "accepted"
+label = "Deliberate confirmation accepted"
+n = 8
+node = "window"
+node_kind = "window"
+node_name = "Time to reply"
+offset = "+15d"
+then = "The window ends confirmed"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[extra.cases.story]
+path = "en/simulate/regular-check-in/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A regular check-in: you answer and nothing happens"
+
+[extra.cases.use_case]
+description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+id = "regular-check-in"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "automated-activity"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/automated-activity.en.json"
+title = "Only automation is active"
+
+[extra.cases.decided]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 13
+node = "quorum"
+node_kind = "quorum"
+node_name = "Friends agree"
+offset = "+10d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[extra.cases.story]
+path = "en/simulate/activity-is-not-proof/"
+state = "paused"
+state_label = "Paused"
+title = "Activity is not confirmation"
+
+[extra.cases.use_case]
+description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+id = "activity-not-proof"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "forged-and-replayed"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-and-replayed.en.json"
+title = "Someone forges your reply"
+
+[extra.cases.decided]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+node_name = "Friends agree"
+offset = "+24d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[extra.cases.story]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[extra.cases.use_case]
+description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+id = "forged-replies"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+title = "Forged and replayed replies"
 
 [[extra.connectors]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -142,27 +284,6 @@ id = "evidence-binding"
 path = "en/rules/evidence-binding/"
 status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
-
-[[extra.use_cases]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
-id = "regular-check-in"
-path = "en/use-cases/regular-check-in/"
-sim = "en/simulate/regular-check-in/"
-title = "A regular check-in: you answer and nothing happens"
-
-[[extra.use_cases]]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
-id = "activity-not-proof"
-path = "en/use-cases/activity-is-not-proof/"
-sim = "en/simulate/activity-is-not-proof/"
-title = "Activity is not confirmation"
-
-[[extra.use_cases]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
-id = "forged-replies"
-path = "en/use-cases/forged-replies/"
-sim = "en/simulate/forged-replies/"
-title = "Forged and replayed replies"
 +++
 ## A deliberate response
 
