@@ -8,10 +8,12 @@
 //! - [`trig`]: the engine's own trigonometry, so native code and WASM compute identical bits.
 //! - [`point`]: integer positions and spherical distance.
 //! - [`session`]: the session contract `grand-finale.safety-session/v1` and its validation.
+//! - [`grant`]: the guardian grant `grand-finale.guardian-grant/v1` and material changes.
 //! - [`observe`]: geo observations `grand-finale.geo-evidence/v1`, bound to one session.
 //! - [`fence`]: geofence shapes (circle, polygon with holes, corridor) and their validation.
 
 pub mod fence;
+pub mod grant;
 pub mod observe;
 pub mod point;
 pub mod session;

@@ -83,6 +83,7 @@ pub fn draft() -> SafetySession {
             cancel_grace_s: 60,
             emergency_stop_by: vec!["child".into(), "parent".into()],
         },
+        guardians: vec![],
         authorization: vec![],
     }
 }

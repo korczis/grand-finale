@@ -12,6 +12,7 @@
 //! - an empty recipient list, a session longer than its own maximum, deadlines past expiry.
 
 use super::fence::{check_fences, Geofence};
+use super::grant::{check_grants, is_guardian, GuardianGrant};
 use super::Problem;
 use crate::canonical::{digest_value, unhex};
 use crate::crypto::{sign_statement, verify_statement};
@@ -168,6 +169,9 @@ pub struct SafetySession {
     /// Seconds session evidence is kept after expiry.
     pub retention_s: u32,
     pub stop: StopPolicy,
+    /// Guardians and the grants that bound what they may configure (see [`super::grant`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub guardians: Vec<GuardianGrant>,
     #[serde(default)]
     pub authorization: Vec<Approval>,
 }
@@ -196,6 +200,7 @@ impl SafetySession {
         let mut out = Vec::new();
         self.check_fields(&mut out);
         check_fences(&self.geofences, "geofences", &mut out);
+        check_grants(self, &mut out);
         self.check_authorization(&mut out);
         out
     }
@@ -282,12 +287,16 @@ impl SafetySession {
                 "a session needs at least one authorizing principal".into(),
             );
         }
-        if self.organizer != self.subject && !self.authorizing.contains(&self.organizer) {
+        if self.organizer != self.subject
+            && !self.authorizing.contains(&self.organizer)
+            && !is_guardian(self, &self.organizer)
+        {
             add(
                 "organizer_not_authorized",
                 "organizer",
                 format!(
-                    "organizer '{}' is neither the subject nor an authorizing principal",
+                    "organizer '{}' is neither the subject, an authorizing principal nor a \
+                     guardian with a grant",
                     self.organizer
                 ),
             );
