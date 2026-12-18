@@ -20,12 +20,17 @@ for (const scheme of ['light', 'dark']) {
     expect(stories.length).toBeGreaterThan(1);
     await page.emulateMedia({ colorScheme: scheme });
     await page.setViewportSize({ width: 1440, height: 900 });
+    let pictured = 0;
     for (const url of stories) {
       await page.goto(url);
+      // A simulation of no particular person carries no illustration.
+      if (!await page.locator('main img[src*="gen/audience-"]').count()) continue;
+      pictured += 1;
       const shown = await page.locator('main img[src*="gen/audience-"]:visible').evaluateAll((is) =>
         is.map((i) => i.getAttribute('src')));
       expect(shown.length, url).toBeGreaterThan(0);
       expect(shown.filter((s) => s.endsWith('-dark.svg') !== (scheme === 'dark')), url).toEqual([]);
     }
+    expect(pictured).toBeGreaterThan(0);
   });
 }

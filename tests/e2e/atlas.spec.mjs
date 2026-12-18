@@ -182,11 +182,22 @@ test('the explorer checkboxes take the dark surface in dark mode', async ({ page
 
 // I0084: every release connector answers who gets what, when and who sees it, and every cell
 // links to the section it summarises; a detection connector has no such card.
-test('every release connector page opens with a filled who-gets-what card', async ({ page }) => {
+// One test per page: the runner's time limit then bounds a page, not the size of the registry.
+// A page with pages below it lists a facet's values, not a connector.
+const released = sitemapUrls().filter((u, _, all) => /\/en\/connectors\/release\/[^/]+\/$/.test(u)
+  && !all.some((x) => x !== u && x.startsWith(u)));
+test('the release index links every release connector, and a detection connector has no such card', async ({ page }) => {
   await page.goto(REL);
   const urls = await page.locator('main [data-connector] a[href*="/connectors/release/"]').evaluateAll((as) => [...new Set(as.map((a) => a.href))]);
   expect(urls.length).toBeGreaterThan(10);
-  for (const url of urls) {
+  expect(urls.sort()).toEqual([...released].sort());
+  await page.goto(DET);
+  const first = await page.locator('main [data-connector] a[href*="/connectors/detection/"]').first().getAttribute('href');
+  await page.goto(first);
+  await expect(page.locator('[data-handover-summary]')).toHaveCount(0);
+});
+for (const url of released) {
+  test(`a release connector opens with a filled who-gets-what card: ${url.split('/').at(-2)}`, async ({ page }) => {
     await page.goto(url);
     const card = page.locator('[data-handover-summary]');
     await expect(card, url).toHaveCount(1);
@@ -194,12 +205,5 @@ test('every release connector page opens with a filled who-gets-what card', asyn
     for (const href of await card.locator('dt a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
       await expect(page.locator(href), `${url} ${href}`).toHaveCount(1);
     }
-  }
-  await noCardOnDetection(page);
-  async function noCardOnDetection(p) {
-    await p.goto(DET);
-    const first = await p.locator('main [data-connector] a[href*="/connectors/detection/"]').first().getAttribute('href');
-    await p.goto(first);
-    await expect(p.locator('[data-handover-summary]')).toHaveCount(0);
-  }
-});
+  });
+}
