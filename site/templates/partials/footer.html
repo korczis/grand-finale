@@ -13,7 +13,8 @@
     <div>
       <h2 class="mb-3 text-base font-semibold uppercase text-heading">{{ trans(key="sections", lang=lang) }}</h2>
       <ul class="text-base">
-        {%- for k in trans(key="nav_order", lang=lang) | split(pat=" ") %}
+        {%- set order = trans(key="nav_order", lang=lang) %}{% set guide = trans(key="guide_order", lang=lang) %}{% set order = order ~ " " ~ guide %}
+        {%- for k in order | split(pat=" ") %}
         <li><a href="{{ base }}{{ trans(key='path_' ~ k, lang=lang) }}" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="nav_" ~ k, lang=lang) }}</a></li>
         {%- endfor %}
       </ul>

@@ -9,8 +9,12 @@
 //! a missing translation, a duplicate id or path, a dangling relation, a missing source, test or
 //! ADR, an engine rule id no trace or engine source produces, and a trace rule without a label.
 
+#[path = "about.rs"]
+mod about;
 #[path = "cases.rs"]
 mod cases;
+#[path = "catalog.rs"]
+mod catalog;
 #[path = "connectors.rs"]
 mod connectors;
 #[path = "templates.rs"]
@@ -298,6 +302,102 @@ struct Arch {
     adr: String,
     cs: ArchText,
     en: ArchText,
+    /// The page's own topology (I0073): the parts this mechanism is made of and how they meet.
+    /// Projected to `site/static/gen/graph/arch-<id>.<lang>.json` in the shape the graph
+    /// renderer reads (I0070), so no two architecture pages share one picture.
+    node: Vec<ArchNode>,
+    edge: Vec<ArchEdge>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ArchNode {
+    id: String,
+    kind: String,
+    status: String,
+    /// A repository path that must exist, or empty for a proposed part with no source yet.
+    #[serde(default)]
+    source: String,
+    cs: String,
+    en: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ArchEdge {
+    from: String,
+    to: String,
+    cs: String,
+    en: String,
+}
+
+impl Arch {
+    /// The page's topology as the graph component reads it (grand-finale.graph/v1, like a plan's
+    /// projection): `ui` words a part's kind (`archkind_<kind>`, `archtext_<kind>`), `gh` links
+    /// its source and `label` words its status. Edges with the same words leave one port.
+    fn graph(
+        &self,
+        lang: &str,
+        ui: impl Fn(&str) -> String,
+        gh: impl Fn(&str) -> String,
+        label: impl Fn(&str) -> String,
+    ) -> Value {
+        let pick = |cs: &str, en: &str| if lang == "en" { en } else { cs }.to_string();
+        let end = |id: &str| {
+            self.node
+                .iter()
+                .find(|n| n.id == id)
+                .map(|n| pick(&n.cs, &n.en))
+                .unwrap_or_default()
+        };
+        let nodes: Vec<Value> = self
+            .node
+            .iter()
+            .map(|n| {
+                let mut outcomes: Vec<String> = Vec::new();
+                for e in self.edge.iter().filter(|e| e.from == n.id) {
+                    let words = pick(&e.cs, &e.en);
+                    if !outcomes.contains(&words) {
+                        outcomes.push(words);
+                    }
+                }
+                let text = pick(&n.cs, &n.en);
+                json!({
+                    "id": n.id,
+                    "kind": n.kind,
+                    "kind_name": ui(&format!("archkind_{}", n.kind)),
+                    "kind_text": ui(&format!("archtext_{}", n.kind)),
+                    "label": text,
+                    "sub": text,
+                    "status": n.status,
+                    "status_label": label(&n.status),
+                    "terminal": outcomes.is_empty(),
+                    "outcomes": outcomes,
+                    "unwired": [],
+                    "source": n.source,
+                    "source_url": if n.source.is_empty() { String::new() } else { gh(&n.source) },
+                })
+            })
+            .collect();
+        let edges: Vec<Value> = self
+            .edge
+            .iter()
+            .map(|e| {
+                json!({
+                    "id": format!("{}->{}", e.from, e.to), "from": e.from, "to": e.to,
+                    "outcome": pick(&e.cs, &e.en),
+                    "from_label": end(&e.from), "to_label": end(&e.to),
+                })
+            })
+            .collect();
+        json!({
+            "schema": "grand-finale.graph/v1",
+            "plan": format!("arch-{}", self.id),
+            "lang": lang,
+            "nodes": nodes,
+            "edges": edges,
+        })
+    }
 }
 
 #[derive(Deserialize)]
@@ -360,6 +460,7 @@ struct LessonText {
 
 struct Registry {
     site: SiteFile,
+    about: about::AboutFile,
     academy: AcademyFile,
     audiences: Vec<Audience>,
     use_cases: Vec<UseCase>,
@@ -368,6 +469,8 @@ struct Registry {
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
     connectors: Vec<connectors::Connector>,
+    /// The guide: every kind and entry of registry/catalog/.
+    catalog: catalog::Catalog,
     /// The engine capabilities the fixture corpus runs (I0054): a connector is `simulated` only
     /// when one of these runs what it names.
     exercised: std::collections::BTreeSet<String>,
@@ -384,6 +487,7 @@ impl Registry {
     fn load(root: &Path) -> Result<Self, String> {
         Ok(Registry {
             site: load(root, "registry/site.toml")?,
+            about: about::load(root)?,
             academy: load(root, "registry/academy.toml")?,
             audiences: load::<AudienceFile>(root, "registry/audiences.toml")?.audience,
             use_cases: load::<UseCaseFile>(root, "registry/use_cases.toml")?.use_case,
@@ -392,6 +496,7 @@ impl Registry {
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             connectors: connectors::load(root)?,
+            catalog: catalog::Catalog::load(root)?,
             exercised: connectors::exercised(root)?,
             templates: templates::load(root)?,
         })
@@ -428,6 +533,17 @@ impl Registry {
 
     /// The registry rule that explains an engine rule id: an exact entry, else a prefix entry
     /// (one ending in `.`).
+    /// Whether an engine rule is one of `ids`, the ids registry/trace.toml names records by: an
+    /// id that labels a family of rules covers each of them.
+    fn names(&self, engine_rule: &str, ids: &BTreeSet<String>) -> bool {
+        ids.contains(engine_rule)
+            || self.labels.iter().any(|l| {
+                l.matching.as_deref() == Some("prefix")
+                    && ids.contains(&l.id)
+                    && engine_rule.starts_with(&l.id)
+            })
+    }
+
     fn rule_for(&self, engine_rule: &str) -> Option<&Rule> {
         self.rules
             .iter()
@@ -475,6 +591,12 @@ pub enum Kind {
     ReleaseConnector,
     ReleaseFacet,
     ReleaseFacetValue,
+    /// The project at five lengths, and its longest one, the paper, below it.
+    About,
+    Paper,
+    /// A list and an entry of the guide: their routes come from registry/catalog/.
+    Catalog,
+    CatalogEntry,
 }
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
@@ -543,6 +665,20 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/architecture/"
             }
         }
+        Kind::About => {
+            if cs {
+                "o-projektu/"
+            } else {
+                "en/about/"
+            }
+        }
+        Kind::Paper => {
+            if cs {
+                "o-projektu/clanek/"
+            } else {
+                "en/about/paper/"
+            }
+        }
         Kind::Faq => {
             if cs {
                 "otazky/"
@@ -577,6 +713,7 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/connectors/release/"
             }
         }
+        Kind::Catalog | Kind::CatalogEntry => "",
     }
 }
 
@@ -610,6 +747,8 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::ReleaseConnectors
             | Kind::DetectionFacet
             | Kind::ReleaseFacet
+            | Kind::About
+            | Kind::Catalog
     );
     if is_section {
         if rel.is_empty() {
@@ -1408,21 +1547,19 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             (Kind::Simulate, "simulate"),
             (Kind::Architecture, "architecture"),
             (Kind::Faq, "faq"),
+            (Kind::About, "about"),
         ]
         .iter()
         .map(|(k, key)| {
-            let title = if *key == "how" {
-                reg.site.how.get(lang).title.clone()
-            } else {
-                sec(key)
-            };
-            let desc = if *key == "how" {
-                reg.site.how.get(lang).description.clone()
-            } else {
-                sec(&format!("{key}_desc"))
+            let (how, about) = (reg.site.how.get(lang), reg.about.about.get(lang));
+            let (title, desc) = match *key {
+                "how" => (how.title.clone(), how.description.clone()),
+                "about" => (about.title.clone(), about.description.clone()),
+                _ => (sec(key), sec(&format!("{key}_desc"))),
             };
             json!({"title": title, "description": desc, "path": route(*k, lang, None)})
         })
+        .chain(reg.catalog.tiles(lang))
         .collect();
         extra.insert("sections".into(), json!(sections));
         pages.push(Page {
@@ -2102,10 +2239,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                                     "path": route(Kind::ArchPage, lang, Some(slug(lang, &b.slug_cs, &b.slug_en)))}))
                     .collect::<Vec<_>>()),
             );
-            extra.insert("graph".into(), json!("gen/plan.svg"));
             extra.insert(
                 "graph_src".into(),
-                json!(graph_src(&ctx.sims["silent-release"], lang)),
+                json!(format!("gen/graph/arch-{}.{lang}.json", a.id)),
             );
             extra.insert(
                 "graph_alt".into(),
@@ -2264,6 +2400,12 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("faq"));
         extra.insert("faq".into(), json!(qa));
+        let about = reg.about.about.get(lang);
+        extra.insert(
+            "more".into(),
+            json!([{"title": about.title, "description": about.description,
+                    "path": route(Kind::About, lang, None)}]),
+        );
         pages.push(Page {
             kind: Kind::Faq,
             lang: lang.into(),
@@ -2295,6 +2437,14 @@ fn list_page(
     let mut extra = Map::new();
     extra.insert("kind".into(), json!(format!("list-{key}")));
     extra.insert("items".into(), json!(items));
+    if kind == Kind::Architecture {
+        let p = reg.about.paper.get(lang);
+        extra.insert(
+            "more".into(),
+            json!([{"title": p.title, "description": p.description,
+                    "path": route(Kind::Paper, lang, None)}]),
+        );
+    }
     Page {
         kind,
         lang: lang.into(),
@@ -2602,7 +2752,76 @@ fn check_registry(ctx: &mut Ctx) {
             }
         }
     }
+    let mut shapes: BTreeMap<Vec<&str>, &str> = BTreeMap::new();
     for a in &reg.arch {
+        let ids: BTreeSet<&str> = a.node.iter().map(|n| n.id.as_str()).collect();
+        if a.node.len() < 3 || a.edge.len() < 2 {
+            probs.push(format!(
+                "architecture '{}': its graph needs at least 3 nodes and 2 edges, has {} and {}",
+                a.id,
+                a.node.len(),
+                a.edge.len()
+            ));
+        }
+        if ids.len() != a.node.len() {
+            probs.push(format!("architecture '{}': duplicate node id", a.id));
+        }
+        for n in &a.node {
+            for key in [
+                format!("archkind_{}", n.kind),
+                format!("archtext_{}", n.kind),
+            ] {
+                if LANGS
+                    .iter()
+                    .any(|l| reg.ui(l, &key).starts_with("[[missing"))
+                {
+                    probs.push(format!(
+                        "architecture '{}': registry/site.toml has no {key}",
+                        a.id
+                    ));
+                }
+            }
+            if !statuses.contains(&n.status.as_str()) {
+                probs.push(format!(
+                    "architecture '{}': node '{}' status '{}' is not one of {statuses:?}",
+                    a.id, n.id, n.status
+                ));
+            }
+            if n.source.is_empty() && n.status != "proposed" {
+                probs.push(format!(
+                    "architecture '{}': node '{}' is {} but names no source",
+                    a.id, n.id, n.status
+                ));
+            }
+            if !n.source.is_empty() && !ctx.exists(&n.source) {
+                probs.push(format!(
+                    "architecture '{}': node '{}': {} does not exist",
+                    a.id, n.id, n.source
+                ));
+            }
+            if !a.edge.iter().any(|e| e.from == n.id || e.to == n.id) {
+                probs.push(format!(
+                    "architecture '{}': node '{}' has no edge",
+                    a.id, n.id
+                ));
+            }
+        }
+        for e in &a.edge {
+            for end in [&e.from, &e.to] {
+                if !ids.contains(end.as_str()) {
+                    probs.push(format!(
+                        "architecture '{}': edge {}->{} names unknown node '{end}'",
+                        a.id, e.from, e.to
+                    ));
+                }
+            }
+        }
+        if let Some(prev) = shapes.insert(ids.into_iter().collect(), &a.id) {
+            probs.push(format!(
+                "architecture '{}': the same graph as '{prev}'; each page draws its own",
+                a.id
+            ));
+        }
         for p in &a.sources {
             if !ctx.exists(p) {
                 probs.push(format!("architecture '{}': {p} does not exist", a.id));
@@ -2754,6 +2973,7 @@ fn config(reg: &Registry) -> String {
         ] {
             v.push((k.to_string(), sec.get(k).cloned().unwrap_or_default()));
         }
+        v.push(("about".into(), reg.about.about.get(lang).title.clone()));
         v
     };
     let paths = |lang: &str| -> Vec<(String, String)> {
@@ -2771,6 +2991,7 @@ fn config(reg: &Registry) -> String {
             ("simulate", Kind::Simulate),
             ("architecture", Kind::Architecture),
             ("faq", Kind::Faq),
+            ("about", Kind::About),
         ]
         .iter()
         .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
@@ -2804,9 +3025,18 @@ fn config(reg: &Registry) -> String {
         for (k, v) in paths(lang) {
             all.insert(k, v);
         }
+        // The guide's kinds are a navigation group of their own, in their order.
+        let guide = reg.catalog.nav(lang);
+        for (k, name, path, icon) in &guide {
+            all.insert(format!("nav_{k}"), name.clone());
+            all.insert(format!("path_{k}"), path.clone());
+            all.insert(format!("icon_{k}"), icon.clone());
+        }
+        let keys: Vec<&str> = guide.iter().map(|g| g.0.as_str()).collect();
+        all.insert("guide_order".into(), keys.join(" "));
         all.insert(
             "nav_order".into(),
-            "how audiences use_cases academy features connectors rules simulate architecture faq"
+            "how audiences use_cases academy features connectors rules simulate architecture faq about"
                 .into(),
         );
         for (k, v) in &all {
@@ -2849,12 +3079,16 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     };
     check_registry(&mut ctx);
     connectors::check(&mut ctx);
+    catalog::check(&mut ctx);
     templates::check(&mut ctx)?;
     if !ctx.problems.is_empty() {
         return Err(format!("site registry:\n  {}", ctx.problems.join("\n  ")));
     }
     let mut pages = build_pages(&mut ctx);
     connectors::pages(&mut ctx, &mut pages);
+    about::pages(&mut ctx, &mut pages)?;
+    pages.extend(catalog::pages(&mut ctx));
+    catalog::backlinks(&ctx, &mut pages);
     // Reverse the typed Academy links into the source entities, including their simulations.
     for page in &mut pages {
         let Some(id) = page.extra.get("id").and_then(Value::as_str) else {
@@ -2973,6 +3207,20 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         "site/static/sim/templates.json",
         &json_pretty(&templates::emitted(&ctx)),
     )?;
+    for a in &reg.arch {
+        for lang in LANGS {
+            out.write(
+                root,
+                &format!("site/static/gen/graph/arch-{}.{lang}.json", a.id),
+                &json_pretty(&a.graph(
+                    lang,
+                    |k| reg.ui(lang, k),
+                    |p| ctx.gh(p),
+                    |s| status_label(&reg, lang, s),
+                )),
+            )?;
+        }
+    }
     out.write(
         root,
         "site/static/gen/plan.svg",
@@ -2987,6 +3235,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
     connectors::write(root, &reg, out)?;
+    catalog::write(root, &reg, out)?;
     for a in &reg.audiences {
         out.write(
             root,
@@ -3059,6 +3308,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
     if people.is_empty() {
         return Err("registry/audiences.toml: no audience, so no card can show anyone".into());
     }
+    let guide = catalog::people(&reg)?;
     let mut n = 0;
     let dir = root.join("site/static/social");
     let mut write = |lang: &str,
@@ -3070,8 +3320,8 @@ pub fn cards(root: &Path) -> Result<usize, String> {
      -> Result<(), String> {
         let mut shown: Vec<&crate::portrait::Persona> = Vec::new();
         for id in who {
-            let Some((_, p)) = people.iter().find(|(a, _)| a == id) else {
-                return Err(format!("card {lang}/{name}: unknown audience '{id}'"));
+            let Some((_, p)) = people.iter().chain(&guide).find(|(a, _)| a == id) else {
+                return Err(format!("card {lang}/{name}: unknown person '{id}'"));
             };
             if shown.len() < 3 {
                 shown.push(p);
@@ -3112,6 +3362,14 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             &how.description,
             &[],
         )?;
+        let (about, paper) = (reg.about.about.get(lang), reg.about.paper.get(lang));
+        let project = [
+            ("page-about", &about.title, &about.description),
+            ("page-paper", &paper.title, &paper.description),
+        ];
+        for (name, title, sub) in project {
+            write(lang, name, SITE_NAME, title, sub, &[])?;
+        }
         for key in [
             "audiences",
             "use_cases",
@@ -3221,6 +3479,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             )?;
         }
         connectors::cards(&reg, lang, &mut write)?;
+        catalog::cards(&reg, lang, &mut write)?;
     }
     Ok(n)
 }

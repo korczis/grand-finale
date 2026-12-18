@@ -60,6 +60,59 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "en/people/you/"
+title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide.items]]
+description = "A channel health record says whether delivery worked for the whole window. Only then does silence count; otherwise the state is unknown and the plan pauses."
+id = "report-channel-health"
+path = "en/actions/report-channel-health/"
+title = "Report channel health: no proof of health, no silence"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan sends you a fresh challenge with a deadline. You answer with your signature or the code and that is it. It means nothing more."
+id = "challenge-notice"
+path = "en/feedback/challenge-notice/"
+title = "Challenge notice: the plan asks whether you are well"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Every cycle opens at the moment your plan sets. Its opening is that cycle's first line in the decision trace, and all else in it follows."
+id = "cycle-opened"
+path = "en/activity/cycle-opened/"
+title = "A new cycle opens: the plan checks in on schedule"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan issues a fresh challenge bound to this plan, cycle and purpose. In the simulation it is recorded, never sent."
+id = "challenge-issued"
+path = "en/activity/challenge-issued/"
+title = "Challenge issued: the plan asks whether you are well"
+
 [[extra.questions]]
 path = "en/faq/#activity"
 title = "Why doesn't my commit today count?"

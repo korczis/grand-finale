@@ -303,6 +303,17 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
 [[extra.limits]]
 path = "en/features/self-hosting/"
 text = "No network traffic between nodes."

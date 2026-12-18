@@ -83,6 +83,71 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide.items]]
+description = "You, your friends and the coordinators sign with your own keys. The plan knows only the public half, and each key has one role; a stranger's signature counts for nothing."
+id = "register-key"
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.guide.items]]
+description = "A channel health record says whether delivery worked for the whole window. Only then does silence count; otherwise the state is unknown and the plan pauses."
+id = "report-channel-health"
+path = "en/actions/report-channel-health/"
+title = "Report channel health: no proof of health, no silence"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the plan has verified your answer and matched it to this challenge, it says so and when the next one comes. Until then, do not assume it counts."
+id = "confirmation-receipt"
+path = "en/feedback/confirmation-receipt/"
+title = "Confirmation receipt: your answer counts"
+
+[[extra.guide.items]]
+description = "When the plan refuses an answer, attestation or acknowledgment, it says why: an old cycle, another challenge, a bad signature, or mere activity."
+id = "refusal-explained"
+path = "en/feedback/refusal-explained/"
+title = "Refusal explained: why a piece of evidence does not count"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Being online, reading mail or pushing a commit is recorded, but the plan never takes it as an answer. An automated link fetch is rejected outright."
+id = "activity-ignored"
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
+[[extra.guide.items]]
+description = "An answer for another cycle, someone else's signature, a damaged entry or one with an impossible time is rejected, and the trace says why."
+id = "evidence-rejected"
+path = "en/activity/evidence-rejected/"
+title = "Evidence rejected: an entry the plan does not count"
+
 [[extra.questions]]
 path = "en/faq/#outage"
 title = "What if the SMS gateway or e-mail goes down?"

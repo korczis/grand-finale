@@ -246,26 +246,31 @@
         const q = new URLSearchParams(location.search);
         const id = q.get('case');
         const known = id === null || cases.some((c) => c.id === id);
-        await this.open(known && id ? id : first, q.get('step'), show);
+        const at = known && id ? id : first;
+        await this.open(at, q.get('step') ?? String(this.start(at)), show);
         if (known || !this.ready) return;
         this.adjusted = true;
         this.write();
+      },
+      /** The step a situation opens on: the moment the page is about, else the first. */
+      start(id) {
+        return cases.find((c) => c.id === id).start || 1;
       },
       address(url, n) {
         url.searchParams.set('case', this.id);
         url.searchParams.set('step', String(n));
       },
-      /** A reader chose a situation: it starts from its first step and gets its own entry in
+      /** A reader chose a situation, or a moment in it: it opens there and gets its own entry in
        * the browser's history. */
-      async choose(id) {
+      async choose(id, n = this.start(id)) {
         const playing = this.playing;
         this.pause();
         const url = new URL(location.href);
         url.searchParams.set('case', id);
-        url.searchParams.set('step', '1');
+        url.searchParams.set('step', String(n));
         url.hash = '';
         history.pushState(null, '', url);
-        await this.open(id, '1', true);
+        await this.open(id, String(n), true);
         if (playing && this.ready) this.play();
       },
       async open(id, step, show) {

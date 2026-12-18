@@ -130,6 +130,39 @@ path = "en/features/separate-effect-conditions/"
 status = "proposed"
 title = "Separate conditions per effect"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You decide how often a challenge comes, how long to wait, whom to ask and under which conditions each effect may happen. An unsafe plan is refused."
+id = "set-up-plan"
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.guide.items]]
+description = "You can change your plan at any time, but every change of content invalidates your signature. Until you sign the new version, the plan stands still."
+id = "revise-plan"
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.guide.items]]
+description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
+id = "simulate-plan"
+path = "en/actions/simulate-a-plan/"
+title = "Simulate a plan: a whole cycle as a dry run, step by step"
+
 [[extra.lessons]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
 id = "confirmation-is-evidence"

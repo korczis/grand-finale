@@ -1,0 +1,98 @@
+{
+  "edges": [
+    {
+      "from": "gf",
+      "from_label": "Grand Finale",
+      "id": "gf->algoglyph",
+      "outcome": "Cargo dependency",
+      "to": "algoglyph",
+      "to_label": "AlgoGlyph (Kahn's order, rev bc0e3f0)"
+    },
+    {
+      "from": "majordomus",
+      "from_label": "Majordomus (.ai layer)",
+      "id": "majordomus->gf",
+      "outcome": "supervises",
+      "to": "gf",
+      "to_label": "Grand Finale"
+    },
+    {
+      "from": "majordomus",
+      "from_label": "Majordomus (.ai layer)",
+      "id": "majordomus->rules",
+      "outcome": "enforces",
+      "to": "rules",
+      "to_label": "Project rules"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "gf",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Grand Finale",
+      "outcomes": [
+        "Cargo dependency"
+      ],
+      "source": "Cargo.toml",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Grand Finale",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "algoglyph",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "AlgoGlyph (Kahn's order, rev bc0e3f0)",
+      "outcomes": [],
+      "source": "Cargo.toml",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "AlgoGlyph (Kahn's order, rev bc0e3f0)",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "majordomus",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Majordomus (.ai layer)",
+      "outcomes": [
+        "supervises",
+        "enforces"
+      ],
+      "source": ".ai/manifest.yaml",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/.ai/manifest.yaml",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Majordomus (.ai layer)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "rules",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Project rules",
+      "outcomes": [],
+      "source": ".ai/repo/rules/project/README.md",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/README.md",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Project rules",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-ecosystem",
+  "schema": "grand-finale.graph/v1"
+}

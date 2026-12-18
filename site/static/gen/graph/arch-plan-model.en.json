@@ -1,0 +1,172 @@
+{
+  "edges": [
+    {
+      "from": "plan",
+      "from_label": "Declared plan (plan/v1)",
+      "id": "plan->validate",
+      "outcome": "checked by",
+      "to": "validate",
+      "to_label": "Validator and invariant S1"
+    },
+    {
+      "from": "validate",
+      "from_label": "Validator and invariant S1",
+      "id": "validate->report",
+      "outcome": "infers",
+      "to": "report",
+      "to_label": "Inferred report"
+    },
+    {
+      "from": "plan",
+      "from_label": "Declared plan (plan/v1)",
+      "id": "plan->digest",
+      "outcome": "canonicalised",
+      "to": "digest",
+      "to_label": "GF-CJ1 digest"
+    },
+    {
+      "from": "digest",
+      "from_label": "GF-CJ1 digest",
+      "id": "digest->auth",
+      "outcome": "is signed",
+      "to": "auth",
+      "to_label": "Revision signature (Ed25519)"
+    },
+    {
+      "from": "layout",
+      "from_label": "Editor layout (ui)",
+      "id": "layout->digest",
+      "outcome": "left out of the digest",
+      "to": "digest",
+      "to_label": "GF-CJ1 digest"
+    },
+    {
+      "from": "plan",
+      "from_label": "Declared plan (plan/v1)",
+      "id": "plan->gen",
+      "outcome": "schemas generated",
+      "to": "gen",
+      "to_label": "cargo xtask gen"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "plan",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Declared plan (plan/v1)",
+      "outcomes": [
+        "checked by",
+        "canonicalised",
+        "schemas generated"
+      ],
+      "source": "crates/gf-model/src/plan.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/plan.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Declared plan (plan/v1)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "validate",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Validator and invariant S1",
+      "outcomes": [
+        "infers"
+      ],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Validator and invariant S1",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "report",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Inferred report",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Inferred report",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "digest",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "GF-CJ1 digest",
+      "outcomes": [
+        "is signed"
+      ],
+      "source": "crates/gf-model/src/canonical.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/canonical.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "GF-CJ1 digest",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "auth",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Revision signature (Ed25519)",
+      "outcomes": [],
+      "source": "crates/gf-model/src/crypto.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/crypto.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Revision signature (Ed25519)",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "layout",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Editor layout (ui)",
+      "outcomes": [
+        "left out of the digest"
+      ],
+      "source": "crates/gf-model/src/plan.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/plan.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Editor layout (ui)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "gen",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "cargo xtask gen",
+      "outcomes": [],
+      "source": "xtask/src/main.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/xtask/src/main.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "cargo xtask gen",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-plan-model",
+  "schema": "grand-finale.graph/v1"
+}

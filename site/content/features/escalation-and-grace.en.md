@@ -80,6 +80,49 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "en/people/you/"
+title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
+id = "attest-no-contact"
+path = "en/actions/attest-no-contact/"
+title = "Attest no contact: a friend signs that they could not reach"
+
+[[extra.guide.items]]
+description = "A signed stand-down or a valid late reply stops the cycle at any point up to and including the end of the hold. After the effect it undoes nothing."
+id = "stand-down"
+path = "en/actions/stand-down/"
+title = "Stand down: your signature stops the cycle until the hold ends"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When you stay silent and your channels provably worked, the plan asks the friends you chose to try to reach you and to sign how it went."
+id = "friends-asked"
+path = "en/feedback/friends-asked/"
+title = "Friends asked: try to reach them and sign the result"
+
+[[extra.guide.items]]
+description = "When the coordinators agree, a hold begins. The plan tells you exactly until when your stand-down counts; until then nothing is released."
+id = "hold-started"
+path = "en/feedback/hold-started/"
+title = "Hold started: the last moment to stop everything"
+
 [[extra.questions]]
 path = "en/faq/#death"
 title = "Does Grand Finale decide that someone died?"

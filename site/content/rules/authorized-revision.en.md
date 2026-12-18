@@ -67,6 +67,59 @@ path = "en/features/visual-editor/"
 status = "implemented"
 title = "Plan editor"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You, your friends and the coordinators sign with your own keys. The plan knows only the public half, and each key has one role; a stranger's signature counts for nothing."
+id = "register-key"
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.guide.items]]
+description = "You decide how often a challenge comes, how long to wait, whom to ask and under which conditions each effect may happen. An unsafe plan is refused."
+id = "set-up-plan"
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.guide.items]]
+description = "You can change your plan at any time, but every change of content invalidates your signature. Until you sign the new version, the plan stands still."
+id = "revise-plan"
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Every cycle opens at the moment your plan sets. Its opening is that cycle's first line in the decision trace, and all else in it follows."
+id = "cycle-opened"
+path = "en/activity/cycle-opened/"
+title = "A new cycle opens: the plan checks in on schedule"
+
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"

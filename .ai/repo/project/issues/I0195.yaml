@@ -1,0 +1,27 @@
+id: I0195
+title: "A guide: every role, action, message and event has its own page that plays its moment"
+slug: entity-guide
+milestone: M011
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every role, action, piece of feedback and event of a plan has a bilingual page with its reasons and consequences, linked both ways, that opens the simulation on the very step where it happens."
+why: "The owner's decision of 2026-12-18 on the open pull requests #8, #10 and #12: carry over what today's site lacks, then close them. #8 held this catalogue; the Academy it also held exists on today's site."
+scope:
+  - "registry/catalog/"
+  - "xtask/src/"
+  - "site/"
+  - "tests/e2e/guide.spec.mjs"
+depends_on: [I0192]
+acceptance_criteria:
+  - "Pages, navigation, cards and links are derived from registry/catalog/; a new kind or entry is TOML only"
+  - "Every entry plays at least one situation, opened on a step whose engine rule the entry names; an entry no run records is refused"
+  - "Every link of the guide is shown on both ends, lessons, rules, features, use cases and audiences included"
+  - "Every claim is true of the engine as it is; what this release does not do is said on the page"
+validation:
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and real-browser screenshots at phone and desktop width"
+created_at: 2026-12-18
+updated_at: 2026-12-18

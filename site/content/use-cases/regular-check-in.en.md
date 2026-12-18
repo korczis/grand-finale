@@ -262,6 +262,54 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan sends you a fresh challenge with a deadline. You answer with your signature or the code and that is it. It means nothing more."
+id = "challenge-notice"
+path = "en/feedback/challenge-notice/"
+title = "Challenge notice: the plan asks whether you are well"
+
+[[extra.guide.items]]
+description = "When the plan has verified your answer and matched it to this challenge, it says so and when the next one comes. Until then, do not assume it counts."
+id = "confirmation-receipt"
+path = "en/feedback/confirmation-receipt/"
+title = "Confirmation receipt: your answer counts"
+
+[[extra.guide.items]]
+description = "At the end of a cycle the plan says how it ended (confirmed, missed or stood down) and when the next one starts. Missed never means something happened to you."
+id = "cycle-closed"
+path = "en/feedback/cycle-closed/"
+title = "Cycle closed: how it ended and what comes next"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Every cycle opens at the moment your plan sets. Its opening is that cycle's first line in the decision trace, and all else in it follows."
+id = "cycle-opened"
+path = "en/activity/cycle-opened/"
+title = "A new cycle opens: the plan checks in on schedule"
+
+[[extra.guide.items]]
+description = "A signed answer to a fresh challenge that arrives inside the window confirms that window. What counts is when the plan received it, not the sender's clock."
+id = "response-received"
+path = "en/activity/response-received/"
+title = "Response received: your deliberate answer to the challenge"
+
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 id = "deliberate-confirmation"

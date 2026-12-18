@@ -476,6 +476,17 @@ path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
+id = "trusted-friend"
+image = "gen/person-trusted-friend.svg"
+path = "en/people/trusted-friend/"
+title = "Trusted friend: signs whether they reached you"
+
 [[extra.limits]]
 path = "en/features/trusted-contacts/"
 text = "Rotating friends' keys mid-cycle is a design."

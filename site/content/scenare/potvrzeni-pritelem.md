@@ -171,6 +171,59 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
+id = "trusted-friend"
+image = "gen/person-trusted-friend.svg"
+path = "lide/duveryhodny-pritel/"
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Přítel, který autora plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
+id = "attest-contact"
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Na konci cyklu plán řekne, jak skončil: potvrzený, zmeškaný, nebo odvolaný, a kdy začne další. Zmeškaný neznamená, že se ti něco stalo."
+id = "cycle-closed"
+path = "zpetna-vazba/cyklus-uzavren/"
+title = "Cyklus uzavřen: jak skončil a co bude dál"
+
+[[extra.guide.items]]
+description = "Když se neozveš a kanály prokazatelně fungovaly, plán požádá přátele, které sis vybral, aby tě zkusili zastihnout a podepsali, jak to dopadlo."
+id = "friends-asked"
+path = "zpetna-vazba/zadost-pratelum/"
+title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
+
+[[extra.guide.items]]
+description = "Když potřebný počet různých přátel podepíše, že tě nezastihli, plán to oznámí a teprve pak se ptá nezávislých koordinátorů. Není to závěr o tvém životě."
+id = "quorum-reached"
+path = "zpetna-vazba/shoda-pratel/"
+title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Po ověřeném mlčení plán požádá tvé přátele o podepsané svědectví. Jedno platné „zastihl/a jsem“ cyklus uzavře, „nezastihl/a“ se sčítá."
+id = "attestation-received"
+path = "udalosti/svedectvi-pritele/"
+title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
+
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"

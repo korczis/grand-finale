@@ -215,6 +215,71 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto výzvu a tento cyklus; aktivita online se nepočítá."
+id = "confirm-check-in"
+path = "akce/potvrdit-vyzvu/"
+title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen veřejnou část a každý klíč patří k jedné roli; podpis cizím klíčem neplatí."
+id = "register-key"
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Na začátku cyklu ti plán pošle čerstvou výzvu s termínem. Odpovíš podpisem nebo kódem a je hotovo. Nic víc výzva neznamená a sama nic nespouští."
+id = "challenge-notice"
+path = "zpetna-vazba/vyzva-k-potvrzeni/"
+title = "Výzva k potvrzení: plán se ptá, jestli jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Když plán odpověď, svědectví nebo potvrzení odmítne, řekne proč: starý cyklus, cizí výzva, neplatný podpis, nebo jen aktivita. A co udělat místo toho."
+id = "refusal-explained"
+path = "zpetna-vazba/vysvetlene-odmitnuti/"
+title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Na začátku cyklu plán vydá čerstvou výzvu vázanou na tento plán, cyklus a účel. V simulaci se nikam neposílá, jen se zapíše do stopy."
+id = "challenge-issued"
+path = "udalosti/vyzva-vydana/"
+title = "Výzva vydána: plán se ptá, jestli jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Podepsaná odpověď na čerstvou výzvu, která dorazí v okně, okno potvrdí. Rozhoduje, kdy ji plán přijal, ne čas, který uvádí odesílatel."
+id = "response-received"
+path = "udalosti/odpoved-prijata/"
+title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
+
+[[extra.guide.items]]
+description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem plán odmítne a ve stopě uvede, proč."
+id = "evidence-rejected"
+path = "udalosti/dukaz-odmitnut/"
+title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
 [[extra.lessons]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
 id = "plan-before-an-absence"

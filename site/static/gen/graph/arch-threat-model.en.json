@@ -1,0 +1,169 @@
+{
+  "edges": [
+    {
+      "from": "forgery",
+      "from_label": "Forged reply",
+      "id": "forgery->sig",
+      "outcome": "refused by",
+      "to": "sig",
+      "to_label": "Ed25519 signature"
+    },
+    {
+      "from": "replay",
+      "from_label": "Replayed statement",
+      "id": "replay->binding",
+      "outcome": "refused by",
+      "to": "binding",
+      "to_label": "Bound to digest, cycle and nonce"
+    },
+    {
+      "from": "outage",
+      "from_label": "Channel outage",
+      "id": "outage->unknown",
+      "outcome": "leads to",
+      "to": "unknown",
+      "to_label": "Unknown pauses"
+    },
+    {
+      "from": "keyloss",
+      "from_label": "Compromised key",
+      "id": "keyloss->custody",
+      "outcome": "proposed: limited by",
+      "to": "custody",
+      "to_label": "Threshold key custody (ADR 0009)"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "forgery",
+      "kind": "threat",
+      "kind_name": "Threat",
+      "kind_text": "The situation the mechanism stands against.",
+      "label": "Forged reply",
+      "outcomes": [
+        "refused by"
+      ],
+      "source": "crates/gf-engine/tests/semantics.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Forged reply",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "sig",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "Ed25519 signature",
+      "outcomes": [],
+      "source": "crates/gf-model/src/crypto.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/crypto.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Ed25519 signature",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "replay",
+      "kind": "threat",
+      "kind_name": "Threat",
+      "kind_text": "The situation the mechanism stands against.",
+      "label": "Replayed statement",
+      "outcomes": [
+        "refused by"
+      ],
+      "source": "crates/gf-engine/tests/semantics.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Replayed statement",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "binding",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "Bound to digest, cycle and nonce",
+      "outcomes": [],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Bound to digest, cycle and nonce",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "outage",
+      "kind": "threat",
+      "kind_name": "Threat",
+      "kind_text": "The situation the mechanism stands against.",
+      "label": "Channel outage",
+      "outcomes": [
+        "leads to"
+      ],
+      "source": "crates/gf-engine/tests/semantics.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Channel outage",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "unknown",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "Unknown pauses",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Unknown pauses",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "keyloss",
+      "kind": "threat",
+      "kind_name": "Threat",
+      "kind_text": "The situation the mechanism stands against.",
+      "label": "Compromised key",
+      "outcomes": [
+        "proposed: limited by"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Compromised key",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "custody",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "Threshold key custody (ADR 0009)",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Threshold key custody (ADR 0009)",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-threat-model",
+  "schema": "grand-finale.graph/v1"
+}

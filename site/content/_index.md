@@ -198,6 +198,31 @@ description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdn
 path = "otazky/"
 title = "Otázky"
 
+[[extra.sections]]
+description = "Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném odborném článku."
+path = "o-projektu/"
+title = "O projektu"
+
+[[extra.sections]]
+description = "Kdo v plánu vystupuje: ty, přátelé, koordinátoři, příjemci, nezávislý svědek, provozovatel i ten, kdo by plán rád zneužil."
+path = "lide/"
+title = "Lidé a role"
+
+[[extra.sections]]
+description = "Co může kdo v plánu udělat: potvrdit, že je v pořádku, podepsat svědectví, odvolat, zaregistrovat klíč nebo plán upravit."
+path = "akce/"
+title = "Akce"
+
+[[extra.sections]]
+description = "Co ti plán v každém kroku řekne: že výzva přišla, že potvrzení platí, že je stav neznámý, nebo proč něco odmítl."
+path = "zpetna-vazba/"
+title = "Zpětná vazba"
+
+[[extra.sections]]
+description = "Co se v cyklu zapisuje do deníku: nová výzva, odpověď, hlášení o kanálu, svědectví, shoda, ochranná lhůta i odmítnutý důkaz."
+path = "udalosti/"
+title = "Události"
+
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0

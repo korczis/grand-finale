@@ -8,9 +8,33 @@
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.question }}</p>
 </header>
 <article class="format format-blue dark:format-invert max-w-3xl">{{ ctx.content | safe }}</article>
-{%- if ex.id == "plan-model" or ex.id == "distributed-coordination" %}
 <div class="mt-8">{% set g_src = ex.graph_src %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}</div>
-{%- endif %}
+{#- The page's own topology (I0073), read from the same JSON the graph renderer mounts: every part
+    with its status and source, every connection linking both ends. -#}
+{%- set g = load_data(path="static/" ~ ex.graph_src, format="json") %}
+<section class="mt-8" aria-labelledby="parts" data-arch-graph="{{ g.plan }}">
+  <h2 id="parts" class="mb-3 text-xl font-bold text-heading">{{ trans(key="arch_parts", lang=lang) }}</h2>
+  <ul class="grid gap-3 sm:grid-cols-2">
+    {%- for n in g.nodes %}
+    <li id="part-{{ n.id }}" class="scroll-mt-24 rounded-base border border-default bg-neutral-primary-soft p-4 target:border-brand target:ring-2 target:ring-brand" data-node="{{ n.id }}" data-kind="{{ n.kind }}">
+      <p class="mb-1">{% set st = n.status %}{% set stl = n.status_label %}{% include "gf/parts/status.html" %}</p>
+      <p class="font-semibold text-heading">{{ n.label }}</p>
+      {%- if n.source_url %}<a class="inline-flex min-h-11 items-center break-all font-mono text-base sm:text-sm text-fg-brand underline hover:no-underline" href="{{ n.source_url }}">{{ n.source }}</a>
+      {%- else %}<p class="mt-1 text-base sm:text-sm text-body">{{ trans(key="arch_nosource", lang=lang) }}</p>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <h3 class="mb-2 mt-6 text-lg font-semibold text-heading">{{ trans(key="arch_links", lang=lang) }}</h3>
+  <ul class="divide-y divide-default rounded-base border border-default">
+    {%- for e in g.edges %}
+    <li class="px-4 py-1" data-edge="{{ e.id }}">
+      <div class="flex flex-wrap items-center gap-x-2"><a class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline" href="#part-{{ e.from }}">{{ e.from_label }}</a><span class="text-body" aria-hidden="true">→</span><a class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline" href="#part-{{ e.to }}">{{ e.to_label }}</a></div>
+      <p class="pb-2 text-base sm:text-sm text-body">{{ e.outcome }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="mt-3"><a class="inline-flex min-h-11 items-center text-base sm:text-sm text-fg-brand underline hover:no-underline" href="{{ base }}{{ ex.graph_src }}" data-graph-json>{{ trans(key="arch_data", lang=lang) }}</a></p>
+</section>
 <section class="mt-8" aria-labelledby="src">
   <h2 id="src" class="mb-2 text-xl font-bold text-heading">{{ trans(key="evidence", lang=lang) }}</h2>
   <ul class="text-base sm:text-sm">

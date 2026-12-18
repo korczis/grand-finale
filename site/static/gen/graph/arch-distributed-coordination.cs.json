@@ -1,0 +1,199 @@
+{
+  "edges": [
+    {
+      "from": "scenario",
+      "from_label": "Scénář (scenario/v1)",
+      "id": "scenario->log",
+      "outcome": "plní",
+      "to": "log",
+      "to_label": "Log podepsaných důkazů"
+    },
+    {
+      "from": "log",
+      "from_label": "Log podepsaných důkazů",
+      "id": "log->quorum",
+      "outcome": "potvrzení přátel",
+      "to": "quorum",
+      "to_label": "Shoda přátel (kvórum)"
+    },
+    {
+      "from": "quorum",
+      "from_label": "Shoda přátel (kvórum)",
+      "id": "quorum->coord",
+      "outcome": "splněno",
+      "to": "coord",
+      "to_label": "Potvrzení serverů (k z n)"
+    },
+    {
+      "from": "coord",
+      "from_label": "Potvrzení serverů (k z n)",
+      "id": "coord->hold",
+      "outcome": "k shodných potvrzení",
+      "to": "hold",
+      "to_label": "Ochranná lhůta"
+    },
+    {
+      "from": "hold",
+      "from_label": "Ochranná lhůta",
+      "id": "hold->release",
+      "outcome": "lhůta uplynula",
+      "to": "release",
+      "to_label": "Simulovaný účinek"
+    },
+    {
+      "from": "standdown",
+      "from_label": "Podepsané odvolání",
+      "id": "standdown->hold",
+      "outcome": "vyhrává před koncem lhůty",
+      "to": "hold",
+      "to_label": "Ochranná lhůta"
+    },
+    {
+      "from": "network",
+      "from_label": "Síťový protokol serverů",
+      "id": "network->coord",
+      "outcome": "navrženo: doručí potvrzení",
+      "to": "coord",
+      "to_label": "Potvrzení serverů (k z n)"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "scenario",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Scénář (scenario/v1)",
+      "outcomes": [
+        "plní"
+      ],
+      "source": "crates/gf-engine/src/sim.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/sim.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Scénář (scenario/v1)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "log",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Log podepsaných důkazů",
+      "outcomes": [
+        "potvrzení přátel"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Log podepsaných důkazů",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "quorum",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Shoda přátel (kvórum)",
+      "outcomes": [
+        "splněno"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Shoda přátel (kvórum)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "coord",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Potvrzení serverů (k z n)",
+      "outcomes": [
+        "k shodných potvrzení"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Potvrzení serverů (k z n)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "hold",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Ochranná lhůta",
+      "outcomes": [
+        "lhůta uplynula"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ochranná lhůta",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "standdown",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Podepsané odvolání",
+      "outcomes": [
+        "vyhrává před koncem lhůty"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Podepsané odvolání",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "release",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Simulovaný účinek",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/adapters.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Simulovaný účinek",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "network",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Síťový protokol serverů",
+      "outcomes": [
+        "navrženo: doručí potvrzení"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Síťový protokol serverů",
+      "terminal": false,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-distributed-coordination",
+  "schema": "grand-finale.graph/v1"
+}

@@ -1,0 +1,710 @@
+# The About page and its paper (I0190): the project told at five lengths, from one sentence to a
+# detailed paper, in both languages. xtask/src/about.rs reads this file.
+#
+# Nothing here is a typed count: a fact the repository can give is a token, expanded when the
+# site is generated, and an unknown token is refused.
+#   {{n:<name>}}             a count: invariants, invariants_simulated, invariants_gap, threats,
+#                            threats_answered, threats_open, scenarios, situations, rules,
+#                            audiences, use_cases, connectors, node_kinds, max_nodes, max_edges,
+#                            max_cycles
+#   {{table:<name>}}         a table: plan, run, invariants, gaps, threats, results
+#   {{<kind>:<id>|<words>}}  a link: rule, feature, arch, audience, sim (a use case's simulation),
+#                            case (a situation played on the how-it-works page), page, repo (a
+#                            path that must exist) and ref (an entry of [[reference]])
+# sentence, perex and paragraph are plain text a reader copies, so they take {{n:...}} only.
+
+[about]
+cs.title = "O projektu"
+en.title = "About"
+cs.description = "Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném odborném článku."
+en.description = "What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a detailed paper."
+
+cs.sentence = "Grand Finale je plán pro chvíli, kdy se neozveš: předem určíš, kdo co dostane a co se musí ověřit, a samotné ticho nikdy nestačí."
+en.sentence = "Grand Finale is a plan for the moment you cannot be reached: you decide in advance who receives what and what must be verified first, and silence alone is never enough."
+
+cs.perex = "Nemocnice, zadržení, ztracený telefon nebo týden bez signálu: důvodů, proč se člověk neozve, je mnoho a většina z nich neznamená nejhorší. Grand Finale dovolí rozhodnout předem, co se v takové chvíli má stát, komu to pomůže a kdo to musí potvrdit. Když něco nejde ověřit, plán se zastaví. Dnes všechno běží jako simulace, kterou si může každý přehrát a zkontrolovat."
+en.perex = "A hospital stay, a detention, a lost phone or a week without signal: there are many reasons why a person does not answer, and most of them do not mean the worst. Grand Finale lets you decide in advance what should happen then, whom it helps and who has to confirm it. When something cannot be verified, the plan stops. Today everything runs as a simulation that anyone can replay and check."
+
+cs.paragraph = "Grand Finale je otevřený projekt, který převádí rozhodnutí člověka do plánu, jejž lze přečíst, ověřit a přehrát. Plán se pravidelně ptá, jestli jsi v pořádku. Když neodpovíš, nejdřív zjistí, zda výzva vůbec mohla dorazit, a teprve pak se zeptá lidí, které jsi vybral. K předání dojde jen tehdy, když se shodne dost přátel, když totéž vidí nezávislé servery a když během ochranné lhůty nikdo plán nezastaví. Kterýkoli krok, který nejde ověřit, vede k pozastavení, ne k odhadu. Rozhoduje malé jádro bez přístupu k síti, hodinám a náhodě, takže stejný plán a stejné důkazy dají vždy stejný výsledek, v příkazové řádce i v prohlížeči. Bezpečnostní pravidla jsou navíc popsaná formálním modelem se strojově kontrolovanými důkazy. Projekt je ve fázi simulace: nic neposílá, nic nezveřejňuje a nemá chránit skutečného člověka v ohrožení."
+en.paragraph = "Grand Finale is an open project that turns a person's decisions into a plan that can be read, verified and replayed. The plan regularly asks whether you are all right. When you do not answer, it first finds out whether the question could have reached you at all, and only then asks the people you chose. A handover happens only when enough friends agree, when independent servers see the same evidence and when nobody stops the plan during a protective hold. Any step that cannot be verified leads to a pause, not to a guess. The decision is made by a small core with no access to a network, a clock or randomness, so the same plan and the same evidence always give the same result, on the command line and in a browser. The safety rules are also described by a formal model with machine-checked proofs. The project is in its simulation stage: it sends nothing, publishes nothing and must not be used to protect a real person in danger."
+
+cs.page = '''
+## Proč to vzniká
+
+Skoro každý má něco, co nesmí skončit spolu s jeho dosažitelností: přístup k rodinnému archivu, projekt, na kterém závisí jiní, vzkaz, důkazy, péči o druhého člověka. Dnešní nástroje nabízejí dvě krajnosti. Buď čekají na úřední doklad o úmrtí, nebo stačí, když se nějakou dobu nikdo neozve. První možnost nepomůže člověku, který leží v nemocnici. Druhá může zveřejnit citlivé věci jen proto, že někomu nefungoval telefon.
+
+Grand Finale stojí mezi nimi. Vychází z jednoduché věty: **to, že se neozveš, samo nic nedokazuje.** Je to jen důvod začít se ptát.
+
+## Jak plán postupuje
+
+1. **Výzva.** V intervalu, který si určíš, přijde otázka, zda jsi v pořádku. Stačí vědomě odpovědět.
+2. **Ověřené ticho.** Když odpověď nepřijde, plán se podívá, jestli kanály celou dobu fungovaly. Výpadek operátora není ticho, {{rule:unknown-is-not-silence|neznámo se počítá jako neznámo}}.
+3. **Přátelé.** Osloví lidi, které jsi předem vybral. Když tě někdo zastihne, cyklus v klidu skončí. Plán pokračuje, jen když jich dost podepíše, že se ti nedovolali.
+4. **Shoda serverů.** Několik nezávislých uzlů musí potvrdit, že vidí stejné důkazy.
+5. **Ochranná lhůta.** Ještě pořád můžeš všechno zastavit, {{rule:hold-and-stand-down|podepsaným odvoláním nebo pozdní odpovědí}}.
+6. **Předání.** Teprve teď dostane každý příjemce přesně to, co jsi pro něj určil. V této verzi jen jako simulaci.
+
+Celý postup si můžeš {{page:how|přehrát krok za krokem}}, i se situacemi, kdy něco selže.
+
+## Čemu se dá věřit a proč
+
+- **Rozhodnutí jde přepočítat.** Každý výsledek má otisk. Když tentýž plán spustíš v prohlížeči nebo v příkazové řádce, musí vyjít stejný.
+- **Pravidla jdou přečíst.** Každé ze {{n:rules}} {{page:rules|pravidel}} má vlastní stránku: kdy platí, kdo rozhoduje a co se stane, když něco chybí.
+- **Nejistota zastavuje.** Plán nikdy nehádá. Když si přátelé odporují, servery se neshodnou nebo pravidlo spadne, zastaví se a čeká na člověka.
+- **Stav je přiznaný.** U každé schopnosti je napsáno, zda je jen navržená, simulovaná, nebo hotová.
+
+## Pro koho je
+
+Pro rodiny, správce otevřených projektů, provozovatele, novináře i lidi, kteří pomáhají druhým v těžkých podmínkách. Jejich situace najdeš v části {{page:audiences|Pro koho}}. Pro lidi ve vysokém riziku je dnešní verze jen výukový materiál, ne ochrana.
+
+## Co Grand Finale není
+
+Není to závěť, nepřevádí vlastnictví a nerozhoduje o tom, zda někdo zemřel. Neslibuje anonymitu ani to, že ho nelze obejít. Není to ani hotová služba: všechny kanály i účinky jsou simulované a dokumenty vymyšlené.
+
+## Kam jít dál
+
+Pokud chceš porozumět i tomu, jak to celé drží pohromadě, přečti si {{page:paper|podrobný článek}}. Kdo si chce raději sáhnout, může otevřít {{page:simulate|simulaci}} nebo projít {{page:academy|Akademii}}.
+'''
+en.page = '''
+## Why it exists
+
+Almost everyone has something that must not end with their being reachable: access to a family archive, a project others depend on, a message, evidence, the care of another person. Today's tools offer two extremes. Either they wait for an official proof of death, or it is enough that nobody has answered for a while. The first does not help a person lying in a hospital. The second can expose sensitive things only because someone's phone did not work.
+
+Grand Finale stands between them. It starts from a simple sentence: **not answering proves nothing by itself.** It is only a reason to start asking.
+
+## How a plan proceeds
+
+1. **The check-in.** At the interval you set, a question arrives: are you all right? A deliberate answer is enough.
+2. **Verified silence.** When no answer comes, the plan checks whether the channels worked the whole time. A provider's outage is not silence, {{rule:unknown-is-not-silence|unknown counts as unknown}}.
+3. **Friends.** It asks the people you chose in advance. If one of them reaches you, the cycle closes calmly. The plan goes on only when enough of them sign that they could not.
+4. **Server agreement.** Several independent nodes must confirm that they see the same evidence.
+5. **The hold.** You can still stop everything, {{rule:hold-and-stand-down|with a signed stand-down or a late reply}}.
+6. **The handover.** Only now does each recipient get exactly what you assigned to them. In this version, only as a simulation.
+
+You can {{page:how|play the whole course step by step}}, including the situations in which something fails.
+
+## What can be trusted, and why
+
+- **A decision can be recomputed.** Every result has a digest. Run the same plan in a browser or on the command line and it must match.
+- **The rules can be read.** Each of the {{n:rules}} {{page:rules|rules}} has its own page: when it applies, who decides and what happens when something is missing.
+- **Uncertainty stops the plan.** It never guesses. When friends contradict each other, servers do not agree or a policy fails, it stops and waits for a person.
+- **The status is stated.** Every capability says whether it is only proposed, simulated or finished.
+
+## Whom it is for
+
+Families, maintainers of open projects, operators, journalists and people who help others in hard conditions. You will find their situations under {{page:audiences|Who it is for}}. For people at high risk, today's version is teaching material, not protection.
+
+## What Grand Finale is not
+
+It is not a will, it transfers no ownership and it does not decide whether someone has died. It promises neither anonymity nor that it cannot be bypassed. It is not a finished service either: every channel and every effect is simulated, and the documents are invented.
+
+## Where to go next
+
+To understand how it all holds together, read {{page:paper|the detailed paper}}. If you would rather try it, open {{page:simulate|the simulation}} or walk through {{page:academy|the Academy}}.
+'''
+
+[paper]
+cs.title = "Ticho není důkaz: návrh a ověření Grand Finale"
+en.title = "Silence Is Not Evidence: The Design of Grand Finale"
+cs.description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
+en.description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
+cs.abstract = "Systémy, které mají jednat za nedosažitelného člověka, obvykle považují delší nečinnost za dostatečný podnět. Tento článek popisuje Grand Finale, jádro, které nečinnost za důkaz nepovažuje. Autor plánu deklaruje typovaný acyklický graf jednoho cyklu: výzvu, okno, rozhodné pravidlo, dotaz na přátele, kvórum, shodu koordinátorů, ochrannou lhůtu a účinek. Čistá deterministická funkce vyhodnotí graf nad neměnným deníkem podepsaných důkazů a vydá stopu rozhodnutí s otiskem, který lze nezávisle přepočítat. Nerozhodnutelný stav má vlastní hodnotu a vede k pozastavení. Statický invariant S1 a běhový invariant R1 zaručují, že k účinku nevede cesta bez ověřeného ticha a bez kvóra. Formální model v Leanu obsahuje strojově kontrolované důkazy {{n:invariants}} invariantů, z nichž {{n:invariants_gap}} má přiznanou mezeru vůči implementaci. Vyhodnocení probíhá výhradně na syntetických datech a všechny účinky jsou simulované."
+en.abstract = "Systems that are meant to act for an unreachable person usually treat prolonged inactivity as a sufficient trigger. This paper describes Grand Finale, an engine that does not treat inactivity as evidence. The author of a plan declares a typed acyclic graph of one cycle: a challenge, a window, a decision policy, a question to friends, a quorum, agreement among coordinators, a hold and an effect. A pure deterministic function evaluates the graph over an append-only log of signed evidence and produces a decision trace whose digest can be recomputed independently. An undecidable state has a value of its own and leads to a pause. A static invariant S1 and a runtime invariant R1 ensure that no path reaches an effect without verified silence and a quorum. A formal model in Lean contains machine-checked proofs of {{n:invariants}} invariants, {{n:invariants_gap}} of which carry a stated gap to the implementation. The evaluation uses synthetic data only, and every effect is simulated."
+
+[[section]]
+id = "introduction"
+cs.title = "Úvod"
+en.title = "Introduction"
+cs.body = '''
+Člověk může přestat být dosažitelný z mnoha důvodů: hospitalizace, zadržení, porucha zařízení, pobyt mimo signál, nátlak nebo smrt. Zvenčí všechny vypadají stejně, protože pozorovatel vidí jen to, že odpověď nepřišla. Systém, který má v takové chvíli jednat podle předem daných pokynů, proto řeší úlohu s velmi nerovnou cenou chyb. Opožděné předání rodinného archivu je nepříjemné. Předčasné zveřejnění zdroje novináře, který byl jen bez signálu, se nedá vzít zpět.
+
+Běžná konstrukce zvaná „dead man's switch“ tuto nerovnost obrací: spouští účinek právě při nedostatku informací. Grand Finale vychází z opačného předpokladu a klade si tři požadavky:
+
+1. **Bezpečnost před živostí.** Když stav nejde rozhodnout, systém se zastaví. Raději neudělá nic, než aby jednal podle domněnky.
+2. **Oddělené pravomoci.** Nevratný účinek nesmí záviset na jednom signálu, jednom člověku ani jednom serveru.
+3. **Přezkoumatelnost.** Kdokoli, kdo má plán a deník důkazů, musí dojít ke stejnému rozhodnutí a vidět, proč padlo.
+
+Článek popisuje, jak tyto požadavky splňuje model plánu, pravidla přijímání důkazů a vyhodnocovací jádro, co o nich dokazuje formální model a kde dnešní verze končí. Všechna tvrzení se vztahují k simulaci: tato verze nemá žádný skutečný kanál ani skutečný účinek.
+'''
+en.body = '''
+A person can become unreachable for many reasons: a hospital stay, a detention, a broken device, a place without signal, coercion or death. From the outside they all look the same, because an observer sees only that no answer came. A system meant to act then on instructions given in advance therefore faces a problem whose errors have very unequal costs. Handing over a family archive late is unpleasant. Exposing the source of a journalist who merely had no signal cannot be undone.
+
+The usual construction, the "dead man's switch", turns this inequality around: it fires precisely when information is missing. Grand Finale starts from the opposite assumption and sets three requirements:
+
+1. **Safety before liveness.** When a state cannot be decided, the system stops. It would rather do nothing than act on a guess.
+2. **Separated authority.** An irreversible effect must not depend on one signal, one person or one server.
+3. **Reviewability.** Anyone who has the plan and the evidence log must reach the same decision and see why it was made.
+
+The paper describes how the plan model, the rules for accepting evidence and the evaluation core meet these requirements, what the formal model proves about them and where today's version ends. Every claim refers to the simulation: this version has no real channel and no real effect.
+'''
+
+[[section]]
+id = "silence"
+cs.title = "Co ticho znamená a co ne"
+en.title = "What silence means and what it does not"
+cs.body = '''
+Návrh rozlišuje šest tvrzení, která se v běžné řeči snadno slijí:
+
+1. Autor plánu vědomě potvrdil, že je dosažitelný.
+2. Důvěryhodná osoba podala platné svědectví.
+3. Žádné platné potvrzení nebylo pozorováno.
+4. Není známo, zda bylo pozorování úplné.
+5. Samostatná událost, například úmrtí, je nezávisle doložena.
+6. Jsou splněny podmínky jednoho konkrétního účinku.
+
+Plán smí z bodu 3 přejít k dotazování, nikdy ne k bodu 5. Bod 4 je samostatný výsledek, v textu i v jádru označený `unknown`. Většina chyb podobných systémů vzniká tím, že se body 3 a 4 sloučí: nedoručený e-mail pak vypadá jako mlčící člověk.
+
+Jádro proto úmrtí jako výsledek vůbec nezná. Zná jen ukončení cyklu: potvrzeno, zmeškáno, odvoláno, pozastaveno a účinek proběhl. Pravidlo popisuje stránka {{rule:unknown-is-not-silence|Neznámo není mlčení}}.
+'''
+en.body = '''
+The design separates six statements that everyday language easily merges:
+
+1. The author of the plan deliberately confirmed that they are reachable.
+2. A trusted person gave a valid attestation.
+3. No valid confirmation has been observed.
+4. It is not known whether the observation was complete.
+5. A separate event, such as a death, is independently evidenced.
+6. The conditions of one particular effect are met.
+
+From statement 3 a plan may move on to asking, never to statement 5. Statement 4 is a result of its own, called `unknown` in this text and in the engine. Most failures of similar systems come from merging 3 and 4: an undelivered e-mail then looks like a silent person.
+
+The engine therefore does not know death as an outcome at all. It knows only how a cycle ends: confirmed, missed, stood down, paused, and effect done. The rule is described on the page {{rule:unknown-is-not-silence|Unknown is not silence}}.
+'''
+
+[[section]]
+id = "plan"
+cs.title = "Model plánu"
+en.title = "The plan model"
+cs.body = '''
+Plán je dokument `grand-finale.plan/v1` s typovaným orientovaným acyklickým grafem. Graf popisuje **jeden cyklus**. Opakování je vlastnost uzlu `schedule`, nikdy hrana zpět, takže průchod cyklem vždy skončí. Druhů uzlů je {{n:node_kinds}}; plán může mít nejvýš {{n:max_nodes}} uzlů a {{n:max_edges}} hran. Obrázek 1 ukazuje referenční plán, jeho uzly shrnuje tabulka.
+
+{{table:plan}}
+
+**Statický invariant S1.** Validátor odmítne plán, ve kterém existuje cesta od `schedule` k uzlu `action`, jež nevede přes `window` hranou `elapsed` a přes `quorum` hranou `met`, nebo která použije jakoukoli hranu `unknown`. Nebezpečný graf tedy nejde ani spustit.
+
+**Otisk a oprávnění.** Plán se převede do kanonického tvaru JSON (GF-CJ1, profil RFC 8785 {{ref:rfc8785}} jen s celými čísly) a jeho otisk SHA-256 podepíše autor klíčem Ed25519 {{ref:rfc8032}}. Otisk nezahrnuje samotný podpis ani rozložení uzlů v editoru. Posunutí krabičky proto nic nemění, kdežto změna jediné lhůty oprávnění zneplatní a jádro takový plán pozastaví.
+
+**Neznámá pole se odmítají** v každém typu kontraktu. Překlep v názvu pole se tak nemůže tiše proměnit ve výchozí hodnotu. Podrobnosti popisuje {{arch:plan-model|stránka o modelu plánu}}.
+'''
+en.body = '''
+A plan is a `grand-finale.plan/v1` document with a typed directed acyclic graph. The graph describes **one cycle**. Recurrence is a property of the `schedule` node, never a back edge, so a walk through a cycle always ends. There are {{n:node_kinds}} kinds of nodes; a plan may have at most {{n:max_nodes}} nodes and {{n:max_edges}} edges. Figure 1 shows the reference plan, and the table summarises its nodes.
+
+{{table:plan}}
+
+**The static invariant S1.** The validator refuses a plan in which some path from `schedule` to an `action` node does not pass a `window` by its `elapsed` edge and a `quorum` by its `met` edge, or takes any `unknown` edge. An unsafe graph therefore cannot even start.
+
+**Digest and authorization.** The plan is brought to a canonical JSON form (GF-CJ1, an integers-only profile of RFC 8785 {{ref:rfc8785}}) and the author signs its SHA-256 digest with an Ed25519 key {{ref:rfc8032}}. The digest leaves out the signature itself and the layout of nodes in the editor. Moving a box changes nothing, while changing a single deadline invalidates the authorization, and the engine pauses such a plan.
+
+**Unknown fields are refused** in every contract type, so a misspelled field name cannot silently turn into a default value. The details are on {{arch:plan-model|the page about the plan model}}.
+'''
+
+[[section]]
+id = "evidence"
+cs.title = "Důkazy"
+en.title = "Evidence"
+cs.body = '''
+Jádro rozhoduje jen podle deníku `grand-finale.evidence/v1`, do kterého lze pouze připisovat. Pozici a čas přijetí přiděluje hostitel. Čas, který o sobě tvrdí odesílatel, nikdy neumístí důkaz do okna. Záznam se špatnou pozicí, neplatným časem nebo časem dřívějším než předchozí záznam se odmítne a duplicita se počítá jednou.
+
+Vědomá odpověď musí splnit všechny podmínky zároveň: přišla kanálem, který byl v tomto cyklu vyzván, patří autorovi plánu, jmenuje tento cyklus, účel a jednorázovou hodnotu výzvy, má správnou platnost a ověřitelný důkaz. Podepsané tvrzení vždy obsahuje otisk plánu, takže podpis z jednoho plánu nebo cyklu nejde použít v jiném. Viz {{rule:evidence-binding|vazba důkazu}}.
+
+Podepisuje se pět druhů tvrzení. Každé nese vlastní značku, takže podpis jednoho druhu nejde vydávat za jiný:
+
+| Tvrzení | Kdo ho podepisuje | Na co je vázané |
+|---|---|---|
+| `gf.plan/v1` | autor plánu | plán, revize, otisk |
+| `gf.confirm/v1` | autor plánu | plán a otisk, cyklus, účel, jednorázová hodnota, kanál, platnost |
+| `gf.attest/v1` | přítel | otisk, cyklus, jednorázová hodnota, pozorování, otisk zdůvodnění, platnost |
+| `gf.ack/v1` | koordinátor | otisk, cyklus, účinek, kolo, pozice v deníku, lhůta, hlas |
+| `gf.cancel/v1` | autor plánu | otisk, cyklus |
+
+**Co nikdy není potvrzení:** aktivita na síti, commit, naplánovaný příspěvek, stažení odkazu poštovním skenerem ani poškozený vstup. Všechno se zapíše, ale nic z toho neuzavře cyklus. Viz {{rule:activity-is-not-confirmation|aktivita není potvrzení}}.
+
+**Kód a podpis nejsou totéž.** Kód opsaný z e-mailu nebo SMS ukazuje, že výzvu někdo četl a vědomě odpověděl. Nedokazuje, kdo to byl. To dokáže jen kanál s podpisem. Plán, kterému na totožnosti záleží, má vyžadovat podpisový kanál.
+'''
+en.body = '''
+The engine decides only from a `grand-finale.evidence/v1` log that can only be appended to. The host assigns an entry's position and time of receipt. The time a sender claims never places evidence in a window. An entry with a wrong position, an invalid time or a time earlier than the entry before it is refused, and a duplicate counts once.
+
+A deliberate answer must meet every condition at once: it came through a channel challenged in this cycle, it belongs to the author of the plan, it names this cycle, the purpose and the challenge's one-time value, and it has the right expiry and a proof that verifies. A signed statement always contains the plan digest, so a signature from one plan or cycle cannot be used in another. See {{rule:evidence-binding|evidence binding}}.
+
+Five kinds of statements are signed. Each carries its own tag, so a signature of one kind cannot pass for another:
+
+| Statement | Who signs it | What it is bound to |
+|---|---|---|
+| `gf.plan/v1` | the author of the plan | plan, revision, digest |
+| `gf.confirm/v1` | the author of the plan | plan and digest, cycle, purpose, one-time value, channel, expiry |
+| `gf.attest/v1` | a friend | digest, cycle, one-time value, observation, digest of the reasons, expiry |
+| `gf.ack/v1` | a coordinator | digest, cycle, effect, round, position in the log, deadline, vote |
+| `gf.cancel/v1` | the author of the plan | digest, cycle |
+
+**What is never a confirmation:** activity on a network, a commit, a scheduled post, a link fetched by a mail scanner, or malformed input. All of it is recorded; none of it closes a cycle. See {{rule:activity-is-not-confirmation|activity is not confirmation}}.
+
+**A code and a signature are not the same.** A code copied from an e-mail or a text message shows that someone read the challenge and answered deliberately. It does not prove who. Only a signature channel does. A plan that depends on identity should require one.
+'''
+
+[[section]]
+id = "evaluation"
+cs.title = "Vyhodnocení cyklu"
+en.title = "Evaluating a cycle"
+cs.body = '''
+Vyhodnocení je čistá funkce:
+
+```text
+evaluate(plan, log, now) -> trace
+```
+
+Nečte hodiny, nepoužívá náhodu ani síť. Čas `now` dostává zvenčí a záznamy přijaté později pro ni neexistují. Při každém volání přehraje celý deník od začátku, projde nejvýš {{n:max_cycles}} cyklů a vrátí stopu: cesty cyklů, každou událost s identifikátorem pravidla, zamýšlené účinky a výsledný stav.
+
+Rozhodující je uzel `window`. Má tři možné výsledky:
+
+| Výsledek | Kdy nastane |
+|---|---|
+| `confirmed` | přišel požadovaný počet vědomých odpovědí na různých kanálech |
+| `elapsed` | odpověď nepřišla **a** dost kanálů bylo po celé okno prokazatelně v pořádku |
+| `unknown` | odpověď nepřišla a zdraví kanálů nejde doložit |
+
+Jen `elapsed` je ověřené ticho. Výpadek, zhoršený provoz nebo mezera v hlášení kanál vyřadí. Když zbude málo kanálů, okno skončí jako `unknown` a plán se pozastaví. Chování je vidět v simulaci {{sim:contact-outage|výpadku kontaktu}}.
+
+Z přehrávání celého deníku plyne i obnova po pádu. Jádro neukládá žádný mezistav, který by se mohl rozejít s důkazy; po restartu prostě dojde ke stejnému závěru.
+'''
+en.body = '''
+Evaluation is a pure function:
+
+```text
+evaluate(plan, log, now) -> trace
+```
+
+It reads no clock and uses neither randomness nor a network. The time `now` comes from outside, and entries received later do not exist for it. Every call replays the whole log from the start, walks at most {{n:max_cycles}} cycles and returns a trace: the paths of the cycles, every event with the identifier of its rule, the intended effects and the resulting state.
+
+The `window` node is the decisive one. It has three possible outcomes:
+
+| Outcome | When it occurs |
+|---|---|
+| `confirmed` | the required number of deliberate answers arrived on distinct channels |
+| `elapsed` | no answer arrived **and** enough channels were provably healthy for the whole window |
+| `unknown` | no answer arrived and the health of the channels cannot be shown |
+
+Only `elapsed` is verified silence. An outage, degraded service or a gap in the reports disqualifies a channel. When too few channels remain, the window ends as `unknown` and the plan pauses. The simulation of {{sim:contact-outage|a contact outage}} shows this behaviour.
+
+Replaying the whole log also gives recovery after a crash. The engine keeps no intermediate state that could drift from the evidence; after a restart it simply reaches the same conclusion.
+'''
+
+[[section]]
+id = "quorum"
+cs.title = "Přátelé a kvórum"
+en.title = "Friends and the quorum"
+cs.body = '''
+Po ověřeném tichu se plán zeptá přátel zapsaných v plánu. Každý podepisuje vlastní pozorování: **zastihl jsem**, nebo **nezastihl jsem**. Text, o který se opírá, zůstává u něj; do deníku jde jen otisk.
+
+- Když dost přátel potvrdí kontakt, cyklus se uzavře jako potvrzený a nic dalšího se nestane.
+- Pro pokračování musí *k* různých přátel podepsat, že autora nezastihli. Počítají se různé klíče, ne počet zpráv.
+- Přítel, který podepíše obojí, se počítá, jako by se zdržel, a kvórum skončí jako `unknown`.
+- Chybějící kvórum nikdy nic nepovolí.
+
+Svědectví přítele je tvrzení o pokusu o kontakt. Není to tvrzení o tom, co se s autorem stalo. Podrobně to popisuje pravidlo {{rule:quorum-of-friends|o kvóru přátel}} a ukazuje simulace {{case:conflicting-attestations|rozporných svědectví}}.
+'''
+en.body = '''
+After verified silence the plan asks the friends registered in it. Each signs their own observation: **I reached them** or **I could not**. The text they rely on stays with them; only its digest enters the log.
+
+- When enough friends confirm contact, the cycle closes as confirmed and nothing else happens.
+- To go on, *k* distinct friends must sign that they could not reach the author. Distinct keys are counted, not messages.
+- A friend who signs both counts as abstaining, and the quorum ends as `unknown`.
+- A missing quorum never permits anything.
+
+A friend's attestation is a statement about an attempt to make contact. It is not a statement about what happened to the author. The rule on {{rule:quorum-of-friends|the friends' quorum}} describes it in detail, and the simulation of {{case:conflicting-attestations|conflicting attestations}} shows it.
+'''
+
+[[section]]
+id = "agreement"
+cs.title = "Shoda serverů, ochranná lhůta a odvolání"
+en.title = "Server agreement, the hold and the stand-down"
+cs.body = '''
+Uzel `action` nejdřív znovu zkontroluje cestu, kterou cyklus opravdu prošel. Tomu říkáme **běhový invariant R1**. Platí i tehdy, kdyby někdo obešel validaci plánu. Podmínku účinku lze zapsat takto:
+
+```text
+účinek(cyklus) ⇒  okno skončilo `elapsed`
+               ∧  kvórum skončilo `met`
+               ∧  cesta nepoužila žádnou hranu `unknown`
+               ∧  aspoň t koordinátorů potvrdilo tentýž pohled
+               ∧  uplynula ochranná lhůta
+               ∧  do jejího konce nepřišlo platné odvolání
+```
+
+**Shoda.** Koordinátoři podepisují souhlas svázaný s otiskem plánu, cyklem, účinkem, kolem, pozicí v deníku a lhůtou. Kdo viděl jiný počet důkazů, hlásí jinou pozici, a kolo se nezdaří. Další kolo může uspět, například když se síť znovu spojí. Po posledním nezdařeném kole se plán pozastaví. Viz {{rule:node-agreement|shoda uzlů}}.
+
+**Ochranná lhůta a odvolání.** Po shodě běží lhůta, během níž může autor všechno zastavit podepsaným odvoláním nebo platnou pozdní odpovědí. Při shodném čase vyhrává odvolání. Platí to i v kole, které už některý koordinátor zpochybnil: zbytek kola se stále čte, aby se odvolání neztratilo. Na tuto mezeru přišlo vlastní testování projektu; test, který ji hlídá, posouvá odvolání po hodinách přes všechny scénáře končící předáním.
+
+**Jednou a dost.** Identifikátor účinku je otisk plánu, cyklu, uzlu a druhu účinku. Nezávisí na kole ani na čase spuštění, takže opakované vyhodnocení nevytvoří druhý účinek.
+'''
+en.body = '''
+An `action` node first checks again the path the cycle really took. We call this the **runtime invariant R1**. It holds even if somebody bypassed the validation of the plan. The condition of an effect can be written as:
+
+```text
+effect(cycle) ⇒  the window ended `elapsed`
+              ∧  the quorum ended `met`
+              ∧  the path took no `unknown` edge
+              ∧  at least t coordinators confirmed the same view
+              ∧  the hold has passed
+              ∧  no valid stand-down arrived before it ended
+```
+
+**Agreement.** Coordinators sign an approval bound to the plan digest, the cycle, the effect, the round, the position in the log and the deadline. One that saw a different number of entries reports a different position, and the round fails. A later round can succeed, for example once the network reconnects. After the last failed round the plan pauses. See {{rule:node-agreement|node agreement}}.
+
+**The hold and the stand-down.** After agreement a hold runs during which the author can stop everything with a signed stand-down or a valid late reply. On equal times the stand-down wins. This also holds in a round that some coordinator has already disputed: the rest of the round is still read, so that a stand-down is not lost. The project's own testing found that gap; the test that guards it moves a stand-down hour by hour over every scenario that ends in a handover.
+
+**Once and only once.** The identifier of an effect is a digest of the plan, the cycle, the node and the kind of effect. It depends neither on the round nor on when the engine ran, so evaluating again creates no second effect.
+'''
+
+[[section]]
+id = "walkthrough"
+cs.title = "Jeden běh krok za krokem"
+en.title = "One run, step by step"
+cs.body = '''
+Následující tabulka je celá stopa situace, ve které autora nikdo nezastihne. Časy se počítají od začátku cyklu a poslední sloupec říká, co v tu chvíli smí opustit systém.
+
+{{table:run}}
+
+Na stopě jsou důležité tři věci. Za prvé, mezi koncem okna a účinkem uplynou dny, ne minuty: přátelé dostanou čas a po shodě serverů ještě běží ochranná lhůta. Za druhé, až do shody přátel nesmí odejít vůbec nic. Za třetí, každý řádek pojmenovává pravidlo, podle kterého jádro rozhodlo, takže se dá zpochybnit konkrétní krok, ne jen výsledek.
+
+Stejný plán skončí jinak, jakmile se změní jediný důkaz. Když autor pošle odvolání během ochranné lhůty, cyklus se uzavře bez účinku, jak ukazuje {{case:cancel-during-hold|tato situace}}. Když jeden přítel autora zastihne, {{case:friend-confirms-contact|skončí to už u přátel}}.
+'''
+en.body = '''
+The table below is the whole trace of the situation in which nobody reaches the author. Times count from the start of the cycle, and the last column says what may leave the system at that moment.
+
+{{table:run}}
+
+Three things matter in the trace. First, days pass between the end of the window and the effect, not minutes: friends get time, and after the servers agree a hold still runs. Second, until the friends agree nothing at all may leave. Third, every row names the rule by which the engine decided, so a particular step can be disputed, not only the result.
+
+The same plan ends differently once a single piece of evidence changes. When the author sends a stand-down during the hold, the cycle closes without an effect, as {{case:cancel-during-hold|this situation}} shows. When one friend reaches the author, {{case:friend-confirms-contact|it already ends with the friends}}.
+'''
+
+[[section]]
+id = "policies"
+cs.title = "Pravidla jako program"
+en.title = "Rules as a program"
+cs.body = '''
+Některá rozhodnutí se liší člověk od člověka: zda oslovit přátele hned, nebo až po druhém zmeškaném cyklu, jak dlouho jim dát a zda zvýšit potřebný počet. Plán je může svěřit krátkému skriptu v jazyce Rhai.
+
+Zásada zní: **pravidlo navrhuje, hostitel vynucuje.** Skript dostane jen souhrnná čísla o cyklu, žádný obsah důkazů, klíče ani adresy. Nemá přístup k souborům, síti, hodinám ani náhodě a počet jeho operací i velikost dat jsou omezené. Odpověď musí ležet v mezích plánu: cesta musí být mezi deklarovanými, lhůta v povoleném rozsahu a kvórum se smí jen zvýšit.
+
+Chyba, nekonečná smyčka i odpověď mimo meze skončí stejně: výsledkem `unknown`, tedy pozastavením. Vadné pravidlo může plán zdržet, nemůže ho uvolnit. Změna skriptu mění otisk plánu, a proto vyžaduje nový podpis. Porovnání dvou pravidel nad stejným tichem ukazuje simulace {{sim:cautious-policy|opatrnějšího pravidla}}.
+'''
+en.body = '''
+Some decisions differ from person to person: whether to ask friends at once or only after a second missed cycle, how long to give them and whether to raise the number required. A plan can entrust them to a short script in the Rhai language.
+
+The principle is: **the policy proposes, the host enforces.** A script receives only summary numbers about the cycle, never the content of evidence, keys or addresses. It has no access to files, a network, a clock or randomness, and the number of its operations and the size of its data are bounded. Its answer must lie within the plan's limits: a route must be one of those declared, a period must be within the allowed range, and the quorum may only be raised.
+
+An error, an endless loop and an answer out of bounds all end the same way: as `unknown`, which means a pause. A faulty policy can delay a plan; it cannot release it. Changing a script changes the plan digest and therefore needs a new signature. The simulation of {{sim:cautious-policy|a more cautious rule}} compares two policies on the same silence.
+'''
+
+[[section]]
+id = "determinism"
+cs.title = "Determinismus a ověření kýmkoli"
+en.title = "Determinism and verification by anyone"
+cs.body = '''
+Stejný plán, deník a čas dají bajt po bajtu stejnou stopu. Stopa má vlastní otisk, a tak lze výsledek porovnat bez důvěry v toho, kdo ho spočítal.
+
+Totéž jádro v Rustu běží ve třech podobách: v příkazové řádce, v testech a jako WebAssembly v prohlížeči. Stránky s příběhy ukazují stopu spočítanou při sestavení webu. Po stisku tlačítka prohlížeč spočítá vlastní a obě porovná. Neshoda by se ukázala jako chyba, ne jako drobný rozdíl.
+
+Determinismus má i praktický důsledek pro spory. Když dva lidé nesouhlasí s tím, jak plán dopadl, nemusí se přít o paměť systému. Stačí jim stejný plán, stejný deník a stejný program. Viz {{feature:simulator|simulátor scénářů}}.
+'''
+en.body = '''
+The same plan, log and time give a trace that is identical byte for byte. The trace has a digest of its own, so a result can be compared without trusting whoever computed it.
+
+The same Rust core runs in three forms: on the command line, in the tests and as WebAssembly in a browser. The story pages show a trace computed when the site was built. At the press of a button the browser computes its own and compares the two. A mismatch would show as an error, not as a small difference.
+
+Determinism also has a practical consequence for disputes. Two people who disagree about how a plan ended need not argue about a system's memory. The same plan, the same log and the same program are enough. See {{feature:simulator|the scenario simulator}}.
+'''
+
+[[section]]
+id = "proofs"
+cs.title = "Co je formálně dokázáno"
+en.title = "What is formally proven"
+cs.body = '''
+Vedle testů má projekt model jádra v jazyce Lean 4 {{ref:lean4}}. Model přepisuje příjem deníku, průchod grafem, zdraví kanálů, kvórum, kola shody, ochrannou lhůtu a seznam provedených účinků jako totální funkce. Věty nad ním kontroluje překladač při každé změně a zvláštní kontrola odmítne nedokončený důkaz i nově přidaný axiom.
+
+{{table:invariants}}
+
+**Důkaz se týká modelu, ne programu.** Ukazuje, že pravidla platí pro každý plán a deník, který model připouští. Neukazuje, že kód v Rustu modelu přesně odpovídá. Tuto mezeru zmenšují testy a scénáře přiřazené ke každému invariantu, ale neuzavírají ji. Kryptografie je v modelu předpoklad: věty, které potřebují nezfalšovatelný podpis, ho uvádějí jako podmínku.
+
+Invariantů s přiznanou mezerou je {{n:invariants_gap}}:
+
+{{table:gaps}}
+'''
+en.body = '''
+Besides tests, the project has a model of the engine in Lean 4 {{ref:lean4}}. The model restates the reading of the log, the walk through the graph, channel health, the quorum, the agreement rounds, the hold and the list of executed effects as total functions. The compiler checks the theorems about it on every change, and a separate check refuses an unfinished proof and any added axiom.
+
+{{table:invariants}}
+
+**A proof is about the model, not about the program.** It shows that the rules hold for every plan and log the model admits. It does not show that the Rust code matches the model exactly. The tests and scenarios mapped to each invariant narrow that gap; they do not close it. Cryptography is an assumption in the model: theorems that need an unforgeable signature state it as a condition.
+
+The number of invariants with a stated gap is {{n:invariants_gap}}:
+
+{{table:gaps}}
+'''
+
+[[section]]
+id = "threats"
+cs.title = "Model hrozeb"
+en.title = "The threat model"
+cs.body = '''
+Hrozby jsou vedené jako data a kontrola odmítne řádek, který se odvolává na neexistující test, pravidlo nebo scénář. Z {{n:threats}} popsaných hrozeb má {{n:threats_answered}} odpověď, kterou jádro vykonává na syntetických datech. U zbylých {{n:threats_open}} je odpověď jen popsaná nebo navržená.
+
+{{table:threats}}
+
+Nejzávažnější otevřená hrozba je **provozovatel**. Kvórum i shoda jsou dnes kontroly uvnitř programu. Kdo by držel obsah v čitelné podobě a zároveň oprávnění ho zveřejnit, mohl by je obejít. Návrh řešení popisuje část o dalším směru; hotové není.
+'''
+en.body = '''
+Threats are kept as data, and a check refuses a row that refers to a test, rule or scenario that does not exist. Of the {{n:threats}} threats described, {{n:threats_answered}} have an answer the engine carries out on synthetic data. For the other {{n:threats_open}} the answer is only documented or proposed.
+
+{{table:threats}}
+
+The most serious open threat is **the operator**. The quorum and the agreement are today checks inside a program. Someone who held the content in readable form and also the right to publish it could bypass them. The section on future work describes the proposed answer; it is not built.
+'''
+
+[[section]]
+id = "results"
+cs.title = "Výsledky simulací"
+en.title = "Simulation results"
+cs.body = '''
+Jádro se ověřuje na {{n:scenarios}} scénářích. Každý má předem zapsané, jak mají cykly skončit, kolik účinků smí vzniknout a která pravidla se musí použít. Otisky stop jsou součástí zveřejněných souborů a jiná kontrola odmítne změnu, po které by nesouhlasily. Tabulka ukazuje {{n:situations}} situací, které web přehrává. Všechny hodnoty pocházejí ze stop jádra, ne z textu.
+
+{{table:results}}
+
+Z tabulky je vidět, že ke konci s předáním vede jen úzká cesta. Padělaná odpověď, výpadek, rozpor mezi přáteli i neshoda serverů končí pozastavením. Doplňují ji testy vlastností, které jádru předkládají náhodný šum a ověřují, že bez celé cesty k předání nedojde.
+
+Výsledky nic neříkají o četnosti chyb ve skutečném světě. Scénáře jsou vymyšlené a volené tak, aby pokryly hranice pravidel, ne aby odpovídaly běžnému provozu.
+'''
+en.body = '''
+The engine is checked against {{n:scenarios}} scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the {{n:situations}} situations this site plays. Every value comes from the engine's traces, not from the text.
+
+{{table:results}}
+
+The table shows that only a narrow path leads to a handover. A forged reply, an outage, a contradiction between friends and servers that do not agree all end in a pause. Property tests complete the picture: they feed the engine random noise and verify that no handover happens without the whole path.
+
+The results say nothing about error rates in the real world. The scenarios are invented and chosen to cover the boundaries of the rules, not to resemble ordinary use.
+'''
+
+[[section]]
+id = "decisions"
+cs.title = "Návrhová rozhodnutí a zamítnuté možnosti"
+en.title = "Design decisions and rejected options"
+cs.body = '''
+Každé rozhodnutí níže mělo rozumnou alternativu. Uvádíme, proč jsme ji nezvolili a co nás to stálo.
+
+| Rozhodnutí | Zamítnutá možnost | Důvod | Cena |
+|---|---|---|---|
+| Neznámý stav plán pozastaví | považovat výpadek za mlčení | výpadek by spustil předání | plán občas stojí, i když by měl pokračovat |
+| Graf popisuje jeden cyklus bez smyček | obecný pracovní postup se smyčkami | konečnost a bezpečné cesty jdou ověřit předem | složitější opakování patří do rozvrhu a pravidel |
+| Deník se vždy přehraje celý | ukládat průběžný stav | stav by se mohl rozejít s důkazy | výpočet roste s délkou deníku |
+| Čas přiděluje hostitel | věřit času odesílatele | odesílatel by umístil důkaz do okna, které už skončilo | hodinám hostitele je třeba věřit |
+| Pravidla smějí jen zpřísnit nebo vybrat z daných cest | dovolit skriptu rozhodnout o účinku | chybný skript by obešel kvórum | část přání nejde skriptem vyjádřit |
+| Shoda uzlů po kolech s lhůtou | jeden rozhodující server | jediný server s neúplným pohledem by stačil k chybě | při delším rozpadu sítě se nestane nic |
+| Skutečné kanály se odmítnou spustit | zapnout aspoň e-mail | zdraví skutečného kanálu zatím neumíme doložit | dnešní verze nikomu nic nepošle |
+
+Společný jmenovatel je stejný: kde šlo volit mezi pohodlím a možností omyl vysvětlit, vyhrálo vysvětlení.
+'''
+en.body = '''
+Every decision below had a reasonable alternative. We state why it was not chosen and what that cost.
+
+| Decision | Rejected option | Reason | Cost |
+|---|---|---|---|
+| An unknown state pauses the plan | treat an outage as silence | an outage would start a handover | the plan sometimes stands still when it should go on |
+| The graph describes one cycle without loops | a general workflow with loops | termination and safe paths can be checked in advance | richer recurrence belongs to the schedule and the policies |
+| The whole log is always replayed | keep a running state | the state could drift from the evidence | the computation grows with the length of the log |
+| The host assigns time | trust the sender's time | a sender could place evidence in a window that has ended | the host's clock has to be trusted |
+| Policies may only tighten or choose among given routes | let a script decide about the effect | a faulty script would bypass the quorum | some wishes cannot be expressed in a script |
+| Nodes agree in rounds with a deadline | one deciding server | a single server with an incomplete view would be enough for an error | during a longer network split nothing happens |
+| Real channels refuse to start | switch on at least e-mail | the health of a real channel cannot be shown yet | today's version sends nothing to anyone |
+
+The common thread is the same: where convenience competed with being able to explain a mistake, explanation won.
+'''
+
+[[section]]
+id = "related"
+cs.title = "Srovnání s existujícími nástroji"
+en.title = "Comparison with existing tools"
+cs.body = '''
+Přehled vychází z veřejné dokumentace ke dni 18. 12. 2026.
+
+| Přístup | Co ho spouští | Čím se liší |
+|---|---|---|
+| Správce neaktivního účtu Google {{ref:google-iam}} | nečinnost účtu | jen data Googlu; spouštěčem je samo ticho |
+| Pozůstalostní kontakt Apple {{ref:apple-legacy}} | přístupový klíč a úmrtní list | pokrývá jen úmrtí |
+| Nouzový přístup Bitwarden {{ref:bitwarden}} a Proton {{ref:proton}} | žádost kontaktu a uplynutí čekací doby bez odmítnutí | mlčení majitele znamená souhlas |
+| Dead Man's Switch {{ref:dms}} | nikdo neklikl na odkaz v e-mailu | kliknutí skeneru vypadá jako život |
+| LastSignal {{ref:lastsignal}} | nezodpovězené e-maily | provozuje se samostatně a opravdu doručuje; nemá kvórum ani rozlišení neznámého stavu |
+
+Tyto nástroje dělají něco, co Grand Finale dnes nedělá: skutečně doručují. Přínos Grand Finale je jinde. Odděluje ticho od neznáma, vyžaduje shodu více nezávislých stran a každé rozhodnutí dovolí přehrát. Nativní nástroje platforem nenahrazuje. Kdo je má k dispozici, měl by si je nastavit.
+'''
+en.body = '''
+The overview is based on public documentation as of 18 December 2026.
+
+| Approach | What triggers it | How it differs |
+|---|---|---|
+| Google Inactive Account Manager {{ref:google-iam}} | inactivity of the account | Google data only; silence itself is the trigger |
+| Apple Legacy Contact {{ref:apple-legacy}} | an access key and a death certificate | covers death only |
+| Emergency access in Bitwarden {{ref:bitwarden}} and Proton {{ref:proton}} | a contact's request and a waiting period without refusal | the owner's silence means consent |
+| Dead Man's Switch {{ref:dms}} | nobody clicked a link in an e-mail | a scanner's click looks like life |
+| LastSignal {{ref:lastsignal}} | unanswered e-mails | self-hosted, and it really delivers; no quorum and no separate unknown state |
+
+These tools do something Grand Finale does not do today: they really deliver. The contribution of Grand Finale lies elsewhere. It separates silence from the unknown, requires several independent parties to agree and lets every decision be replayed. It does not replace the platforms' own tools. Whoever has them available should set them up.
+'''
+
+[[section]]
+id = "limits"
+cs.title = "Omezení"
+en.title = "Limitations"
+cs.body = '''
+- **Nic se neposílá.** Všechny kanály, svědectví i účinky jsou simulované a skutečné adaptéry se odmítnou spustit.
+- **Provozovatel není omezen.** Dokud neexistuje sdílená úschova klíčů, je kvórum vůči provozovateli jen doporučením.
+- **Nátlak model neřeší.** Donucený autor může potvrdit a dost donucených přátel může podepsat.
+- **Shoda předpokládá poctivé, byť zastaralé uzly.** Zlovolné uzly omezuje jen práh vyšší než polovina; validátor na nižší práh upozorní.
+- **Jednorázová hodnota výzvy je odvozená**, a tedy předvídatelná pro toho, kdo zná plán. Skutečné nasazení potřebuje čerstvou náhodu dodanou jako podepsaný důkaz.
+- **Metadata prozrazují.** Časy výzev a počty svědectví mohou ukázat vzorec, i když je obsah šifrovaný.
+- **Testovací klíče jsou veřejné záměrně** a nesmějí chránit nic skutečného.
+- **Neproběhl nezávislý bezpečnostní audit.** Projekt ho netvrdí ani nenaznačuje.
+- **Není to právní nástroj.** Plán nenahrazuje závěť, předběžné prohlášení ani svolení poskytovatele služby.
+'''
+en.body = '''
+- **Nothing is sent.** Every channel, attestation and effect is simulated, and the real adapters refuse to start.
+- **The operator is not constrained.** Until shared key custody exists, the quorum is only advisory against the operator.
+- **Coercion is not solved.** A coerced author can confirm, and enough coerced friends can sign.
+- **Agreement assumes honest nodes, even if out of date.** Malicious nodes are bounded only by a threshold above half; the validator warns about a lower one.
+- **The challenge's one-time value is derived**, and so predictable to anyone who knows the plan. A real deployment needs fresh randomness supplied as signed evidence.
+- **Metadata reveals things.** The times of challenges and the number of attestations can show a pattern even when the content is encrypted.
+- **The test keys are public on purpose** and must never protect anything real.
+- **There has been no independent security audit.** The project neither claims nor implies one.
+- **It is not a legal instrument.** A plan replaces neither a will, nor an advance declaration, nor a service provider's permission.
+'''
+
+[[section]]
+id = "future"
+cs.title = "Další směr"
+en.title = "Future work"
+cs.body = '''
+Všechno v této části je **návrh**. Rozhodnutí jsou zapsaná ve {{repo:.ai/repo/adrs|veřejných záznamech}}, kód k nim neexistuje, pokud není uvedeno jinak.
+
+1. **Stínový provoz.** Jedna skutečná cesta s podepsanými výzvami a svědectvími, ve které předání zůstává simulované. Má ukázat, jak často se plán mylně ptá a jak často končí v neznámu.
+2. **Sdílená úschova.** Obsah by se šifroval pro každého příjemce už na zařízení autora a klíč by se rozdělil mezi přátele nebo nezávislé uzly. Provozovatel by držel jen šifrovaná data. Uvažovaným základem je HPKE {{ref:rfc9180}}.
+3. **Provoz bez středu.** Nezávislí svědci by se shodli na pohledu na deník a společně podepsali výsledek, například prahovým podpisem FROST {{ref:rfc9591}}. Bez dostupných svědků by se nestalo nic.
+4. **Krátké cesty.** Stejné jádro už v simulaci zvládá krátké bezpečnostní relace, třeba cestu dítěte ze školy. Vyvolat mohou jen omezené upozornění určeným lidem, nikdy předání obsahu.
+
+Lidem ve vysokém riziku se projekt otevře až po nezávislém posouzení.
+'''
+en.body = '''
+Everything in this section is **proposed**. The decisions are written in {{repo:.ai/repo/adrs|public records}}; no code for them exists unless stated.
+
+1. **Shadow operation.** One real path with signed challenges and attestations in which the handover stays simulated. It should show how often a plan asks in error and how often it ends in the unknown.
+2. **Shared custody.** Content would be encrypted for each recipient on the author's own device, and the key split among friends or independent nodes. The operator would hold only encrypted data. HPKE {{ref:rfc9180}} is the basis under consideration.
+3. **Operation without a centre.** Independent witnesses would agree on a view of the log and sign the result together, for example with the FROST threshold signature {{ref:rfc9591}}. Without available witnesses nothing would happen.
+4. **Short journeys.** In simulation, the same engine already handles short safety sessions, such as a child's way home from school. They can raise only a bounded notice to named people, never a handover of content.
+
+The project will open to people at high risk only after an independent review.
+'''
+
+[[section]]
+id = "reproduce"
+cs.title = "Jak si to ověřit"
+en.title = "How to verify it"
+cs.body = '''
+Všechno, co článek tvrdí o jádru, jde zopakovat ze {{repo:README.md|zdrojového kódu}}:
+
+```sh
+git clone https://github.com/korczis/grand-finale
+cd grand-finale
+cargo test --workspace --locked
+cargo run -p gf-cli -- check fixtures/scenarios
+cargo xtask gen --check
+python3 formal/threats.py --check
+```
+
+Důkazy sestaví `lake build` ve složce {{repo:formal/GrandFinale|formal/GrandFinale}}. Bez instalace stačí otevřít kteroukoli {{page:simulate|simulaci}} a nechat prohlížeč porovnat otisk.
+
+Tabulky v tomto článku vznikají při sestavení webu ze stejných souborů, které kontrolují testy. Když se změní jádro, změní se i článek.
+'''
+en.body = '''
+Everything the paper claims about the engine can be repeated from {{repo:README.md|the source code}}:
+
+```sh
+git clone https://github.com/korczis/grand-finale
+cd grand-finale
+cargo test --workspace --locked
+cargo run -p gf-cli -- check fixtures/scenarios
+cargo xtask gen --check
+python3 formal/threats.py --check
+```
+
+The proofs build with `lake build` in {{repo:formal/GrandFinale|formal/GrandFinale}}. Without installing anything, open any {{page:simulate|simulation}} and let the browser compare the digest.
+
+The tables in this paper are produced when the site is built, from the same files the tests check. When the engine changes, the paper changes with it.
+'''
+
+[[section]]
+id = "conclusion"
+cs.title = "Závěr"
+en.title = "Conclusion"
+cs.body = '''
+Grand Finale ukazuje, že plán pro nedosažitelného člověka nemusí stát na domněnce. Stačí přiznat neznámý stav jako plnohodnotný výsledek, oddělit pravomoc lidí, serverů a času a každé rozhodnutí zapsat tak, aby ho mohl kdokoli přepočítat. Cenou je, že systém občas neudělá nic, i když by měl. Tuto cenu považujeme za správnou: zastavený plán lze znovu spustit, vyzrazené tajemství vrátit nejde.
+
+Dnešní verze dokládá logiku rozhodování, ne bezpečnost provozu. Další krok proto není víc integrací, ale jedna skutečná cesta, na které se dá měřit, jak často se plán mýlí.
+'''
+en.body = '''
+Grand Finale shows that a plan for an unreachable person need not rest on a guess. It is enough to admit the unknown as a full result, to separate the authority of people, servers and time, and to record every decision so that anyone can recompute it. The price is that the system sometimes does nothing although it should. We consider that price right: a paused plan can be started again, a disclosed secret cannot be taken back.
+
+Today's version demonstrates the logic of the decision, not the security of an operation. The next step is therefore not more integrations but one real path on which it can be measured how often a plan is wrong.
+'''
+
+[[reference]]
+id = "rfc8785"
+text = "A. Rundgren, B. Jordan, S. Erdtman: JSON Canonicalization Scheme (JCS). RFC 8785, 2020."
+url = "https://www.rfc-editor.org/rfc/rfc8785"
+
+[[reference]]
+id = "rfc8032"
+text = "S. Josefsson, I. Liusvaara: Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, 2017."
+url = "https://www.rfc-editor.org/rfc/rfc8032"
+
+[[reference]]
+id = "lean4"
+text = "L. de Moura, S. Ullrich: The Lean 4 Theorem Prover and Programming Language. CADE 28, 2021."
+url = "https://doi.org/10.1007/978-3-030-79876-5_37"
+
+[[reference]]
+id = "google-iam"
+text = "Google: About Inactive Account Manager."
+url = "https://support.google.com/accounts/answer/3036546"
+
+[[reference]]
+id = "apple-legacy"
+text = "Apple: How to add a Legacy Contact for your Apple Account."
+url = "https://support.apple.com/102631"
+
+[[reference]]
+id = "bitwarden"
+text = "Bitwarden: Emergency Access."
+url = "https://bitwarden.com/help/emergency-access/"
+
+[[reference]]
+id = "proton"
+text = "Proton: Emergency access."
+url = "https://proton.me/support/emergency-access"
+
+[[reference]]
+id = "dms"
+text = "Dead Man's Switch: plans and check-in intervals."
+url = "https://www.deadmansswitch.net/pricing"
+
+[[reference]]
+id = "lastsignal"
+text = "LastSignal: a self-hosted e-mail check-in (source code)."
+url = "https://github.com/giovantenne/lastsignal"
+
+[[reference]]
+id = "rfc9180"
+text = "R. Barnes, K. Bhargavan, B. Lipp, C. Wood: Hybrid Public Key Encryption. RFC 9180, 2022."
+url = "https://www.rfc-editor.org/rfc/rfc9180"
+
+[[reference]]
+id = "rfc9591"
+text = "D. Connolly, C. Komlo, I. Goldberg, C. Wood: The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol. RFC 9591, 2024."
+url = "https://www.rfc-editor.org/rfc/rfc9591"

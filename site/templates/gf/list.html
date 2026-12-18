@@ -13,4 +13,7 @@
   {%- endif %}
 </header>
 {% set items = ex.items %}{% include "gf/parts/cards.html" %}
+{%- if ex.more is defined %}
+{% set ltitle = trans(key="paper_more", lang=lang) %}{% set litems = ex.more %}{% set lid = "paper" %}{% include "gf/parts/links.html" %}
+{%- endif %}
 {% endblock content %}

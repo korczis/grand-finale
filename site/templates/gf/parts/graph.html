@@ -38,9 +38,11 @@
   <div x-cloak x-show="selected" class="mt-3 rounded-base border border-default bg-neutral-primary p-4" aria-live="polite" data-graph-inspector>
     <template x-if="selected">
       <div>
-        <p class="flex flex-wrap items-center gap-2 text-base sm:text-sm"><span class="font-semibold text-fg-brand" x-text="selected.kind_name"></span><span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-body" x-text="selected.status === 'simulated' ? '{{ trans(key='graph_status_simulated', lang=lang) }}' : '{{ trans(key='graph_status_implemented', lang=lang) }}'"></span></p>
+        <p class="flex flex-wrap items-center gap-2 text-base sm:text-sm"><span class="font-semibold text-fg-brand" x-text="selected.kind_name"></span><span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-body" x-text="selected.status_label ? selected.status_label : selected.status === 'simulated' ? '{{ trans(key='graph_status_simulated', lang=lang) }}' : '{{ trans(key='graph_status_implemented', lang=lang) }}'"></span></p>
         <h3 class="mt-1 text-lg font-bold text-heading" x-text="selected.sub"></h3>
+        {%- if g.plan_digest is defined %}
         <p class="mt-0.5 text-sm text-body-subtle">{{ trans(key="graph_plan_label", lang=lang) }}: <span x-text="selected.label" data-plan-label></span></p>
+        {%- endif %}
         <p class="mt-1 text-base text-body" x-text="selected.kind_text"></p>
         {%- if g_live is defined and g_live %}
         <template x-for="(f, k) in about(selected.id)" :key="k"><p class="mt-2 text-base text-heading" :data-found="f.kind"><span class="font-semibold" x-text="f.kind === 'bad' ? '{{ trans(key='graph_found_bad', lang=lang) }}' : '{{ trans(key='graph_found_warn', lang=lang) }}'"></span>: <span x-text="f.text"></span></p></template>
@@ -51,7 +53,7 @@
         {%- if g_live is defined and g_live %}
         <button type="button" @click="editStep()" class="mt-3 inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong sm:text-sm" data-graph-edit>{{ trans(key="graph_edit", lang=lang) }}</button>
         {%- endif %}
-        <p class="mt-3 text-base sm:text-sm"><a :href="'{{ base }}{{ trans(key='path_how', lang=lang) }}#kind-' + selected.kind" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ trans(key="graph_kind_more", lang=lang) }} →</a> <code class="ms-2 break-all text-body-subtle" x-text="selected.source"></code></p>
+        <p class="mt-3 text-base sm:text-sm">{% if g.plan_digest is defined %}<a :href="'{{ base }}{{ trans(key='path_how', lang=lang) }}#kind-' + selected.kind" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ trans(key="graph_kind_more", lang=lang) }} →</a>{% else %}<a x-show="selected.source_url" :href="selected.source_url" class="inline-flex min-h-11 items-center text-fg-brand hover:underline" data-part-source>{{ trans(key="arch_open_source", lang=lang) }} →</a>{% endif %} <code class="ms-2 break-all text-body-subtle" x-text="selected.source"></code></p>
       </div>
     </template>
   </div>

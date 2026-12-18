@@ -198,6 +198,31 @@ description = "Short answers to common questions about Grand Finale: death, late
 path = "en/faq/"
 title = "FAQ"
 
+[[extra.sections]]
+description = "What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a detailed paper."
+path = "en/about/"
+title = "About"
+
+[[extra.sections]]
+description = "Who takes part in a plan: you, your friends, coordinators, recipients, an independent witness, the operator, and anyone who would abuse it."
+path = "en/people/"
+title = "People and roles"
+
+[[extra.sections]]
+description = "What each person can do in a plan: confirm they are well, sign an attestation, stand down, register a key or revise the plan."
+path = "en/actions/"
+title = "Actions"
+
+[[extra.sections]]
+description = "What the plan tells you at each step: that a challenge arrived, that a confirmation counts, that a state is unknown, or why it refused."
+path = "en/feedback/"
+title = "Feedback"
+
+[[extra.sections]]
+description = "What a cycle writes to its log: a new challenge, a reply, a channel report, an attestation, agreement, the hold, and rejected evidence."
+path = "en/activity/"
+title = "Activity"
+
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
