@@ -1,0 +1,27 @@
+id: I0181
+milestone: M016
+title: "Guardians and riders have a page once their session runs"
+slug: safety-audience-pages
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Publish audience pages for parents and guardians and for motorcycle riders from the safety session fixtures, at the same bar as the other audience pages."
+why: "Mission section 4C. The pages follow the fixtures of I0114 and I0115 and never promise unattended monitoring."
+scope:
+  - "registry/"
+  - "fixtures/"
+  - "xtask/src/"
+  - "tests/e2e/"
+depends_on: [I0114, I0115]
+acceptance_criteria:
+  - "Each page's story is a recorded session trace"
+  - "Each page says that a browser tab is not an unattended safety monitor and that nothing is delivered"
+  - "No page or address carries a real place, name or contact"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

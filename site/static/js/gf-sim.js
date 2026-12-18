@@ -197,9 +197,11 @@
       },
     });
 
-    // One simulation page: its own trace, its steps static in the markup.
-    Alpine.data('gfSim', (data, total, nodes, offsets) => ({
+    // One simulation page: its own trace, its steps static in the markup. The graph shows the path
+    // this run took from the start (`path`), so two simulations of one plan never look the same.
+    Alpine.data('gfSim', (data, total, nodes, offsets, edges, path) => ({
       ...player(data, total, nodes, offsets),
+      edges,
       init() {
         const q = new URLSearchParams(location.search).get('step');
         const h = /^#s(\d+)$/.exec(location.hash);
@@ -209,13 +211,14 @@
         // Both ways: a node chosen in the graph moves to the next step on it.
         window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
         this.$nextTick(() => {
+          window.dispatchEvent(new CustomEvent('gf:trace', { detail: path }));
           this.mark();
           if (q || h) this.focus(false);
         });
       },
     }));
 
-    // How it works: one plan, many situations. A situation brings its own steps (a
+    // How it works (one plan, many situations) and a lesson's practice. A situation brings its own steps (a
     // grand-finale.case/v1 file derived from the engine's trace); the chosen one and the step are
     // kept in the URL (?case=<scenario>&step=N), and back and forward move between situations.
     Alpine.data('gfCases', (cases, first) => ({
@@ -292,6 +295,8 @@
           this.loading = false;
           this.ready = true;
           this.ask(step);
+          // The path this situation took, from the same trace the steps come from.
+          window.dispatchEvent(new CustomEvent('gf:trace', { detail: c.path }));
           this.mark();
           if (show) this.$nextTick(() => this.focus(false, true));
         } catch (e) {
@@ -321,6 +326,11 @@
       /** The step shown now; an empty one until the situation is loaded. */
       get now() {
         return this.chosen ? this.chosen.steps[this.step - 1] : {};
+      },
+      /** The graph projection of the chosen situation's plan: a page whose situations run on
+       * several plans shows this one. */
+      get graph() {
+        return this.cases.find((c) => c.id === this.id).graph;
       },
       /** A node was chosen in the graph: go to its step, or say which situations reach it. */
       node(id) {

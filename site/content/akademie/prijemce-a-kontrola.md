@@ -9,6 +9,7 @@ weight = 5
 alt = "en/academy/recipient-and-control/"
 alt_lang = "en"
 answer = "Ne. Platné odvolání v ochranné lhůtě předání zastavuje. Po skutečném předání nelze automaticky vzít zpět všechny následky."
+graphs = ["gen/graph/journalist.cs.json"]
 id = "recipient-and-control"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +33,100 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/journalist.cs.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.cs.json"
+title = "Zastavíš to v ochranné lhůtě"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "waiting"
+gate_label = "Ještě ne: čeká na shodu serverů a konec ochranné lhůty"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+10d12h"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[extra.cases.story]
+path = "simulace/predani-duverneho-balicku/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.cases.use_case]
+description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+id = "confidential-bundle"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/journalist.cs.json"
+id = "late-confirmation"
+nodes = ["schedule", "challenge", "window", "policy", "friends"]
+released = []
+src = "gen/cases/late-confirmation.cs.json"
+title = "Odpovíš pozdě"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
+edge = "policy:escalate"
+engine_rule = "evidence.accepted.late_confirmation"
+gate = "shut"
+gate_label = "Ne, podmínky zatím nejsou splněné"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Pozdní platná odpověď: odvolání"
+n = 8
+node = "friends"
+node_kind = "attestation"
+node_name = "Dotaz na přátele"
+offset = "+8d"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[extra.cases.story]
+path = "simulace/pozdni-odpoved/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Pozdní odpověď cyklus zastaví"
+
+[extra.cases.use_case]
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+id = "late-reply"
+path = "scenare/pozdni-odpoved/"
+sim = "simulace/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.connectors]]
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
@@ -142,20 +237,6 @@ id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
-
-[[extra.use_cases]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
-id = "confidential-bundle"
-path = "scenare/predani-duverneho-balicku/"
-sim = "simulace/predani-duverneho-balicku/"
-title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-
-[[extra.use_cases]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
-id = "late-reply"
-path = "scenare/pozdni-odpoved/"
-sim = "simulace/pozdni-odpoved/"
-title = "Pozdní odpověď cyklus zastaví"
 +++
 ## Soukromé předání není publikace
 

@@ -12,6 +12,8 @@ const graph = (page) => page.evaluate(() => {
   const g = document.querySelector('[data-graph-canvas]').__gf;
   return { node: g.cy.nodes('.now').map((n) => n.id()), edge: g.cy.edges('.now').map((e) => e.id()), traced: g.fig.dataset.traced || '' };
 });
+// The nodes the situation's own run went through: what the graph marks from the start.
+const reached = (c) => new Set(c.path.cycles.flatMap((x) => x.path.map((p) => p.node))).size;
 const ready = async (page) => {
   await page.locator('[data-narration] [data-now]').waitFor();
   await page.waitForSelector('[data-graph][data-dir]');
@@ -92,11 +94,11 @@ test.describe('one select', () => {
     await expect(page.locator('[data-match=true]')).toBeVisible();
     await expect(page.locator('body')).toHaveAttribute('data-sim-digest', c.trace_digest);
     await expect.poll(async () => (await graph(page)).traced).not.toBe('');
-    // Another situation takes the drawn path and the proof back.
+    // Another situation brings its own path and takes the proof back.
     await page.locator('[data-case-select]').selectOption('channel-outage');
     await expect(page.locator('[data-case-title]')).toHaveText(kase('channel-outage', 'en').title);
     await expect(page.locator('[data-match=true]')).toBeHidden();
-    expect((await graph(page)).traced).toBe('');
+    expect((await graph(page)).traced).toBe(String(reached(kase('channel-outage', 'en'))));
     if (process.env.GF_CLI) {
       for (const id of Object.keys(MISSION)) {
         const out = JSON.parse(execFileSync(process.env.GF_CLI, ['simulate', path.join(ROOT, `fixtures/scenarios/${id}.scenario.json`), '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 }));

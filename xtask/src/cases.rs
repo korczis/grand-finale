@@ -1,12 +1,13 @@
-//! The situations of the how-it-works page ("what happens when ..."): every engine run on the
-//! reference plan, projected for one language as `grand-finale.case/v1`. Nothing is written by
+//! The situations of the how-it-works page ("what happens when ...") and of the Academy's lessons:
+//! an engine run projected for one language as `grand-finale.case/v1`. Nothing is written by
 //! hand but a plain name (`case_<scenario>` in registry/site.toml): the steps, the edge that led
 //! to each node, the moments of the timeline, what the effect was allowed to do at every step and
 //! how the last cycle ended all come from the engine's trace.
 
-use super::{offset, sim_summary, steps, Ctx, Sim};
+use super::{graph_src, offset, sim_summary, steps, Ctx, Sim};
 use gf_engine::eval::{Event, Trace};
 use serde_json::{json, Value};
+use std::collections::BTreeSet;
 
 /// The contract name every case file carries.
 pub const SCHEMA: &str = "grand-finale.case/v1";
@@ -40,6 +41,45 @@ pub fn on_plan_of(ctx: &mut Ctx, reference: &str) -> Vec<String> {
     }
     found.sort();
     found.into_iter().map(|(_, _, s)| s).collect()
+}
+
+/// Every scenario a page plays: those on the reference plan and those a lesson rehearses, which
+/// may run another plan.
+pub fn played(ctx: &mut Ctx, reference: &str) -> BTreeSet<String> {
+    let mut all: BTreeSet<String> = on_plan_of(ctx, reference).into_iter().collect();
+    for u in ctx.reg.academy.lesson.iter().flat_map(|l| &l.use_cases) {
+        all.extend(ctx.use_case(u).map(|u| u.scenario.clone()));
+    }
+    all
+}
+
+/// The distinct graph projections of some case summaries, in their order.
+pub fn graphs(cases: &[Value]) -> Vec<Value> {
+    let mut out: Vec<Value> = Vec::new();
+    for c in cases {
+        if !out.contains(&c["graph"]) {
+            out.push(c["graph"].clone());
+        }
+    }
+    out
+}
+
+/// The path every cycle of a run took, in the shape of the engine's trace, so the graph marks it
+/// as it marks a run in the browser.
+pub fn path_taken(t: &Trace) -> Value {
+    let cycles: Vec<Value> = t
+        .cycles
+        .iter()
+        .map(|c| {
+            let path: Vec<Value> = c
+                .path
+                .iter()
+                .map(|s| json!({"node": s.node, "outcome": s.outcome}))
+                .collect();
+            json!({ "path": path })
+        })
+        .collect();
+    json!({ "cycles": cycles })
 }
 
 /// The result of the last cycle the trace holds.
@@ -83,6 +123,8 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
         "end": end,
         "end_label": reg.ui(lang, &format!("case_end_{end}")),
         "data": summary["data"],
+        "graph": graph_src(sim, lang),
+        "path": path_taken(&sim.trace),
         "plan_digest": summary["plan_digest"],
         "trace_digest": summary["trace_digest"],
         "released": summary["released"],
@@ -127,14 +169,14 @@ pub fn summary(case: &Value, lang: &str) -> Value {
     json!({
         "id": case["id"], "title": case["title"], "end": case["end"], "end_label": case["end_label"],
         "src": path(case["id"].as_str().unwrap_or_default(), lang),
-        "nodes": nodes, "story": case["story"], "released": case["released"],
+        "graph": case["graph"], "nodes": nodes, "story": case["story"], "released": case["released"],
         "decided": case["decided"],
     })
 }
 
 /// The edge the engine took into the node of this event, as the graph names edges
 /// (`<from>:<outcome>`); empty for the first node of a cycle and for an event on no node.
-fn entered_by(t: &Trace, e: &Event) -> String {
+pub fn entered_by(t: &Trace, e: &Event) -> String {
     let (Some(cycle), Some(node)) = (e.cycle, &e.node) else {
         return String::new();
     };
@@ -280,6 +322,34 @@ mod tests {
                 assert!(known, "{id}: {edge} does not lead to {:?}", e.node);
             }
         }
+    }
+
+    #[test]
+    fn situations_on_one_plan_take_their_own_paths() {
+        let path = |id: &str| path_taken(&sim(id).trace);
+        let nodes = |v: &Value| -> Vec<String> {
+            v["cycles"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|c| c["path"].as_array().unwrap())
+                .map(|s| s["node"].as_str().unwrap().to_string())
+                .collect()
+        };
+        let released = nodes(&path("silent-release"));
+        assert!(released.contains(&"quorum".to_string()), "{released:?}");
+        let confirmed = nodes(&path("timely-confirmation"));
+        assert!(!confirmed.contains(&"quorum".to_string()), "{confirmed:?}");
+        assert_ne!(path("channel-outage"), path("timely-confirmation"));
+    }
+
+    #[test]
+    fn a_graph_shared_by_situations_is_listed_once() {
+        let c = |g: &str| json!({ "graph": g });
+        assert_eq!(
+            graphs(&[c("a"), c("b"), c("a")]),
+            vec![json!("a"), json!("b")]
+        );
     }
 
     #[test]

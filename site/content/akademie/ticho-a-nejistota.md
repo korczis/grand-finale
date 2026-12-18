@@ -9,6 +9,7 @@ weight = 3
 alt = "en/academy/silence-and-uncertainty/"
 alt_lang = "en"
 answer = "Ne. Pozorování může být neúplné. Výchozí bezpečná reakce je označit stav jako neznámý a počkat."
+graphs = ["gen/graph/journalist.cs.json"]
 id = "unknown-is-a-state"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +33,109 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
+id = "channel-outage"
+nodes = ["schedule", "challenge", "window", "review"]
+released = []
+src = "gen/cases/channel-outage.cs.json"
+title = "Vypadne poskytovatel spojení"
+
+[extra.cases.decided]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+edge = "challenge:issued"
+engine_rule = "window.unknown_observation"
+gate = "shut"
+gate_label = "Ne, podmínky zatím nejsou splněné"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+node = "window"
+node_kind = "window"
+node_name = "Čas na odpověď"
+offset = "+7d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[extra.cases.story]
+path = "simulace/vypadek-kontaktu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[extra.cases.use_case]
+description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
+id = "contact-outage"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/journalist.cs.json"
+id = "partition-recovery"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/partition-recovery.cs.json"
+title = "Síť se rozdělí a zase spojí"
+
+[extra.cases.decided]
+at = "2027-01-16T10:00:00Z"
+cycle = 0
+detail = "fx-49137fa79de930ac: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "Předání proběhlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 20
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+12d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.cases.decided.rule]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.cases.released]]
+at = "2027-01-16T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
+offset = "+12d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["redaktor", "právník"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[extra.cases.story]
+path = "simulace/obnova-po-ztrate-spojeni/"
+state = "effected"
+state_label = "Předáno"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[extra.cases.use_case]
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+id = "recovery-after-outage"
+path = "scenare/obnova-po-ztrate-spojeni/"
+sim = "simulace/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.connectors]]
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
@@ -135,20 +239,6 @@ id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
 title = "Shoda serverů na stejném stavu"
-
-[[extra.use_cases]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
-id = "contact-outage"
-path = "scenare/vypadek-kontaktu/"
-sim = "simulace/vypadek-kontaktu/"
-title = "Výpadek kontaktu: neznámý stav místo eskalace"
-
-[[extra.use_cases]]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
-id = "recovery-after-outage"
-path = "scenare/obnova-po-ztrate-spojeni/"
-sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 +++
 ## Neznámý stav
 

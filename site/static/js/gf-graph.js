@@ -273,7 +273,8 @@
           this.mount();
         }, { rootMargin: '400px' });
         io.observe(this.fig);
-        this.ro = new ResizeObserver(() => this.cy && this.draw());
+        // A graph the page hides has no width to lay out for; showing it fires this again.
+        this.ro = new ResizeObserver(() => this.cy && this.$refs.canvas.clientWidth && this.draw());
         window.addEventListener('gf:step', (ev) => this.mark(ev.detail.node, ev.detail.edge));
         // A trace or a step may arrive before the drawing exists; it is kept and applied after.
         window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));

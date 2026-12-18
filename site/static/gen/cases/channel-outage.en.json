@@ -26,6 +26,7 @@
   },
   "end": "paused",
   "end_label": "The system stops and waits for a person",
+  "graph": "gen/graph/journalist.en.json",
   "id": "channel-outage",
   "moments": [
     {
@@ -47,6 +48,30 @@
       "waited": "7d"
     }
   ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "unknown"
+          },
+          {
+            "node": "review",
+            "outcome": "paused"
+          }
+        ]
+      }
+    ]
+  },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
   "schema": "grand-finale.case/v1",

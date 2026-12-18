@@ -1,0 +1,545 @@
+{
+  "data": "sim/cautious-policy.json",
+  "decided": {
+    "at": "2027-01-30T09:00:00Z",
+    "cycle": 1,
+    "detail": "2 of 3 required; a missing quorum never authorizes",
+    "edge": "friends:collected",
+    "engine_rule": "quorum.unmet",
+    "gate": "shut",
+    "gate_label": "No, its conditions are not met yet",
+    "intervene": "Only you, with a new authorized plan revision",
+    "kind": "outcome",
+    "kind_label": "outcome",
+    "label": "The friends' quorum is not met",
+    "n": 16,
+    "node": "quorum",
+    "node_kind": "quorum",
+    "node_name": "Friends agree",
+    "offset": "+26d",
+    "rule": {
+      "path": "en/rules/friends-quorum/",
+      "title": "Friends' quorum: at least as many friends as the plan asks"
+    },
+    "then": "The plan pauses",
+    "waiting": "Paused: waiting for a person and a new authorized revision"
+  },
+  "end": "paused",
+  "end_label": "The system stops and waits for a person",
+  "graph": "gen/graph/journalist-cautious.en.json",
+  "id": "cautious-policy",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Challenge issued (simulated)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "first": 3,
+      "last": 5,
+      "name": "The cycle closes",
+      "offset": "+7d",
+      "refused": false,
+      "waited": "7d"
+    },
+    {
+      "at": "2027-01-18T09:00:00Z",
+      "first": 6,
+      "last": 7,
+      "name": "Challenge issued (simulated)",
+      "offset": "+14d",
+      "refused": false,
+      "waited": "7d"
+    },
+    {
+      "at": "2027-01-25T09:00:00Z",
+      "first": 8,
+      "last": 11,
+      "name": "Verified silence: channels healthy all window",
+      "offset": "+21d",
+      "refused": false,
+      "waited": "7d"
+    },
+    {
+      "at": "2027-01-26T09:00:00Z",
+      "first": 12,
+      "last": 12,
+      "name": "A friend attests: no contact",
+      "offset": "+22d",
+      "refused": false,
+      "waited": "1d"
+    },
+    {
+      "at": "2027-01-26T15:00:00Z",
+      "first": 13,
+      "last": 13,
+      "name": "A friend attests: no contact",
+      "offset": "+22d6h",
+      "refused": false,
+      "waited": "6h"
+    },
+    {
+      "at": "2027-01-30T09:00:00Z",
+      "first": 14,
+      "last": 17,
+      "name": "The friends' quorum is not met",
+      "offset": "+26d",
+      "refused": false,
+      "waited": "3d18h"
+    }
+  ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "elapsed"
+          },
+          {
+            "node": "policy",
+            "outcome": "recheck"
+          },
+          {
+            "node": "missed",
+            "outcome": "closed"
+          }
+        ]
+      },
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "elapsed"
+          },
+          {
+            "node": "policy",
+            "outcome": "escalate"
+          },
+          {
+            "node": "friends",
+            "outcome": "collected"
+          },
+          {
+            "node": "quorum",
+            "outcome": "unmet"
+          },
+          {
+            "node": "review",
+            "outcome": "paused"
+          }
+        ]
+      }
+    ]
+  },
+  "plan_digest": "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 1,
+      "node": "schedule",
+      "node_kind": "schedule",
+      "node_name": "The schedule",
+      "offset": "+0m",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Verified silence: channels healthy all window (+7d)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "schedule:due",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "then": "Verified silence: channels healthy all window",
+      "waiting": "Verified silence: channels healthy all window (+7d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0",
+      "edge": "challenge:issued",
+      "engine_rule": "window.elapsed_healthy",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "Nobody: the cycle is closed; the next comes on schedule",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "Verified silence: channels healthy all window",
+      "n": 3,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+7d",
+      "rule": {
+        "path": "en/rules/unknown-is-not-silence/",
+        "title": "Unknown is not silence"
+      },
+      "then": "The policy proposes, the host checked bounds",
+      "waiting": "A new cycle opens (+14d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "policy chose route 'recheck' (missed cycles 0, activity 0)",
+      "edge": "window:elapsed",
+      "engine_rule": "rhai.policy.cautious.route",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "Nobody: the cycle is closed; the next comes on schedule",
+      "kind": "policy",
+      "kind_label": "policy",
+      "label": "The policy proposes, the host checked bounds",
+      "n": 4,
+      "node": "policy",
+      "node_kind": "branch",
+      "node_name": "A rule decides",
+      "offset": "+7d",
+      "rule": {
+        "path": "en/rules/policy-proposes-host-enforces/",
+        "title": "The policy proposes, the host enforces"
+      },
+      "then": "The cycle closes",
+      "waiting": "A new cycle opens (+14d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 closed as missed",
+      "edge": "policy:recheck",
+      "engine_rule": "cycle.missed",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Nobody: the cycle is closed; the next comes on schedule",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The cycle closes",
+      "n": 5,
+      "node": "missed",
+      "node_kind": "complete",
+      "node_name": "End of the cycle",
+      "offset": "+7d",
+      "then": "A new cycle opens",
+      "waiting": "A new cycle opens (+14d)"
+    },
+    {
+      "at": "2027-01-18T09:00:00Z",
+      "cycle": 1,
+      "detail": "cycle 1 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 6,
+      "node": "schedule",
+      "node_kind": "schedule",
+      "node_name": "The schedule",
+      "offset": "+14d",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Verified silence: channels healthy all window (+21d)"
+    },
+    {
+      "at": "2027-01-18T09:00:00Z",
+      "cycle": 1,
+      "detail": "fresh nonce bound to plan, cycle 1 and purpose liveness",
+      "edge": "schedule:due",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 7,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+14d",
+      "then": "Verified silence: channels healthy all window",
+      "waiting": "Verified silence: channels healthy all window (+21d)"
+    },
+    {
+      "at": "2027-01-25T09:00:00Z",
+      "cycle": 1,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0",
+      "edge": "challenge:issued",
+      "engine_rule": "window.elapsed_healthy",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "Verified silence: channels healthy all window",
+      "n": 8,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+21d",
+      "rule": {
+        "path": "en/rules/unknown-is-not-silence/",
+        "title": "Unknown is not silence"
+      },
+      "then": "The policy proposes, the host checked bounds",
+      "waiting": "A friend attests: no contact (+22d)"
+    },
+    {
+      "at": "2027-01-25T09:00:00Z",
+      "cycle": 1,
+      "detail": "policy chose route 'escalate' (missed cycles 1, activity 0)",
+      "edge": "window:elapsed",
+      "engine_rule": "rhai.policy.cautious.route",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
+      "kind": "policy",
+      "kind_label": "policy",
+      "label": "The policy proposes, the host checked bounds",
+      "n": 9,
+      "node": "policy",
+      "node_kind": "branch",
+      "node_name": "A rule decides",
+      "offset": "+21d",
+      "rule": {
+        "path": "en/rules/policy-proposes-host-enforces/",
+        "title": "The policy proposes, the host enforces"
+      },
+      "then": "The policy proposes, the host checked bounds",
+      "waiting": "A friend attests: no contact (+22d)"
+    },
+    {
+      "at": "2027-01-25T09:00:00Z",
+      "cycle": 1,
+      "detail": "grace period 5d (bounds 1d..7d)",
+      "edge": "policy:escalate",
+      "engine_rule": "rhai.policy.cautious.grace_hours",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
+      "kind": "policy",
+      "kind_label": "policy",
+      "label": "The policy proposes, the host checked bounds",
+      "n": 10,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+21d",
+      "rule": {
+        "path": "en/rules/policy-proposes-host-enforces/",
+        "title": "The policy proposes, the host enforces"
+      },
+      "then": "Registered friends asked",
+      "waiting": "A friend attests: no contact (+22d)"
+    },
+    {
+      "at": "2027-01-25T09:00:00Z",
+      "cycle": 1,
+      "detail": "registered friends asked to attest until 2027-01-30T09:00:00Z",
+      "edge": "policy:escalate",
+      "engine_rule": "attestation.escalated",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Registered friends asked",
+      "n": 11,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+21d",
+      "then": "A friend attests: no contact",
+      "waiting": "A friend attests: no contact (+22d)"
+    },
+    {
+      "at": "2027-01-26T09:00:00Z",
+      "cycle": 1,
+      "detail": "friend.ana attests no contact (basis recorded as digest only)",
+      "edge": "policy:escalate",
+      "engine_rule": "attestation.no_contact",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "A friend attests: no contact",
+      "n": 12,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+22d",
+      "rule": {
+        "path": "en/rules/friend-attestation/",
+        "title": "A friend attests under their own identity"
+      },
+      "then": "A friend attests: no contact",
+      "waiting": "A friend attests: no contact (+22d6h)"
+    },
+    {
+      "at": "2027-01-26T15:00:00Z",
+      "cycle": 1,
+      "detail": "friend.ben attests no contact (basis recorded as digest only)",
+      "edge": "policy:escalate",
+      "engine_rule": "attestation.no_contact",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "A friend attests: no contact",
+      "n": 13,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+22d6h",
+      "rule": {
+        "path": "en/rules/friend-attestation/",
+        "title": "A friend attests under their own identity"
+      },
+      "then": "The friends' window ends",
+      "waiting": "The friends' window ends (+26d)"
+    },
+    {
+      "at": "2027-01-30T09:00:00Z",
+      "cycle": 1,
+      "detail": "2 no-contact attestation(s), 0 conflicted",
+      "edge": "policy:escalate",
+      "engine_rule": "attestation.collected",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The friends' window ends",
+      "n": 14,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+26d",
+      "then": "The policy proposes, the host checked bounds",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-30T09:00:00Z",
+      "cycle": 1,
+      "detail": "threshold 3 of 3",
+      "edge": "friends:collected",
+      "engine_rule": "rhai.policy.cautious.threshold",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "policy",
+      "kind_label": "policy",
+      "label": "The policy proposes, the host checked bounds",
+      "n": 15,
+      "node": "quorum",
+      "node_kind": "quorum",
+      "node_name": "Friends agree",
+      "offset": "+26d",
+      "rule": {
+        "path": "en/rules/policy-proposes-host-enforces/",
+        "title": "The policy proposes, the host enforces"
+      },
+      "then": "The friends' quorum is not met",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-30T09:00:00Z",
+      "cycle": 1,
+      "detail": "2 of 3 required; a missing quorum never authorizes",
+      "edge": "friends:collected",
+      "engine_rule": "quorum.unmet",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The friends' quorum is not met",
+      "n": 16,
+      "node": "quorum",
+      "node_kind": "quorum",
+      "node_name": "Friends agree",
+      "offset": "+26d",
+      "rule": {
+        "path": "en/rules/friends-quorum/",
+        "title": "Friends' quorum: at least as many friends as the plan asks"
+      },
+      "then": "The plan pauses",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-30T09:00:00Z",
+      "cycle": 1,
+      "detail": "Uncertain observation: wait for the principal or a new authorized revision",
+      "edge": "quorum:unmet",
+      "engine_rule": "pause.declared",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Only you, with a new authorized plan revision",
+      "kind": "status",
+      "kind_label": "status",
+      "label": "The plan pauses",
+      "n": 17,
+      "node": "review",
+      "node_kind": "pause",
+      "node_name": "Pause",
+      "offset": "+26d",
+      "then": "Paused: waiting for a person and a new authorized revision",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    }
+  ],
+  "story": {
+    "path": "en/simulate/cautious-policy/",
+    "state": "paused",
+    "state_label": "Paused",
+    "title": "The same silence, a more cautious rule"
+  },
+  "title": "A more cautious rule stops the plan",
+  "trace_digest": "sha256:fe5a4b3a9e78d5bfd631822b07c124b7fd721b922621bd8e64c054d6cf15adb5"
+}

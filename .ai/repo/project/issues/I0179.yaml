@@ -1,0 +1,25 @@
+id: I0179
+milestone: M016
+title: "Czech and English pages are compared entity by entity"
+slug: language-parity
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Check that both versions of each entity carry the same sections, interactions, links, status and safety notices, with complete metadata and reciprocal alternates."
+why: "Mission section 9. English node labels and an unfilled 'k' reached the Czech pages because nothing compared them."
+scope:
+  - "scripts/"
+  - "registry/"
+  - "tests/e2e/"
+depends_on: [I0170]
+acceptance_criteria:
+  - "A section, control, link or safety notice present in one language only fails the check"
+  - "Untranslated interface words in the other language's page fail the check, proper names and identifiers excepted"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
