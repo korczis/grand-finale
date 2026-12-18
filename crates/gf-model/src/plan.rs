@@ -191,6 +191,67 @@ pub enum Effect {
     },
 }
 
+/// The four authorization classes of ADR 0015 decision 4, each enforced separately.
+///
+/// A class is derived from the effect's type, never declared by the plan, so an author cannot
+/// lower an effect's class by labelling it. Every effect of `grand-finale.plan/v1` before Safety
+/// Sessions is class C or D and keeps the static invariant S1 and the runtime invariant R1
+/// exactly as before.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum EffectClass {
+    /// (a) A time-bounded private safety notice.
+    SafetyNotice,
+    /// (b) A private location disclosure.
+    LocationDisclosure,
+    /// (c) The release of a sensitive document.
+    SensitiveRelease,
+    /// (d) A public disclosure.
+    PublicDisclosure,
+}
+
+impl EffectClass {
+    pub const ALL: [EffectClass; 4] = [
+        EffectClass::SafetyNotice,
+        EffectClass::LocationDisclosure,
+        EffectClass::SensitiveRelease,
+        EffectClass::PublicDisclosure,
+    ];
+
+    /// The letter ADR 0015 names the class by.
+    pub fn letter(self) -> char {
+        match self {
+            EffectClass::SafetyNotice => 'a',
+            EffectClass::LocationDisclosure => 'b',
+            EffectClass::SensitiveRelease => 'c',
+            EffectClass::PublicDisclosure => 'd',
+        }
+    }
+
+    /// Classes C and D: guarded by S1 and R1 (window elapsed, friends' quorum met, no unknown,
+    /// coordination and a hold), and never reachable from a safety trigger.
+    pub fn guarded(self) -> bool {
+        matches!(
+            self,
+            EffectClass::SensitiveRelease | EffectClass::PublicDisclosure
+        )
+    }
+}
+
+impl Effect {
+    /// The authorization class of this effect, derived from its type.
+    pub fn class(&self) -> EffectClass {
+        match self {
+            // Both existing effects run only behind the full S1/R1 path: a release hands over a
+            // document, and a notify tells recipients that the plan acted. Both are class C.
+            Effect::SimulatedRelease { .. } | Effect::SimulatedNotify { .. } => {
+                EffectClass::SensitiveRelease
+            }
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(deny_unknown_fields)]
