@@ -59,7 +59,7 @@ test('a run that only warns people says who was told, never that something was h
   test.slow(); // walks a whole section of the site
   let warned = 0;
   for (const [list, title] of [['simulace', 'Upozorněno'], ['en/simulate', 'People told']]) {
-    for (const url of sitemapUrls().filter((u) => new RegExp(`^${BASE}${list}/[^/]+/$`).test(u))) {
+    for (const url of simulationUrls().filter((u) => u.startsWith(`${BASE}${list}/`))) {
       await page.goto(url);
       const scenario = (await page.locator('[data-scenario]').textContent()).trim();
       const { plan, expect: end } = JSON.parse(siteText(`sim/${scenario}.json`));
