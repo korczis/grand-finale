@@ -13,6 +13,7 @@ description: "End-to-end semantics over the versioned fixtures: every scenario, 
 
 | File | What it is |
 |---|---|
+| [class_a.rs](class_a.rs) | Class A safety notices (I0133): a verified SOS raises an authorized private notice without a friend quorum, a missed check-in raises only an unable-to-establish-contact notice, and nothing else happens in either case. The static rule S1a and its runtime twin hold the shape of both paths. |
 | [fixtures.rs](fixtures.rs) | Existing plans evaluate byte-identically (I0113): every fixture plan keeps its digest, every fixture scenario keeps its trace digest, and every existing effect stays class C. The values are pinned here, frozen from the generated site data (`site/static/sim/*.json`) before effect classes existed; `cargo xtask gen` cannot rewrite them, so a change that moves a trace fails here even when the generated pages are regenerated with it. |
 | [semantics.proptest-regressions](semantics.proptest-regressions) | — |
 | [semantics.rs](semantics.rs) | End-to-end semantics over the versioned fixtures: every scenario, determinism, out-of-order input, restart and replay, authorization, the static and runtime safety invariants, policy bounds, cancellation ordering, export/reimport, and property tests over adversarial noise. |

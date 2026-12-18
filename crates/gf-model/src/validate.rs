@@ -1,9 +1,15 @@
 //! Validation of a plan: the enforcement boundary for structure, references, bounds and the static
 //! safety invariants. The editor shows this report; it never replaces it.
 //!
-//! Static safety invariant S1: every path from the schedule to an `action` node passes a `window`
-//! by its `elapsed` edge and a `quorum` by its `met` edge, and takes no `unknown` edge. The
-//! runtime re-checks the same invariant on the path a cycle actually took (runtime invariant R1).
+//! Static safety invariant S1: every path from the schedule to an `action` node of class C or D
+//! passes a `window` by its `elapsed` edge and a `quorum` by its `met` edge, takes no `unknown`
+//! edge and no window's `sos` edge. The runtime re-checks the same invariant on the path a cycle
+//! actually took (runtime invariant R1).
+//!
+//! A class A safety notice (ADR 0015 decision 4) has its own rule, S1a: every path to a notice
+//! raised for an SOS passes a window's `sos` edge, every path to a notice for lost contact passes a
+//! window's `elapsed` edge and no `sos` edge, and neither takes an `unknown` edge. A window's
+//! `sos` outcome is optional: without an edge, the runtime records the SOS and routes nothing.
 
 use crate::canonical::{digest_value, plan_signing_view};
 use crate::crypto::verify_statement;
@@ -536,7 +542,13 @@ pub fn validate(plan: &Plan) -> Report {
                 coordination,
                 hold,
             } => {
-                span(hold, p("hold"), HOUR, 30 * DAY, &mut errors);
+                // A class A notice is time-bounded: its hold is at most an hour, and may be none.
+                let (lo, hi) = if effect.class().guarded() {
+                    (HOUR, 30 * DAY)
+                } else {
+                    (0, HOUR)
+                };
+                span(hold, p("hold"), lo, hi, &mut errors);
                 span(
                     &coordination.ack_window,
                     p("coordination.ack_window"),
@@ -572,6 +584,9 @@ pub fn validate(plan: &Plan) -> Report {
                             ));
                         }
                         (recipients, "effect.simulated_notify")
+                    }
+                    Effect::SafetyNotice { recipients, .. } => {
+                        (recipients, "effect.simulated_safety_notice")
                     }
                 };
                 caps.insert(kind.into());
@@ -677,6 +692,10 @@ pub fn validate(plan: &Plan) -> Report {
             if plan.edge(&n.id, &o).is_some() {
                 continue;
             }
+            if o == "sos" {
+                // optional: an SOS this plan does not route is recorded and changes nothing
+                continue;
+            }
             if o == "unknown" {
                 inferred.implicit_pauses.push(ImplicitEdge {
                     from: n.id.clone(),
@@ -725,7 +744,8 @@ pub fn validate(plan: &Plan) -> Report {
     // Reachability and the static safety invariant S1 (only on an acyclic graph).
     if errors.iter().all(|e| e.code != "cycle") && schedules.len() == 1 {
         let start = schedules[0].id.as_str();
-        // Path flags: bit0 = passed window.elapsed, bit1 = passed quorum.met, bit2 = took unknown.
+        // Path flags: bit0 = passed window.elapsed, bit1 = passed quorum.met, bit2 = took unknown,
+        // bit3 = passed window.sos.
         let mut flags: BTreeMap<&str, BTreeMap<u8, u64>> = BTreeMap::new();
         flags.entry(start).or_default().insert(0, 1);
         for id in &inferred.order {
@@ -738,6 +758,7 @@ pub fn validate(plan: &Plan) -> Report {
                     ("window", "elapsed") => 1,
                     ("quorum", "met") => 2,
                     (_, "unknown") => 4,
+                    ("window", "sos") => 8,
                     _ => 0,
                 };
                 let entry = flags.entry(e.to.as_str()).or_default();
@@ -755,16 +776,12 @@ pub fn validate(plan: &Plan) -> Report {
                     "not reachable from the schedule",
                 ));
             }
-            if matches!(n.spec, NodeSpec::Action { .. }) {
+            if let NodeSpec::Action { effect, .. } = &n.spec {
                 if let Some(fs) = flags.get(n.id.as_str()) {
                     for (f, count) in fs {
                         inferred.action_paths += count;
-                        if f & 1 == 0 || f & 2 == 0 || f & 4 != 0 {
-                            errors.push(issue(
-                                "unsafe_path",
-                                format!("nodes.{}", n.id),
-                                "every path to an action must pass window→elapsed and quorum→met and take no unknown edge (invariant S1)",
-                            ));
+                        if let Some((code, message)) = path_refusal(effect, *f) {
+                            errors.push(issue(code, format!("nodes.{}", n.id), message));
                             break;
                         }
                     }
@@ -819,6 +836,41 @@ pub fn validate(plan: &Plan) -> Report {
         errors,
         warnings,
         inferred,
+    }
+}
+
+/// Why a schedule-to-action path with these flags may not reach `effect` (S1 and S1a), if it may
+/// not. Flags: 1 window→elapsed, 2 quorum→met, 4 an unknown edge, 8 window→sos.
+pub fn path_refusal(effect: &Effect, flags: u8) -> Option<(&'static str, &'static str)> {
+    let (elapsed, met, unknown, sos) = (
+        flags & 1 != 0,
+        flags & 2 != 0,
+        flags & 4 != 0,
+        flags & 8 != 0,
+    );
+    match effect {
+        Effect::SafetyNotice {
+            reason: NoticeReason::Sos,
+            ..
+        } => (!sos || unknown).then_some((
+            "unsafe_notice_path",
+            "every path to an SOS notice must pass window→sos and take no unknown edge (invariant S1a)",
+        )),
+        Effect::SafetyNotice {
+            reason: NoticeReason::ContactLost,
+            ..
+        } => (!elapsed || sos || unknown).then_some((
+            "unsafe_notice_path",
+            "every path to a lost-contact notice must pass window→elapsed and take no sos or unknown edge (invariant S1a)",
+        )),
+        _ if sos => Some((
+            "class_boundary",
+            "an SOS can raise only a class A notice, never a class C or D effect (ADR 0015 decision 4)",
+        )),
+        _ => (!elapsed || !met || unknown).then_some((
+            "unsafe_path",
+            "every path to an action must pass window→elapsed and quorum→met and take no unknown edge (invariant S1)",
+        )),
     }
 }
 
