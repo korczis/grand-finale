@@ -297,3 +297,9 @@ main :is(h2, h3, dt, legend, .gf-link-item) > a:only-child { display: inline-fle
 
 /* The run's timeline beside a graph: with JavaScript only the current moment is open. */
 .gf-js [data-timeline='play'] [data-moment-body]:not([data-open]) { display: none; }
+
+/* The long text of a "who it is for" page (templates/gf/parts/article.html): links inside running
+   text are told apart by more than their colour, and lists keep their marks. */
+.gf-article a {
+  @apply font-medium text-fg-brand underline underline-offset-4 hover:no-underline;
+}

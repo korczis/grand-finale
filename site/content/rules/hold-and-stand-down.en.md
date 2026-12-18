@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confir
 id = "hold-and-stand-down"
 kind = "rule"
 lang = "en"
-og_alt = "The hold and the stand-down – A Grand Finale card illustrating the made-up people the page is for: A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and…"
-og_image = "social/en/rule-hold-and-stand-down.png"
+og_alt = "The hold and the stand-down – A Grand Finale card picturing the made-up people the page is for: A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and…"
+og_image = "social/en/rule-hold-and-stand-down.jpg"
 path = "en/rules/hold-and-stand-down/"
 proposed = false
 readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "family-business", "solo-travellers"]
@@ -477,6 +477,14 @@ title = "Stand-down received: your signature stops the cycle"
 [[extra.questions]]
 path = "en/faq/#late"
 title = "What if I answer late?"
+
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

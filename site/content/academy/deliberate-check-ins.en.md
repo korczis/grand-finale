@@ -13,8 +13,8 @@ id = "confirmation-is-evidence"
 kind = "academy-lesson"
 lang = "en"
 minutes = 4
-og_alt = "A check-in is more than online activity – A Grand Finale card illustrating the made-up people the page is for: Learn why a valid response must answer a fresh challenge and why ordinary activity or…"
-og_image = "social/en/lesson-confirmation-is-evidence.png"
+og_alt = "A check-in is more than online activity – A Grand Finale card picturing the made-up people the page is for: Learn why a valid response must answer a fresh challenge and why ordinary activity or…"
+og_image = "social/en/lesson-confirmation-is-evidence.jpg"
 path = "en/academy/deliberate-check-ins/"
 prompt = "A scheduled social media post appears during the waiting window. Does it close the cycle?"
 readers = ["journalists", "self-hosters"]
@@ -355,6 +355,18 @@ offset = "+1d"
 path = "en/simulate/activity-is-not-proof/?step=4#s4"
 timeline = "gen/timeline-automated-activity.svg"
 title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

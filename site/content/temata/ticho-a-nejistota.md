@@ -8,14 +8,14 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 111
+count = 107
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json"]
 id = "silence"
 kind = "topic"
 lang = "cs"
 lead = "Ticho něco znamená, jen když cesty k tobě po celou dobu prokazatelně fungovaly. Když to ověřit nejde, stav je neznámý, plán se pozastaví a počká na člověka."
-og_alt = "Ticho a nejistota – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Kdy se ticho počítá, kdy je stav neznámý a proč plán při pochybnosti raději zastaví."
-og_image = "social/cs/topic-silence.png"
+og_alt = "Ticho a nejistota – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdy se ticho počítá, kdy je stav neznámý a proč plán při pochybnosti raději zastaví."
+og_image = "social/cs/topic-silence.jpg"
 path = "temata/ticho-a-nejistota/"
 readers = ["everyone"]
 title_tag = "Ticho a nejistota · Grand Finale"
@@ -240,11 +240,6 @@ path = "pro-koho/rodinna-firma/"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
 
 [[extra.groups.items]]
-description = "Měřicí stanice dál nahrává data, i když se vědec neozval. Proč plán automatickou aktivitu zapíše, ale nikdy ji nepočítá jako odpověď."
-path = "pro-koho/vyzkumnici-v-terenu/"
-title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
-
-[[extra.groups.items]]
 description = "Turistka pošle odvolání ještě před túrou a myslí si, že má klid. Proč ho plán nepočítá a co ho nakonec doopravdy zastaví."
 path = "pro-koho/na-cestach-bez-doprovodu/"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
@@ -253,11 +248,6 @@ title = "Sólo na cestách: odvolání poslané předem nestačí"
 description = "Po večerní cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou soukromé upozornění, že kontakt chybí, a nic dalšího."
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
-
-[[extra.groups.items]]
-description = "Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci, kterou si projdeš."
-path = "pro-koho/"
-title = "Pro koho"
 
 [[extra.groups]]
 at = "scenare/"
@@ -697,11 +687,6 @@ path = "konektory/detekce/nezavisly-svedek/"
 title = "Nezávislý svědek, který na výsledku nic nezíská"
 
 [[extra.groups.items]]
-description = "Popsáno. Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
-path = "konektory/predani/archiv-zdrojoveho-kodu/"
-title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
-
-[[extra.groups.items]]
 description = "Simulováno. Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
 path = "konektory/predani/provozni-prirucka-infrastruktury/"
 title = "Provozní příručka k serverům pro toho, kdo je převezme"
@@ -715,11 +700,6 @@ title = "Provozní předání: kdo převezme servery a služby"
 description = "Popsáno. Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
 path = "konektory/predani/upozorneni-tymu/"
 title = "Upozornění týmu, když se člen přestane ozývat"
-
-[[extra.groups.items]]
-description = "Navrženo. Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
-path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
-title = "Časově omezené odkazy k souborům v úložišti typu S3"
 
 [[extra.groups.items]]
 description = "Popsáno. Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
@@ -851,6 +831,10 @@ title = "Tvoje pravidla a meze"
 description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.tags]]
 id = "silence"

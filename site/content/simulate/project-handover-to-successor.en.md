@@ -14,8 +14,8 @@ editor = "en/simulate/"
 id = "maintainer-handover"
 kind = "simulation"
 lang = "en"
-og_alt = "Handing a project to a named successor – A Grand Finale card illustrating the made-up people the page is for: Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command…"
-og_image = "social/en/simulation-maintainer-handover.png"
+og_alt = "Handing a project to a named successor – A Grand Finale card picturing the made-up people the page is for: Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command…"
+og_image = "social/en/simulation-maintainer-handover.jpg"
 path = "en/simulate/project-handover-to-successor/"
 readers = ["maintainers-founders"]
 timeline_alt = "Timeline (derived from the simulation): Handing a project to a named successor"
@@ -442,6 +442,10 @@ path = "en/simulate/regular-check-in/"
 state = "awaiting"
 state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

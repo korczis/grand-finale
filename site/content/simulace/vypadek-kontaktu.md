@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "contact-outage"
 kind = "simulation"
 lang = "cs"
-og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Výpadek kontaktu: neznámý stav místo eskalace: počet kroků 4, výsledek „pauza“…"
-og_image = "social/cs/simulation-contact-outage.png"
+og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Výpadek kontaktu: neznámý stav místo eskalace: počet kroků 4, výsledek „pauza“…"
+og_image = "social/cs/simulation-contact-outage.jpg"
 path = "simulace/vypadek-kontaktu/"
 readers = ["away-for-a-while"]
 timeline_alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
@@ -189,6 +189,10 @@ path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
 state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

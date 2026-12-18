@@ -14,8 +14,8 @@ id = "handover"
 kind = "topic"
 lang = "en"
 lead = "Only one way leads to a handover: verified silence, friends' attestations, server agreement and a hold. Today every handover is only a simulation and nothing is sent."
-og_alt = "Safe handover – A Grand Finale card illustrating the made-up people the page is for: Everything that must hold before anything is handed over, who receives what, and why it happens only once."
-og_image = "social/en/topic-handover.png"
+og_alt = "Safe handover – A Grand Finale card picturing the made-up people the page is for: Everything that must hold before anything is handed over, who receives what, and why it happens only once."
+og_image = "social/en/topic-handover.jpg"
 path = "en/topics/safe-handover/"
 readers = ["everyone"]
 title_tag = "Safe handover · Grand Finale"
@@ -518,6 +518,14 @@ title = "Your rules and their limits"
 description = "How to walk through the plan step by step before you trust it, including an outage or a forgery."
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.read_in]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.tags]]
 id = "handover"

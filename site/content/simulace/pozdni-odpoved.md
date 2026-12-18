@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "late-reply"
 kind = "simulation"
 lang = "cs"
-og_alt = "Pozdní odpověď cyklus zastaví – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „zastaveno včas“. Stejný engine jako…"
-og_image = "social/cs/simulation-late-reply.png"
+og_alt = "Pozdní odpověď cyklus zastaví – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „zastaveno včas“. Stejný engine jako…"
+og_image = "social/cs/simulation-late-reply.jpg"
 path = "simulace/pozdni-odpoved/"
 readers = ["digital-legacy"]
 timeline_alt = "Časová osa (odvozená ze simulace): Pozdní odpověď cyklus zastaví"
@@ -302,6 +302,10 @@ path = "simulace/nedosazena-shoda-uzlu/"
 state = "paused"
 state_label = "Pozastaveno"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.read_in]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

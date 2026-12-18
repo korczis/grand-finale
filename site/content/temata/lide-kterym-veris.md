@@ -14,8 +14,8 @@ id = "trusted-people"
 kind = "topic"
 lang = "cs"
 lead = "Když se neozveš, plán se zeptá lidí, které jsi předem určil. Dva ze tří musí podepsat, že tě nezastihli. Když tě jediný z nich zastihne, cyklus končí."
-og_alt = "Lidé, kterým věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Koho se plán ptá, když se neozveš, kolik podpisů potřebuje a proč jeden hlas nestačí."
-og_image = "social/cs/topic-trusted-people.png"
+og_alt = "Lidé, kterým věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Koho se plán ptá, když se neozveš, kolik podpisů potřebuje a proč jeden hlas nestačí."
+og_image = "social/cs/topic-trusted-people.jpg"
 path = "temata/lide-kterym-veris/"
 readers = ["everyone"]
 title_tag = "Lidé, kterým věříš · Grand Finale"
@@ -1150,6 +1150,10 @@ title = "Tvoje pravidla a meze"
 description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.tags]]
 id = "trusted-people"

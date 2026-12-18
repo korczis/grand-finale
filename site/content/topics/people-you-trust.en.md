@@ -14,8 +14,8 @@ id = "trusted-people"
 kind = "topic"
 lang = "en"
 lead = "When you do not answer, the plan asks the people you named in advance. Two of three must sign that they could not reach you. If a single one of them reaches you, the cycle ends."
-og_alt = "People you trust – A Grand Finale card illustrating the made-up people the page is for: Whom the plan asks when you do not answer, how many signatures it needs, and why one voice is not enough."
-og_image = "social/en/topic-trusted-people.png"
+og_alt = "People you trust – A Grand Finale card picturing the made-up people the page is for: Whom the plan asks when you do not answer, how many signatures it needs, and why one voice is not enough."
+og_image = "social/en/topic-trusted-people.jpg"
 path = "en/topics/people-you-trust/"
 readers = ["everyone"]
 title_tag = "People you trust · Grand Finale"
@@ -1150,6 +1150,10 @@ title = "Your rules and their limits"
 description = "How to walk through the plan step by step before you trust it, including an outage or a forgery."
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
 
 [[extra.tags]]
 id = "trusted-people"

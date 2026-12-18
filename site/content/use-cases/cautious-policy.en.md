@@ -15,8 +15,8 @@ id = "cautious-policy"
 inputs = ["[Verified silence](/grand-finale/en/glossary/#verified-silence) in two [cycles](/grand-finale/en/glossary/#cycle)", "Two no-contact [attestations](/grand-finale/en/glossary/#attestation)"]
 kind = "use_case"
 lang = "en"
-og_alt = "The same silence, a more cautious rule – A Grand Finale card illustrating the made-up people the page is for: A more cautious rule: friends are asked only after the second missed cycle, and all of…"
-og_image = "social/en/use-case-cautious-policy.png"
+og_alt = "The same silence, a more cautious rule – A Grand Finale card picturing the made-up people the page is for: A more cautious rule: friends are asked only after the second missed cycle, and all of them…"
+og_image = "social/en/use-case-cautious-policy.jpg"
 outcome = "Cycle 0 only re-checks; cycle 1 needs all three [friends](/grand-finale/en/glossary/#friend); two are not enough and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/cautious-policy/"
 readers = ["self-hosters"]
@@ -1060,6 +1060,10 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 edges = ["", "", "challenge:window", "window:policy", "policy:missed", "missed:challenge.2", "missed:challenge.2", "challenge.2:window.2", "window.2:policy.2", "policy.2:friends", "policy.2:friends", "step-12:friends.2", "step-13:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
 nodes = ["challenge", "challenge", "window", "policy", "missed", "challenge.2", "challenge.2", "window.2", "policy.2", "friends", "friends", "step-12", "step-13", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."

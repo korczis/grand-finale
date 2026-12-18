@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
-og_alt = "Provozní příručka k serverům pro toho, kdo je převezme – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Sepsaný návod, co kde běží, jak to bezpečně vypnout, co…"
-og_image = "social/cs/connector-infrastructure-runbook.png"
+og_alt = "Provozní příručka k serverům pro toho, kdo je převezme – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Sepsaný návod, co kde běží, jak to bezpečně vypnout, co…"
+og_image = "social/cs/connector-infrastructure-runbook.jpg"
 path = "konektory/predani/provozni-prirucka-infrastruktury/"
 readers = ["self-hosters", "maintainers-founders"]
 reversibility = "irreversible"
@@ -320,6 +320,10 @@ status = "proposed"
 status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
 [[extra.related]]
 description = "Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu s nejmenší rolí, která stačí. Přístup jde kdykoli odebrat, vlastnictví zůstává tobě."

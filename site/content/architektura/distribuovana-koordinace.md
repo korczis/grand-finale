@@ -13,8 +13,8 @@ graph_src = "gen/graph/arch-distributed-coordination.cs.json"
 id = "distributed-coordination"
 kind = "architecture"
 lang = "cs"
-og_alt = "Distribuovaná koordinace: co je simulované a co je návrh – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nezávislé uzly potvrzují stejný stav; rozdělená síť, zastaralý pohled…"
-og_image = "social/cs/architecture-distributed-coordination.png"
+og_alt = "Distribuovaná koordinace: co je simulované a co je návrh – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nezávislé uzly potvrzují stejný stav; rozdělená síť, zastaralý pohled…"
+og_image = "social/cs/architecture-distributed-coordination.jpg"
 path = "architektura/distribuovana-koordinace/"
 question = "Co když se uzly neshodnou?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -165,6 +165,14 @@ path = ""
 [[extra.crumbs]]
 label = "Mechanismy a principy"
 path = "architektura/"
+
+[[extra.read_in]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.sources]]
 path = "crates/gf-engine/src/sim.rs"

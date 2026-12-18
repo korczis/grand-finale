@@ -20,8 +20,8 @@ kind_singular = "Zpětná vazba"
 lang = "cs"
 lead = "Pauza je nejbezpečnější stav, jaký plán má. Nic se v ní nepředá a nikdo nic nedostane. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Když plán neví, má se zastavit, ne hádat.", "Potřebuješ znát důvod, abys věděl, co v nové verzi opravit."]
-og_alt = "Plán pozastaven: bezpečné zastavení s důvodem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav…"
-og_image = "social/cs/feedback-plan-paused.png"
+og_alt = "Plán pozastaven: bezpečné zastavení s důvodem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav…"
+og_image = "social/cs/feedback-plan-paused.jpg"
 path = "zpetna-vazba/plan-pozastaven/"
 position = [10, 10]
 readers = ["everyone"]
@@ -160,6 +160,18 @@ description = "Když plán odpověď, svědectví nebo potvrzení odmítne, řek
 id = "refusal-explained"
 path = "zpetna-vazba/vysvetlene-odmitnuti/"
 title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
+
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.related]]
 key = "people"

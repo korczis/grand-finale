@@ -17,8 +17,8 @@ id = "trusted-person-reaches"
 inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že cesta ke Kláře po celou dobu fungovala", "Podepsané [potvrzení](/grand-finale/slovnik/#confirmation) „zastihla jsem ji“ do 3 dnů"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Ozve se ti člověk, kterému věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby…"
-og_image = "social/cs/use-case-trusted-person-reaches.png"
+og_alt = "Ozve se ti člověk, kterému věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se…"
+og_image = "social/cs/use-case-trusted-person-reaches.jpg"
 outcome = "[Plán](/grand-finale/slovnik/#plan) požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a [cyklus](/grand-finale/slovnik/#cycle) se zavře."
 path = "scenare/ozve-se-ti-blizky-clovek/"
 readers = ["away-for-a-while"]
@@ -241,6 +241,14 @@ waiting = "Čeká na další cyklus nebo důkaz"
 edges = ["", "", "challenge:window", "window:friends", "step-5:friends.2", "friends:friends.2", "friends.2:confirmed"]
 nodes = ["challenge", "challenge", "window", "friends", "step-5", "friends.2", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

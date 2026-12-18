@@ -14,8 +14,8 @@ id = "evidence"
 kind = "topic"
 lang = "cs"
 lead = "Každá odpověď nese podpis a patří k jednomu plánu, cyklu a výzvě. Podvržená, zopakovaná nebo cizí zpráva se zapíše, ale nic nerozhodne."
-og_alt = "Důkazy a podpisy – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak plán pozná pravou odpověď od podvržené, opožděné nebo zopakované a co z toho zapíše."
-og_image = "social/cs/topic-evidence.png"
+og_alt = "Důkazy a podpisy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak plán pozná pravou odpověď od podvržené, opožděné nebo zopakované a co z toho zapíše."
+og_image = "social/cs/topic-evidence.jpg"
 path = "temata/dukazy-a-podpisy/"
 readers = ["everyone"]
 title_tag = "Důkazy a podpisy · Grand Finale"
@@ -665,6 +665,10 @@ title = "Tvoje pravidla a meze"
 description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [[extra.tags]]
 id = "evidence"

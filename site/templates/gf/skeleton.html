@@ -1,0 +1,19 @@
+{#- The one layout of a page with a long text (registry/articles/skeletons.toml names the kinds):
+    breadcrumbs, `hero` (who or what it is, and the first step), `body` (what only this kind has),
+    the article with its contents, `links` (where to go next). A page that plays a run or switches
+    views says so in `play` and `views`, the attributes of the two wrappers. The generator refuses
+    a template of such a kind that does not extend this one (xtask/src/articles.rs). -#}
+{% extends "base.html" %}
+{% block content %}
+<div data-skeleton="{{ ex.kind }}"{% block play %}{% endblock play %}>
+<div{% block views %}{% endblock views %}>
+{% include "gf/parts/crumbs.html" %}
+<div data-part="hero">{% block hero %}{% endblock hero %}</div>
+<div data-part="body">{% block body %}{% endblock body %}</div>
+{%- if ex.article is defined %}
+<div data-part="article">{% include "gf/parts/article.html" %}</div>
+{%- endif %}
+<div data-part="links">{% block links %}{% endblock links %}</div>
+</div>
+</div>
+{% endblock content %}

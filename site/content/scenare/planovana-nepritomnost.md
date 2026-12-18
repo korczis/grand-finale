@@ -16,8 +16,8 @@ id = "planned-absence"
 inputs = ["[Odvolání](/grand-finale/slovnik/#stand-down) podepsané před začátkem [cyklu](/grand-finale/slovnik/#cycle)", "[Ověřené ticho](/grand-finale/slovnik/#verified-silence) po celé [okno](/grand-finale/slovnik/#window) a [shoda přátel](/grand-finale/slovnik/#quorum)", "Totéž odvolání znovu během [ochranné lhůty](/grand-finale/slovnik/#hold)"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Plánovaná nepřítomnost: odvolání předem nestačí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané…"
-og_image = "social/cs/use-case-planned-absence.png"
+og_alt = "Plánovaná nepřítomnost: odvolání předem nestačí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané…"
+og_image = "social/cs/use-case-planned-absence.jpg"
 outcome = "Odvolání poslané předem [plán](/grand-finale/slovnik/#plan) nepočítal. Zastavilo ho až druhé, které přišlo během ochranné lhůty, a nic se nepředalo."
 path = "scenare/planovana-nepritomnost/"
 readers = ["solo-travellers"]
@@ -668,6 +668,10 @@ waiting = "Čeká na další cyklus nebo důkaz"
 edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "step-6:challenge.2", "confirmed:challenge.2", "confirmed:challenge.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "step-13:friends.2", "step-14:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-19:release.2", "step-20:release.2", "release:release.2", "step-22:release.3", "release.2:release.3"]
 nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "step-6", "challenge.2", "challenge.2", "window.2", "policy", "friends", "friends", "step-13", "step-14", "friends.2", "quorum", "quorum", "release", "step-19", "step-20", "release.2", "step-22", "release.3"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+2d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+24d", "+24d", "+24d", "+24d", "+24d1h", "+24d1h", "+24d1h", "+24d12h", "+24d12h"]
+
+[[extra.read_in]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

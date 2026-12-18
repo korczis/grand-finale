@@ -18,8 +18,8 @@ id = "passkey-webauthn"
 kind = "connector"
 lang = "en"
 lead = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
-og_alt = "Checking in with a passkey, no password – A Grand Finale card illustrating the made-up people the page is for: Proposed. Check in on the plan's page with a passkey: your fingerprint, face or a…"
-og_image = "social/en/connector-passkey-webauthn.png"
+og_alt = "Checking in with a passkey, no password – A Grand Finale card picturing the made-up people the page is for: Proposed. Check in on the plan's page with a passkey: your fingerprint, face or a security…"
+og_image = "social/en/connector-passkey-webauthn.jpg"
 path = "en/connectors/detection/passkey-check-in/"
 readers = ["journalists", "human-rights-defenders"]
 role = "authenticator"
@@ -104,6 +104,10 @@ title = "Cryptographic key handover"
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.related]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."

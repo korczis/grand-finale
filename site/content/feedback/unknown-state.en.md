@@ -20,8 +20,8 @@ kind_singular = "Feedback"
 lang = "en"
 lead = "An unknown state never means that something happened to you. It only means the plan lacks the evidence to go on. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["A carrier outage or a flat phone must never look like your silence.", "You want the plan to admit what it does not know rather than fill in the gaps."]
-og_alt = "Unknown state: the plan does not know, so it stops – A Grand Finale card illustrating the made-up people the page is for: When the plan cannot verify that your channels worked for the whole window…"
-og_image = "social/en/feedback-unknown-state.png"
+og_alt = "Unknown state: the plan does not know, so it stops – A Grand Finale card picturing the made-up people the page is for: When the plan cannot verify that your channels worked for the whole window, your…"
+og_image = "social/en/feedback-unknown-state.jpg"
 path = "en/feedback/unknown-state/"
 position = [4, 10]
 readers = ["everyone"]
@@ -111,6 +111,10 @@ description = "At the end of a cycle the plan says how it ended (confirmed, miss
 id = "cycle-closed"
 path = "en/feedback/cycle-closed/"
 title = "Cycle closed: how it ended and what comes next"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.related]]
 key = "people"

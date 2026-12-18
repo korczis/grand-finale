@@ -44,8 +44,8 @@ id = "trusted-contacts"
 kind = "feature"
 lang = "cs"
 limits = "Rotace klíčů přátel uprostřed [cyklu](/grand-finale/slovnik/#cycle) je návrh."
-og_alt = "Důvěryhodné kontakty – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus…"
-og_image = "social/cs/feature-trusted-contacts.png"
+og_alt = "Důvěryhodné kontakty – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus…"
+og_image = "social/cs/feature-trusted-contacts.jpg"
 path = "funkce/duveryhodne-kontakty/"
 readers = ["away-for-a-while", "family-friends", "maintainers-founders", "living-alone", "family-business", "human-rights-defenders"]
 status = "implemented"
@@ -380,6 +380,10 @@ surface = "docs"
 [[extra.questions]]
 path = "otazky/#friends"
 title = "Co přátelé vidí a co potvrzují?"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

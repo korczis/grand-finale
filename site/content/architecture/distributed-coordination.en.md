@@ -13,8 +13,8 @@ graph_src = "gen/graph/arch-distributed-coordination.en.json"
 id = "distributed-coordination"
 kind = "architecture"
 lang = "en"
-og_alt = "Distributed coordination: what is simulated and what is a design – A Grand Finale card illustrating the made-up people the page is for: Independent nodes acknowledge the same state; a divided…"
-og_image = "social/en/architecture-distributed-coordination.png"
+og_alt = "Distributed coordination: what is simulated and what is a design – A Grand Finale card picturing the made-up people the page is for: Independent nodes acknowledge the same state; a divided network, a…"
+og_image = "social/en/architecture-distributed-coordination.jpg"
 path = "en/architecture/distributed-coordination/"
 question = "What if the nodes disagree?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -165,6 +165,14 @@ path = "en/"
 [[extra.crumbs]]
 label = "Mechanisms and principles"
 path = "en/architecture/"
+
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.sources]]
 path = "crates/gf-engine/src/sim.rs"

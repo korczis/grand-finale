@@ -14,8 +14,8 @@ id = "evidence"
 kind = "topic"
 lang = "en"
 lead = "Every answer carries a signature and belongs to one plan, cycle and challenge. A forged, repeated or foreign message is written down but decides nothing."
-og_alt = "Evidence and signatures – A Grand Finale card illustrating the made-up people the page is for: How the plan tells a real answer from a forged, late or repeated one, and what it writes down."
-og_image = "social/en/topic-evidence.png"
+og_alt = "Evidence and signatures – A Grand Finale card picturing the made-up people the page is for: How the plan tells a real answer from a forged, late or repeated one, and what it writes down."
+og_image = "social/en/topic-evidence.jpg"
 path = "en/topics/evidence-and-signatures/"
 readers = ["everyone"]
 title_tag = "Evidence and signatures · Grand Finale"
@@ -665,6 +665,10 @@ title = "Your rules and their limits"
 description = "How to walk through the plan step by step before you trust it, including an outage or a forgery."
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.tags]]
 id = "evidence"

@@ -26,8 +26,8 @@ id = "simulator"
 kind = "feature"
 lang = "cs"
 limits = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
-og_alt = "Simulátor s virtuálním časem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v…"
-og_image = "social/cs/feature-simulator.png"
+og_alt = "Simulátor s virtuálním časem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v…"
+og_image = "social/cs/feature-simulator.jpg"
 path = "funkce/simulator/"
 readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "implemented"
@@ -335,6 +335,10 @@ title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
 [[extra.questions]]
 path = "otazky/#same"
 title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."

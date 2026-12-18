@@ -18,8 +18,8 @@ id = "passkey-webauthn"
 kind = "connector"
 lang = "cs"
 lead = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
-og_alt = "Potvrzení přístupovým klíčem bez hesla – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo…"
-og_image = "social/cs/connector-passkey-webauthn.png"
+og_alt = "Potvrzení přístupovým klíčem bez hesla – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo…"
+og_image = "social/cs/connector-passkey-webauthn.jpg"
 path = "konektory/detekce/pristupovy-klic/"
 readers = ["journalists", "human-rights-defenders"]
 role = "authenticator"
@@ -104,6 +104,10 @@ title = "Předání kryptografických klíčů"
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.related]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."

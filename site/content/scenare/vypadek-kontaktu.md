@@ -15,8 +15,8 @@ id = "contact-outage"
 inputs = ["E-mail zdravý celé [okno](/grand-finale/slovnik/#window)", "SMS zdravá 2 dny, pak výpadek", "Git bez hlášení"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu…"
-og_image = "social/cs/use-case-contact-outage.png"
+og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu…"
+og_image = "social/cs/use-case-contact-outage.jpg"
 outcome = "Pozorování je [neznámé](/grand-finale/slovnik/#unknown) a [plán](/grand-finale/slovnik/#plan) se pozastaví k lidské kontrole. [Přátelé](/grand-finale/slovnik/#friend) se neosloví, nic se nepředá."
 path = "scenare/vypadek-kontaktu/"
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "researchers"]
@@ -512,6 +512,10 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 edges = ["", "", "challenge:window", "window:review"]
 nodes = ["challenge", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

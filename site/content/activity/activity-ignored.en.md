@@ -21,8 +21,8 @@ kind_singular = "Event"
 lang = "en"
 lead = "The plan tells apart something happening on your accounts and you answering deliberately. Only the second counts."
 motives = ["You do not want an automatic sync or someone else using your account to look like your answer.", "Nor do you want the opposite: a plan blind to activity on your accounts, with a cautious rule that never hears of it."]
-og_alt = "Activity is recorded but confirms nothing – A Grand Finale card illustrating the made-up people the page is for: Being online, reading mail or pushing a commit is recorded, but the plan never takes…"
-og_image = "social/en/activity-activity-ignored.png"
+og_alt = "Activity is recorded but confirms nothing – A Grand Finale card picturing the made-up people the page is for: Being online, reading mail or pushing a commit is recorded, but the plan never takes it…"
+og_image = "social/en/activity-activity-ignored.jpg"
 path = "en/activity/activity-ignored/"
 position = [4, 12]
 readers = ["everyone"]
@@ -108,6 +108,10 @@ description = "A signed answer to a fresh challenge that arrives inside the wind
 id = "response-received"
 path = "en/activity/response-received/"
 title = "Response received: your deliberate answer to the challenge"
+
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
 
 [[extra.related]]
 key = "people"

@@ -20,8 +20,8 @@ kind_singular = "Akce"
 lang = "cs"
 lead = "Každý, kdo v plánu něco podepisuje, k tomu potřebuje vlastní klíč. Registrace určí, čí podpis plán uzná a k čemu."
 motives = ["Chceš, aby plán uznal jen podpisy lidí, které jsi vybral, a nikoho jiného.", "Přítel chce mít jistotu, že za něj nikdo nemůže podepsat svědectví."]
-og_alt = "Zaregistrovat klíč: kdo smí v plánu podepisovat – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen…"
-og_image = "social/cs/actions-register-key.png"
+og_alt = "Zaregistrovat klíč: kdo smí v plánu podepisovat – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen…"
+og_image = "social/cs/actions-register-key.jpg"
 path = "akce/zaregistrovat-klic/"
 position = [6, 10]
 readers = ["everyone"]
@@ -106,6 +106,10 @@ description = "Podepsané odvolání nebo platná pozdní odpověď zastaví cyk
 id = "stand-down"
 path = "akce/odvolat/"
 title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.related]]
 key = "people"

@@ -9,7 +9,7 @@ alt = "lide/prijemce/"
 alt_lang = "cs"
 catalog_key = "people"
 consequences = ["Whoever is not among an effect's recipients does not receive its content.", "A delivered effect is not undone by a stand-down: history is not rewritten.", "When a recipient also attests as a friend, their word loses independence; that is where an independent witness helps."]
-example = "Jana prepares an archive of family photos for her son Marek. Marek receives nothing until the plan has passed the whole path, and if Jana gets in touch during the hold, the archive goes nowhere. In the simulation it is written as a synthetic document to a local outbox."
+example = "Jana prepares an archive of family photos for her brother. He receives nothing until the plan has passed the whole path, and if Jana gets in touch during the hold, the archive goes nowhere. In the simulation it is written as a synthetic document to a local outbox."
 graph_alt = "What comes before and after: Recipient: the person an effect is meant for"
 graph_src = "gen/graph/guide-people-recipient.en.json"
 graphs = ["gen/graph/run-family-archive-handover.en.json"]
@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "en"
 lead = "A recipient is the person you prepared something for. They have no vote in the plan; they only wait for what is meant for them."
 motives = ["You want what you have for them to reach exactly them, and nobody else.", "The recipient wants to be sure a letter did not arrive by mistake because of an outage or a flat battery."]
-og_alt = "Recipient: the person an effect is meant for – A Grand Finale card illustrating the made-up people the page is for: A recipient receives only what the rule of that effect assigns: a letter, an…"
-og_image = "social/en/people-recipient.png"
+og_alt = "Recipient: the person an effect is meant for – A Grand Finale card picturing the made-up people the page is for: A recipient receives only what the rule of that effect assigns: a letter, an archive…"
+og_image = "social/en/people-recipient.jpg"
 path = "en/people/recipient/"
 portrait = "gen/person-recipient.svg"
 position = [4, 7]
@@ -122,6 +122,26 @@ id = "coordinator"
 image = "gen/person-coordinator.svg"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
+
+[[extra.read_in]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.related]]
 key = "people"
