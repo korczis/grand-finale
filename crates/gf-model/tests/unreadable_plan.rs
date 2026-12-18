@@ -81,3 +81,17 @@ fn what_lies_in_no_part_has_no_place_and_still_its_reason() {
         "{place}: {reason}"
     );
 }
+
+#[test]
+fn a_plan_of_another_version_is_told_where_the_rule_stands() {
+    let mut p = plan("away-for-a-while");
+    p["schema"] = json!("grand-finale.plan/v0");
+    let (_, report) = parse_and_validate(&p.to_string());
+    let found = report.errors.iter().find(|e| e.code == "schema_version");
+    let message = &found.unwrap().message;
+    let (_, rule) = message.split_once("; see ").unwrap();
+    let (page, section) = rule.split_once(", ").unwrap();
+    let text = std::fs::read_to_string(format!("{}/../../{page}", env!("CARGO_MANIFEST_DIR")));
+    let heading = format!("## {}", section.trim_matches('\''));
+    assert!(text.unwrap().lines().any(|l| l == heading), "{message}");
+}

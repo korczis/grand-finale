@@ -211,7 +211,7 @@ pub fn validate(plan: &Plan) -> Report {
             "schema_version",
             "schema",
             format!(
-                "expected {PLAN_SCHEMA}, found '{}'; see the migration policy",
+                "expected {PLAN_SCHEMA}, found '{}'; see docs/wiki/Plan-Schema.md, 'Another version of the format'",
                 plan.schema
             ),
         ));

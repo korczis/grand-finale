@@ -1,0 +1,26 @@
+id: I0231
+title: "A plan of another version is told the rule, and a refused plan plans nothing on a direct call"
+slug: older-exports-stay-readable
+milestone: M001
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "The rule for another version of the plan format is written where the validator's finding points, and a test calls the runtime directly with every published plan broken."
+why: "The owner's brief of 2026-12-18: earlier exports stay readable, and validation holds on a direct call of the runtime too. The finding schema_version named a migration policy that stood nowhere, and no test called the runtime with a plan the validator refuses."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/tests/"
+  - "docs/wiki/Plan-Schema.md"
+depends_on: [I0229]
+acceptance_criteria:
+  - "The finding schema_version names a page and a section that exist, held by a test"
+  - "Every published plan, without any one step or edge, with an unreadable time, with revision 0 or of another version, plans nothing on a direct call, signed again or not"
+  - "A plan changed after it was signed plans nothing on a direct call"
+  - "No plan digest and no trace digest changes"
+validation:
+  - "cargo test -p gf-model -p gf-engine"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the merged commit with both tests run in CI"
+created_at: 2026-12-19
+updated_at: 2026-12-19
