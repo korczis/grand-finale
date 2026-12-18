@@ -232,8 +232,9 @@ pub(crate) fn count(n: i64, forms: &str) -> String {
     )
 }
 
-/// An edge is named by where it starts and the outcome that takes it: the plan allows one edge
-/// per (node, outcome), so this is unique and stable across revisions that keep the wiring.
+/// An edge is named by where it starts and the outcome that takes it. A valid plan has one edge per
+/// (node, outcome), so there this is unique and stable across revisions that keep the wiring; in a
+/// plan the validator refuses, two edges may share it, and the drawing shows the first.
 pub fn edge_id(from: &str, outcome: &str) -> String {
     format!("{from}:{outcome}")
 }
@@ -241,6 +242,7 @@ pub fn edge_id(from: &str, outcome: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::Edge;
     use proptest::prelude::*;
     use std::collections::BTreeSet;
 
@@ -483,6 +485,15 @@ mod tests {
         }
     }
 
+    #[test]
+    fn a_plan_without_steps_is_projected_empty() {
+        let mut plan = reference();
+        plan.nodes.clear();
+        let g = project(&plan, "d", "s", |k| k.to_string());
+        assert_eq!(g["nodes"], json!([]));
+        assert_eq!(g["edges"].as_array().unwrap().len(), plan.edges.len());
+    }
+
     /// Every plan the repository ships, the starting points of the plans below.
     fn fixtures() -> Vec<Plan> {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/plans");
@@ -499,25 +510,28 @@ mod tests {
     }
 
     /// A plan as somebody in the middle of editing may have it: steps missing, reordered and
-    /// renamed, connections cut, led elsewhere (also to a step that is gone) and given an outcome
-    /// of the principal's own. Most of them are not valid plans, and the editor draws them too.
+    /// renamed, two steps under one name, connections cut, doubled, led elsewhere (also to a step
+    /// that is gone) and given an outcome of the principal's own, branches with other routes. Most
+    /// of them are not valid plans, and the editor draws them too.
     fn edited() -> impl Strategy<Value = Plan> {
         let plans = fixtures();
         assert!(plans.len() > 1, "the plans were not found");
         (
             proptest::sample::select(plans),
-            any::<[u64; 4]>(),
+            any::<[u64; 5]>(),
             "[a-z][a-z0-9._-]{0,12}",
             "\\PC{0,24}",
         )
-            .prop_map(|(mut plan, [drop, cut, lead, turn], word, label)| {
+            .prop_map(|(mut plan, [drop, cut, lead, turn, twice], word, label)| {
                 let bit = |mask: u64, i: usize| mask >> (i % 64) & 1 == 1;
                 let names: Vec<String> = plan.nodes.iter().map(|n| n.id.clone()).collect();
                 let mut i = 0;
-                plan.nodes
-                    .retain(|_| (i += 1, !bit(drop, i) || !bit(cut, i)).1);
-                plan.nodes
-                    .rotate_left(turn as usize % names.len() % plan.nodes.len().max(1));
+                plan.nodes.retain(|_| {
+                    i += 1;
+                    !bit(drop, i) || !bit(cut, i)
+                });
+                let by = turn as usize % plan.nodes.len().max(1);
+                plan.nodes.rotate_left(by);
                 if let Some(n) = plan.nodes.first_mut() {
                     let old = std::mem::replace(&mut n.id, format!("{word}-renamed"));
                     n.label = label;
@@ -530,7 +544,10 @@ mod tests {
                     }
                 }
                 let mut i = 0;
-                plan.edges.retain(|_| (i += 1, !bit(cut, i)).1);
+                plan.edges.retain(|_| {
+                    i += 1;
+                    !bit(cut, i)
+                });
                 for (i, e) in plan.edges.iter_mut().enumerate() {
                     if bit(lead, i) {
                         e.to = names[(turn as usize).wrapping_add(i) % names.len()].clone();
@@ -538,6 +555,21 @@ mod tests {
                     if bit(lead, i + 32) {
                         e.on = format!("{word}-{i}");
                     }
+                }
+                for n in &mut plan.nodes {
+                    if let NodeSpec::Branch { routes, .. } = &mut n.spec {
+                        routes.rotate_left(turn as usize % routes.len().max(1));
+                        routes.push(format!("{word}-route"));
+                    }
+                }
+                if bit(twice, 0) && plan.nodes.len() > 1 {
+                    plan.nodes[1].id = plan.nodes[0].id.clone();
+                }
+                if let Some(e) = plan.edges.first().cloned().filter(|_| bit(twice, 1)) {
+                    plan.edges.push(Edge {
+                        to: names[0].clone(),
+                        ..e
+                    });
                 }
                 plan
             })
@@ -579,6 +611,11 @@ mod tests {
             for (e, of) in g["edges"].as_array().unwrap().iter().zip(&plan.edges) {
                 prop_assert_eq!(text(&e["id"]), edge_id(&of.from, &of.on));
             }
+            // Two connections share a name only where the plan itself leads one outcome twice.
+            let ids: BTreeSet<String> = plan.edges.iter().map(|e| edge_id(&e.from, &e.on)).collect();
+            let led: BTreeSet<(&str, &str)> = plan.edges.iter()
+                .map(|e| (e.from.as_str(), e.on.as_str())).collect();
+            prop_assert_eq!(ids.len(), led.len());
         }
 
         /// Neither the language nor the place of a box in the editor changes what is drawn.
