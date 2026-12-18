@@ -39,5 +39,6 @@ arrived cut off after its section 1). Question and answer verbatim:
   „Previously observed HEAD“). Je to nová produktová oblast se sledováním polohy, novou knihovnou
   MapLibre (blokující pravidlo visual-stack ji nezná) a výstrahami. Kdy ji máme začít?"
 - Answer: "Zapsat teď, stavět po pre-alpha (Recommended)"
-- Consequence: ADR 0015 (proposed) and milestone M014 with issues I0111-I0118; no code before
-  the pre-alpha journey test passes on production.
+- Consequence: ADR 0015 (proposed) and milestone M014 with issues I0111-I0123, sliced in the
+  brief's delivery order once its full text arrived; no code before the pre-alpha journey test
+  passes on production.

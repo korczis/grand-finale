@@ -1,18 +1,20 @@
 id: I0116
 milestone: M014
-title: "Guardians configure a session they were delegated"
-slug: guardian-delegation
+title: "MapLibre geofence editor with an offline synthetic map"
+slug: maplibre-editor
 priority: p2
 profile: implementation
 parallel_safe: true
-objective: "A principal delegates session configuration to named guardians within bounds the principal signed; a guardian cannot widen disclosure."
+objective: "Amend visual-stack by ADR 0015; vet tile licence, request privacy and caching; self-host MapLibre; draw circles, polygons, waypoints, corridor tolerance and destinations; preview enter, exit and dwell from the WASM engine; show current, stale and unknown fixes."
 why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
 scope:
-  - "crates/gf-model/"
-  - "crates/gf-engine/"
-depends_on: ["I0111"]
+  - ".ai/repo/rules/project/"
+  - "site/"
+  - "package.json"
+  - "tests/e2e/"
+depends_on: ["I0114", "I0115"]
 acceptance_criteria:
-  - "A test refuses a guardian change that widens recipients or precision beyond the signed bounds"
+  - "The editor loads nothing from another host in the offline fixture, computes no geofence rule in JavaScript, and Playwright drives drawing and a simulated track"
 validation:
   - "cargo test"
   - "npm run test:e2e"

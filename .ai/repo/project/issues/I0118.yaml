@@ -1,19 +1,20 @@
 id: I0118
 milestone: M014
-title: "Safety Sessions pages in both languages with honest status"
-slug: safety-pages
+title: "Safety personas and scenario pages from the registry"
+slug: safety-personas
 priority: p2
 profile: implementation
 parallel_safe: true
-objective: "Bilingual pages, a simulation per session scenario and status badges derived from evidence, linked from the landing's audiences."
+objective: "Parents and guardians, school journeys, babysitting, motorcyclists, hikers, cyclists and runners, solo workers, seniors, late-night travellers: each a story, template, observation types, permission model, failure scenarios, status evidence and a simulation, in Czech and English."
 why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
 scope:
-  - "registry/"
+  - "registry/audiences.toml"
+  - "registry/use_cases.toml"
+  - "xtask/"
   - "site/"
-  - "tests/e2e/"
-depends_on: ["I0115", "I0117"]
+depends_on: ["I0114", "I0115"]
 acceptance_criteria:
-  - "Every Safety Sessions page shows a derived status and links its simulation; cs and en match"
+  - "gen --check refuses a persona without a simulation or a language, and no page is written by hand"
 validation:
   - "cargo test"
   - "npm run test:e2e"

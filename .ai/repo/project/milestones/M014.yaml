@@ -14,6 +14,7 @@ scope:
   - ".ai/repo/"
 acceptance_criteria:
   - "Every issue of M014 is merged and verified on production"
+  - "A user can run Child walking home and Motorcycle ride end to end and replay each in the CLI with the same trace digest"
   - "No public page, JSON or index carries a real location"
 validation:
   - "cargo test"

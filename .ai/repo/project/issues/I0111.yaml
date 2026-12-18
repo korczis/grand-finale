@@ -1,20 +1,19 @@
 id: I0111
 milestone: M014
-title: "A safety session is a plan with a start and an expiry"
+title: "A typed safety session and guardian grant contract"
 slug: session-contract
 priority: p2
 profile: implementation
 parallel_safe: true
-objective: "The plan contract gains a session window (start, expiry, check-in cadence) validated like every other field; evaluation after expiry does nothing."
+objective: "grand-finale.safety-session/v1 and guardian-grant/v1: subject, organizer, guardian, observer and recipient roles; every field ADR 0015 lists; pinned policy and authorization; session-bound nonces; plan/v1 digests unchanged."
 why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
 scope:
   - "crates/gf-model/"
-  - "crates/gf-engine/"
   - "xtask/"
   - "fixtures/"
 depends_on: []
 acceptance_criteria:
-  - "A fixture session evaluates to no effect after its expiry, and a test refuses a session without one"
+  - "Schema tests refuse a session without expiry or recipients, a material change without new authorization, a statement replayed from another session, and every existing plan/v1 fixture keeps its digest"
 validation:
   - "cargo test"
   - "npm run test:e2e"

@@ -1,18 +1,18 @@
 id: I0112
 milestone: M014
-title: "A missed check-in or a lost fix is unknown, never an incident"
-slug: session-unknowns
+title: "Geographic evidence evaluated in Rust"
+slug: geo-evidence
 priority: p2
 profile: implementation
 parallel_safe: true
-objective: "Missed check-ins, stale or missing position fixes and unhealthy channels evaluate to unknown and pause, with scenarios proving each."
+objective: "grand-finale.geo-evidence/v1 with circle, polygon, corridor and zones in GeoJSON; enter, exit, dwell, arrival, deviation, stale, unavailable, revoked and implausible jump, with hysteresis, dwell, accuracy and deterministic ordering."
 why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
 scope:
+  - "crates/gf-model/"
   - "crates/gf-engine/"
-  - "fixtures/scenarios/"
 depends_on: ["I0111"]
 acceptance_criteria:
-  - "Scenarios for a missed check-in, a GPS loss and a stale fix each end paused, never in an incident"
+  - "Property tests hold for distance, containment, corridor proximity and hysteresis; a lost or stale fix at a boundary yields unknown, never exit"
 validation:
   - "cargo test"
   - "npm run test:e2e"

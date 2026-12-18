@@ -14,41 +14,108 @@ provenance:
 # 15. Safety Sessions and geofencing
 
 - **Status:** proposed. Recorded on the owner's order of 2026-12-18 ("GRAND FINALE — SAFETY
-  SESSIONS & GEOFENCING"); the owner chose to record it now and build it after the pre-alpha
-  gate (answer in `owner-answers-2026-12-18.md`). The mission text arrived cut off after its
-  section 1; what follows uses only the part received.
+  SESSIONS & GEOFENCING", with a Czech product brief). The owner chose to record it now and to
+  build it after the pre-alpha gate (answer in `owner-answers-2026-12-18.md`).
 - **Date:** 2026-12-18
+- **Measured at:** `8796ed3` (main). `Role` has only `principal`, `friend` and `coordinator`
+  (`crates/gf-model/src/plan.rs`). The contracts are `plan/v0`, `plan/v1`, `evidence/v1`,
+  `scenario/v1`, `trace/v1`, `connectors/v1`, `academy/v1` and `site-sim/v1`. No geometry,
+  location or guardian concept exists in the crates, registries or fixtures.
 
 ## Context
 
-The owner asked for a new product area, **Grand Finale Safety Sessions**: time-bounded personal
-safety monitoring, delegated guardian configuration, geofencing, check-ins, incident evidence and
-privacy-scoped alerts, with MapLibre GL JS for geospatial editing. Its stated principles: a
-missed check-in is not proof of an accident, disappearance, incapacity or death; an incident
-candidate is not a confirmed crash; an unavailable GPS signal is not proof that someone left a
-geofence; an alert may be issued under an explicitly authorized, limited safety policy and must
-say what is known and what is not; existing disclosure and custody protections are not weakened.
+Grand Finale handles long loss of contact. The owner wants the same engine to cover short,
+bounded safety: a child walking home, a motorcycle ride, a hike, a solo worker. The new area is
+**Grand Finale Safety Sessions**. Its principles, as given:
+
+- A missed check-in is not proof of an accident, disappearance, incapacity or death.
+- An incident candidate is not a confirmed crash.
+- An unavailable GPS signal is not proof that someone left a geofence.
+- An alert may go out under an explicitly authorized, limited safety policy. It must state what
+  is known and what is not.
+- Existing disclosure and custody protections are not weakened.
 
 ## Decision
 
-1. A safety session is a plan with an end: it runs between a declared start and expiry, on the
-   same engine, evidence log and invariants as every other plan (`silence-is-not-death`, R1).
-2. A missed check-in, a lost or stale position fix and an unhealthy channel evaluate to
-   `unknown`, never to an incident; only evidence the policy names can raise an incident
-   candidate, and a candidate is labelled as a candidate in every view and alert.
-3. An alert is a separate effect with its own policy and authorization; its text is derived from
-   the evidence and states the known and the unknown; location precision is limited per
-   recipient by the plan, and every carrier stays simulated until a real adapter is separately
-   authorized.
-4. Location data never enters a public page, static JSON, search index or log of the site; the
-   public demo uses synthetic tracks only.
-5. MapLibre GL JS is a candidate for geospatial editing. It is not in `visual-stack.v1`, and
-   tiles from a third-party CDN would break the rule that every asset is self-hosted; adopting it
-   needs this ADR accepted, the rule amended and a self-hosted or offline tile source.
+1. **One engine, one session.** A safety session is one activated, time-bounded session that
+   references a plan by its digest and revision. It is not a permanent monitoring relationship.
+   It declares:
+   - its id, subject and organizer, and the authorizing principals;
+   - its start, expiry and maximum duration;
+   - optional geographic constraints;
+   - the check-in cadence, the accepted confirmation evidence, and the reminder and escalation
+     deadlines;
+   - the recipients and the permitted location disclosure;
+   - expiry and retention;
+   - cancellation and emergency-stop behaviour.
+
+   The session pins its policy and authorization. Changing recipients, tracking scope or
+   duration is a material change and needs a new authorization. Every statement binds the
+   session id and a nonce, so evidence cannot be replayed into another session. Existing
+   `plan/v1` scenarios keep their meaning and their digests.
+2. **Roles.**
+   - The new roles are subject, organizer, guardian, observer and recipient. One person may
+     hold several of them.
+   - A guardian's authority comes from a scoped, versioned, time-limited grant. The subject can
+     see the grant.
+   - A guardian cannot widen recipients, precision or duration beyond what was signed.
+   - There is no covert mode, no secret contact and no indefinite tracking.
+3. **Geography as evidence, in Rust only.**
+   - Geometries: circle, polygon, route corridor, and start and destination zones, in GeoJSON.
+   - Each sample carries provenance, a timestamp, accuracy, a session binding and freshness.
+   - The engine derives enter, exit, dwell, arrival, route deviation, stale location, GPS
+     unavailable, permission revoked and implausible jump.
+   - It uses coordinate validation, spherical distance, polygon containment, corridor
+     proximity, accuracy uncertainty, hysteresis, minimum dwell, stale rejection and
+     deterministic ordering.
+   - A missing, stale or inaccurate fix is `unknown`, never an exit.
+   - Rhai only selects among normalized outcomes. JavaScript never re-implements these
+     semantics.
+4. **Four authorization classes, enforced separately.**
+   - The classes are (a) a time-bounded private safety notice, (b) private location disclosure,
+     (c) the existing sensitive document release and (d) the existing public disclosure.
+   - A verified SOS may raise (a) without a friend quorum.
+   - A missed scheduled check-in may raise a bounded "unable to establish contact" notice.
+   - Neither may authorize (c) or (d).
+   - S1 and R1 stay unchanged for (c) and (d). The engine refuses any path from a class (a) or
+     (b) trigger to a (c) or (d) effect, and tests prove the refusal.
+   - A device heartbeat is a separate signal from deliberate confirmation that the person is
+     safe.
+5. **Truthful alerts.**
+   - An alert's text is derived from the evidence and states what is known and what is not
+     (for example: "contact lost, the last position is 12 minutes old, the cause is unknown").
+   - An incident candidate is always called a candidate.
+   - Location goes out only when the plan authorizes it, at the authorized precision, and only
+     for alerts by default.
+   - Every simulated alert is labelled SIMULATED. A delivery is never claimed without evidence.
+6. **The limits stated in the product.**
+   - A static Pages app is not an always-on observer.
+   - A browser can demonstrate foreground geolocation only after explicit permission. It cannot
+     promise unattended geofencing while it is suspended.
+   - Unattended alerting needs an independent observer that knows the signed session, the
+     heartbeat schedule, the window, the policy and the recipients, plus a working delivery
+     channel. Both the docs and the UX say so.
+   - Native adapters (iOS Core Location, Android Geofencing, wearable incident evidence,
+     independent delivery) are versioned and inert until they are tested on real devices.
+   - No cross-platform crash-detection API is invented. Wearable fall detection is promised
+     only after its platform's entitlement terms are verified.
+7. **The map.**
+   - MapLibre GL JS is proposed as the geofence editor and renderer. It is never the
+     authorization boundary.
+   - It is not in `visual-stack.v1`. Adopting it means amending that rule, vetting the tile
+     source's licence, request privacy and caching, and shipping an offline synthetic map
+     fixture so the demo and the tests need no third-party tile host.
+   - No real coordinates appear in a public artifact, a shared URL or a log.
 
 ## Consequences
 
-- Milestone M014 records the work as issues; none starts before the pre-alpha journey test
-  passes on production.
-- Open until the rest of the mission text arrives: the alert recipients' model, retention of
-  session evidence, and which incident signals (if any) a policy may name.
+- Milestone M014 delivers in the order of the brief: the contract, geo evidence, the
+  authorization classes, the child walking home scenario, the motorcycle ride scenario, the map
+  editor, the workflow and trace sync, the persona pages, browser/CLI equivalence, the security,
+  privacy and accessibility evidence, then the release candidate. Native contracts and the
+  independent witness are their own slices.
+- The two reference scenarios are complete before the catalogue grows to the other seven
+  personas.
+- Nothing starts before the pre-alpha journey test passes on production. Real device
+  monitoring and real notifications stay outside pre-alpha unless they are separately verified
+  and authorized.

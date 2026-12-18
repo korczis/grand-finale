@@ -1,0 +1,23 @@
+id: I0120
+milestone: M014
+title: "Security, privacy and accessibility evidence for Safety Sessions"
+slug: safety-verification
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "The twenty required cases from the brief (from valid arrival to forged location evidence) as scenarios; SIMULATED on every alert; location scope and expiry; axe in light and dark."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - "fixtures/"
+  - "crates/"
+  - "tests/e2e/"
+depends_on: ["I0119"]
+acceptance_criteria:
+  - "Each of the twenty cases has a named test, and a gate refuses an alert view without SIMULATED or with a location outside its scope"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

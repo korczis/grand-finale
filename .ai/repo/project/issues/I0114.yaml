@@ -1,19 +1,20 @@
 id: I0114
 milestone: M014
-title: "An incident candidate is labelled a candidate everywhere"
-slug: incident-candidate
+title: "Reference scenario: child walking home"
+slug: scenario-child-walking-home
 priority: p2
 profile: implementation
 parallel_safe: true
-objective: "Only evidence a policy names raises an incident candidate; traces, pages and alerts call it a candidate, never a confirmed incident."
+objective: "Departure 15:00, arrival 15:40, destination geofence, arrival check-in, reminder at +5, parent alert at +10, optional second contact, explicit expiry of location sharing; a child-facing view of the session, recipients, remaining time, complete and SOS."
 why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
 scope:
+  - "fixtures/"
   - "crates/gf-engine/"
+  - "registry/"
   - "site/"
-  - "tests/e2e/"
-depends_on: ["I0112"]
+depends_on: ["I0112", "I0113"]
 acceptance_criteria:
-  - "A check refuses the words confirmed crash, accident or death next to a candidate in any view"
+  - "Scenarios for arrival, on-time, delayed and missed check-in, GPS unavailable, expiry and SOS each end as specified; a GPS-unavailable alert never implies danger"
 validation:
   - "cargo test"
   - "npm run test:e2e"

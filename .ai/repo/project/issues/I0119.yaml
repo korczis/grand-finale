@@ -1,0 +1,23 @@
+id: I0119
+milestone: M014
+title: "Browser and CLI give the same safety trace"
+slug: safety-cli-parity
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Both reference scenarios run through the Rust engine in the browser and the CLI, export and re-import, and replay to the same trace digest."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - "crates/gf-cli/"
+  - "crates/gf-wasm/"
+  - "tests/e2e/"
+depends_on: ["I0114", "I0115"]
+acceptance_criteria:
+  - "A Playwright test exports each scenario and the CLI replays it to the digest the browser showed"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

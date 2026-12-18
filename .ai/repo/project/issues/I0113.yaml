@@ -1,19 +1,19 @@
 id: I0113
 milestone: M014
-title: "Geofences as plan data, evaluated on synthetic tracks"
-slug: geofence-model
+title: "Four authorization classes, S1 and R1 unchanged"
+slug: safety-effect-classes
 priority: p2
 profile: implementation
 parallel_safe: true
-objective: "Circle and polygon geofences in the plan; an exit is evidence only from a fresh, accurate fix; no fix means unknown."
+objective: "Private safety notice, private location disclosure, sensitive release and public disclosure enforced separately; SOS raises a notice without quorum; a missed check-in raises only a bounded notice; heartbeat distinct from confirmation; grand-finale.safety-alert/v1."
 why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
 scope:
   - "crates/gf-model/"
   - "crates/gf-engine/"
-  - "fixtures/"
-depends_on: ["I0112"]
+  - "registry/connectors.toml"
+depends_on: ["I0111"]
 acceptance_criteria:
-  - "A synthetic track that loses its fix at the boundary yields unknown, one that leaves with fresh fixes yields an exit"
+  - "A test refuses every path from a safety trigger to a sensitive or public effect, and the existing S1 and R1 tests pass unmodified"
 validation:
   - "cargo test"
   - "npm run test:e2e"

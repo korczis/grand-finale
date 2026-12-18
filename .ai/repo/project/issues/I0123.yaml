@@ -1,0 +1,22 @@
+id: I0123
+milestone: M014
+title: "Safety Sessions pre-alpha release-candidate evidence"
+slug: safety-release-candidate
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "The section 14 journey on production: pick a scenario, set the window and recipients, edit regions and check-ins, see the workflow, validate, simulate, inspect each contact's message, export, re-import and replay in the CLI with the same digest."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - "tests/e2e/"
+  - ".ai/repo/project/"
+depends_on: ["I0117", "I0118", "I0120", "I0121", "I0122"]
+acceptance_criteria:
+  - "One Playwright journey covers every step on production, with screenshots and the limitations listed"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
