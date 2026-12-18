@@ -31,12 +31,13 @@ const MISSION = {
   'no-agreement': 'paused', 'cancel-during-hold': 'cancelled', 'partition-recovery': 'effected',
 };
 
+// One test per situation: the runner's time limit then bounds a situation, not their number.
 for (const [lang, url] of PAGES) {
-  test(`every situation plays in step: graph, timeline, explanation and rule (${lang})`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.goto(BASE + url);
-    await ready(page);
-    for (const [id, end] of Object.entries(MISSION)) {
+  for (const [id, end] of Object.entries(MISSION)) {
+    test(`a situation plays in step: graph, timeline, explanation and rule (${lang}, ${id})`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await page.goto(BASE + url);
+      await ready(page);
       const c = kase(id, lang);
       expect(c.end, id).toBe(end);
       await page.locator(`[data-case="${id}"]`).click();
@@ -56,9 +57,9 @@ for (const [lang, url] of PAGES) {
         if (s.n < c.steps.length) await page.keyboard.press('ArrowRight');
       }
       expect(new URL(page.url()).searchParams.get('case')).toBe(id);
-    }
-    expect(page.consoleErrors).toEqual([]);
-  });
+      expect(page.consoleErrors).toEqual([]);
+    });
+  }
 }
 
 test('a handover is shown only after friends and servers agreed and the hold ended', async () => {
