@@ -732,7 +732,7 @@ test('a connection is made without drawing, and one that changes nothing keeps t
 
   // A click on a card in the drawing chooses it as well.
   await start.click();
-  await page.evaluate(() => document.querySelector('[data-editor=graph] [x-ref=canvas]').__gf.cy.$id('release').emit('tap'));
+  await page.evaluate(() => { document.querySelector('[data-editor=graph] [x-ref=canvas]').__gf.cy.$id('release').emit('tap'); });
   await expect(page.locator('[data-field="friends.on:collected"]')).toHaveValue('release');
   await expect(auth).toContainText('invalid');
   expect(page.consoleErrors).toEqual([]);
