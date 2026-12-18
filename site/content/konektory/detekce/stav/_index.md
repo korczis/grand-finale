@@ -66,13 +66,13 @@ value = "proposed"
 [[extra.values]]
 count = 0
 label = "popsáno"
-text = "Smlouva je sepsaná a zaregistrovaná: jádro ví, co by konektor potřeboval, ale odmítne ho spustit. Nic neběží."
+text = "Rozhraní je popsané a zaregistrované: jádro ví, co by konektor potřeboval, ale odmítne ho spustit. Nic neběží."
 value = "documented"
 
 [[extra.values]]
 count = 0
 label = "ilustrováno"
-text = "Ukázáno obrázkem nebo průchodem, ne jádrem. Pomáhá pochopit, ale nic nepočítá."
+text = "Ukázáno na obrázku nebo v ukázce, ne jádrem. Pomáhá pochopit, ale nic nepočítá."
 value = "illustrated"
 
 [[extra.values]]
