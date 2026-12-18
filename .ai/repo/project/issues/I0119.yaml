@@ -1,23 +1,21 @@
 id: I0119
 milestone: M014
-title: "Browser and CLI give the same safety trace"
-slug: safety-cli-parity
-priority: p2
+title: "CLI: simulate a safety session"
+slug: safety-cli
+priority: p0
 profile: implementation
 parallel_safe: true
-objective: "Both reference scenarios run through the Rust engine in the browser and the CLI, export and re-import, and replay to the same trace digest."
-why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day."
+objective: "grand-finale safety simulate <session> <observations> --now prints the trace and its digest."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
 scope:
   - "crates/gf-cli/"
-  - "crates/gf-wasm/"
-  - "tests/e2e/"
-depends_on: ["I0114", "I0115"]
+depends_on: ["I0132"]
 acceptance_criteria:
-  - "A Playwright test exports each scenario and the CLI replays it to the digest the browser showed"
+  - "CLI tests replay both reference fixtures to their recorded digests"
 validation:
   - "cargo test"
   - "npm run test:e2e"
 evidence_required:
-  - "the served commit and a real-browser check on production"
+  - "the merged pull request and its green CI"
 created_at: 2026-12-18
 updated_at: 2026-12-18

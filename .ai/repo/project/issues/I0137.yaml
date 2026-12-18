@@ -1,0 +1,22 @@
+id: I0137
+milestone: M014
+title: "A safety alert that says what is known and unknown"
+slug: safety-alert
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "grand-finale.safety-alert/v1: event type, certainty, last observation time, location only if authorized, next step, and delivery state simulated, attempted, acknowledged or failed, never invented."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+depends_on: ["I0133"]
+acceptance_criteria:
+  - "Each alert fixture renders its unknowns and SIMULATED, and no alert claims delivery without evidence"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

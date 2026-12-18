@@ -6,7 +6,7 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "Versioned inert contracts for iOS Core Location, Android Geofencing, wearable incident evidence and independent delivery, each with its verified platform permission and entitlement terms (wearable fall detection included) and sources."
-why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day; split further by its owner when started."
 scope:
   - "crates/gf-engine/src/adapters.rs"
   - "registry/connectors.toml"

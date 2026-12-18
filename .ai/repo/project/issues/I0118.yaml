@@ -6,7 +6,7 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "Parents and guardians, school journeys, babysitting, motorcyclists, hikers, cyclists and runners, solo workers, seniors, late-night travellers: each a story, template, observation types, permission model, failure scenarios, status evidence and a simulation, in Czech and English."
-why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day; split further by its owner when started."
 scope:
   - "registry/audiences.toml"
   - "registry/use_cases.toml"
