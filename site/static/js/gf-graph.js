@@ -463,7 +463,7 @@
        * A result that a later call overtook is dropped. */
       async layout() {
         const run = ++this.seq;
-        const width = this.$refs.canvas.clientWidth || 320;
+        const width = (this.$refs.canvas.clientWidth || 320) - this.inset();
         let size = width < 640 ? SIZES.compact : SIZES.wide;
         let dir = 'RIGHT';
         let laid = await layOut(elkGraph(this.graph, dir, size, width));
@@ -505,6 +505,7 @@
         if (this.wiring) this.offer();
         this.fig.dataset.dir = dir;
         this.fig.dataset.scale = this.cy.zoom().toFixed(2);
+        this.fig.dataset.width = this.$refs.canvas.clientWidth;
       },
       /** The height left for the canvas once its player (or the figure itself) stands right under
        * the site's bar, where a deep link and every step bring the page. */
@@ -512,6 +513,13 @@
         const top = (this.fig.closest('#player') ?? this.fig).getBoundingClientRect().top;
         const above = this.$refs.canvas.getBoundingClientRect().top - top;
         return innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - above - 16;
+      },
+      /** The width the figure's own buttons take from the drawing: a player on a wide screen lays
+       * them over the canvas's start edge; everywhere else they stand above it. */
+      inset() {
+        const tools = this.fig.querySelector('[role="toolbar"]');
+        if (getComputedStyle(tools).position !== 'absolute') return 0;
+        return Math.ceil(tools.getBoundingClientRect().right - this.$refs.canvas.getBoundingClientRect().left);
       },
       /** The controls of the player this drawing stands in; null outside of one. */
       bar() {
@@ -530,7 +538,8 @@
       /** The whole drawing; one taller than the canvas (a height limit) fits the width and
        * starts at the top, the current step then keeps itself in view. */
       fit() {
-        const w = this.cy.width();
+        const left = this.inset();
+        const w = this.cy.width() - left;
         const bb = this.cy.elements().boundingBox();
         // The margin holds the current step's highlight (border and underlay), so it never
         // reaches past the canvas.
@@ -538,10 +547,15 @@
         const z = Math.min(1, (w - 2 * pad) / bb.w);
         if (!this.whole && !this.full && bb.h * z > this.cy.height() - 2 * pad) {
           this.cy.zoom(z);
-          this.cy.pan({ x: (w - bb.w * z) / 2 - bb.x1 * z, y: pad - bb.y1 * z });
+          this.cy.pan({ x: left + (w - bb.w * z) / 2 - bb.x1 * z, y: pad - bb.y1 * z });
         } else {
           this.cy.fit(undefined, pad);
           if (this.cy.zoom() > 1 && !this.full) this.cy.zoom(1) && this.cy.center();
+          // Beside the buttons, not under them: as small as that takes, and no further right.
+          const most = (w - 2 * pad) / bb.w;
+          if (left && this.cy.zoom() > most) this.cy.zoom(most) && this.cy.center();
+          const under = left + pad - this.cy.elements().renderedBoundingBox().x1;
+          if (left && under > 0) this.cy.panBy({ x: under, y: 0 });
         }
         this.home = this.cy.zoom();
         this.cy.minZoom(this.home / 2);

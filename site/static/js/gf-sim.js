@@ -780,7 +780,8 @@
     // A rule's two examples, run again here (I0173): the reader picks the accepted or the refused
     // one, switches its events off or on, and the engine says what this rule decided. The plan,
     // the scenario and the build's trace digest load with the engine, on the first run.
-    Alpine.data('gfRuleRun', (url, count) => ({
+    Alpine.data('gfRuleRun', (url, count, ends) => ({
+      ends, // the site's words for every way a run can end, by the engine's own name
       pick: 0,
       off: Array.from({ length: count }, () => []),
       busy: false,
@@ -789,25 +790,37 @@
       toggle(example, n, on) {
         const off = this.off[example].filter((x) => x !== n);
         this.off[example] = on ? off : [...off, n];
+        this.result = null; // it was the answer to the events as they were
       },
       async run() {
+        const { pick } = this;
+        const off = this.off[pick];
+        // toggle() writes a new list, so the same list means the same events.
+        const asked = () => this.pick === pick && this.off[pick] === off;
         this.busy = true;
         this.error = '';
         try {
           const [call, data] = await Promise.all([load(), fetchJson(url)]);
-          const ex = data.examples[this.pick];
-          const events = ex.scenario.events.filter((_, i) => !this.off[this.pick].includes(i));
-          const r = call({ op: 'simulate', plan: ex.plan, scenario: { ...ex.scenario, events } });
+          if (!asked()) return;
+          const ex = data.examples[pick];
+          const simulate = (events) => call({ op: 'simulate', plan: ex.plan, scenario: { ...ex.scenario, events } });
+          const all = ex.scenario.events;
+          const r = simulate(all.filter((_, i) => !off.includes(i)));
           const own = (e) => data.engine_rules.some((x) => x === e.rule || (x.endsWith('.') && e.rule.startsWith(x)));
           const named = (e) => e.rule === ex.expect.rule && e.kind === ex.expect.kind;
+          const decided = (run) => run.trace.events.map((e, n) => ({ n, ...e })).filter((e) => own(e) || named(e));
+          // What the reader sees of a run: how it ended and what this rule decided in it.
+          const told = (run) => JSON.stringify([run.ending, decided(run).map((e) => [e.kind, e.rule, e.detail])]);
           this.result = {
-            state: r.trace.status.state,
+            end: r.ending,
             same: r.trace.trace_digest === ex.expect.trace_digest,
-            decided: r.trace.events.map((e, n) => ({ n, ...e })).filter((e) => own(e) || named(e)),
+            // A switch that moves nothing must not look broken: the same run with every event tells.
+            unmoved: off.length > 0 && told(r) === told(simulate(all)),
+            decided: decided(r),
           };
         } catch (e) {
           this.result = null;
-          this.error = String(e.message || e);
+          if (asked()) this.error = String(e.message || e);
         } finally {
           this.busy = false;
         }

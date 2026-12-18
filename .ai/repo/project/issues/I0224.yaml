@@ -1,0 +1,28 @@
+id: I0224
+title: "A link to the code opens the code the page was built from"
+slug: code-links-open-the-served-commit
+milestone: M011
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Every link from the site to a file of this repository names the commit the site was built from, so its line is the line the page speaks of."
+why: "A rule page names the function and the test that enforce it at their lines (I0173) and links them at blob/main. The site names one commit, main moves on, and between two deploys the line can belong to other code. Found on production at 81ed578e on 2026-12-18."
+current_state: "xtask/src/site.rs writes blob/main/<path> into the generated content. The generator cannot name the commit: its output is committed, so the commit that will carry it does not exist yet. The build does know it: scripts/vendor/site-kit/seo.mjs takes --commit and writes build.json."
+desired_state: "The site build replaces blob/main by blob/<commit> in the built pages, next to the SEO step that already gets the commit, and the link gate refuses a built page that still names main."
+scope:
+  - "scripts/site-build.mjs"
+  - "scripts/link-graph.mjs"
+  - "tests/e2e/"
+  - ".github/workflows/"
+non_scope:
+  - "README and docs, which are read on GitHub beside main"
+depends_on: []
+acceptance_criteria:
+  - "No built page holds a link to blob/main of this repository; the check lists the pages when the build step is left out"
+  - "On production the linked line of every rule's function and test holds that function and that test at the served commit"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and the production walk over the rule pages"
+created_at: 2026-12-18
+updated_at: 2026-12-18
