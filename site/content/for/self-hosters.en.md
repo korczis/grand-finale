@@ -39,7 +39,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.also]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule, and two signatures that would do elsewhere end in a pause here."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -679,7 +679,7 @@ status = "implemented"
 title = "A safe path to an effect"
 
 [extra.use_case]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"

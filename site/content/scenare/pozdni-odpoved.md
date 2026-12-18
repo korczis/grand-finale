@@ -26,7 +26,7 @@ situation = "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni.
 table = [["Běžný průběh", "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď.", "Cyklus je odvolaný, předání se nespustí.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odpověď na výzvu jiného cyklu", "Nepočítá se", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odpověď až po účinku", "Zaznamenána jako pozdní", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Pozdní odpověď cyklus zastaví"
 title_tag = "Pozdní odpověď cyklus zastaví · Grand Finale"
-views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
@@ -382,4 +382,49 @@ node_kind = "schedule"
 offset = "+8d"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.story]
+course = "Okno skončilo bez odpovědi a plán oslovil tři přátele. Ana podepsala, že Kláru nezastihla. Na druhý podpis se ještě čekalo, když přišla Klářina odpověď, 1 den po termínu. Plán ověřil její klíč i to, že patří k této výzvě. Zapsal ji jako pozdní, ale platnou, a cyklus zavřel. Servery se vůbec nezapojily."
+limit = "Ověřené ticho neznamená, že Klára výzvu viděla. Znamená jen, že cesty k ní podle hlášení fungovaly. Kdo ví, že bude mimo déle, ať si nastaví delší okno. Odpověď, která přijde až po předání, se jen zapíše a nic nevrátí."
+name = "Klára"
+paragraph = "Klára byla týden na hřebeni bez signálu a okno na odpověď jí uteklo. Cesty k ní přitom podle hlášení fungovaly, a plán se proto zeptal přátel. Ana už po 2 hodinách podepsala, že Kláru nezastihla. Jenže druhý den sešla Klára do údolí a podepsala odpověď na původní výzvu. Přišla pozdě, ale platila. Plán cyklus zavřel, na další přátele nečekal a nikdo nic nedostal."
+perex = "Klára fotí v horách a na výzvu odpoví pozdě. Plán se mezitím začal ptát přátel. Nevadí: dokud se nic nepředalo, platí i pozdní odpověď."
+sentence = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
+setup = "Výzva přijde každých 14 dní a na odpověď je 7 dní. Když termín uplyne, plán se nejdřív ptá přátel a dává jim 3 dny. Po celou tu dobu i během ochranné lhůty smí Klára odpovědět pozdě. Stačí platná odpověď na stejnou výzvu. Platná pozdní odpověď má stejnou váhu jako odvolání."
+stakes = "Klára, vymyšlená postava, fotí v horách a občas je pár dní mimo dosah. Kdyby se odmlčela nadlouho, mají její podklady dostat redaktor a právník. Nechce ale, aby se rozjely jen kvůli zpožděnému sestupu. A nechce kvůli tomu každý týden hlídat hodiny."
+
+[[extra.story.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+7d2h"
+times = 1
+
+[[extra.story.moments]]
+label = "Pozdní platná odpověď: odvolání"
+offset = "+8d"
+times = 1
+
+[[extra.story.moments]]
+label = "Cyklus uzavřen"
+offset = "+8d"
+times = 1
 +++

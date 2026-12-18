@@ -197,7 +197,7 @@ path = "en/for/journalists/"
 title = "A journalist off the grid: an outage is not silence"
 
 [extra.use_case]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"

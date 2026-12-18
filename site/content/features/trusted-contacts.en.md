@@ -97,14 +97,14 @@ status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.use_cases]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"

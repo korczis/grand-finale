@@ -541,7 +541,7 @@ path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [extra.use_case]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan each see something else, so the plan waits until two of three agree."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"

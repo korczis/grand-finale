@@ -45,7 +45,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.also]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -522,7 +522,7 @@ status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
 [extra.use_case]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"

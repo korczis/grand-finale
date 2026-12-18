@@ -15,6 +15,8 @@ mod cases;
 mod connectors;
 #[path = "exceptions.rs"]
 mod exceptions;
+#[path = "stories.rs"]
+mod stories;
 #[path = "templates.rs"]
 pub mod templates;
 
@@ -32,8 +34,9 @@ use std::path::Path;
 pub const LANGS: [&str; 2] = ["cs", "en"];
 /// The switchable views of a scenario page, in order; the first is the default
 /// (project.presentation-doctrine, line 2). `gf/use_case.html` renders one panel for each.
-const SCENARIO_VIEWS: [&str; 7] = [
+const SCENARIO_VIEWS: [&str; 8] = [
     "story",
+    "a4",
     "flow",
     "timeline",
     "decisions",
@@ -377,6 +380,7 @@ struct Registry {
     audiences: Vec<Audience>,
     use_cases: Vec<UseCase>,
     exceptions: Vec<exceptions::Run>,
+    stories: Vec<stories::Story>,
     features: Vec<Feature>,
     rules: Vec<Rule>,
     arch: Vec<Arch>,
@@ -402,6 +406,7 @@ impl Registry {
             audiences: load::<AudienceFile>(root, "registry/audiences.toml")?.audience,
             use_cases: load::<UseCaseFile>(root, "registry/use_cases.toml")?.use_case,
             exceptions: load::<exceptions::RunFile>(root, "registry/exceptions.toml")?.run,
+            stories: load::<stories::StoryFile>(root, "registry/stories.toml")?.story,
             features: load::<FeatureFile>(root, "registry/features.toml")?.feature,
             rules: load::<RuleFile>(root, "registry/rules.toml")?.rule,
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
@@ -774,6 +779,11 @@ impl Ctx<'_> {
     fn use_case(&self, id: &str) -> Option<&UseCase> {
         self.reg.use_cases.iter().find(|a| a.id == id)
     }
+    /// The use case's story: `check_registry` refuses one without it.
+    fn story(&self, id: &str) -> &stories::Story {
+        let told = self.reg.stories.iter().find(|s| s.use_case == id);
+        told.expect("checked")
+    }
     fn feature(&self, id: &str) -> Option<&Feature> {
         self.reg.features.iter().find(|a| a.id == id)
     }
@@ -783,7 +793,7 @@ impl Ctx<'_> {
 
     fn link_use_case(&self, id: &str, lang: &str) -> Value {
         let u = self.use_case(id).expect("checked");
-        json!({"id": u.id, "title": u.get(lang).title, "description": u.get(lang).description,
+        json!({"id": u.id, "title": u.get(lang).title, "description": self.story(id).get(lang).sentence,
                "path": route(Kind::UseCase, lang, Some(slug(lang, &u.slug_cs, &u.slug_en))),
                "sim": route(Kind::Simulation, lang, Some(slug(lang, &u.slug_cs, &u.slug_en)))})
     }
@@ -1696,6 +1706,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("use_case"));
             extra.insert("id".into(), json!(u.id));
+            let told = ctx.story(&u.id);
+            extra.insert("story".into(), told.page(lang, &st));
             extra.insert("situation".into(), json!(t.situation));
             extra.insert("outcome".into(), json!(t.outcome));
             extra.insert("actors".into(), json!(t.actors));
@@ -1733,7 +1745,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(format!("{}: {}", ui("timeline"), t.title)),
             );
             items.push(
-                json!({"title": t.title, "description": t.description, "path": path,
+                json!({"title": t.title, "description": told.get(lang).sentence, "path": path,
                               "state": summary["state"], "state_label": summary["state_label"]}),
             );
             sim_items.push(
@@ -2546,6 +2558,30 @@ fn check_registry(ctx: &mut Ctx) {
             if !(3..=4).contains(&n) {
                 probs.push(format!("audience '{}' ({l}): {n} steps, want 3 to 4", a.id));
             }
+        }
+    }
+    for u in &reg.use_cases {
+        let told: Vec<&stories::Story> =
+            (reg.stories.iter().filter(|s| s.use_case == u.id)).collect();
+        match (told.as_slice(), ctx.sims.get(&u.scenario)) {
+            ([one], Some(sim)) => {
+                let truth =
+                    stories::true_durations(&sim.plan, &sim.scenario_json, &sim.trace.events);
+                probs.extend(stories::problems(one, &truth));
+            }
+            (all, _) => probs.push(format!(
+                "registry/stories.toml: {} has {} stories, not one",
+                u.id,
+                all.len()
+            )),
+        }
+    }
+    for s in &reg.stories {
+        if !reg.use_cases.iter().any(|u| u.id == s.use_case) {
+            probs.push(format!(
+                "registry/stories.toml: no use case '{}'",
+                s.use_case
+            ));
         }
     }
     for u in &reg.use_cases {

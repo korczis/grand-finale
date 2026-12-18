@@ -26,7 +26,7 @@ situation = "Všechny podmínky jsou splněné a běží 24hodinová ochranná l
 table = [["Běžný průběh", "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání.", "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání podepsané cizím klíčem", "Odmítnuto, předání pokračuje", ["Dojde k předání (simulace)"]], ["Výjimka", "Odvolání po předání", "Zaznamená se jako pozdní, historie se nepřepisuje", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
 title_tag = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
@@ -950,4 +950,79 @@ node_kind = "schedule"
 offset = "+10d12h"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.story]
+course = "Ana a Ben podepsali, že Petru nezastihli. Když okno přátel skončilo, dva servery potvrdily stejný stav a lhůta se rozběhla. Uplynulo 11 hodin a přišlo odvolání. Plán ověřil, že ho podepsal Petřin klíč, zapsal ho a cyklus zavřel. K předání nedošlo. Příští výzva přijde v běžném termínu."
+limit = "Odvolání musí přijít před koncem lhůty. Po předání se už jen zapíše a nic nevrátí. Předání šifrovaného balíku je zatím návrh a simulace pracuje s vymyšleným dokumentem. Plán nechrání Petřinu anonymitu a nenahradí právní radu."
+name = "Petra"
+paragraph = "Petra 7 dní neodpověděla a dva přátelé podepsali, že ji nezastihli. Shodly se i servery a začala běžet ochranná lhůta 24 hodin. Po 11 hodinách se Petra dostala ke svému klíči. Je v pořádku a o balíku chce rozhodnout sama. Podepsala odvolání, plán ho přijal a cyklus zavřel. Redaktor ani právník nic nedostali a Petra nemusela nikomu nic vysvětlovat."
+perex = "Petra byla pár dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
+sentence = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
+setup = "Plán čeká na 7 dní ověřeného ticha, na podpisy dvou ze tří přátel a na shodu dvou ze tří serverů. Ani potom ale nekoná hned. Nejdřív běží ochranná lhůta 24 hodin. Když během ní přijde odvolání podepsané Petřiným klíčem, vyhraje vždy. Nezáleží na tom, kolik podmínek už bylo splněno."
+stakes = "Petra, vymyšlená postava, připravila důvěrný balík pro redaktora a právníka. Oba si vybrala sama. Pak skončila v nemocnici bez telefonu a nereagovala na nikoho. Nejhorší by bylo, kdyby balík odešel ve chvíli, kdy už je zpátky a chce o něm rozhodnout sama."
+
+[[extra.story.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.story.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.story.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.story.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.story.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.story.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.story.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.story.moments]]
+label = "Tvoje odvolání: nic se nestane"
+offset = "+10d12h"
+times = 1
+
+[[extra.story.moments]]
+label = "Cyklus uzavřen"
+offset = "+10d12h"
+times = 1
 +++

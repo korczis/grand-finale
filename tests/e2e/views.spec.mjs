@@ -1,11 +1,11 @@
-// A scenario page shows one engine run in seven views (I0046). Every view is checked against the
+// A scenario page shows one engine run in eight views (I0046, I0189). Every view is checked against the
 // run's own files, and the view and the step are both in the address.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, expect, ROOT, test } from './fixtures.mjs';
 
-const VIEWS = ['story', 'flow', 'timeline', 'decisions', 'audit', 'legal', 'developer'];
+const VIEWS = ['story', 'a4', 'flow', 'timeline', 'decisions', 'audit', 'legal', 'developer'];
 const ARCHIVE = { cs: 'scenare/predani-digitalniho-archivu/', en: 'en/use-cases/digital-archive-handover/' };
 const pages = (dir, en) => readdirSync(path.join(ROOT, 'site/content', dir))
   .filter((f) => f.endsWith('.md') && !f.startsWith('_') && f.endsWith('.en.md') === en)
@@ -20,7 +20,7 @@ const shown = (page) => page.locator('[data-view]').evaluateAll((all) => all.fil
 const step = (page) => page.evaluate(() => document.querySelector('[data-scenario-views]').parentElement._x_dataStack[0].step);
 const query = (page, key) => new URL(page.url()).searchParams.get(key);
 
-test('every scenario page in both languages offers the same seven views of one run', async ({ page }) => {
+test('every scenario page in both languages offers the same views of one run', async ({ page }) => {
   expect(ALL.length).toBeGreaterThanOrEqual(24);
   for (const url of ALL) {
     await open(page, url);
@@ -83,7 +83,7 @@ test('the decision table shows how the engine ended each exception', async ({ pa
 test('the tabs follow the keyboard and never move the simulation', async ({ page }) => {
   await open(page, `${ARCHIVE.en}?view=flow&step=3`);
   await page.locator('[data-tab="flow"]').focus();
-  for (const [key, v] of [['ArrowRight', 'timeline'], ['ArrowLeft', 'flow'], ['ArrowLeft', 'story'], ['ArrowLeft', 'developer'], ['Home', 'story'], ['End', 'developer'], ['x', 'developer']]) {
+  for (const [key, v] of [['ArrowRight', 'timeline'], ['ArrowLeft', 'flow'], ['ArrowLeft', 'a4'], ['ArrowLeft', 'story'], ['ArrowLeft', 'developer'], ['Home', 'story'], ['End', 'developer'], ['x', 'developer']]) {
     await page.keyboard.press(key);
     await expect(page.locator(`[data-tab="${v}"]`), key).toBeFocused();
     await expect.poll(() => shown(page), key).toEqual([v]);

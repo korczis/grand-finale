@@ -25,7 +25,7 @@ situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva
 table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace", ["Cyklus běží dál"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
 title_tag = "Výpadek kontaktu: neznámý stav místo eskalace · Grand Finale"
-views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -411,4 +411,34 @@ node_kind = "pause"
 offset = "+7d"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.story]
+course = "První 2 dny bylo všechno v pořádku. Pak spadla SMS brána. Hlídání cesty přes Git po celou dobu mlčelo, a chybějící hlášení se nepočítá jako dobrá zpráva. Když okno skončilo, byl ověřený jen e-mail. Plán zapsal neznámý stav a zastavil se. Přátelé nedostali žádnou žádost a podklady zůstaly, kde byly."
+limit = "Pauza není ochrana. Plán Tomáše nehledá, nikoho nevaruje a o jeho bezpečí nic neví. Sám se znovu nerozběhne: čeká na člověka a na nově podepsanou verzi plánu. Kdo chce pomoc v terénu, potřebuje jiný nástroj."
+name = "Tomáš"
+paragraph = "Výzva odešla Tomášovi třemi cestami. E-mail fungoval celých 7 dní. SMS brána po 2 dnech vypadla a o cestě přes Git nepřišlo jediné hlášení. Plán chce mít ověřené aspoň dvě cesty, tady byla jen jedna. Odpověď nepřišla, ale nejde říct, jestli výzvu vůbec bylo kde číst. Stav je proto neznámý. Plán se zastavil, přátel se neptal a nikomu nic nepředal."
+perex = "Tomáš je na reportáži a neodpovídá. Jenže SMS brána mezitím vypadla a o cestě přes Git nikdo nic neví. Plán proto neřekne, že Tomáš mlčí. Řekne, že neví."
+sentence = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
+setup = "Výzva chodí každých 14 dní a na odpověď je 7 dní. Ticho se počítá jen tehdy, když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly. Jinak plán nesmí pokračovat. Neptá se přátel, nehledá náhradní vysvětlení a nic nepředá. Místo toho se zastaví."
+stakes = "Tomáš, vymyšlená postava, píše reportáž v kraji se slabým signálem. Pro vážný případ má nachystané podklady pro redaktora a právníka. Falešný poplach by mu ublížil: přátelé by ho začali hledat a jeho práce by odešla dřív, než je hotová. A to všechno jen kvůli rozbité bráně."
+
+[[extra.story.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Neznámý stav: pozorování neúplné"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Plán pozastaven"
+offset = "+7d"
+times = 1
 +++

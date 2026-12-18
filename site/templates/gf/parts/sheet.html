@@ -1,0 +1,22 @@
+{#- A scenario's story on one A4 sheet (I0189). The prose is the registry's; the timeline, the
+    exceptions and the source line come from the engine's run. Printing the page from any view
+    prints this sheet alone (styles/app.css, @media print). -#}
+<article class="mx-auto mt-4 max-w-[210mm] rounded-base border border-default bg-neutral-primary p-5 text-base text-body shadow-xs md:p-10" data-sheet>
+  <p class="gf-kicker">{{ ex.story.name }} · {{ trans(key="fictional", lang=lang) }} · {{ trans(key="sheet_simulated", lang=lang) }}</p>
+  <h3 class="mt-2 text-2xl font-bold text-heading">{{ ctx.title }}</h3>
+  <p class="mt-3 text-lg font-medium text-heading" data-sheet-lead>{{ ex.story.perex }}</p>
+  {%- for part in ["stakes", "setup", "course", "limit"] %}
+  <section class="mt-5" data-sheet-part="{{ part }}"><h4 class="font-semibold text-heading">{{ trans(key="sheet_" ~ part, lang=lang) }}</h4><p class="mt-1">{{ ex.story[part] }}</p></section>
+  {%- endfor %}
+  <div class="mt-6 grid gap-6 border-t border-default pt-5 sm:grid-cols-2" data-sheet-run>
+    <section><h4 class="font-semibold text-heading">{{ trans(key="sheet_moments", lang=lang) }}</h4>
+      <ol class="mt-2 space-y-1 text-sm" data-sheet-moments>{% for m in ex.story.moments %}
+        <li class="flex gap-3"><span class="w-16 shrink-0 font-mono">{{ m.offset }}</span><span>{{ m.label }}{% if m.times > 1 %} ({{ m.times }}×){% endif %}</span></li>{% endfor %}
+      </ol></section>
+    <section><h4 class="font-semibold text-heading">{{ trans(key="sheet_else", lang=lang) }}</h4>
+      <dl class="mt-2 space-y-2 text-sm" data-sheet-else>{% for row in ex.table %}{% if not loop.first %}
+        <div><dt class="font-medium text-heading">{{ row[1] }}</dt><dd>{{ row[2] }}</dd></div>{% endif %}{% endfor %}
+      </dl></section>
+  </div>
+  <p class="mt-6 border-t border-default pt-3 text-sm text-body-subtle" data-sheet-source>{{ trans(key="sheet_source", lang=lang) }} <span class="break-all font-mono">{{ ex.sim.scenario }}, {{ ex.sim.trace_digest }}</span><br><span class="break-all">{{ ctx.permalink | safe }}</span></p>
+</article>

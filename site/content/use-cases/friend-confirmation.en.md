@@ -25,7 +25,7 @@ situation = "The window elapses with no reply; the channels were healthy. During
 table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule.", ["The cycle closes calmly"]], ["Exception", "Attestation for another plan revision", "Rejected", ["The system stops and waits for a person"]], ["Exception", "Attestation after the friends' window", "Not counted", ["The system stops and waits for a person"]], ["Exception", "The same friend attests both ways", "Abstention and a flag, pause", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): A friend's confirmation closes the cycle"
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
-views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
@@ -386,4 +386,49 @@ node_kind = "complete"
 offset = "+8d"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+course = "The time to answer ended and the plan wrote to all three friends. Ana called Jana and signed the next day that she had reached her. The plan checked her signature: it belonged to a registered friend, to this plan and to this request. So the cycle closed as confirmed. The nodes were not asked, the hold never began and nobody received anything."
+limit = "The signature says only that Ana reached Jana. It does not say how Jana is, and the plan does not read that into it. It counts for one cycle and one request. And whether Ana tells the truth is something no program can check for her."
+name = "Ana"
+paragraph = "Jana did not manage to answer within 7 days, although the ways to reach her worked. So the plan asked Ana, Ben and Cyril to confirm. Ana got in touch with Jana and signed the next day that she had reached her. She kept her reason to herself; the plan holds only its digest. The cycle closed at once. Ben and Cyril no longer had to answer, nobody received anything, and the next challenge comes on schedule."
+perex = "Jana did not answer the challenge, so the plan turned to her friends. But Ana has just spoken with her. One signature from Ana is enough, and nothing else happens."
+sentence = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
+setup = 'Jana chose three friends and each has their own key. The plan may ask them only after 7 days of verified silence, and it gives them 3 days to answer. A single signature saying "I reached her" closes the cycle. To go on, it would need two signatures saying they could not reach her. So Ana alone can set nothing off, but she alone can stop it all.'
+stakes = "Ana, a made-up character, is Jana's friend. One day she is asked to confirm whether she has reached Jana. She does not want to guess, and she does not want to spoil anything. She needs to know what she signs, for whom she speaks and what comes next. Jana, for her part, wants a plain delay to set off no more than it must."
+
+[[extra.story.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "A friend attests: contact"
+offset = "+8d"
+times = 1
+
+[[extra.story.moments]]
+label = "A friend confirmed contact; the cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.story.moments]]
+label = "The cycle closes"
+offset = "+8d"
+times = 1
 +++

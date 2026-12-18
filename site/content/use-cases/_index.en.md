@@ -19,84 +19,84 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends, the nodes and the hold."
 path = "en/use-cases/digital-archive-handover/"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.items]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 path = "en/use-cases/friend-confirmation/"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.items]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 path = "en/use-cases/contact-outage/"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.items]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 path = "en/use-cases/confidential-bundle-release/"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.items]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan each see something else, so the plan waits until two of three agree."
 path = "en/use-cases/recovery-after-lost-connection/"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 title = "Recovery after a lost connection"
 
 [[extra.items]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 path = "en/use-cases/no-node-agreement/"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 title = "Missing node agreement leads to a pause"
 
 [[extra.items]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 path = "en/use-cases/late-reply/"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 title = "A late reply stops the cycle"
 
 [[extra.items]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 path = "en/use-cases/forged-replies/"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 title = "Forged and replayed replies"
 
 [[extra.items]]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 path = "en/use-cases/activity-is-not-proof/"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 title = "Activity is not confirmation"
 
 [[extra.items]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule, and two signatures that would do elsewhere end in a pause here."
 path = "en/use-cases/cautious-policy/"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 title = "The same silence, a more cautious rule"
 
 [[extra.items]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 path = "en/use-cases/regular-check-in/"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.items]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 path = "en/use-cases/project-handover-to-successor/"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
