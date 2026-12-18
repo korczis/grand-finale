@@ -4,6 +4,7 @@
 //! (`at`) on ingestion; a sender's claimed timestamp is never used to place evidence in a window.
 //! Entries whose `at` is earlier than the entry before them are refused as `non_monotonic`.
 
+use crate::plan::{Plan, ResponseProof};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
@@ -17,7 +18,8 @@ pub struct LogEntry {
     pub seq: u64,
     /// Host receive time (virtual), canonical instant.
     pub at: String,
-    /// `simulator` for every entry in this release: an input the simulator produced.
+    /// Who produced the entry: `simulator`, or `browser` for evidence signed with a key the
+    /// reader's browser made (I0097). The evaluator does not read it.
     pub source: String,
     pub evidence: Evidence,
 }
@@ -121,6 +123,84 @@ impl Evidence {
             Evidence::Sos { .. } => "sos",
             Evidence::Malformed { .. } => "malformed",
         }
+    }
+
+    /// Who signs this evidence and the statement they sign, so a key the engine never holds (in a
+    /// browser or on a device) can sign what the evaluator will verify. The signature the evidence
+    /// carries is not read. `None` for evidence nobody signs, a reply with a code among it.
+    pub fn statement(&self, plan: &Plan, plan_digest: &str) -> Option<(String, Value)> {
+        let principal = || plan.principal.verifier.clone();
+        Some(match self {
+            Evidence::Response {
+                channel,
+                cycle,
+                nonce,
+                purpose,
+                verifier,
+                expires_at,
+                ..
+            } => {
+                if plan.channel(channel)?.proof != ResponseProof::Signature {
+                    return None;
+                }
+                let st = response_statement(
+                    &plan.id,
+                    plan_digest,
+                    *cycle,
+                    purpose,
+                    nonce,
+                    channel,
+                    verifier,
+                    expires_at,
+                );
+                (verifier.clone(), st)
+            }
+            Evidence::Attestation {
+                friend,
+                cycle,
+                nonce,
+                observation,
+                basis_digest,
+                expires_at,
+                ..
+            } => {
+                let st = attestation_statement(
+                    plan_digest,
+                    *cycle,
+                    nonce,
+                    friend,
+                    *observation,
+                    basis_digest,
+                    expires_at,
+                );
+                (friend.clone(), st)
+            }
+            Evidence::Ack {
+                coordinator,
+                cycle,
+                action,
+                round,
+                evidence_position,
+                deadline,
+                vote,
+                ..
+            } => {
+                let st = ack_statement(
+                    plan_digest,
+                    *cycle,
+                    action,
+                    *round,
+                    *evidence_position,
+                    deadline,
+                    coordinator,
+                    *vote,
+                );
+                (coordinator.clone(), st)
+            }
+            Evidence::Cancel { cycle, .. } => (principal(), cancel_statement(plan_digest, *cycle)),
+            Evidence::Sos { cycle, .. } => (principal(), sos_statement(plan_digest, *cycle)),
+            _ => return None,
+        })
     }
 }
 

@@ -112,6 +112,9 @@
     <h2 id="verify-h" class="text-xl font-bold text-heading">{{ trans(key="story_verify_h", lang=lang) }}</h2>
     <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="story_verify_lead", lang=lang) }}</p>
     {% include "gf/parts/proof.html" %}
+    {%- if ex.own %}
+    <p class="mt-4 text-base sm:text-sm"><a href="{{ base }}{{ ex.own.path }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline" data-own-link>{{ ex.own.title }} →</a></p>
+    {%- endif %}
     <details class="mt-4" data-engineers>
       <summary class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-heading">{{ trans(key="story_tech", lang=lang) }}</summary>
       {% include "gf/parts/facts.html" %}
