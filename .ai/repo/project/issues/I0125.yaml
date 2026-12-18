@@ -1,0 +1,20 @@
+id: I0125
+milestone: M014
+title: "Deterministic trigonometry and spherical distance"
+slug: geo-trig
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "The engine's own sin, cos, asin and atan2 from basic IEEE operations, and haversine distance in metres, with the algorithm and error bound documented."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+depends_on: []
+acceptance_criteria:
+  - "Tests hold the functions to their bound against a hard-coded reference table, and distance is symmetric and zero to itself"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

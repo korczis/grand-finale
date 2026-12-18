@@ -17,7 +17,7 @@ id = "ssh-key-handover"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "SSH přístup k serverům pro nástupce bez sdílení klíče"
+og_alt = "SSH přístup k serverům pro nástupce bez sdílení klíče – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Na tvé servery se dostane nástupce vlastním klíčem: plán přidá jeho…"
 og_image = "social/cs/connector-ssh-key-handover.png"
 path = "konektory/predani/predani-ssh-pristupu/"
 reversibility = "revocable"
@@ -41,13 +41,6 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
-[[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -63,6 +56,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/klice-a-pristupy/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/odvolatelne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/delegovani/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 
 [[extra.other_family]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."

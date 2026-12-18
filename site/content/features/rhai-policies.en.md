@@ -25,7 +25,7 @@ id = "rhai-policies"
 kind = "feature"
 lang = "en"
 limits = "A rule has no way out, by design."
-og_alt = "Your own plan rules"
+og_alt = "Your own plan rules – A Grand Finale card illustrating the made-up people the page is for: When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out…"
 og_image = "social/en/feature-rhai-policies.png"
 path = "en/features/rhai-policies/"
 status = "implemented"
@@ -46,6 +46,10 @@ path = "en/"
 [[extra.crumbs]]
 label = "Features"
 path = "en/features/"
+
+[[extra.questions]]
+path = "en/faq/#operator"
+title = "Can the operator bypass the rules?"
 
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."

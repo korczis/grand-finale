@@ -1,0 +1,20 @@
+id: I0127
+milestone: M014
+title: "Inside, outside or unknown, given accuracy"
+slug: geo-containment
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Point in polygon with holes, distance to a corridor and to a circle, deciding inside, outside or unknown when the accuracy circle and hysteresis band straddle the boundary."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+depends_on: ["I0125", "I0126"]
+acceptance_criteria:
+  - "Property tests: containment is invariant under ring rotation and reversal, and a straddling fix is always unknown"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

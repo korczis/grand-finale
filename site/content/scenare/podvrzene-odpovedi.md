@@ -13,7 +13,7 @@ id = "forged-replies"
 inputs = ["Zopakovaná odpověď z [cyklu](/grand-finale/slovnik/#cycle) 0", "Podpis cizím klíčem", "Chybný kód", "Chybná [výzva](/grand-finale/slovnik/#challenge), cyklus a [revize](/grand-finale/slovnik/#plan-revision)"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Podvržená a znovu použitá odpověď"
+og_alt = "Podvržená a znovu použitá odpověď – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu…"
 og_image = "social/cs/use-case-forged-replies.png"
 outcome = "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez [shody přátel](/grand-finale/slovnik/#quorum) a [plán](/grand-finale/slovnik/#plan) se pozastaví."
 path = "scenare/podvrzene-odpovedi/"
@@ -180,8 +180,8 @@ role = "authenticator"
 role_label = "ověření identity"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
@@ -665,7 +665,7 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.steps]]
 at = "2027-01-28T09:00:00Z"

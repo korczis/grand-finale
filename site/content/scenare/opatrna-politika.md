@@ -13,7 +13,7 @@ id = "cautious-policy"
 inputs = ["[Ověřené mlčení](/grand-finale/slovnik/#verified-silence) ve dvou cyklech", "Dvě [potvrzení](/grand-finale/slovnik/#confirmation) [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem“"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Stejné mlčení, opatrnější pravidlo"
+og_alt = "Stejné mlčení, opatrnější pravidlo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit…"
 og_image = "social/cs/use-case-cautious-policy.png"
 outcome = "[Cyklus](/grand-finale/slovnik/#cycle) 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a [plán](/grand-finale/slovnik/#plan) se pozastaví."
 path = "scenare/opatrna-politika/"
@@ -551,11 +551,11 @@ status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [extra.sim]
 cycles = 2
@@ -892,7 +892,7 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.steps]]
 at = "2027-01-30T09:00:00Z"

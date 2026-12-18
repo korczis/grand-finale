@@ -19,7 +19,7 @@ kind = "home"
 lang = "en"
 lead = "Prepare what family, friends or colleagues should receive if they cannot reach you. You choose who, when and under what conditions. Rehearse everything safely in the simulator first."
 not_death = "A missed reply is a state of the scenario, not a conclusion about your life."
-og_alt = "Grand Finale page preview"
+og_alt = "If you stop checking in, what should happen? – A Grand Finale card illustrating the made-up people the page is for: Actions you authorize in advance for when you can no longer be reached: check-ins…"
 og_image = "social/en/page-home.png"
 path = "en/"
 promises_title = "What every plan keeps"
@@ -57,7 +57,7 @@ image = "gen/audience-archive.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then two separate paths: a letter to one recipient, a sealed archive to another."
 path = "en/for/digital-legacy/"
 portrait = "img/persona-digital-legacy.webp"
-situation = "Jana is sorting family photographs and preparing a personal letter for her daughter. She wants her brother to receive the archive and only her daughter to receive the letter – never by mistake or before her own conditions are met."
+situation = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
@@ -67,7 +67,7 @@ image = "gen/audience-friend.svg"
 image_alt = "Illustration: a phone with a question mark and a friend who answers with a signed confirmation that she reached you."
 path = "en/for/family-and-friends/"
 portrait = "img/persona-family-friends.webp"
-situation = "Ana receives a request: confirm within three days whether you reached Jana. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
+situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
@@ -77,18 +77,18 @@ image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
 path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
-situation = "Tomáš is on assignment. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A trusted person needs to know whether Tomáš is silent or simply cannot be verified."
-title = "A journalist off the grid: a missed check-in is not an outage"
+situation = "Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Illustration: a sealed envelope with a lock, the hold and a single designated recipient."
 path = "en/for/whistleblowers/"
 portrait = "img/persona-whistleblowers.webp"
-situation = "Petra prepared a bundle for one specific journalist. She wants nobody to release it before every condition holds, and to be able to stop it at any point during the hold."
-title = "A confidential bundle with its own release conditions"
+situation = "Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
@@ -97,7 +97,7 @@ image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 path = "en/for/conflict-zones/"
 portrait = "img/persona-conflict-zones.webp"
-situation = "Amira travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
+situation = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
@@ -107,7 +107,7 @@ image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
 path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
-situation = "An operator wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
@@ -268,7 +268,7 @@ waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.timeline.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.timeline]]
 at = "2027-01-14T10:00:00Z"
@@ -278,7 +278,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 node = "release"
 node_kind = "action"

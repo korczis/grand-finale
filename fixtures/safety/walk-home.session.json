@@ -1,0 +1,124 @@
+{
+  "schema": "grand-finale.safety-session/v1",
+  "id": "walk-home-2027-03-01",
+  "plan": {
+    "id": "walk-home",
+    "revision": 1,
+    "digest": "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50"
+  },
+  "parties": [
+    {
+      "id": "child",
+      "label": "Ema",
+      "public_key": "1e07c89dff5594b536978de6f68017bcc58d9fb875a9288eb07ac29626aeb625"
+    },
+    {
+      "id": "parent",
+      "label": "Parent",
+      "public_key": "2b3b62e3fc88464a97e47c0d7c9074e20c6af2e816d393932c340b4f581246ab"
+    },
+    {
+      "id": "phone",
+      "label": "Ema's phone",
+      "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+    },
+    {
+      "id": "aunt",
+      "label": "Aunt, second contact",
+      "public_key": "189873e4da166e16a5c2a4c6f4e644ad89a3560e31f02b21787978bd6921c158"
+    }
+  ],
+  "subject": "child",
+  "organizer": "parent",
+  "authorizing": [
+    "parent"
+  ],
+  "observers": [
+    "phone"
+  ],
+  "start": "2027-03-01T15:00:00Z",
+  "expected_at": "2027-03-01T15:40:00Z",
+  "expiry": "2027-03-01T16:30:00Z",
+  "max_duration_s": 7200,
+  "geofences": [
+    {
+      "id": "home",
+      "kind": "circle",
+      "role": "destination",
+      "label": "Home",
+      "hysteresis_m": 15,
+      "min_dwell_s": 60,
+      "center": {
+        "lat_e7": 1000000,
+        "lon_e7": 1000000
+      },
+      "radius_m": 60
+    }
+  ],
+  "checkin": {
+    "cadence_s": 2400,
+    "accepted": [
+      "safe_completion"
+    ]
+  },
+  "deadlines": {
+    "reminder_after_s": 300,
+    "escalate_after_s": 600
+  },
+  "recipients": [
+    {
+      "party": "parent",
+      "precision": "exact"
+    },
+    {
+      "party": "aunt",
+      "precision": "coarse"
+    }
+  ],
+  "location": {
+    "max_fix_age_s": 360,
+    "max_speed_mps": 15,
+    "smoothing": {
+      "min_cutoff_mhz": 5,
+      "beta_micro": 100,
+      "d_cutoff_mhz": 50
+    }
+  },
+  "retention_s": 604800,
+  "stop": {
+    "cancel_by": [
+      "child",
+      "parent"
+    ],
+    "cancel_grace_s": 60,
+    "emergency_stop_by": [
+      "child",
+      "parent"
+    ]
+  },
+  "guardians": [
+    {
+      "schema": "grand-finale.guardian-grant/v1",
+      "guardian": "aunt",
+      "granted_by": "parent",
+      "version": 1,
+      "not_before": "2027-03-01T15:00:00Z",
+      "not_after": "2027-03-01T16:30:00Z",
+      "scope": {
+        "recipients": [
+          "parent",
+          "aunt"
+        ],
+        "max_precision": "coarse",
+        "max_duration_s": 5400
+      }
+    }
+  ],
+  "authorization": [
+    {
+      "by": "parent",
+      "digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+      "signature": "2108f221f80986c4b8f755ab2d30ffd99f52611c8a9faff7cd7a779e8a2ece31af7296535243b18cd54a1e1cb0213bc1249fb0b500eeae888033300534594200"
+    }
+  ]
+}

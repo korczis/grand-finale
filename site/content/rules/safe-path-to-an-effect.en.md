@@ -12,9 +12,10 @@ engine_rules = ["invariant.r1", "effect.simulated_release"]
 id = "safe-path-to-action"
 kind = "rule"
 lang = "en"
-og_alt = "A safe path to an effect"
+og_alt = "A safe path to an effect – A Grand Finale card illustrating the made-up people the page is for: Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The…"
 og_image = "social/en/rule-safe-path-to-action.png"
 path = "en/rules/safe-path-to-an-effect/"
+questions = []
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A safe path to an effect · Grand Finale"
@@ -37,7 +38,7 @@ path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -147,7 +148,7 @@ path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

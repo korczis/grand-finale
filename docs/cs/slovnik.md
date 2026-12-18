@@ -62,7 +62,7 @@ web, a definici jednou větou. Názvy v `kódu` jsou identifikátory a nepřekl�
 | zdraví kanálu | channel health | Hlášení, zda kanál po dané období doručoval zdravě a úplně; bez něj se mlčení nepočítá. |
 | eskalace | escalation | Přechod od mlčení principála k dotazu na registrované přátele. |
 | shoda přátel | friends' quorum (`quorum`) | Splněna (`met`), když aspoň *k* různých přátel s různými klíči atestuje, že principála nezastihli. |
-| shoda uzlů | node agreement | Nezávislí koordinátoři podepíšou stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín; bez shody nastává pauza. |
+| shoda uzlů (serverů) | node agreement | Nezávislí koordinátoři podepíšou stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín; bez shody nastává pauza. |
 | ochranná lhůta | hold (grace period) | Čas mezi shodou a účinkem, během kterého může principál účinek ještě zrušit. |
 | odvolání | stand-down | Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená. |
 | invarianty S1 a R1 | safety invariants S1 and R1 | Každá cesta k akci projde ověřeným mlčením a splněnou shodou přátel a nikdy neznámým stavem: S1 to kontroluje validátor staticky, R1 runtime na skutečné cestě (v rozhodovací stopě jako `invariant.r1`). |

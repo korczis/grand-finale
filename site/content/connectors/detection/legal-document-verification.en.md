@@ -16,7 +16,7 @@ group_label = "People and evidence"
 id = "legal-document-verification"
 kind = "connector"
 lang = "en"
-og_alt = "A legal document as a plan condition, never authorization"
+og_alt = "A legal document as a plan condition, never authorization – A Grand Finale card illustrating the made-up people the page is for: A power of attorney, a court decision or a guardianship order can…"
 og_image = "social/en/connector-legal-document-verification.png"
 path = "en/connectors/detection/legal-document-verification/"
 role = "evidence"
@@ -58,6 +58,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/people/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/evidence/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/proposed/"
 
 [[extra.other_family]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
@@ -926,7 +942,7 @@ sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

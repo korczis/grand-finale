@@ -17,7 +17,7 @@ id = "repository-visibility"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Making a private repository public if you go silent"
+og_alt = "Making a private repository public if you go silent – A Grand Finale card illustrating the made-up people the page is for: A private repository goes public only when the plan allows it and it passes…"
 og_image = "social/en/connector-repository-visibility.png"
 path = "en/connectors/release/repository-visibility-change/"
 reversibility = "irreversible"
@@ -41,20 +41,6 @@ image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
-[[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
-id = "whistleblowers"
-image = "gen/audience-bundle.svg"
-path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
-
-[[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -70,6 +56,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/code/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/state-change/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/public/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -280,14 +290,14 @@ id = "q2"
 q = "Why are the conditions for a successor handover not enough?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

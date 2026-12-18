@@ -17,7 +17,7 @@ id = "recovery-codes"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Recovery codes and backup keys for the people close to you"
+og_alt = "Recovery codes and backup keys for the people close to you – A Grand Finale card illustrating the made-up people the page is for: Two-factor backup codes go only to a named person, encrypted for them…"
 og_image = "social/en/connector-recovery-codes.png"
 path = "en/connectors/release/recovery-codes/"
 reversibility = "revocable"
@@ -63,6 +63,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/secrets/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/revocable/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/private-delivery/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/recipients/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -273,14 +297,14 @@ id = "q2"
 q = "What happens to the codes after the handover?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

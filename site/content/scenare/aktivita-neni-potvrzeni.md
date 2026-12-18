@@ -14,7 +14,7 @@ id = "activity-not-proof"
 inputs = ["Git commit", "Naplánovaný příspěvek", "Transakce na blockchainu", "Otevření odkazu skenerem"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Aktivita není potvrzení"
+og_alt = "Aktivita není potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus…"
 og_image = "social/cs/use-case-activity-not-proof.png"
 outcome = "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez [shody přátel](/grand-finale/slovnik/#quorum) se [plán](/grand-finale/slovnik/#plan) pozastaví."
 path = "scenare/aktivita-neni-potvrzeni/"
@@ -36,7 +36,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.connectors_detection]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -97,8 +97,8 @@ role = "authenticator"
 role_label = "ověření identity"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
@@ -449,7 +449,7 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"

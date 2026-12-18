@@ -32,7 +32,7 @@ id = "regular-challenges"
 kind = "feature"
 lang = "en"
 limits = "Real e-mail, SMS and Git channels are inert."
-og_alt = "Regular check-ins"
+og_alt = "Regular check-ins – A Grand Finale card illustrating the made-up people the page is for: Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a…"
 og_image = "social/en/feature-regular-challenges.png"
 path = "en/features/regular-check-ins/"
 status = "simulated"
@@ -50,7 +50,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"
@@ -59,6 +59,10 @@ path = "en/"
 [[extra.crumbs]]
 label = "Features"
 path = "en/features/"
+
+[[extra.questions]]
+path = "en/faq/#activity"
+title = "Why doesn't my commit today count?"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
@@ -75,7 +79,7 @@ status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

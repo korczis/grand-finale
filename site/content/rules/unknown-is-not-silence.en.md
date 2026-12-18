@@ -12,7 +12,7 @@ engine_rules = ["window.unknown_observation", "window.elapsed_healthy"]
 id = "unknown-is-not-silence"
 kind = "rule"
 lang = "en"
-og_alt = "Unknown is not silence"
+og_alt = "Unknown is not silence – A Grand Finale card illustrating the made-up people the page is for: An elapsed window is verified silence only if the channels were verifiably healthy for the whole window…"
 og_image = "social/en/rule-unknown-is-not-silence.png"
 path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
@@ -31,7 +31,7 @@ path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -67,7 +67,7 @@ n = 3
 offset = "+7d"
 
 [[extra.applied]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -172,7 +172,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
@@ -195,6 +195,14 @@ id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
+
+[[extra.questions]]
+path = "en/faq/#death"
+title = "Does Grand Finale decide that someone died?"
+
+[[extra.questions]]
+path = "en/faq/#outage"
+title = "What if the SMS gateway or e-mail goes down?"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
@@ -239,7 +247,7 @@ path = "fixtures/scenarios/channel-outage.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

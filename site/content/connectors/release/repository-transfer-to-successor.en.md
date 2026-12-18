@@ -17,7 +17,7 @@ id = "repository-succession"
 idempotent = false
 kind = "connector"
 lang = "en"
-og_alt = "Transferring a repository to a successor under forge rules"
+og_alt = "Transferring a repository to a successor under forge rules – A Grand Finale card illustrating the made-up people the page is for: The plan asks the forge to transfer chosen repositories to the…"
 og_image = "social/en/connector-repository-succession.png"
 path = "en/connectors/release/repository-transfer-to-successor/"
 reversibility = "irreversible"
@@ -42,13 +42,6 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
-
-[[extra.audiences]]
 description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
@@ -70,6 +63,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/code/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/state-change/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -304,14 +321,14 @@ id = "q2"
 q = "What if the forge has its own account successor setting?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

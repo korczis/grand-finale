@@ -1,10 +1,10 @@
-// The glossary and the answers: a term opens at its own address from its first use on a technical
-// page, leads back to the pages that use it, and every answer names what it rests on.
+// The glossary: a term opens at its own address from its first use on a technical page and leads back
+// to the pages that use it.
 import { BASE, expect, test } from './fixtures.mjs';
 
-for (const [lang, rule, glossary, faq, counterpart] of [
-  ['cs', 'pravidla/vedome-potvrzeni/', 'slovnik/', 'otazky/', 'en/glossary/'],
-  ['en', 'en/rules/deliberate-confirmation/', 'en/glossary/', 'en/faq/', 'slovnik/'],
+for (const [lang, rule, glossary, counterpart] of [
+  ['cs', 'pravidla/vedome-potvrzeni/', 'slovnik/', 'en/glossary/'],
+  ['en', 'en/rules/deliberate-confirmation/', 'en/glossary/', 'slovnik/'],
 ]) {
   test(`glossary ${lang}: a term links once, opens its definition and leads back`, async ({ page }) => {
     await page.goto(BASE + rule);
@@ -35,20 +35,6 @@ for (const [lang, rule, glossary, faq, counterpart] of [
     await page.locator('nav[aria-label=Main] [data-lang-switch]').click();
     await expect(page).toHaveURL(BASE + counterpart);
     await expect(page.locator('[data-term]')).toHaveCount(terms.length);
-  });
-
-  test(`faq ${lang}: every answer has its address and names its source`, async ({ page }) => {
-    await page.goto(BASE + faq);
-    const answers = await page.locator('[data-faq]').evaluateAll((all) => all.map((f) => ({
-      id: f.id,
-      sources: [...f.querySelectorAll('[data-faq-sources] a')].map((a) => a.href),
-    })));
-    expect(answers.filter((a) => !a.id || !a.sources.length)).toEqual([]);
-    for (const href of new Set(answers.flatMap((a) => a.sources))) {
-      expect((await page.request.get(href)).status(), href).toBe(200);
-    }
-    await page.goto(`${BASE}${faq}#outage`);
-    await expect(page.locator('#outage')).toBeInViewport();
   });
 }
 

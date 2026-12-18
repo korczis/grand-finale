@@ -80,9 +80,11 @@ test('search, facets and reset filter the cards and live in the URL', async ({ p
   await expect(page).toHaveURL(DET);
 });
 
-test('a use-case facet and a group link from the atlas root filter the release family', async ({ page }) => {
+test('a use-case facet and a group page from the atlas root filter the release family', async ({ page }) => {
   await page.goto(`${BASE}en/connectors/`);
-  await page.locator('[data-family="release"] a[href$="?group=secrets"]').click();
+  await page.locator('[data-family="release"] a[href$="/release/group/secrets/"]').click();
+  await expect(page).toHaveURL(`${REL}group/secrets/`);
+  await page.locator('[data-explore]').click();
   await expect(page).toHaveURL(/release\/\?group=secrets$/);
   const secrets = family('release').filter((c) => c.group === 'secrets');
   await expect(page.locator('[data-atlas-count]')).toHaveText(String(secrets.length));
@@ -177,3 +179,31 @@ test('the explorer checkboxes take the dark surface in dark mode', async ({ page
     expect(light, url).toBe(0);
   }
 });
+
+// I0084: every release connector answers who gets what, when and who sees it, and every cell
+// links to the section it summarises; a detection connector has no such card.
+// One test per page: the runner's time limit then bounds a page, not the size of the registry.
+// A page with pages below it lists a facet's values, not a connector.
+const released = sitemapUrls().filter((u, _, all) => /\/en\/connectors\/release\/[^/]+\/$/.test(u)
+  && !all.some((x) => x !== u && x.startsWith(u)));
+test('the release index links every release connector, and a detection connector has no such card', async ({ page }) => {
+  await page.goto(REL);
+  const urls = await page.locator('main [data-connector] a[href*="/connectors/release/"]').evaluateAll((as) => [...new Set(as.map((a) => a.href))]);
+  expect(urls.length).toBeGreaterThan(10);
+  expect(urls.sort()).toEqual([...released].sort());
+  await page.goto(DET);
+  const first = await page.locator('main [data-connector] a[href*="/connectors/detection/"]').first().getAttribute('href');
+  await page.goto(first);
+  await expect(page.locator('[data-handover-summary]')).toHaveCount(0);
+});
+for (const url of released) {
+  test(`a release connector opens with a filled who-gets-what card: ${url.split('/').at(-2)}`, async ({ page }) => {
+    await page.goto(url);
+    const card = page.locator('[data-handover-summary]');
+    await expect(card, url).toHaveCount(1);
+    for (const dd of await card.locator('dd').allTextContents()) expect(dd.trim().length, url).toBeGreaterThan(3);
+    for (const href of await card.locator('dt a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+      await expect(page.locator(href), `${url} ${href}`).toHaveCount(1);
+    }
+  });
+}

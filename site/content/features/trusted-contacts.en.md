@@ -43,7 +43,7 @@ id = "trusted-contacts"
 kind = "feature"
 lang = "en"
 limits = "Rotating friends' keys mid-cycle is a design."
-og_alt = "Trusted contacts"
+og_alt = "Trusted contacts – A Grand Finale card illustrating the made-up people the page is for: Registered friends attest under their own key whether they reached you. One confirmed contact can close the…"
 og_image = "social/en/feature-trusted-contacts.png"
 path = "en/features/trusted-contacts/"
 status = "implemented"
@@ -51,7 +51,7 @@ status_label = "implemented in the simulated core"
 title_tag = "Trusted contacts · Grand Finale"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -78,6 +78,10 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.questions]]
+path = "en/faq/#friends"
+title = "What do friends see and confirm?"
+
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
 id = "friend-attestation"
@@ -86,11 +90,11 @@ status = "implemented"
 title = "A friend attests under their own identity"
 
 [[extra.rules]]
-description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.use_cases]]
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."

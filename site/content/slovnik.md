@@ -10,7 +10,7 @@ alt = "en/glossary/"
 alt_lang = "en"
 kind = "glossary"
 lang = "cs"
-og_alt = "Slovník pojmů"
+og_alt = "Slovník pojmů – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách…"
 og_image = "social/cs/page-glossary.png"
 path = "slovnik/"
 title_tag = "Slovník pojmů · Grand Finale"
@@ -89,7 +89,7 @@ title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.groups.terms.uses]]
 path = "architektura/model-hrozeb/"
@@ -117,7 +117,7 @@ other = "coordinator"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.groups]]
 id = "plan"
@@ -199,11 +199,11 @@ title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -315,7 +315,7 @@ title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/politika-navrhuje/"
@@ -545,7 +545,7 @@ title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/autorizovana-revize/"
@@ -599,7 +599,7 @@ title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.groups.terms.uses]]
 path = "architektura/distribuovana-koordinace/"
@@ -649,7 +649,7 @@ title = "Neznámý stav není mlčení"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/ochranna-lhuta-a-odvolani/"
@@ -679,11 +679,11 @@ title = "Neznámý stav není mlčení"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
@@ -833,13 +833,25 @@ title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.groups.terms]]
 definition = "Nezávislí koordinátoři podepíšou stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín; bez shody nastává pauza."
 id = "node-agreement"
-name = "shoda uzlů"
+name = "shoda uzlů (serverů)"
 other = "node agreement"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "funkce/duveryhodne-kontakty/"
+title = "Důvěryhodné kontakty"
+
+[[extra.groups.terms.uses]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/ochranna-lhuta-a-odvolani/"
@@ -873,7 +885,7 @@ title = "Samostatné podmínky každého účinku"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/ochranna-lhuta-a-odvolani/"

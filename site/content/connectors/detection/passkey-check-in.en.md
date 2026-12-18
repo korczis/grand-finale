@@ -16,7 +16,7 @@ group_label = "Cryptographic proof"
 id = "passkey-webauthn"
 kind = "connector"
 lang = "en"
-og_alt = "Checking in with a passkey, no password"
+og_alt = "Checking in with a passkey, no password – A Grand Finale card illustrating the made-up people the page is for: Check in on the plan's page with a passkey: your fingerprint, face or a security key…"
 og_image = "social/en/connector-passkey-webauthn.png"
 path = "en/connectors/detection/passkey-check-in/"
 role = "authenticator"
@@ -36,25 +36,11 @@ path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
-
-[[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "en/for/family-and-friends/"
-title = "What a friend sees when asked to confirm"
-
-[[extra.audiences]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"
@@ -71,6 +57,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/crypto/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/authenticator/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/medium/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/proposed/"
 
 [[extra.other_family]]
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."

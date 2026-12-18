@@ -12,7 +12,7 @@ engine_rules = ["evidence.ignored.activity_is_not_confirmation", "evidence.rejec
 id = "activity-is-not-confirmation"
 kind = "rule"
 lang = "en"
-og_alt = "Neither activity nor a link fetch is a confirmation"
+og_alt = "Neither activity nor a link fetch is a confirmation – A Grand Finale card illustrating the made-up people the page is for: A commit, a scheduled post, a hashtag, a transaction or a mail scanner never…"
 og_image = "social/en/rule-activity-is-not-confirmation.png"
 path = "en/rules/activity-is-not-confirmation/"
 status = "implemented"
@@ -62,7 +62,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"
@@ -78,6 +78,10 @@ id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
+
+[[extra.questions]]
+path = "en/faq/#activity"
+title = "Why doesn't my commit today count?"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

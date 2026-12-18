@@ -138,19 +138,18 @@ pub fn sub(spec: &NodeSpec, plan: &Plan, ui: &impl Fn(&str) -> String) -> String
             )
         }
         NodeSpec::Action { effect, hold, .. } => {
+            // Every effect is named here, so a new one does not compile until it says who gets it.
             let recipients = match effect {
                 Effect::SimulatedRelease { recipients, .. }
-                | Effect::SimulatedNotify { recipients, .. } => recipients.len(),
+                | Effect::SimulatedNotify { recipients, .. }
+                | Effect::SafetyNotice { recipients, .. } => {
+                    count(recipients.len() as i64, &ui("unit_recipient"))
+                }
+                Effect::SimulatedPublish { .. } => ui("graph_sub_public"),
             };
             fill(
                 "graph_sub_action",
-                &[
-                    ("hold", span(hold)),
-                    (
-                        "recipients",
-                        count(recipients as i64, &ui("unit_recipient")),
-                    ),
-                ],
+                &[("hold", span(hold)), ("recipients", recipients)],
             )
         }
         NodeSpec::Pause { .. } => ui("graph_sub_pause"),
@@ -225,6 +224,35 @@ mod tests {
         assert_eq!(action["kind_name"], "N nodename_action");
         assert_eq!(action["kind_text"], "N node_action");
         assert!(action["source"].as_str().unwrap().contains("#/nodes/"));
+    }
+
+    /// A public effect names no recipients, so the drawing says who gets it instead of "0".
+    #[test]
+    fn a_public_effect_says_it_is_public_and_a_notice_counts_its_recipients() {
+        let mut plan = reference();
+        let mut line = |to: Effect| {
+            let i = plan
+                .nodes
+                .iter()
+                .position(|n| n.spec.kind() == "action")
+                .unwrap();
+            if let NodeSpec::Action { effect, .. } = &mut plan.nodes[i].spec {
+                *effect = to;
+            }
+            sub(&plan.nodes[i].spec, &plan, &|k: &str| match k {
+                "graph_sub_action" => "{recipients}".to_string(),
+                other => other.to_string(),
+            })
+        };
+        let public = Effect::SimulatedPublish {
+            document: "d".into(),
+        };
+        assert_eq!(line(public), "graph_sub_public");
+        let notice = Effect::SafetyNotice {
+            recipients: vec!["a".into(), "b".into()],
+            reason: gf_model::plan::NoticeReason::Sos,
+        };
+        assert!(line(notice).starts_with("2 "));
     }
 
     /// The Czech and English words the site uses, for every node kind of every fixture plan.

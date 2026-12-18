@@ -13,14 +13,14 @@ id = "archive-handover"
 inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná [potvrzení](/grand-finale/slovnik/#confirmation) [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem ji“", "Souhlas dvou ze tří serverů v prvním kole"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Předání digitálního archivu určenému příjemci"
+og_alt = "Předání digitálního archivu určenému příjemci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené…"
 og_image = "social/cs/use-case-archive-handover.png"
-outcome = "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru má vlastní [plán](/grand-finale/slovnik/#plan) a vlastní pravidlo."
+outcome = "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru [plán](/grand-finale/slovnik/#plan) eviduje, ale žádný jeho krok ho nepředává."
 path = "scenare/predani-digitalniho-archivu/"
-recipients = "Archiv dostane jen Janin bratr (v simulaci). Dcera z tohoto plánu nedostane nic: její dopis má vlastní pravidlo. Nikdo jiný nedostane nic."
+recipients = "Archiv dostane jen Janin bratr (v simulaci). Dcera z tohoto plánu nedostane nic: žádný jeho krok dopis nepředává a samostatné podmínky pro dopis jsou zatím jen navržené. Nikdo jiný nedostane nic."
 sim_path = "simulace/predani-digitalniho-archivu/"
 situation = "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala."
-table = [["Běžný průběh", "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala.", "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru má vlastní plán a vlastní pravidlo."], ["Výjimka", "Jana se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá"], ["Výjimka", "U jedné cesty nejde ověřit, že fungovala", "Neznámý stav, plán počká"], ["Výjimka", "Potvrdí jen jeden přítel", "Přátelé se neshodli, plán počká"]]
+table = [["Běžný průběh", "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala.", "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru plán eviduje, ale žádný jeho krok ho nepředává."], ["Výjimka", "Jana se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá"], ["Výjimka", "U jedné cesty nejde ověřit, že fungovala", "Neznámý stav, plán počká"], ["Výjimka", "Potvrdí jen jeden přítel", "Přátelé se neshodli, plán počká"]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
 title_tag = "Předání digitálního archivu určenému příjemci · Grand Finale"
 
@@ -881,18 +881,18 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -1164,7 +1164,7 @@ waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -1232,7 +1232,7 @@ waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.steps]]
 at = "2027-01-15T10:00:00Z"

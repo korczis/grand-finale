@@ -25,7 +25,7 @@ id = "simulator"
 kind = "feature"
 lang = "cs"
 limits = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
-og_alt = "Simulátor s virtuálním časem"
+og_alt = "Simulátor s virtuálním časem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v…"
 og_image = "social/cs/feature-simulator.png"
 path = "funkce/simulator/"
 status = "implemented"
@@ -60,6 +60,14 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#ready"
+title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
+
+[[extra.questions]]
+path = "otazky/#same"
+title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
+
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
 id = "evidence-binding"
@@ -68,11 +76,11 @@ status = "implemented"
 title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.use_cases]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."

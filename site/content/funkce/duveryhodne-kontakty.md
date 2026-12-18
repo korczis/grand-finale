@@ -43,7 +43,7 @@ id = "trusted-contacts"
 kind = "feature"
 lang = "cs"
 limits = "Rotace klíčů přátel uprostřed [cyklu](/grand-finale/slovnik/#cycle) je návrh."
-og_alt = "Důvěryhodné kontakty"
+og_alt = "Důvěryhodné kontakty – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus…"
 og_image = "social/cs/feature-trusted-contacts.png"
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
@@ -78,6 +78,10 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.questions]]
+path = "otazky/#friends"
+title = "Co přátelé vidí a co potvrzují?"
+
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"
@@ -86,11 +90,11 @@ status = "implemented"
 title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.use_cases]]
 description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
@@ -106,4 +110,4 @@ path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 +++
-Každý [přítel](/grand-finale/slovnik/#friend) je [ověřovatel](/grand-finale/slovnik/#verifier) s rolí `friend` a vlastním veřejným klíčem Ed25519. [Plán](/grand-finale/slovnik/#plan) se dvěma přáteli se stejným klíčem neprojde. [Potvrzení](/grand-finale/slovnik/#confirmation) nese otisk důvodu pozorování; text důvodu zůstává u přítele. [Svědectví](/grand-finale/slovnik/#attestation) lidí je oddělené od shody serverů.
+Každý [přítel](/grand-finale/slovnik/#friend) je [ověřovatel](/grand-finale/slovnik/#verifier) s rolí `friend` a vlastním veřejným klíčem Ed25519. [Plán](/grand-finale/slovnik/#plan) se dvěma přáteli se stejným klíčem neprojde. [Potvrzení](/grand-finale/slovnik/#confirmation) nese otisk důvodu pozorování; text důvodu zůstává u přítele. [Svědectví](/grand-finale/slovnik/#attestation) lidí je oddělené od [shody serverů](/grand-finale/slovnik/#node-agreement).

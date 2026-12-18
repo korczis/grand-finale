@@ -8,13 +8,15 @@ weight = 5
 [extra]
 alt = "en/architecture/majordomus-prismatic-algoglyph/"
 alt_lang = "en"
+arch_features = []
+arch_rules = []
 graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
 graph_src = "gen/graph/journalist.cs.json"
 id = "ecosystem"
 kind = "architecture"
 lang = "cs"
-og_alt = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+og_alt = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přesný stav integrace: AlgoGlyph jako připnutá závislost…"
 og_image = "social/cs/architecture-ecosystem.png"
 path = "architektura/majordomus-prismatic-algoglyph/"
 question = "Co z ekosystému Grand Finale skutečně používá?"
@@ -26,6 +28,31 @@ title_tag = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
 id = "0010"
 path = ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+
+[[extra.arch_more]]
+description = "Co deklaruješ, co se odvodí a co vynucuje běh"
+path = "architektura/model-planu/"
+title = "Kdo rozhoduje: formulář, graf, nebo runtime?"
+
+[[extra.arch_more]]
+description = "Rust, Rhai a WASM: kde co běží a proč"
+path = "architektura/rust-rhai-wasm/"
+title = "Proč stejný plán dává v CLI i v prohlížeči stejné rozhodnutí?"
+
+[[extra.arch_more]]
+description = "Distribuovaná koordinace: co je simulované a co je návrh"
+path = "architektura/distribuovana-koordinace/"
+title = "Co když se uzly neshodnou?"
+
+[[extra.arch_more]]
+description = "Model hrozeb a soukromí"
+path = "architektura/model-hrozeb/"
+title = "Proti čemu Grand Finale chrání a proti čemu ne?"
+
+[[extra.arch_more]]
+description = "Pravidelné kontroly a eskalace na vlastním počítači"
+path = "architektura/samohostovane-kontroly/"
+title = "Jak to provozovat u sebe?"
 
 [[extra.crumbs]]
 label = "Domů"

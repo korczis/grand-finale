@@ -14,7 +14,7 @@ intro = "[Plán](/grand-finale/slovnik/#plan) je graf jednoho [cyklu](/grand-fin
 kind = "how"
 lang = "cs"
 model_path = "architektura/model-planu/"
-og_alt = "Jak to funguje"
+og_alt = "Jak to funguje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda serverů, ochranná lhůta. Co rozhoduješ…"
 og_image = "social/cs/page-how.png"
 path = "jak-to-funguje/"
 rules_path = "pravidla/"
@@ -47,7 +47,7 @@ n = 2
 [[extra.node_kinds]]
 kind = "window"
 name = "Čas na odpověď"
-outcomes = ["confirmed", "elapsed", "unknown"]
+outcomes = ["confirmed", "elapsed", "unknown", "sos"]
 text = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
 
 [[extra.node_kinds.steps]]
@@ -450,7 +450,7 @@ waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"
@@ -518,7 +518,7 @@ waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.timeline]]
 at = "2027-01-15T10:00:00Z"

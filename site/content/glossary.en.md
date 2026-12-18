@@ -10,7 +10,7 @@ alt = "slovnik/"
 alt_lang = "cs"
 kind = "glossary"
 lang = "en"
-og_alt = "Glossary"
+og_alt = "Glossary – A Grand Finale card illustrating the made-up people the page is for: What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the…"
 og_image = "social/en/page-glossary.png"
 path = "en/glossary/"
 title_tag = "Glossary · Grand Finale"
@@ -89,7 +89,7 @@ title = "A friend attests under their own identity"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.groups.terms.uses]]
 path = "en/architecture/threat-model/"
@@ -191,7 +191,7 @@ title = "Self-hosted independent nodes"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/node-agreement/"
@@ -307,7 +307,7 @@ title = "Neither activity nor a link fetch is a confirmation"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/policy-proposes-host-enforces/"
@@ -517,7 +517,7 @@ title = "A friend attests under their own identity"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/authorized-revision/"
@@ -605,7 +605,7 @@ title = "Unknown is not silence"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/node-agreement/"
@@ -671,7 +671,7 @@ title = "Unknown is not silence"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/node-agreement/"
@@ -833,7 +833,7 @@ title = "A friend attests under their own identity"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.groups.terms.uses]]
 path = "en/rules/node-agreement/"
@@ -851,7 +851,7 @@ title = "Threat model and privacy"
 definition = "Independent coordinators sign the same plan revision, cycle, action, round, evidence position and deadline; without agreement the plan pauses."
 id = "node-agreement"
 name = "node agreement"
-other = "shoda uzlů"
+other = "shoda uzlů (serverů)"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/confidential-bundle-release/"

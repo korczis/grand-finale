@@ -101,7 +101,7 @@ id = "visual-editor"
 kind = "feature"
 lang = "en"
 limits = "The editor is a per-node form: you cannot draw the plan or add a node or an edge in it. No signing with a real key in the browser."
-og_alt = "Plan editor"
+og_alt = "Plan editor – A Grand Finale card illustrating the made-up people the page is for: Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a…"
 og_image = "social/en/feature-visual-editor.png"
 path = "en/features/visual-editor/"
 status = "implemented"
@@ -134,6 +134,10 @@ path = "en/"
 [[extra.crumbs]]
 label = "Features"
 path = "en/features/"
+
+[[extra.questions]]
+path = "en/faq/#same"
+title = "Does the browser give the same result as the command line?"
 
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."

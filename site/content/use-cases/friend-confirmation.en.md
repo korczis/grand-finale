@@ -13,7 +13,7 @@ id = "friend-confirmation"
 inputs = ["[Channel health](/grand-finale/en/glossary/#channel-health) reports", "A signed contact [attestation](/grand-finale/en/glossary/#attestation) bound to the [plan](/grand-finale/en/glossary/#plan), [cycle](/grand-finale/en/glossary/#cycle) and the [friends](/grand-finale/en/glossary/#friend)' [challenge](/grand-finale/en/glossary/#challenge)"]
 kind = "use_case"
 lang = "en"
-og_alt = "A friend's confirmation closes the cycle"
+og_alt = "A friend's confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: How a trusted contact check-in works: after the window elapses, a friend attests she…"
 og_image = "social/en/use-case-friend-confirmation.png"
 outcome = "The [cycle closes](/grand-finale/en/glossary/#complete) as confirmed; no [effect](/grand-finale/en/glossary/#action); the next challenge on [schedule](/grand-finale/en/glossary/#schedule)."
 path = "en/use-cases/friend-confirmation/"
@@ -25,7 +25,7 @@ timeline_alt = "Timeline (derived from the simulation): A friend's confirmation 
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"

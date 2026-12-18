@@ -17,7 +17,7 @@ id = "infrastructure-runbook"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Provozní příručka k serverům pro toho, kdo je převezme"
+og_alt = "Provozní příručka k serverům pro toho, kdo je převezme – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a…"
 og_image = "social/cs/connector-infrastructure-runbook.png"
 path = "konektory/predani/provozni-prirucka-infrastruktury/"
 reversibility = "irreversible"
@@ -47,13 +47,6 @@ path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
-
-[[extra.audiences]]
 description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
@@ -75,6 +68,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/soukrome-doruceni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/simulovano/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 
 [[extra.other_family]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."

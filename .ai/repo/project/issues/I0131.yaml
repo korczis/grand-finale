@@ -1,0 +1,20 @@
+id: I0131
+milestone: M014
+title: "GeoJSON import and export of geofences"
+slug: geo-geojson
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Feature with Point, Polygon or LineString in [lon, lat] (RFC 7946) to and from the integer shapes, exact at 7 decimals."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+depends_on: ["I0126"]
+acceptance_criteria:
+  - "Round-trip tests for each shape, and refusal of a Feature whose properties or geometry do not match its kind"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

@@ -1,8 +1,15 @@
 //! The connector atlas: detection connectors (what collects, carries or judges a signal) and
 //! release connectors (what delivers, grants, changes or publishes once its own policy holds),
 //! one registry under `registry/connectors/*.toml`, projected into bilingual pages, the family
-//! indexes with their explorer, inverse links on use cases and audiences, a pipeline diagram per
-//! connector, social cards and a public machine-readable inventory.
+//! indexes with their explorer, a page for every facet and every value of it, inverse links on
+//! use cases and audiences, a pipeline diagram per connector, social cards and a public
+//! machine-readable inventory.
+//!
+//! A facet the explorer filters by is never a query string only: every value of every property
+//! facet (group, role, status, sensitivity, visibility, reversibility) is a route with its own
+//! page, explained in both languages, derived from the registry and the constants below; the
+//! relation facet (use case) links to the use-case pages. The generator refuses a value without
+//! its explanation and an explorer facet without pages (rule project.every-facet-value-is-a-page).
 //!
 //! A connector's status is never typed. It is derived from the engine: a reference in
 //! `simulated_by` must name something the engine really has (an adapter, a capability an adapter
@@ -82,6 +89,26 @@ pub const STATUSES: [&str; 7] = [
     "integration-tested",
     "verified",
 ];
+
+/// The facets that are properties of a connector, each with the translation-key prefix of its
+/// values: `<prefix><value>` is a value's label and `<prefix><value>_text` its explanation;
+/// `cfacet_<facet>` and `cfacet_<facet>_text` name and explain the facet itself. Every value of
+/// every facet is a route with a page of its own (rule project.every-facet-value-is-a-page).
+pub const FACETS: [(&str, &str); 6] = [
+    ("group", "cgroup_"),
+    ("role", "crole_"),
+    ("status", "status_"),
+    ("sensitivity", "csens_"),
+    ("visibility", "cvis_"),
+    ("reversibility", "crev_"),
+];
+
+/// The one facet the explorer filters by that is a relation, not a property: its values are the
+/// use cases, whose own pages list their connectors, so it needs no page of its own.
+pub const RELATION_FACET: &str = "use_case";
+
+/// The explorer script, whose `FACETS` list must name exactly the facets that have pages.
+const EXPLORER_SCRIPT: &str = "site/static/js/gf-atlas.js";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -284,8 +311,349 @@ fn type_tags(schema: schemars::Schema) -> BTreeSet<String> {
     out
 }
 
+/// What the fixture corpus runs (I0054): `channel.<kind>.simulated` for every channel kind a plan
+/// under `fixtures/plans/` declares. A simulated carrier no plan uses has never run, so it confers
+/// no more than `documented`.
+pub fn exercised(root: &Path) -> Result<BTreeSet<String>, String> {
+    let dir = root.join("fixtures/plans");
+    let mut out = BTreeSet::new();
+    let entries = std::fs::read_dir(&dir).map_err(|e| format!("fixtures/plans: {e}"))?;
+    for e in entries.flatten() {
+        let name = e.file_name().to_string_lossy().into_owned();
+        if !name.ends_with(".plan.json") {
+            continue;
+        }
+        let rel = format!("fixtures/plans/{name}");
+        let text = std::fs::read_to_string(e.path()).map_err(|e| format!("{rel}: {e}"))?;
+        let plan: Value = serde_json::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
+        for ch in plan["channels"].as_array().into_iter().flatten() {
+            if let Some(kind) = ch["kind"].as_str() {
+                out.insert(format!("channel.{kind}.simulated"));
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// The engine index as the fixtures prove it: a simulated channel capability no fixture plan
+/// runs confers `documented`, never `simulated` (I0054).
+pub fn proven_index(reg: &Registry) -> BTreeMap<String, (&'static str, &'static str)> {
+    let mut m = engine_index();
+    for (k, v) in m.iter_mut() {
+        let channel = k.starts_with("channel.") && k.ends_with(".simulated");
+        if channel && v.1 == "simulated" && !reg.exercised.contains(k.as_str()) {
+            v.1 = "documented";
+        }
+    }
+    m
+}
+
 fn rank(status: &str) -> usize {
     STATUSES.iter().position(|s| *s == status).unwrap_or(0)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Facets: every property the explorer filters by is a route, and each of its values a page.
+
+/// Every value a facet can take in a family, in page order; empty when it does not apply there
+/// (visibility and reversibility are release properties).
+pub fn domain(family: &str, facet: &str) -> Vec<&'static str> {
+    let of = |table: &[(&str, &'static [&'static str])]| {
+        table
+            .iter()
+            .find(|(f, _)| *f == family)
+            .map(|(_, v)| v.to_vec())
+            .unwrap_or_default()
+    };
+    let release = family == "release";
+    match facet {
+        "group" => of(&FAMILIES),
+        "role" => of(&ROLES),
+        "status" => STATUSES.to_vec(),
+        "sensitivity" => SENSITIVITY.to_vec(),
+        "visibility" if release => VISIBILITY.to_vec(),
+        "reversibility" if release => REVERSIBILITY.to_vec(),
+        _ => Vec::new(),
+    }
+}
+
+/// A connector's value of a facet; its status is the derived one, never a typed one.
+pub fn value_of<'a>(c: &'a Connector, facet: &str, status: &'a str) -> Option<&'a str> {
+    match facet {
+        "group" => Some(&c.group),
+        "role" => Some(&c.role),
+        "status" => Some(status),
+        "sensitivity" => Some(&c.sensitivity),
+        "visibility" => c.visibility.as_deref(),
+        "reversibility" => c.reversibility.as_deref(),
+        _ => None,
+    }
+}
+
+fn prefix(facet: &str) -> &'static str {
+    FACETS
+        .iter()
+        .find(|(f, _)| *f == facet)
+        .map(|(_, p)| *p)
+        .unwrap_or("")
+}
+
+/// A URL segment from a label: Czech letters lose their diacritics, everything is lower case
+/// ASCII, and any run of other characters becomes one `-` (`Komunikační kanály` →
+/// `komunikacni-kanaly`). A character with no ASCII form separates words like a space does.
+pub fn slugify(label: &str) -> String {
+    let mut out = String::new();
+    for ch in label.chars().flat_map(char::to_lowercase) {
+        let ascii = match ch {
+            'á' | 'ä' => 'a',
+            'č' | 'ç' => 'c',
+            'ď' => 'd',
+            'é' | 'ě' | 'ë' => 'e',
+            'í' => 'i',
+            'ľ' | 'ĺ' => 'l',
+            'ň' => 'n',
+            'ó' | 'ö' | 'ô' => 'o',
+            'ř' | 'ŕ' => 'r',
+            'š' => 's',
+            'ť' => 't',
+            'ú' | 'ů' | 'ü' => 'u',
+            'ý' => 'y',
+            'ž' => 'z',
+            c if c.is_ascii_alphanumeric() => c,
+            _ => '-',
+        };
+        if ascii != '-' || !out.ends_with('-') {
+            out.push(ascii);
+        }
+    }
+    out.trim_matches('-').to_string()
+}
+
+/// The route segment of a facet: its id in English, its Czech label transliterated in Czech.
+fn facet_segment(reg: &Registry, facet: &str, lang: &str) -> String {
+    if lang == "cs" {
+        slugify(&reg.ui(lang, &format!("cfacet_{facet}")))
+    } else {
+        facet.to_string()
+    }
+}
+
+/// The route segment of a value, the same way.
+fn value_segment(reg: &Registry, facet: &str, value: &str, lang: &str) -> String {
+    if lang == "cs" {
+        slugify(&reg.ui(lang, &format!("{}{value}", prefix(facet))))
+    } else {
+        value.to_string()
+    }
+}
+
+fn facet_kind(family: &str, value: bool) -> Kind {
+    match (family == "detection", value) {
+        (true, false) => Kind::DetectionFacet,
+        (true, true) => Kind::DetectionFacetValue,
+        (false, false) => Kind::ReleaseFacet,
+        (false, true) => Kind::ReleaseFacetValue,
+    }
+}
+
+/// A facet's page: every value of it with its count (`konektory/detekce/skupina/`).
+pub fn facet_path(reg: &Registry, family: &str, facet: &str, lang: &str) -> String {
+    route(
+        facet_kind(family, false),
+        lang,
+        Some(&facet_segment(reg, facet, lang)),
+    )
+}
+
+/// A value's page: its connectors (`konektory/detekce/skupina/komunikacni-kanaly/`).
+pub fn value_path(reg: &Registry, family: &str, facet: &str, value: &str, lang: &str) -> String {
+    let seg = format!(
+        "{}/{}",
+        facet_segment(reg, facet, lang),
+        value_segment(reg, facet, value, lang)
+    );
+    route(facet_kind(family, true), lang, Some(&seg))
+}
+
+/// The family explorer filtered to one value: the interactive view of a value page, read by
+/// gf-atlas.js from the query string.
+pub fn explore_path(family: &str, facet: &str, value: &str, lang: &str) -> String {
+    format!("{}?{facet}={value}", route(family_kind(family), lang, None))
+}
+
+/// One facet of one family, derived: every value of its domain with the connectors that have
+/// it. A value with connectors has a page; a value without any is listed on the facet's page as
+/// such (an honest "none yet"), and gets a page the moment a connector has it.
+pub struct Facet<'a> {
+    pub family: &'static str,
+    pub name: &'static str,
+    pub values: Vec<(&'static str, Vec<&'a Connector>)>,
+}
+
+impl Facet<'_> {
+    /// The values that have connectors, and so pages.
+    pub fn present(&self) -> impl Iterator<Item = &(&'static str, Vec<&Connector>)> {
+        self.values.iter().filter(|(_, cs)| !cs.is_empty())
+    }
+}
+
+/// Every facet of every family, in page order, with the statuses the fixtures prove (the same
+/// index every connector page reads, so a status never links to a page that is not there).
+pub fn facets(reg: &Registry) -> Vec<Facet<'_>> {
+    let conns = &reg.connectors;
+    let idx = proven_index(reg);
+    let status: BTreeMap<&str, &'static str> = conns
+        .iter()
+        .map(|c| (c.id.as_str(), derive(c, &idx).status))
+        .collect();
+    let mut out = Vec::new();
+    for (family, _) in FAMILIES {
+        for (name, _) in FACETS {
+            let dom = domain(family, name);
+            if dom.is_empty() {
+                continue;
+            }
+            let values = dom
+                .into_iter()
+                .map(|v| {
+                    let have: Vec<&Connector> = conns
+                        .iter()
+                        .filter(|c| {
+                            c.family == family
+                                && value_of(c, name, status[c.id.as_str()]) == Some(v)
+                        })
+                        .collect();
+                    (v, have)
+                })
+                .collect();
+            out.push(Facet {
+                family,
+                name,
+                values,
+            });
+        }
+    }
+    out
+}
+
+/// The facets `gf-atlas.js` filters by: the strings of its `const FACETS = [...]`.
+pub fn script_facets(js: &str) -> Vec<String> {
+    let Some(start) = js.find("const FACETS = [") else {
+        return Vec::new();
+    };
+    let rest = &js[start + "const FACETS = [".len()..];
+    let list = &rest[..rest.find(']').unwrap_or(0)];
+    list.split(',')
+        .map(|s| s.trim().trim_matches(|c| c == '\'' || c == '"').to_string())
+        .filter(|s| !s.is_empty())
+        .collect()
+}
+
+/// A facet the explorer filters by with no page per value is a query string only, and is
+/// refused; so is a facet with pages that the explorer cannot filter to (the value pages link
+/// into the explorer filtered by their value).
+pub fn facet_parity(script: &[String]) -> Vec<String> {
+    let mut probs = Vec::new();
+    for f in script {
+        if f != RELATION_FACET && !FACETS.iter().any(|(n, _)| n == f) {
+            probs.push(format!(
+                "{EXPLORER_SCRIPT}: facet '{f}' is a query string only; every facet value is a \
+                 page of its own (add it to FACETS in xtask/src/connectors.rs) or it is removed"
+            ));
+        }
+    }
+    for (n, _) in FACETS.iter().chain([(RELATION_FACET, "")].iter()) {
+        if !script.iter().any(|f| f == n) {
+            probs.push(format!(
+                "{EXPLORER_SCRIPT}: cannot filter by '{n}', which the value pages link into"
+            ));
+        }
+    }
+    probs
+}
+
+/// Every text a facet and its values need, in one language, missing or empty: each facet's
+/// label and introduction, each value's label and explanation. A value page explains itself,
+/// so a value without its text has no page and the generator refuses it.
+pub fn missing_texts(ui: &BTreeMap<String, String>) -> Vec<String> {
+    let mut keys = BTreeSet::new();
+    for (family, _) in FAMILIES {
+        for (name, prefix) in FACETS {
+            let dom = domain(family, name);
+            if dom.is_empty() {
+                continue;
+            }
+            keys.insert(format!("cfacet_{name}"));
+            keys.insert(format!("cfacet_{name}_text"));
+            for v in dom {
+                keys.insert(format!("{prefix}{v}"));
+                keys.insert(format!("{prefix}{v}_text"));
+            }
+        }
+    }
+    keys.into_iter()
+        .filter(|k| ui.get(k).is_none_or(|t| t.trim().is_empty()))
+        .collect()
+}
+
+fn check_facets(ctx: &Ctx, probs: &mut Vec<String>) {
+    let reg = ctx.reg;
+    for lang in LANGS {
+        for k in missing_texts(reg.site.ui.get(lang)) {
+            probs.push(format!(
+                "facet text ui.{lang}.{k} is missing: every facet value is a page and explains \
+                 itself in both languages (registry/site.toml)"
+            ));
+        }
+    }
+    // Routes: a segment per facet and value, unique where they meet, and never a connector's.
+    for (family, _) in FAMILIES {
+        for lang in LANGS {
+            let mut facet_segs = BTreeMap::new();
+            for (name, _) in FACETS {
+                let dom = domain(family, name);
+                if dom.is_empty() {
+                    continue;
+                }
+                let seg = facet_segment(reg, name, lang);
+                if seg.is_empty() {
+                    probs.push(format!(
+                        "facet {family}/{name} ({lang}): empty route segment"
+                    ));
+                }
+                if let Some(prev) = facet_segs.insert(seg.clone(), name) {
+                    probs.push(format!(
+                        "facets {family}/{prev} and {family}/{name} ({lang}): one route segment '{seg}'"
+                    ));
+                }
+                let hub = facet_path(reg, family, name, lang);
+                if let Some(c) = reg.connectors.iter().find(|c| c.path(lang) == hub) {
+                    probs.push(format!(
+                        "facet {family}/{name} ({lang}): route {hub} is connector {}'s",
+                        c.id
+                    ));
+                }
+                let mut value_segs = BTreeMap::new();
+                for v in dom {
+                    let vs = value_segment(reg, name, v, lang);
+                    if vs.is_empty() {
+                        probs.push(format!(
+                            "facet {family}/{name} value {v} ({lang}): empty route segment"
+                        ));
+                    }
+                    if let Some(prev) = value_segs.insert(vs.clone(), v) {
+                        probs.push(format!(
+                            "facet {family}/{name} ({lang}): values {prev} and {v} share the route segment '{vs}'"
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    match std::fs::read_to_string(ctx.root.join(EXPLORER_SCRIPT)) {
+        Ok(js) => probs.extend(facet_parity(&script_facets(&js))),
+        Err(e) => probs.push(format!("{EXPLORER_SCRIPT}: {e}")),
+    }
 }
 
 /// A connector's derived status and the evidence for it: (status, simulated-by refs with their
@@ -332,12 +700,11 @@ pub fn derive(c: &Connector, idx: &BTreeMap<String, (&'static str, &'static str)
 
 pub fn check(ctx: &mut Ctx) {
     let reg = ctx.reg;
-    let idx = engine_index();
+    let idx = proven_index(reg);
     let mut probs = Vec::new();
     let mut ids = BTreeSet::new();
     let mut paths = BTreeSet::new();
     let use_cases: BTreeSet<&str> = reg.use_cases.iter().map(|u| u.id.as_str()).collect();
-    let audiences: BTreeSet<&str> = reg.audiences.iter().map(|a| a.id.as_str()).collect();
     let all: BTreeSet<&str> = reg.connectors.iter().map(|c| c.id.as_str()).collect();
     for c in &reg.connectors {
         let at = format!("connector {}", c.id);
@@ -419,9 +786,19 @@ pub fn check(ctx: &mut Ctx) {
         if !use_cases.contains(c.demo.as_str()) {
             probs.push(format!("{at}: demo '{}' is not a use case", c.demo));
         }
+        if c.audiences.is_empty() {
+            probs.push(format!("{at}: names no audience"));
+        }
         for a in &c.audiences {
-            if !audiences.contains(a.as_str()) {
-                probs.push(format!("{at}: unknown audience '{a}'"));
+            match reg.audiences.iter().find(|x| &x.id == a) {
+                None => probs.push(format!("{at}: unknown audience '{a}'")),
+                // An audience lists the connector groups its situation uses; a tag outside them
+                // puts an unrelated connector on its page (journalists listed SSH key handover).
+                Some(x) if !x.connector_groups.contains(&c.group) => probs.push(format!(
+                    "{at}: audience '{a}' uses no '{}' connectors (its connector_groups)",
+                    c.group
+                )),
+                Some(_) => {}
             }
         }
         for r in &c.related {
@@ -513,6 +890,7 @@ pub fn check(ctx: &mut Ctx) {
             }
         }
     }
+    check_facets(ctx, &mut probs);
     for p in probs {
         ctx.problem(p);
     }
@@ -558,14 +936,266 @@ fn family_kind(family: &str) -> Kind {
     }
 }
 
+fn lower_first(s: &str) -> String {
+    let mut c = s.chars();
+    c.next()
+        .map(|f| f.to_lowercase().chain(c).collect())
+        .unwrap_or_default()
+}
+
+/// A translation with `{name}` placeholders filled in.
+fn fill(template: &str, vars: &[(&str, &str)]) -> String {
+    vars.iter().fold(template.to_string(), |t, (k, v)| {
+        t.replace(&format!("{{{k}}}"), v)
+    })
+}
+
+fn family_title(reg: &Registry, lang: &str, family: &str) -> String {
+    reg.site
+        .sections
+        .get(lang)
+        .get(&format!("connectors_{family}"))
+        .cloned()
+        .unwrap_or_default()
+}
+
+/// The title and description of a facet's page: the facet and the family, then the facet's
+/// explanation.
+fn hub_head(reg: &Registry, lang: &str, family: &str, facet: &str) -> (String, String) {
+    let fam = family_title(reg, lang, family);
+    let title = format!("{} · {fam}", reg.ui(lang, &format!("cfacet_{facet}")));
+    let text = reg.ui(lang, &format!("cfacet_{facet}_text"));
+    let desc = fill(
+        &reg.ui(lang, "cf_hub_desc"),
+        &[("text", &text), ("family", &lower_first(&fam))],
+    );
+    (title, desc)
+}
+
+/// The title and description of a value's page: the facet, the value and the family, then the
+/// value's explanation and its derived count.
+fn value_head(
+    reg: &Registry,
+    lang: &str,
+    family: &str,
+    facet: &str,
+    value: &str,
+    n: usize,
+) -> (String, String) {
+    let fam = family_title(reg, lang, family);
+    let title = format!(
+        "{}: {} · {fam}",
+        reg.ui(lang, &format!("cfacet_{facet}")),
+        reg.ui(lang, &format!("{}{value}", prefix(facet)))
+    );
+    let text = reg.ui(lang, &format!("{}{value}_text", prefix(facet)));
+    let desc = fill(
+        &reg.ui(lang, "cf_value_desc"),
+        &[("text", &text), ("family", &fam), ("n", &n.to_string())],
+    );
+    (title, desc)
+}
+
+/// The facet pages of one language: per family and facet one page with every value of the
+/// facet, and per value with connectors one page with those connectors, how they divide along
+/// the family's other facets, the sibling values, the same value in the other family, their use
+/// cases and a way into the explorer filtered to it.
+fn facet_pages(
+    ctx: &Ctx,
+    lang: &str,
+    model: &[Facet],
+    derived: &BTreeMap<&str, Derived>,
+    out: &mut Vec<Page>,
+) {
+    let reg = ctx.reg;
+    let sec = reg.site.sections.get(lang);
+    let home = crumb_home(reg, lang);
+    let root_crumb = (
+        sec.get("connectors").cloned().unwrap_or_default(),
+        route(Kind::Connectors, lang, None),
+    );
+    let label = |facet: &str| reg.ui(lang, &format!("cfacet_{facet}"));
+    let vlabel = |facet: &str, v: &str| reg.ui(lang, &format!("{}{v}", prefix(facet)));
+    let vtext = |facet: &str, v: &str| reg.ui(lang, &format!("{}{v}_text", prefix(facet)));
+    for f in model {
+        let fam = f.family;
+        let fam_crumb = (
+            family_title(reg, lang, fam),
+            route(family_kind(fam), lang, None),
+        );
+        let hub = facet_path(reg, fam, f.name, lang);
+        let others: Vec<Value> = model
+            .iter()
+            .filter(|g| g.family == fam)
+            .map(|g| {
+                json!({"facet": g.name, "title": label(g.name), "current": g.name == f.name,
+                       "path": facet_path(reg, fam, g.name, lang)})
+            })
+            .collect();
+        let values: Vec<Value> = f
+            .values
+            .iter()
+            .map(|(v, cs)| {
+                let mut o = json!({"value": v, "label": vlabel(f.name, v),
+                                   "text": vtext(f.name, v), "count": cs.len()});
+                if !cs.is_empty() {
+                    o["path"] = json!(value_path(reg, fam, f.name, v, lang));
+                    o["explore"] = json!(explore_path(fam, f.name, v, lang));
+                }
+                o
+            })
+            .collect();
+        let (title, description) = hub_head(reg, lang, fam, f.name);
+        let mut extra = Map::new();
+        extra.insert("kind".into(), json!("connector-facet"));
+        extra.insert("family".into(), json!(fam));
+        extra.insert("facet".into(), json!(f.name));
+        extra.insert("facet_label".into(), json!(label(f.name)));
+        extra.insert(
+            "facet_text".into(),
+            json!(reg.ui(lang, &format!("cfacet_{}_text", f.name))),
+        );
+        extra.insert("explore".into(), json!(route(family_kind(fam), lang, None)));
+        extra.insert("values".into(), json!(values));
+        // The values that have pages, for the page's ItemList.
+        extra.insert(
+            "linked".into(),
+            json!(f
+                .present()
+                .map(|(v, _)| json!({"label": vlabel(f.name, v),
+                                     "path": value_path(reg, fam, f.name, v, lang)}))
+                .collect::<Vec<_>>()),
+        );
+        extra.insert("facets".into(), json!(&others));
+        out.push(Page {
+            kind: facet_kind(fam, false),
+            lang: lang.into(),
+            path: hub.clone(),
+            alt: facet_path(reg, fam, f.name, other(lang)),
+            title: title.clone(),
+            description,
+            template: "gf/connector-facet.html",
+            weight: None,
+            crumbs: vec![home.clone(), root_crumb.clone(), fam_crumb.clone()],
+            social: social("facet", &format!("{fam}-{}", f.name), lang, title),
+            extra,
+            body: String::new(),
+        });
+        for (v, cs) in f.present() {
+            let items: Vec<Value> = cs
+                .iter()
+                .map(|c| link(c, lang, derived[c.id.as_str()].status, reg))
+                .collect();
+            // How the same connectors divide along the family's other facets.
+            let breakdown: Vec<Value> = model
+                .iter()
+                .filter(|g| g.family == fam && g.name != f.name)
+                .map(|g| {
+                    let vals: Vec<Value> = g
+                        .values
+                        .iter()
+                        .filter_map(|(gv, gcs)| {
+                            let n = cs
+                                .iter()
+                                .filter(|c| gcs.iter().any(|x| x.id == c.id))
+                                .count();
+                            (n > 0).then(|| {
+                                json!({"value": gv, "label": vlabel(g.name, gv), "count": n,
+                                       "path": value_path(reg, fam, g.name, gv, lang)})
+                            })
+                        })
+                        .collect();
+                    json!({"facet": g.name, "title": label(g.name),
+                           "path": facet_path(reg, fam, g.name, lang), "values": vals})
+                })
+                .collect();
+            let siblings: Vec<Value> = f
+                .present()
+                .filter(|(o, _)| o != v)
+                .map(|(o, ocs)| {
+                    json!({"value": o, "label": vlabel(f.name, o), "count": ocs.len(),
+                           "path": value_path(reg, fam, f.name, o, lang)})
+                })
+                .collect();
+            // The same value in the other family, when connectors there have it too.
+            let other_family = model
+                .iter()
+                .filter(|g| g.family != fam && g.name == f.name)
+                .flat_map(|g| g.present().map(move |p| (g.family, p)))
+                .find(|(_, (gv, _))| gv == v)
+                .map(|(gf, (_, gcs))| {
+                    json!({"path": value_path(reg, gf, f.name, v, lang),
+                           "title": family_title(reg, lang, gf), "count": gcs.len()})
+                });
+            // The use cases are the relation facet: their own pages list their connectors.
+            let mut ucs: Vec<&str> = Vec::new();
+            for c in cs {
+                for u in &c.use_cases {
+                    if !ucs.contains(&u.as_str()) {
+                        ucs.push(u);
+                    }
+                }
+            }
+            let (title, description) = value_head(reg, lang, fam, f.name, v, cs.len());
+            let mut extra = Map::new();
+            extra.insert("kind".into(), json!("connector-facet-value"));
+            extra.insert("family".into(), json!(fam));
+            extra.insert("facet".into(), json!(f.name));
+            extra.insert("facet_label".into(), json!(label(f.name)));
+            extra.insert(
+                "facet_text".into(),
+                json!(reg.ui(lang, &format!("cfacet_{}_text", f.name))),
+            );
+            extra.insert("value".into(), json!(v));
+            extra.insert("value_label".into(), json!(vlabel(f.name, v)));
+            extra.insert("value_text".into(), json!(vtext(f.name, v)));
+            extra.insert("count".into(), json!(cs.len()));
+            extra.insert("explore".into(), json!(explore_path(fam, f.name, v, lang)));
+            extra.insert("hub".into(), json!({"path": hub, "title": label(f.name)}));
+            extra.insert("items".into(), json!(items));
+            extra.insert("breakdown".into(), json!(breakdown));
+            extra.insert("siblings".into(), json!(siblings));
+            extra.insert("other_family".into(), json!(other_family));
+            extra.insert("facets".into(), json!(&others));
+            extra.insert(
+                "use_cases".into(),
+                json!(ucs
+                    .iter()
+                    .map(|u| ctx.link_use_case(u, lang))
+                    .collect::<Vec<_>>()),
+            );
+            out.push(Page {
+                kind: facet_kind(fam, true),
+                lang: lang.into(),
+                path: value_path(reg, fam, f.name, v, lang),
+                alt: value_path(reg, fam, f.name, v, other(lang)),
+                title: title.clone(),
+                description,
+                template: "gf/connector-facet.html",
+                weight: None,
+                crumbs: vec![
+                    home.clone(),
+                    root_crumb.clone(),
+                    fam_crumb.clone(),
+                    (label(f.name), hub.clone()),
+                ],
+                social: social("facet", &format!("{fam}-{}-{v}", f.name), lang, title),
+                extra,
+                body: String::new(),
+            });
+        }
+    }
+}
+
 pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
     let reg = ctx.reg;
-    let idx = engine_index();
+    let idx = proven_index(reg);
     let derived: BTreeMap<&str, Derived> = reg
         .connectors
         .iter()
         .map(|c| (c.id.as_str(), derive(c, &idx)))
         .collect();
+    let model = facets(reg);
     for lang in LANGS {
         let sec = reg.site.sections.get(lang);
         let home = crumb_home(reg, lang);
@@ -590,6 +1220,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 "groups": groups.iter().map(|g| json!({
                     "group": g, "label": reg.ui(lang, &format!("cgroup_{g}")),
                     "count": items.iter().filter(|i| i["group"] == *g).count(),
+                    "path": value_path(reg, fam, "group", g, lang),
                 })).collect::<Vec<_>>(),
             }));
         }
@@ -633,77 +1264,21 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                     v
                 })
                 .collect();
-            let facet = |name: &str, values: Vec<String>, prefix: &str| -> Value {
-                let mut seen = BTreeSet::new();
-                json!({"name": name, "label": reg.ui(lang, &format!("cfacet_{name}")),
-                       "values": values.into_iter().filter(|v| seen.insert(v.clone()))
-                           .map(|v| json!({"value": v, "label": reg.ui(lang, &format!("{prefix}{v}"))}))
-                           .collect::<Vec<_>>()})
-            };
             let fam_conns: Vec<&Connector> =
                 reg.connectors.iter().filter(|c| c.family == fam).collect();
-            let mut facets = vec![
-                facet(
-                    "group",
-                    groups.iter().map(|g| g.to_string()).collect(),
-                    "cgroup_",
-                ),
-                facet(
-                    "role",
-                    fam_conns.iter().map(|c| c.role.clone()).collect(),
-                    "crole_",
-                ),
-                facet(
-                    "status",
-                    STATUSES
-                        .iter()
-                        .filter(|s| {
-                            fam_conns
-                                .iter()
-                                .any(|c| derived[c.id.as_str()].status == **s)
-                        })
-                        .map(|s| s.to_string())
-                        .collect(),
-                    "status_",
-                ),
-                facet(
-                    "sensitivity",
-                    SENSITIVITY
-                        .iter()
-                        .filter(|s| fam_conns.iter().any(|c| c.sensitivity == **s))
-                        .map(|s| s.to_string())
-                        .collect(),
-                    "csens_",
-                ),
-            ];
-            if fam == "release" {
-                facets.push(facet(
-                    "visibility",
-                    VISIBILITY
-                        .iter()
-                        .filter(|s| {
-                            fam_conns
-                                .iter()
-                                .any(|c| c.visibility.as_deref() == Some(**s))
-                        })
-                        .map(|s| s.to_string())
-                        .collect(),
-                    "cvis_",
-                ));
-                facets.push(facet(
-                    "reversibility",
-                    REVERSIBILITY
-                        .iter()
-                        .filter(|s| {
-                            fam_conns
-                                .iter()
-                                .any(|c| c.reversibility.as_deref() == Some(**s))
-                        })
-                        .map(|s| s.to_string())
-                        .collect(),
-                    "crev_",
-                ));
-            }
+            // The facets: each value links to its own page and filters the cards here.
+            let mut facets: Vec<Value> = model
+                .iter()
+                .filter(|f| f.family == fam)
+                .map(|f| {
+                    json!({"name": f.name, "label": reg.ui(lang, &format!("cfacet_{}", f.name)),
+                           "path": facet_path(reg, fam, f.name, lang),
+                           "values": f.present().map(|(v, cs)| json!({"value": v,
+                               "label": reg.ui(lang, &format!("{}{v}", prefix(f.name))),
+                               "path": value_path(reg, fam, f.name, v, lang),
+                               "count": cs.len()})).collect::<Vec<_>>()})
+                })
+                .collect();
             let mut uc: Vec<String> = Vec::new();
             for c in &fam_conns {
                 for u in &c.use_cases {
@@ -712,8 +1287,15 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                     }
                 }
             }
-            facets.push(json!({"name": "use_case", "label": reg.ui(lang, "cfacet_use_case"),
-                "values": uc.iter().filter_map(|u| ctx.use_case(u).map(|x| json!({"value": u, "label": x.get(lang).title}))).collect::<Vec<_>>()}));
+            // The relation facet: its values are the use-case pages.
+            facets.push(
+                json!({"name": RELATION_FACET, "label": reg.ui(lang, "cfacet_use_case"),
+                "values": uc.iter().filter_map(|u| ctx.use_case(u).map(|x| json!({"value": u,
+                    "label": x.get(lang).title,
+                    "path": route(Kind::UseCase, lang, Some(slug(lang, &x.slug_cs, &x.slug_en))),
+                    "count": fam_conns.iter().filter(|c| c.use_cases.contains(u)).count()})))
+                    .collect::<Vec<_>>()}),
+            );
             let mut extra = Map::new();
             extra.insert("kind".into(), json!(format!("connectors-{fam}")));
             extra.insert("family".into(), json!(fam));
@@ -723,7 +1305,10 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 "groups".into(),
                 json!(groups
                     .iter()
-                    .map(|g| json!({"group": g, "label": reg.ui(lang, &format!("cgroup_{g}"))}))
+                    .map(
+                        |g| json!({"group": g, "label": reg.ui(lang, &format!("cgroup_{g}")),
+                                    "path": value_path(reg, fam, "group", g, lang)})
+                    )
                     .collect::<Vec<_>>()),
             );
             extra.insert(
@@ -747,6 +1332,8 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 body: String::new(),
             });
         }
+        // Every facet, and every value of it, is a page.
+        facet_pages(ctx, lang, &model, &derived, out);
         // One page per connector.
         for c in &reg.connectors {
             let t = c.get(lang);
@@ -821,6 +1408,17 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
             if let Some(v) = c.idempotent {
                 extra.insert("idempotent".into(), json!(v));
             }
+            let mut facet_links = Map::new();
+            for (name, _) in FACETS {
+                if let Some(v) = value_of(c, name, d.status) {
+                    facet_links.insert(
+                        name.into(),
+                        json!({"path": value_path(reg, &c.family, name, v, lang),
+                               "label": reg.ui(lang, &format!("cfacet_{name}"))}),
+                    );
+                }
+            }
+            extra.insert("facet_links".into(), Value::Object(facet_links));
             extra.insert(
                 "text".into(),
                 serde_json::to_value(TextOut::from(t)).unwrap_or(Value::Null),
@@ -1011,7 +1609,7 @@ impl<'a> From<&'a ConnectorText> for TextOut<'a> {
 /// The public, synthetic, machine-readable inventory (`site/static/data/connectors.json`):
 /// stable ids, both languages' routes and the derived status, for agents and tools.
 pub fn inventory(reg: &Registry, base: &str) -> Value {
-    let idx = engine_index();
+    let idx = proven_index(reg);
     let items: Vec<Value> = reg
         .connectors
         .iter()
@@ -1031,11 +1629,30 @@ pub fn inventory(reg: &Registry, base: &str) -> Value {
             })
         })
         .collect();
+    // Every facet and value with its derived count and, when it has connectors, its pages.
+    let url = |path: &dyn Fn(&str) -> String| json!({"cs": format!("{base}{}", path("cs")), "en": format!("{base}{}", path("en"))});
+    let facets: Vec<Value> = facets(reg)
+        .iter()
+        .map(|f| {
+            json!({
+                "family": f.family, "facet": f.name,
+                "url": url(&|l| facet_path(reg, f.family, f.name, l)),
+                "values": f.values.iter().map(|(v, cs)| {
+                    let mut o = json!({"value": v, "count": cs.len()});
+                    if !cs.is_empty() {
+                        o["url"] = url(&|l| value_path(reg, f.family, f.name, v, l));
+                    }
+                    o
+                }).collect::<Vec<_>>(),
+            })
+        })
+        .collect();
     json!({
         "schema": "grand-finale.connectors/v1",
         "note": "Public, synthetic metadata. Status is derived from the engine's adapter registry; no connector here performs a real external effect.",
         "statuses": STATUSES,
         "connectors": items,
+        "facets": facets,
     })
 }
 
@@ -1073,8 +1690,8 @@ pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<
 }
 
 /// Writes one card: language, slug, kicker, title, description and an optional portrait.
-pub type CardWriter<'a> = dyn FnMut(&str, &str, &str, &str, &str, Option<&crate::portrait::Persona>) -> Result<(), String>
-    + 'a;
+pub type CardWriter<'a> =
+    dyn FnMut(&str, &str, &str, &str, &str, &[&str]) -> Result<(), String> + 'a;
 
 /// Social cards for the atlas pages.
 pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), String> {
@@ -1087,10 +1704,10 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
             super::SITE_NAME,
             &k(key),
             &k(&format!("{key}_desc")),
-            None,
+            &[],
         )?;
     }
-    let idx = engine_index();
+    let idx = proven_index(reg);
     for c in &reg.connectors {
         let d = derive(c, &idx);
         let kicker = format!(
@@ -1104,8 +1721,29 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
             &kicker,
             &c.get(lang).title,
             &c.get(lang).description,
-            None,
+            &c.audiences.iter().map(String::as_str).collect::<Vec<_>>(),
         )?;
+    }
+    for f in facets(reg) {
+        let kicker = format!(
+            "{} · {}",
+            k(&format!("connectors_{}", f.family)),
+            reg.ui(lang, &format!("cfacet_{}", f.name))
+        );
+        let (title, desc) = hub_head(reg, lang, f.family, f.name);
+        let name = format!("facet-{}-{}", f.family, f.name);
+        write(lang, &name, &kicker, &title, &desc, &[])?;
+        for (v, cs) in f.present() {
+            let (title, desc) = value_head(reg, lang, f.family, f.name, v, cs.len());
+            // The people a value page is for: the audiences of the connectors that have it.
+            let who: Vec<&str> = reg
+                .audiences
+                .iter()
+                .map(|a| a.id.as_str())
+                .filter(|a| cs.iter().any(|c| c.audiences.iter().any(|x| x == a)))
+                .collect();
+            write(lang, &format!("{name}-{v}"), &kicker, &title, &desc, &who)?;
+        }
     }
     Ok(())
 }
@@ -1246,6 +1884,31 @@ mod tests {
     }
 
     #[test]
+    fn a_channel_is_simulated_only_when_a_fixture_plan_runs_it() {
+        let mut reg = Registry::load(&root()).unwrap();
+        assert!(reg.exercised.contains("channel.email.simulated"));
+        assert!(!reg.exercised.contains("channel.chain.simulated"));
+        let chain = reg
+            .connectors
+            .iter()
+            .find(|c| c.id == "blockchain-signed-message")
+            .unwrap()
+            .clone();
+        assert_eq!(derive(&chain, &proven_index(&reg)).status, "documented");
+        // The facet pages read the same index: the connector is listed under `documented`.
+        let listed = |status: &str| {
+            facets(&reg)
+                .iter()
+                .filter(|f| f.name == "status")
+                .flat_map(|f| f.present())
+                .any(|(v, cs)| *v == status && cs.iter().any(|c| c.id == chain.id))
+        };
+        assert!(listed("documented") && !listed("simulated"));
+        reg.exercised.insert("channel.chain.simulated".into());
+        assert_eq!(derive(&chain, &proven_index(&reg)).status, "simulated");
+    }
+
+    #[test]
     fn honesty_rules_refuse_a_public_secret() {
         let mut reg = Registry::load(&root()).unwrap();
         if let Some(s) = reg.connectors.iter_mut().find(|c| c.group == "secrets") {
@@ -1259,5 +1922,334 @@ mod tests {
         assert!(all.contains("never released publicly"), "{all}");
         assert!(all.contains("is 'critical'"), "{all}");
         assert!(all.contains("nothing the engine has"), "{all}");
+    }
+
+    // -----------------------------------------------------------------------------------------
+    // Facets: every value is a page.
+
+    fn pages_of(reg: &Registry) -> Vec<Page> {
+        let mut c = ctx(reg);
+        let mut pages = Vec::new();
+        super::pages(&mut c, &mut pages);
+        pages
+    }
+
+    #[test]
+    fn a_slug_is_the_label_transliterated() {
+        assert_eq!(slugify("Komunikační kanály"), "komunikacni-kanaly");
+        assert_eq!(
+            slugify("Kód, repozitáře a infrastruktura"),
+            "kod-repozitare-a-infrastruktura"
+        );
+        assert_eq!(slugify("Co dělá"), "co-dela");
+        assert_eq!(
+            slugify("Ťuk, ŽLUŤOUČKÝ kůň úpěl ďábelské ódy"),
+            "tuk-zlutoucky-kun-upel-dabelske-ody"
+        );
+        assert_eq!(slugify("  — integration-tested —  "), "integration-tested");
+        assert_eq!(slugify("…"), "");
+    }
+
+    #[test]
+    fn facet_routes_are_derived_from_labels_and_ids() {
+        let reg = Registry::load(&root()).unwrap();
+        // The owner's example: ?group=channels is now a page of its own in both languages.
+        assert_eq!(
+            value_path(&reg, "detection", "group", "channels", "cs"),
+            "konektory/detekce/skupina/komunikacni-kanaly/"
+        );
+        assert_eq!(
+            value_path(&reg, "detection", "group", "channels", "en"),
+            "en/connectors/detection/group/channels/"
+        );
+        assert_eq!(
+            facet_path(&reg, "release", "visibility", "cs"),
+            "konektory/predani/kdo-uvidi/"
+        );
+        assert_eq!(
+            facet_path(&reg, "release", "visibility", "en"),
+            "en/connectors/release/visibility/"
+        );
+        assert_eq!(
+            explore_path("detection", "group", "channels", "cs"),
+            "konektory/detekce/?group=channels"
+        );
+        // A property of the other family only has no domain here.
+        assert!(domain("detection", "visibility").is_empty());
+        assert_eq!(domain("release", "reversibility"), REVERSIBILITY.to_vec());
+        assert!(domain("release", RELATION_FACET).is_empty());
+    }
+
+    /// Every value the explorer offers has its page in both languages, listing exactly the
+    /// connectors the explorer would show for it; every facet has its page; titles and
+    /// descriptions are unique and within bounds.
+    #[test]
+    fn every_facet_value_is_a_page() {
+        let reg = Registry::load(&root()).unwrap();
+        let pages = pages_of(&reg);
+        let by_path: BTreeMap<&str, &Page> = pages.iter().map(|p| (p.path.as_str(), p)).collect();
+        let mut offered = 0;
+        for explorer in pages
+            .iter()
+            .filter(|p| matches!(p.kind, Kind::DetectionConnectors | Kind::ReleaseConnectors))
+        {
+            for f in explorer.extra["facets"].as_array().unwrap() {
+                let name = f["name"].as_str().unwrap();
+                if name == RELATION_FACET {
+                    continue;
+                }
+                let hub = by_path[f["path"].as_str().unwrap()];
+                assert!(matches!(
+                    hub.kind,
+                    Kind::DetectionFacet | Kind::ReleaseFacet
+                ));
+                for v in f["values"].as_array().unwrap() {
+                    offered += 1;
+                    let page = by_path
+                        .get(v["path"].as_str().unwrap())
+                        .unwrap_or_else(|| panic!("{name}={}: no page", v["value"]));
+                    assert!(matches!(
+                        page.kind,
+                        Kind::DetectionFacetValue | Kind::ReleaseFacetValue
+                    ));
+                    assert_eq!(page.extra["value"], v["value"]);
+                    let items = page.extra["items"].as_array().unwrap();
+                    assert_eq!(json!(items.len()), v["count"]);
+                    let want: Vec<&Value> = explorer.extra["items"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .filter(|i| i[name] == v["value"])
+                        .map(|i| &i["id"])
+                        .collect();
+                    let got: Vec<&Value> = items.iter().map(|i| &i["id"]).collect();
+                    assert_eq!(got, want, "{name}={}", v["value"]);
+                    assert!(by_path.contains_key(page.alt.as_str()), "{}", page.alt);
+                }
+            }
+        }
+        let model = facets(&reg);
+        let present: usize = model.iter().map(|f| f.present().count()).sum();
+        assert_eq!(offered, present * LANGS.len());
+        let facet_pages: Vec<&Page> = pages
+            .iter()
+            .filter(|p| p.template == "gf/connector-facet.html")
+            .collect();
+        assert_eq!(facet_pages.len(), (model.len() + present) * LANGS.len());
+        let mut titles = BTreeSet::new();
+        let mut descs = BTreeSet::new();
+        for p in &facet_pages {
+            assert!(titles.insert(&p.title), "title twice: {}", p.title);
+            assert!(
+                descs.insert(&p.description),
+                "description twice: {}",
+                p.path
+            );
+            assert!(chars(&p.title) <= TITLE_MAX, "{}", p.title);
+            assert!(
+                (DESC_MIN..=DESC_MAX).contains(&chars(&p.description)),
+                "{}",
+                p.path
+            );
+            assert!(!p.description.contains("[[missing"), "{}", p.path);
+            assert!(
+                p.extra.get("id").is_none(),
+                "a facet page is no entity of another kind"
+            );
+        }
+    }
+
+    /// Every path a connector or facet page names resolves to a generated page, and every
+    /// explorer link filters by a facet the explorer script knows.
+    #[test]
+    fn facet_links_resolve() {
+        let reg = Registry::load(&root()).unwrap();
+        let pages = pages_of(&reg);
+        let mut known: BTreeSet<String> = pages.iter().map(|p| p.path.clone()).collect();
+        for lang in LANGS {
+            known.insert(route(Kind::Home, lang, None));
+            for u in &reg.use_cases {
+                let s = slug(lang, &u.slug_cs, &u.slug_en);
+                known.insert(route(Kind::UseCase, lang, Some(s)));
+                known.insert(route(Kind::Simulation, lang, Some(s)));
+            }
+            for a in &reg.audiences {
+                known.insert(route(
+                    Kind::Audience,
+                    lang,
+                    Some(slug(lang, &a.slug_cs, &a.slug_en)),
+                ));
+            }
+        }
+        let js = std::fs::read_to_string(root().join(EXPLORER_SCRIPT)).unwrap();
+        let script = script_facets(&js);
+        fn walk(v: &Value, key: &str, out: &mut Vec<String>) {
+            match v {
+                Value::Object(o) => {
+                    for (k, x) in o {
+                        if k == key {
+                            if let Some(s) = x.as_str() {
+                                out.push(s.to_string());
+                            }
+                        }
+                        walk(x, key, out);
+                    }
+                }
+                Value::Array(a) => a.iter().for_each(|x| walk(x, key, out)),
+                _ => {}
+            }
+        }
+        for p in pages.iter().filter(|p| {
+            p.template == "gf/connector-facet.html" || p.template == "gf/connector.html"
+        }) {
+            let extra = Value::Object(p.extra.clone());
+            let mut paths = Vec::new();
+            walk(&extra, "path", &mut paths);
+            for t in paths.iter().filter(|t| t.ends_with('/') || t.is_empty()) {
+                assert!(
+                    known.contains(t),
+                    "{}: link to {t} resolves to no page",
+                    p.path
+                );
+            }
+            let mut explore = Vec::new();
+            walk(&extra, "explore", &mut explore);
+            for e in explore {
+                let (path, query) = e.split_once('?').unwrap_or((&e, ""));
+                assert!(known.contains(path), "{}: {e}", p.path);
+                if let Some((facet, _)) = query.split_once('=') {
+                    assert!(script.iter().any(|f| f == facet), "{}: {e}", p.path);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_connectors_badges_lead_to_its_value_pages() {
+        let reg = Registry::load(&root()).unwrap();
+        let pages = pages_of(&reg);
+        for lang in LANGS {
+            let git = pages
+                .iter()
+                .find(|p| {
+                    p.lang == lang
+                        && p.extra.get("id").and_then(Value::as_str) == Some("git-signed-commit")
+                })
+                .unwrap();
+            let links = git.extra["facet_links"].as_object().unwrap();
+            let names: Vec<&str> = links.keys().map(String::as_str).collect();
+            assert_eq!(names, ["group", "role", "sensitivity", "status"]);
+            assert_eq!(
+                links["group"]["path"],
+                json!(value_path(&reg, "detection", "group", "crypto", lang))
+            );
+            for l in links.values() {
+                let target = pages.iter().find(|p| json!(p.path) == l["path"]).unwrap();
+                assert!(target.extra["items"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .any(|i| i["id"] == "git-signed-commit"));
+            }
+            let rel = pages
+                .iter()
+                .find(|p| {
+                    p.lang == lang
+                        && p.extra.get("id").and_then(Value::as_str) == Some("recovery-codes")
+                })
+                .unwrap();
+            assert_eq!(rel.extra["facet_links"].as_object().unwrap().len(), 6);
+        }
+    }
+
+    #[test]
+    fn a_facet_value_without_its_explanation_is_refused() {
+        let mut reg = Registry::load(&root()).unwrap();
+        reg.site.ui.cs.remove("csens_low_text");
+        reg.site
+            .ui
+            .en
+            .insert("cfacet_role_text".into(), "  ".into());
+        reg.site.ui.en.remove("cgroup_channels");
+        let mut c = ctx(&reg);
+        check(&mut c);
+        let all = c.problems.join("\n");
+        assert!(all.contains("ui.cs.csens_low_text is missing"), "{all}");
+        assert!(all.contains("ui.en.cfacet_role_text is missing"), "{all}");
+        assert!(all.contains("ui.en.cgroup_channels is missing"), "{all}");
+        assert!(missing_texts(reg.site.ui.get("cs")).contains(&"csens_low_text".to_string()));
+    }
+
+    #[test]
+    fn a_query_string_only_facet_is_refused() {
+        let js = std::fs::read_to_string(root().join(EXPLORER_SCRIPT)).unwrap();
+        let script = script_facets(&js);
+        assert!(script.len() == FACETS.len() + 1, "{script:?}");
+        assert_eq!(facet_parity(&script), Vec::<String>::new());
+        let mut more = script.clone();
+        more.push("mood".into());
+        let probs = facet_parity(&more).join("\n");
+        assert!(probs.contains("'mood' is a query string only"), "{probs}");
+        let fewer: Vec<String> = script.into_iter().filter(|f| f != "status").collect();
+        let probs = facet_parity(&fewer).join("\n");
+        assert!(probs.contains("cannot filter by 'status'"), "{probs}");
+        assert!(script_facets("no list here").is_empty());
+    }
+
+    #[test]
+    fn two_values_on_one_route_are_refused() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let same = reg.site.ui.cs["cvis_public"].clone();
+        reg.site.ui.cs.insert("cvis_restricted".into(), same);
+        reg.site
+            .ui
+            .cs
+            .insert("cfacet_status".into(), "Skupina".into());
+        let mut c = ctx(&reg);
+        check(&mut c);
+        let all = c.problems.join("\n");
+        assert!(
+            all.contains("values restricted and public share the route segment"),
+            "{all}"
+        );
+        assert!(all.contains("one route segment 'skupina'"), "{all}");
+    }
+
+    /// A value gets its page the moment a connector has it, by data alone.
+    #[test]
+    fn a_value_gets_its_page_by_data_alone() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let reversible = |reg: &Registry| {
+            pages_of(reg)
+                .iter()
+                .filter(|p| p.extra.get("value").and_then(Value::as_str) == Some("reversible"))
+                .count()
+        };
+        assert_eq!(reversible(&reg), 0);
+        let c = reg
+            .connectors
+            .iter_mut()
+            .find(|c| c.reversibility.as_deref() == Some("revocable"))
+            .unwrap();
+        c.reversibility = Some("reversible".into());
+        assert_eq!(reversible(&reg), LANGS.len());
+        let inv = inventory(&reg, "https://example.test/");
+        let rev = inv["facets"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|f| f["facet"] == "reversibility")
+            .unwrap();
+        let v = rev["values"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|v| v["value"] == "reversible")
+            .unwrap();
+        assert_eq!(v["count"], 1);
+        assert_eq!(
+            v["url"]["en"],
+            "https://example.test/en/connectors/release/reversibility/reversible/"
+        );
     }
 }

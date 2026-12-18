@@ -12,7 +12,7 @@ engine_rules = ["rhai."]
 id = "policy-proposes-host-enforces"
 kind = "rule"
 lang = "cs"
-og_alt = "Politika navrhuje, hostitel rozhoduje"
+og_alt = "Politika navrhuje, hostitel rozhoduje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť…"
 og_image = "social/cs/rule-policy-proposes-host-enforces.png"
 path = "pravidla/politika-navrhuje/"
 status = "implemented"
@@ -273,6 +273,10 @@ id = "rhai-policies"
 path = "funkce/rhai-politiky/"
 status = "implemented"
 title = "Vlastní pravidla plánu"
+
+[[extra.questions]]
+path = "otazky/#operator"
+title = "Může provozovatel obejít pravidla?"
 
 [extra.source]
 path = "crates/gf-engine/src/policy.rs"

@@ -42,7 +42,7 @@ id = "evidence-verification"
 kind = "feature"
 lang = "en"
 limits = "Watching the health of real [channels](/grand-finale/en/glossary/#channel) is still only proposed."
-og_alt = "Evidence verification"
+og_alt = "Evidence verification – A Grand Finale card illustrating the made-up people the page is for: Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account…"
 og_image = "social/en/feature-evidence-verification.png"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -66,14 +66,14 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.crumbs]]
 label = "Home"
@@ -82,6 +82,10 @@ path = "en/"
 [[extra.crumbs]]
 label = "Features"
 path = "en/features/"
+
+[[extra.questions]]
+path = "en/faq/#outage"
+title = "What if the SMS gateway or e-mail goes down?"
 
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."

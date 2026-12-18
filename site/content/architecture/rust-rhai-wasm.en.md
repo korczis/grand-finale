@@ -14,7 +14,7 @@ graph_src = "gen/graph/journalist.en.json"
 id = "rust-rhai-wasm"
 kind = "architecture"
 lang = "en"
-og_alt = "Rust, Rhai and WASM: what runs where, and why"
+og_alt = "Rust, Rhai and WASM: what runs where, and why – A Grand Finale card illustrating the made-up people the page is for: The Rust host keeps invariants, cryptography and transitions; Rhai proposes…"
 og_image = "social/en/architecture-rust-rhai-wasm.png"
 path = "en/architecture/rust-rhai-wasm/"
 question = "Why does the same plan give the same decision in the CLI and the browser?"
@@ -26,6 +26,150 @@ title_tag = "Rust, Rhai and WASM: what runs where, and why · Grand Finale"
 id = "0005"
 path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+
+[[extra.arch_features]]
+description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
+id = "regular-challenges"
+path = "en/features/regular-check-ins/"
+status = "simulated"
+title = "Regular check-ins"
+
+[[extra.arch_features]]
+description = "Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."
+id = "trusted-contacts"
+path = "en/features/trusted-contacts/"
+status = "implemented"
+title = "Trusted contacts"
+
+[[extra.arch_features]]
+description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
+id = "escalation-grace"
+path = "en/features/escalation-and-grace/"
+status = "implemented"
+title = "Escalation and grace periods"
+
+[[extra.arch_features]]
+description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+id = "evidence-verification"
+path = "en/features/evidence-verification/"
+status = "implemented"
+title = "Evidence verification"
+
+[[extra.arch_features]]
+description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+id = "separate-effect-conditions"
+path = "en/features/separate-effect-conditions/"
+status = "proposed"
+title = "Separate conditions per effect"
+
+[[extra.arch_features]]
+description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
+id = "encrypted-bundle"
+path = "en/features/encrypted-bundle/"
+status = "proposed"
+title = "Encrypted bundle handover"
+
+[[extra.arch_features]]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
+
+[[extra.arch_features]]
+description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
+id = "rhai-policies"
+path = "en/features/rhai-policies/"
+status = "implemented"
+title = "Your own plan rules"
+
+[[extra.arch_features]]
+description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."
+id = "self-hosting"
+path = "en/features/self-hosting/"
+status = "proposed"
+title = "Self-hosted independent nodes"
+
+[[extra.arch_more]]
+description = "What you declare, what is inferred and what the runtime enforces"
+path = "en/architecture/plan-model/"
+title = "Who decides: the form, the graph or the runtime?"
+
+[[extra.arch_more]]
+description = "Distributed coordination: what is simulated and what is a design"
+path = "en/architecture/distributed-coordination/"
+title = "What if the nodes disagree?"
+
+[[extra.arch_more]]
+description = "Threat model and privacy"
+path = "en/architecture/threat-model/"
+title = "What does Grand Finale protect against, and what not?"
+
+[[extra.arch_more]]
+description = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+path = "en/architecture/majordomus-prismatic-algoglyph/"
+title = "What from the ecosystem does Grand Finale actually use?"
+
+[[extra.arch_more]]
+description = "Self-hosted check-in and escalation workflows"
+path = "en/architecture/self-hosted-check-ins/"
+title = "How do I run it myself?"
+
+[[extra.arch_rules]]
+description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
+id = "deliberate-confirmation"
+path = "en/rules/deliberate-confirmation/"
+status = "implemented"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.arch_rules]]
+description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
+id = "activity-is-not-confirmation"
+path = "en/rules/activity-is-not-confirmation/"
+status = "implemented"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.arch_rules]]
+description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
+id = "unknown-is-not-silence"
+path = "en/rules/unknown-is-not-silence/"
+status = "implemented"
+title = "Unknown is not silence"
+
+[[extra.arch_rules]]
+description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
+id = "friend-attestation"
+path = "en/rules/friend-attestation/"
+status = "implemented"
+title = "A friend attests under their own identity"
+
+[[extra.arch_rules]]
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
+id = "quorum-of-friends"
+path = "en/rules/friends-quorum/"
+status = "implemented"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.arch_rules]]
+description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
+id = "node-agreement"
+path = "en/rules/node-agreement/"
+status = "simulated"
+title = "Node agreement on the same state"
+
+[[extra.arch_rules]]
+description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
+id = "hold-and-stand-down"
+path = "en/rules/hold-and-stand-down/"
+status = "implemented"
+title = "The hold and the stand-down"
+
+[[extra.arch_rules]]
+description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
+id = "policy-proposes-host-enforces"
+path = "en/rules/policy-proposes-host-enforces/"
+status = "implemented"
+title = "The policy proposes, the host enforces"
 
 [[extra.crumbs]]
 label = "Home"

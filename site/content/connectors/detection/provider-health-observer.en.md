@@ -16,7 +16,7 @@ group_label = "Technical observation"
 id = "provider-health-observer"
 kind = "connector"
 lang = "en"
-og_alt = "When mail or the SMS gateway is down, silence does not count"
+og_alt = "When mail or the SMS gateway is down, silence does not count – A Grand Finale card illustrating the made-up people the page is for: It checks whether email, SMS or a messenger really delivers. When a…"
 og_image = "social/en/connector-provider-health-observer.png"
 path = "en/connectors/detection/provider-health-observer/"
 role = "observer"
@@ -59,7 +59,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"
@@ -76,6 +76,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/observation/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/observer/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/low/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/simulated/"
 
 [[extra.other_family]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."

@@ -12,8 +12,11 @@
 //! - Silence counts as an elapsed healthy observation only when channel health and completeness are
 //!   verified for the whole window; otherwise the window is `unknown`, and unknown pauses.
 //! - Activity, link fetches and malformed input are never confirmation.
-//! - An action needs (runtime invariant R1) a path through window→elapsed and quorum→met with no
-//!   unknown edge, then `threshold` matching coordinator acknowledgments bound to the plan digest,
+//! - A verified SOS from the principal inside a window is that window's `sos` outcome when the
+//!   plan routes one; it can lead only to a class A safety notice (runtime invariant R1a), never to
+//!   a class C or D effect.
+//! - An action of class C or D needs (runtime invariant R1) a path through window→elapsed and
+//!   quorum→met with no unknown or sos edge, then `threshold` matching coordinator acknowledgments bound to the plan digest,
 //!   cycle, action, round, evidence position and deadline, then a hold. A signed stand-down
 //!   (cancel) received at or before the end of the hold wins; one received after is recorded late.
 
@@ -21,7 +24,7 @@ use crate::policy::{Ctx, CtxValue, Policy, PolicyError};
 use gf_model::canonical::{hex, sha256_tagged, to_canonical};
 use gf_model::crypto::{response_code, verify_statement};
 use gf_model::time::{format_instant, format_span, parse_instant, parse_span, Instant, HOUR};
-use gf_model::validate::{validate, AuthState, Report};
+use gf_model::validate::{path_refusal, validate, AuthState, Report};
 use gf_model::*;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
@@ -51,7 +54,8 @@ pub struct Event {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Intent {
     pub effect_id: String,
-    /// `simulated_challenge`, `simulated_escalation_notice`, `simulated_release`, `simulated_notify`.
+    /// `simulated_challenge`, `simulated_escalation_notice`, `simulated_release`, `simulated_notify`,
+    /// `simulated_publish`, `simulated_safety_notice`.
     pub kind: String,
     pub cycle: u32,
     pub node: String,
@@ -282,6 +286,28 @@ impl<'p> Ev<'p> {
             .public_key;
         Some(
             verify_statement(pk, &cancel_statement(&self.digest, cycle), signature)
+                .map_err(|e| e.code().into()),
+        )
+    }
+
+    fn sos_valid(&self, cycle: u32, ev: &Evidence) -> Option<Result<(), String>> {
+        let Evidence::Sos {
+            cycle: c,
+            signature,
+        } = ev
+        else {
+            return None;
+        };
+        if *c != cycle {
+            return Some(Err("wrong_cycle".into()));
+        }
+        let pk = &self
+            .plan
+            .verifier(&self.plan.principal.verifier)
+            .expect("validated")
+            .public_key;
+        Some(
+            verify_statement(pk, &sos_statement(&self.digest, cycle), signature)
                 .map_err(|e| e.code().into()),
         )
     }
@@ -591,6 +617,7 @@ impl<'p> Ev<'p> {
                     let ch = &ch;
                     let mut confirmed_on: BTreeSet<String> = BTreeSet::new();
                     let mut confirmed_at = None;
+                    let mut sos_at = None;
                     let (mut activity, mut rejected) = (0i64, 0i64);
                     for i in self.entries_in(ws, we) {
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
@@ -607,6 +634,45 @@ impl<'p> Ev<'p> {
                                 );
                                 return End::Cancelled { at };
                             }
+                        }
+                        if let Some(r) = self.sos_valid(k, ev) {
+                            match r {
+                                Ok(()) if plan.edge(&node, "sos").is_some() => {
+                                    self.ev(
+                                        at,
+                                        Some(k),
+                                        Some(&node),
+                                        "accepted",
+                                        "sos.verified",
+                                        "the principal's signed SOS for this cycle",
+                                        Some(seq),
+                                    );
+                                    sos_at = Some(at);
+                                    break;
+                                }
+                                Ok(()) => self.ev(
+                                    at,
+                                    Some(k),
+                                    Some(&node),
+                                    "ignored",
+                                    "evidence.ignored.sos_not_routed",
+                                    "a verified SOS, but this plan routes no SOS from this window",
+                                    Some(seq),
+                                ),
+                                Err(code) => {
+                                    rejected += 1;
+                                    self.ev(
+                                        at,
+                                        Some(k),
+                                        Some(&node),
+                                        "rejected",
+                                        &format!("evidence.rejected.{code}"),
+                                        format!("SOS rejected: {code}"),
+                                        Some(seq),
+                                    );
+                                }
+                            }
+                            continue;
                         }
                         match ev {
                             Evidence::Response { channel, .. } => {
@@ -688,7 +754,19 @@ impl<'p> Ev<'p> {
                             _ => {}
                         }
                     }
-                    if let Some(at) = confirmed_at {
+                    if let Some(at) = sos_at {
+                        t = at;
+                        self.ev(
+                            at,
+                            Some(k),
+                            Some(&node),
+                            "outcome",
+                            "window.sos",
+                            "a verified SOS: only a class A safety notice may follow",
+                            None,
+                        );
+                        "sos".into()
+                    } else if let Some(at) = confirmed_at {
                         t = at;
                         self.ev(
                             at,
@@ -1299,16 +1377,25 @@ impl<'p> Ev<'p> {
             .iter()
             .any(|(_, kind, o)| kind == "quorum" && o == "met");
         let unknown = path.iter().any(|(_, _, o)| o == "unknown");
-        if !elapsed || !met || unknown {
-            self.ev(
-                t,
-                Some(k),
-                Some(node),
-                "violation",
-                "invariant.r1",
-                "an action needs window→elapsed and quorum→met with no unknown on its path",
-                None,
-            );
+        let sos = path
+            .iter()
+            .any(|(_, kind, o)| kind == "window" && o == "sos");
+        let flags = elapsed as u8 | (met as u8) << 1 | (unknown as u8) << 2 | (sos as u8) << 3;
+        if let Some((code, message)) = path_refusal(effect, flags) {
+            let (rule, detail, reason) = match code {
+                "unsafe_path" => (
+                    "invariant.r1",
+                    "an action needs window→elapsed and quorum→met with no unknown on its path",
+                    "invariant R1 refused the action",
+                ),
+                "class_boundary" => (
+                    "invariant.class_boundary",
+                    message,
+                    "the class boundary refused the action",
+                ),
+                _ => ("invariant.r1a", message, "invariant R1a refused the notice"),
+            };
+            self.ev(t, Some(k), Some(node), "violation", rule, detail, None);
             summary.path.push(Step {
                 node: node.into(),
                 kind: "action".into(),
@@ -1317,7 +1404,7 @@ impl<'p> Ev<'p> {
             });
             return End::Paused {
                 node: node.into(),
-                reason: "invariant R1 refused the action".into(),
+                reason: reason.into(),
             };
         }
         let ack = parse_span(&coord.ack_window).expect("validated");
@@ -1527,7 +1614,8 @@ impl<'p> Ev<'p> {
                 why: "hold before the simulated effect".into(),
             };
         }
-        let (kind, recipients, document) = match effect {
+        const GUARDED: &str = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down";
+        let (kind, recipients, document, reason) = match effect {
             Effect::SimulatedRelease {
                 document,
                 recipients,
@@ -1535,10 +1623,23 @@ impl<'p> Ev<'p> {
                 "simulated_release",
                 recipients.clone(),
                 Some(document.clone()),
+                GUARDED,
             ),
             Effect::SimulatedNotify { recipients, .. } => {
-                ("simulated_notify", recipients.clone(), None)
+                ("simulated_notify", recipients.clone(), None, GUARDED)
             }
+            Effect::SimulatedPublish { document } => (
+                "simulated_publish",
+                Vec::new(),
+                Some(document.clone()),
+                GUARDED,
+            ),
+            Effect::SafetyNotice { recipients, reason } => (
+                "simulated_safety_notice",
+                recipients.clone(),
+                None,
+                reason.message(),
+            ),
         };
         let id = effect_id(&self.digest, k, node, kind);
         self.intents.push(Intent {
@@ -1549,7 +1650,7 @@ impl<'p> Ev<'p> {
             at: format_instant(he),
             recipients,
             document,
-            reason: "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down".into(),
+            reason: reason.into(),
         });
         self.ev(
             he,

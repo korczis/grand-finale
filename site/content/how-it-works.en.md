@@ -14,7 +14,7 @@ intro = "A [plan](/grand-finale/en/glossary/#plan) is the graph of one [cycle](/
 kind = "how"
 lang = "en"
 model_path = "en/architecture/plan-model/"
-og_alt = "How it works"
+og_alt = "How it works – A Grand Finale card illustrating the made-up people the page is for: One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and…"
 og_image = "social/en/page-how.png"
 path = "en/how-it-works/"
 rules_path = "en/rules/"
@@ -47,7 +47,7 @@ n = 2
 [[extra.node_kinds]]
 kind = "window"
 name = "Time to reply"
-outcomes = ["confirmed", "elapsed", "unknown"]
+outcomes = ["confirmed", "elapsed", "unknown", "sos"]
 text = "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
 
 [[extra.node_kinds.steps]]
@@ -123,7 +123,7 @@ label = "A node acknowledges the same state"
 n = 14
 
 [[extra.node_kinds.steps]]
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 
 [[extra.node_kinds.steps]]
@@ -450,7 +450,7 @@ waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.timeline.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"
@@ -497,7 +497,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
-then = "The plan's servers agree; the hold runs"
+then = "The plan's nodes agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
 [[extra.timeline]]
@@ -508,7 +508,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 node = "release"
 node_kind = "action"

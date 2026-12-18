@@ -39,7 +39,7 @@ id = "escalation-grace"
 kind = "feature"
 lang = "cs"
 limits = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
-og_alt = "Eskalace a ochranná lhůta"
+og_alt = "Eskalace a ochranná lhůta – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta…"
 og_image = "social/cs/feature-escalation-grace.png"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
@@ -79,6 +79,14 @@ path = ""
 [[extra.crumbs]]
 label = "Funkce"
 path = "funkce/"
+
+[[extra.questions]]
+path = "otazky/#death"
+title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
+
+[[extra.questions]]
+path = "otazky/#late"
+title = "Co když odpovím pozdě?"
 
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."

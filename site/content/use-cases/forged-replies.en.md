@@ -13,7 +13,7 @@ id = "forged-replies"
 inputs = ["A replayed cycle-0 reply", "A signature by a foreign key", "A wrong code", "A wrong nonce, [cycle](/grand-finale/en/glossary/#cycle) and [revision](/grand-finale/en/glossary/#plan-revision)"]
 kind = "use_case"
 lang = "en"
-og_alt = "Forged and replayed replies"
+og_alt = "Forged and replayed replies – A Grand Finale card illustrating the made-up people the page is for: An attacker replays an old reply, signs with a foreign key, guesses a code and answers another…"
 og_image = "social/en/use-case-forged-replies.png"
 outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a [friends' quorum](/grand-finale/en/glossary/#quorum) and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/forged-replies/"
@@ -44,11 +44,11 @@ path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
 description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
@@ -180,8 +180,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
@@ -665,7 +665,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.steps]]
 at = "2027-01-28T09:00:00Z"

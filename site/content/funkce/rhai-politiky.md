@@ -25,7 +25,7 @@ id = "rhai-policies"
 kind = "feature"
 lang = "cs"
 limits = "Pravidlo záměrně nemá přístup ven."
-og_alt = "Vlastní pravidla plánu"
+og_alt = "Vlastní pravidla plánu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale…"
 og_image = "social/cs/feature-rhai-policies.png"
 path = "funkce/rhai-politiky/"
 status = "implemented"
@@ -46,6 +46,10 @@ path = ""
 [[extra.crumbs]]
 label = "Funkce"
 path = "funkce/"
+
+[[extra.questions]]
+path = "otazky/#operator"
+title = "Může provozovatel obejít pravidla?"
 
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."

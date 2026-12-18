@@ -285,11 +285,11 @@ en.forms = ["friends' quorum", "quorum"]
 [[term]]
 id = "node-agreement"
 group = "states"
-cs.name = "shoda uzlů"
+cs.name = "shoda uzlů (serverů)"
 en.name = "node agreement"
 cs.definition = "Nezávislí koordinátoři podepíšou stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín; bez shody nastává pauza."
 en.definition = "Independent coordinators sign the same plan revision, cycle, action, round, evidence position and deadline; without agreement the plan pauses."
-cs.forms = ["shoda uzlů", "shody uzlů", "shodu uzlů", "shodě uzlů", "shodou uzlů"]
+cs.forms = ["shoda uzlů", "shody uzlů", "shodu uzlů", "shodě uzlů", "shodou uzlů", "shoda serverů", "shody serverů", "shodu serverů", "shodě serverů", "shodou serverů"]
 en.forms = ["node agreement"]
 
 [[term]]

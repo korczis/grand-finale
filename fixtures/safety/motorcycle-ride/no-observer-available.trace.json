@@ -1,0 +1,87 @@
+{
+  "schema": "grand-finale.safety-trace/v1",
+  "session": "motorcycle-ride-2027-06-12",
+  "now": "2027-06-12T10:30:00Z",
+  "phase": "escalating",
+  "transitions": [
+    {
+      "at": "2027-06-12T10:00:00Z",
+      "from": "scheduled",
+      "to": "active",
+      "rule": "session.start"
+    },
+    {
+      "at": "2027-06-12T10:11:00Z",
+      "from": "active",
+      "to": "paused_unknown",
+      "rule": "geo.stale"
+    },
+    {
+      "at": "2027-06-12T10:25:00Z",
+      "from": "paused_unknown",
+      "to": "escalating",
+      "rule": "contact.lost"
+    }
+  ],
+  "events": [
+    {
+      "at": "2027-06-12T10:00:00Z",
+      "rule": "session.start"
+    },
+    {
+      "at": "2027-06-12T10:11:00Z",
+      "rule": "geo.stale"
+    },
+    {
+      "at": "2027-06-12T10:15:00Z",
+      "rule": "contact.unknown"
+    },
+    {
+      "at": "2027-06-12T10:25:00Z",
+      "rule": "contact.lost"
+    }
+  ],
+  "alerts": [
+    {
+      "schema": "grand-finale.safety-alert/v1",
+      "session": "motorcycle-ride-2027-06-12",
+      "session_digest": "sha256:127d5fab16062a64a5a7cdfa3678a8f189b4b1dd9dd3422af03cd92d8f005041",
+      "recipient": "partner",
+      "event": "contact_lost",
+      "certainty": "unknown",
+      "raised_at": "2027-06-12T10:25:00Z",
+      "next_step": "Try to reach the subject; the session stays open until it is resolved or expires.",
+      "delivery": "simulated"
+    },
+    {
+      "schema": "grand-finale.safety-alert/v1",
+      "session": "motorcycle-ride-2027-06-12",
+      "session_digest": "sha256:127d5fab16062a64a5a7cdfa3678a8f189b4b1dd9dd3422af03cd92d8f005041",
+      "recipient": "friend",
+      "event": "contact_lost",
+      "certainty": "unknown",
+      "raised_at": "2027-06-12T10:25:00Z",
+      "next_step": "Try to reach the subject; the session stays open until it is resolved or expires.",
+      "delivery": "simulated"
+    }
+  ],
+  "geo": {
+    "schema": "grand-finale.geo-trace/v1",
+    "session": "motorcycle-ride-2027-06-12",
+    "now": "2027-06-12T10:30:00Z",
+    "events": [
+      {
+        "at": "2027-06-12T10:11:00Z",
+        "kind": "stale"
+      }
+    ],
+    "fences": [
+      {
+        "fence": "route",
+        "known": "unknown",
+        "latest": "unknown"
+      }
+    ],
+    "admitted": 0
+  }
+}

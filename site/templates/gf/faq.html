@@ -7,13 +7,8 @@
 <p class="mb-6"><a href="{{ base }}{{ trans(key='path_glossary', lang=lang) }}" class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline">{{ trans(key="glossary_open", lang=lang) }}</a></p>
 <dl class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
   {%- for f in ex.faq %}
-  <div id="{{ f.id }}" class="p-5" data-faq>
-    <dt class="text-lg font-semibold text-heading"><a href="#{{ f.id }}" class="inline-flex min-h-11 items-center hover:underline">{{ f.q }}</a></dt>
-    <dd class="format mt-2 max-w-none text-body">{{ f.a | markdown(inline=true) | safe }}</dd>
-    <dd class="mt-2 text-base text-body-subtle" data-faq-sources>{{ trans(key="faq_sources", lang=lang) }}:
-      <ul class="flex flex-wrap gap-x-4">{% for s in f.sources %}<li><a href="{{ base }}{{ s.path }}" class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline">{{ s.title }}</a></li>{% endfor %}</ul>
-    </dd>
-  </div>
+  <div id="{{ f.id }}" class="p-5"><dt class="text-lg font-semibold text-heading"><a href="#{{ f.id }}" class="inline-flex min-h-11 items-center hover:underline">{{ f.q }}</a></dt><dd class="format mt-2 max-w-none text-body">{{ f.a | markdown(inline=true) | safe }}</dd>
+    {%- if f.links | length > 0 %}<dd class="mt-3 flex flex-wrap gap-2" data-faq-sources>{% for l in f.links %}<a href="{{ base }}{{ l.path }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-sm font-medium text-fg-brand hover:bg-neutral-secondary-soft">{{ l.title }}</a>{% endfor %}</dd>{% endif %}</div>
   {%- endfor %}
 </dl>
 {% endblock content %}

@@ -1,0 +1,20 @@
+id: I0126
+milestone: M014
+title: "Geofence shapes and their validation"
+slug: geofence-shapes
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Circle, polygon with holes and corridor in integers, roles zone, start, destination and route, refusing out-of-range points, degenerate shapes and shapes across the antimeridian or a pole with a message naming that limit."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+depends_on: []
+acceptance_criteria:
+  - "A test per refusal, each message checked"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

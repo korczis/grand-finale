@@ -1,0 +1,176 @@
+{
+  "schema": "grand-finale.safety-trace/v1",
+  "session": "walk-home-2027-03-01",
+  "now": "2027-03-01T16:00:00Z",
+  "phase": "resolved",
+  "transitions": [
+    {
+      "at": "2027-03-01T15:00:00Z",
+      "from": "scheduled",
+      "to": "active",
+      "rule": "session.start"
+    },
+    {
+      "at": "2027-03-01T15:40:00Z",
+      "from": "active",
+      "to": "checkin_pending",
+      "rule": "deadline.open"
+    },
+    {
+      "at": "2027-03-01T15:45:00Z",
+      "from": "checkin_pending",
+      "to": "attention",
+      "rule": "deadline.reminder"
+    },
+    {
+      "at": "2027-03-01T15:47:00Z",
+      "from": "attention",
+      "to": "resolved",
+      "rule": "completion.accepted"
+    }
+  ],
+  "events": [
+    {
+      "at": "2027-03-01T15:00:00Z",
+      "rule": "session.start"
+    },
+    {
+      "seq": 0,
+      "at": "2027-03-01T15:00:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 1,
+      "at": "2027-03-01T15:05:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 2,
+      "at": "2027-03-01T15:10:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 3,
+      "at": "2027-03-01T15:15:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 4,
+      "at": "2027-03-01T15:20:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 5,
+      "at": "2027-03-01T15:25:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 6,
+      "at": "2027-03-01T15:30:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 7,
+      "at": "2027-03-01T15:33:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 8,
+      "at": "2027-03-01T15:36:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 9,
+      "at": "2027-03-01T15:37:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 10,
+      "at": "2027-03-01T15:38:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 10,
+      "at": "2027-03-01T15:38:00Z",
+      "rule": "geo.arrival"
+    },
+    {
+      "at": "2027-03-01T15:40:00Z",
+      "rule": "deadline.open"
+    },
+    {
+      "seq": 11,
+      "at": "2027-03-01T15:43:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "at": "2027-03-01T15:45:00Z",
+      "rule": "deadline.reminder"
+    },
+    {
+      "seq": 12,
+      "at": "2027-03-01T15:47:00Z",
+      "rule": "completion.accepted"
+    }
+  ],
+  "alerts": [
+    {
+      "schema": "grand-finale.safety-alert/v1",
+      "session": "walk-home-2027-03-01",
+      "session_digest": "sha256:e1f809e324916eb30ddfd4fb6392c14a2f2823abc49c87ce81dbeac7449a7f99",
+      "recipient": "child",
+      "event": "reminder",
+      "certainty": "unknown",
+      "raised_at": "2027-03-01T15:45:00Z",
+      "last_observation_at": "2027-03-01T15:43:00Z",
+      "next_step": "Confirm in the app, or end the session if you have arrived.",
+      "delivery": "simulated"
+    }
+  ],
+  "geo": {
+    "schema": "grand-finale.geo-trace/v1",
+    "session": "walk-home-2027-03-01",
+    "now": "2027-03-01T16:00:00Z",
+    "events": [
+      {
+        "seq": 9,
+        "at": "2027-03-01T15:37:00Z",
+        "kind": "enter",
+        "fence": "home",
+        "margin_m": 46,
+        "observer": "phone"
+      },
+      {
+        "seq": 10,
+        "at": "2027-03-01T15:38:00Z",
+        "kind": "dwell",
+        "fence": "home",
+        "margin_m": 55,
+        "observer": "phone"
+      },
+      {
+        "seq": 10,
+        "at": "2027-03-01T15:38:00Z",
+        "kind": "arrival",
+        "fence": "home",
+        "margin_m": 55,
+        "observer": "phone"
+      },
+      {
+        "at": "2027-03-01T15:49:00Z",
+        "kind": "stale"
+      }
+    ],
+    "fences": [
+      {
+        "fence": "home",
+        "known": "inside",
+        "latest": "unknown",
+        "since": "2027-03-01T15:37:00Z",
+        "margin_m": 60
+      }
+    ],
+    "admitted": 12
+  },
+  "last_observation_at": "2027-03-01T15:47:00Z"
+}

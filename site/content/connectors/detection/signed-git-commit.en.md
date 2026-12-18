@@ -16,7 +16,7 @@ group_label = "Cryptographic proof"
 id = "git-signed-commit"
 kind = "connector"
 lang = "en"
-og_alt = "Checking in with a signed Git commit"
+og_alt = "Checking in with a signed Git commit – A Grand Finale card illustrating the made-up people the page is for: Check in the way you already work: a signed commit that answers one specific challenge. A…"
 og_image = "social/en/connector-git-signed-commit.png"
 path = "en/connectors/detection/signed-git-commit/"
 role = "authenticator"
@@ -52,7 +52,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
 description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
@@ -76,6 +76,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/crypto/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/authenticator/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/medium/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/simulated/"
 
 [[extra.other_family]]
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
@@ -172,8 +188,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 

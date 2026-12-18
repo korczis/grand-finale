@@ -10,7 +10,7 @@ alt = "en/faq/"
 alt_lang = "en"
 kind = "faq"
 lang = "cs"
-og_alt = "Otázky"
+og_alt = "Otázky – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé a provozovatel."
 og_image = "social/cs/page-faq.png"
 path = "otazky/"
 title_tag = "Otázky · Grand Finale"
@@ -24,143 +24,192 @@ a = "Ne. [Ztráta kontaktu](/grand-finale/slovnik/#loss-of-contact) znamená jen
 id = "death"
 q = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
 
-[[extra.faq.sources]]
+[[extra.faq.links]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
 path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
 
-[[extra.faq.sources]]
-description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
-id = "friend-attestation"
-path = "pravidla/atestace-pritele/"
+[[extra.faq.links]]
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
+id = "escalation-grace"
+path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
-title = "Přítel potvrzuje pod vlastní identitou"
+title = "Eskalace a ochranná lhůta"
 
 [[extra.faq]]
 a = "Ne. Je to simulační základ: všechny [kanály](/grand-finale/slovnik/#channel) a [účinky](/grand-finale/slovnik/#action) jsou simulované a data syntetická. Produkční správa klíčů, kanály a distribuovaný protokol jsou návrh."
 id = "ready"
 q = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
 
-[[extra.faq.sources]]
-description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
-id = "safe-path-to-action"
-path = "pravidla/bezpecna-cesta-k-ucinku/"
-status = "implemented"
-title = "Bezpečná cesta k účinku"
-
-[[extra.faq.sources]]
+[[extra.faq.links]]
 description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
+
+[[extra.faq.links]]
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
+id = "self-hosting"
+path = "funkce/samohostovani/"
+status = "proposed"
+title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.faq]]
 a = "Aktivita může být automatická. Počítá se jen vědomá odpověď vázaná na čerstvou [výzvu](/grand-finale/slovnik/#challenge): kód z výzvy nebo podpis tvým klíčem."
 id = "activity"
 q = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
 
-[[extra.faq.sources]]
+[[extra.faq.links]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
 id = "activity-is-not-confirmation"
 path = "pravidla/aktivita-neni-potvrzeni/"
 status = "implemented"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
-[[extra.faq.sources]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
-id = "activity-not-proof"
-path = "scenare/aktivita-neni-potvrzeni/"
-sim = "simulace/aktivita-neni-potvrzeni/"
-title = "Aktivita není potvrzení"
+[[extra.faq.links]]
+description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
+id = "deliberate-confirmation"
+path = "pravidla/vedome-potvrzeni/"
+status = "implemented"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.faq.links]]
+description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
+id = "regular-challenges"
+path = "funkce/pravidelne-vyzvy/"
+status = "simulated"
+title = "Pravidelné výzvy"
 
 [[extra.faq]]
 a = "Platná odpověď na výzvu tohoto [cyklu](/grand-finale/slovnik/#cycle) cyklus odvolá kdykoli do konce [ochranné lhůty](/grand-finale/slovnik/#hold). Po proběhlém účinku se jen zaznamená."
 id = "late"
 q = "Co když odpovím pozdě?"
 
-[[extra.faq.sources]]
+[[extra.faq.links]]
+description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
+id = "deliberate-confirmation"
+path = "pravidla/vedome-potvrzeni/"
+status = "implemented"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.faq.links]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
 title = "Ochranná lhůta a odvolání"
 
-[[extra.faq.sources]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
-id = "late-reply"
-path = "scenare/pozdni-odpoved/"
-sim = "simulace/pozdni-odpoved/"
-title = "Pozdní odpověď cyklus zastaví"
+[[extra.faq.links]]
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
+id = "escalation-grace"
+path = "funkce/eskalace-a-ochranna-lhuta/"
+status = "implemented"
+title = "Eskalace a ochranná lhůta"
 
 [[extra.faq]]
 a = "Pak se mlčení nepočítá: když nejde doložit, že kanály fungovaly po celé [okno](/grand-finale/slovnik/#window), [stav je neznámý](/grand-finale/slovnik/#unknown) a [plán](/grand-finale/slovnik/#plan) se pozastaví."
 id = "outage"
 q = "Co když vypadne SMS brána nebo e-mail?"
 
-[[extra.faq.sources]]
+[[extra.faq.links]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
 path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
 
-[[extra.faq.sources]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
-id = "contact-outage"
-path = "scenare/vypadek-kontaktu/"
-sim = "simulace/vypadek-kontaktu/"
-title = "Výpadek kontaktu: neznámý stav místo eskalace"
+[[extra.faq.links]]
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+id = "evidence-verification"
+path = "funkce/overeni-dukazu/"
+status = "implemented"
+title = "Ověření důkazů"
 
 [[extra.faq]]
 a = "Žádost s platností, za koho potvrzují a co jejich odpověď udělá. Podepisují pod vlastní identitou; jejich důvod zůstává u nich, ukládá se jen otisk."
 id = "friends"
 q = "Co přátelé vidí a co potvrzují?"
 
-[[extra.faq.sources]]
+[[extra.faq.links]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"
 path = "pravidla/atestace-pritele/"
 status = "implemented"
 title = "Přítel potvrzuje pod vlastní identitou"
 
-[[extra.faq.sources]]
-description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+[[extra.faq.links]]
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.faq.links]]
+description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+id = "trusted-contacts"
+path = "funkce/duveryhodne-kontakty/"
+status = "implemented"
+title = "Důvěryhodné kontakty"
 
 [[extra.faq]]
 a = "Provozovatel s čitelným obsahem a publikačním oprávněním ano, proto je návrhem šifrování pro příjemce a prahové uvolnění klíče (ADR 0009)."
 id = "operator"
 q = "Může provozovatel obejít pravidla?"
 
-[[extra.faq.sources]]
+[[extra.faq.links]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"
 path = "pravidla/politika-navrhuje/"
 status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
 
-[[extra.faq.sources]]
+[[extra.faq.links]]
 description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 id = "authorized-revision"
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
+[[extra.faq.links]]
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+id = "node-agreement"
+path = "pravidla/shoda-uzlu/"
+status = "simulated"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.faq.links]]
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
+id = "rhai-policies"
+path = "funkce/rhai-politiky/"
+status = "implemented"
+title = "Vlastní pravidla plánu"
+
+[[extra.faq.links]]
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
+id = "self-hosting"
+path = "funkce/samohostovani/"
+status = "proposed"
+title = "Nezávislé servery, které si provozuješ sám"
+
 [[extra.faq]]
 a = "Ano. Stejný [scénář](/grand-finale/slovnik/#scenario) vyhodnocuje v prohlížeči přesně totéž rozhodovací jádro jako při skutečném provozu a výsledek se porovná s výsledkem spočteným předem: musí se shodovat do posledního bitu."
 id = "same"
 q = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 
-[[extra.faq.sources]]
+[[extra.faq.links]]
 description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
+
+[[extra.faq.links]]
+description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
+id = "visual-editor"
+path = "funkce/vizualni-editor/"
+status = "implemented"
+title = "Editor plánu"
 +++

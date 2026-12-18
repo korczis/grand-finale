@@ -14,7 +14,7 @@ graph_src = "gen/graph/journalist.en.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "en"
-og_alt = "Self-hosted check-in and escalation workflows"
+og_alt = "Self-hosted check-in and escalation workflows – A Grand Finale card illustrating the made-up people the page is for: How to run a plan locally today: the CLI, a state directory, a restart that…"
 og_image = "social/en/architecture-self-hosted-workflows.png"
 path = "en/architecture/self-hosted-check-ins/"
 question = "How do I run it myself?"
@@ -26,6 +26,87 @@ title_tag = "Self-hosted check-in and escalation workflows · Grand Finale"
 id = "0008"
 path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.arch_features]]
+description = "Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."
+id = "trusted-contacts"
+path = "en/features/trusted-contacts/"
+status = "implemented"
+title = "Trusted contacts"
+
+[[extra.arch_features]]
+description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+id = "evidence-verification"
+path = "en/features/evidence-verification/"
+status = "implemented"
+title = "Evidence verification"
+
+[[extra.arch_features]]
+description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+id = "separate-effect-conditions"
+path = "en/features/separate-effect-conditions/"
+status = "proposed"
+title = "Separate conditions per effect"
+
+[[extra.arch_features]]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
+
+[[extra.arch_features]]
+description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."
+id = "self-hosting"
+path = "en/features/self-hosting/"
+status = "proposed"
+title = "Self-hosted independent nodes"
+
+[[extra.arch_more]]
+description = "What you declare, what is inferred and what the runtime enforces"
+path = "en/architecture/plan-model/"
+title = "Who decides: the form, the graph or the runtime?"
+
+[[extra.arch_more]]
+description = "Rust, Rhai and WASM: what runs where, and why"
+path = "en/architecture/rust-rhai-wasm/"
+title = "Why does the same plan give the same decision in the CLI and the browser?"
+
+[[extra.arch_more]]
+description = "Distributed coordination: what is simulated and what is a design"
+path = "en/architecture/distributed-coordination/"
+title = "What if the nodes disagree?"
+
+[[extra.arch_more]]
+description = "Threat model and privacy"
+path = "en/architecture/threat-model/"
+title = "What does Grand Finale protect against, and what not?"
+
+[[extra.arch_more]]
+description = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+path = "en/architecture/majordomus-prismatic-algoglyph/"
+title = "What from the ecosystem does Grand Finale actually use?"
+
+[[extra.arch_rules]]
+description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
+id = "unknown-is-not-silence"
+path = "en/rules/unknown-is-not-silence/"
+status = "implemented"
+title = "Unknown is not silence"
+
+[[extra.arch_rules]]
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
+id = "quorum-of-friends"
+path = "en/rules/friends-quorum/"
+status = "implemented"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.arch_rules]]
+description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
+id = "node-agreement"
+path = "en/rules/node-agreement/"
+status = "simulated"
+title = "Node agreement on the same state"
 
 [[extra.crumbs]]
 label = "Home"

@@ -16,7 +16,7 @@ group_label = "Technické pozorování"
 id = "scheduled-heartbeat"
 kind = "connector"
 lang = "cs"
-og_alt = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+og_alt = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript…"
 og_image = "social/cs/connector-scheduled-heartbeat.png"
 other_family = []
 path = "konektory/detekce/pravidelny-heartbeat/"
@@ -42,13 +42,6 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
-[[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -64,6 +57,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/vnejsi-dukaz/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
 
 [[extra.related]]
 description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
