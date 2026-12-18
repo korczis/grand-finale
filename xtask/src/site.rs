@@ -9,6 +9,8 @@
 //! a missing translation, a duplicate id or path, a dangling relation, a missing source, test or
 //! ADR, an engine rule id no trace or engine source produces, and a trace rule without a label.
 
+#[path = "cases.rs"]
+mod cases;
 #[path = "connectors.rs"]
 mod connectors;
 #[path = "templates.rs"]
@@ -775,6 +777,13 @@ impl Ctx<'_> {
         json!({"id": f.id, "title": f.get(lang).title, "description": f.get(lang).description,
                "status": f.status, "path": route(Kind::Feature, lang, Some(slug(lang, &f.slug_cs, &f.slug_en)))})
     }
+    /// A use case's simulation page: its title, how the run ended and where it is.
+    fn link_simulation(&self, u: &UseCase, lang: &str) -> Value {
+        let state = &self.sims[&u.scenario].trace.status.state;
+        json!({"title": u.get(lang).title, "state": state,
+               "state_label": self.reg.ui(lang, &format!("story_{state}_title")),
+               "path": route(Kind::Simulation, lang, Some(slug(lang, &u.slug_cs, &u.slug_en)))})
+    }
     fn link_rule(&self, id: &str, lang: &str) -> Value {
         let r = self.rule(id).expect("checked");
         json!({"id": r.id, "title": r.get(lang).title, "description": r.get(lang).description,
@@ -1408,6 +1417,16 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         );
         extra.insert("timeline".into(), json!(timeline));
         extra.insert("sim".into(), sim_summary(ctx, reference, lang));
+        // "What happens when ...": every engine run on the same plan, chosen in place.
+        let cases: Vec<Value> = cases::on_plan_of(ctx, reference)
+            .iter()
+            .map(|s| {
+                let case = cases::project(ctx, s, lang);
+                cases::summary(&case, lang)
+            })
+            .collect();
+        extra.insert("cases".into(), json!(cases));
+        extra.insert("reference".into(), json!(reference));
         extra.insert(
             "model_path".into(),
             json!(route(
@@ -1636,12 +1655,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!({"situation": t.situation, "outcome": t.outcome,
                        "audience": auds.first().cloned()}),
             );
-            let sim_link = |v: &UseCase| {
-                let vs = &ctx.sims[&v.scenario].trace.status.state;
-                json!({"title": v.get(lang).title, "state": vs,
-                       "state_label": reg.ui(lang, &format!("story_{vs}_title")),
-                       "path": route(Kind::Simulation, lang, Some(slug(lang, &v.slug_cs, &v.slug_en)))})
-            };
+            let sim_link = |v: &UseCase| ctx.link_simulation(v, lang);
             let plan_id = &ctx.sims[&u.scenario].plan.id;
             let state = &ctx.sims[&u.scenario].trace.status.state;
             let counter: Vec<Value> = reg
@@ -2816,6 +2830,16 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         expected.insert(file.clone());
     }
     out.write(root, "site/config.toml", &config(&reg))?;
+    for scenario in cases::on_plan_of(&mut ctx, "silent-release") {
+        for lang in LANGS {
+            let case = cases::project(&mut ctx, &scenario, lang);
+            out.write(
+                root,
+                &format!("site/static/{}", cases::path(&scenario, lang)),
+                &json_pretty(&case),
+            )?;
+        }
+    }
     let reference = &ctx.sims["silent-release"];
     out.write(
         root,
