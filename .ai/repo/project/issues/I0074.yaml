@@ -1,0 +1,23 @@
+id: I0074
+milestone: M011
+title: "WebMCP graph tools, accessibility, performance budget and visual regression"
+slug: graph-webmcp-finish
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "Read-only WebMCP tools with feature detection and schemas, an accessibility audit, measured layout performance with a budget, and visual regression of representative graphs."
+why: "The owner's Visual Graph Engine mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012), its milestone M7."
+scope:
+  - "site/"
+  - "tests/e2e/"
+depends_on: [I0071, I0072, I0073]
+acceptance_criteria:
+  - "No tool can execute a release or export a key (a test refuses one)"
+  - "Layout timings recorded with the hardware and browser named"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

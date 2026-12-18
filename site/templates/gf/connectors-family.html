@@ -24,7 +24,7 @@
       <fieldset data-facet="{{ f.name }}">
         <legend class="mb-1 text-base font-medium text-heading">{% if f.path is defined %}<a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline" data-facet-hub>{{ f.label }}</a>{% else %}{{ f.label }}{% endif %}</legend>
         {%- for v in f.values %}
-        <div class="flex min-h-11 items-center gap-1 text-base text-body"><label class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center"><input type="checkbox" class="h-5 w-5 rounded-sm border-default-medium text-fg-brand focus:ring-brand" value="{{ v.value }}" aria-label="{{ trans(key='c_filter', lang=lang) }}: {{ v.label }}" :checked="has('{{ f.name }}', '{{ v.value }}')" @change="toggle('{{ f.name }}', '{{ v.value }}')"></label><a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center underline decoration-dotted underline-offset-4 hover:text-fg-brand" data-facet-link="{{ v.value }}">{{ v.label }}</a><span class="ms-auto rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-base sm:text-sm text-body">{{ v.count }}</span></div>
+        <div class="flex min-h-11 items-center gap-1 text-base text-body"><label class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center"><input type="checkbox" class="h-5 w-5 rounded-sm border border-default-medium bg-neutral-secondary-medium text-fg-brand focus:ring-brand" value="{{ v.value }}" aria-label="{{ trans(key='c_filter', lang=lang) }}: {{ v.label }}" :checked="has('{{ f.name }}', '{{ v.value }}')" @change="toggle('{{ f.name }}', '{{ v.value }}')"></label><a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center underline decoration-dotted underline-offset-4 hover:text-fg-brand" data-facet-link="{{ v.value }}">{{ v.label }}</a><span class="ms-auto rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-base sm:text-sm text-body">{{ v.count }}</span></div>
         {%- endfor %}
       </fieldset>
       {%- endfor %}
@@ -48,7 +48,7 @@
           <span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ it.title }}</span>
           <span class="text-base text-body">{{ it.description }}</span>
         </a>
-        <label class="hidden min-h-11 items-center gap-2 border-t border-default px-5 text-base sm:text-sm text-body" :class="{ 'hidden': false, 'flex': true }"><input type="checkbox" class="h-5 w-5 rounded-sm border-default-medium" :checked="cmp.includes('{{ it.id }}')" @change="compare('{{ it.id }}')" data-compare="{{ it.id }}">{{ trans(key="c_compare", lang=lang) }}</label>
+        <label class="hidden min-h-11 items-center gap-2 border-t border-default px-5 text-base sm:text-sm text-body" :class="{ 'hidden': false, 'flex': true }"><input type="checkbox" class="h-5 w-5 rounded-sm border border-default-medium bg-neutral-secondary-medium" :checked="cmp.includes('{{ it.id }}')" @change="compare('{{ it.id }}')" data-compare="{{ it.id }}">{{ trans(key="c_compare", lang=lang) }}</label>
       </li>
       {%- endif %}{% endfor %}
     </ul>

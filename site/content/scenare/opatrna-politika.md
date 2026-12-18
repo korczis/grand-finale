@@ -612,6 +612,7 @@ kind_label = "cyklus"
 label = "Začíná nový cyklus"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -626,6 +627,7 @@ kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -640,6 +642,7 @@ kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "Začíná nový cyklus (+14d)"
 
@@ -658,6 +661,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 node = "policy"
+node_kind = "branch"
 offset = "+7d"
 waiting = "Začíná nový cyklus (+14d)"
 
@@ -676,6 +680,7 @@ kind_label = "výsledek"
 label = "Cyklus uzavřen"
 n = 5
 node = "missed"
+node_kind = "complete"
 offset = "+7d"
 waiting = "Začíná nový cyklus (+14d)"
 
@@ -690,6 +695,7 @@ kind_label = "cyklus"
 label = "Začíná nový cyklus"
 n = 6
 node = "schedule"
+node_kind = "schedule"
 offset = "+14d"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
 
@@ -704,6 +710,7 @@ kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
 n = 7
 node = "challenge"
+node_kind = "challenge"
 offset = "+14d"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
 
@@ -718,6 +725,7 @@ kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 8
 node = "window"
+node_kind = "window"
 offset = "+21d"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
@@ -736,6 +744,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 9
 node = "policy"
+node_kind = "branch"
 offset = "+21d"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
@@ -754,6 +763,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 node = "friends"
+node_kind = "attestation"
 offset = "+21d"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
@@ -772,6 +782,7 @@ kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
 n = 11
 node = "friends"
+node_kind = "attestation"
 offset = "+21d"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
@@ -786,6 +797,7 @@ kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
 n = 12
 node = "friends"
+node_kind = "attestation"
 offset = "+22d"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d6h)"
 
@@ -804,6 +816,7 @@ kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
 n = 13
 node = "friends"
+node_kind = "attestation"
 offset = "+22d6h"
 waiting = "Okno přátel skončilo (+26d)"
 
@@ -822,6 +835,7 @@ kind_label = "výsledek"
 label = "Okno přátel skončilo"
 n = 14
 node = "friends"
+node_kind = "attestation"
 offset = "+26d"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -836,6 +850,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 15
 node = "quorum"
+node_kind = "quorum"
 offset = "+26d"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -854,6 +869,7 @@ kind_label = "výsledek"
 label = "Shoda přátel nesplněna"
 n = 16
 node = "quorum"
+node_kind = "quorum"
 offset = "+26d"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -872,6 +888,7 @@ kind_label = "stav"
 label = "Plán pozastaven"
 n = 17
 node = "review"
+node_kind = "pause"
 offset = "+26d"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 +++

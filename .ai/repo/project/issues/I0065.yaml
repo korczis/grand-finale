@@ -1,0 +1,22 @@
+id: I0065
+milestone: M010
+title: "WebMCP tools and UX over the WASM engine"
+slug: webmcp-tools
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "Generate WebMCP tools (validate, simulate, explain, mesh diagnostics, release preview) from one registry over gf-wasm, with a fallback where the browser API is missing; no execute tool, no key export."
+why: "The owner's Ghost Mesh proposal of 2026-12-18 (knowledge ghost-mesh-proposal-2026-12-18, ADR 0011), phase 6 of 8."
+scope:
+  - "crates/gf-wasm/"
+  - "site/"
+depends_on: [I0061]
+acceptance_criteria:
+  - "The CLI and the browser give the same trace digest"
+  - "A test refuses any generated tool that can execute or export a key"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the merged PR, its CI run and the test report named in the criteria"
+created_at: 2026-12-18
+updated_at: 2026-12-18

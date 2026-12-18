@@ -107,8 +107,10 @@ rust_tests = [
 ]
 scenarios = []
 scenarios_note = "Every scenario runs one authorized plan; revisions are exercised by the Rust tests only."
-# simulated: unauthorized and stale revisions pause in gf-engine tests on synthetic plans.
-status = "simulated"
+# documented: unauthorized and stale revisions pause in gf-engine tests on synthetic plans, but
+# the invariant names isolation across an authorized revision, which nothing proves or runs.
+status = "documented"
+gap = "Weaker than the spec: the theorem proves only that an unauthorized revision yields no intents and that intent ids derive from the evaluated plan's digest. An authorized revision re-evaluates the whole log under the new plan (evaluate_with), and effect ids hash the digest, so the ledger's dedupe does not span revisions; no proof, Rust test or scenario shows that an authorized revision cannot re-effect a past cycle (claims audit of 100e21b, finding 5)."
 
 [[invariant]]
 id = "INV-009"

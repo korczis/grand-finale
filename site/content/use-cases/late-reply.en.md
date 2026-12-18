@@ -222,6 +222,7 @@ kind_label = "cycle"
 label = "A new cycle opens"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -236,6 +237,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -250,6 +252,7 @@ kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -268,6 +271,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 4
 node = "policy"
+node_kind = "branch"
 offset = "+7d"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -286,6 +290,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 5
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -304,6 +309,7 @@ kind_label = "request"
 label = "Registered friends asked"
 n = 6
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -318,6 +324,7 @@ kind_label = "accepted"
 label = "A friend attests: no contact"
 n = 7
 node = "friends"
+node_kind = "attestation"
 offset = "+7d2h"
 waiting = "Valid late reply: stand-down (+8d)"
 
@@ -336,6 +343,7 @@ kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
 node = "friends"
+node_kind = "attestation"
 offset = "+8d"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -354,6 +362,7 @@ kind_label = "outcome"
 label = "The cycle closes"
 n = 9
 node = ""
+node_kind = "schedule"
 offset = "+8d"
 waiting = "Waiting for the next cycle or evidence"
 +++

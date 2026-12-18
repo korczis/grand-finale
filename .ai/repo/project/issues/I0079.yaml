@@ -1,0 +1,22 @@
+id: I0079
+milestone: M012
+title: "Every connector as a static JSON API with its JSON Schema"
+slug: connector-api
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "One generated JSON document and JSON Schema per connector, an index and OpenAPI on Pages, derived from the registry and refused stale by gen --check."
+why: "The owner's orders of 2026-12-18 (relayed verbatim by 84767; and in chat: dark and light inconsistent, charts look bad, handover pages unfinished), one five-minute deliverable per issue as the owner chose the same day."
+scope:
+  - "xtask/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: []  # stacks on 32720's facet routes (I0075, not yet recorded on main)
+acceptance_criteria:
+  - "Every connector page links its JSON and schema, and each URL answers 200 on production"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production in light and dark"
+created_at: 2026-12-18
+updated_at: 2026-12-18

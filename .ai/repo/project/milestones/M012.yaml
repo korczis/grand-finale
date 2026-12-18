@@ -1,0 +1,22 @@
+id: M012
+title: "Connectors finished, one theme, readable charts"
+slug: m012
+order: 120
+priority: p1
+problem: "On 2026-12-18 the owner found dark and light inconsistent, the charts ugly, the handover pages unfinished and the connector explorer inhuman, and ordered every connector its own page, card, schema, API and MCP, with emotional social previews."
+outcome: "Every connector has its page, card, JSON with schema, API and MCP, and its own preview; the handover pages say who gets what; every page and chart reads in both themes, refused otherwise by a check."
+scope:
+  - "registry/"
+  - "site/"
+  - "xtask/"
+  - "scripts/"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/"
+acceptance_criteria:
+  - "Every issue of M012 is merged and verified on production in light and dark"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and phone and desktop screenshots in both themes"
+created_at: 2026-12-18
+updated_at: 2026-12-18

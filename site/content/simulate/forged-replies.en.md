@@ -106,6 +106,7 @@ kind_label = "cycle"
 label = "A new cycle opens"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Deliberate confirmation accepted (+1d)"
 
@@ -120,6 +121,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Deliberate confirmation accepted (+1d)"
 
@@ -134,6 +136,7 @@ kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+1d"
 waiting = "A new cycle opens (+14d)"
 
@@ -152,6 +155,7 @@ kind_label = "outcome"
 label = "The window ends confirmed"
 n = 4
 node = "window"
+node_kind = "window"
 offset = "+1d"
 waiting = "A new cycle opens (+14d)"
 
@@ -170,6 +174,7 @@ kind_label = "outcome"
 label = "The cycle closes"
 n = 5
 node = "confirmed"
+node_kind = "complete"
 offset = "+1d"
 waiting = "A new cycle opens (+14d)"
 
@@ -184,6 +189,7 @@ kind_label = "cycle"
 label = "A new cycle opens"
 n = 6
 node = "schedule"
+node_kind = "schedule"
 offset = "+14d"
 waiting = "Duplicate entry counted once (+15d)"
 
@@ -198,6 +204,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 7
 node = "challenge"
+node_kind = "challenge"
 offset = "+14d"
 waiting = "Duplicate entry counted once (+15d)"
 
@@ -212,6 +219,7 @@ kind_label = "ignored"
 label = "Duplicate entry counted once"
 n = 8
 node = ""
+node_kind = "schedule"
 offset = "+15d"
 waiting = "Evidence rejected (+15d1h)"
 
@@ -230,6 +238,7 @@ kind_label = "rejected"
 label = "Evidence rejected"
 n = 9
 node = "window"
+node_kind = "window"
 offset = "+15d1h"
 waiting = "Evidence rejected (+16d)"
 
@@ -248,6 +257,7 @@ kind_label = "rejected"
 label = "Evidence rejected"
 n = 10
 node = "window"
+node_kind = "window"
 offset = "+16d"
 waiting = "Evidence rejected (+17d)"
 
@@ -266,6 +276,7 @@ kind_label = "rejected"
 label = "Evidence rejected"
 n = 11
 node = "window"
+node_kind = "window"
 offset = "+17d"
 waiting = "Evidence rejected (+18d)"
 
@@ -284,6 +295,7 @@ kind_label = "rejected"
 label = "Evidence rejected"
 n = 12
 node = "window"
+node_kind = "window"
 offset = "+18d"
 waiting = "Evidence rejected (+19d)"
 
@@ -302,6 +314,7 @@ kind_label = "rejected"
 label = "Evidence rejected"
 n = 13
 node = "window"
+node_kind = "window"
 offset = "+19d"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
@@ -320,6 +333,7 @@ kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
 n = 14
 node = "window"
+node_kind = "window"
 offset = "+21d"
 waiting = "The friends' window ends (+24d)"
 
@@ -338,6 +352,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 15
 node = "policy"
+node_kind = "branch"
 offset = "+21d"
 waiting = "The friends' window ends (+24d)"
 
@@ -356,6 +371,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 16
 node = "friends"
+node_kind = "attestation"
 offset = "+21d"
 waiting = "The friends' window ends (+24d)"
 
@@ -374,6 +390,7 @@ kind_label = "request"
 label = "Registered friends asked"
 n = 17
 node = "friends"
+node_kind = "attestation"
 offset = "+21d"
 waiting = "The friends' window ends (+24d)"
 
@@ -388,6 +405,7 @@ kind_label = "outcome"
 label = "The friends' window ends"
 n = 18
 node = "friends"
+node_kind = "attestation"
 offset = "+24d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -402,6 +420,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 19
 node = "quorum"
+node_kind = "quorum"
 offset = "+24d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -420,6 +439,7 @@ kind_label = "outcome"
 label = "The friends' quorum is not met"
 n = 20
 node = "quorum"
+node_kind = "quorum"
 offset = "+24d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -438,6 +458,7 @@ kind_label = "status"
 label = "The plan pauses"
 n = 21
 node = "review"
+node_kind = "pause"
 offset = "+24d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

@@ -1,66 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1458 196" width="1458" height="196" role="img" aria-label="plan graph journalist" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
-<rect width="100%" height="100%" rx="12" fill="#f6f8fc"/>
-<path d="M174.0 93.0 C204.0 93.0 204.0 93.0 234.0 93.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
-<text x="204.0" y="89.0" font-size="11" fill="#1d4ed8" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">due</text>
-<path d="M384.0 93.0 C414.0 93.0 414.0 93.0 444.0 93.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
-<text x="414.0" y="89.0" font-size="11" fill="#1d4ed8" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">issued</text>
-<path d="M384.0 93.0 C834.0 93.0 834.0 134.0 1284.0 134.0" fill="none" stroke="#64748b" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
-<text x="834.0" y="109.5" font-size="11" fill="#64748b" text-anchor="middle" opacity="1" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">unknown</text>
-<path d="M594.0 93.0 C834.0 93.0 834.0 134.0 1074.0 134.0" fill="none" stroke="#047857" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
-<text x="834.0" y="109.5" font-size="11" fill="#047857" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">confirmed</text>
-<path d="M594.0 93.0 C624.0 93.0 624.0 93.0 654.0 93.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
-<text x="624.0" y="89.0" font-size="11" fill="#1d4ed8" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">elapsed</text>
-<path d="M594.0 93.0 C939.0 93.0 939.0 134.0 1284.0 134.0" fill="none" stroke="#64748b" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
-<text x="939.0" y="109.5" font-size="11" fill="#64748b" text-anchor="middle" opacity="1" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">unknown</text>
-<path d="M804.0 93.0 C834.0 93.0 834.0 52.0 864.0 52.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
-<text x="834.0" y="68.5" font-size="11" fill="#1d4ed8" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">escalate</text>
-<path d="M804.0 93.0 C834.0 93.0 834.0 134.0 864.0 134.0" fill="none" stroke="#047857" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
-<text x="834.0" y="109.5" font-size="11" fill="#047857" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">recheck</text>
-<path d="M804.0 93.0 C1044.0 93.0 1044.0 134.0 1284.0 134.0" fill="none" stroke="#047857" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
-<text x="1044.0" y="109.5" font-size="11" fill="#047857" text-anchor="middle" opacity="1" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">review</text>
-<path d="M804.0 93.0 C1044.0 93.0 1044.0 134.0 1284.0 134.0" fill="none" stroke="#64748b" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
-<text x="1044.0" y="109.5" font-size="11" fill="#64748b" text-anchor="middle" opacity="1" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">unknown</text>
-<path d="M1014.0 52.0 C1044.0 52.0 1044.0 134.0 1074.0 134.0" fill="none" stroke="#047857" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
-<text x="1044.0" y="89.0" font-size="11" fill="#047857" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">contact</text>
-<path d="M1014.0 52.0 C1044.0 52.0 1044.0 52.0 1074.0 52.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
-<text x="1044.0" y="48.0" font-size="11" fill="#1d4ed8" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">collected</text>
-<path d="M1014.0 52.0 C1149.0 52.0 1149.0 134.0 1284.0 134.0" fill="none" stroke="#64748b" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
-<text x="1149.0" y="89.0" font-size="11" fill="#64748b" text-anchor="middle" opacity="1" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">unknown</text>
-<path d="M1224.0 52.0 C1254.0 52.0 1254.0 52.0 1284.0 52.0" fill="none" stroke="#1d4ed8" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
-<text x="1254.0" y="48.0" font-size="11" fill="#1d4ed8" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">met</text>
-<path d="M1224.0 52.0 C1254.0 52.0 1254.0 134.0 1284.0 134.0" fill="none" stroke="#64748b" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
-<text x="1254.0" y="89.0" font-size="11" fill="#64748b" text-anchor="middle" opacity="1" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">unmet</text>
-<path d="M1224.0 52.0 C1254.0 52.0 1254.0 134.0 1284.0 134.0" fill="none" stroke="#64748b" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
-<text x="1254.0" y="89.0" font-size="11" fill="#64748b" text-anchor="middle" opacity="1" paint-order="stroke" stroke="#f6f8fc" stroke-width="4">unknown</text>
-<g opacity="0.55"><rect x="24.0" y="65.0" width="150" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="36.0" y="88.0" font-size="14" font-weight="700" fill="#0b1020">schedule</text>
-<text x="36.0" y="107.0" font-size="12" fill="#64748b">schedule</text></g>
-<g opacity="0.55"><rect x="234.0" y="65.0" width="150" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="246.0" y="88.0" font-size="14" font-weight="700" fill="#0b1020">challenge</text>
-<text x="246.0" y="107.0" font-size="12" fill="#64748b">challenge</text></g>
-<g opacity="0.55"><rect x="444.0" y="65.0" width="150" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="456.0" y="88.0" font-size="14" font-weight="700" fill="#0b1020">window</text>
-<text x="456.0" y="107.0" font-size="12" fill="#64748b">window</text></g>
-<g opacity="0.55"><rect x="654.0" y="65.0" width="150" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="666.0" y="88.0" font-size="14" font-weight="700" fill="#0b1020">policy</text>
-<text x="666.0" y="107.0" font-size="12" fill="#64748b">branch</text></g>
-<g opacity="0.55"><rect x="864.0" y="24.0" width="150" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="876.0" y="47.0" font-size="14" font-weight="700" fill="#0b1020">friends</text>
-<text x="876.0" y="66.0" font-size="12" fill="#64748b">attestation</text></g>
-<g opacity="0.55"><rect x="1074.0" y="24.0" width="150" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="1086.0" y="47.0" font-size="14" font-weight="700" fill="#0b1020">quorum</text>
-<text x="1086.0" y="66.0" font-size="12" fill="#64748b">quorum</text></g>
-<g opacity="0.55"><rect x="1284.0" y="24.0" width="150" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="1296.0" y="47.0" font-size="14" font-weight="700" fill="#0b1020">release</text>
-<text x="1296.0" y="66.0" font-size="12" fill="#64748b">action</text></g>
-<g opacity="1"><rect x="1284.0" y="106.0" width="150" height="56" rx="10" fill="#dbe6ff" stroke="#1d4ed8" stroke-width="3"/>
-<text x="1296.0" y="129.0" font-size="14" font-weight="700" fill="#0b1020">review</text>
-<text x="1296.0" y="148.0" font-size="12" fill="#64748b">pause</text></g>
-<g opacity="0.55"><rect x="1074.0" y="106.0" width="150" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="1086.0" y="129.0" font-size="14" font-weight="700" fill="#0b1020">confirmed</text>
-<text x="1086.0" y="148.0" font-size="12" fill="#64748b">complete</text></g>
-<g opacity="0.55"><rect x="864.0" y="106.0" width="150" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="876.0" y="129.0" font-size="14" font-weight="700" fill="#0b1020">missed</text>
-<text x="876.0" y="148.0" font-size="12" fill="#64748b">complete</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 212" width="1680" height="212" role="img" aria-label="plan graph journalist" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gf-muted, #64748b)"/></marker></defs>
+<rect width="100%" height="100%" rx="12" fill="var(--gf-paper, #f6f8fc)"/>
+<path d="M192.0 101.0 C230.0 101.0 230.0 101.0 268.0 101.0" fill="none" stroke="var(--gf-brand, #1d4ed8)" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
+<text x="230.0" y="97.0" font-size="13" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">due</text>
+<path d="M436.0 101.0 C474.0 101.0 474.0 101.0 512.0 101.0" fill="none" stroke="var(--gf-brand, #1d4ed8)" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
+<text x="474.0" y="97.0" font-size="13" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">issued</text>
+<path d="M436.0 101.0 C962.0 101.0 962.0 147.0 1488.0 147.0" fill="none" stroke="var(--gf-muted, #64748b)" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="962.0" y="120.0" font-size="13" fill="var(--gf-muted, #64748b)" text-anchor="middle" opacity="1" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">unknown</text>
+<path d="M680.0 101.0 C962.0 101.0 962.0 147.0 1244.0 147.0" fill="none" stroke="var(--gf-green, #047857)" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
+<text x="962.0" y="120.0" font-size="13" fill="var(--gf-green, #047857)" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">confirmed</text>
+<path d="M680.0 101.0 C718.0 101.0 718.0 101.0 756.0 101.0" fill="none" stroke="var(--gf-brand, #1d4ed8)" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
+<text x="718.0" y="97.0" font-size="13" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">elapsed</text>
+<path d="M680.0 101.0 C1084.0 101.0 1084.0 147.0 1488.0 147.0" fill="none" stroke="var(--gf-muted, #64748b)" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="1084.0" y="120.0" font-size="13" fill="var(--gf-muted, #64748b)" text-anchor="middle" opacity="1" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">unknown</text>
+<path d="M924.0 101.0 C962.0 101.0 962.0 55.0 1000.0 55.0" fill="none" stroke="var(--gf-brand, #1d4ed8)" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
+<text x="962.0" y="74.0" font-size="13" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">escalate</text>
+<path d="M924.0 101.0 C962.0 101.0 962.0 147.0 1000.0 147.0" fill="none" stroke="var(--gf-green, #047857)" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
+<text x="962.0" y="120.0" font-size="13" fill="var(--gf-green, #047857)" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">recheck</text>
+<path d="M924.0 101.0 C1206.0 101.0 1206.0 147.0 1488.0 147.0" fill="none" stroke="var(--gf-green, #047857)" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<text x="1206.0" y="120.0" font-size="13" fill="var(--gf-green, #047857)" text-anchor="middle" opacity="1" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">review</text>
+<path d="M924.0 101.0 C1206.0 101.0 1206.0 147.0 1488.0 147.0" fill="none" stroke="var(--gf-muted, #64748b)" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="1206.0" y="120.0" font-size="13" fill="var(--gf-muted, #64748b)" text-anchor="middle" opacity="1" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">unknown</text>
+<path d="M1168.0 55.0 C1206.0 55.0 1206.0 147.0 1244.0 147.0" fill="none" stroke="var(--gf-green, #047857)" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
+<text x="1206.0" y="97.0" font-size="13" fill="var(--gf-green, #047857)" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">contact</text>
+<path d="M1168.0 55.0 C1206.0 55.0 1206.0 55.0 1244.0 55.0" fill="none" stroke="var(--gf-brand, #1d4ed8)" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
+<text x="1206.0" y="51.0" font-size="13" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">collected</text>
+<path d="M1168.0 55.0 C1328.0 55.0 1328.0 147.0 1488.0 147.0" fill="none" stroke="var(--gf-muted, #64748b)" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="1328.0" y="97.0" font-size="13" fill="var(--gf-muted, #64748b)" text-anchor="middle" opacity="1" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">unknown</text>
+<path d="M1412.0 55.0 C1450.0 55.0 1450.0 55.0 1488.0 55.0" fill="none" stroke="var(--gf-brand, #1d4ed8)" stroke-width="1.5" opacity="0.35" marker-end="url(#a)"/>
+<text x="1450.0" y="51.0" font-size="13" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle" opacity="0.35" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">met</text>
+<path d="M1412.0 55.0 C1450.0 55.0 1450.0 147.0 1488.0 147.0" fill="none" stroke="var(--gf-muted, #64748b)" stroke-width="2.5" opacity="1" marker-end="url(#a)"/>
+<text x="1450.0" y="97.0" font-size="13" fill="var(--gf-muted, #64748b)" text-anchor="middle" opacity="1" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">unmet</text>
+<path d="M1412.0 55.0 C1450.0 55.0 1450.0 147.0 1488.0 147.0" fill="none" stroke="var(--gf-muted, #64748b)" stroke-width="2.5" opacity="1" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="1450.0" y="97.0" font-size="13" fill="var(--gf-muted, #64748b)" text-anchor="middle" opacity="1" paint-order="stroke" stroke="var(--gf-paper, #f6f8fc)" stroke-width="4">unknown</text>
+<g opacity="0.55"><rect x="24.0" y="70.0" width="168" height="62" rx="10" fill="var(--gf-card, #ffffff)" stroke="var(--gf-line, #cbd5e1)" stroke-width="1"/>
+<text x="36.0" y="96.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">schedule</text>
+<text x="36.0" y="117.0" font-size="13" fill="var(--gf-muted, #64748b)">schedule</text></g>
+<g opacity="0.55"><rect x="268.0" y="70.0" width="168" height="62" rx="10" fill="var(--gf-card, #ffffff)" stroke="var(--gf-line, #cbd5e1)" stroke-width="1"/>
+<text x="280.0" y="96.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">challenge</text>
+<text x="280.0" y="117.0" font-size="13" fill="var(--gf-muted, #64748b)">challenge</text></g>
+<g opacity="0.55"><rect x="512.0" y="70.0" width="168" height="62" rx="10" fill="var(--gf-card, #ffffff)" stroke="var(--gf-line, #cbd5e1)" stroke-width="1"/>
+<text x="524.0" y="96.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">window</text>
+<text x="524.0" y="117.0" font-size="13" fill="var(--gf-muted, #64748b)">window</text></g>
+<g opacity="0.55"><rect x="756.0" y="70.0" width="168" height="62" rx="10" fill="var(--gf-card, #ffffff)" stroke="var(--gf-line, #cbd5e1)" stroke-width="1"/>
+<text x="768.0" y="96.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">policy</text>
+<text x="768.0" y="117.0" font-size="13" fill="var(--gf-muted, #64748b)">branch</text></g>
+<g opacity="0.55"><rect x="1000.0" y="24.0" width="168" height="62" rx="10" fill="var(--gf-card, #ffffff)" stroke="var(--gf-line, #cbd5e1)" stroke-width="1"/>
+<text x="1012.0" y="50.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">friends</text>
+<text x="1012.0" y="71.0" font-size="13" fill="var(--gf-muted, #64748b)">attestation</text></g>
+<g opacity="0.55"><rect x="1244.0" y="24.0" width="168" height="62" rx="10" fill="var(--gf-card, #ffffff)" stroke="var(--gf-line, #cbd5e1)" stroke-width="1"/>
+<text x="1256.0" y="50.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">quorum</text>
+<text x="1256.0" y="71.0" font-size="13" fill="var(--gf-muted, #64748b)">quorum</text></g>
+<g opacity="0.55"><rect x="1488.0" y="24.0" width="168" height="62" rx="10" fill="var(--gf-card, #ffffff)" stroke="var(--gf-line, #cbd5e1)" stroke-width="1"/>
+<text x="1500.0" y="50.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">release</text>
+<text x="1500.0" y="71.0" font-size="13" fill="var(--gf-muted, #64748b)">action</text></g>
+<g opacity="1"><rect x="1488.0" y="116.0" width="168" height="62" rx="10" fill="var(--gf-brand-soft, #dbe6ff)" stroke="var(--gf-brand, #1d4ed8)" stroke-width="3"/>
+<text x="1500.0" y="142.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">review</text>
+<text x="1500.0" y="163.0" font-size="13" fill="var(--gf-muted, #64748b)">pause</text></g>
+<g opacity="0.55"><rect x="1244.0" y="116.0" width="168" height="62" rx="10" fill="var(--gf-card, #ffffff)" stroke="var(--gf-line, #cbd5e1)" stroke-width="1"/>
+<text x="1256.0" y="142.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">confirmed</text>
+<text x="1256.0" y="163.0" font-size="13" fill="var(--gf-muted, #64748b)">complete</text></g>
+<g opacity="0.55"><rect x="1000.0" y="116.0" width="168" height="62" rx="10" fill="var(--gf-card, #ffffff)" stroke="var(--gf-line, #cbd5e1)" stroke-width="1"/>
+<text x="1012.0" y="142.0" font-size="15" font-weight="700" fill="var(--gf-ink, #0b1020)">missed</text>
+<text x="1012.0" y="163.0" font-size="13" fill="var(--gf-muted, #64748b)">complete</text></g>
 </svg>

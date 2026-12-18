@@ -163,3 +163,19 @@ test('a connector page switches language to its counterpart', async ({ page }) =
   await page.locator('nav [data-lang-switch]').first().click();
   await expect(page).toHaveURL(git.url.en);
 });
+
+// I0082: the explorer's controls follow the theme; dark mode shows no white checkbox.
+test('the explorer checkboxes take the dark surface in dark mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => localStorage.setItem('color-theme', 'dark'));
+  for (const url of [DET, REL]) {
+    await page.goto(url);
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    const light = await page.locator('main input[type=checkbox]').evaluateAll((els) =>
+      els.filter((e) => {
+        const m = getComputedStyle(e).backgroundColor.match(/\d+/g).map(Number);
+        return (m[0] + m[1] + m[2]) / 3 > 128;
+      }).length);
+    expect(light, url).toBe(0);
+  }
+});

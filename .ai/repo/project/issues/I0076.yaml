@@ -1,0 +1,23 @@
+id: I0076
+milestone: M009
+title: "The plan editor is called a form editor, not a diagram"
+slug: editor-is-a-form
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The visual-editor feature says what the editor is: a per-node form with validation, export and simulation; no canvas, no adding nodes or edges. The address stays."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+scope:
+  - "registry/features.toml"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "No copy calls the editor a diagram or visual"
+  - "The feature's slug and URL are unchanged"
+  - "A test refuses 'diagram' in the editor feature's copy"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
