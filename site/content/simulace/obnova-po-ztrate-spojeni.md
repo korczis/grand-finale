@@ -17,6 +17,12 @@ path = "simulace/obnova-po-ztrate-spojeni/"
 timeline_alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 title_tag = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
+[[extra.academy_links]]
+description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+id = "unknown-is-a-state"
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

@@ -17,6 +17,12 @@ path = "simulace/predani-digitalniho-archivu/"
 timeline_alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
 title_tag = "Simulace: Předání digitálního archivu určenému příjemci"
 
+[[extra.academy_links]]
+description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+id = "plan-before-an-absence"
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

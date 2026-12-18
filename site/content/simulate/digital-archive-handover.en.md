@@ -17,6 +17,12 @@ path = "en/simulate/digital-archive-handover/"
 timeline_alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
 title_tag = "Simulation: Passing a digital archive to a designated recipient"
 
+[[extra.academy_links]]
+description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
+id = "plan-before-an-absence"
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

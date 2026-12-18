@@ -28,6 +28,18 @@ status = "simulated"
 status_label = "simulated"
 title_tag = "When mail or the SMS gateway is down, silence does not count"
 
+[[extra.academy_links]]
+description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
+id = "unknown-is-a-state"
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"

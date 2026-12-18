@@ -20,6 +20,12 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Only an authorized plan revision runs · Grand Finale"
 
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [extra.adr]
 id = "0002"
 path = ".ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"

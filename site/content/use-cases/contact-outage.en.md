@@ -24,6 +24,18 @@ table = [["Normal course", "Only e-mail is verified healthy for the whole window
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
 title_tag = "Contact outage: unknown, not escalation · Grand Finale"
 
+[[extra.academy_links]]
+description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
+id = "unknown-is-a-state"
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [[extra.audiences]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 id = "journalists"

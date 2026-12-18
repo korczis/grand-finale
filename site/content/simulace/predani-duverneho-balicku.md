@@ -17,6 +17,12 @@ path = "simulace/predani-duverneho-balicku/"
 timeline_alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
 title_tag = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
+[[extra.academy_links]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+id = "recipient-and-control"
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

@@ -17,6 +17,12 @@ path = "simulace/potvrzeni-pritelem/"
 timeline_alt = "Časová osa (odvozená ze simulace): Potvrzení přítelem uzavře cyklus"
 title_tag = "Simulace: Potvrzení přítelem uzavře cyklus · Grand Finale"
 
+[[extra.academy_links]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+id = "trusted-people"
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

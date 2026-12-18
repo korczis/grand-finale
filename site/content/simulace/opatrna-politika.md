@@ -17,6 +17,12 @@ path = "simulace/opatrna-politika/"
 timeline_alt = "Časová osa (odvozená ze simulace): Stejné mlčení, opatrnější pravidlo"
 title_tag = "Simulace: Stejné mlčení, opatrnější pravidlo · Grand Finale"
 
+[[extra.academy_links]]
+description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
+id = "rehearse-then-review"
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

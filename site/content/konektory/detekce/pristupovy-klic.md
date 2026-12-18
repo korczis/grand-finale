@@ -29,6 +29,12 @@ status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení přístupovým klíčem bez hesla · Grand Finale"
 
+[[extra.academy_links]]
+description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
+id = "confirmation-is-evidence"
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
 [[extra.audiences]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
 id = "digital-legacy"

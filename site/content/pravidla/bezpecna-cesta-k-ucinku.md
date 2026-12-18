@@ -19,6 +19,18 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Bezpečná cesta k účinku · Grand Finale"
 
+[[extra.academy_links]]
+description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+id = "plan-before-an-absence"
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.academy_links]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+id = "recipient-and-control"
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
 [extra.adr]
 id = "0002"
 path = ".ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"

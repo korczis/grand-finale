@@ -25,6 +25,12 @@ table = [["Normal course", "Every condition holds and a 24-hour hold is running.
 timeline_alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
 title_tag = "A confidential bundle and a stand-down in the hold · Grand Finale"
 
+[[extra.academy_links]]
+description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+id = "recipient-and-control"
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
 [[extra.audiences]]
 description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
 id = "whistleblowers"

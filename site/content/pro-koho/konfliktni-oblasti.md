@@ -19,9 +19,15 @@ lang = "cs"
 og_alt = "Když vypadne infrastruktura a pak se obnoví"
 og_image = "social/cs/audience-conflict-zones.png"
 path = "pro-koho/konfliktni-oblasti/"
-situation = "Amira (syntetická) jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
+situation = "Amira jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
 steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo selže, protože servery vidí každý něco jiného.", "Síť se obnoví; druhé kolo vidí u všech serverů stejný stav.", "Teprve shoda a ochranná lhůta umožní simulovaný účinek."]
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
+
+[[extra.academy_links]]
+description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+id = "unknown-is-a-state"
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
 
 [[extra.also]]
 description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."

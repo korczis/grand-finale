@@ -17,7 +17,7 @@ hero = "gen/hero.svg"
 hero_alt = "Ilustrace: přerušené spojení mezi telefonem a třemi přáteli, propojené předem domluvenou cestou k zapečetěnému archivu."
 kind = "home"
 lang = "cs"
-lead = "Ty určíš, kdo se tě pokusí zastihnout, jak dlouho počká a kteří přátelé se musí shodnout, než se předá zpráva nebo archiv. Samotné ticho nikdy nic nedokazuje."
+lead = "Připrav předem, co má dostat rodina, přátelé nebo kolegové, když tě nemohou zastihnout. Ty vybíráš komu, kdy a za jakých podmínek. Všechno si nejprve bezpečně vyzkoušej v simulaci."
 not_death = "Zmeškaná odpověď je stav scénáře, ne závěr o tvém životě."
 og_alt = "Náhled stránky Grand Finale"
 og_image = "social/cs/page-home.png"
@@ -29,13 +29,34 @@ timeline_title = "Od výzvy k rozhodnutí"
 title_tag = "Grand Finale: když se neozveš, co se má stát?"
 today = "Dnes je to simulace: nic se neposílá a všechna data jsou vymyšlená."
 
+[[extra.academy_lessons]]
+description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+id = "plan-before-an-absence"
+minutes = 4
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.academy_lessons]]
+description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
+id = "confirmation-is-evidence"
+minutes = 4
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
+[[extra.academy_lessons]]
+description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+id = "unknown-is-a-state"
+minutes = 5
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
 [[extra.audiences]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak dvě oddělené cesty: dopis k jednomu příjemci, zapečetěný archiv k druhému."
 path = "pro-koho/digitalni-pozustalost/"
-situation = "Jana (syntetická postava) chce, aby se dopis pro dceru a rodinný fotoarchiv nedostaly ven omylem. Dopis má jít jen dceři, archiv bratrovi, a ani jedno dřív, než to Jana skutečně nemůže zastavit."
+situation = "Jana třídí rodinné fotografie a připravuje osobní dopis pro dceru. Chce, aby se archiv dostal k bratrovi a dopis jen k dceři – ale nikdy omylem nebo bez splnění jejích podmínek."
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
@@ -44,7 +65,7 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Ilustrace: telefon s otazníkem a přítelkyně, která podepsaným potvrzením odpovídá, že tě zastihla."
 path = "pro-koho/rodina-a-pratele/"
-situation = "Ana (syntetická) dostane žádost: potvrď do tří dnů, jestli jsi Janu zastihla. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
+situation = "Ana dostane žádost: potvrď do tří dnů, jestli jsi Janu zastihla. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
@@ -53,7 +74,7 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Ilustrace: přeškrtnutý signál, otazník neznámého stavu a symbol pauzy místo eskalace."
 path = "pro-koho/novinari/"
-situation = "Tomáš (syntetický) je na reportáži. Uprostřed týdne přestane fungovat SMS brána a monitor Git kanálu nic nehlásí. Důvěryhodná osoba potřebuje vědět, jestli Tomáš mlčí, nebo jestli se jen nedá ověřit."
+situation = "Tomáš je na reportáži. Uprostřed týdne přestane fungovat SMS brána a monitor Git kanálu nic nehlásí. Důvěryhodná osoba potřebuje vědět, jestli Tomáš mlčí, nebo jestli se jen nedá ověřit."
 title = "Novinář bez signálu: zmeškaná výzva není výpadek"
 
 [[extra.audiences]]
@@ -62,7 +83,7 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Ilustrace: zapečetěná obálka se zámkem, ochranná lhůta a jediný určený příjemce."
 path = "pro-koho/whistlebloweri/"
-situation = "Petra (syntetická) připravila balík pro jednoho konkrétního novináře. Chce, aby ho nikdo nepředal dřív, než všechny podmínky platí, a aby ho mohla kdykoli během ochranné lhůty zastavit."
+situation = "Petra připravila balík pro jednoho konkrétního novináře. Chce, aby ho nikdo nepředal dřív, než všechny podmínky platí, a aby ho mohla kdykoli během ochranné lhůty zastavit."
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
@@ -71,7 +92,7 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
 path = "pro-koho/konfliktni-oblasti/"
-situation = "Amira (syntetická) jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
+situation = "Amira jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
@@ -125,6 +146,11 @@ title = "Všechno jde předem vyzkoušet"
 description = "Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda serverů, ochranná lhůta. Co rozhoduješ ty a co hlídá systém."
 path = "jak-to-funguje/"
 title = "Jak to funguje"
+
+[[extra.sections]]
+description = "Krátké lekce o plánu kontinuity, důkazech, nejistotě, důvěryhodných osobách, předání a bezpečné simulaci. Otázky a praktické procvičení."
+path = "akademie/"
+title = "Akademie"
 
 [[extra.sections]]
 description = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."

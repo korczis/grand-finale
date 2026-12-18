@@ -47,6 +47,18 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Evidence verification · Grand Finale"
 
+[[extra.academy_links]]
+description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+id = "confirmation-is-evidence"
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
+[[extra.academy_links]]
+description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
+id = "unknown-is-a-state"
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
 [[extra.audiences]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 id = "journalists"

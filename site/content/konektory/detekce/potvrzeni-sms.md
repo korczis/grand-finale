@@ -28,6 +28,12 @@ status = "simulated"
 status_label = "simulováno"
 title_tag = "Potvrzení přes SMS: odpověz kódem z výzvy · Grand Finale"
 
+[[extra.academy_links]]
+description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+id = "unknown-is-a-state"
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
 [extra.adapter]
 id = "channel.sms.gateway"
 label = "zaregistrovaný, nečinný"

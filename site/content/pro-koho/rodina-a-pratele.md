@@ -19,9 +19,27 @@ lang = "cs"
 og_alt = "Co uvidí přítel, když ho požádáš o potvrzení"
 og_image = "social/cs/audience-family-friends.png"
 path = "pro-koho/rodina-a-pratele/"
-situation = "Ana (syntetická) dostane žádost: potvrď do tří dnů, jestli jsi Janu zastihla. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
+situation = "Ana dostane žádost: potvrď do tří dnů, jestli jsi Janu zastihla. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 steps = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
 title_tag = "Co uvidí přítel, když ho požádáš o potvrzení · Grand Finale"
+
+[[extra.academy_links]]
+description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+id = "plan-before-an-absence"
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.academy_links]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+id = "trusted-people"
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
+[[extra.academy_links]]
+description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
+id = "rehearse-then-review"
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.also]]
 description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."

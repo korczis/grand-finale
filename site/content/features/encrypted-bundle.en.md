@@ -31,6 +31,12 @@ status = "proposed"
 status_label = "proposed"
 title_tag = "Encrypted bundle handover · Grand Finale"
 
+[[extra.academy_links]]
+description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+id = "recipient-and-control"
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
 [[extra.audiences]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
 id = "digital-legacy"

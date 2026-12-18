@@ -19,9 +19,15 @@ lang = "cs"
 og_alt = "Důvěrný balík s vlastními podmínkami předání"
 og_image = "social/cs/audience-whistleblowers.png"
 path = "pro-koho/whistlebloweri/"
-situation = "Petra (syntetická) připravila balík pro jednoho konkrétního novináře. Chce, aby ho nikdo nepředal dřív, než všechny podmínky platí, a aby ho mohla kdykoli během ochranné lhůty zastavit."
+situation = "Petra připravila balík pro jednoho konkrétního novináře. Chce, aby ho nikdo nepředal dřív, než všechny podmínky platí, a aby ho mohla kdykoli během ochranné lhůty zastavit."
 steps = ["Plán je podepsaný Petřiným klíčem; každá změna vyžaduje nový podpis.", "Okno vyprší, přátelé dosáhnou shody, servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta.", "Petra podepíše odvolání: nic se nepředá."]
 title_tag = "Důvěrný balík s vlastními podmínkami předání · Grand Finale"
+
+[[extra.academy_links]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+id = "recipient-and-control"
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.also]]
 description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."

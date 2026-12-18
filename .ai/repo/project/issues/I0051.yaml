@@ -1,0 +1,39 @@
+id: I0051
+milestone: M005
+title: "Make the public Grand Finale site customer-first, responsive and educational"
+slug: customer-first-web
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "A visitor can understand the continuity problem and product in seconds, recognize their own situation, explore the relevant story, study the Academy and safely rehearse a concrete fictional scenario before seeing any engineering detail."
+why: "The owner rejected the landing page on 2026-12-18 and requested a premium visual design with high-resolution imagery, human stories, interconnected detail pages, an Academy, and multiple mobile-first validation passes. No unverifiable customer testimonial or production capability may be invented."
+scope:
+  - "registry/"
+  - "xtask/src/site.rs"
+  - "site/"
+  - "tests/e2e/"
+  - ".ai/repo/project/issues/I0051.yaml"
+  - ".ai/repo/policy.yaml"
+  - ".ai/repo/adrs/"
+  - "scripts/"
+  - "docs/"
+  - "README.md"
+depends_on: []
+acceptance_criteria:
+  - "The Czech and English landing pages preserve the product's check-in semantics, explicitly state today's simulation-only status and have a high-resolution self-hosted responsive hero image with a mobile-safe crop."
+  - "All audience journeys remain linked to generated detail pages, relevant use cases, connector families and engine-backed simulations; fictional people are clearly identified and no fabricated testimonial, customer count or operational claim is used."
+  - "The localized Academy has a generated index and six lessons with self-checks, linked practice scenarios, related typed entities, reciprocal language routes and backlinks from those entities."
+  - "The generated registry, page metadata, social cards, sitemap, navigation, internal links and translation counterparts are current; adding a lesson uses a typed registry record instead of hard-coding a route."
+  - "Desktop and representative mobile layouts are visually inspected in both languages and pass the project browser journeys, overflow/target checks, no-JavaScript Academy reading and locale-switch checks."
+  - "The branch and pull request identify I0051, all required checks pass before merge, and GitHub Pages serves the merged commit; the production Playwright run and phone/desktop visual evidence identify the served revision."
+validation:
+  - "cargo fmt -p xtask --check"
+  - "cargo xtask gen --check"
+  - "node scripts/readme-index.mjs --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+  - "GF_LIVE=1 npm run test:e2e"
+evidence_required:
+  - "a green pull-request build and test gate, the merged commit and production revision.txt, the production browser suite result, and Czech and English phone and desktop screenshots"
+created_at: 2026-12-18
+updated_at: 2026-12-18

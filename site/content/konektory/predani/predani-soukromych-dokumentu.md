@@ -33,6 +33,12 @@ title_tag = "Předání závěti, smluv a pokynů jmenovaným lidem · Grand Fin
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.academy_links]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+id = "recipient-and-control"
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
 [[extra.audiences]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
 id = "digital-legacy"

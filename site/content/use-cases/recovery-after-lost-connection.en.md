@@ -24,6 +24,12 @@ table = [["Normal course", "In the first round node C does not answer and node B
 timeline_alt = "Timeline (derived from the simulation): Recovery after a lost connection"
 title_tag = "Recovery after a lost connection · Grand Finale"
 
+[[extra.academy_links]]
+description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
+id = "unknown-is-a-state"
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
 [[extra.audiences]]
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
 id = "conflict-zones"

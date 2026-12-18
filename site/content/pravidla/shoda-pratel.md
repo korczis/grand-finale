@@ -19,6 +19,12 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Shoda přátel: k různých přátel s různými klíči · Grand Finale"
 
+[[extra.academy_links]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+id = "trusted-people"
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
 [extra.adr]
 id = "0004"
 path = ".ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
