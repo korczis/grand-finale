@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-17
-updated_at: 2026-12-17
+updated_at: 2026-12-18T14:03:51Z
+started_at: 2026-12-18T14:03:42Z
+started_event: sha256:36fbc60d1e658e922942ba60dbd34883c3de74fd358173025042a501b2dd3e55
+verified_at: 2026-12-18T14:03:45Z
+verified_event: sha256:4f909b672b6b55b07cb5fc615010ea261d8701ca7b6912df57ee3d249eb32c19
+completed_at: 2026-12-18T14:03:51Z
+completed_event: sha256:4a57cf20f1c497528e33546135a7a70bc15f921cbf1884dc94b6e3cd87ee8d8d
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "npm run test:e2e with GF_LIVE=1 (workflow pages, job verify)"
+    result: "golden-path.spec.mjs:34 passed on production in cs and en: the story's plan is edited, exported, imported into a clean browser profile and simulated; the imported plan and the command line built by the same job give the edited run's trace digest; production serves 26a9529c (build.json, 2026-12-18 14:44 CET); verify job of Pages run 50299941549 on it: 1700 passed, 1 failed, 1 skipped, the one failure being nav.spec.mjs:59 on its 30 s limit (I0215)"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50299941549"
+    commit: 26a9529cb1c5de6add45869f4fe0fcc9e03b8ed5
+    recorded_at: 2026-12-18T14:03:49Z

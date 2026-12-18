@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T14:04:50Z
+started_at: 2026-12-18T14:04:41Z
+started_event: sha256:bbd20aa274ef198d1a871c90c4d0ad61fdd521367449b0491ad9d3aadf9feffb
+verified_at: 2026-12-18T14:04:44Z
+verified_event: sha256:1e74eaad1819c37a121a5e6d579b53018830fb868a4bb7dda377df53d71ec0d6
+completed_at: 2026-12-18T14:04:50Z
+completed_event: sha256:d6898fb9897791a00c6fce1845bf9b43ee5480f6aca3427db07b7ee758833fa3
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "npm run test:e2e with GF_LIVE=1 (workflow pages, job verify)"
+    result: "words.spec.mjs:34 opened every scenario's template in the editor on production, in cs and en, each with a valid signature; editor.spec.mjs:123 followed the link of one story per language and simulated the plan to that story's end state; the other stories' end states were replayed by simulation.spec.mjs:18 on their own pages; production serves 26a9529c (build.json, 2026-12-18 14:44 CET); verify job of Pages run 50299941549 on it: 1700 passed, 1 failed, 1 skipped, the one failure being nav.spec.mjs:59 on its 30 s limit (I0215)"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50299941549"
+    commit: 26a9529cb1c5de6add45869f4fe0fcc9e03b8ed5
+    recorded_at: 2026-12-18T14:04:47Z
