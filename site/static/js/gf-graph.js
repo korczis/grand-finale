@@ -265,7 +265,8 @@
         // A kind without an accent of its own still paints.
         'background-gradient-stop-colors': [edge, edge, card, card],
       } },
-      { selector: 'node.simulated', style: { 'border-style': 'dashed' } },
+      // The dashes say that the effect is only simulated, so they have to be seen.
+      { selector: 'node.simulated', style: { 'border-style': 'dashed', 'border-color': edge } },
       { selector: 'node.port', style: {
         shape: 'ellipse', width: 7, height: 7, 'background-color': edge, 'border-width': 0,
         label: 'data(text)', color: body, 'font-size': WORDS,
@@ -285,11 +286,12 @@
         'curve-style': 'segments', 'edge-distances': 'endpoints', 'segment-weights': 'data(weights)',
         'segment-distances': 'data(distances)',
       } },
-      { selector: 'edge.fallback', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4], opacity: 0.7 } },
+      // Weaker than the usual way, and still 3 to 1 on its ground: it is the way to the safe stop.
+      { selector: 'edge.fallback', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4], opacity: 0.8 } },
       { selector: 'node.node:selected', style: { 'border-width': 3, 'border-color': brand } },
       { selector: '.dim', style: { opacity: 0.4 } },
       // What did not happen stays readable: the reader compares it with what did.
-      { selector: 'node.port.dim', style: { opacity: 0.75 } },
+      { selector: 'node.port.dim', style: { opacity: 0.85 } },
       // Without the grey slab Cytoscape lays over a pressed card.
       { selector: 'node:active', style: { 'overlay-opacity': 0 } },
       { selector: '.far', style: { opacity: 0.3 } },
