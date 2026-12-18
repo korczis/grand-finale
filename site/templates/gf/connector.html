@@ -140,6 +140,7 @@
 </div>
 
 {% set ltitle = trans(key="c_use_cases", lang=lang) %}{% set litems = ex.use_cases %}{% set lid = "use-cases" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="scenario_features", lang=lang) %}{% set litems = config.extra.atlas.connector_features[ex.id] %}{% set lkey = lang ~ "_features" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-features" %}{% include "gf/parts/links.html" %}{% set lindex = false %}
 {% set ltitle = trans(key="c_other_family_" ~ fam, lang=lang) %}{% set litems = ex.other_family %}{% set lid = "other-family" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="c_related", lang=lang) %}{% set litems = ex.related %}{% set lid = "related" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="c_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "audiences" %}{% include "gf/parts/links.html" %}

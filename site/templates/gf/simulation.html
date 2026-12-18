@@ -25,6 +25,7 @@
       <button type="button" @click="play()" class="inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-play x-cloak x-show="ready">
         <span aria-hidden="true" x-text="playing ? '❚❚' : '▶'">▶</span><span x-text="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'">{{ trans(key="story_play", lang=lang) }}</span>
       </button>
+      <a href="{{ base }}{{ ex.use_case.path }}" data-use-case-link class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft">{{ trans(key="full_use_case", lang=lang) }}</a>
       <a href="#result" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-skip>{{ trans(key="story_skip", lang=lang) }} ↓</a>
       <a href="{{ base }}{{ ex.editor }}?template={{ ex.sim.scenario }}#editor" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-open-editor>{{ trans(key="story_open_editor", lang=lang) }} →</a>
     </div>
@@ -124,6 +125,8 @@
   <a href="{{ base }}{{ ex.prev.path }}" class="flex min-h-11 flex-col rounded-base border border-default bg-neutral-primary p-4 hover:border-brand" rel="prev"><span class="text-sm text-body-subtle">← {{ trans(key="story_prev", lang=lang) }}</span><span class="font-semibold text-heading">{{ ex.prev.title }}</span></a>
   <a href="{{ base }}{{ ex.next.path }}" class="flex min-h-11 flex-col rounded-base border border-default bg-neutral-primary p-4 sm:text-right hover:border-brand" rel="next"><span class="text-sm text-body-subtle">{{ trans(key="story_next", lang=lang) }} →</span><span class="font-semibold text-heading">{{ ex.next.title }}</span></a>
 </nav>
+{% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = config.extra.atlas.case_features[ex.id] %}{% set lkey = lang ~ "_features" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "features" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="simulation_connectors", lang=lang) %}{% set litems = config.extra.atlas.case_connectors[ex.id] %}{% set lkey = lang ~ "_connectors" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-connectors" %}{% set lnote = trans(key="simulation_connectors_note", lang=lang) %}{% include "gf/parts/links.html" %}{% set lnote = "" %}{% set lindex = false %}
 {% include "gf/parts/follow.html" %}
 </div>
 {% endblock content %}

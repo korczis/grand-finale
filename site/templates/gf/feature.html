@@ -21,6 +21,7 @@
   <p class="mt-1 text-body">{{ ex.limits | markdown(inline=true) | safe }}</p>
 </section>
 {% set ltitle = trans(key="related_use_cases", lang=lang) %}{% set litems = ex.use_cases %}{% set lid = "use-cases" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="scenario_connectors", lang=lang) %}{% set litems = config.extra.atlas.feature_connectors[ex.id] %}{% set lkey = lang ~ "_connectors" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-connectors" %}{% include "gf/parts/links.html" %}{% set lindex = false %}
 {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="related_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "audiences" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="faq_about", lang=lang) %}{% set litems = ex.questions %}{% set lid = "questions" %}{% include "gf/parts/links.html" %}
