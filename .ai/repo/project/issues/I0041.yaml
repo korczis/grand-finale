@@ -1,0 +1,26 @@
+id: I0041
+milestone: M005
+title: "Generate one index of engine element ids for every reader"
+slug: engine-element-index
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "cargo xtask gen writes one JSON index (id -> kind) of the engine's elements: adapters from adapters::REGISTRY, evidence and effect types, node kinds; formal/check.py, the connector pages and the proof sections read it instead of keeping their own lists."
+why: "Asked by the guide owner and the Lean model owner (mesh peers, 2026-12-18): engine_rules per invariant needs one list to validate against; the atlas derive() already builds it in memory."
+scope:
+  - "xtask/"
+  - "site/static/data/"
+  - "formal/check.py"
+depends_on:
+  - "I0020"
+acceptance_criteria:
+  - "The index is generated from the engine's own registries, never typed, and gen --check refuses a stale one"
+  - "The connector registry check reads the same index"
+  - "formal/check.py refuses an engine_rules id the index does not hold"
+validation:
+  - "cargo xtask gen --check"
+  - "python3 formal/check.py"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
