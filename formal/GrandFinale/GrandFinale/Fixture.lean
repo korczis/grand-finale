@@ -46,10 +46,10 @@ def pol : Policies := ⟨fun _ _ _ => none, fun _ _ _ => none, fun _ _ _ => none
 /-- Hashes: every nonce is `5`; an effect id's hash is `1000 * cycle + node`. -/
 def hash : Hashes := ⟨fun _ _ _ _ => 5, fun _ k n _ => 1000 * k + n⟩
 
-/-- The silent-release log: channel 20 verified healthy over [0, 1000), two no-contact
+/-- The silent-release log: channel 20 reported healthy over the window [0, 100) when it ended, two no-contact
 attestations, one acknowledgment of round 0 at evidence position 3. -/
 def log : List Entry :=
-  [⟨0, 0, .channelHealth 20 (some 0) (some 1000) .healthy true⟩,
+  [⟨0, 100, .channelHealth 20 (some 0) (some 100) .healthy true⟩,
    ⟨1, 150, .attestation 11 0 5 .noContact 0 200 1⟩,
    ⟨2, 160, .attestation 12 0 5 .noContact 0 200 1⟩,
    ⟨3, 210, .ack 13 0 6 0 3 250 .proceed 1⟩]
@@ -71,12 +71,16 @@ def raw : List RawEntry := log.map (fun e => ⟨e.seq, some e.recv, e.ev⟩)
 def logIncomplete : List Entry :=
   [⟨0, 0, .channelHealth 20 (some 0) (some 1000) .healthy false⟩] ++ log.drop 1
 
+/-- The log with the channel report given on the first day for the whole window: a promise. -/
+def logPromise : List Entry :=
+  [⟨0, 0, .channelHealth 20 (some 0) (some 1000) .healthy true⟩] ++ log.drop 1
+
 /-- The log with only one no-contact attestation (the quorum of 2 is not met). -/
 def logOneFriend : List Entry := log.take 2 ++ log.drop 3
 
 /-- The log with no attestation at all: verified silence, nobody attests. -/
 def logSilent : List Entry :=
-  [⟨0, 0, .channelHealth 20 (some 0) (some 1000) .healthy true⟩,
+  [⟨0, 100, .channelHealth 20 (some 0) (some 100) .healthy true⟩,
    ⟨3, 210, .ack 13 0 6 0 3 250 .proceed 1⟩]
 
 end GrandFinale.Fixture

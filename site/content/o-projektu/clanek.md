@@ -415,7 +415,7 @@ Hrozby jsou vedené jako data a kontrola odmítne řádek, který se odvolává 
 | Odpověď přehraná z dřívějšího cyklu | Každá odpověď je svázaná s cyklem a nonce; shodný záznam se počítá jednou | simulováno |
 | Restart, který přehraje záznam | Záměry účinků jsou idempotentní: záznam se přehraje na tytéž záměry a evidence každý spustí jednou | simulováno |
 | Povolená revize plánu, která znovu vyhodnotí minulý cyklus | Potvrzení přátel i koordinátorů se vážou na otisk plánu, takže opakovaný účinek je nepravděpodobný | popsáno |
-| Výpadek poskytovatele, který vypadá jako mlčení | Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno; jinak je okno nerozhodnutelné a plán se pozastaví | simulováno |
+| Výpadek poskytovatele, který vypadá jako mlčení | Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno a hlášení platí jen do chvíle, kdy přišlo; jinak je okno nerozhodnutelné a plán se pozastaví | simulováno |
 | Odvolaný nebo ukradený klíč použitý po odvolání | Navrženo: odvolání klíčů; dnes se neplatné důkazy odmítají, ale engine odvolání nemá | navrženo |
 | Veřejné testovací klíče | Testovací klíče neplatí u žádné služby a nechrání nic skutečného; správa a rotace skutečných klíčů jsou otevřené (ADR 0008) | popsáno |
 | Odříznutý nebo zastaralý koordinátor | Potvrzení koordinátorů se vážou na pozici v důkazech; neshoda kolo shodí | simulováno |
@@ -443,22 +443,22 @@ Jádro se ověřuje na 21 scénářích. Každý má předem zapsané, jak mají
 
 | Situace | Jak skončila | Co rozhodlo | Kdy | Otisk stopy |
 |---|---|---|---|---|
-| [Běží jen automat](https://korczis.github.io/grand-finale/jak-to-funguje/?case=automated-activity) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `34dcc6fd707d` |
+| [Běží jen automat](https://korczis.github.io/grand-finale/jak-to-funguje/?case=automated-activity) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `f5eaa78c247d` |
 | [Zkusíš to zastavit až po předání](https://korczis.github.io/grand-finale/jak-to-funguje/?case=cancel-after-effect) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `a03db5bd9335` |
 | [Zastavíš to v ochranné lhůtě](https://korczis.github.io/grand-finale/jak-to-funguje/?case=cancel-during-hold) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +10d12h | `655c81e25e2c` |
 | [Opatrnější pravidlo plán zastaví](@/simulace/opatrna-politika.md) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +26d | `fe5a4b3a9e78` |
-| [Vypadne poskytovatel spojení](https://korczis.github.io/grand-finale/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d | `5af73f77a1cc` |
+| [Vypadne poskytovatel spojení](https://korczis.github.io/grand-finale/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `222e329e3eaf` |
 | [Přítel si protiřečí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=conflicting-attestations) | Systém se zastaví a čeká na člověka | Potvrzení si odporují, shodu nelze určit | +10d | `ac49ba14fae9` |
 | [Odvolání pošleš předem a pak znovu včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=early-stand-down) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +24d12h | `a2c4aeb6a7d6` |
 | [Po cestě domů se neozveš a blízcí dostanou upozornění](@/simulace/vecerni-cesta-domu.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +1h32m | `9ba1823ef14c` |
 | [Archiv převezme určený příjemce](@/simulace/predani-digitalniho-archivu.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `56c39fb425e0` |
-| [Někdo podvrhne tvou odpověď](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-and-replayed) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +24d | `3e4538d52f46` |
+| [Někdo podvrhne tvou odpověď](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-and-replayed) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +24d | `9aad5c92b46f` |
 | [Někdo se vydává za přátele](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-attestations) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `4ba3349cddd9` |
 | [Přítel tě zastihne](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friend-confirms-contact) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a | +8d | `cca47b75173a` |
 | [Přátelé se neshodnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friends-disagree) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a | +8d6h | `0fb24368dc89` |
 | [Odpovíš pozdě](https://korczis.github.io/grand-finale/jak-to-funguje/?case=late-confirmation) | Zastaveno tebou | Pozdní platná odpověď: odvolání | +8d | `659da8acd88c` |
 | [Projekt převezme jmenovaný nástupce](@/simulace/predani-projektu-nastupci.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +13d1h | `396c72eba151` |
-| [Přijde poškozená a zdvojená zpráva](https://korczis.github.io/grand-finale/jak-to-funguje/?case=malformed-and-duplicates) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `872a91efa657` |
+| [Přijde poškozená a zdvojená zpráva](https://korczis.github.io/grand-finale/jak-to-funguje/?case=malformed-and-duplicates) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `0683f98e0f35` |
 | [Odpoví příliš málo serverů](https://korczis.github.io/grand-finale/jak-to-funguje/?case=no-agreement) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `363e680e083a` |
 | [Síť se rozdělí a zase spojí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=partition-recovery) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +12d1h | `176b5333d330` |
 | [Dva přátelé tě nezastihnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=silent-release) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `52b226d0b564` |
