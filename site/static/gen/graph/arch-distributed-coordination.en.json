@@ -1,0 +1,199 @@
+{
+  "edges": [
+    {
+      "from": "scenario",
+      "from_label": "Scenario (scenario/v1)",
+      "id": "scenario->log",
+      "outcome": "fills",
+      "to": "log",
+      "to_label": "Signed evidence log"
+    },
+    {
+      "from": "log",
+      "from_label": "Signed evidence log",
+      "id": "log->quorum",
+      "outcome": "friends' attestations",
+      "to": "quorum",
+      "to_label": "Friends' quorum"
+    },
+    {
+      "from": "quorum",
+      "from_label": "Friends' quorum",
+      "id": "quorum->coord",
+      "outcome": "met",
+      "to": "coord",
+      "to_label": "Coordinator acknowledgments (k of n)"
+    },
+    {
+      "from": "coord",
+      "from_label": "Coordinator acknowledgments (k of n)",
+      "id": "coord->hold",
+      "outcome": "k matching acknowledgments",
+      "to": "hold",
+      "to_label": "Hold"
+    },
+    {
+      "from": "hold",
+      "from_label": "Hold",
+      "id": "hold->release",
+      "outcome": "hold elapsed",
+      "to": "release",
+      "to_label": "Simulated effect"
+    },
+    {
+      "from": "standdown",
+      "from_label": "Signed stand-down",
+      "id": "standdown->hold",
+      "outcome": "wins before the hold ends",
+      "to": "hold",
+      "to_label": "Hold"
+    },
+    {
+      "from": "network",
+      "from_label": "Coordinator network protocol",
+      "id": "network->coord",
+      "outcome": "proposed: carries acknowledgments",
+      "to": "coord",
+      "to_label": "Coordinator acknowledgments (k of n)"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "scenario",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Scenario (scenario/v1)",
+      "outcomes": [
+        "fills"
+      ],
+      "source": "crates/gf-engine/src/sim.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/sim.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "Scenario (scenario/v1)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "log",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Signed evidence log",
+      "outcomes": [
+        "friends' attestations"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Signed evidence log",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "quorum",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Friends' quorum",
+      "outcomes": [
+        "met"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Friends' quorum",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "coord",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Coordinator acknowledgments (k of n)",
+      "outcomes": [
+        "k matching acknowledgments"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "Coordinator acknowledgments (k of n)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "hold",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Hold",
+      "outcomes": [
+        "hold elapsed"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Hold",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "standdown",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Signed stand-down",
+      "outcomes": [
+        "wins before the hold ends"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Signed stand-down",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "release",
+      "kind": "effect",
+      "kind_name": "Effect",
+      "kind_text": "What the plan would cause. Only simulated in this release.",
+      "label": "Simulated effect",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/adapters.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "Simulated effect",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "network",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Coordinator network protocol",
+      "outcomes": [
+        "proposed: carries acknowledgments"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Coordinator network protocol",
+      "terminal": false,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-distributed-coordination",
+  "schema": "grand-finale.graph/v1"
+}

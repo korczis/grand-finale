@@ -298,6 +298,102 @@ struct Arch {
     adr: String,
     cs: ArchText,
     en: ArchText,
+    /// The page's own topology (I0073): the parts this mechanism is made of and how they meet.
+    /// Projected to `site/static/gen/graph/arch-<id>.<lang>.json` in the shape the graph
+    /// renderer reads (I0070), so no two architecture pages share one picture.
+    node: Vec<ArchNode>,
+    edge: Vec<ArchEdge>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ArchNode {
+    id: String,
+    kind: String,
+    status: String,
+    /// A repository path that must exist, or empty for a proposed part with no source yet.
+    #[serde(default)]
+    source: String,
+    cs: String,
+    en: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ArchEdge {
+    from: String,
+    to: String,
+    cs: String,
+    en: String,
+}
+
+impl Arch {
+    /// The page's topology as the graph component reads it (grand-finale.graph/v1, like a plan's
+    /// projection): `ui` words a part's kind (`archkind_<kind>`, `archtext_<kind>`), `gh` links
+    /// its source and `label` words its status. Edges with the same words leave one port.
+    fn graph(
+        &self,
+        lang: &str,
+        ui: impl Fn(&str) -> String,
+        gh: impl Fn(&str) -> String,
+        label: impl Fn(&str) -> String,
+    ) -> Value {
+        let pick = |cs: &str, en: &str| if lang == "en" { en } else { cs }.to_string();
+        let end = |id: &str| {
+            self.node
+                .iter()
+                .find(|n| n.id == id)
+                .map(|n| pick(&n.cs, &n.en))
+                .unwrap_or_default()
+        };
+        let nodes: Vec<Value> = self
+            .node
+            .iter()
+            .map(|n| {
+                let mut outcomes: Vec<String> = Vec::new();
+                for e in self.edge.iter().filter(|e| e.from == n.id) {
+                    let words = pick(&e.cs, &e.en);
+                    if !outcomes.contains(&words) {
+                        outcomes.push(words);
+                    }
+                }
+                let text = pick(&n.cs, &n.en);
+                json!({
+                    "id": n.id,
+                    "kind": n.kind,
+                    "kind_name": ui(&format!("archkind_{}", n.kind)),
+                    "kind_text": ui(&format!("archtext_{}", n.kind)),
+                    "label": text,
+                    "sub": text,
+                    "status": n.status,
+                    "status_label": label(&n.status),
+                    "terminal": outcomes.is_empty(),
+                    "outcomes": outcomes,
+                    "unwired": [],
+                    "source": n.source,
+                    "source_url": if n.source.is_empty() { String::new() } else { gh(&n.source) },
+                })
+            })
+            .collect();
+        let edges: Vec<Value> = self
+            .edge
+            .iter()
+            .map(|e| {
+                json!({
+                    "id": format!("{}->{}", e.from, e.to), "from": e.from, "to": e.to,
+                    "outcome": pick(&e.cs, &e.en),
+                    "from_label": end(&e.from), "to_label": end(&e.to),
+                })
+            })
+            .collect();
+        json!({
+            "schema": "grand-finale.graph/v1",
+            "plan": format!("arch-{}", self.id),
+            "lang": lang,
+            "nodes": nodes,
+            "edges": edges,
+        })
+    }
 }
 
 #[derive(Deserialize)]
@@ -2038,10 +2134,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                                     "path": route(Kind::ArchPage, lang, Some(slug(lang, &b.slug_cs, &b.slug_en)))}))
                     .collect::<Vec<_>>()),
             );
-            extra.insert("graph".into(), json!("gen/plan.svg"));
             extra.insert(
                 "graph_src".into(),
-                json!(graph_src(&ctx.sims["silent-release"], lang)),
+                json!(format!("gen/graph/arch-{}.{lang}.json", a.id)),
             );
             extra.insert(
                 "graph_alt".into(),
@@ -2538,7 +2633,76 @@ fn check_registry(ctx: &mut Ctx) {
             }
         }
     }
+    let mut shapes: BTreeMap<Vec<&str>, &str> = BTreeMap::new();
     for a in &reg.arch {
+        let ids: BTreeSet<&str> = a.node.iter().map(|n| n.id.as_str()).collect();
+        if a.node.len() < 3 || a.edge.len() < 2 {
+            probs.push(format!(
+                "architecture '{}': its graph needs at least 3 nodes and 2 edges, has {} and {}",
+                a.id,
+                a.node.len(),
+                a.edge.len()
+            ));
+        }
+        if ids.len() != a.node.len() {
+            probs.push(format!("architecture '{}': duplicate node id", a.id));
+        }
+        for n in &a.node {
+            for key in [
+                format!("archkind_{}", n.kind),
+                format!("archtext_{}", n.kind),
+            ] {
+                if LANGS
+                    .iter()
+                    .any(|l| reg.ui(l, &key).starts_with("[[missing"))
+                {
+                    probs.push(format!(
+                        "architecture '{}': registry/site.toml has no {key}",
+                        a.id
+                    ));
+                }
+            }
+            if !statuses.contains(&n.status.as_str()) {
+                probs.push(format!(
+                    "architecture '{}': node '{}' status '{}' is not one of {statuses:?}",
+                    a.id, n.id, n.status
+                ));
+            }
+            if n.source.is_empty() && n.status != "proposed" {
+                probs.push(format!(
+                    "architecture '{}': node '{}' is {} but names no source",
+                    a.id, n.id, n.status
+                ));
+            }
+            if !n.source.is_empty() && !ctx.exists(&n.source) {
+                probs.push(format!(
+                    "architecture '{}': node '{}': {} does not exist",
+                    a.id, n.id, n.source
+                ));
+            }
+            if !a.edge.iter().any(|e| e.from == n.id || e.to == n.id) {
+                probs.push(format!(
+                    "architecture '{}': node '{}' has no edge",
+                    a.id, n.id
+                ));
+            }
+        }
+        for e in &a.edge {
+            for end in [&e.from, &e.to] {
+                if !ids.contains(end.as_str()) {
+                    probs.push(format!(
+                        "architecture '{}': edge {}->{} names unknown node '{end}'",
+                        a.id, e.from, e.to
+                    ));
+                }
+            }
+        }
+        if let Some(prev) = shapes.insert(ids.into_iter().collect(), &a.id) {
+            probs.push(format!(
+                "architecture '{}': the same graph as '{prev}'; each page draws its own",
+                a.id
+            ));
+        }
         for p in &a.sources {
             if !ctx.exists(p) {
                 probs.push(format!("architecture '{}': {p} does not exist", a.id));
@@ -2893,6 +3057,20 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         "site/static/sim/templates.json",
         &json_pretty(&templates::emitted(&ctx)),
     )?;
+    for a in &reg.arch {
+        for lang in LANGS {
+            out.write(
+                root,
+                &format!("site/static/gen/graph/arch-{}.{lang}.json", a.id),
+                &json_pretty(&a.graph(
+                    lang,
+                    |k| reg.ui(lang, k),
+                    |p| ctx.gh(p),
+                    |s| status_label(&reg, lang, s),
+                )),
+            )?;
+        }
+    }
     out.write(
         root,
         "site/static/gen/plan.svg",

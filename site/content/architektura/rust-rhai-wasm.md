@@ -8,9 +8,8 @@ weight = 2
 [extra]
 alt = "en/architecture/rust-rhai-wasm/"
 alt_lang = "en"
-graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Rust, Rhai a WASM: kde co běží a proč"
-graph_src = "gen/graph/journalist.cs.json"
+graph_src = "gen/graph/arch-rust-rhai-wasm.cs.json"
 id = "rust-rhai-wasm"
 kind = "architecture"
 lang = "cs"

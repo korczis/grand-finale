@@ -8,9 +8,8 @@ weight = 2
 [extra]
 alt = "architektura/rust-rhai-wasm/"
 alt_lang = "cs"
-graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: Rust, Rhai and WASM: what runs where, and why"
-graph_src = "gen/graph/journalist.en.json"
+graph_src = "gen/graph/arch-rust-rhai-wasm.en.json"
 id = "rust-rhai-wasm"
 kind = "architecture"
 lang = "en"

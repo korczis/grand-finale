@@ -8,9 +8,8 @@ weight = 1
 [extra]
 alt = "en/architecture/plan-model/"
 alt_lang = "en"
-graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Co deklaruješ, co se odvodí a co vynucuje běh"
-graph_src = "gen/graph/journalist.cs.json"
+graph_src = "gen/graph/arch-plan-model.cs.json"
 id = "plan-model"
 kind = "architecture"
 lang = "cs"

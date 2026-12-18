@@ -8,9 +8,8 @@ weight = 3
 [extra]
 alt = "architektura/distribuovana-koordinace/"
 alt_lang = "cs"
-graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: Distributed coordination: what is simulated and what is a design"
-graph_src = "gen/graph/journalist.en.json"
+graph_src = "gen/graph/arch-distributed-coordination.en.json"
 id = "distributed-coordination"
 kind = "architecture"
 lang = "en"

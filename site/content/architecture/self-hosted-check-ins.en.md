@@ -8,9 +8,8 @@ weight = 6
 [extra]
 alt = "architektura/samohostovane-kontroly/"
 alt_lang = "cs"
-graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: Self-hosted check-in and escalation workflows"
-graph_src = "gen/graph/journalist.en.json"
+graph_src = "gen/graph/arch-self-hosted-workflows.en.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "en"

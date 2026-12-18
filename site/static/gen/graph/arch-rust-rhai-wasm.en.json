@@ -1,0 +1,158 @@
+{
+  "edges": [
+    {
+      "from": "browser",
+      "from_label": "Browser",
+      "id": "browser->wasm",
+      "outcome": "calls",
+      "to": "wasm",
+      "to_label": "gf-wasm: gf_call(json)"
+    },
+    {
+      "from": "wasm",
+      "from_label": "gf-wasm: gf_call(json)",
+      "id": "wasm->eval",
+      "outcome": "same core",
+      "to": "eval",
+      "to_label": "evaluate(plan, log, now)"
+    },
+    {
+      "from": "cli",
+      "from_label": "The grand-finale command",
+      "id": "cli->eval",
+      "outcome": "same core",
+      "to": "eval",
+      "to_label": "evaluate(plan, log, now)"
+    },
+    {
+      "from": "eval",
+      "from_label": "evaluate(plan, log, now)",
+      "id": "eval->rhai",
+      "outcome": "asks",
+      "to": "rhai",
+      "to_label": "Rhai policy (sandboxed)"
+    },
+    {
+      "from": "rhai",
+      "from_label": "Rhai policy (sandboxed)",
+      "id": "rhai->eval",
+      "outcome": "proposes; the host checks bounds",
+      "to": "eval",
+      "to_label": "evaluate(plan, log, now)"
+    },
+    {
+      "from": "eval",
+      "from_label": "evaluate(plan, log, now)",
+      "id": "eval->trace",
+      "outcome": "emits",
+      "to": "trace",
+      "to_label": "Trace and its digest"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "browser",
+      "kind": "surface",
+      "kind_name": "Surface for people",
+      "kind_text": "Where a person works with the mechanism.",
+      "label": "Browser",
+      "outcomes": [
+        "calls"
+      ],
+      "source": "site/static/js/gf-sim.js",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/site/static/js/gf-sim.js",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Browser",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "wasm",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "gf-wasm: gf_call(json)",
+      "outcomes": [
+        "same core"
+      ],
+      "source": "crates/gf-wasm/src/lib.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-wasm/src/lib.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "gf-wasm: gf_call(json)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "cli",
+      "kind": "surface",
+      "kind_name": "Surface for people",
+      "kind_text": "Where a person works with the mechanism.",
+      "label": "The grand-finale command",
+      "outcomes": [
+        "same core"
+      ],
+      "source": "crates/gf-cli/src/main.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The grand-finale command",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "eval",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "evaluate(plan, log, now)",
+      "outcomes": [
+        "asks",
+        "emits"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "evaluate(plan, log, now)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "rhai",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Rhai policy (sandboxed)",
+      "outcomes": [
+        "proposes; the host checks bounds"
+      ],
+      "source": "crates/gf-engine/src/policy.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Rhai policy (sandboxed)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "trace",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Trace and its digest",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Trace and its digest",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-rust-rhai-wasm",
+  "schema": "grand-finale.graph/v1"
+}
