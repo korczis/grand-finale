@@ -818,3 +818,19 @@ for (const theme of ['light', 'dark']) {
     }
   });
 }
+
+test('the keys of the drawing choose no step while a connection is being drawn', async ({ page }) => {
+  await openGraph(page);
+  const drawing = page.locator('[data-editor=graph] [data-graph-canvas]');
+  await drawing.focus();
+  await page.keyboard.press('n');
+  const before = await drawing.evaluate((el) => el.__gf.selected.id);
+  await drawing.evaluate((el) => el.__gf.wire(el.__gf.selected.id, el.__gf.selected.outcomes[0], true));
+  await drawing.focus();
+  await page.keyboard.press('n');
+  expect(await drawing.evaluate((el) => [el.__gf.selected.id, !!el.__gf.wiring]), 'the choice waits').toEqual([before, true]);
+  await drawing.evaluate((el) => el.__gf.unwire());
+  await drawing.focus();
+  await page.keyboard.press('n');
+  expect(await drawing.evaluate((el) => el.__gf.selected.id)).not.toBe(before);
+});

@@ -204,6 +204,48 @@ test('full screen frees every gesture, lays out for the screen and closes on Esc
   expect((await view(page)).full).toBe(false);
 });
 
+// A reader without a mouse works on the drawing itself, not only in the text version under it.
+for (const [lang, url, about] of [['cs', 'jak-to-funguje/', 'N a P'], ['en', 'en/how-it-works/', 'N and P'], ['en', 'en/architecture/plan-model/', 'N and P']]) {
+  test(`the keyboard alone chooses every step and opens what is said about it: ${url}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(BASE + url);
+    await ready(page);
+    const fig = page.locator('[data-graph]').first();
+    const canvas = fig.locator('[data-graph-canvas]');
+    const inspector = fig.locator('[data-graph-inspector]');
+    await expect(canvas, lang).toHaveAccessibleDescription(new RegExp(about));
+    // The last control above the drawing, then Tab: the drawing takes the focus.
+    await fig.locator('[data-graph-full]').focus();
+    await page.keyboard.press('Tab');
+    await expect(canvas).toBeFocused();
+    const at = () => canvas.evaluate((el) => ({ id: el.__gf.selected && el.__gf.selected.id, drawn: el.__gf.cy.$('.node:selected').map((n) => n.id()) }));
+    const ids = await canvas.evaluate((el) => { el.__gf.select(null, false); return el.__gf.graph.nodes.map((n) => n.id); });
+    expect(ids.length).toBeGreaterThan(2);
+    await page.keyboard.press('Enter');
+    await expect(canvas, 'nothing is chosen yet, so Enter leads nowhere').toBeFocused();
+    for (const id of ids) {
+      await page.keyboard.press('n');
+      expect(await at()).toEqual({ id, drawn: [id] });
+      await page.keyboard.press('Enter');
+      await expect(inspector).toBeFocused();
+      const said = await canvas.evaluate((el) => el.__gf.selected.sub);
+      await expect(inspector.locator('h3')).toHaveText(said);
+      await canvas.focus();
+    }
+    await page.keyboard.press('n');
+    expect((await at()).id, 'after the last step comes the first').toBe(ids[0]);
+    await page.keyboard.press('Shift+P');
+    expect((await at()).id, 'and before the first the last').toBe(ids.at(-1));
+    // With a modifier the key is the browser's: Ctrl and + enlarges the page, not the drawing.
+    const left = await canvas.evaluate((el) => {
+      const zoom = el.__gf.cy.zoom();
+      const taken = ['ctrlKey', 'metaKey', 'altKey'].flatMap((m) => ['+', '-', '0', 'n', 'ArrowLeft'].filter((key) => !el.dispatchEvent(new KeyboardEvent('keydown', { key, [m]: true, cancelable: true }))));
+      return { taken, same: el.__gf.cy.zoom() === zoom, id: el.__gf.selected.id };
+    });
+    expect(left).toEqual({ taken: [], same: true, id: ids.at(-1) });
+  });
+}
+
 test('the text version and the inspector select nodes and follow outcomes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${BASE}en/how-it-works/`);

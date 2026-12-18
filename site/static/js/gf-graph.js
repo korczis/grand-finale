@@ -589,17 +589,31 @@
         }
         this.pinch = { mid, dist };
       },
+      /** + − 0 and the arrows move the drawing, N and P walk its steps in the order of the text
+       * version, Enter goes to what is said about the chosen one. With Ctrl, Cmd or Alt a key is
+       * the browser's own: Ctrl and + enlarges the page. */
       key(ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.altKey || !this.cy) return;
         const step = 60;
         const act = {
+          n: () => this.walk(1), p: () => this.walk(-1),
+          enter: () => this.selected && this.$refs.about.focus(),
           '+': () => this.zoom(1.25), '=': () => this.zoom(1.25), '-': () => this.zoom(0.8),
-          0: () => this.fit(), ArrowLeft: () => this.cy.panBy({ x: step, y: 0 }),
-          ArrowRight: () => this.cy.panBy({ x: -step, y: 0 }), ArrowUp: () => this.cy.panBy({ x: 0, y: step }),
-          ArrowDown: () => this.cy.panBy({ x: 0, y: -step }),
-        }[ev.key];
+          0: () => this.fit(), arrowleft: () => this.cy.panBy({ x: step, y: 0 }),
+          arrowright: () => this.cy.panBy({ x: -step, y: 0 }), arrowup: () => this.cy.panBy({ x: 0, y: step }),
+          arrowdown: () => this.cy.panBy({ x: 0, y: -step }),
+        }[ev.key.toLowerCase()];
         if (!act) return;
         ev.preventDefault();
         act();
+      },
+      /** Choose the next or previous step, round the end. While a connection is being drawn a
+       * choice would end it, so the walk does nothing then. */
+      walk(by) {
+        if (this.wiring) return;
+        const all = this.graph.nodes;
+        const at = this.selected ? all.findIndex((n) => n.id === this.selected.id) : by > 0 ? -1 : 0;
+        this.pick(all[(at + by + all.length) % all.length].id, true);
       },
       /** A mouse or pen drag pans, or draws a connection when it starts at an outcome's port; a
        * touch is left to touch(). */

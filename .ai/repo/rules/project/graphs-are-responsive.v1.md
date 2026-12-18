@@ -35,7 +35,9 @@ on other pages the same SVG shrank to unreadable labels.
 3. **Gestures, map convention.** The page keeps one-finger and plain-wheel scrolling (a hint
    says how to zoom); two fingers, Ctrl/Cmd + wheel, a trackpad pinch, a mouse drag, the +, −,
    fit and full-screen buttons and the keys + − 0 and arrows zoom and pan; full screen frees
-   every gesture and closes on Escape.
+   every gesture and closes on Escape. With the drawing in focus N and P choose the next and
+   previous step and Enter moves to its description; a screen reader is told these keys. A key
+   with Ctrl, Cmd or Alt stays the browser's.
 4. **Meaning without colour.** Node kind is named in text, a simulated effect is dashed and
    says so, `unknown` fallbacks are dashed edges; an engine trace marks its path in a stronger
    line and dims the rest.
