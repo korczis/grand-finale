@@ -401,7 +401,7 @@ test('a result goes when the scenario or the plan changes, and a warning is not 
 test('an import the engine cannot read leaves the plan in place', async ({ page }) => {
   await openEditor(page);
   await page.locator('[data-editor=import]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from('{"nodes": 1}') });
-  await expect(page.locator('[data-editor=status]')).toContainText('A value has a type the plan does not allow.');
+  await expect(page.locator('[data-editor=status]')).toContainText('The file is valid JSON, but not a plan');
   await expect(page.locator('[data-field="window.duration"]')).toHaveValue('7d');
 });
 
