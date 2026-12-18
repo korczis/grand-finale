@@ -8,9 +8,8 @@ weight = 1
 [extra]
 alt = "architektura/model-planu/"
 alt_lang = "cs"
-graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: What you declare, what is inferred and what the runtime enforces"
-graph_src = "gen/graph/journalist.en.json"
+graph_src = "gen/graph/arch-plan-model.en.json"
 id = "plan-model"
 kind = "architecture"
 lang = "en"

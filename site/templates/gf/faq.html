@@ -9,4 +9,5 @@
     {%- if f.links | length > 0 %}<dd class="mt-3 flex flex-wrap gap-2">{% for l in f.links %}<a href="{{ base }}{{ l.path }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-sm font-medium text-fg-brand hover:bg-neutral-secondary-soft">{{ l.title }}</a>{% endfor %}</dd>{% endif %}</div>
   {%- endfor %}
 </dl>
+{% set ltitle = trans(key="about_more", lang=lang) %}{% set litems = ex.more %}{% set lid = "about" %}{% include "gf/parts/links.html" %}
 {% endblock content %}

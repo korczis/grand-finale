@@ -212,4 +212,9 @@ id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
 title = "Plan editor"
+
+[[extra.more]]
+description = "What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a detailed paper."
+path = "en/about/"
+title = "About"
 +++

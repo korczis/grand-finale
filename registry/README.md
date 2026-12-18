@@ -17,6 +17,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 
 | File | What it is |
 |---|---|
+| [about.toml](about.toml) | The About page and its paper (I0190): the project told at five lengths, from one sentence to a detailed paper, in both languages. |
 | [academy.toml](academy.toml) | The learning path: a stable ordered registry, localized copy and links by entity ID. |
 | [architecture.toml](architecture.toml) | Technical detail pages (cs /architektura/<slug_cs>/, en /en/architecture/<slug_en>/). |
 | [audiences.toml](audiences.toml) | Audiences ("cílovky"): who a page speaks to. |

@@ -8,9 +8,8 @@ weight = 6
 [extra]
 alt = "en/architecture/self-hosted-check-ins/"
 alt_lang = "en"
-graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Pravidelné kontroly a eskalace na vlastním počítači"
-graph_src = "gen/graph/journalist.cs.json"
+graph_src = "gen/graph/arch-self-hosted-workflows.cs.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "cs"

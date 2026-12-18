@@ -131,3 +131,20 @@ as the plan's S03 asks.
   2026-12-18 and S35/S36 (M001); then the derivations by staleness: S33 (Roadmap, ADR index,
   status notes), S26a (the false "schemas generated" claim), S23, S24/S25, S27/S30, S28/S29, S32,
   S34, then S37-S48.
+
+## The stand-down repair of #84 and the old stack #8, #10, #12
+
+Asked through the question dialog in session df513bc2-5945-44b5-ba6d-cea781777b2e on 2026-12-18
+at about 04:45Z, in Czech; quoted as asked.
+
+- Question: "PR #84 opravuje chybu enginu: podepsané odvolání (stand-down) se neuplatní, když v
+  daném kole už některý server nesouhlasil, a simulované předání pak přesto proběhne. Oprava mění,
+  co engine rozhodne, proto potřebuje tvůj souhlas. Mám ji sloučit do main, až projdou její
+  kontroly?"
+- Answer: "Ano, sloučit (Recommended)"
+- Question: "Staré PR #8 (katalog entit), #10 (vzhled odvozený z AlgoGlyphu) a #12 (typografie)
+  nejsou v main a kolidují s webem, který mezitím vznikl jinak. Co s nimi?"
+- Answer: "Převzít jen užitečné (Recommended)"
+- Consequence: #84 lands once its checks pass. What today's site lacks is carried over from #8,
+  #10 and #12 into new pull requests, and the three are closed with a link to them; the old
+  design does not replace today's.

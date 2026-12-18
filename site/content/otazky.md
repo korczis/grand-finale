@@ -212,4 +212,9 @@ id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"
 title = "Editor plánu"
+
+[[extra.more]]
+description = "Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném odborném článku."
+path = "o-projektu/"
+title = "O projektu"
 +++

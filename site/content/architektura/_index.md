@@ -59,4 +59,9 @@ path = "architektura/samohostovane-kontroly/"
 status = "simulated"
 status_label = "simulováno"
 title = "Pravidelné kontroly a eskalace na vlastním počítači"
+
+[[extra.more]]
+description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
+path = "o-projektu/clanek/"
+title = "Ticho není důkaz: návrh a ověření Grand Finale"
 +++

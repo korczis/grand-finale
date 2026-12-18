@@ -8,9 +8,8 @@ weight = 3
 [extra]
 alt = "en/architecture/distributed-coordination/"
 alt_lang = "en"
-graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Distribuovaná koordinace: co je simulované a co je návrh"
-graph_src = "gen/graph/journalist.cs.json"
+graph_src = "gen/graph/arch-distributed-coordination.cs.json"
 id = "distributed-coordination"
 kind = "architecture"
 lang = "cs"

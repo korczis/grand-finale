@@ -46,6 +46,9 @@
     schedule: '--color-fg-brand', challenge: '--color-fg-brand', window: '--color-fg-brand',
     branch: '--color-fg-purple', attestation: '--color-fg-warning', quorum: '--color-fg-warning',
     action: '--color-fg-danger', pause: '--color-body-subtle', complete: '--color-fg-success',
+    // The parts of an architecture page.
+    component: '--color-fg-brand', contract: '--color-fg-purple', surface: '--color-fg-warning',
+    control: '--color-fg-success', effect: '--color-fg-danger', threat: '--color-fg-danger',
   };
 
   /** The ELK input: a node per plan node with one input port and one output port per outcome

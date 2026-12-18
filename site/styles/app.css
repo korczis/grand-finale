@@ -162,3 +162,18 @@ main code {
   height: auto;
   margin-inline: auto;
 }
+
+/* In the paper an identifier stays whole: its table scrolls inside the article instead. */
+[data-paper] .format td code {
+  white-space: nowrap;
+}
+
+/* Printing: the text alone, black on white, with every link's table and figure kept whole. */
+@media print {
+  nav, aside, footer, [role='toolbar'], [data-no-print] { display: none !important; }
+  #main-content { margin: 0 !important; padding: 0 !important; }
+  body, main, article, section { background: #fff !important; color: #111 !important; }
+  .format table { display: table; overflow: visible; font-size: 0.75rem; }
+  h2, h3, figure, tr, blockquote { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

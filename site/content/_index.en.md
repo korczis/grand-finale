@@ -198,6 +198,11 @@ description = "Short answers to common questions about Grand Finale: death, late
 path = "en/faq/"
 title = "FAQ"
 
+[[extra.sections]]
+description = "What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a detailed paper."
+path = "en/about/"
+title = "About"
+
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
