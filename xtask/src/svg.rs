@@ -451,6 +451,21 @@ pub fn motif(name: &str) -> Result<String, String> {
             );
             let _ = writeln!(s, "<rect x=\"400\" y=\"120\" width=\"200\" height=\"150\" rx=\"10\" fill=\"{INK}\"/><text x=\"416\" y=\"152\" font-size=\"14\" fill=\"#93c5fd\" font-family=\"monospace\">$ grand-finale</text><text x=\"416\" y=\"176\" font-size=\"14\" fill=\"#e2e8f0\" font-family=\"monospace\">  check</text><text x=\"416\" y=\"206\" font-size=\"14\" fill=\"#86efac\" font-family=\"monospace\">ok  15/15</text>");
         }
+        // A maintainer's check-ins fall silent, the hold runs, then the repository's branch is
+        // handed along the pre-agreed path to one named successor.
+        "successor" => {
+            phone(&mut s, 40.0, 140.0);
+            pulse(&mut s, 112.0, 196.0, 140.0, 80.0);
+            hourglass(&mut s, 270.0, 166.0);
+            path(&mut s, "M316 196 H396");
+            let _ = writeln!(s, "<rect x=\"400\" y=\"140\" width=\"112\" height=\"112\" rx=\"10\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\"/><path d=\"M432 172 V222 M432 206 C432 186 482 200 482 180\" fill=\"none\" stroke=\"{BRAND}\" stroke-width=\"3\"/>");
+            for (x, y) in [(432.0, 164.0), (432.0, 230.0), (482.0, 172.0)] {
+                let _ = writeln!(s, "<circle cx=\"{x}\" cy=\"{y}\" r=\"8\" fill=\"#fff\" stroke=\"{BRAND}\" stroke-width=\"3\"/>");
+            }
+            path(&mut s, "M516 196 H556");
+            person(&mut s, 590.0, 172.0, INK);
+            check(&mut s, 612.0, 142.0, GREEN);
+        }
         other => {
             return Err(format!(
                 "no illustration for motif '{other}' (xtask/src/svg.rs)"
@@ -458,6 +473,18 @@ pub fn motif(name: &str) -> Result<String, String> {
         }
     }
     s.push_str("</svg>\n");
+    Ok(s)
+}
+
+/// An audience's portrait (768x480, the editorial photographs' size) for an audience that has no
+/// photograph yet: the invented person of its motif (`crate::portrait`) on the cards' backdrop.
+pub fn portrait(motif: &str) -> Result<String, String> {
+    let person = crate::portrait::persona(motif)?;
+    let mut s = open(768, 480, "A drawn, invented person");
+    let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"768\" height=\"480\" fill=\"url(#g)\"/>");
+    s.push_str("<g transform=\"translate(217 0) scale(0.76)\">\n");
+    crate::portrait::draw(&mut s, &person, 0.0);
+    s.push_str("</g>\n</svg>\n");
     Ok(s)
 }
 

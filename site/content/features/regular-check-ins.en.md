@@ -99,5 +99,12 @@ id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.use_cases]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 +++
 Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one cycle and the scheduler repeats it. Each challenge has its own nonce, so a reply from an earlier cycle does not count. Channels are simulated in this release; real delivery is registered as an inert adapter.

@@ -19,8 +19,10 @@ lang = "cs"
 og_alt = "Když vypadne infrastruktura a pak se obnoví"
 og_image = "social/cs/audience-conflict-zones.png"
 path = "pro-koho/konfliktni-oblasti/"
+portrait = "img/persona-conflict-zones.webp"
 situation = "Amira jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
 steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo selže, protože servery vidí každý něco jiného.", "Síť se obnoví; druhé kolo vidí u všech serverů stejný stav.", "Teprve shoda a ochranná lhůta umožní simulovaný účinek."]
+templates = []
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
 
 [[extra.academy_links]]

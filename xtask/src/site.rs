@@ -4,12 +4,15 @@
 //! One model, every output derived: Zola content (cs at `/`, en at `/en/`) with its front matter
 //! carrying resolved links, inverse relations, breadcrumbs, language counterparts and social
 //! cards; `site/config.toml` with the translation strings; the simulation data the browser
-//! replays (`site/static/sim/`); and the illustrations (`site/static/gen/`). The generator refuses
+//! replays and the plan templates (`site/static/sim/`, `templates`); and the illustrations
+//! (`site/static/gen/`). The generator refuses
 //! a missing translation, a duplicate id or path, a dangling relation, a missing source, test or
 //! ADR, an engine rule id no trace or engine source produces, and a trace rule without a label.
 
 #[path = "connectors.rs"]
 mod connectors;
+#[path = "templates.rs"]
+pub mod templates;
 
 use crate::svg;
 use crate::util::{json_pretty, Out};
@@ -326,6 +329,8 @@ struct Registry {
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
     connectors: Vec<connectors::Connector>,
+    /// One plan template per fixture plan (`registry/templates.toml`), steps keyed by node id.
+    pub templates: Vec<templates::Template>,
 }
 
 fn load<T: for<'de> Deserialize<'de>>(root: &Path, file: &str) -> Result<T, String> {
@@ -345,6 +350,7 @@ impl Registry {
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             connectors: connectors::load(root)?,
+            templates: templates::load(root)?,
         })
     }
 
@@ -933,6 +939,17 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
     })
 }
 
+/// An audience's portrait: its editorial photograph when one exists, else the invented person of
+/// its motif that `cargo xtask gen` draws (`svg::portrait`).
+fn portrait(ctx: &Ctx, a: &Audience) -> String {
+    let photo = format!("img/persona-{}.webp", a.id);
+    if ctx.exists(&format!("site/static/{photo}")) {
+        photo
+    } else {
+        format!("gen/persona-{}.svg", a.motif)
+    }
+}
+
 fn crumb_home(reg: &Registry, lang: &str) -> (String, String) {
     (reg.ui(lang, "home"), route(Kind::Home, lang, None))
 }
@@ -1046,6 +1063,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 let mut l = ctx.link_audience(&a.id, lang);
                 l["situation"] = json!(a.get(lang).situation);
                 l["image_alt"] = json!(ui(&format!("alt_{}", a.motif)));
+                l["portrait"] = json!(portrait(ctx, a));
                 l
             })
             .collect();
@@ -1210,6 +1228,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("audience"));
             extra.insert("id".into(), json!(a.id));
+            extra.insert("portrait".into(), json!(portrait(ctx, a)));
+            extra.insert(
+                "templates".into(),
+                json!(templates::for_audience(ctx, &a.id, lang)),
+            );
             extra.insert("at_risk".into(), json!(a.at_risk));
             extra.insert("situation".into(), json!(t.situation));
             extra.insert("helps".into(), json!(t.helps));
@@ -2355,6 +2378,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     };
     check_registry(&mut ctx);
     connectors::check(&mut ctx);
+    templates::check(&mut ctx)?;
     if !ctx.problems.is_empty() {
         return Err(format!("site registry:\n  {}", ctx.problems.join("\n  ")));
     }
@@ -2431,6 +2455,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     out.write(
         root,
+        "site/static/sim/templates.json",
+        &json_pretty(&templates::emitted(&ctx)),
+    )?;
+    out.write(
+        root,
         "site/static/gen/plan.svg",
         &svg::plan_graph(&reference.plan, None),
     )?;
@@ -2449,6 +2478,14 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             &format!("site/static/gen/audience-{}.svg", a.motif),
             &svg::motif(&a.motif)?,
         )?;
+        let drawn = portrait(&ctx, a);
+        if drawn.starts_with("gen/") {
+            out.write(
+                root,
+                &format!("site/static/{drawn}"),
+                &svg::portrait(&a.motif)?,
+            )?;
+        }
     }
     // A stale generated page (its registry entry removed) is an error in --check and deleted
     // otherwise; the README tree under content/docs belongs to scripts/readme-index.mjs.

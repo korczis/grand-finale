@@ -19,6 +19,7 @@ lang = "cs"
 og_alt = "Digitální pozůstalost, kterou máš pod kontrolou"
 og_image = "social/cs/audience-digital-legacy.png"
 path = "pro-koho/digitalni-pozustalost/"
+portrait = "img/persona-digital-legacy.webp"
 situation = "Jana třídí rodinné fotografie a připravuje osobní dopis pro dceru. Chce, aby se archiv dostal k bratrovi a dopis jen k dceři – ale nikdy omylem nebo bez splnění jejích podmínek."
 steps = ["Každých 14 dní Janě přijde výzva (dnes jen v simulaci; později e-mailem, SMS nebo do Git repozitáře).", "Jana má sedm dní na vědomou odpověď kódem nebo podpisem.", "Když neodpoví a cesty k ní prokazatelně fungovaly, plán se zeptá tří jejích přátel.", "Až když se přátelé shodnou, servery se shodnou a uplyne ochranná lhůta, dostane archiv bratr (zatím jen v simulaci)."]
 title_tag = "Digitální pozůstalost, kterou máš pod kontrolou · Grand Finale"
@@ -739,6 +740,82 @@ id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
+
+[[extra.templates]]
+id = "family-legacy"
+persona = "Jana (vymyšlená postava) připravuje rodinný archiv pro bratra a osobní dopis pro dceru. Chce předem rozhodnout, kdo co dostane a co musí platit, než se cokoli pohne."
+status = "simulated"
+status_label = "simulováno"
+title = "Rodinný archiv pro bratra"
+
+[extra.templates.plan]
+id = "family-legacy"
+path = "fixtures/plans/family-legacy.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/family-legacy.plan.json"
+
+[extra.templates.sim]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "Plán kontrol"
+node = "schedule"
+text = "Každých 14 dní začne nový cyklus."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "Výzva k ozvání"
+node = "challenge"
+text = "Janě přijde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Čas na odpověď"
+node = "window"
+text = "Má sedm dní na vědomou odpověď kódem nebo podpisem. Ticho se počítá, jen když aspoň dvě cesty po celou dobu prokazatelně fungovaly."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "Rozhodne pravidlo"
+node = "policy"
+text = "Její pravidlo rozhodne: eskalovat, zkusit to znovu v dalším cyklu, nebo předat člověku k posouzení."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Dotaz na přátele"
+node = "friends"
+text = "Ana, Ben a Cyril dostanou žádost o potvrzení s platností tři dny."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Shoda přátel"
+node = "quorum"
+text = "Kvórum: dva ze tří musí podepsat, že Janu nezastihli. Jedno potvrzené setkání cyklus uzavře."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "Předem schválený účinek"
+node = "release"
+text = "Teprve po shodě serverů plánu a 24hodinové ochranné lhůtě dostane bratr rodinný archiv, a to právě jednou (simulace). Dopis pro dceru čeká na vlastní pravidlo."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pauza"
+node = "review"
+text = "Neznámý stav je pauza: plán se zastaví a čeká na Janu nebo novou podepsanou verzi plánu."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "confirmed"
+text = "Jana odpověděla, nebo ji přítel prokazatelně zastihl: cyklus se uzavře a nic se nepředá."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "Konec cyklu"
+node = "missed"
+text = "Cyklus se uzavře jako zmeškaný a plán to zkusí znovu v dalším cyklu."
 
 [extra.use_case]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."

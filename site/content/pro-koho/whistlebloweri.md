@@ -19,8 +19,10 @@ lang = "cs"
 og_alt = "Důvěrný balík s vlastními podmínkami předání"
 og_image = "social/cs/audience-whistleblowers.png"
 path = "pro-koho/whistlebloweri/"
+portrait = "img/persona-whistleblowers.webp"
 situation = "Petra připravila balík pro jednoho konkrétního novináře. Chce, aby ho nikdo nepředal dřív, než všechny podmínky platí, a aby ho mohla kdykoli během ochranné lhůty zastavit."
 steps = ["Plán je podepsaný Petřiným klíčem; každá změna vyžaduje nový podpis.", "Okno vyprší, přátelé dosáhnou shody, servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta.", "Petra podepíše odvolání: nic se nepředá."]
+templates = []
 title_tag = "Důvěrný balík s vlastními podmínkami předání · Grand Finale"
 
 [[extra.academy_links]]
