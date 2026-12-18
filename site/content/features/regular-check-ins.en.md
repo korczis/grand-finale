@@ -53,6 +53,34 @@ image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.audiences]]
+description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.audiences]]
+description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
@@ -179,6 +207,64 @@ path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.en.json"
+start = 3
+title = "You send the stand-down early, then again in time"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 21
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+24d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "The window ends confirmed"
+n = 4
+offset = "+1d"
+
+[extra.cases.story]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[extra.cases.use_case]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -302,5 +388,12 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.use_cases]]
+description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."
+id = "evening-walk"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
 +++
 Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/grand-finale/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/grand-finale/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/grand-finale/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/grand-finale/en/glossary/#inert-adapter).

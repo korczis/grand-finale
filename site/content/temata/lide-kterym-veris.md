@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 155
+count = 161
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -234,7 +234,22 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [[extra.groups.items]]
-description = "Situace a jejich příběhy: digitální pozůstalost, rodina a přátelé, novináři, oznamovatelé, konfliktní oblasti, provozovatelé, správci a zakladatelé."
+description = "Jak vypadá běžný cyklus pro člověka, který žije sám: jedna vědomá odpověď stačí, přátelé se nic nedozví a nic se neodešle."
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.items]]
+description = "Majitelka dílny zmešká termín a odpoví až během dotazu na přátele. Proč platná pozdní odpověď cyklus zavře a nic se nepředá."
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.items]]
+description = "Někdo opakovaně odpovídá místo právničky. Podle čeho plán pozná podvrh, co o něm zapíše a proč se potom zastaví."
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.items]]
+description = "Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci, kterou si projdeš."
 path = "pro-koho/"
 title = "Pro koho"
 
@@ -283,6 +298,11 @@ path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.groups.items]]
+description = "Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře."
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.items]]
 description = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
 path = "scenare/"
 title = "Scénáře"
@@ -325,6 +345,11 @@ title = "Simulace: Stejné mlčení, opatrnější pravidlo"
 description = "Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/predani-projektu-nastupci/"
 title = "Simulace: Předání projektu jmenovanému nástupci"
+
+[[extra.groups.items]]
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/planovana-nepritomnost/"
+title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups.items]]
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
@@ -679,6 +704,11 @@ title = "Vratnost: odvolatelné · Konektory předání"
 description = "Jakmile se stane, nejde vzít zpět: zpráva odešla, obsah je venku. Proto přísné podmínky a ochranná lhůta. Konektory předání s touto hodnotou: 30."
 path = "konektory/predani/vratnost/nevratne/"
 title = "Vratnost: nevratné · Konektory předání"
+
+[[extra.groups.items]]
+description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
 
 [[extra.groups.items]]
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."

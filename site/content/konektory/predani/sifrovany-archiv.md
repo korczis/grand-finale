@@ -72,6 +72,13 @@ image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -142,7 +149,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
@@ -297,14 +304,14 @@ kind = "typ účinku"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "server-agreement"

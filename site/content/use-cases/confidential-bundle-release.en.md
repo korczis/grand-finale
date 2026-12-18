@@ -41,6 +41,13 @@ image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.connectors_release]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
 family = "release"
@@ -799,6 +806,7 @@ state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 timeline = "gen/timeline-cancel-during-hold.svg"
 trace_digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

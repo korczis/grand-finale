@@ -240,6 +240,13 @@ path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.related.items]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.related.items]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"

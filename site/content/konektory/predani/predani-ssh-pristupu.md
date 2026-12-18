@@ -111,7 +111,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.other_family]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -255,7 +255,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."

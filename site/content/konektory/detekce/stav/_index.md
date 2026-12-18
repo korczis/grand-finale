@@ -68,6 +68,11 @@ label = "simulováno"
 path = "konektory/detekce/stav/simulovano/"
 
 [[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
@@ -81,11 +86,6 @@ title = "Ticho a nejistota"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
 
 [[extra.values]]
 count = 10

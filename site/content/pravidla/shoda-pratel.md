@@ -127,6 +127,18 @@ label = "Shoda přátel splněna"
 n = 11
 offset = "+10d"
 
+[[extra.applied]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.applied.steps]]
+label = "Shoda přátel splněna"
+n = 16
+offset = "+24d"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
@@ -140,6 +152,20 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
+
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [[extra.cases]]
 end = "effected"

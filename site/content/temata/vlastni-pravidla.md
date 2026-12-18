@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 118
+count = 116
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -250,6 +250,11 @@ path = "simulace/predani-projektu-nastupci/"
 title = "Simulace: Předání projektu jmenovanému nástupci"
 
 [[extra.groups.items]]
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/planovana-nepritomnost/"
+title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.items]]
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"
@@ -292,6 +297,11 @@ title = "Stejné mlčení, opatrnější pravidlo"
 description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
 path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.groups.items]]
+description = "Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře."
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups.items]]
 description = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
@@ -634,11 +644,6 @@ path = "konektory/predani/predani-domeny-a-dns/"
 title = "Předání domény a správy DNS nástupci podle registrátora"
 
 [[extra.groups.items]]
-description = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
-path = "konektory/predani/provozni-predani/"
-title = "Provozní předání: kdo převezme servery a služby"
-
-[[extra.groups.items]]
 description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
 path = "konektory/predani/upozorneni-tymu/"
 title = "Upozornění týmu, když se člen přestane ozývat"
@@ -674,24 +679,9 @@ path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
 title = "Časově omezené odkazy k souborům v úložišti typu S3"
 
 [[extra.groups.items]]
-description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
-path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
-title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
-
-[[extra.groups.items]]
-description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
-path = "konektory/predani/oznameni-v-messengeru/"
-title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
-
-[[extra.groups.items]]
 description = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
 path = "konektory/predani/oznameni-tymu/"
 title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
-
-[[extra.groups.items]]
-description = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
-path = "konektory/predani/nouzova-eskalace/"
-title = "Upozornění nouzovému kontaktu, že se neozýváš"
 
 [[extra.groups.items]]
 description = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."

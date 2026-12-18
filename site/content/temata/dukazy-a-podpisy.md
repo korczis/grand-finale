@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 66
+count = 72
 graphs = ["gen/graph/journalist.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -225,6 +225,16 @@ description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o p
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
+[[extra.groups.items]]
+description = "Měřicí stanice dál nahrává data, i když se vědec neozval. Proč plán automatickou aktivitu zapíše, ale nikdy ji nepočítá jako odpověď."
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.items]]
+description = "Někdo opakovaně odpovídá místo právničky. Podle čeho plán pozná podvrh, co o něm zapíše a proč se potom zastaví."
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
 [[extra.groups]]
 at = "scenare/"
 title = "Scénáře"
@@ -244,6 +254,11 @@ description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo p
 path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
+[[extra.groups.items]]
+description = "Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře."
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
 [[extra.groups]]
 at = "simulace/"
 title = "Simulace"
@@ -262,6 +277,11 @@ title = "Simulace: Aktivita není potvrzení"
 description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/bezne-potvrzeni/"
 title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.groups.items]]
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/planovana-nepritomnost/"
+title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups]]
 at = "funkce/"
@@ -358,6 +378,11 @@ at = "konektory/"
 title = "Konektory"
 
 [[extra.groups.items]]
+description = "Jak se pozná, že jsi v pořádku: odpověď e-mailem, podepsaný commit, potvrzení přítele, zdraví kanálu. Co je důkaz a co ne."
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.groups.items]]
 description = "Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou potřebu různými cestami. Přehled pro konektory detekce."
 path = "konektory/detekce/skupina/"
 title = "Skupina · Konektory detekce"
@@ -413,6 +438,11 @@ path = "konektory/detekce/stav/popsano/"
 title = "Stav: popsáno · Konektory detekce"
 
 [[extra.groups.items]]
+description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory detekce s touto hodnotou: 10."
+path = "konektory/detekce/stav/simulovano/"
+title = "Stav: simulováno · Konektory detekce"
+
+[[extra.groups.items]]
 description = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší citlivost, tím přísnější podmínky. Přehled pro konektory detekce."
 path = "konektory/detekce/citlivost/"
 title = "Citlivost · Konektory detekce"
@@ -431,11 +461,6 @@ title = "Citlivost: střední citlivost · Konektory detekce"
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 path = "konektory/detekce/potvrzeni-e-mailem/"
 title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
-
-[[extra.groups.items]]
-description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
-path = "konektory/detekce/potvrzeni-sms/"
-title = "Potvrzení přes SMS: odpověz kódem z výzvy"
 
 [[extra.groups.items]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -491,6 +516,11 @@ title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 path = "konektory/detekce/pravidelny-heartbeat/"
 title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+
+[[extra.groups.items]]
+description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
+path = "konektory/predani/oznameni-v-messengeru/"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
 
 [[extra.groups.items]]
 description = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."

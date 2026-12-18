@@ -117,6 +117,30 @@ label = "The plan's nodes agree; the hold runs"
 n = 15
 offset = "+10d1h"
 
+[[extra.applied]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 20
+offset = "+24d1h"
+
+[[extra.applied]]
+description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."
+id = "evening-walk"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+1h32m"
+
 [[extra.audiences]]
 description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
@@ -130,6 +154,13 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.audiences]]
+description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.cases]]
 end = "effected"
@@ -479,4 +510,11 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.use_cases]]
+description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."
+id = "evening-walk"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
 +++

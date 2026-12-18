@@ -55,6 +55,18 @@ label = "Valid late reply: stand-down"
 n = 8
 offset = "+8d"
 
+[[extra.applied]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.applied.steps]]
+label = "The principal stands down: nothing happens"
+n = 21
+offset = "+24d12h"
+
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
@@ -75,6 +87,20 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[[extra.audiences]]
+description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.audiences]]
+description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [[extra.cases]]
 end = "cancelled"
@@ -181,6 +207,59 @@ id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.en.json"
+start = 21
+title = "You send the stand-down early, then again in time"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 21
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+24d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "The principal stands down: nothing happens"
+n = 21
+offset = "+24d12h"
+
+[extra.cases.story]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[extra.cases.use_case]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.crumbs]]
 label = "Home"
@@ -350,4 +429,11 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.use_cases]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
 +++

@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 64
+count = 67
 graphs = ["gen/graph/journalist.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -210,6 +210,26 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
+[[extra.groups.items]]
+description = "Jak vypadá běžný cyklus pro člověka, který žije sám: jedna vědomá odpověď stačí, přátelé se nic nedozví a nic se neodešle."
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.items]]
+description = "Měřicí stanice dál nahrává data, i když se vědec neozval. Proč plán automatickou aktivitu zapíše, ale nikdy ji nepočítá jako odpověď."
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.items]]
+description = "Po večerní cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou soukromé upozornění, že kontakt chybí, a nic dalšího."
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.items]]
+description = "Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci, kterou si projdeš."
+path = "pro-koho/"
+title = "Pro koho"
+
 [[extra.groups]]
 at = "scenare/"
 title = "Scénáře"
@@ -247,6 +267,11 @@ title = "Simulace: Aktivita není potvrzení"
 description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/bezne-potvrzeni/"
 title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.groups.items]]
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/planovana-nepritomnost/"
+title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups]]
 at = "funkce/"
@@ -338,11 +363,6 @@ at = "konektory/"
 title = "Konektory"
 
 [[extra.groups.items]]
-description = "Jak se pozná, že jsi v pořádku: odpověď e-mailem, podepsaný commit, potvrzení přítele, zdraví kanálu. Co je důkaz a co ne."
-path = "konektory/detekce/"
-title = "Konektory detekce"
-
-[[extra.groups.items]]
 description = "Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou potřebu různými cestami. Přehled pro konektory detekce."
 path = "konektory/detekce/skupina/"
 title = "Skupina · Konektory detekce"
@@ -401,11 +421,6 @@ title = "Stav: navrženo · Konektory detekce"
 description = "Rozhraní je popsané a zaregistrované: jádro ví, co by konektor potřeboval, ale odmítne ho spustit. Nic neběží. Konektory detekce s touto hodnotou: 1."
 path = "konektory/detekce/stav/popsano/"
 title = "Stav: popsáno · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory detekce s touto hodnotou: 10."
-path = "konektory/detekce/stav/simulovano/"
-title = "Stav: simulováno · Konektory detekce"
 
 [[extra.groups.items]]
 description = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší citlivost, tím přísnější podmínky. Přehled pro konektory detekce."

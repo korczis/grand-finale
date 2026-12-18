@@ -53,6 +53,34 @@ image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
+[[extra.audiences]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.audiences]]
+description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.audiences]]
+description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
@@ -179,6 +207,64 @@ path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/journalist.cs.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.cs.json"
+start = 3
+title = "Odvolání pošleš předem a pak znovu včas"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 21
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+24d12h"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.cases.hits]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[extra.cases.story]
+path = "simulace/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[extra.cases.use_case]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -302,5 +388,12 @@ id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.use_cases]]
+description = "Mai se po cestě domů neozve a její sestra a spolubydlící dostanou jedno upozornění, nic víc."
+id = "evening-walk"
+path = "scenare/vecerni-cesta-domu/"
+sim = "simulace/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
 +++
 Periodicitu nese uzel `schedule`, ne hrana grafu: jeden graf popisuje jeden [cyklus](/grand-finale/slovnik/#cycle) a [plánovač](/grand-finale/slovnik/#schedule) ho opakuje. Každá [výzva](/grand-finale/slovnik/#challenge) má vlastní nonce, takže odpověď z minulého cyklu neplatí. [Kanály](/grand-finale/slovnik/#channel) jsou v této verzi simulované; skutečné doručování je registrované jako [neaktivní adaptér](/grand-finale/slovnik/#inert-adapter).

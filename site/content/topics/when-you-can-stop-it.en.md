@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 61
+count = 69
 graphs = ["gen/graph/journalist.en.json"]
 id = "stopping"
 kind = "topic"
@@ -125,6 +125,59 @@ path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.en.json"
+start = 21
+title = "You send the stand-down early, then again in time"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 21
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+24d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "The principal stands down: nothing happens"
+n = 21
+offset = "+24d12h"
+
+[extra.cases.story]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[extra.cases.use_case]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -162,7 +215,17 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.groups.items]]
-description = "Situations and their stories: digital legacy, family and friends, journalists, whistleblowers, conflict zones, self-hosters, maintainers and founders."
+description = "A workshop owner misses the deadline and answers while her friends are being asked. Why a valid late reply closes the cycle and nothing moves."
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.items]]
+description = "A hiker sends a stand-down before her trip and thinks the matter is settled. Why the plan does not count it, and what really stops it."
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.items]]
+description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
 path = "en/for/"
 title = "Who it is for"
 
@@ -184,6 +247,11 @@ title = "A confidential bundle and a stand-down in the hold"
 description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
 path = "en/use-cases/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.groups.items]]
+description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups]]
 at = "en/simulate/"
@@ -241,6 +309,16 @@ at = "en/connectors/"
 title = "Connectors"
 
 [[extra.groups.items]]
+description = "What the people you chose, and documents from outside, can say about you. They tighten the conditions but start nothing alone. Detection connectors with this value: 5."
+path = "en/connectors/detection/group/people/"
+title = "Group: People and evidence · Detection connectors"
+
+[[extra.groups.items]]
+description = "Someone you trust signs what they know: that they reached you, or that they did not. It is testimony, not a decision. Detection connectors with this value: 3."
+path = "en/connectors/detection/role/attestation/"
+title = "What it does: a person's attestation · Detection connectors"
+
+[[extra.groups.items]]
 description = "A leak would be irreversible and could endanger people or whole systems. So: the strictest conditions, the narrowest circle. Detection connectors with this value: 2."
 path = "en/connectors/detection/sensitivity/critical/"
 title = "Sensitivity: critical sensitivity · Detection connectors"
@@ -264,6 +342,16 @@ title = "What it does: public disclosure · Release connectors"
 description = "Anyone can see the result. So it needs the strictest checks, and it never involves a secret. Release connectors with this value: 9."
 path = "en/connectors/release/visibility/public/"
 title = "Who can see it: public · Release connectors"
+
+[[extra.groups.items]]
+description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.groups.items]]
+description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
 
 [[extra.groups.items]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
@@ -306,11 +394,6 @@ path = "en/connectors/release/github-release-publication/"
 title = "A final GitHub release of your project, prepared in advance"
 
 [[extra.groups.items]]
-description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
-path = "en/connectors/release/source-code-archive/"
-title = "An encrypted source code archive for named successors"
-
-[[extra.groups.items]]
 description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
 path = "en/connectors/release/github-pages-publication/"
 title = "A project page on GitHub Pages, published by your plan"
@@ -319,6 +402,11 @@ title = "A project page on GitHub Pages, published by your plan"
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
 path = "en/connectors/release/infrastructure-runbook-handover/"
 title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.groups.items]]
+description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
 description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
@@ -404,6 +492,11 @@ title = "Handing over PGP and cryptographic keys to a successor"
 description = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
 path = "en/connectors/release/recovery-codes/"
 title = "Recovery codes and backup keys for the people close to you"
+
+[[extra.groups.items]]
+description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
 
 [[extra.groups.items]]
 description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."

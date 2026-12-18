@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 118
+count = 116
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -250,6 +250,11 @@ path = "en/simulate/project-handover-to-successor/"
 title = "Simulation: Handing a project to a named successor"
 
 [[extra.groups.items]]
+description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/planned-absence/"
+title = "Simulation: A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.items]]
 description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
 path = "en/simulate/"
 title = "Simulation"
@@ -292,6 +297,11 @@ title = "The same silence, a more cautious rule"
 description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
 path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.groups.items]]
+description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups.items]]
 description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
@@ -634,11 +644,6 @@ path = "en/connectors/release/domain-and-dns-handover/"
 title = "Handing a domain and its DNS to a successor, registrar's way"
 
 [[extra.groups.items]]
-description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
-path = "en/connectors/release/operational-handover/"
-title = "Operational handover: who takes over your servers and services"
-
-[[extra.groups.items]]
 description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 path = "en/connectors/release/team-escalation/"
 title = "Alerting your team when a member stops checking in"
@@ -674,24 +679,9 @@ path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
-description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
-path = "en/connectors/release/sms-retrieval-notice/"
-title = "An SMS that says where to collect a message securely"
-
-[[extra.groups.items]]
-description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
-path = "en/connectors/release/secure-messenger-notice/"
-title = "A Matrix or Telegram message if you go silent"
-
-[[extra.groups.items]]
 description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
 path = "en/connectors/release/team-notification/"
 title = "A Slack or Discord notice to your team when you drop out"
-
-[[extra.groups.items]]
-description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
-path = "en/connectors/release/emergency-escalation/"
-title = "Alerting your emergency contact when you stop answering"
 
 [[extra.groups.items]]
 description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."

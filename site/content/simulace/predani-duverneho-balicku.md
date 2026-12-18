@@ -141,6 +141,7 @@ state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 timeline = "gen/timeline-cancel-during-hold.svg"
 trace_digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

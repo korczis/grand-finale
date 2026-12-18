@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "en/topics/rehearsal/"
 alt_lang = "en"
-count = 8
+count = 9
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "rehearsal"
 kind = "topic"
@@ -237,6 +237,11 @@ title = "Když vypadne infrastruktura a pak se obnoví"
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.items]]
+description = "Po večerní cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou soukromé upozornění, že kontakt chybí, a nic dalšího."
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.groups]]
 at = "funkce/"

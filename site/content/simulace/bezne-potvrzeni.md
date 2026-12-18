@@ -144,6 +144,7 @@ state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 timeline = "gen/timeline-timely-confirmation.svg"
 trace_digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -344,6 +345,13 @@ waiting = "Čeká na další cyklus nebo důkaz"
 [extra.story]
 outcome = "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
 situation = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
+
+[extra.story.audience]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
 [[extra.tags]]
 id = "evidence"

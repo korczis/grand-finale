@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 80
+count = 81
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "server-agreement"
 kind = "topic"
@@ -233,11 +233,6 @@ description = "Name a successor for your repository, package registry and deploy
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
-[[extra.groups.items]]
-description = "Situations and their stories: digital legacy, family and friends, journalists, whistleblowers, conflict zones, self-hosters, maintainers and founders."
-path = "en/for/"
-title = "Who it is for"
-
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
@@ -268,6 +263,11 @@ path = "en/simulate/project-handover-to-successor/"
 title = "Simulation: Handing a project to a named successor"
 
 [[extra.groups.items]]
+description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/evening-walk-home/"
+title = "Simulation: An evening walk home: one notice and nothing more"
+
+[[extra.groups.items]]
 description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
 path = "en/simulate/"
 title = "Simulation"
@@ -290,6 +290,11 @@ title = "Recovery after a lost connection"
 description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
 path = "en/use-cases/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.groups.items]]
+description = "The check-in after a walk home is missing. Two people chosen in advance get a simulated notice that contact is lost; no document moves."
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
 
 [[extra.groups]]
 at = "en/features/"
@@ -370,6 +375,11 @@ title = "Group: Continuity and operations · Release connectors"
 description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: release connectors."
 path = "en/connectors/release/role/"
 title = "What it does · Release connectors"
+
+[[extra.groups.items]]
+description = "Lets someone know that something is happening. It carries nothing sensitive. Release connectors with this value: 7."
+path = "en/connectors/release/role/notification/"
+title = "What it does: notification · Release connectors"
 
 [[extra.groups.items]]
 description = "Delivers content only to named recipients, encrypted for them. Release connectors with this value: 12."
@@ -470,11 +480,6 @@ title = "When mail or the SMS gateway is down, silence does not count"
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
 path = "en/connectors/detection/distributed-node-agreement/"
 title = "Independent node agreement: one failed server decides nothing"
-
-[[extra.groups.items]]
-description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
-path = "en/connectors/detection/trusted-friend-attestation/"
-title = "Friends you trust confirm whether they reached you"
 
 [[extra.groups.items]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."

@@ -76,10 +76,10 @@ node = "release"
 outcome = "effected"
 
 [extra.prev]
-path = "en/simulate/project-handover-to-successor/"
+path = "en/simulate/evening-walk-home/"
 state = "effected"
-state_label = "Handed over"
-title = "Handing a project to a named successor"
+state_label = "People told"
+title = "An evening walk home: one notice and nothing more"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -129,6 +129,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-family-archive-handover.svg"
 trace_digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

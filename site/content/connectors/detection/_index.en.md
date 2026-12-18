@@ -180,6 +180,18 @@ path = "en/use-cases/contact-outage/"
 value = "contact-outage"
 
 [[extra.facets.values]]
+count = 1
+label = "An evening walk home: one notice and nothing more"
+path = "en/use-cases/evening-walk-home/"
+value = "evening-walk"
+
+[[extra.facets.values]]
+count = 2
+label = "A planned absence: a stand-down ahead is not enough"
+path = "en/use-cases/planned-absence/"
+value = "planned-absence"
+
+[[extra.facets.values]]
 count = 3
 label = "Recovery after a lost connection"
 path = "en/use-cases/recovery-after-lost-connection/"
@@ -265,8 +277,8 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "SMS check-in"
-use_case_titles = ["Contact outage: unknown, not escalation", "A regular check-in: you answer and nothing happens", "A late reply stops the cycle", "Forged and replayed replies"]
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_case_titles = ["Contact outage: unknown, not escalation", "A regular check-in: you answer and nothing happens", "A late reply stops the cycle", "Forged and replayed replies", "An evening walk home: one notice and nothing more", "A planned absence: a stand-down ahead is not enough"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 what = "At the start of a cycle a short text with a one-time code reaches you. You reply with that code. The code belongs to this challenge only, so the plan knows you are answering now, not replaying an old message."
 
 [[extra.items]]
@@ -565,8 +577,8 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_case_titles = ["A friend's confirmation closes the cycle", "Passing a digital archive to a designated recipient", "Contact outage: unknown, not escalation"]
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_case_titles = ["A friend's confirmation closes the cycle", "Passing a digital archive to a designated recipient", "Contact outage: unknown, not escalation", "A planned absence: a stand-down ahead is not enough"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 what = "When you miss a window, the plan asks the friends you put in it yourself. Each signs a simple answer: I reached them, or I did not. One confirmation that you are fine closes the cycle. For the plan to go further, an agreed number of friends must all say they could not reach you."
 
 [[extra.items]]
@@ -669,7 +681,7 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 +++

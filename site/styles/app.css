@@ -239,5 +239,8 @@ main code {
   [data-sheet] [data-sheet-part] { margin-top: 3mm; }
   [data-sheet] [data-sheet-run] { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; padding-top: 3mm; }
   [data-sheet] :is([data-sheet-moments], [data-sheet-else], [data-sheet-source]) { font-size: var(--print-xs); line-height: 1.35; }
+  /* A run has up to some twenty moments: set close, the longest still leaves room for its source. */
+  [data-sheet] [data-sheet-moments] { display: grid; row-gap: 0; }
+  [data-sheet] [data-sheet-moments] li { margin: 0; line-height: 1.25; }
   [data-sheet] [data-sheet-source] { margin-top: 4mm; }
 }

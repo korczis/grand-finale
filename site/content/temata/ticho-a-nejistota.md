@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 100
+count = 114
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "silence"
 kind = "topic"
@@ -209,6 +209,36 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
+[[extra.groups.items]]
+description = "Jak vypadá běžný cyklus pro člověka, který žije sám: jedna vědomá odpověď stačí, přátelé se nic nedozví a nic se neodešle."
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.items]]
+description = "Majitelka dílny zmešká termín a odpoví až během dotazu na přátele. Proč platná pozdní odpověď cyklus zavře a nic se nepředá."
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.items]]
+description = "Měřicí stanice dál nahrává data, i když se vědec neozval. Proč plán automatickou aktivitu zapíše, ale nikdy ji nepočítá jako odpověď."
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.items]]
+description = "Turistka pošle odvolání ještě před túrou a myslí si, že má klid. Proč ho plán nepočítá a co ho nakonec doopravdy zastaví."
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.items]]
+description = "Po večerní cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou soukromé upozornění, že kontakt chybí, a nic dalšího."
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.items]]
+description = "Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci, kterou si projdeš."
+path = "pro-koho/"
+title = "Pro koho"
+
 [[extra.groups]]
 at = "scenare/"
 title = "Scénáře"
@@ -237,6 +267,11 @@ title = "Pozdní odpověď cyklus zastaví"
 description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
 path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.groups.items]]
+description = "Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá."
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.groups.items]]
 description = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
@@ -271,6 +306,11 @@ title = "Simulace: Pozdní odpověď cyklus zastaví"
 description = "Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/predani-projektu-nastupci/"
 title = "Simulace: Předání projektu jmenovanému nástupci"
+
+[[extra.groups.items]]
+description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/vecerni-cesta-domu/"
+title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.groups.items]]
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
@@ -567,14 +607,29 @@ path = "konektory/predani/vratnost/nevratne/"
 title = "Vratnost: nevratné · Konektory předání"
 
 [[extra.groups.items]]
+description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.groups.items]]
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
 path = "konektory/detekce/potvrzeni-sms/"
 title = "Potvrzení přes SMS: odpověz kódem z výzvy"
 
 [[extra.groups.items]]
+description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.groups.items]]
 description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
 path = "konektory/detekce/telegram-bot/"
 title = "Potvrzení přes Telegram bota"
+
+[[extra.groups.items]]
+description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 
 [[extra.groups.items]]
 description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
@@ -600,6 +655,11 @@ title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
 description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
 path = "konektory/detekce/nezavisly-svedek/"
 title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.groups.items]]
+description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
 
 [[extra.groups.items]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
@@ -630,6 +690,11 @@ title = "Časově omezené odkazy k souborům v úložišti typu S3"
 description = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
 path = "konektory/predani/e-mailova-zprava/"
 title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.groups.items]]
+description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
 
 [[extra.groups.items]]
 description = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
@@ -675,6 +740,11 @@ title = "SSH přístup k serverům pro nástupce bez sdílení klíče"
 description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
 path = "konektory/predani/kody-pro-obnovu/"
 title = "Kódy pro obnovu a záložní klíče pro blízké"
+
+[[extra.groups.items]]
+description = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
 
 [[extra.groups]]
 at = "lide/"

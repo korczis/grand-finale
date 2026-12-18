@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 155
+count = 161
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -234,7 +234,22 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.groups.items]]
-description = "Situations and their stories: digital legacy, family and friends, journalists, whistleblowers, conflict zones, self-hosters, maintainers and founders."
+description = "What an ordinary cycle looks like for someone living alone: one deliberate answer is enough, friends hear nothing and nothing is sent."
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.groups.items]]
+description = "A workshop owner misses the deadline and answers while her friends are being asked. Why a valid late reply closes the cycle and nothing moves."
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.items]]
+description = "Someone keeps answering in a lawyer's place. How the plan recognises a forgery, what it records about it and why it then stops."
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.groups.items]]
+description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
 path = "en/for/"
 title = "Who it is for"
 
@@ -283,6 +298,11 @@ path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.groups.items]]
+description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.items]]
 description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
 path = "en/use-cases/"
 title = "Use cases"
@@ -325,6 +345,11 @@ title = "Simulation: The same silence, a more cautious rule"
 description = "Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
 path = "en/simulate/project-handover-to-successor/"
 title = "Simulation: Handing a project to a named successor"
+
+[[extra.groups.items]]
+description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/planned-absence/"
+title = "Simulation: A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups.items]]
 description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
@@ -679,6 +704,11 @@ title = "Reversibility: revocable · Release connectors"
 description = "Once it happens, it cannot be undone: the message is sent, the content is out. So: strict conditions and a hold. Release connectors with this value: 30."
 path = "en/connectors/release/reversibility/irreversible/"
 title = "Reversibility: irreversible · Release connectors"
+
+[[extra.groups.items]]
+description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
 
 [[extra.groups.items]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."

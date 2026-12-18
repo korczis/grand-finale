@@ -102,6 +102,20 @@ state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 title = "Předání projektu jmenovanému nástupci"
 
+[[extra.items]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+path = "scenare/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká na další cyklus nebo důkaz"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items]]
+description = "Mai se po cestě domů neozve a její sestra a spolubydlící dostanou jedno upozornění, nic víc."
+path = "scenare/vecerni-cesta-domu/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
 [[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"

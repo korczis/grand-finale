@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 39
+count = 38
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json", "gen/graph/maintainer-founder.cs.json"]
 id = "handover"
 kind = "topic"
@@ -249,11 +249,6 @@ title = "Důvěrný balík s vlastními podmínkami předání"
 description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
-
-[[extra.groups.items]]
-description = "Situace a jejich příběhy: digitální pozůstalost, rodina a přátelé, novináři, oznamovatelé, konfliktní oblasti, provozovatelé, správci a zakladatelé."
-path = "pro-koho/"
-title = "Pro koho"
 
 [[extra.groups]]
 at = "scenare/"

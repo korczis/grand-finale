@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "en/topics/server-agreement/"
 alt_lang = "en"
-count = 80
+count = 81
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "server-agreement"
 kind = "topic"
@@ -233,11 +233,6 @@ description = "Jak předem určit nástupce pro repozitář, registr balíčků 
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
-[[extra.groups.items]]
-description = "Situace a jejich příběhy: digitální pozůstalost, rodina a přátelé, novináři, oznamovatelé, konfliktní oblasti, provozovatelé, správci a zakladatelé."
-path = "pro-koho/"
-title = "Pro koho"
-
 [[extra.groups]]
 at = "simulace/"
 title = "Simulace"
@@ -268,6 +263,11 @@ path = "simulace/predani-projektu-nastupci/"
 title = "Simulace: Předání projektu jmenovanému nástupci"
 
 [[extra.groups.items]]
+description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/vecerni-cesta-domu/"
+title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.groups.items]]
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"
@@ -290,6 +290,11 @@ title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 path = "scenare/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.items]]
+description = "Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá."
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.groups]]
 at = "funkce/"
@@ -370,6 +375,11 @@ title = "Skupina: Kontinuita a provoz · Konektory předání"
 description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory předání."
 path = "konektory/predani/co-dela/"
 title = "Co dělá · Konektory předání"
+
+[[extra.groups.items]]
+description = "Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto hodnotou: 7."
+path = "konektory/predani/co-dela/upozorneni/"
+title = "Co dělá: upozornění · Konektory předání"
 
 [[extra.groups.items]]
 description = "Doručí obsah jen určeným příjemcům, šifrovaný pro ně. Konektory předání s touto hodnotou: 12."
@@ -470,11 +480,6 @@ title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
-
-[[extra.groups.items]]
-description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
-path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
-title = "Když se neozveš: potvrzení od přátel, kterým věříš"
 
 [[extra.groups.items]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."

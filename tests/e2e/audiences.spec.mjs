@@ -4,7 +4,17 @@
 // it does not do", and every link inside the page leading to a page that exists. The hub links
 // every audience, opens with its intro and the simulation notice above the fold, and labels each
 // card with persona, name and "this is you if". Nothing here is typed per page.
-import { BASE, expect, sitemapUrls, test } from './fixtures.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BASE, expect, ROOT, sitemapUrls, test } from './fixtures.mjs';
+
+const registry = fs.readFileSync(path.join(ROOT, 'registry/audiences.toml'), 'utf8');
+const words = fs.readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8');
+const value = (text, key) => text.match(new RegExp(`^${key} = "?(.*?)"?$`, 'm'))?.[1];
+const told = registry.split('\n[[audience]]\n').slice(1).map((b) => ({
+  id: value(b, 'id'), motif: value(b, 'motif'), atRisk: value(b, 'at_risk') === 'true',
+  urls: { cs: `${BASE}pro-koho/${value(b, 'slug_cs')}/`, en: `${BASE}en/for/${value(b, 'slug_en')}/` },
+}));
 
 const urls = sitemapUrls();
 const listed = new Set(urls);
@@ -104,9 +114,29 @@ test('the hub introduces itself, says it is a simulation above the fold, and lab
 
 test('an audience page reads on a phone without sideways scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const url of [audiences[0], audiences[audiences.length - 1]]) {
+  for (const url of audiences) {
     await page.goto(url);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(over, url).toBeLessThanOrEqual(0);
   }
+});
+
+test('every audience of the registry has its photograph, its own picture and its warning', async ({ page }) => {
+  expect(told.flatMap((a) => Object.values(a.urls)).sort()).toEqual([...audiences].sort());
+  const pictures = new Set();
+  for (const a of told) {
+    for (const [lang, url] of Object.entries(a.urls)) {
+      await page.goto(url);
+      const photo = page.locator('header img').first();
+      await expect(photo, url).toHaveAttribute('src', `${BASE}img/persona-${a.id}.webp`);
+      // It loaded, and at least at the size the page reserves for it.
+      await expect.poll(() => photo.evaluate((i) => i.naturalWidth >= Number(i.getAttribute('width'))), url).toBe(true);
+      // The picture of the deciding moment says in words what it shows, in the page's language.
+      const picture = page.locator(`main img[src$="gen/audience-${a.motif}.svg"]`).first();
+      await expect(picture, url).toHaveAttribute('alt', value(words, `${lang}\\.alt_${a.motif}`));
+      await expect(page.locator('[data-at-risk]'), url).toHaveCount(a.atRisk ? 1 : 0);
+    }
+    pictures.add(a.motif);
+  }
+  expect(pictures.size).toBe(told.length);
 });

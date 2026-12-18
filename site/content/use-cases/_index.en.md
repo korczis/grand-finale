@@ -102,6 +102,20 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 title = "Handing a project to a named successor"
 
+[[extra.items]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+path = "en/use-cases/planned-absence/"
+state = "awaiting"
+state_label = "Waiting for the next cycle or evidence"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items]]
+description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."
+path = "en/use-cases/evening-walk-home/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "An evening walk home: one notice and nothing more"
+
 [[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"

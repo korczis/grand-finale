@@ -68,6 +68,11 @@ label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 
 [[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
@@ -81,11 +86,6 @@ title = "Silence and doubt"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
-
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
 
 [[extra.values]]
 count = 10

@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 66
+count = 72
 graphs = ["gen/graph/journalist.en.json"]
 id = "evidence"
 kind = "topic"
@@ -225,6 +225,16 @@ description = "Who can access a confidential bundle, who may decide its handover
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
+[[extra.groups.items]]
+description = "A measuring station keeps uploading while the scientist has not answered. Why the plan records automatic activity but never counts it as a reply."
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.groups.items]]
+description = "Someone keeps answering in a lawyer's place. How the plan recognises a forgery, what it records about it and why it then stops."
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.groups]]
 at = "en/use-cases/"
 title = "Use cases"
@@ -244,6 +254,11 @@ description = "The most common path: a challenge arrives, you answer with a code
 path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.groups.items]]
+description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
@@ -262,6 +277,11 @@ title = "Simulation: Activity is not confirmation"
 description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “waiting”. The command line's engine, in your browser."
 path = "en/simulate/regular-check-in/"
 title = "Simulation: A regular check-in: you answer and nothing happens"
+
+[[extra.groups.items]]
+description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/planned-absence/"
+title = "Simulation: A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups]]
 at = "en/features/"
@@ -358,6 +378,11 @@ at = "en/connectors/"
 title = "Connectors"
 
 [[extra.groups.items]]
+description = "How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What counts as proof and what never does."
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.groups.items]]
 description = "A group says where a signal comes from or what is handed over. Connectors in one group meet the same need in different ways. Overview: detection connectors."
 path = "en/connectors/detection/group/"
 title = "Group · Detection connectors"
@@ -413,6 +438,11 @@ path = "en/connectors/detection/status/documented/"
 title = "Status: documented · Detection connectors"
 
 [[extra.groups.items]]
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 10."
+path = "en/connectors/detection/status/simulated/"
+title = "Status: simulated · Detection connectors"
+
+[[extra.groups.items]]
 description = "How much harm it would do if the signal or content reached the wrong hands. The higher it is, the stricter the conditions. Overview: detection connectors."
 path = "en/connectors/detection/sensitivity/"
 title = "Sensitivity · Detection connectors"
@@ -431,11 +461,6 @@ title = "Sensitivity: medium sensitivity · Detection connectors"
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 path = "en/connectors/detection/email-check-in/"
 title = "Email check-in: answer the challenge, not just open it"
-
-[[extra.groups.items]]
-description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
-path = "en/connectors/detection/sms-check-in/"
-title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.groups.items]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
@@ -491,6 +516,11 @@ title = "An event webhook: what happens around you, not proof it is you"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.groups.items]]
+description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
+path = "en/connectors/release/secure-messenger-notice/"
+title = "A Matrix or Telegram message if you go silent"
 
 [[extra.groups.items]]
 description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."

@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "temata/zkouska-nanecisto/"
 alt_lang = "cs"
-count = 8
+count = 9
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "rehearsal"
 kind = "topic"
@@ -237,6 +237,11 @@ title = "When infrastructure fails and then comes back"
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.groups.items]]
+description = "After an evening walk home the check-in is missing. Two people chosen in advance get a private notice that contact is lost, and nothing else."
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.groups]]
 at = "en/features/"

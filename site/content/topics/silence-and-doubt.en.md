@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 100
+count = 114
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "silence"
 kind = "topic"
@@ -209,6 +209,36 @@ description = "What happens when check-in status is unknown: how the system tell
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
+[[extra.groups.items]]
+description = "What an ordinary cycle looks like for someone living alone: one deliberate answer is enough, friends hear nothing and nothing is sent."
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.groups.items]]
+description = "A workshop owner misses the deadline and answers while her friends are being asked. Why a valid late reply closes the cycle and nothing moves."
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.items]]
+description = "A measuring station keeps uploading while the scientist has not answered. Why the plan records automatic activity but never counts it as a reply."
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.groups.items]]
+description = "A hiker sends a stand-down before her trip and thinks the matter is settled. Why the plan does not count it, and what really stops it."
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.items]]
+description = "After an evening walk home the check-in is missing. Two people chosen in advance get a private notice that contact is lost, and nothing else."
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.groups.items]]
+description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.groups]]
 at = "en/use-cases/"
 title = "Use cases"
@@ -237,6 +267,11 @@ title = "A late reply stops the cycle"
 description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
 path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.groups.items]]
+description = "The check-in after a walk home is missing. Two people chosen in advance get a simulated notice that contact is lost; no document moves."
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
 
 [[extra.groups.items]]
 description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
@@ -271,6 +306,11 @@ title = "Simulation: A late reply stops the cycle"
 description = "Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
 path = "en/simulate/project-handover-to-successor/"
 title = "Simulation: Handing a project to a named successor"
+
+[[extra.groups.items]]
+description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/evening-walk-home/"
+title = "Simulation: An evening walk home: one notice and nothing more"
 
 [[extra.groups.items]]
 description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
@@ -567,14 +607,29 @@ path = "en/connectors/release/reversibility/irreversible/"
 title = "Reversibility: irreversible · Release connectors"
 
 [[extra.groups.items]]
+description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.groups.items]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 path = "en/connectors/detection/sms-check-in/"
 title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.groups.items]]
+description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.groups.items]]
 description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
 path = "en/connectors/detection/telegram-bot-check-in/"
 title = "Check in through a Telegram bot"
+
+[[extra.groups.items]]
+description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
 
 [[extra.groups.items]]
 description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
@@ -600,6 +655,11 @@ title = "An emergency contact in your family reports what they know"
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
 path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
+
+[[extra.groups.items]]
+description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
 
 [[extra.groups.items]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
@@ -630,6 +690,11 @@ title = "Time-limited links to files in S3-compatible storage"
 description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
 path = "en/connectors/release/email-message/"
 title = "An automatic email to your people if you stop checking in"
+
+[[extra.groups.items]]
+description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
+path = "en/connectors/release/sms-retrieval-notice/"
+title = "An SMS that says where to collect a message securely"
 
 [[extra.groups.items]]
 description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
@@ -675,6 +740,11 @@ title = "SSH access to your servers without sharing your key"
 description = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
 path = "en/connectors/release/recovery-codes/"
 title = "Recovery codes and backup keys for the people close to you"
+
+[[extra.groups.items]]
+description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
 
 [[extra.groups]]
 at = "en/people/"

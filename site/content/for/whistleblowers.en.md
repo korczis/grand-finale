@@ -323,18 +323,18 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
+description = "Shares: Forged and replayed replies · A confidential bundle and a stand-down in the hold · Evidence is bound to plan, cycle, purpose and challenge · Evidence verification"
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.related_audiences]]
 description = "Shares: The hold and the stand-down · Separate conditions per effect · Encrypted bundle handover"
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
-
-[[extra.related_audiences]]
-description = "Shares: Forged and replayed replies"
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "en/for/family-and-friends/"
-title = "What a friend sees when asked to confirm"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

@@ -52,6 +52,36 @@ test('every outcome has its own words, a pause says it is a safeguard', async ({
   expect([...seen].sort()).toEqual(['awaiting', 'effected', 'paused']);
 });
 
+// A plan whose only effects are safety notices (class A) hands nothing over, so no page about its
+// run may say that it did. Which runs these are comes from the plans themselves.
+test('a run that only warns people says who was told, never that something was handed over', async ({ page }) => {
+  let warned = 0;
+  for (const [list, title] of [['simulace', 'Upozorněno'], ['en/simulate', 'People told']]) {
+    for (const url of sitemapUrls().filter((u) => new RegExp(`^${BASE}${list}/[^/]+/$`).test(u))) {
+      await page.goto(url);
+      const scenario = (await page.locator('[data-scenario]').textContent()).trim();
+      const { plan, expect: end } = JSON.parse(siteText(`sim/${scenario}.json`));
+      const effects = plan.nodes.filter((n) => n.spec.type === 'action').map((n) => n.spec.effect);
+      const only = end.state === 'effected' && effects.every((e) => e.type === 'safety_notice');
+      const verdict = page.locator('[data-verdict] [data-state]');
+      if (!only) {
+        await expect(verdict, url).not.toContainText(title);
+        continue;
+      }
+      warned += 1;
+      await expect(verdict, url).toContainText(title);
+      await expect(page.locator('[data-received] li'), url).toHaveCount(1);
+      const who = await page.locator('[data-received] li p').last().innerText();
+      expect(who.split(', '), url).toHaveLength(effects[0].recipients.length);
+      await page.locator('[data-use-case-link]').click();
+      const normal = page.locator('#view-decisions [data-row]').first();
+      await expect(normal, url).toContainText(list === 'simulace' ? 'upozornění (simulace)' : 'notice (simulated)');
+      await expect(page.locator('[data-legal-shows]'), url).toContainText(who);
+    }
+  }
+  expect(warned, 'a class A plan has a page in both languages').toBeGreaterThanOrEqual(2);
+});
+
 test('the proof is last: the command line, the digest and the input the browser ran', async ({ page }) => {
   await page.goto(`${BASE}en/simulate/digital-archive-handover/`);
   const scenario = (await page.locator('[data-scenario]').textContent()).trim();

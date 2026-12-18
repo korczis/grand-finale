@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 39
+count = 38
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json", "gen/graph/maintainer-founder.en.json"]
 id = "handover"
 kind = "topic"
@@ -249,11 +249,6 @@ title = "A confidential bundle with its own handover conditions"
 description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
-
-[[extra.groups.items]]
-description = "Situations and their stories: digital legacy, family and friends, journalists, whistleblowers, conflict zones, self-hosters, maintainers and founders."
-path = "en/for/"
-title = "Who it is for"
 
 [[extra.groups]]
 at = "en/use-cases/"

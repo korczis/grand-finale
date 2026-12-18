@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 64
+count = 67
 graphs = ["gen/graph/journalist.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -210,6 +210,26 @@ description = "What happens when check-in status is unknown: how the system tell
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
+[[extra.groups.items]]
+description = "What an ordinary cycle looks like for someone living alone: one deliberate answer is enough, friends hear nothing and nothing is sent."
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.groups.items]]
+description = "A measuring station keeps uploading while the scientist has not answered. Why the plan records automatic activity but never counts it as a reply."
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.groups.items]]
+description = "After an evening walk home the check-in is missing. Two people chosen in advance get a private notice that contact is lost, and nothing else."
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.groups.items]]
+description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.groups]]
 at = "en/use-cases/"
 title = "Use cases"
@@ -247,6 +267,11 @@ title = "Simulation: Activity is not confirmation"
 description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “waiting”. The command line's engine, in your browser."
 path = "en/simulate/regular-check-in/"
 title = "Simulation: A regular check-in: you answer and nothing happens"
+
+[[extra.groups.items]]
+description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/planned-absence/"
+title = "Simulation: A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups]]
 at = "en/features/"
@@ -338,11 +363,6 @@ at = "en/connectors/"
 title = "Connectors"
 
 [[extra.groups.items]]
-description = "How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What counts as proof and what never does."
-path = "en/connectors/detection/"
-title = "Detection connectors"
-
-[[extra.groups.items]]
 description = "A group says where a signal comes from or what is handed over. Connectors in one group meet the same need in different ways. Overview: detection connectors."
 path = "en/connectors/detection/group/"
 title = "Group · Detection connectors"
@@ -401,11 +421,6 @@ title = "Status: proposed · Detection connectors"
 description = "Its contract is written and registered: the engine knows what it would need, but refuses to construct it. Nothing runs. Detection connectors with this value: 1."
 path = "en/connectors/detection/status/documented/"
 title = "Status: documented · Detection connectors"
-
-[[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 10."
-path = "en/connectors/detection/status/simulated/"
-title = "Status: simulated · Detection connectors"
 
 [[extra.groups.items]]
 description = "How much harm it would do if the signal or content reached the wrong hands. The higher it is, the stricter the conditions. Overview: detection connectors."

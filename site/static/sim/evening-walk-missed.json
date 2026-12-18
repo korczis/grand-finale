@@ -1,0 +1,289 @@
+{
+  "expect": {
+    "state": "effected",
+    "trace_digest": "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
+  },
+  "plan": {
+    "authorization": {
+      "digest": "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd6077f0",
+      "signature": "3ab7ddaa7170b9b0e38034cc2a8c925094664195c1a1c574f9b46509225445576c01d9757cb013f0bb31d21a48606b2794971e098c30a66f25c29455574dca0e",
+      "verifier": "key.principal"
+    },
+    "channels": [
+      {
+        "carrier": "simulated",
+        "id": "ch.sms",
+        "kind": "sms",
+        "label": "SMS reply with code",
+        "proof": "code"
+      }
+    ],
+    "documents": [],
+    "edges": [
+      {
+        "from": "schedule",
+        "on": "due",
+        "to": "challenge"
+      },
+      {
+        "from": "challenge",
+        "on": "issued",
+        "to": "window"
+      },
+      {
+        "from": "challenge",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "window",
+        "on": "confirmed",
+        "to": "confirmed"
+      },
+      {
+        "from": "window",
+        "on": "elapsed",
+        "to": "notice-contact"
+      },
+      {
+        "from": "window",
+        "on": "sos",
+        "to": "notice-sos"
+      },
+      {
+        "from": "window",
+        "on": "unknown",
+        "to": "review"
+      }
+    ],
+    "id": "evening-walk",
+    "nodes": [
+      {
+        "id": "schedule",
+        "label": "Every Friday at 22:30",
+        "spec": {
+          "every": "7d",
+          "first": "2027-03-05T22:30:00Z",
+          "type": "schedule"
+        },
+        "ui": {
+          "x": 40,
+          "y": 200
+        }
+      },
+      {
+        "id": "challenge",
+        "label": "Are you home?",
+        "spec": {
+          "channels": [
+            "ch.sms"
+          ],
+          "purpose": "arrival",
+          "type": "challenge"
+        },
+        "ui": {
+          "x": 220,
+          "y": 200
+        }
+      },
+      {
+        "id": "window",
+        "label": "90 minutes to check in",
+        "spec": {
+          "challenge": "challenge",
+          "duration": "90m",
+          "min_healthy_channels": 1,
+          "required_confirmations": 1,
+          "type": "window"
+        },
+        "ui": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "notice-sos",
+        "label": "Tell the contacts about the SOS",
+        "spec": {
+          "coordination": {
+            "ack_window": "1h",
+            "coordinators": [
+              "coord.a",
+              "coord.b",
+              "coord.c"
+            ],
+            "rounds": 2,
+            "threshold": 2
+          },
+          "effect": {
+            "reason": "sos",
+            "recipients": [
+              "rcpt.sister",
+              "rcpt.flatmate"
+            ],
+            "type": "safety_notice"
+          },
+          "hold": "0m",
+          "type": "action"
+        },
+        "ui": {
+          "x": 620,
+          "y": 80
+        }
+      },
+      {
+        "id": "notice-contact",
+        "label": "Tell the contacts that contact is lost",
+        "spec": {
+          "coordination": {
+            "ack_window": "1h",
+            "coordinators": [
+              "coord.a",
+              "coord.b",
+              "coord.c"
+            ],
+            "rounds": 2,
+            "threshold": 2
+          },
+          "effect": {
+            "reason": "contact_lost",
+            "recipients": [
+              "rcpt.sister",
+              "rcpt.flatmate"
+            ],
+            "type": "safety_notice"
+          },
+          "hold": "0m",
+          "type": "action"
+        },
+        "ui": {
+          "x": 620,
+          "y": 200
+        }
+      },
+      {
+        "id": "review",
+        "label": "Unknown: wait for a person",
+        "spec": {
+          "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+          "type": "pause"
+        },
+        "ui": {
+          "x": 620,
+          "y": 440
+        }
+      },
+      {
+        "id": "confirmed",
+        "label": "Home, confirmed",
+        "spec": {
+          "result": "confirmed",
+          "type": "complete"
+        },
+        "ui": {
+          "x": 620,
+          "y": 320
+        }
+      }
+    ],
+    "policies": [],
+    "principal": {
+      "label": "Synthetic principal (walking home at night)",
+      "verifier": "key.principal"
+    },
+    "recipients": [
+      {
+        "id": "rcpt.sister",
+        "label": "Synthetic sister"
+      },
+      {
+        "id": "rcpt.flatmate",
+        "label": "Synthetic flatmate"
+      }
+    ],
+    "revision": 1,
+    "schema": "grand-finale.plan/v1",
+    "title": "Synthetic evening walk: a missed check-in or an SOS raises only a safety notice",
+    "verifiers": [
+      {
+        "algorithm": "ed25519",
+        "id": "key.principal",
+        "label": "Principal's signing key",
+        "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+        "role": "principal"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.a",
+        "label": "Node A (simulated)",
+        "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.b",
+        "label": "Node B (simulated)",
+        "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.c",
+        "label": "Node C (simulated)",
+        "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
+        "role": "coordinator"
+      }
+    ]
+  },
+  "scenario": {
+    "coordinators": {
+      "coord.a": {
+        "delay": "1m"
+      },
+      "coord.b": {
+        "delay": "2m"
+      },
+      "coord.c": {
+        "delay": "3m"
+      }
+    },
+    "events": [
+      {
+        "after": "0h",
+        "channel": "ch.sms",
+        "complete": true,
+        "cycle": 0,
+        "do": "health",
+        "span": "90m",
+        "status": "healthy"
+      }
+    ],
+    "expect": {
+      "absent_rules": [
+        "quorum.met",
+        "attestation.escalated"
+      ],
+      "cycles": [
+        "effected"
+      ],
+      "intents": {
+        "simulated_notify": 0,
+        "simulated_release": 0,
+        "simulated_safety_notice": 1
+      },
+      "rules": [
+        "window.elapsed_healthy",
+        "coordination.agreed",
+        "effect.simulated_safety_notice"
+      ],
+      "state": "effected"
+    },
+    "id": "evening-walk-missed",
+    "plan": "evening-walk",
+    "schema": "grand-finale.scenario/v1",
+    "summary": "The one channel is verified healthy for the whole 90 minutes and nobody confirms. Two nodes agree within minutes, and the two people chosen in advance are told (simulated) that contact is lost. Nothing is released and no friend is asked: a safety notice needs no quorum.",
+    "title": "A missed check-in on an evening walk raises one safety notice",
+    "until": "1d"
+  },
+  "schema": "grand-finale.site-sim/v1"
+}
