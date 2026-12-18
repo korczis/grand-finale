@@ -28,4 +28,18 @@ validation:
 evidence_required:
   - "the served commit, and a simulation page's own card read from production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T16:09:16Z
+started_at: 2026-12-18T16:09:10Z
+started_event: sha256:f03838f80e84c6eca1adea73554bf7b323fc3257ad215ff53a410ac1292c0b2e
+verified_at: 2026-12-18T16:09:12Z
+verified_event: sha256:2e5fcd46000852dd2097b1b01f4f1c34109a95a8cba62daa59b5292f419f5f51
+completed_at: 2026-12-18T16:09:16Z
+completed_event: sha256:95207a8c336e40f99cf5c71ded79d6011e4c1b4b7f2d9910e777e3eba3606095
+evidence:
+  - covers: "the served commit, and a simulation page's own card read from production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: social.spec.mjs:71 no two pages share a social card; social.spec.mjs:81 every card is a 1200x630 PNG as declared. site job: front-matter: 514 page(s), every front matter matches. simulace/vypadek-kontaktu/ on production names its own card social/cs/simulation-contact-outage.png: answered 200 image/png, 1200x630, its own title and people"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T16:09:14Z

@@ -19,4 +19,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production in light and dark"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T16:08:55Z
+started_at: 2026-12-18T16:08:47Z
+started_event: sha256:367fd921d080358153b19c2e1b0c7db9fe33a5139c4d73697f46fa6c173d48c0
+verified_at: 2026-12-18T16:08:51Z
+verified_event: sha256:486c9f81811f938d910f5ac3ce6c637c2ba7d1a61db45875abb7ea94c9e62cda
+completed_at: 2026-12-18T16:08:55Z
+completed_event: sha256:defcbf78d3cf7393d19443b2dc5d16baf753909c95f6ec1a0a2019e709521b53
+evidence:
+  - covers: "the served commit and a real-browser check on production in light and dark"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: atlas.spec.mjs:182 the explorer checkboxes take the dark surface in dark mode. Looked at in a real browser on production of 72376465, screenshots taken at 390 and 1440 px in light and dark, no console error, no sideways scroll (the pictures are not in the repository): konektory/detekce/ and konektory/predani/zverejneni-webove-stranky/; the search field and the selects are dark in the dark theme"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T16:08:54Z
