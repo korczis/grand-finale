@@ -14,7 +14,7 @@ Grand Finale contracts: versioned plan, evidence and decision types, canonical J
 | Folder | What it holds |
 |---|---|
 | [src/](src/README.md) | Grand Finale contracts. |
-| [tests/](tests/README.md) | The validator's simulation-only guards (I0057): this release names simulated carriers, synthetic documents and declared recipients only. Each guard refuses one mutation of the reference plan with its own code; without the guard the mutated plan would pass. |
+| [tests/](tests/README.md) | Integration tests of gf-model: the validator's simulation-only guards (I0057), each refusing one mutation of the reference plan, and the Safety Sessions contracts, one file per slice. |
 
 | File | What it is |
 |---|---|
