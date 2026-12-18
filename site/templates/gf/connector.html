@@ -21,6 +21,19 @@
   </div>
 </header>
 
+{#- I0084: a release connector answers "who gets what, when, and who sees it" at a glance; each
+    cell is the same registry text the sections below carry, and links to its section. -#}
+{%- if fam == "release" %}
+<section aria-labelledby="summary" class="mb-8 rounded-base border border-default bg-neutral-primary-soft p-5" data-handover-summary>
+  <h2 id="summary" class="mb-3 text-lg font-bold text-heading">{{ trans(key="c_summary", lang=lang) }}</h2>
+  <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div><dt><a class="inline-flex min-h-11 items-center font-semibold text-fg-brand underline hover:no-underline" href="#who">{{ trans(key="c_who_release", lang=lang) }}</a></dt><dd class="text-base sm:text-sm text-body">{{ t.who }}</dd></div>
+    <div><dt><a class="inline-flex min-h-11 items-center font-semibold text-fg-brand underline hover:no-underline" href="#payload">{{ trans(key="c_payload", lang=lang) }}</a></dt><dd class="text-base sm:text-sm text-body"><ul class="list-disc ps-5">{% for p in t.payload %}<li>{{ p }}</li>{% endfor %}</ul></dd></div>
+    <div><dt><a class="inline-flex min-h-11 items-center font-semibold text-fg-brand underline hover:no-underline" href="#valid">{{ trans(key="c_valid_release", lang=lang) }}</a></dt><dd class="text-base sm:text-sm text-body">{{ t.valid }}</dd></div>
+    <div><dt><a class="inline-flex min-h-11 items-center font-semibold text-fg-brand underline hover:no-underline" href="#visibility">{{ trans(key="c_visibility", lang=lang) }}</a></dt><dd class="text-base sm:text-sm text-body">{% if ex.visibility_label is defined %}<strong class="text-heading">{{ ex.visibility_label }}.</strong> {% endif %}{{ t.visibility_note }}</dd></div>
+  </dl>
+</section>
+{%- endif %}
 <div class="grid gap-8 lg:grid-cols-3">
 <div class="space-y-8 lg:col-span-2">
   <section aria-labelledby="what">
@@ -36,7 +49,7 @@
   <section aria-labelledby="payload">
     <h2 id="payload" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_payload", lang=lang) }}</h2>
     <ul class="list-disc space-y-1 ps-6 text-base text-body">{% for p in t.payload %}<li>{{ p }}</li>{% endfor %}</ul>
-    <h3 class="mt-4 mb-1 text-lg font-semibold text-heading">{{ trans(key="c_visibility", lang=lang) }}</h3>
+    <h3 id="visibility" class="mt-4 mb-1 scroll-mt-24 text-lg font-semibold text-heading">{{ trans(key="c_visibility", lang=lang) }}</h3>
     <p class="text-base text-body">{{ t.visibility_note }}</p>
   </section>
   {%- endif %}
