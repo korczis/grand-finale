@@ -344,6 +344,41 @@ id = "simulate-plan"
 path = "en/actions/simulate-a-plan/"
 title = "Simulate a plan: a whole cycle as a dry run, step by step"
 
+[[extra.presence]]
+count = 3
+href = "en/features/visual-editor/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 1
+href = "en/features/visual-editor/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "en/features/visual-editor/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 1
+href = "en/features/visual-editor/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 1
+href = "en/features/visual-editor/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/visual-editor.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#same"
 title = "Does the browser give the same result as the command line?"
@@ -371,6 +406,10 @@ title = "Your rules and their limits"
 id = "rehearsal"
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.use_cases]]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."

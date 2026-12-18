@@ -247,6 +247,41 @@ image = "gen/person-adversary.svg"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
+[[extra.presence]]
+count = 3
+href = "funkce/sifrovany-balik/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 1
+href = "funkce/sifrovany-balik/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "funkce/sifrovany-balik/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 4
+href = "funkce/sifrovany-balik/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 2
+href = "funkce/sifrovany-balik/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/encrypted-bundle.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
+surface = "docs"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"
@@ -265,6 +300,22 @@ title = "Běží jen autorizovaná revize plánu"
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cancel-during-hold.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/early-stand-down.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/late-confirmation.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."

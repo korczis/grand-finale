@@ -32,6 +32,7 @@ pub mod templates;
 #[path = "topics.rs"]
 mod topics;
 
+use crate::presence;
 use crate::svg;
 use crate::util::{json_pretty, Out};
 use gf_engine::eval::{Event, Trace};
@@ -1117,6 +1118,60 @@ fn faq_citing(reg: &Registry, lang: &str, cites: impl Fn(&Faq) -> bool) -> Vec<V
         .iter()
         .filter(|q| cites(q))
         .map(|q| json!({"title": q.get(lang).q, "path": format!("{}#{}", route(Kind::Faq, lang, None), q.id)}))
+        .collect()
+}
+
+/// The moments a reader can choose in a list of cases: a case may offer several.
+fn moments(cases: &[Value]) -> usize {
+    let offered = cases.iter().filter_map(|c| c["hits"].as_array());
+    offered.map(Vec::len).sum()
+}
+
+/// The tests of a feature: those its rules name, each once.
+fn feature_tests(reg: &Registry, f: &Feature) -> Vec<String> {
+    let rules = reg.rules.iter().filter(|r| f.rules.contains(&r.id));
+    let tests: BTreeSet<&String> = rules.flat_map(|r| &r.tests).collect();
+    tests.into_iter().cloned().collect()
+}
+
+/// The features as the wiki lists them, read back from their English pages.
+fn feature_rows(reg: &Registry, pages: &[Page]) -> Vec<presence::Row> {
+    let base = &reg.site.base_url;
+    let page = |id: &str| {
+        pages
+            .iter()
+            .find(|p| p.kind == Kind::Feature && p.lang == "en" && p.extra["id"] == id)
+            .expect("every feature has its page")
+    };
+    let text = |v: &Value| v.as_str().unwrap_or_default().to_string();
+    reg.features
+        .iter()
+        .map(|f| {
+            let p = page(&f.id);
+            let list = |key: &str| p.extra[key].as_array().cloned().unwrap_or_default();
+            presence::Row {
+                id: f.id.clone(),
+                title: p.title.clone(),
+                description: p.description.clone(),
+                limits: f.en.limits.clone(),
+                status: f.status.clone(),
+                url: format!("{base}{}", p.path),
+                rules: list("rules")
+                    .iter()
+                    .map(|r| (text(&r["title"]), format!("{base}{}", text(&r["path"]))))
+                    .collect(),
+                tests: feature_tests(reg, f),
+                cells: presence::SURFACES
+                    .iter()
+                    .zip(list("presence"))
+                    .map(|((surface, _), c)| presence::Cell {
+                        surface,
+                        count: c["count"].as_u64().unwrap_or(0) as usize,
+                        href: text(&c["href"]),
+                    })
+                    .collect(),
+            }
+        })
         .collect()
 }
 
@@ -2300,6 +2355,28 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             if cases.is_empty() {
                 ctx.problem(format!("feature '{}': no situation shows it", f.id));
             }
+            let tests = feature_tests(reg, f);
+            let counts = BTreeMap::from([
+                ("moments", moments(&cases)),
+                ("situations", feature_use_cases(&f.id).len()),
+                ("rules", f.rules.len()),
+                ("tests", tests.len()),
+                ("audiences", feature_audiences(&f.id).len()),
+                ("data", 1),
+                ("docs", 1),
+            ]);
+            let cells = presence::cells(&path, &f.id, lang, &counts);
+            for gap in presence::gaps(&f.id, &cells) {
+                ctx.problem(gap);
+            }
+            extra.insert("presence".into(), presence::json(&cells));
+            extra.insert(
+                "tests".into(),
+                json!(tests
+                    .iter()
+                    .map(|t| json!({"path": t, "url": ctx.gh(t)}))
+                    .collect::<Vec<_>>()),
+            );
             extra.insert("graphs".into(), json!(cases::graphs(&cases)));
             extra.insert("cases".into(), json!(cases));
             extra.insert(
@@ -2307,6 +2384,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(format!("{}: {}", ui("graph_alt"), t.title)),
             );
             items.push(json!({"title": t.title, "description": t.description, "path": path,
+                              "presence": presence::json(&cells),
                               "status": f.status, "status_label": status_label(reg, lang, &f.status)}));
             pages.push(Page {
                 kind: Kind::Feature,
@@ -3771,6 +3849,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let doc = "docs/cs/slovnik.md";
     let text = std::fs::read_to_string(root.join(doc)).map_err(|e| format!("{doc}: {e}"))?;
     out.write(root, doc, &glossary::document(&text, &reg.terms)?)?;
+    out.write(
+        root,
+        presence::DOC,
+        &presence::document(&reg.site.base_url, &feature_rows(&reg, &pages)),
+    )?;
     let reference = &ctx.sims["silent-release"];
     out.write(
         root,

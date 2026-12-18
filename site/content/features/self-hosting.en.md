@@ -291,6 +291,41 @@ id = "coordination-round"
 path = "en/activity/coordination-round/"
 title = "A coordinators' round: each confirms the same state"
 
+[[extra.presence]]
+count = 5
+href = "en/features/self-hosting/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 2
+href = "en/features/self-hosting/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 1
+href = "en/features/self-hosting/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 2
+href = "en/features/self-hosting/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 3
+href = "en/features/self-hosting/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/self-hosting.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#ready"
 title = "Can I use it today to protect someone at risk?"
@@ -310,6 +345,14 @@ title = "Node agreement on the same state"
 id = "server-agreement"
 path = "en/topics/server-agreement/"
 title = "Servers must agree"
+
+[[extra.tests]]
+path = "fixtures/scenarios/no-agreement.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/partition-recovery.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.use_cases]]
 description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."

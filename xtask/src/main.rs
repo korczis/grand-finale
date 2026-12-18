@@ -9,6 +9,7 @@
 
 mod fixtures;
 mod portrait;
+mod presence;
 mod site;
 mod svg;
 mod util;

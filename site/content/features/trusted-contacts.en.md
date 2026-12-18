@@ -334,6 +334,41 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[[extra.presence]]
+count = 5
+href = "en/features/trusted-contacts/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 2
+href = "en/features/trusted-contacts/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "en/features/trusted-contacts/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 5
+href = "en/features/trusted-contacts/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 5
+href = "en/features/trusted-contacts/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/trusted-contacts.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#friends"
 title = "What do friends see and confirm?"
@@ -356,6 +391,26 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/conflicting-attestations.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conflicting-attestations.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-attestations.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/friend-confirms-contact.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friend-confirms-contact.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/silent-release.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
 [[extra.use_cases]]
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."

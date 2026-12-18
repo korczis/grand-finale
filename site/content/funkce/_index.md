@@ -25,12 +25,82 @@ status = "simulated"
 status_label = "simulováno"
 title = "Pravidelné výzvy"
 
+[[extra.items.presence]]
+count = 8
+href = "funkce/pravidelne-vyzvy/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 6
+href = "funkce/pravidelne-vyzvy/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/pravidelne-vyzvy/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 3
+href = "funkce/pravidelne-vyzvy/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 5
+href = "funkce/pravidelne-vyzvy/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/regular-challenges.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#regular-challenges"
+surface = "docs"
+
 [[extra.items]]
 description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Důvěryhodné kontakty"
+
+[[extra.items.presence]]
+count = 5
+href = "funkce/duveryhodne-kontakty/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/duveryhodne-kontakty/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/duveryhodne-kontakty/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 5
+href = "funkce/duveryhodne-kontakty/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 5
+href = "funkce/duveryhodne-kontakty/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/trusted-contacts.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
+surface = "docs"
 
 [[extra.items]]
 description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
@@ -39,12 +109,82 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.items.presence]]
+count = 4
+href = "funkce/eskalace-a-ochranna-lhuta/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 4
+href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/eskalace-a-ochranna-lhuta/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 5
+href = "funkce/eskalace-a-ochranna-lhuta/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 4
+href = "funkce/eskalace-a-ochranna-lhuta/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/escalation-grace.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
+surface = "docs"
+
 [[extra.items]]
 description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Ověření důkazů"
+
+[[extra.items.presence]]
+count = 3
+href = "funkce/overeni-dukazu/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 4
+href = "funkce/overeni-dukazu/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 3
+href = "funkce/overeni-dukazu/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 4
+href = "funkce/overeni-dukazu/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 4
+href = "funkce/overeni-dukazu/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/evidence-verification.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
+surface = "docs"
 
 [[extra.items]]
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
@@ -53,12 +193,82 @@ status = "proposed"
 status_label = "navrženo"
 title = "Samostatné podmínky každého účinku"
 
+[[extra.items.presence]]
+count = 7
+href = "funkce/samostatne-podminky-ucinku/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 4
+href = "funkce/samostatne-podminky-ucinku/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/samostatne-podminky-ucinku/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 3
+href = "funkce/samostatne-podminky-ucinku/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 4
+href = "funkce/samostatne-podminky-ucinku/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/separate-effect-conditions.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
+surface = "docs"
+
 [[extra.items]]
 description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
 path = "funkce/sifrovany-balik/"
 status = "proposed"
 status_label = "navrženo"
 title = "Předání šifrovaného balíku"
+
+[[extra.items.presence]]
+count = 3
+href = "funkce/sifrovany-balik/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/sifrovany-balik/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/sifrovany-balik/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 4
+href = "funkce/sifrovany-balik/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/sifrovany-balik/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/encrypted-bundle.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
+surface = "docs"
 
 [[extra.items]]
 description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
@@ -67,12 +277,82 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Simulátor s virtuálním časem"
 
+[[extra.items.presence]]
+count = 5
+href = "funkce/simulator/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 5
+href = "funkce/simulator/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/simulator/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 4
+href = "funkce/simulator/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 3
+href = "funkce/simulator/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/simulator.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
+surface = "docs"
+
 [[extra.items]]
 description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
 path = "funkce/rhai-politiky/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Vlastní pravidla plánu"
+
+[[extra.items.presence]]
+count = 3
+href = "funkce/rhai-politiky/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/rhai-politiky/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/rhai-politiky/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/rhai-politiky/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/rhai-politiky/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/rhai-policies.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+surface = "docs"
 
 [[extra.items]]
 description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
@@ -81,12 +361,82 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Editor plánu"
 
+[[extra.items.presence]]
+count = 3
+href = "funkce/vizualni-editor/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/vizualni-editor/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/vizualni-editor/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/vizualni-editor/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/vizualni-editor/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/visual-editor.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
+surface = "docs"
+
 [[extra.items]]
 description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
 path = "funkce/samohostovani/"
 status = "proposed"
 status_label = "navrženo"
 title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.items.presence]]
+count = 5
+href = "funkce/samohostovani/#moments"
+surface = "moments"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/samohostovani/#use-cases"
+surface = "situations"
+
+[[extra.items.presence]]
+count = 1
+href = "funkce/samohostovani/#rules"
+surface = "rules"
+
+[[extra.items.presence]]
+count = 2
+href = "funkce/samohostovani/#tests"
+surface = "tests"
+
+[[extra.items.presence]]
+count = 3
+href = "funkce/samohostovani/#audiences"
+surface = "audiences"
+
+[[extra.items.presence]]
+count = 1
+href = "api/v1/cs/features/self-hosting.json"
+surface = "data"
+
+[[extra.items.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+surface = "docs"
 
 [[extra.tags]]
 id = "silence"

@@ -302,6 +302,41 @@ id = "cycle-opened"
 path = "udalosti/novy-cyklus/"
 title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
 
+[[extra.presence]]
+count = 5
+href = "funkce/simulator/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 5
+href = "funkce/simulator/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "funkce/simulator/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 4
+href = "funkce/simulator/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 3
+href = "funkce/simulator/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/simulator.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#ready"
 title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
@@ -328,6 +363,22 @@ title = "Shoda serverů na stejném stavu"
 id = "rehearsal"
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-and-replayed.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/no-agreement.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/partition-recovery.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

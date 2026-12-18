@@ -247,6 +247,41 @@ image = "gen/person-adversary.svg"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
+[[extra.presence]]
+count = 3
+href = "en/features/encrypted-bundle/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 1
+href = "en/features/encrypted-bundle/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "en/features/encrypted-bundle/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 4
+href = "en/features/encrypted-bundle/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 2
+href = "en/features/encrypted-bundle/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/encrypted-bundle.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
+surface = "docs"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"
@@ -265,6 +300,22 @@ title = "Only an authorized plan revision runs"
 id = "handover"
 path = "en/topics/safe-handover/"
 title = "Safe handover"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cancel-during-hold.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/early-stand-down.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/late-confirmation.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."

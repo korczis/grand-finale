@@ -37,6 +37,7 @@ overwritten. Pages in the wiki that this folder does not hold are left untouched
 | [Derivation-Map.md](Derivation-Map.md) | Derivation Map: what a reader sees, where it comes from, and what keeps it true |
 | [Ecosystem-Dependencies.md](Ecosystem-Dependencies.md) | Ecosystem Dependencies: AlgoGlyph in the build, Majordomus in the development process, Prismatic not used |
 | [Evidence-and-Trust.md](Evidence-and-Trust.md) | Evidence and Trust: log ingestion, statement binding, signatures, and what is refused |
+| [Features.md](Features.md) | Features: what each one does, and every place that shows it |
 | [Glossary.md](Glossary.md) | Glossary: the terms of the plan, the engine and the trace, with their source |
 | [Home.md](Home.md) | Grand Finale technical wiki: the engine, its contracts and how to verify them |
 | [Plan-Schema.md](Plan-Schema.md) | Plan Schema: the fields of grand-finale.plan/v1, their bounds and the validator's codes |

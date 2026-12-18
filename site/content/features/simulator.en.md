@@ -302,6 +302,41 @@ id = "cycle-opened"
 path = "en/activity/cycle-opened/"
 title = "A new cycle opens: the plan checks in on schedule"
 
+[[extra.presence]]
+count = 5
+href = "en/features/simulator/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 5
+href = "en/features/simulator/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "en/features/simulator/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 4
+href = "en/features/simulator/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 3
+href = "en/features/simulator/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/simulator.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#ready"
 title = "Can I use it today to protect someone at risk?"
@@ -328,6 +363,22 @@ title = "Node agreement on the same state"
 id = "rehearsal"
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-and-replayed.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/no-agreement.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/partition-recovery.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

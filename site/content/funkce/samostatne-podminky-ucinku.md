@@ -340,6 +340,41 @@ id = "effect-simulated"
 path = "zpetna-vazba/simulovany-ucinek/"
 title = "Simulovaný účinek: co by se stalo, ale nestalo"
 
+[[extra.presence]]
+count = 7
+href = "funkce/samostatne-podminky-ucinku/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 4
+href = "funkce/samostatne-podminky-ucinku/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "funkce/samostatne-podminky-ucinku/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 3
+href = "funkce/samostatne-podminky-ucinku/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 4
+href = "funkce/samostatne-podminky-ucinku/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/separate-effect-conditions.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
+surface = "docs"
+
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
 id = "safe-path-to-action"
@@ -363,6 +398,18 @@ title = "Kdy jde vše zastavit"
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/no-agreement.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/partition-recovery.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

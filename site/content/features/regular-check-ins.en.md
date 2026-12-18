@@ -326,6 +326,41 @@ id = "challenge-issued"
 path = "en/activity/challenge-issued/"
 title = "Challenge issued: the plan asks whether you are well"
 
+[[extra.presence]]
+count = 8
+href = "en/features/regular-check-ins/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 6
+href = "en/features/regular-check-ins/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "en/features/regular-check-ins/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 3
+href = "en/features/regular-check-ins/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 5
+href = "en/features/regular-check-ins/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/regular-challenges.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#regular-challenges"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#activity"
 title = "Why doesn't my commit today count?"
@@ -353,6 +388,18 @@ title = "Deliberate confirmation"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-and-replayed.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/timely-confirmation.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

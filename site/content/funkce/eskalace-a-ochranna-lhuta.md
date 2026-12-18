@@ -307,6 +307,41 @@ id = "hold-started"
 path = "zpetna-vazba/ochranna-lhuta-bezi/"
 title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
 
+[[extra.presence]]
+count = 4
+href = "funkce/eskalace-a-ochranna-lhuta/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 4
+href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "funkce/eskalace-a-ochranna-lhuta/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 5
+href = "funkce/eskalace-a-ochranna-lhuta/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 4
+href = "funkce/eskalace-a-ochranna-lhuta/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/escalation-grace.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#death"
 title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
@@ -343,6 +378,26 @@ title = "Lidé, kterým věříš"
 id = "stopping"
 path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cancel-during-hold.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/early-stand-down.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/late-confirmation.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

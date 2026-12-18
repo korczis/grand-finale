@@ -307,6 +307,41 @@ id = "hold-started"
 path = "en/feedback/hold-started/"
 title = "Hold started: the last moment to stop everything"
 
+[[extra.presence]]
+count = 4
+href = "en/features/escalation-and-grace/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 4
+href = "en/features/escalation-and-grace/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "en/features/escalation-and-grace/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 5
+href = "en/features/escalation-and-grace/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 4
+href = "en/features/escalation-and-grace/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/escalation-grace.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#death"
 title = "Does Grand Finale decide that someone died?"
@@ -343,6 +378,26 @@ title = "People you trust"
 id = "stopping"
 path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cancel-during-hold.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/early-stand-down.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/late-confirmation.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

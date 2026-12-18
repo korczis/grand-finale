@@ -327,6 +327,41 @@ id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
+[[extra.presence]]
+count = 3
+href = "funkce/overeni-dukazu/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 4
+href = "funkce/overeni-dukazu/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 3
+href = "funkce/overeni-dukazu/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 4
+href = "funkce/overeni-dukazu/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 4
+href = "funkce/overeni-dukazu/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/evidence-verification.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#outage"
 title = "Co když vypadne SMS brána nebo e-mail?"
@@ -356,6 +391,22 @@ title = "Neznámý stav není mlčení"
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/automated-activity.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/channel-outage.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-and-replayed.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
 
 [[extra.use_cases]]
 description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."

@@ -344,6 +344,41 @@ id = "simulate-plan"
 path = "akce/vyzkouset-plan/"
 title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
 
+[[extra.presence]]
+count = 3
+href = "funkce/vizualni-editor/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 1
+href = "funkce/vizualni-editor/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "funkce/vizualni-editor/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 1
+href = "funkce/vizualni-editor/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 1
+href = "funkce/vizualni-editor/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/visual-editor.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#visual-editor"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#same"
 title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
@@ -371,6 +406,10 @@ title = "Tvoje pravidla a meze"
 id = "rehearsal"
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.use_cases]]
 description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."

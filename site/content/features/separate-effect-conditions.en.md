@@ -340,6 +340,41 @@ id = "effect-simulated"
 path = "en/feedback/effect-simulated/"
 title = "Simulated effect: what would happen, but did not"
 
+[[extra.presence]]
+count = 7
+href = "en/features/separate-effect-conditions/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 4
+href = "en/features/separate-effect-conditions/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "en/features/separate-effect-conditions/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 3
+href = "en/features/separate-effect-conditions/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 4
+href = "en/features/separate-effect-conditions/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/separate-effect-conditions.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
+surface = "docs"
+
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
 id = "safe-path-to-action"
@@ -363,6 +398,18 @@ title = "When you can stop it"
 id = "handover"
 path = "en/topics/safe-handover/"
 title = "Safe handover"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/no-agreement.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/partition-recovery.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

@@ -326,6 +326,41 @@ id = "challenge-issued"
 path = "udalosti/vyzva-vydana/"
 title = "Výzva vydána: plán se ptá, jestli jsi v pořádku"
 
+[[extra.presence]]
+count = 8
+href = "funkce/pravidelne-vyzvy/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 6
+href = "funkce/pravidelne-vyzvy/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "funkce/pravidelne-vyzvy/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 3
+href = "funkce/pravidelne-vyzvy/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 5
+href = "funkce/pravidelne-vyzvy/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/regular-challenges.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#regular-challenges"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#activity"
 title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
@@ -353,6 +388,18 @@ title = "Vědomé potvrzení"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-and-replayed.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/timely-confirmation.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

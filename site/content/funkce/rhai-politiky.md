@@ -242,6 +242,41 @@ id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 
+[[extra.presence]]
+count = 3
+href = "funkce/rhai-politiky/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 1
+href = "funkce/rhai-politiky/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 1
+href = "funkce/rhai-politiky/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 2
+href = "funkce/rhai-politiky/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 1
+href = "funkce/rhai-politiky/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/rhai-policies.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
@@ -257,6 +292,14 @@ title = "Politika navrhuje, hostitel rozhoduje"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
 
 [[extra.use_cases]]
 description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."

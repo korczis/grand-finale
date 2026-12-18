@@ -32,6 +32,7 @@ and verify all of it from source.
 | Decision records | `docs/adr/`, `.ai/repo/adrs/` | [[ADR Index]] |
 | AlgoGlyph, Majordomus, Prismatic | `Cargo.toml`, `.ai/`, `.githooks/` | [[Ecosystem Dependencies]] |
 | Milestones and issues on record | `.ai/repo/project/` | [[Roadmap]] |
+| Features, and every place that shows each one | `registry/features.toml`, `xtask/src/presence.rs` | [[Features]] |
 | Terms | | [[Glossary]] |
 | Repository tree, one page per folder | `README.md` in every folder | sidebar, "Repository tree" |
 

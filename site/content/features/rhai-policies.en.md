@@ -242,6 +242,41 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[[extra.presence]]
+count = 3
+href = "en/features/rhai-policies/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 1
+href = "en/features/rhai-policies/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 1
+href = "en/features/rhai-policies/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 2
+href = "en/features/rhai-policies/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 1
+href = "en/features/rhai-policies/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/rhai-policies.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
@@ -257,6 +292,14 @@ title = "The policy proposes, the host enforces"
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
 
 [[extra.use_cases]]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."

@@ -327,6 +327,41 @@ id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
 
+[[extra.presence]]
+count = 3
+href = "en/features/evidence-verification/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 4
+href = "en/features/evidence-verification/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 3
+href = "en/features/evidence-verification/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 4
+href = "en/features/evidence-verification/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 4
+href = "en/features/evidence-verification/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/evidence-verification.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#outage"
 title = "What if the SMS gateway or e-mail goes down?"
@@ -356,6 +391,22 @@ title = "Unknown is not silence"
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/automated-activity.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/channel-outage.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-and-replayed.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
 
 [[extra.use_cases]]
 description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."

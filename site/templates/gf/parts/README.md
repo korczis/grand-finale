@@ -22,6 +22,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [links.html](links.html) | A titled list of links, with an optional index for atlas ids and a short note. |
 | [moments.html](moments.html) | The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by gfCases (js/gf-sim.js) and opened on the first one. |
 | [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |
+| [presence.html](presence.html) | Where each feature can be seen: `items` is a list of features with `presence` (a count and an address per surface); on a feature's own page it is that one feature. |
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
 | [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the plan graph, the narration of the current step and the scrubber, all on one step. |
 | [sheet.html](sheet.html) | A story on one A4 sheet (I0193, I0194), of a scenario or of an audience: `ex.sheet`. |

@@ -34,6 +34,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [journeys.spec.mjs](journeys.spec.mjs) | The release journeys of the connector atlas, clicked from the home page as a reader would. |
 | [landing-premium.spec.mjs](landing-premium.spec.mjs) | A user-facing landing must remain a genuine entry point, not just a set of pretty cards. |
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
+| [presence.spec.mjs](presence.spec.mjs) | Where each feature can be seen (xtask/src/presence.rs, rule project.every-feature-is-present). |
 | [reader.spec.mjs](reader.spec.mjs) | What every reader gets: a phone (390 px: no sideways scroll, 16 px text, 44 px targets, a collapsed menu), a keyboard (skip link, simulation controls), no JavaScript (the static timeline and every fact), and the screenshots the report carries. |
 | [relations.spec.mjs](relations.spec.mjs) | Relations derived from the registry, walked both ways: a FAQ answer links the rules and features that answer it and each of those pages links the question back; an architecture page links the rules it enforces and the other technical questions. |
 | [routes.spec.mjs](routes.spec.mjs) | Every page the sitemap lists answers, renders one H1, logs no error, names itself canonical and carries its Open Graph card; every hreflang pair is reciprocal; the 404 speaks both languages. |

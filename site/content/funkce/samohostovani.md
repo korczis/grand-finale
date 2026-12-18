@@ -291,6 +291,41 @@ id = "coordination-round"
 path = "udalosti/kolo-shody-uzlu/"
 title = "Kolo shody koordinátorů: všichni musí vidět totéž"
 
+[[extra.presence]]
+count = 5
+href = "funkce/samohostovani/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 2
+href = "funkce/samohostovani/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 1
+href = "funkce/samohostovani/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 2
+href = "funkce/samohostovani/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 3
+href = "funkce/samohostovani/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/self-hosting.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#self-hosting"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#ready"
 title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
@@ -310,6 +345,14 @@ title = "Shoda serverů na stejném stavu"
 id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
+
+[[extra.tests]]
+path = "fixtures/scenarios/no-agreement.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/partition-recovery.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.use_cases]]
 description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
