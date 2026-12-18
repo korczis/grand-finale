@@ -11,8 +11,8 @@ intro = "This is not a will. This is a plan for the moment you stop checking in:
 kind = "list-audiences"
 lang = "en"
 notice = "The project is at the simulation stage: every channel and effect is simulated, all data is synthetic. Do not use it to protect people at risk."
-og_alt = "Who it is for – A Grand Finale card illustrating the made-up people the page is for: Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and…"
-og_image = "social/en/page-audiences.png"
+og_alt = "Who it is for – A Grand Finale card picturing the made-up people the page is for: Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a…"
+og_image = "social/en/page-audiences.jpg"
 path = "en/for/"
 title_tag = "Who it is for · Grand Finale"
 

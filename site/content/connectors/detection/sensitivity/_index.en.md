@@ -14,8 +14,8 @@ facet_text = "How much harm it would do if the signal or content reached the wro
 family = "detection"
 kind = "connector-facet"
 lang = "en"
-og_alt = "Sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How much harm it would do if the signal or content reached the wrong hands. The higher it is…"
-og_image = "social/en/facet-detection-sensitivity.png"
+og_alt = "Sensitivity · Detection connectors – A Grand Finale card picturing the made-up people the page is for: How much harm it would do if the signal or content reached the wrong hands. The higher it is…"
+og_image = "social/en/facet-detection-sensitivity.jpg"
 path = "en/connectors/detection/sensitivity/"
 title_tag = "Sensitivity · Detection connectors · Grand Finale"
 

@@ -11,8 +11,8 @@ intro = "Tohle není závěť. Tohle je plán pro chvíli, kdy se přestaneš oz
 kind = "list-audiences"
 lang = "cs"
 notice = "Projekt je ve fázi simulace: všechny kanály a účinky jsou simulované, data syntetická. Nepoužívej ho k ochraně ohrožených lidí."
-og_alt = "Pro koho – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci…"
-og_image = "social/cs/page-audiences.png"
+og_alt = "Pro koho – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci…"
+og_image = "social/cs/page-audiences.jpg"
 path = "pro-koho/"
 title_tag = "Pro koho · Grand Finale"
 

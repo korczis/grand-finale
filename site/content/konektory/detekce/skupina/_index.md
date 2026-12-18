@@ -14,8 +14,8 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "detection"
 kind = "connector-facet"
 lang = "cs"
-og_alt = "Skupina · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou…"
-og_image = "social/cs/facet-detection-group.png"
+og_alt = "Skupina · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou…"
+og_image = "social/cs/facet-detection-group.jpg"
 path = "konektory/detekce/skupina/"
 title_tag = "Skupina · Konektory detekce · Grand Finale"
 

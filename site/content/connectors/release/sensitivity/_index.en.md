@@ -14,8 +14,8 @@ facet_text = "How much harm it would do if the signal or content reached the wro
 family = "release"
 kind = "connector-facet"
 lang = "en"
-og_alt = "Sensitivity · Release connectors – A Grand Finale card illustrating the made-up people the page is for: How much harm it would do if the signal or content reached the wrong hands. The higher it is…"
-og_image = "social/en/facet-release-sensitivity.png"
+og_alt = "Sensitivity · Release connectors – A Grand Finale card picturing the made-up people the page is for: How much harm it would do if the signal or content reached the wrong hands. The higher it is, the…"
+og_image = "social/en/facet-release-sensitivity.jpg"
 path = "en/connectors/release/sensitivity/"
 title_tag = "Sensitivity · Release connectors · Grand Finale"
 

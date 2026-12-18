@@ -14,8 +14,8 @@ facet_text = "How far the connector really is. Never estimated: derived from wha
 family = "release"
 kind = "connector-facet"
 lang = "en"
-og_alt = "Status · Release connectors – A Grand Finale card illustrating the made-up people the page is for: How far the connector really is. Never estimated: derived from what the engine really has, and never…"
-og_image = "social/en/facet-release-status.png"
+og_alt = "Status · Release connectors – A Grand Finale card picturing the made-up people the page is for: How far the connector really is. Never estimated: derived from what the engine really has, and never…"
+og_image = "social/en/facet-release-status.jpg"
 path = "en/connectors/release/status/"
 title_tag = "Status · Release connectors · Grand Finale"
 

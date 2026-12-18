@@ -1427,7 +1427,7 @@ impl Page {
         // forgot, and tests/e2e/social.spec.mjs refuses two pages sharing one.
         let (card, card_alt) = self.social.clone().unwrap_or_else(|| {
             (
-                format!("social/{}/page-home.png", self.lang),
+                format!("social/{}/page-home.jpg", self.lang),
                 self.title.clone(),
             )
         });
@@ -1668,10 +1668,18 @@ const EDITOR_WORDS: [&str; 14] = [
     "way_",
 ];
 
+/// The photograph the home page opens with, and its social card shows.
+const HERO: &str = "img/continuity-hero.webp";
+
+/// Where the editorial photograph of an invented person is, if there is one.
+fn photograph(id: &str) -> String {
+    format!("img/persona-{id}.webp")
+}
+
 /// An audience's portrait: its editorial photograph when one exists, else the invented person of
 /// its motif that `cargo xtask gen` draws (`svg::portrait`).
 fn portrait(ctx: &Ctx, a: &Audience) -> String {
-    let photo = format!("img/persona-{}.webp", a.id);
+    let photo = photograph(&a.id);
     if ctx.exists(&format!("site/static/{photo}")) {
         photo
     } else {
@@ -1732,7 +1740,7 @@ mod card_alt_tests {
 }
 
 fn social(kind: &str, id: &str, lang: &str, alt: String) -> Option<(String, String)> {
-    Some((format!("social/{lang}/{kind}-{id}.png"), alt))
+    Some((format!("social/{lang}/{kind}-{id}.jpg"), alt))
 }
 
 fn link_lesson(lesson: &Lesson, lang: &str) -> Value {
@@ -4224,6 +4232,8 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                      who: &[&str]|
      -> Result<(), String> {
         let mut shown: Vec<&crate::portrait::Persona> = Vec::new();
+        // The photograph of the person in front; the home page shares the one it opens with.
+        let mut front = who.first().copied();
         for id in who {
             let Some((_, p)) = people.iter().chain(&guide).find(|(a, _)| a == id) else {
                 return Err(format!("card {lang}/{name}: unknown person '{id}'"));
@@ -4233,15 +4243,27 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             }
         }
         if shown.is_empty() {
+            front = Some(&people[n / 2 % people.len()].0);
             shown = (0..3.min(people.len()))
                 .map(|i| &people[(n / 2 + i) % people.len()].1)
                 .collect();
         }
         let d = dir.join(lang);
         std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
+        let photo = if name == "page-home" {
+            Some(svg::Photo {
+                file: HERO.into(),
+                left: 0,
+            })
+        } else {
+            front
+                .map(photograph)
+                .map(|file| svg::Photo { file, left: 600 })
+        }
+        .filter(|p| root.join("site/static").join(&p.file).exists());
         std::fs::write(
             d.join(format!("{name}.svg")),
-            svg::card_with(kicker, title, sub, lang, &shown),
+            svg::card_with(kicker, title, sub, lang, &shown, photo.as_ref()),
         )
         .map_err(|e| e.to_string())?;
         n += 1;
