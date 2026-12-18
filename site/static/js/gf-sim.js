@@ -432,6 +432,8 @@
       // (`plan`: the engine cannot read it, `load`: a part of the editor did not load).
       issues: [],
       warnings: [],
+      // The file the engine could not read, as a finding of its own: the plan in the editor stays.
+      unread: [],
       words: {},
       trouble: '',
       // The plans before and after the one shown, as text: undoing a change brings back the very
@@ -572,6 +574,7 @@
         this.fit();
         this.forget();
         this.cause = cause;
+        this.unread = [];
         let call;
         try {
           call = await load();
@@ -740,12 +743,22 @@
       async importJson(ev) {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
+        // Otherwise the same file, repaired as told, could not be chosen again.
+        ev.target.value = '';
+        this.unread = [];
         // A file the engine cannot read as a plan is refused, and the plan in the editor stays.
         try {
           const call = await load();
           const text = await file.text();
           const { digest, errors: [e] } = call({ op: 'validate', plan: text });
-          if (!digest) throw new Error(`${this.word(`issue_${e.code}`, '')} (${e.code}: ${e.message})`);
+          if (!digest) {
+            const [, line = ''] = /^line (\d+)$/.exec(e.path) || [];
+            const said = this.word(`issue_${e.code}`, e.message);
+            // Whatever is wrong in a file, it is repaired in the file or by exporting the plan again.
+            this.unread = [{ ...e, text: said, where: file.name, line, fix: this.word('fix_malformed_json', ''), node: '', field: '' }];
+            this.errors = `${file.name}: ${said} (${e.code})`;
+            return;
+          }
           this.remember();
           this.plan = JSON.parse(text);
         } catch (e) {
