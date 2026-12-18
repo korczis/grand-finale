@@ -28,8 +28,9 @@
 //!   `stop.emergency_stop_by`, ends the session as `cancelled`.
 //!
 //! An alert's location is the last validated fix at the moment the alert is raised, at the
-//! recipient's precision. Once the session is resolved, cancelled or expired, the replay emits
-//! nothing new: later evidence is recorded as ignored.
+//! recipient's precision; after the subject revokes location permission, alerts carry none.
+//! Once the session is resolved, cancelled or expired, the replay emits nothing new: later
+//! evidence is recorded as ignored.
 
 use super::alert::{compose, AlertEvent, LastFix, SafetyAlert};
 use super::fence::FenceRole;
@@ -522,8 +523,15 @@ fn geo_steps(
     for e in entries {
         if let Item::Geo(o) = &e.item {
             if o.kind == ObservationKind::Fix && !rejected.contains(&e.seq) {
-                if let (Ok(at), Some(point)) = (parse_instant(&e.at), o.position) {
-                    steps.push((at, Some(e.seq), GeoStep::Fix(LastFix { point, at })));
+                if let (Ok(at), Some(point), Some(accuracy_m)) =
+                    (parse_instant(&e.at), o.position, o.accuracy_m)
+                {
+                    let fix = LastFix {
+                        point,
+                        accuracy_m,
+                        at,
+                    };
+                    steps.push((at, Some(e.seq), GeoStep::Fix(fix)));
                 }
             }
         }
@@ -675,6 +683,10 @@ pub fn safety_evaluate(
                     run.contact(at);
                 }
                 GeoStep::Unknown(rule) => {
+                    // a withdrawn permission withdraws the last position from every alert too
+                    if rule == "geo.permission_revoked" {
+                        run.last_fix = None;
+                    }
                     if seq.is_some() {
                         run.last_observation = Some(at);
                         run.contact(at);

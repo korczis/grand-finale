@@ -23,15 +23,11 @@ fn at(offset_s: i64) -> i64 {
     parse_instant("2027-03-01T15:00:00Z").unwrap() + offset_s
 }
 
-const FIX: LastFix = LastFix {
-    point: Point::new(1_012_345, 1_056_789),
-    at: 0,
-};
-
 fn fix() -> LastFix {
     LastFix {
+        point: Point::new(1_012_345, 1_056_789),
+        accuracy_m: 12,
         at: at(30 * 60),
-        ..FIX
     }
 }
 
@@ -128,11 +124,20 @@ fn a_location_goes_only_where_allowed_and_at_that_precision() {
     let coarse = alert("friend").location.unwrap();
     assert_eq!(coarse.precision, Precision::Coarse);
     assert_eq!(coarse.point, Point::new(1_000_000, 1_100_000));
-    assert!(alert("friend").render().contains("coarse 1000000, 1100000"));
+    assert_eq!(coarse.accuracy_m, 12 + COARSE_ERROR_M);
+    assert!(alert("friend")
+        .render()
+        .contains("coarse 1000000, 1100000 (lat_e7, lon_e7), within 800 m, "));
+    let mut sharp = alert("friend");
+    sharp.location.as_mut().unwrap().accuracy_m = 12;
+    assert_eq!(
+        check_alert(&s, &sharp).unwrap_err().code,
+        "alert_location_accuracy"
+    );
     // ADR 0015 decision 5: the alert says how old what it knows is
     let text = alert("parent").render();
     assert!(
-        text.contains("fix at 2027-03-01T15:30:00Z (20 min old)"),
+        text.contains("within 12 m, fix at 2027-03-01T15:30:00Z (20 min old)"),
         "{text}"
     );
     assert!(

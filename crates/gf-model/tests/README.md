@@ -20,6 +20,7 @@ I0125: the engine's own trigonometry and haversine distance.
 | [safety_alert.rs](safety_alert.rs) | I0137: an alert says what is known and unknown, and never claims delivery without evidence. |
 | [safety_contain.rs](safety_contain.rs) | Inside, outside or unknown (I0127): containment does not depend on where a ring starts or which way it runs, a hole is outside, and a fix whose accuracy and hysteresis band straddles the boundary is always unknown. |
 | [safety_fences.rs](safety_fences.rs) | Geofence shapes and their validation (I0126): a test per refusal, each message checked. |
+| [safety_fixtures.rs](safety_fixtures.rs) | I0114, I0139: the fixture sessions validate, and every scenario replays to its recorded trace and holds its expectations and the rules no case may break. |
 | [safety_geojson.rs](safety_geojson.rs) | Geofences as GeoJSON (I0131): every kind round-trips exactly through text, polygon rings are closed on export and opened on import, and a mismatched kind, a shape in properties, an unknown property or a bad coordinate is refused. |
 | [safety_grant.rs](safety_grant.rs) | The guardian grant (I0124): a guardian organizes a session only within the grant a principal gave, which is time-limited and cannot be widened; material_changes names each changed field. |
 | [safety_lifecycle.rs](safety_lifecycle.rs) | I0138: the session lifecycle, apart from observation and delivery, and `safety_evaluate`. |

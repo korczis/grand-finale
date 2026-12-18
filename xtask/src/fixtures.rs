@@ -120,3 +120,64 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     )?;
     Ok(())
 }
+
+/// Safety fixtures (I0114): sign every `fixtures/safety/<name>.session.json` with its authorizing
+/// parties' test keys, then replay each scenario in `fixtures/safety/<name>/` and record its trace
+/// beside it as `<id>.trace.json`. A session that does not validate, or a scenario that fails its
+/// expectations or the rules no case may break, stops the generation.
+pub fn safety(root: &Path, out: &mut Out) -> Result<(), String> {
+    use gf_model::safety::scenario::{run_scenario, signed_fixture, SafetyScenario};
+    use gf_model::safety::session::SafetySession;
+    let dir = root.join("fixtures/safety");
+    let mut sessions: Vec<_> = std::fs::read_dir(&dir)
+        .map_err(|e| format!("fixtures/safety: {e}"))?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.to_string_lossy().ends_with(".session.json"))
+        .collect();
+    sessions.sort();
+    for path in sessions {
+        let name = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .and_then(|n| n.strip_suffix(".session.json"))
+            .ok_or("a session file name")?
+            .to_string();
+        let text = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
+        let session: SafetySession =
+            serde_json::from_str(&text).map_err(|e| format!("{name}.session.json: {e}"))?;
+        let session = signed_fixture(session);
+        if let Some(p) = session.validate().into_iter().next() {
+            return Err(format!(
+                "{name}.session.json: {} at {}: {}",
+                p.code, p.path, p.message
+            ));
+        }
+        out.write(
+            root,
+            &format!("fixtures/safety/{name}.session.json"),
+            &json_pretty(&session),
+        )?;
+        let mut scenarios: Vec<_> = std::fs::read_dir(dir.join(&name))
+            .map_err(|e| format!("fixtures/safety/{name}: {e}"))?
+            .filter_map(|e| e.ok().map(|e| e.path()))
+            .filter(|p| p.to_string_lossy().ends_with(".scenario.json"))
+            .collect();
+        scenarios.sort();
+        for sp in scenarios {
+            let text = std::fs::read_to_string(&sp).map_err(|e| e.to_string())?;
+            let sc: SafetyScenario =
+                serde_json::from_str(&text).map_err(|e| format!("{}: {e}", sp.display()))?;
+            let (trace, failures) = run_scenario(&session, &sc)
+                .map_err(|p| format!("{}: {} {}", sc.id, p.code, p.message))?;
+            if !failures.is_empty() {
+                return Err(format!("scenario {}:\n  {}", sc.id, failures.join("\n  ")));
+            }
+            out.write(
+                root,
+                &format!("fixtures/safety/{name}/{}.trace.json", sc.id),
+                &json_pretty(&trace),
+            )?;
+        }
+    }
+    Ok(())
+}
