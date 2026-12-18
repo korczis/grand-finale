@@ -10,7 +10,7 @@
     <p class="gf-kicker mb-3">{% if lang == "cs" %}Modelový příběh · fiktivní postava{% else %}Illustrative story · fictional character{% endif %}</p>
     <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
     <p class="mt-4 text-lg text-body" data-perex>{{ ex.story.perex }}</p>
-    <a href="{{ base }}{{ ex.cta.path }}" class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta.label }}<span class="rounded-base bg-neutral-primary px-1.5 py-0.5 text-xs text-heading">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
+    <a href="{{ base }}{{ ex.cta.path }}" class="mt-6 inline-flex min-h-11 flex-wrap items-center gap-x-2 gap-y-1 rounded-base bg-brand px-5 py-2 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta.label }}<span class="whitespace-nowrap rounded-base bg-neutral-primary px-1.5 py-0.5 text-xs text-heading">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
   </div>
 </header>
 {%- if ex.at_risk %}
