@@ -6,7 +6,8 @@
 //! degrees times 10^7, distances whole metres, times whole seconds.
 //!
 //! - [`smooth`]: fixes smoothed with AlgoGlyph's One Euro filter before a decision.
-//! - [`track`]: geofence events (enter, exit, dwell, arrival, deviation) from an observation log.
+//! - [`track`]: geofence events from an observation log, and stale, unavailable, revoked or
+//!   implausible fixes that stay unknown.
 //! - [`trig`]: the engine's own trigonometry, so native code and WASM compute identical bits.
 //! - [`point`]: integer positions and spherical distance.
 //! - [`session`]: the session contract `grand-finale.safety-session/v1` and its validation.

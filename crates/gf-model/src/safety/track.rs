@@ -22,11 +22,24 @@
 //! - inside, then a fix within the uncertainty band: `ambiguous`, once per stay. It is never an
 //!   exit: the side stays inside until a fix clears the band outside.
 //!
+//! What the geography cannot show becomes its own event and is never an exit (I0130):
+//!
+//! - `stale`: no fix for longer than `location.max_fix_age_s`, at the moment the last fix (or
+//!   the start) became too old, at the latest at `now` or the expiry;
+//! - `unavailable` and `permission_revoked`: the observer said so;
+//! - `implausible_jump`: a fix whose implied speed from the last accepted fix, net of both
+//!   accuracies, exceeds `location.max_speed_mps`. The fix is rejected.
+//!
+//! Each of them resets the smoothing (an observer's own, or every observer's for `stale`) and
+//! sets every fence's latest classification to `unknown`; the last known side stays as it was,
+//! because nothing showed it changed.
+//!
 //! The trace records decisions and whole-metre margins, never a position.
 
-use super::contain::{decide, Side};
+use super::contain::{decide, whole_m, Side};
 use super::fence::FenceRole;
 use super::observe::{check_observation, GeoEntry, ObservationKind};
+use super::point::{distance_m, Point};
 use super::session::SafetySession;
 use super::smooth::Smoother;
 use super::Problem;
@@ -50,6 +63,12 @@ pub enum GeoEventKind {
     Refused,
     /// The session reached its expiry; nothing after it is evaluated.
     Expired,
+    /// No fix for longer than the session's `max_fix_age_s`.
+    Stale,
+    Unavailable,
+    PermissionRevoked,
+    /// A fix that would mean moving faster than the session's `max_speed_mps`; it is rejected.
+    ImplausibleJump,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -69,6 +88,9 @@ pub struct GeoEvent {
     pub margin_m: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub observer: Option<String>,
+    /// The implied speed of an `implausible_jump`, whole metres per second net of accuracy.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub speed_mps: Option<i64>,
     /// The refusal reason of a `refused` event.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
@@ -126,6 +148,10 @@ struct Run<'a> {
     entry_seqs: BTreeSet<u64>,
     last_at: Option<Instant>,
     admitted: u64,
+    /// The last accepted fix: host time, raw position and accuracy.
+    last_fix: Option<(Instant, Point, u32)>,
+    /// Whether `stale` was already reported for the current gap.
+    stale: bool,
 }
 
 impl<'a> Run<'a> {
@@ -137,6 +163,7 @@ impl<'a> Run<'a> {
             fence: None,
             margin_m: None,
             observer: None,
+            speed_mps: None,
             code: None,
         });
         self.events.last_mut().expect("just pushed")
@@ -192,11 +219,51 @@ impl<'a> Run<'a> {
             .or_insert_with(|| Smoother::new(params))
     }
 
+    /// Nothing is known now: every fence's latest classification becomes unknown.
+    fn unknown(&mut self) {
+        for track in &mut self.tracks {
+            track.latest = Some(Side::Unknown);
+        }
+    }
+
+    /// Report `stale` once per gap when the last fix (or the start) is older than the session's
+    /// bound at `t`, dated when it became too old.
+    fn stale_until(&mut self, t: Instant) {
+        let since = self.last_fix.map_or(self.start, |f| f.0);
+        let from = since + i64::from(self.session.location.max_fix_age_s);
+        if self.stale || t <= from || from > self.expiry {
+            return;
+        }
+        self.stale = true;
+        self.event(None, from, GeoEventKind::Stale);
+        for smoother in self.smoothers.values_mut() {
+            smoother.reset();
+        }
+        self.unknown();
+    }
+
     fn fix(&mut self, e: &GeoEntry, at: Instant) {
         let obs = &e.observation;
         let (Some(p), Some(accuracy)) = (obs.position, obs.accuracy_m) else {
             return;
         };
+        if let Some((prev_at, prev, prev_accuracy)) = self.last_fix {
+            let net = distance_m(&prev, &p) - f64::from(prev_accuracy) - f64::from(accuracy);
+            let limit = f64::from(self.session.location.max_speed_mps);
+            // host times are whole seconds, so two fixes in the same second are 1 s apart
+            let dt = (at - prev_at).max(1) as f64;
+            if net / dt > limit {
+                let speed = net / dt;
+                self.smoother(&obs.observer).reset();
+                self.unknown();
+                let ev = self.event(Some(e.seq), at, GeoEventKind::ImplausibleJump);
+                ev.observer = Some(obs.observer.clone());
+                ev.speed_mps = Some(whole_m(speed));
+                return;
+            }
+        }
+        self.last_fix = Some((at, p, accuracy));
+        self.stale = false;
         let (session, start) = (self.session, self.start);
         let p = self.smoother(&obs.observer).smooth(at - start, p);
         for (i, fence) in session.geofences.iter().enumerate() {
@@ -270,17 +337,24 @@ impl<'a> Run<'a> {
             self.refuse(e, at, "geo_entry_instant");
             return;
         };
+        if at >= self.start {
+            self.stale_until(at.min(self.expiry));
+        }
         if let Some(code) = self.admission(e, at) {
             self.refuse(e, at, &code);
             return;
         }
         self.admit(e, at);
-        match e.observation.kind {
-            ObservationKind::Fix => self.fix(e, at),
-            ObservationKind::Unavailable | ObservationKind::PermissionRevoked => {
-                self.smoother(&e.observation.observer).reset();
-            }
-        }
+        let kind = match e.observation.kind {
+            ObservationKind::Fix => return self.fix(e, at),
+            ObservationKind::Unavailable => GeoEventKind::Unavailable,
+            ObservationKind::PermissionRevoked => GeoEventKind::PermissionRevoked,
+        };
+        let observer = e.observation.observer.clone();
+        self.smoother(&observer).reset();
+        self.unknown();
+        let ev = self.event(Some(e.seq), at, kind);
+        ev.observer = Some(observer);
     }
 }
 
@@ -312,6 +386,8 @@ pub fn geo_evaluate(
         entry_seqs: BTreeSet::new(),
         last_at: None,
         admitted: 0,
+        last_fix: None,
+        stale: false,
     };
     let mut ordered: Vec<&GeoEntry> = entries.iter().collect();
     ordered.sort_by_key(|e| e.seq);
@@ -321,6 +397,8 @@ pub fn geo_evaluate(
         }
         run.entry(e);
     }
+    let end = now_t.min(run.expiry);
+    run.stale_until(end);
     if now_t >= run.expiry {
         let expiry = run.expiry;
         run.event(None, expiry, GeoEventKind::Expired);
