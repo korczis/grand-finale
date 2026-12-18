@@ -1,0 +1,10 @@
+{
+  "by_words": {
+    "/slovnik/": "A term links at its first use in the running text, and Czech and English sentences use other terms; tests/e2e/glossary.spec.mjs walks these links."
+  },
+  "exempt": {
+    "/slovnik/": {
+      "links": "A term lists the pages whose own words use it, so the Czech and the English list differ with the sentences."
+    }
+  }
+}

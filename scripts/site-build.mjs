@@ -10,7 +10,9 @@
 //   4. Tailwind 4 compiles site/styles/app.css;
 //   5. zola builds site/public (internal links checked as errors);
 //   6. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links;
-//   7. scripts/link-graph.mjs refuses a page too few pages reach or that leads too few places.
+//   7. scripts/link-graph.mjs refuses a page too few pages reach or that leads too few places;
+//   8. scripts/language-parity.mjs refuses a section, link, control, status, safety notice or
+//      interface word that one language's page has and the other's lacks.
 //
 //   node scripts/site-build.mjs [--base-url <url>] [--serve]
 
@@ -99,4 +101,5 @@ run('node', ['scripts/vendor/site-kit/seo.mjs', OUT, ...kit]);
 run('node', ['scripts/vendor/site-kit/links.mjs', OUT, ...kit]);
 const site = baseUrl ? `${baseUrl.replace(/\/$/, '')}/` : JSON.parse(fs.readFileSync(path.join(SITE, 'site-kit.json'), 'utf8')).site;
 run('node', ['scripts/link-graph.mjs', OUT, '--site', site, '--policy', 'site/link-graph.json']);
+run('node', ['scripts/language-parity.mjs', OUT, '--site', site, '--policy', 'site/language-parity.json']);
 console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)})`);
