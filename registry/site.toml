@@ -80,8 +80,8 @@ en.intro = "A plan is the graph of one cycle. The scheduler repeats it; the runt
 [sections]
 cs.audiences = "Pro koho"
 en.audiences = "Who it is for"
-cs.audiences_desc = "Situace a jejich příběhy: digitální pozůstalost, rodina a přátelé, novináři, oznamovatelé, konfliktní oblasti, provozovatelé, správci a zakladatelé."
-en.audiences_desc = "Situations and their stories: digital legacy, family and friends, journalists, whistleblowers, conflict zones, self-hosters, maintainers and founders."
+cs.audiences_desc = "Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci, kterou si projdeš."
+en.audiences_desc = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
 cs.audiences_intro = "Tohle není závěť. Tohle je plán pro chvíli, kdy se přestaneš ozývat: ty určíš, kdo a kdy co dostane a co musí platit předtím. Samotné ticho nic nedokazuje. Plán chce důkaz, potvrzení přátel a ochrannou lhůtu, a když něco nejde ověřit, zastaví se. Níže jsou příběhy vymyšlených lidí, každý s jedním rozhodujícím okamžikem. Najdi ten, který je nejblíž tvé situaci."
 en.audiences_intro = "This is not a will. This is a plan for the moment you stop checking in: you decide who receives what, when, and what must hold first. Silence alone proves nothing. The plan wants evidence, friends' confirmation and a hold, and when something cannot be verified, it pauses. Below are the stories of made-up people, each with one deciding moment. Find the one closest to your situation."
 cs.use_cases = "Scénáře"

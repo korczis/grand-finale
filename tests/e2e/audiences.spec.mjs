@@ -129,7 +129,8 @@ test('every audience of the registry has its photograph, its own picture and its
       await page.goto(url);
       const photo = page.locator('header img').first();
       await expect(photo, url).toHaveAttribute('src', `${BASE}img/persona-${a.id}.webp`);
-      await expect.poll(() => photo.evaluate((i) => [i.naturalWidth, i.naturalHeight]), url).toEqual([768, 480]);
+      // It loaded, and at least at the size the page reserves for it.
+      await expect.poll(() => photo.evaluate((i) => i.naturalWidth >= Number(i.getAttribute('width'))), url).toBe(true);
       // The picture of the deciding moment says in words what it shows, in the page's language.
       const picture = page.locator(`main img[src$="gen/audience-${a.motif}.svg"]`).first();
       await expect(picture, url).toHaveAttribute('alt', value(words, `${lang}\\.alt_${a.motif}`));

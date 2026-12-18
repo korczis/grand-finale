@@ -10,18 +10,18 @@ alt = "pro-koho/obhajci-lidskych-prav/"
 alt_lang = "cs"
 at_risk = true
 decision = "The signature and the tie to this challenge decide, not the sender's name. A forgery does not confirm her, and by itself it sets nothing off."
-helps = "An answer counts only if it belongs to this challenge, this cycle and this version of the plan, and carries your signature or code. Every refused attempt stays in the record with its reason."
+helps = "An answer counts only if it belongs to this challenge and this version of the plan, and carries your signature or code. Every refused attempt is recorded with its reason."
 id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 image_alt = "Illustration: three forged signatures refused with a cross, a shield with a key and a sealed file beside it."
 kind = "audience"
 lang = "en"
-limit = "Grand Finale protects neither you nor your clients or files, and it warns nobody. Whoever gets your key or reads the codes in your mail can answer in your place."
+limit = "Grand Finale protects neither you nor your clients, and it warns nobody. Whoever gets your key or your codes can answer in your place."
 og_alt = "Human rights defenders: a forged answer does not pass – A Grand Finale card illustrating the made-up people the page is for: Someone keeps answering in a lawyer's place. How the plan recognises a…"
 og_image = "social/en/audience-human-rights-defenders.png"
 path = "en/for/human-rights-defenders/"
 portrait = "img/persona-human-rights-defenders.webp"
-steps = ["Lucía signs the first challenge within 1 day and the cycle closes. The next one begins after 14 days.", "Someone repeats her old answer, signs with another key and guesses the code. The plan counts none of it.", "The window ends after 7 days with no valid answer. The plan asks the friends and nobody signs anything within 3 days.", "Without the friends agreeing, the plan stops and waits for a person. Nobody gets anything."]
+steps = ["Lucía signs the first challenge within 1 day and the cycle closes. The next one begins after 14 days.", "Someone repeats her old answer, signs with another key and guesses the code. None of it counts.", "The window ends after 7 days with no valid answer. The plan asks the friends and nobody signs anything within 3 days.", "Without the friends agreeing, the plan stops and waits for a person. Nobody gets anything."]
 templates = []
 title_tag = "Human rights defenders: a forged answer does not pass"
 views = ["story", "a4"]
@@ -124,7 +124,7 @@ visibility_label = "recipients only"
 [[extra.consequences]]
 key = "confirm"
 label = "After a valid confirmation"
-text = "Her own signature or the right code would close the cycle, even with dozens of forgeries lying beside it."
+text = "Her own signature or the right code would close the cycle, even among dozens of forgeries."
 
 [[extra.consequences]]
 key = "unknown"
@@ -134,7 +134,7 @@ text = "If the ways to Lucía cannot be shown to have worked, the plan stops and
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "Nothing was handed over in this run. A forged answer starts no effect: that always takes the friends agreeing, the nodes agreeing and the hold."
+text = "Nothing was handed over in this run. A forged answer starts no effect: that takes the friends, the nodes and the hold."
 
 [[extra.crumbs]]
 label = "Home"
@@ -232,7 +232,7 @@ name = "Lucía"
 source = "The times and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
-then = "Her own signature or the right code would close the cycle, even with dozens of forgeries lying beside it."
+then = "Her own signature or the right code would close the cycle, even among dozens of forgeries."
 when = "After a valid confirmation"
 
 [[extra.sheet.else]]
@@ -240,7 +240,7 @@ then = "If the ways to Lucía cannot be shown to have worked, the plan stops and
 when = "When the state is unknown"
 
 [[extra.sheet.else]]
-then = "Nothing was handed over in this run. A forged answer starts no effect: that always takes the friends agreeing, the nodes agreeing and the hold."
+then = "Nothing was handed over in this run. A forged answer starts no effect: that takes the friends, the nodes and the hold."
 when = "When the effect's conditions hold"
 
 [[extra.sheet.moments]]
@@ -335,17 +335,17 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Lucía, a made-up character, has a small law office and helps people nobody else wants to help. She knows it would suit some if her silence raised no questions. A few words sent in her place would do it. So she wants a plan that is not calmed by a message from someone else, and whose record anyone in the office can check."]
+text = ["Lucía, a made-up character, has a small law office and helps people nobody else wants to help. It would suit some if her silence raised no questions. So she wants a plan that a message from someone else cannot calm, and whose record her office can check."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["An answer counts only if it belongs to this challenge, this cycle and this version of the plan, and carries your signature or code. Every refused attempt stays in the record with its reason."]
+text = ["An answer counts only if it belongs to this challenge and this version of the plan, and carries your signature or code. Every refused attempt is recorded with its reason."]
 title = "How the plan helps"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Lucía signs the first challenge within 1 day and the cycle closes. The next one begins after 14 days.", "Someone repeats her old answer, signs with another key and guesses the code. The plan counts none of it.", "The window ends after 7 days with no valid answer. The plan asks the friends and nobody signs anything within 3 days.", "Without the friends agreeing, the plan stops and waits for a person. Nobody gets anything."]
+text = ["Lucía signs the first challenge within 1 day and the cycle closes. The next one begins after 14 days.", "Someone repeats her old answer, signs with another key and guesses the code. None of it counts.", "The window ends after 7 days with no valid answer. The plan asks the friends and nobody signs anything within 3 days.", "Without the friends agreeing, the plan stops and waits for a person. Nobody gets anything."]
 title = "Step by step"
 
 [[extra.sheet.parts]]
@@ -355,7 +355,7 @@ title = "The deciding moment"
 
 [[extra.sheet.parts]]
 key = "limit"
-text = ["Grand Finale protects neither you nor your clients or files, and it warns nobody. Whoever gets your key or reads the codes in your mail can answer in your place."]
+text = ["Grand Finale protects neither you nor your clients, and it warns nobody. Whoever gets your key or your codes can answer in your place."]
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
@@ -364,7 +364,7 @@ scenario = "forged-and-replayed"
 
 [extra.story]
 name = "Lucía"
-paragraph = "Lucía, a made-up character, has a small law office and helps people nobody else wants to help. She knows it would suit some if her silence raised no questions. A few words sent in her place would do it. So she wants a plan that is not calmed by a message from someone else, and whose record anyone in the office can check."
+paragraph = "Lucía, a made-up character, has a small law office and helps people nobody else wants to help. It would suit some if her silence raised no questions. So she wants a plan that a message from someone else cannot calm, and whose record her office can check."
 perex = "Lucía speaks for people who are often not believed. She does not want a stranger to write “all is well” in her name. So the plan does not ask who sent a message, but whether it carries her signature and belongs to this challenge."
 sentence = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
 

@@ -157,7 +157,7 @@ image = "gen/audience-forgery.svg"
 image_alt = "Illustration: three forged signatures refused with a cross, a shield with a key and a sealed file beside it."
 path = "en/for/human-rights-defenders/"
 portrait = "img/persona-human-rights-defenders.webp"
-situation = "Lucía, a made-up character, has a small law office and helps people nobody else wants to help. She knows it would suit some if her silence raised no questions. A few words sent in her place would do it. So she wants a plan that is not calmed by a message from someone else, and whose record anyone in the office can check."
+situation = "Lucía, a made-up character, has a small law office and helps people nobody else wants to help. It would suit some if her silence raised no questions. So she wants a plan that a message from someone else cannot calm, and whose record her office can check."
 title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.audiences]]
@@ -167,7 +167,7 @@ image = "gen/audience-ridge.svg"
 image_alt = "Illustration: a path over a ridge; an envelope sent before the cycle opens leads nowhere, the second one sent in time is confirmed in green."
 path = "en/for/solo-travellers/"
 portrait = "img/persona-solo-travellers.webp"
-situation = "Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she wanted peace of mind, so she signed in advance that the next cycle should do nothing. It felt natural, like telling people at home when you will be back. But the plan takes no promises in advance: a stand-down counts only for a cycle that is running."
+situation = "Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she signed in advance that the next cycle should do nothing, like telling people at home when you will be back. But a stand-down counts only for a cycle that is running."
 title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [[extra.audiences]]

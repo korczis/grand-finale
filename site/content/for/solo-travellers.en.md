@@ -10,13 +10,13 @@ alt = "pro-koho/na-cestach-bez-doprovodu/"
 alt_lang = "cs"
 at_risk = true
 decision = "What decides is when the stand-down comes. Before the cycle begins it stops nothing; from its opening to the end of the hold it stops everything."
-helps = "A stand-down stops the plan at any time from the start of a cycle to the end of the hold. So for a longer trip set a longer window beforehand, rather than trusting a stand-down sent from home."
+helps = "A stand-down stops the plan at any time from the start of a cycle to the end of the hold. For a longer trip, set a longer window beforehand."
 id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 image_alt = "Illustration: a path over a ridge; an envelope sent before the cycle opens leads nowhere, the second one sent in time is confirmed in green."
 kind = "audience"
 lang = "en"
-limit = "Grand Finale does not replace mountain rescue or a word with people at home: it does not know your route, cannot tell an emergency and calls no help. Nor can it tell that you have no signal."
+limit = "Grand Finale does not replace mountain rescue or a word with people at home. It does not know your route, cannot tell an emergency and calls no help."
 og_alt = "Travelling solo: a stand-down sent ahead is not enough – A Grand Finale card illustrating the made-up people the page is for: A hiker sends a stand-down before her trip and thinks the matter is…"
 og_image = "social/en/audience-solo-travellers.png"
 path = "en/for/solo-travellers/"
@@ -120,7 +120,7 @@ visibility_label = "recipients only"
 [[extra.consequences]]
 key = "confirm"
 label = "After a valid confirmation"
-text = "A valid answer to the challenge closes the cycle just as well as a stand-down, even when it comes late."
+text = "A valid answer to the challenge closes the cycle just as well, even when it comes late."
 
 [[extra.consequences]]
 key = "unknown"
@@ -141,7 +141,7 @@ label = "Who it is for"
 path = "en/for/"
 
 [extra.cta]
-label = "Walk through a stand-down sent ahead"
+label = "Walk through her stand-down"
 path = "en/simulate/planned-absence/"
 
 [[extra.features]]
@@ -222,7 +222,7 @@ name = "Klára"
 source = "The times and this digest come from the simulated run:"
 
 [[extra.sheet.else]]
-then = "A valid answer to the challenge closes the cycle just as well as a stand-down, even when it comes late."
+then = "A valid answer to the challenge closes the cycle just as well, even when it comes late."
 when = "After a valid confirmation"
 
 [[extra.sheet.else]]
@@ -325,12 +325,12 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she wanted peace of mind, so she signed in advance that the next cycle should do nothing. It felt natural, like telling people at home when you will be back. But the plan takes no promises in advance: a stand-down counts only for a cycle that is running."]
+text = ["Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she signed in advance that the next cycle should do nothing, like telling people at home when you will be back. But a stand-down counts only for a cycle that is running."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["A stand-down stops the plan at any time from the start of a cycle to the end of the hold. So for a longer trip set a longer window beforehand, rather than trusting a stand-down sent from home."]
+text = ["A stand-down stops the plan at any time from the start of a cycle to the end of the hold. For a longer trip, set a longer window beforehand."]
 title = "How the plan helps"
 
 [[extra.sheet.parts]]
@@ -345,7 +345,7 @@ title = "The deciding moment"
 
 [[extra.sheet.parts]]
 key = "limit"
-text = ["Grand Finale does not replace mountain rescue or a word with people at home: it does not know your route, cannot tell an emergency and calls no help. Nor can it tell that you have no signal."]
+text = ["Grand Finale does not replace mountain rescue or a word with people at home. It does not know your route, cannot tell an emergency and calls no help."]
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
@@ -354,7 +354,7 @@ scenario = "early-stand-down"
 
 [extra.story]
 name = "Klára"
-paragraph = "Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she wanted peace of mind, so she signed in advance that the next cycle should do nothing. It felt natural, like telling people at home when you will be back. But the plan takes no promises in advance: a stand-down counts only for a cycle that is running."
+paragraph = "Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she signed in advance that the next cycle should do nothing, like telling people at home when you will be back. But a stand-down counts only for a cycle that is running."
 perex = "Klára knows she will be in the mountains without signal and sends a stand-down ahead. But the cycle it is meant for has not begun, so it stops nothing. The one that counts is the one she sends again while the hold is running."
 sentence = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
 
