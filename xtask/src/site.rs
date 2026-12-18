@@ -1912,7 +1912,14 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                         (_, Some(f)) => ctx.link_feature(f, lang),
                         _ => unreachable!("checked: promise '{}' names its page", p.id),
                     };
-                    json!({"id": p.id, "title": t.title, "text": t.text, "link": link})
+                    let mut card =
+                        json!({"id": p.id, "title": t.title, "text": t.text, "link": link});
+                    // A promise that rests on a feature says how far that feature is (I0052).
+                    if p.feature.is_some() {
+                        let status = link["status"].as_str().expect("every feature has one");
+                        card["status_label"] = json!(ui(&format!("status_{status}")));
+                    }
+                    card
                 })
                 .collect::<Vec<_>>()),
         );
@@ -3093,6 +3100,22 @@ fn list_page(
             json!([{"title": p.title, "description": p.description,
                     "path": route(Kind::Paper, lang, None)}]),
         );
+        extra.insert("more_title".into(), json!(reg.ui(lang, "paper_more")));
+    }
+    if kind == Kind::Rules {
+        // The rules bind the engine, not the person who runs it (I0053).
+        let limit = reg
+            .site
+            .faq
+            .iter()
+            .find(|q| q.id == "operator")
+            .expect("checked");
+        extra.insert(
+            "more".into(),
+            json!([{"title": limit.get(lang).q, "description": limit.get(lang).a,
+                    "path": format!("{}#{}", route(Kind::Faq, lang, None), limit.id)}]),
+        );
+        extra.insert("more_title".into(), json!(reg.ui(lang, "rules_more")));
     }
     Page {
         kind,
@@ -3248,6 +3271,12 @@ fn check_registry(ctx: &mut Ctx) {
                 ));
             }
         }
+    }
+    if !reg.site.faq.iter().any(|q| q.id == "operator") {
+        probs.push(
+            "registry/site.toml: the rules index links the question 'operator', and there is none"
+                .into(),
+        );
     }
     for p in &reg.site.promise {
         probs.extend(promise_problems(p, |kind, id| has(kind, id)));

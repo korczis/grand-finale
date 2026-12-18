@@ -53,8 +53,8 @@ title = "SMS check-in"
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_release]]
-coverage = "explains"
-coverage_label = "The run shows the same rule"
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
 family = "release"
 group = "messages"
@@ -67,8 +67,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Emergency escalation"
 use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"

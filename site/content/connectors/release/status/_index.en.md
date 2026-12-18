@@ -72,6 +72,10 @@ label = "proposed"
 path = "en/connectors/release/status/proposed/"
 
 [[extra.linked]]
+label = "documented"
+path = "en/connectors/release/status/documented/"
+
+[[extra.linked]]
 label = "simulated"
 path = "en/connectors/release/status/simulated/"
 
@@ -99,9 +103,11 @@ text = "Designed in words, nothing built yet. It describes what the connector wo
 value = "proposed"
 
 [[extra.values]]
-count = 0
+count = 12
+explore = "en/connectors/release/?status=documented"
 label = "documented"
-text = "Its contract is written and registered: the engine knows what it would need, but refuses to construct it. Nothing runs."
+path = "en/connectors/release/status/documented/"
+text = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier."
 value = "documented"
 
 [[extra.values]]
@@ -111,7 +117,7 @@ text = "Shown by a picture or a walkthrough, not by the engine. It helps underst
 value = "illustrated"
 
 [[extra.values]]
-count = 15
+count = 3
 explore = "en/connectors/release/?status=simulated"
 label = "simulated"
 path = "en/connectors/release/status/simulated/"

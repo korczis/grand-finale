@@ -333,62 +333,62 @@ path = "en/connectors/detection/sensitivity/critical/"
 title = "Sensitivity: critical sensitivity · Detection connectors"
 
 [[extra.groups.items]]
-description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
+description = "Documented. A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
 path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
 
 [[extra.groups.items]]
-description = "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
+description = "Proposed. A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
 path = "en/connectors/detection/legal-document-verification/"
 title = "A legal document as a plan condition, never authorization"
 
 [[extra.groups.items]]
-description = "A death certificate can be a condition for effects that cannot be undone. It is evidence, not authorization, and a missing person is not a dead person."
+description = "Proposed. A death certificate can be a condition for effects that cannot be undone. It is evidence, not authorization, and a missing person is not a dead person."
 path = "en/connectors/detection/death-record-evidence/"
 title = "Death record evidence: a careful condition for final effects"
 
 [[extra.groups.items]]
-description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
+description = "Proposed. The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
 path = "en/connectors/release/repository-transfer-to-successor/"
 title = "Transferring a repository to a successor under forge rules"
 
 [[extra.groups.items]]
-description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+description = "Documented. A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
 path = "en/connectors/release/source-code-archive/"
 title = "An encrypted source code archive for named successors"
 
 [[extra.groups.items]]
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+description = "Simulated. A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 path = "en/connectors/release/infrastructure-runbook-handover/"
 title = "A server runbook for whoever takes your infrastructure over"
 
 [[extra.groups.items]]
-description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
+description = "Proposed. When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
 path = "en/connectors/release/operational-handover/"
 title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
-description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+description = "Documented. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 path = "en/connectors/release/encrypted-archive/"
 title = "An encrypted evidence archive for an editor or a lawyer"
 
 [[extra.groups.items]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Simulated. Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
 path = "en/connectors/release/photo-and-video-delivery/"
 title = "Family photos and videos for your people, when you no longer can"
 
 [[extra.groups.items]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Documented. Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
 path = "en/connectors/release/personal-letters/"
 title = "Farewell letters that reach only the person they are for"
 
 [[extra.groups.items]]
-description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
+description = "Proposed. The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
 path = "en/connectors/release/public-document-release/"
 title = "Releasing a prepared statement or document to the public"
 
 [[extra.groups.items]]
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+description = "Proposed. A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
 path = "en/connectors/release/cryptographic-key-handover/"
 title = "Handing over PGP and cryptographic keys to a successor"
 

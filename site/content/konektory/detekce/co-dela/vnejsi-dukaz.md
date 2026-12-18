@@ -53,9 +53,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 1
-label = "simulováno"
-path = "konektory/detekce/stav/simulovano/"
-value = "simulated"
+label = "popsáno"
+path = "konektory/detekce/stav/popsano/"
+value = "documented"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -129,8 +129,8 @@ role = "evidence"
 role_label = "vnější důkaz"
 sensitivity = "low"
 sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Pravidelný heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

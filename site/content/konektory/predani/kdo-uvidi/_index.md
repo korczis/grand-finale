@@ -99,7 +99,7 @@ count = 16
 explore = "konektory/predani/?visibility=recipients"
 label = "jen příjemci"
 path = "konektory/predani/kdo-uvidi/jen-prijemci/"
-text = "Výsledek uvidí jen lidé, které jsi jmenovitě určil. Obsah je šifrovaný právě pro ně."
+text = "Výsledek uvidí jen lidé, které jsi jmenovitě určil. Šifrování pro ně je zatím návrh."
 value = "recipients"
 
 [[extra.values]]

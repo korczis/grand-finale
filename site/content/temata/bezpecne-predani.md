@@ -333,62 +333,62 @@ path = "konektory/detekce/citlivost/kriticka-citlivost/"
 title = "Citlivost: kritická citlivost · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
+description = "Popsáno. Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
 path = "konektory/detekce/nezavisly-svedek/"
 title = "Nezávislý svědek, který na výsledku nic nezíská"
 
 [[extra.groups.items]]
-description = "Plná moc, rozhodnutí soudu nebo opatrovnictví mohou podmínky plánu zpřísnit nebo být u některých účinků vyžadovány. Samy nikdy nic nepovolí."
+description = "Navrženo. Plná moc, rozhodnutí soudu nebo opatrovnictví mohou podmínky plánu zpřísnit nebo být u některých účinků vyžadovány. Samy nikdy nic nepovolí."
 path = "konektory/detekce/overeni-pravniho-dokumentu/"
 title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
 
 [[extra.groups.items]]
-description = "Úmrtní list může být podmínkou pro účinky, které nelze vzít zpět. Je to důkaz, ne povolení, a pohřešovaný člověk není mrtvý člověk."
+description = "Navrženo. Úmrtní list může být podmínkou pro účinky, které nelze vzít zpět. Je to důkaz, ne povolení, a pohřešovaný člověk není mrtvý člověk."
 path = "konektory/detekce/doklad-o-umrti/"
 title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
 
 [[extra.groups.items]]
-description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
+description = "Navrženo. Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
 path = "konektory/predani/predani-repozitare-nastupci/"
 title = "Převod repozitáře na nástupce podle pravidel forge"
 
 [[extra.groups.items]]
-description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
+description = "Popsáno. Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
 path = "konektory/predani/archiv-zdrojoveho-kodu/"
 title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
 
 [[extra.groups.items]]
-description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
+description = "Simulováno. Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
 path = "konektory/predani/provozni-prirucka-infrastruktury/"
 title = "Provozní příručka k serverům pro toho, kdo je převezme"
 
 [[extra.groups.items]]
-description = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
+description = "Navrženo. Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
 path = "konektory/predani/provozni-predani/"
 title = "Provozní předání: kdo převezme servery a služby"
 
 [[extra.groups.items]]
-description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
+description = "Popsáno. Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
 path = "konektory/predani/sifrovany-archiv/"
 title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
 
 [[extra.groups.items]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Simulováno. Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
 path = "konektory/predani/predani-fotek-a-videi/"
 title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
 
 [[extra.groups.items]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Popsáno. Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
 path = "konektory/predani/osobni-dopisy/"
 title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
 
 [[extra.groups.items]]
-description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
+description = "Navrženo. Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
 path = "konektory/predani/zverejneni-dokumentu/"
 title = "Zveřejnění připraveného prohlášení nebo dokumentu"
 
 [[extra.groups.items]]
-description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
+description = "Navrženo. Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto je přísné."
 path = "konektory/predani/predani-kryptografickych-klicu/"
 title = "Předání PGP a kryptografických klíčů nástupci"
 

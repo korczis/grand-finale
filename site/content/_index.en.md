@@ -64,7 +64,7 @@ title = "Away for a while: someone you trust gets in touch"
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
-image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then two separate paths: a letter to one recipient, a sealed archive to another."
+image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then one path: a sealed archive to one recipient. A letter for another waits aside for a plan of its own."
 path = "en/for/digital-legacy/"
 portrait = "img/persona-digital-legacy.webp"
 situation = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
@@ -199,7 +199,7 @@ title = "Detection connectors"
 
 [[extra.connector_families]]
 count = 39
-description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover, a publication. Each effect under its own rule."
+description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover. Each says whether it is simulated or only described."
 family = "release"
 path = "en/connectors/release/"
 title = "Release connectors"
@@ -226,8 +226,9 @@ title = "Unknown is not silence"
 
 [[extra.promises]]
 id = "each-effect-has-its-rule"
-text = "A letter, an archive and an access grant each have their own conditions and their own recipients."
-title = "Each effect has its own rule"
+status_label = "proposed"
+text = "Every action in a plan has its own node agreement and its own hold. Several effects with different conditions in one handover are still a design."
+title = "Each effect has its own hold"
 
 [extra.promises.link]
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
@@ -250,6 +251,7 @@ title = "The hold and the stand-down"
 
 [[extra.promises]]
 id = "try-everything-first"
+status_label = "implemented in the simulated core"
 text = "Walk every decision in the simulation and see why, step by step."
 title = "Try everything first"
 
@@ -281,7 +283,7 @@ path = "en/features/"
 title = "Features"
 
 [[extra.sections]]
-description = "The rules nobody can bypass: what starts them, who may step in, by when, what follows, and how each one is proven."
+description = "The rules the engine enforces in the simulation: what starts them, who may step in, by when, what follows, and which tests show it."
 path = "en/rules/"
 title = "Rules"
 

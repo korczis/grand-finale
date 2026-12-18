@@ -29,6 +29,34 @@ test('the inventory is complete, public-safe and derived', () => {
   }
 });
 
+// A search result and llms.txt show no badge, so the description itself says how far it is (I0055).
+test('every connector tells search engines and language models its status first', () => {
+  const llms = siteText('llms.txt');
+  const decode = (s) => s.replaceAll('&#39;', "'").replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+  for (const c of all) {
+    for (const lang of ['cs', 'en']) {
+      const url = c.url[lang];
+      const html = siteText(`${url.slice(BASE.length)}index.html`);
+      const label = html.match(new RegExp(`data-status="${c.status}"[^>]*>[\\s\\S]*?</svg>([^<]+)</span>`))[1].trim();
+      for (const name of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+        const said = decode(html.match(new RegExp(`<meta ${name} content="([^"]*)"`))[1]);
+        expect(said.toLowerCase().startsWith(`${label}. `), `${url} ${name}: ${said}`).toBe(true);
+      }
+      const line = llms.split('\n').find((l) => l.includes(`](${url}): `));
+      expect(line.split('): ').pop().toLowerCase().startsWith(`${label}. `), line).toBe(true);
+    }
+  }
+});
+
+// No example publishes, notifies by message or hands over a key, so none of them may read as
+// simulated (I0058); what an example does give still does.
+test('a connector is simulated only when an example runs what is its own', () => {
+  const status = Object.fromEntries(all.map((c) => [c.id, c.status]));
+  for (const c of family('release').filter((x) => x.visibility === 'public')) expect(c.status, c.id).not.toBe('simulated');
+  for (const id of ['email-message', 'team-escalation', 'encrypted-archive', 'multi-recipient-package', 'recovery-package', 'independent-witness']) expect(status[id], id).toBe('documented');
+  for (const id of ['private-document-handover', 'photo-video-delivery', 'infrastructure-runbook']) expect(status[id], id).toBe('simulated');
+});
+
 test('no built page carries a credential-shaped string', () => {
   test.skip(LIVE, 'scans the local build');
   const bad = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bghp_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}\b|\bxox[bp]-[0-9A-Za-z-]{10,}/;

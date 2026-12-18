@@ -26,7 +26,7 @@ Napiš si tři věci, které stojí za to uchovat nebo předat: například osob
 
 1. Urči pravidelnou kontrolu dosažitelnosti a čas na odpověď.
 2. Vyber důvěryhodné osoby a přesně popiš, co smějí potvrdit.
-3. Definuj vlastní podmínky pro každý zamýšlený účinek.
+3. Pro každý účinek, který má mít jiné podmínky, si připrav samostatný plán.
 4. Promysli, co se stane při nejistotě a kdy můžeš plán odvolat.
 
 ## Tvoje první zkouška
@@ -42,7 +42,7 @@ List three things worth preserving or passing on: perhaps a personal letter, fam
 
 1. Choose a recurring check-in and a response window.
 2. Choose trusted people and describe precisely what they may attest to.
-3. Give every intended effect its own conditions.
+3. Make a separate plan for every effect that needs conditions of its own.
 4. Consider what happens during uncertainty and when you may cancel.
 
 ## Your first rehearsal
@@ -62,10 +62,10 @@ en.why = "A shared condition sends the letter and the archive together every tim
 
 [[lesson.choice]]
 right = true
-cs.text = "Ne nutně, každé předání může mít vlastní podmínky."
-en.text = "Not necessarily, each handover can have its own conditions."
-cs.why = "Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Plán v simulaci předává jen archiv a jen bratrovi; dopis dceři by byl samostatný plán."
-en.why = "Each effect can have its own conditions, recipient and waiting period. The plan in the simulation hands over only the archive and only to the brother; the letter to the daughter would be a plan of its own."
+cs.text = "Ne nutně, tenhle plán předává jen archiv."
+en.text = "Not necessarily, this plan hands over only the archive."
+cs.why = "Plán v simulaci předává jen archiv a jen bratrovi. Dopis dceři by byl samostatný plán s vlastními podmínkami, příjemcem i lhůtou."
+en.why = "The plan in the simulation hands over only the archive and only to the brother. The letter to the daughter would be a plan of its own, with its own conditions, recipient and waiting period."
 
 [[lesson.choice]]
 cs.text = "Na podmínkách nezáleží, rozhodnou přátelé."

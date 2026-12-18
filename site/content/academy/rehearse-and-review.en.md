@@ -199,7 +199,7 @@ path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
 
 [[extra.connectors]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 id = "provider-health-observer"
 path = "en/connectors/detection/provider-health-observer/"
 title = "When mail or the SMS gateway is down, silence does not count"

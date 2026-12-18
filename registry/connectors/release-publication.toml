@@ -63,7 +63,7 @@ a = "Neměla by. Ticho na kanálu, jehož zdraví není prokázané, je neznámo
 [connector.en]
 name = "Static website publication"
 title = "A web page that goes live only when your plan allows it"
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
+description = "A prepared page or small site, such as a memorial or a statement, goes live only after the plan's strict conditions. Once out, you cannot take it back."
 what = "You prepare a page or a small site in advance: a memorial, a farewell, a statement, an explanation of what happened to your projects. The plan neither writes nor edits it; when it decides, it publishes exactly the version you approved, on the hosting you chose."
 who = "Anyone. Anyone who knows the address can find the page, and search engines index it. Typically family, friends, acquaintances and people who knew you only online."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery. Silence on a channel whose health is not proven is unknown, and the plan waits."
@@ -164,7 +164,7 @@ a = "Deník efektů zapíše každý efekt jen jednou, takže druhé spuštění
 [connector.en]
 name = "Blog post"
 title = "A prepared blog or CMS post, published by your plan"
-description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
+description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
 what = "You write a post in advance: a last piece, an explanation, an unfinished investigation, a thank-you. The plan publishes it on your blog or in a content management system exactly as you approved it. It writes nothing and edits nothing."
 who = "Anyone. The post reaches the blog's readers, feed subscribers and aggregators, which pick it up within minutes and pass it on."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
@@ -568,7 +568,7 @@ a = "Ne do skutečné sítě: nahrání je zveřejnění. Celý postup si vyzkou
 [connector.en]
 name = "Content-addressed storage"
 title = "Publishing to IPFS-like storage, where nothing can be deleted"
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
+description = "The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
 what = "Content-addressed storage such as IPFS gives each file an address computed from its content. Anyone who knows the address can fetch the file from any node that holds it and check it is exactly that file. The plan publishes the content you prepared there, so it survives the end of any single website or provider."
 who = "Anyone who knows the address. Network nodes that fetch the content can keep offering it to anyone, without your knowledge."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. As the most lasting publication, it deserves the strictest conditions of any effect in the plan."

@@ -119,7 +119,7 @@ count = 12
 explore = "en/connectors/release/?role=private-delivery"
 label = "private delivery"
 path = "en/connectors/release/role/private-delivery/"
-text = "Delivers content only to named recipients, encrypted for them."
+text = "Delivers content only to named recipients. Encrypting it for them is still a design."
 value = "private-delivery"
 
 [[extra.values]]
