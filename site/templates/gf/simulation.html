@@ -117,7 +117,7 @@
     <details class="mt-4" data-engineers>
       <summary class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-heading">{{ trans(key="story_tech", lang=lang) }}</summary>
       {% include "gf/parts/facts.html" %}
-      <h3 id="record-h" class="mt-6 scroll-mt-24 text-lg font-semibold text-heading"><a href="#record-h" class="gf-heading-link">{{ trans(key="story_record", lang=lang) }}</a></h3>
+      <h3 id="record-h" class="mt-6 text-lg font-semibold text-heading"><a href="#record-h" class="gf-heading-link">{{ trans(key="story_record", lang=lang) }}</a></h3>
       <div class="mt-2">{% set r_ids = false %}{% include "gf/parts/record_table.html" %}</div>
       <ul class="mt-4 flex flex-wrap gap-2 text-sm">
         <li><a href="{{ base }}{{ ex.sim.data }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-fg-brand hover:bg-neutral-secondary-soft" data-input>{{ trans(key="story_input", lang=lang) }}</a></li>
