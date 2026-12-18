@@ -118,38 +118,31 @@ test('the reader changes an example and the engine decides again', async ({ page
 });
 
 // The result tells how the run ended in the words of the example's own card, with the engine's name
-// for it beside them: the raw name alone is no answer to a reader, in either language (I0217).
-for (const [lang, pages] of [['cs', rulePages.filter((u) => !u.includes('/en/'))], ['en', rulePages.filter((u) => u.includes('/en/'))]]) {
-  test(`an unchanged run ends in the words of its card (${lang})`, async ({ page }) => {
-    let ran = 0;
-    for (const url of pages) {
-      await page.goto(url);
-      const box = page.locator('[data-rule-run]');
-      if (!(await box.count())) continue; // a proposed rule runs nothing
-      for (const verdict of ['accepts', 'refuses']) {
-        const card = page.locator(`[data-example="${verdict}"] [data-state]`);
-        const end = await card.getAttribute('data-state');
-        const words = (await card.evaluate((el) => el.lastChild.textContent)).trim();
-        expect(words, `${verdict} of ${url}`).not.toBe(end);
-        // The cycles of a longer run are told in the page's language too.
-        const cycles = page.locator(`[data-example="${verdict}"] [data-cycles]`);
-        if (lang === 'cs' && (await cycles.count())) await expect(cycles, url).not.toContainText(/confirmed|missed|cancelled|paused|effected|pending/);
-        await box.locator(`[data-pick="${verdict}"]`).check();
-        await box.locator('[data-rule-run-button]').click();
-        await expect(box.locator('[data-result-same]'), `${verdict} of ${url}`).toBeVisible();
-        await expect(box.locator('[data-result-end]'), `${verdict} of ${url}`).toHaveText(words);
-        await expect(box.locator('[data-result-state]'), `${verdict} of ${url}`).toHaveText(end);
-        await expect(box.locator('[data-result-unmoved]'), `${verdict} of ${url}`).toBeHidden();
-        ran += 1;
-      }
+// for it beside them: the raw name alone is no answer to a reader, in either language (I0217). One
+// test per page: all pages in one test took longer than a test may on a CI runner.
+for (const url of rulePages.filter((u) => ruleOf(u).status !== 'proposed')) {
+  test(`an unchanged run ends in the words of its card: ${url.slice(BASE.length)}`, async ({ page }) => {
+    await page.goto(url);
+    const box = page.locator('[data-rule-run]');
+    for (const verdict of ['accepts', 'refuses']) {
+      const card = page.locator(`[data-example="${verdict}"] [data-state]`);
+      const end = await card.getAttribute('data-state');
+      const words = (await card.evaluate((el) => el.lastChild.textContent)).trim();
+      expect(words, verdict).not.toBe(end);
+      // The cycles of a longer run are told in the page's language too.
+      const cycles = page.locator(`[data-example="${verdict}"] [data-cycles]`);
+      if (!url.includes('/en/') && (await cycles.count())) await expect(cycles).not.toContainText(/confirmed|missed|cancelled|paused|effected|pending/);
+      await box.locator(`[data-pick="${verdict}"]`).check();
+      await box.locator('[data-rule-run-button]').click();
+      await expect(box.locator('[data-result-same]'), verdict).toBeVisible();
+      await expect(box.locator('[data-result-end]'), verdict).toHaveText(words);
+      await expect(box.locator('[data-result-state]'), verdict).toHaveText(end);
+      await expect(box.locator('[data-result-unmoved]'), verdict).toBeHidden();
     }
-    expect(ran).toBe(2 * rules.filter((r) => r.status !== 'proposed').length);
     expect(page.consoleErrors).toEqual([]);
   });
 }
 
-// On 19 of the 22 examples some event moves neither the decision nor the ending (measured on
-// production, 2026-12-18): without a word about it the switch looks broken (I0217).
 test('a switched-off event that changes nothing is said to change nothing', async ({ page }) => {
   // The unauthorized plan stops before it reads an event: even the trace is the same.
   await page.goto(`${BASE}pravidla/autorizovana-revize/`);
