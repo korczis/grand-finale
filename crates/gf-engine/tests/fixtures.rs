@@ -67,6 +67,11 @@ const TRACES: &[(&str, &str, &str)] = &[
         "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2",
     ),
     (
+        "maintainer-handover",
+        "effected",
+        "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf",
+    ),
+    (
         "malformed-and-duplicates",
         "awaiting",
         "sha256:872a91efa657803dff3519f73d24e69c73995ae31ec44757391462f70ee3d09b",
@@ -106,6 +111,10 @@ const PLANS: &[(&str, &str)] = &[
     (
         "journalist-cautious",
         "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73",
+    ),
+    (
+        "maintainer-founder",
+        "sha256:0312184e415cb3733066e68af0ba9f9319ee3b82ec87a577cc4175af381147fb",
     ),
     (
         "motorcycle-ride",
