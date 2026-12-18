@@ -28,5 +28,6 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [relations.spec.mjs](relations.spec.mjs) | Relations derived from the registry, walked both ways: a FAQ answer links the rules and features that answer it and each of those pages links the question back; an architecture page links the rules it enforces and the other technical questions. |
 | [routes.spec.mjs](routes.spec.mjs) | Every page the sitemap lists answers, renders one H1, logs no error, names itself canonical and carries its Open Graph card; every hreflang pair is reciprocal; the 404 speaks both languages. |
 | [simulation.spec.mjs](simulation.spec.mjs) | The browser runs the same engine as the command line: every simulation page replays its fixture through the WASM build and must reach the trace digest the native engine computed when the site was built, and (with GF_CLI naming the grand-finale binary) the one the CLI computes now. |
+| [social.spec.mjs](social.spec.mjs) | Every page the sitemap lists shares well on Facebook, X, LinkedIn and messengers: the full Open Graph and Twitter set, a card of its own (no two pages share one), and that card is a real 1200x630 PNG whose declared size and type match the file. |
 
 <!-- readme-index:end -->

@@ -1082,8 +1082,8 @@ pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<
 }
 
 /// Writes one card: language, slug, kicker, title, description and an optional portrait.
-pub type CardWriter<'a> = dyn FnMut(&str, &str, &str, &str, &str, Option<&crate::portrait::Persona>) -> Result<(), String>
-    + 'a;
+pub type CardWriter<'a> =
+    dyn FnMut(&str, &str, &str, &str, &str, &[&str]) -> Result<(), String> + 'a;
 
 /// Social cards for the atlas pages.
 pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), String> {
@@ -1096,7 +1096,7 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
             super::SITE_NAME,
             &k(key),
             &k(&format!("{key}_desc")),
-            None,
+            &[],
         )?;
     }
     let idx = engine_index();
@@ -1113,7 +1113,7 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
             &kicker,
             &c.get(lang).title,
             &c.get(lang).description,
-            None,
+            &c.audiences.iter().map(String::as_str).collect::<Vec<_>>(),
         )?;
     }
     Ok(())

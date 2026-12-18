@@ -220,8 +220,53 @@ fn strands(s: &mut String, p: &Persona, clip: &str, reach: f64, n: usize) {
     s.push_str("</g>\n");
 }
 
-/// The portrait drawn into a 440x630 box whose top-left corner is (`x`, 0).
-pub fn draw(s: &mut String, p: &Persona, x: f64) {
+/// The people a page is for, in the 440x630 box at (`x`, 0) of a card: one portrait as `draw`
+/// gives it, or a group of two or three, the first standing in front with its badge and the
+/// others behind it, smaller and dimmed like a group photograph. Each portrait's ids carry their
+/// own prefix (`g0p`, `g1p`, ...), so several portraits share one SVG without colliding.
+pub fn group(s: &mut String, people: &[&Persona], x: f64) {
+    // (scale, left, top, dim) of each place, front first.
+    let places: &[(f64, f64, f64, f64)] = match people.len() {
+        0 => &[],
+        1 => &[(1.0, 0.0, 0.0, 0.0)],
+        2 => &[(0.84, -40.0, 101.0, 0.0), (0.62, 170.0, 150.0, 0.38)],
+        _ => &[
+            (0.82, 34.0, 113.0, 0.0),
+            (0.6, -90.0, 162.0, 0.4),
+            (0.6, 230.0, 162.0, 0.4),
+        ],
+    };
+    // Those behind are painted first, so the one in front covers them.
+    for (i, (p, &(k, dx, dy, dim))) in people.iter().zip(places).enumerate().rev() {
+        if k == 1.0 {
+            paint(s, p, x, true);
+            continue;
+        }
+        let mut one = String::new();
+        paint(&mut one, p, 0.0, i == 0);
+        let ns = format!("g{i}p");
+        let one = one
+            .replace("id=\"p", &format!("id=\"{ns}"))
+            .replace("url(#p", &format!("url(#{ns}"));
+        let slope = 1.0 - dim;
+        w!(
+            s,
+            "<g transform=\"translate({:.1} {dy:.1}) scale({k})\">",
+            x + dx
+        );
+        if dim > 0.0 {
+            w!(s, "<filter id=\"{ns}dim\"><feComponentTransfer><feFuncR type=\"linear\" slope=\"{slope:.2}\"/><feFuncG type=\"linear\" slope=\"{slope:.2}\"/><feFuncB type=\"linear\" slope=\"{slope:.2}\" intercept=\"0.04\"/></feComponentTransfer></filter>");
+            w!(s, "<g filter=\"url(#{ns}dim)\">");
+        } else {
+            s.push_str("<g>");
+        }
+        s.push_str(&one);
+        s.push_str("</g></g>\n");
+    }
+}
+
+/// One portrait; `with_badge` marks the person in front, who carries the badge and the glow.
+fn paint(s: &mut String, p: &Persona, x: f64, with_badge: bool) {
     let skin = p.skin;
     let (skin_lo, skin_lo2, skin_hi) = (shade(skin, 0.82), shade(skin, 0.66), shade(skin, 1.18));
     let (cloth_hi, cloth_lo) = (shade(p.cloth, 1.3), shade(p.cloth, 0.62));
@@ -243,10 +288,13 @@ pub fn draw(s: &mut String, p: &Persona, x: f64) {
 <clipPath id=\"phead\"><path d=\"{HEAD}\"/></clipPath><clipPath id=\"pneckc\"><path d=\"{NECK}\"/></clipPath>\
 </defs>", p.eyes);
     w!(s, "<g transform=\"translate({x} 0)\">");
-    w!(
-        s,
-        "<circle cx=\"220\" cy=\"290\" r=\"250\" fill=\"url(#pglow)\"/>"
-    );
+    if with_badge {
+        // The light behind the person in front; those behind stand in its glow.
+        w!(
+            s,
+            "<circle cx=\"220\" cy=\"290\" r=\"250\" fill=\"url(#pglow)\"/>"
+        );
+    }
     w!(s, "<ellipse cx=\"236\" cy=\"440\" rx=\"190\" ry=\"210\" fill=\"#000\" opacity=\"0.28\" filter=\"url(#pb24)\"/>");
     behind_head(s, p);
     torso(s, p, &cloth_hi);
@@ -284,7 +332,9 @@ pub fn draw(s: &mut String, p: &Persona, x: f64) {
     }
     wear(s, p);
     accessory(s, p);
-    badge(s, p.badge);
+    if with_badge {
+        badge(s, p.badge);
+    }
     s.push_str("</g>\n");
 }
 
@@ -517,12 +567,56 @@ mod tests {
         for m in motifs {
             let p = persona(m).unwrap();
             let mut s = String::new();
-            draw(&mut s, &p, 760.0);
+            group(&mut s, &[&p], 760.0);
             assert!(s.starts_with("<defs>") && s.ends_with("</g>\n"), "{m}");
             assert!(!seen.contains(&s), "{m} draws the same as another persona");
             seen.push(s);
         }
         assert!(persona("unknown").is_err());
+    }
+
+    #[test]
+    fn a_group_namespaces_every_portrait_and_badges_only_the_front() {
+        let ps: Vec<Persona> = ["archive", "friend", "outage"]
+            .iter()
+            .map(|m| persona(m).unwrap())
+            .collect();
+        for k in 0..=3 {
+            let who: Vec<&Persona> = ps.iter().take(k).collect();
+            let mut s = String::new();
+            group(&mut s, &who, 760.0);
+            let ids: Vec<&str> = s
+                .match_indices("id=\"")
+                .map(|(i, _)| {
+                    let r = &s[i + 4..];
+                    &r[..r.find('"').unwrap()]
+                })
+                .collect();
+            let mut uniq = ids.clone();
+            uniq.sort();
+            uniq.dedup();
+            assert_eq!(ids.len(), uniq.len(), "{k} people: an id repeats");
+            for id in &ids {
+                assert!(
+                    s.contains(&format!("url(#{id})"))
+                        || id.ends_with("dim")
+                        || s.contains(&format!("\"{id}\"")),
+                    "{id}"
+                );
+            }
+            // One badge (its white 150x104 plate) only for the person in front.
+            assert_eq!(
+                s.matches("width=\"150\" height=\"104\" rx=\"18\" fill=\"#ffffff\"")
+                    .count(),
+                usize::from(k > 0),
+                "{k}"
+            );
+            assert_eq!(
+                s.matches("Dim\"").count() + s.matches("dim\"").count(),
+                k.saturating_sub(1),
+                "{k}"
+            );
+        }
     }
 
     #[test]

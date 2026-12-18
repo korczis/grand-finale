@@ -65,10 +65,26 @@ fn open(w: u32, h: u32, label: &str) -> String {
 }
 
 /// Word wrap by character count.
+/// Text broken into lines of at most `width` characters, at most `max_lines` of them. A
+/// one-letter word (the Czech prepositions and conjunctions k, s, v, z, o, u, a, i) is bound to
+/// the next word by a no-break space, so it never ends a line; a cut text ends with an ellipsis
+/// after the last whole word that fits.
 fn wrap(text: &str, width: usize, max_lines: usize) -> Vec<String> {
+    let mut words: Vec<String> = Vec::new();
+    let mut glue = false;
+    for w in text.split_whitespace() {
+        match words.last_mut() {
+            Some(last) if glue => {
+                last.push('\u{a0}');
+                last.push_str(w);
+            }
+            _ => words.push(w.to_string()),
+        }
+        glue = w.chars().count() == 1 && w.chars().all(char::is_alphabetic);
+    }
     let mut lines: Vec<String> = Vec::new();
     let mut cur = String::new();
-    for w in text.split_whitespace() {
+    for w in &words {
         if !cur.is_empty() && cur.chars().count() + 1 + w.chars().count() > width {
             lines.push(std::mem::take(&mut cur));
         }
@@ -83,7 +99,15 @@ fn wrap(text: &str, width: usize, max_lines: usize) -> Vec<String> {
     if lines.len() > max_lines {
         lines.truncate(max_lines);
         let last = lines.last_mut().unwrap();
-        while last.chars().count() > width.saturating_sub(1) {
+        while last.chars().count() + 1 > width {
+            match last.rfind([' ', '\u{a0}']) {
+                Some(i) => last.truncate(i),
+                None => {
+                    last.pop();
+                }
+            }
+        }
+        while last.ends_with([',', ';', ':', '.', ' ']) {
             last.pop();
         }
         last.push('…');
@@ -461,20 +485,19 @@ pub fn motif(name: &str) -> Result<String, String> {
     Ok(s)
 }
 
-/// A 1200x630 social card: kicker, a title of up to three lines and a summary of up to three;
-/// with an audience's person (`crate::portrait`) on the right, the text keeps to the left column.
+/// A 1200x630 social card: kicker, a title of up to four lines and a summary of up to three in
+/// the left column, and on the right the people the page is for (`crate::portrait::group`).
 pub fn card_with(
     kicker: &str,
     title: &str,
     sub: &str,
     lang: &str,
-    person: Option<&crate::portrait::Persona>,
+    people: &[&crate::portrait::Persona],
 ) -> String {
+    let person = (!people.is_empty()).then_some(());
     let mut s = open(1200, 630, title);
     let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"1200\" height=\"630\" fill=\"url(#g)\"/>");
-    if let Some(p) = person {
-        crate::portrait::draw(&mut s, p, 760.0);
-    }
+    crate::portrait::group(&mut s, people, 760.0);
     let (title_w, title_lines, title_px, title_dy, sub_w, sub_px) = if person.is_some() {
         (21, 4, 52, 60.0, 42, 25)
     } else {
@@ -583,4 +606,26 @@ pub fn pipeline(family: &str, stages: &[String], own: usize, label: &str) -> Str
     );
     s.push_str("</svg>\n");
     s
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn wrap_binds_one_letter_words_and_cuts_at_a_word() {
+        let l = wrap("Shoda přátel: k různých přátel s různými klíči", 21, 4);
+        assert!(
+            l.iter().all(|x| !x.ends_with(" k") && !x.ends_with(" s")),
+            "{l:?}"
+        );
+        assert!(l.iter().any(|x| x.contains("k\u{a0}různých")), "{l:?}");
+        let cut = wrap("one two three four five six seven eight nine ten", 10, 2);
+        assert_eq!(cut.len(), 2);
+        assert!(
+            cut[1].ends_with('…') && cut[1].chars().count() <= 10,
+            "{cut:?}"
+        );
+        assert_eq!(wrap("abcdefghijklmnop qr", 5, 1), vec!["abcd…"]);
+    }
 }
