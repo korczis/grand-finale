@@ -130,6 +130,18 @@ for (const [lang, place, harm, fix] of [
   });
 }
 
+test('a file the browser cannot read says so, and the plan in the editor stays', async ({ page }) => {
+  await open(page);
+  const plan = () => page.locator('#editor').evaluate((el) => JSON.stringify(window.Alpine.$data(el).plan));
+  const before = await plan();
+  // The file was moved or locked after it had been chosen.
+  await page.evaluate(() => { Blob.prototype.text = () => Promise.reject(new Error('The file could not be read.')); });
+  await page.locator('[data-editor=import]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
+  await expect(page.locator('[data-editor=status]')).toContainText('The file could not be read.');
+  await expect(page.locator('[data-editor=unread]')).toBeHidden();
+  expect(await plan()).toBe(before);
+});
+
 test('an imported plan with a mistake shows the same three parts as an edited field', async ({ page }) => {
   await open(page);
   const plan = await page.locator('#editor').evaluate((el) => JSON.parse(JSON.stringify(window.Alpine.$data(el).plan)));
