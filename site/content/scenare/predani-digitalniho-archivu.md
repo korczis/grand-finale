@@ -9,6 +9,8 @@ weight = 1
 actors = ["Jana (vymyšlená postava)", "Její přátelé Ana, Ben a Cyril", "Tři nezávislé servery (simulované)", "Příjemce: Janin bratr"]
 alt = "en/use-cases/digital-archive-handover/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/family-archive-handover.scenario.json --json"
+editor = "simulace/"
 id = "archive-handover"
 inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná potvrzení přátel „nezastihl/a jsem ji“", "Souhlas dvou ze tří serverů v prvním kole"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "scenare/predani-digitalniho-archivu/"
 recipients = "Archiv dostane jen Janin bratr (v simulaci). Dcera z tohoto plánu nedostane nic: žádný jeho krok dopis nepředává a samostatné podmínky pro dopis jsou zatím jen navržené. Nikdo jiný nedostane nic."
 sim_path = "simulace/predani-digitalniho-archivu/"
 situation = "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala."
-table = [["Běžný průběh", "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala.", "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru plán eviduje, ale žádný jeho krok ho nepředává."], ["Výjimka", "Jana se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá"], ["Výjimka", "U jedné cesty nejde ověřit, že fungovala", "Neznámý stav, plán počká"], ["Výjimka", "Potvrdí jen jeden přítel", "Přátelé se neshodli, plán počká"]]
+table = [["Běžný průběh", "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala.", "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru plán eviduje, ale žádný jeho krok ho nepředává.", ["Dojde k předání (simulace)"]], ["Výjimka", "Jana se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "U dvou ze tří cest nejde ověřit, že fungovaly", "Neznámý stav, plán počká", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden přítel", "Potvrzení je málo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
 title_tag = "Předání digitálního archivu určenému příjemci · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
@@ -872,6 +875,10 @@ id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

@@ -9,6 +9,8 @@ weight = 5
 actors = ["Nodes A, B, C (simulated)", "Friends", "Recipients"]
 alt = "scenare/obnova-po-ztrate-spojeni/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/partition-recovery.scenario.json --json"
+editor = "en/simulate/"
 id = "recovery-after-outage"
 inputs = ["Node C offline in round 0", "Node B with a stale view in round 0"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/recovery-after-lost-connection/"
 recipients = "Recipients receive the synthetic document only after agreement and the hold."
 sim_path = "en/simulate/recovery-after-lost-connection/"
 situation = "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered."
-table = [["Normal course", "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered.", "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id."], ["Exception", "Disagreement in the last round too", "Pause"], ["Exception", "A stand-down during the rounds", "Action cancelled"]]
+table = [["Normal course", "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered.", "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id.", ["The handover happens (simulated)"]], ["Exception", "Disagreement in the last round too", "Pause", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Recovery after a lost connection"
 title_tag = "Recovery after a lost connection · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -226,6 +229,10 @@ id = "simulator"
 path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

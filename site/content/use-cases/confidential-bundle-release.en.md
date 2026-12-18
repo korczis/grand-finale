@@ -9,7 +9,9 @@ weight = 4
 actors = ["Principal (synthetic)", "Friends", "Nodes A, B, C", "Recipients: an editor and a lawyer (synthetic)"]
 alt = "scenare/predani-duverneho-balicku/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/cancel-during-hold.scenario.json --json"
 connectors_detection = []
+editor = "en/simulate/"
 id = "confidential-bundle"
 inputs = ["Verified silence and the friends' quorum", "Node agreement", "A signed stand-down during the hold"]
 kind = "use_case"
@@ -21,9 +23,10 @@ path = "en/use-cases/confidential-bundle-release/"
 recipients = "The recipients receive nothing."
 sim_path = "en/simulate/confidential-bundle-release/"
 situation = "Every condition holds and a 24-hour hold is running. The principal signs a stand-down."
-table = [["Normal course", "Every condition holds and a 24-hour hold is running. The principal signs a stand-down.", "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."], ["Exception", "A stand-down signed with another key", "Rejected, the handover continues"], ["Exception", "A stand-down after the handover", "Recorded as late; history is not rewritten"]]
+table = [["Normal course", "Every condition holds and a 24-hour hold is running. The principal signs a stand-down.", "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated.", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down signed with another key", "Rejected, the handover continues", ["The handover happens (simulated)"]], ["Exception", "A stand-down after the handover", "Recorded as late; history is not rewritten", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
 title_tag = "A confidential bundle and a stand-down in the hold · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
@@ -579,6 +582,10 @@ id = "separate-effect-conditions"
 path = "en/features/separate-effect-conditions/"
 status = "proposed"
 title = "Separate conditions per effect"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

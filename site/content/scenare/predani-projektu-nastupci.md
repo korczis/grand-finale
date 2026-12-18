@@ -9,8 +9,10 @@ weight = 12
 actors = ["Marek, jediný správce (vymyšlená postava)", "Strážci: Eva (spolusprávkyně), Filip (přispěvatel), Gita (přítelkyně)", "Tři nezávislé servery (simulované)", "Příjemce: jmenovaný nástupce"]
 alt = "en/use-cases/project-handover-to-successor/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/maintainer-handover.scenario.json --json"
 connectors_detection = []
 connectors_release = []
+editor = "simulace/"
 id = "maintainer-handover"
 inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná potvrzení „nezastihl/a jsem ho“", "Souhlas dvou ze tří serverů, pak 72 hodin ochranné lhůty"]
 kind = "use_case"
@@ -22,9 +24,10 @@ path = "scenare/predani-projektu-nastupci/"
 recipients = "Předávací postup dostane jen jmenovaný nástupce (v simulaci). Repozitář, registr balíčků ani nasazení se nemění: převod podle pravidel forge je samostatný krok, který dnes nic neprovede."
 sim_path = "simulace/predani-projektu-nastupci/"
 situation = "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval."
-table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo."], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá"], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá"], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká"]]
+table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo.", ["Dojde k předání (simulace)"]], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá", ["Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenovanému nástupci"
 title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
 description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
@@ -68,6 +71,10 @@ id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

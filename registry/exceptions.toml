@@ -1,0 +1,191 @@
+# Every exception in a use case's decision table is proved by at least one engine run: the use
+# case's own scenario with a small change, and the end it must reach. `cargo xtask gen` replays
+# each one and refuses a row without a run, a run without a row and a run that ends otherwise
+# (xtask/src/exceptions.rs). The table shows the end the engine reached, never a typed one.
+#
+# row      the exception's condition exactly as `en.exceptions` in use_cases.toml says it
+# without  events of the scenario left out: each entry drops every event that has all its fields
+# with     events added (grand-finale.scenario/v1)
+# until, coordinators, policy   replace the scenario's own, or one policy's source in its plan
+# expect   the scenario contract's own expectation
+
+[[run]]
+use_case = "archive-handover"
+row = "Jana answers any time before the hold ends"
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "archive-handover"
+row = "Jana answers any time before the hold ends"
+with = [{ cycle = 0, after = "9d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "archive-handover"
+row = "Jana answers any time before the hold ends"
+with = [{ cycle = 0, after = "11d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["coordination.agreed", "evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "archive-handover"
+row = "Two of the three channels cannot be shown to have worked"
+without = [{ do = "health", channel = "ch.sms" }, { do = "health", channel = "ch.git" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["window.unknown_observation"] }
+
+[[run]]
+use_case = "archive-handover"
+row = "Only one friend confirms"
+without = [{ do = "attest", friend = "friend.ben" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["quorum.unmet"] }
+
+[[run]]
+use_case = "friend-confirmation"
+row = "Attestation for another plan revision"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "contact", tamper = "wrong_digest" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.signature_mismatch"], absent_rules = ["attestation.contact"] }
+
+[[run]]
+use_case = "friend-confirmation"
+row = "Attestation after the friends' window"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "10d1h", do = "attest", friend = "friend.ana", observation = "contact" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, absent_rules = ["attestation.contact"] }
+
+[[run]]
+use_case = "friend-confirmation"
+row = "The same friend attests both ways"
+without = [{ do = "attest" }]
+with = [
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "no_contact" },
+  { cycle = 0, after = "8d6h", do = "attest", friend = "friend.ana", observation = "contact" },
+]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["attestation.conflicting", "quorum.conflict"] }
+
+[[run]]
+use_case = "contact-outage"
+row = "The principal answers by e-mail"
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.email" }]
+expect = { state = "awaiting", cycles = ["confirmed"], rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "contact-outage"
+row = "All channels healthy, no answer"
+without = [{ do = "health", channel = "ch.sms" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy" },
+]
+expect = { state = "awaiting", cycles = ["pending"], intents = { simulated_escalation_notice = 1, simulated_release = 0 }, rules = ["window.elapsed_healthy", "attestation.escalated"] }
+
+[[run]]
+use_case = "confidential-bundle"
+row = "A stand-down signed with another key"
+without = [{ do = "cancel" }]
+with = [{ cycle = 0, after = "10d12h", do = "cancel", tamper = "wrong_key" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["evidence.rejected.signature_mismatch"], absent_rules = ["cancel.stand_down"] }
+
+[[run]]
+use_case = "confidential-bundle"
+row = "A stand-down after the handover"
+without = [{ do = "cancel" }]
+with = [{ cycle = 0, after = "11d2h", do = "cancel" }]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["cancel.after_effect"] }
+
+[[run]]
+use_case = "recovery-after-outage"
+row = "Disagreement in the last round too"
+coordinators = { "coord.b" = { stale_rounds = [0, 1] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["coordination.disagreement", "coordination.pause"] }
+
+[[run]]
+use_case = "no-node-agreement"
+row = "One node returns in round 1"
+coordinators = { "coord.b" = { offline_rounds = [0] }, "coord.c" = { offline_rounds = [0, 1] } }
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["coordination.round_failed", "coordination.agreed"] }
+
+[[run]]
+use_case = "late-reply"
+row = "A reply to another cycle's challenge"
+without = [{ do = "confirm" }]
+with = [{ cycle = 0, after = "8d", do = "confirm", channel = "ch.git", tamper = "wrong_cycle" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, absent_rules = ["evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "late-reply"
+row = "A reply after the effect"
+without = [{ do = "confirm" }]
+with = [
+  { cycle = 0, after = "8d6h", do = "attest", friend = "friend.ben", observation = "no_contact" },
+  { cycle = 0, after = "11d2h", do = "confirm", channel = "ch.git" },
+]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["cancel.after_effect"] }
+
+[[run]]
+use_case = "forged-replies"
+row = "The same reply delivered twice"
+without = [{ do = "confirm", cycle = 0 }]
+with = [{ cycle = 0, after = "1d", do = "confirm", channel = "ch.git", repeat = 2 }]
+until = "8d"
+expect = { state = "awaiting", cycles = ["confirmed"], rules = ["evidence.duplicate", "window.confirmed"] }
+
+[[run]]
+use_case = "activity-not-proof"
+row = "A signed reply carried by a commit"
+with = [{ cycle = 0, after = "5d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], rules = ["evidence.ignored.activity_is_not_confirmation", "window.confirmed"] }
+
+[[run]]
+use_case = "cautious-policy"
+row = "The policy proposes a lower threshold"
+policy = { id = "policy.cautious", source = "fn route(ctx) { \"escalate\" } fn grace_hours(ctx) { 72 } fn threshold(ctx) { 1 }" }
+until = "13d"
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["rhai.policy.cautious.threshold"] }
+
+[[run]]
+use_case = "regular-check-in"
+row = "A reply to an old challenge"
+without = [{ do = "confirm", cycle = 1 }]
+with = [{ cycle = 1, after = "1d", do = "replay", channel = "ch.git", of_cycle = 0 }]
+until = "16d"
+expect = { state = "awaiting", cycles = ["confirmed", "pending"], rules = ["evidence.duplicate"] }
+
+[[run]]
+use_case = "regular-check-in"
+row = "Only activity (a commit without the challenge signature)"
+without = [{ do = "confirm" }]
+with = [{ cycle = 0, after = "1d", do = "activity", source = "git_commit" }]
+until = "3d"
+expect = { state = "awaiting", cycles = ["pending"], rules = ["evidence.ignored.activity_is_not_confirmation"] }
+
+[[run]]
+use_case = "maintainer-handover"
+row = "Marek answers any time before the hold ends"
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_release = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "maintainer-handover"
+row = "Marek answers any time before the hold ends"
+with = [{ cycle = 0, after = "11d", do = "confirm", channel = "ch.git" }]
+expect = { state = "awaiting", cycles = ["cancelled"], intents = { simulated_release = 0 }, rules = ["coordination.agreed", "evidence.accepted.late_confirmation"] }
+
+[[run]]
+use_case = "maintainer-handover"
+row = "Someone sends a forged reply or attestation"
+with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.git", tamper = "wrong_key" }]
+expect = { state = "effected", cycles = ["effected"], rules = ["evidence.rejected.signature_mismatch"], absent_rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "maintainer-handover"
+row = "Someone sends a forged reply or attestation"
+without = [{ do = "attest", friend = "friend.filip" }]
+with = [{ cycle = 0, after = "8d6h", do = "attest", friend = "friend.filip", observation = "no_contact", tamper = "wrong_key" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["evidence.rejected.signature_mismatch", "quorum.unmet"] }
+
+[[run]]
+use_case = "maintainer-handover"
+row = "Only one trusted contact confirms"
+without = [{ do = "attest", friend = "friend.filip" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["quorum.unmet"] }

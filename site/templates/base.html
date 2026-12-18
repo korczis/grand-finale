@@ -65,13 +65,17 @@
   } catch (e) {}
 </script>
 <script defer src="{{ get_url(path='js/site.js', cachebust=true) }}"></script>
-{%- if ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate" or ex.kind == "how") %}
+{%- if ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case" or ex.kind == "list-simulate" or ex.kind == "how") %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
 {%- endif %}
-{%- if ex.graph_src is defined or (ex.kind is defined and ex.kind == "simulation") %}
+{%- if ex.graph_src is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case")) %}
 <script defer src="{{ get_url(path='js/gf-graph.js', cachebust=true) }}"></script>
 {%- endif %}
 <script defer src="{{ base }}vendor/alpine.min.js"></script>
+{%- if ex.kind is defined and ex.kind == "use_case" %}
+{#- The same layer as the rule it undoes: an important rule in a layer wins over one outside. -#}
+<noscript><style>@layer base{[data-view][x-cloak]{display:block!important}}</style></noscript>
+{%- endif %}
 </head>
 <body class="bg-neutral-primary-soft text-body antialiased" data-base="{{ base }}" data-lang="{{ lang }}">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-base focus:bg-neutral-primary focus:px-4 focus:py-2 focus:text-heading focus:shadow">{{ trans(key="skip", lang=lang) }}</a>

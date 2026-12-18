@@ -9,7 +9,9 @@ weight = 9
 actors = ["Autor plánu", "Automaty a skenery"]
 alt = "en/use-cases/activity-is-not-proof/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/automated-activity.scenario.json --json"
 connectors_release = []
+editor = "simulace/"
 id = "activity-not-proof"
 inputs = ["Git commit", "Naplánovaný příspěvek", "Transakce na blockchainu", "Otevření odkazu skenerem"]
 kind = "use_case"
@@ -21,9 +23,10 @@ path = "scenare/aktivita-neni-potvrzeni/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/aktivita-neni-potvrzeni/"
 situation = "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
-table = [["Běžný průběh", "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví.", "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez shody přátel se plán pozastaví."], ["Výjimka", "Podepsaná odpověď nesená commitem", "Platná, pokud je vázaná na výzvu"]]
+table = [["Běžný průběh", "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví.", "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez shody přátel se plán pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Podepsaná odpověď nesená commitem", "Platná, pokud je vázaná na výzvu", ["Cyklus se v klidu uzavře"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
 title_tag = "Aktivita není potvrzení · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -164,6 +167,10 @@ id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."

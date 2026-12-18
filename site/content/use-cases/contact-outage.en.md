@@ -9,6 +9,8 @@ weight = 3
 actors = ["Principal (synthetic)", "Channel monitors (simulated)"]
 alt = "scenare/vypadek-kontaktu/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/channel-outage.scenario.json --json"
+editor = "en/simulate/"
 id = "contact-outage"
 inputs = ["E-mail healthy for the whole window", "SMS healthy for 2 days, then down", "Git: no reports"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/contact-outage/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/contact-outage/"
 situation = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
-table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released."], ["Exception", "The principal answers by e-mail", "Confirmed"], ["Exception", "All channels healthy, no answer", "Verified silence, escalation"]]
+table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released.", ["The system stops and waits for a person"]], ["Exception", "The principal answers by e-mail", "Confirmed", ["The cycle closes calmly"]], ["Exception", "All channels healthy, no answer", "Verified silence, escalation", ["The cycle keeps running"]]]
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
 title_tag = "Contact outage: unknown, not escalation · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -304,6 +307,10 @@ id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d"]
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

@@ -9,6 +9,8 @@ weight = 10
 actors = ["Autor plánu", "Přátelé", "Pravidlo plánu"]
 alt = "en/use-cases/cautious-policy/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/cautious-policy.scenario.json --json"
+editor = "simulace/"
 id = "cautious-policy"
 inputs = ["Ověřené mlčení ve dvou cyklech", "Dvě potvrzení přátel „nezastihl/a jsem“"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "scenare/opatrna-politika/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/opatrna-politika/"
 situation = "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
-table = [["Běžný průběh", "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious.", "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví."], ["Výjimka", "Pravidlo navrhne nižší práh", "Hostitel odmítne, pauza"]]
+table = [["Běžný průběh", "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious.", "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Pravidlo navrhne nižší práh", "Hostitel odmítne, pauza", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Stejné mlčení, opatrnější pravidlo"
 title_tag = "Stejné mlčení, opatrnější pravidlo · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
@@ -542,6 +545,10 @@ id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"
 title = "Editor plánu"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "missed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
 
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."

@@ -9,6 +9,8 @@ weight = 6
 actors = ["Server A", "Nedostupné servery B a C"]
 alt = "en/use-cases/no-node-agreement/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/no-agreement.scenario.json --json"
+editor = "simulace/"
 id = "no-node-agreement"
 inputs = ["Servery B a C mimo provoz v kolech 0 a 1"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "scenare/nedosazena-shoda-uzlu/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/nedosazena-shoda-uzlu/"
 situation = "Přátelé dosáhli shody, ale servery B a C neodpovídají v žádném kole."
-table = [["Běžný průběh", "Přátelé dosáhli shody, ale servery B a C neodpovídají v žádném kole.", "Obě kola selžou po termínu; plán se pozastaví."], ["Výjimka", "Jeden server se vrátí v kole 1", "Shoda 2 ze 3, pokračuje se"]]
+table = [["Běžný průběh", "Přátelé dosáhli shody, ale servery B a C neodpovídají v žádném kole.", "Obě kola selžou po termínu; plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Jeden server se vrátí v kole 1", "Shoda 2 ze 3, pokračuje se", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Nedosažená shoda serverů vede na pauzu"
 title_tag = "Nedosažená shoda serverů vede na pauzu · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
@@ -488,6 +491,10 @@ id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+11d", "+11d", "+11d1h", "+12d"]
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

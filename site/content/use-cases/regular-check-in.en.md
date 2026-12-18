@@ -10,7 +10,9 @@ actors = ["Principal (synthetic)"]
 alt = "scenare/bezne-potvrzeni/"
 alt_lang = "cs"
 audiences = []
+cli = "grand-finale simulate fixtures/scenarios/timely-confirmation.scenario.json --json"
 connectors_release = []
+editor = "en/simulate/"
 id = "regular-check-in"
 inputs = ["A challenge every 14 days, a 7-day window", "A reply bound to the plan, cycle and challenge"]
 kind = "use_case"
@@ -22,9 +24,10 @@ path = "en/use-cases/regular-check-in/"
 recipients = "Nobody receives anything; neither friends nor recipients learn about the cycle."
 sim_path = "en/simulate/regular-check-in/"
 situation = "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code."
-table = [["Normal course", "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code.", "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent."], ["Exception", "A reply to an old challenge", "Rejected; the window keeps running"], ["Exception", "Only activity (a commit without the challenge signature)", "Confirms nothing; the window keeps running"]]
+table = [["Normal course", "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code.", "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent.", ["The cycle closes calmly"]], ["Exception", "A reply to an old challenge", "Not counted; the window keeps running", ["The cycle keeps running"]], ["Exception", "Only activity (a commit without the challenge signature)", "Confirms nothing; the window keeps running", ["The cycle keeps running"]]]
 timeline_alt = "Timeline (derived from the simulation): A regular check-in: you answer and nothing happens"
 title_tag = "A regular check-in: you answer and nothing happens · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -261,6 +264,10 @@ id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
+offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

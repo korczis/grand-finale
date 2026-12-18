@@ -14,7 +14,9 @@ for (const [lang, home] of [['cs', BASE], ['en', `${BASE}en/`]]) {
     await expect(page.locator('[data-consequence]')).toHaveCount(3);
     await page.locator('section[aria-labelledby=use-case] a').first().click();
     expect(page.url()).not.toBe(audience);
-    await expect(page.locator('table')).toBeVisible();
+    // The decisions are one of the scenario's views; its links below stay whichever view is open.
+    await page.getByRole('tab').nth(3).click();
+    await expect(page.locator('#view-decisions table')).toBeVisible();
     await page.locator('section[aria-labelledby=rules] a').first().click();
     await expect(page.locator('#engine code').first()).toBeVisible();
     await page.locator('#applied a[href*="step="]').first().click();

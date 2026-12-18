@@ -9,6 +9,8 @@ weight = 2
 actors = ["Principal (synthetic)", "Friend Ana"]
 alt = "scenare/potvrzeni-pritelem/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/friend-confirms-contact.scenario.json --json"
+editor = "en/simulate/"
 id = "friend-confirmation"
 inputs = ["Channel health reports", "A signed contact attestation bound to the plan, cycle and the friends' challenge"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/friend-confirmation/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/friend-confirmation/"
 situation = "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal."
-table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule."], ["Exception", "Attestation for another plan revision", "Rejected"], ["Exception", "Attestation after the friends' window", "Not counted"], ["Exception", "The same friend attests both ways", "Abstention and a flag, pause"]]
+table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule.", ["The cycle closes calmly"]], ["Exception", "Attestation for another plan revision", "Rejected", ["The system stops and waits for a person"]], ["Exception", "Attestation after the friends' window", "Not counted", ["The system stops and waits for a person"]], ["Exception", "The same friend attests both ways", "Abstention and a flag, pause", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): A friend's confirmation closes the cycle"
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
@@ -170,6 +173,10 @@ id = "escalation-grace"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "confirmed"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

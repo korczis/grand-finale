@@ -21,8 +21,8 @@ cs.actors = ["Jana (vymyšlená postava)", "Její přátelé Ana, Ben a Cyril", 
 en.actors = ["Jana (a made-up character)", "Her friends Ana, Ben and Cyril", "Three independent nodes (simulated)", "Recipient: Jana's brother"]
 cs.inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná potvrzení přátel „nezastihl/a jsem ji“", "Souhlas dvou ze tří serverů v prvním kole"]
 en.inputs = ["A challenge every 14 days, 7 days to answer", "Proof that every channel worked the whole time", "Two friends' signed \"I could not reach her\"", "Two of three nodes agreeing in the first round"]
-cs.exceptions = [["Jana se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá"], ["U jedné cesty nejde ověřit, že fungovala", "Neznámý stav, plán počká"], ["Potvrdí jen jeden přítel", "Přátelé se neshodli, plán počká"]]
-en.exceptions = [["Jana answers any time before the hold ends", "The cycle closes, nothing is released"], ["One channel cannot be shown to have worked", "Unknown, the plan waits"], ["Only one friend confirms", "The friends do not agree, the plan waits"]]
+cs.exceptions = [["Jana se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá"], ["U dvou ze tří cest nejde ověřit, že fungovaly", "Neznámý stav, plán počká"], ["Potvrdí jen jeden přítel", "Potvrzení je málo, plán počká"]]
+en.exceptions = [["Jana answers any time before the hold ends", "The cycle closes, nothing is released"], ["Two of the three channels cannot be shown to have worked", "Unknown, the plan waits"], ["Only one friend confirms", "Too few confirmations, the plan waits"]]
 cs.recipients = "Archiv dostane jen Janin bratr (v simulaci). Dcera z tohoto plánu nedostane nic: žádný jeho krok dopis nepředává a samostatné podmínky pro dopis jsou zatím jen navržené. Nikdo jiný nedostane nic."
 en.recipients = "Only Jana's brother receives the archive (simulated). Her daughter gets nothing from this plan: no step of it hands the letter over, and separate conditions for the letter are only proposed so far. Nobody else receives anything."
 
@@ -117,8 +117,8 @@ cs.actors = ["Servery A, B, C (simulované)", "Přátelé", "Příjemci"]
 en.actors = ["Nodes A, B, C (simulated)", "Friends", "Recipients"]
 cs.inputs = ["Server C mimo provoz v kole 0", "Server B se zastaralým pohledem v kole 0"]
 en.inputs = ["Node C offline in round 0", "Node B with a stale view in round 0"]
-cs.exceptions = [["Neshoda i v posledním kole", "Pauza"], ["Odvolání během kol", "Akce zrušena"]]
-en.exceptions = [["Disagreement in the last round too", "Pause"], ["A stand-down during the rounds", "Action cancelled"]]
+cs.exceptions = [["Neshoda i v posledním kole", "Pauza"]]
+en.exceptions = [["Disagreement in the last round too", "Pause"]]
 cs.recipients = "Příjemci dostanou syntetický dokument až po shodě a ochranné lhůtě."
 en.recipients = "Recipients receive the synthetic document only after agreement and the hold."
 
@@ -165,8 +165,8 @@ cs.actors = ["Ty (autor plánu)", "Přátelé"]
 en.actors = ["Principal", "Friends"]
 cs.inputs = ["Podepsaná odpověď na výzvu cyklu 0 doručená po konci okna"]
 en.inputs = ["A signed reply to cycle 0's challenge delivered after the window"]
-cs.exceptions = [["Odpověď na výzvu jiného cyklu", "Odmítnuta"], ["Odpověď až po účinku", "Zaznamenána jako pozdní"]]
-en.exceptions = [["A reply to another cycle's challenge", "Rejected"], ["A reply after the effect", "Recorded as late"]]
+cs.exceptions = [["Odpověď na výzvu jiného cyklu", "Nepočítá se"], ["Odpověď až po účinku", "Zaznamenána jako pozdní"]]
+en.exceptions = [["A reply to another cycle's challenge", "Not counted"], ["A reply after the effect", "Recorded as late"]]
 cs.recipients = "Příjemci nic nedostanou."
 en.recipients = "Recipients receive nothing."
 
@@ -261,8 +261,8 @@ cs.actors = ["Ty (vymyšlený autor plánu)"]
 en.actors = ["Principal (synthetic)"]
 cs.inputs = ["Výzva každých 14 dní, okno 7 dní", "Odpověď vázaná na plán, cyklus a výzvu"]
 en.inputs = ["A challenge every 14 days, a 7-day window", "A reply bound to the plan, cycle and challenge"]
-cs.exceptions = [["Odpověď na starou výzvu", "Odmítnuta, okno běží dál"], ["Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál"]]
-en.exceptions = [["A reply to an old challenge", "Rejected; the window keeps running"], ["Only activity (a commit without the challenge signature)", "Confirms nothing; the window keeps running"]]
+cs.exceptions = [["Odpověď na starou výzvu", "Nepočítá se, okno běží dál"], ["Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál"]]
+en.exceptions = [["A reply to an old challenge", "Not counted; the window keeps running"], ["Only activity (a commit without the challenge signature)", "Confirms nothing; the window keeps running"]]
 cs.recipients = "Nikdo nic nedostane; přátelé ani příjemci se o cyklu nedozví."
 en.recipients = "Nobody receives anything; neither friends nor recipients learn about the cycle."
 

@@ -9,7 +9,9 @@ weight = 4
 actors = ["Autorka plánu (vymyšlená)", "Přátelé", "Servery A, B, C", "Příjemci: editor a právník (vymyšlení)"]
 alt = "en/use-cases/confidential-bundle-release/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/cancel-during-hold.scenario.json --json"
 connectors_detection = []
+editor = "simulace/"
 id = "confidential-bundle"
 inputs = ["Ověřené mlčení a shoda přátel", "Shoda serverů", "Podepsané odvolání během ochranné lhůty"]
 kind = "use_case"
@@ -21,9 +23,10 @@ path = "scenare/predani-duverneho-balicku/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/predani-duverneho-balicku/"
 situation = "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání."
-table = [["Běžný průběh", "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání.", "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."], ["Výjimka", "Odvolání podepsané cizím klíčem", "Odmítnuto, předání pokračuje"], ["Výjimka", "Odvolání po předání", "Zaznamená se jako pozdní, historie se nepřepisuje"]]
+table = [["Běžný průběh", "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání.", "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání podepsané cizím klíčem", "Odmítnuto, předání pokračuje", ["Dojde k předání (simulace)"]], ["Výjimka", "Odvolání po předání", "Zaznamená se jako pozdní, historie se nepřepisuje", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
 title_tag = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
@@ -579,6 +582,10 @@ id = "separate-effect-conditions"
 path = "funkce/samostatne-podminky-ucinku/"
 status = "proposed"
 title = "Samostatné podmínky každého účinku"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

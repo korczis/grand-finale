@@ -9,6 +9,8 @@ weight = 5
 actors = ["Servery A, B, C (simulované)", "Přátelé", "Příjemci"]
 alt = "en/use-cases/recovery-after-lost-connection/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/partition-recovery.scenario.json --json"
+editor = "simulace/"
 id = "recovery-after-outage"
 inputs = ["Server C mimo provoz v kole 0", "Server B se zastaralým pohledem v kole 0"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "scenare/obnova-po-ztrate-spojeni/"
 recipients = "Příjemci dostanou syntetický dokument až po shodě a ochranné lhůtě."
 sim_path = "simulace/obnova-po-ztrate-spojeni/"
 situation = "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená."
-table = [["Běžný průběh", "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená.", "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem."], ["Výjimka", "Neshoda i v posledním kole", "Pauza"], ["Výjimka", "Odvolání během kol", "Akce zrušena"]]
+table = [["Běžný průběh", "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená.", "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem.", ["Dojde k předání (simulace)"]], ["Výjimka", "Neshoda i v posledním kole", "Pauza", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 title_tag = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+views = ["story", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -226,6 +229,10 @@ id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
