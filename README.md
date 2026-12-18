@@ -265,6 +265,7 @@ MIT.
 | [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-cli, crates/gf-wasm, xtask. |
 | [GEMINI.md](GEMINI.md) | GEMINI.md |
 | [LICENSE](LICENSE) | — |
+| [PROGRESS.md](PROGRESS.md) | Progress of the next clean push (M015) |
 | [SECURITY.md](SECURITY.md) | What a security report about Grand Finale covers while every effect is simulated, what counts as a vulnerability, how to report one privately and which versions are supported. |
 | [package-lock.json](package-lock.json) | — |
 | [package.json](package.json) | The Grand Finale documentation site: the README tree rendered by Zola with Flowbite 4, Alpine.js and ECharts. |
