@@ -26,7 +26,9 @@ feature only. The validator binds every plan edge as a port binding and asks
 `workflow::planner::topo_order` for Kahn's order: a plan that is not acyclic is the error `cycle`,
 and the order becomes `inferred.order`. Over the same edges, weighted by the least time each outcome
 takes, `workflow::search` finds the soonest an effect can happen (`gf_model::soonest`): a lower bound
-that tests compare with a walk over every route and with every recorded effect. The CI refuses a `Cargo.lock` that names a
+that tests compare with a walk over every route and with every recorded effect. The public tool `validate_plan`
+also returns the question itself (`second_opinion`), so a client with AlgoGlyph's MCP server connected
+can have the bound found again by another implementation. The CI refuses a `Cargo.lock` that names a
 source other than crates.io and this AlgoGlyph repository.
 
 ## Majordomus

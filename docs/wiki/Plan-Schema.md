@@ -98,6 +98,7 @@ by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_pat
 | `inferred.action_paths` | Distinct schedule-to-action paths. |
 | `inferred.unreachable` | Nodes not reachable from the schedule. |
 | `inferred.soonest` | For each action of a valid plan, the least time from a due check-in to its effect and the route that takes it. A lower bound, never a forecast. |
+| `inferred.waits` | The plan's edges with the least time along each, in seconds: the graph `inferred.soonest` is found in, in the form AlgoGlyph's tools read. |
 
 ### Error codes
 
