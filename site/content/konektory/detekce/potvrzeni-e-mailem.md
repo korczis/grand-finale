@@ -18,8 +18,8 @@ id = "email-check-in"
 kind = "connector"
 lang = "cs"
 lead = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
-og_alt = "Pravidelné potvrzení e-mailem: odpověď na výzvu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy…"
-og_image = "social/cs/connector-email-check-in.png"
+og_alt = "Pravidelné potvrzení e-mailem: odpověď na výzvu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy…"
+og_image = "social/cs/connector-email-check-in.jpg"
 path = "konektory/detekce/potvrzeni-e-mailem/"
 readers = ["family-friends", "digital-legacy", "living-alone", "family-business", "researchers"]
 role = "transport"
@@ -210,6 +210,18 @@ title = "Předání kryptografických klíčů"
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
+
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
 
 [[extra.related]]
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."

@@ -15,8 +15,8 @@ graph_src = "gen/graph/arch-threat-model.cs.json"
 id = "threat-model"
 kind = "architecture"
 lang = "cs"
-og_alt = "Model hrozeb a soukromí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co systém chrání a co ne: podvržené a znovu použité důkazy, výpadky, nátlak, kompromitace…"
-og_image = "social/cs/architecture-threat-model.png"
+og_alt = "Model hrozeb a soukromí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co systém chrání a co ne: podvržené a znovu použité důkazy, výpadky, nátlak, kompromitace poskytovatele…"
+og_image = "social/cs/architecture-threat-model.jpg"
 path = "architektura/model-hrozeb/"
 question = "Proti čemu Grand Finale chrání a proti čemu ne?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -62,6 +62,18 @@ path = ""
 [[extra.crumbs]]
 label = "Mechanismy a principy"
 path = "architektura/"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.sources]]
 path = ".ai/repo/adrs/0009-threshold-custody.md"

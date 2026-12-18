@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
-og_alt = "Časově omezené odkazy k souborům v úložišti typu S3 – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v…"
-og_image = "social/cs/connector-object-storage-delivery.png"
+og_alt = "Časově omezené odkazy k souborům v úložišti typu S3 – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v…"
+og_image = "social/cs/connector-object-storage-delivery.jpg"
 path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
 readers = ["journalists", "digital-legacy", "researchers"]
 reversibility = "revocable"
@@ -280,11 +280,6 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
 
 [[extra.tags]]
 id = "server-agreement"

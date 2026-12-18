@@ -14,8 +14,8 @@ id = "handover"
 kind = "topic"
 lang = "cs"
 lead = "K předání vede jediná cesta: ověřené ticho, potvrzení přátel, shoda serverů a ochranná lhůta. Dnes je každé předání jen simulace a nic se neodešle."
-og_alt = "Bezpečné předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co všechno musí platit, než se něco předá, kdo co dostane a proč se to stane jen jednou."
-og_image = "social/cs/topic-handover.png"
+og_alt = "Bezpečné předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co všechno musí platit, než se něco předá, kdo co dostane a proč se to stane jen jednou."
+og_image = "social/cs/topic-handover.jpg"
 path = "temata/bezpecne-predani/"
 readers = ["everyone"]
 title_tag = "Bezpečné předání · Grand Finale"
@@ -518,6 +518,14 @@ title = "Tvoje pravidla a meze"
 description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.read_in]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.tags]]
 id = "handover"

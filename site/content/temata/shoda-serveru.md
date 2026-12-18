@@ -14,8 +14,8 @@ id = "server-agreement"
 kind = "topic"
 lang = "cs"
 lead = "Plán běží na několika serverech a účinek chce podpis většiny. Odříznutý server se nikdy nerozhodne sám: bez shody se plán pozastaví."
-og_alt = "Servery se musí shodnout – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Proč jeden server sám nerozhodne, co se stane při výpadku a jak se plán po spojení vrátí."
-og_image = "social/cs/topic-server-agreement.png"
+og_alt = "Servery se musí shodnout – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Proč jeden server sám nerozhodne, co se stane při výpadku a jak se plán po spojení vrátí."
+og_image = "social/cs/topic-server-agreement.jpg"
 path = "temata/shoda-serveru/"
 readers = ["everyone"]
 title_tag = "Servery se musí shodnout · Grand Finale"
@@ -447,6 +447,14 @@ title = "Tvoje pravidla a meze"
 description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.read_in]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.tags]]
 id = "server-agreement"

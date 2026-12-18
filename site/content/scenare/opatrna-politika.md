@@ -15,8 +15,8 @@ id = "cautious-policy"
 inputs = ["[Ověřené mlčení](/grand-finale/slovnik/#verified-silence) ve dvou cyklech", "Dvě [potvrzení](/grand-finale/slovnik/#confirmation) [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem“"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Stejné mlčení, opatrnější pravidlo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit…"
-og_image = "social/cs/use-case-cautious-policy.png"
+og_alt = "Stejné mlčení, opatrnější pravidlo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni…"
+og_image = "social/cs/use-case-cautious-policy.jpg"
 outcome = "[Cyklus](/grand-finale/slovnik/#cycle) 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a [plán](/grand-finale/slovnik/#plan) se pozastaví."
 path = "scenare/opatrna-politika/"
 readers = ["self-hosters"]
@@ -1060,6 +1060,10 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 edges = ["", "", "challenge:window", "window:policy", "policy:missed", "missed:challenge.2", "missed:challenge.2", "challenge.2:window.2", "window.2:policy.2", "policy.2:friends", "policy.2:friends", "step-12:friends.2", "step-13:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
 nodes = ["challenge", "challenge", "window", "policy", "missed", "challenge.2", "challenge.2", "window.2", "policy.2", "friends", "friends", "step-12", "step-13", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."

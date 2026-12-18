@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "cs"
 lead = "Přítel je člověk, kterého se plán zeptá, když se neozveš. Neodpovídá za tebe: podepíše jen to, co sám zjistil."
 motives = ["Chce ti pomoct, aby vybitý telefon nebo dovolená nic nespustily jen proto, že se nikdo nezeptal.", "Ví, že jeho slovo má váhu: bez shody přátel se plán dál nepohne.", "Nemusí hádat ani rozhodovat za tebe; potvrzuje jen to, co sám zjistil."]
-og_alt = "Důvěryhodný přítel: podepíše, jestli tě zastihl – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani…"
-og_image = "social/cs/people-trusted-friend.png"
+og_alt = "Důvěryhodný přítel: podepíše, jestli tě zastihl – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani…"
+og_image = "social/cs/people-trusted-friend.jpg"
 path = "lide/duveryhodny-pritel/"
 portrait = "gen/person-trusted-friend.svg"
 position = [2, 7]
@@ -109,6 +109,10 @@ id = "principal"
 image = "gen/person-principal.svg"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.related]]
 key = "people"

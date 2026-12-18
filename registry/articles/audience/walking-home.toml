@@ -1,0 +1,185 @@
+# Walking home at night: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Několik pátků si zapisuj, kdy opravdu odcházíš a kdy zamykáš doma. Podle toho nastav čas otázky i okno.",
+  "Vyber dva lidi, kteří v tu hodinu zvednou telefon a nebývají spolu na stejném místě.",
+  "Sepište si společně, kdo co udělá po upozornění a kdy se volá 112.",
+  "Domluv si větu, která znamená „nemůžu mluvit“.",
+  "Zvykni si odpovídat až za zamčenými dveřmi, nikdy ne cestou.",
+  "Projdi si v simulaci večer s odpovědí i bez ní, nejlépe s oběma blízkými.",
+]
+en.checklist = [
+  "For a few Fridays, note when you really leave and when you lock your door. Set the time of the question and the window by that.",
+  "Choose two people who pick up the phone at that hour and are not usually in the same place.",
+  "Write down together who does what after a notice, and when to call 112.",
+  "Agree on a sentence that means \"I can't talk\".",
+  "Get used to answering only behind a locked door, never on the way.",
+  "Walk through an evening with an answer and one without in the simulation, ideally with both of your people.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Co je špatně na „napiš, až budeš doma“"
+en.title = "What is wrong with \"text me when you're home\""
+cs.body = """
+Skoro každý to někomu říká. A skoro každý pak usne dřív, než zpráva přijde. Když nepřijde, ráno se ukáže, že Mai jen padla do postele a zapomněla. Nikdo neudělal chybu, jen nikdo nehlídal čas. Dohoda „napiš mi“ stojí na tom, že si dva unavení lidé v noci vzpomenou na totéž.
+
+Druhá obvyklá možnost je sdílet polohu. Mai ji nechce a má k tomu dobrý důvod: kvůli jedné cestě za týden by někdo viděl všechny její večery. A tečka na mapě stejně neříká to hlavní. Může stát před domem, a přitom leží telefon v trávě.
+
+Mai chce něco menšího. Když po cestě chybí odpověď, mají si toho všimnout dva lidé, oba ve stejnou chvíli. Bez adresy, bez vysvětlování, bez domněnek. Plán se proto neptá žádných přátel, kteří by něco potvrzovali, protože tu není co předávat. Pokud chceš, aby tě lidé nejdřív sháněli a své zjištění podepsali, podívej se na [Kláru a její měsíc v horách](audience:away-for-a-while). Na noční ulici by to trvalo moc dlouho.
+"""
+en.body = """
+Almost everyone says it to somebody. And almost everyone then falls asleep before the text comes. When it does not come, it turns out in the morning that Mai just fell into bed and forgot. Nobody did anything wrong, only nobody was watching the clock. "Text me" relies on two tired people remembering the same thing at night.
+
+The other usual answer is to share your location. Mai does not want to, for a good reason: because of one walk a week, somebody would see all of her evenings. And a dot on a map does not tell you the main thing anyway. It can sit in front of the house while the phone is lying in the grass.
+
+Mai wants something smaller. When an answer is missing after the walk, two people should notice, both at the same moment. No address, no explaining, no guesses. That is why the plan asks no friends to confirm anything: there is nothing to hand over. If you would like people to look for you first and sign what they found, see [Klára and her month in the mountains](audience:away-for-a-while). On a street at night that would take far too long.
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Kdy se zeptat a komu dát vědět"
+en.title = "When to ask, and whom to tell"
+cs.body = """
+V Maině plánu odchází [otázka každý pátek](feature:regular-challenges) ve 22:30 a od té minuty běží 90 minut. Ne od chvíle, kdy Mai vyjde z práce. Plán o její směně nic neví. Když se protáhne, čas ubíhá dál. Když skončí dřív a Mai je doma už v deset, odpovědět musí stejně. Nastav si proto čas podle toho, kdy obvykle odcházíš, a k samotné cestě přidej rezervu na povídání před vchodem. Příliš krátké okno bude budit tvé blízké každý druhý pátek.
+
+Cesta k Mai vede jediná, [SMS s kódem](connector:sms-check-in). Je to jednoduché, ale bez náhrady. Když textové zprávy zrovna nefungují, plán se nemá o co opřít.
+
+Zbývá vybrat dva lidi. Mai má sestru a spolubydlící a doplňují se dobře. Spolubydlící může nakouknout do pokoje, jestli Mai dávno nespí. Sestra ví, komu ještě zavolat. Kdyby ale obě chodily v pátek na stejný koncert, neslyšel by telefon nikdo.
+
+Láká tě přidat celou partu ze skupinového chatu? Odolej. Čím víc lidí zprávu dostane, tím snáz si každý řekne, že už to určitě řeší někdo jiný. Navíc se tvoje páteční večery stanou věcí všech. Dva lidé, kteří o sobě vědí a mají na sebe číslo, zmůžou víc než deset přihlížejících.
+
+V plánu jsou oba [příjemci](guide:recipient): nic neschvalují a nic nepodepisují, jen se dozvědí, že odpověď chybí.
+"""
+en.body = """
+In Mai's plan the [question goes out every Friday](feature:regular-challenges) at 22:30, and from that minute 90 minutes are running. Not from the moment she leaves work. The plan knows nothing about her shift. If it runs over, the clock runs on. If it ends early and Mai is home by ten, she still has to answer. So set the time by when you usually leave, and to the walk itself add some room for a chat at the front door. A window that is too short will wake your people every other Friday.
+
+There is a single way to Mai, an [SMS with a code](connector:sms-check-in). That is simple, but it has no backup. If text messages happen to be down, the plan has nothing to go on.
+
+That leaves the two people. Mai has her sister and her flatmate, and they make a good pair. The flatmate can look into the bedroom and see whether Mai has been asleep for ages. The sister knows who else to ring. But if both went to the same concert on Fridays, nobody would hear a phone.
+
+Are you tempted to add the whole group chat? Resist. The more people get the message, the easier it is for each to think that someone else is surely on it. And your Friday nights become everybody's business. Two people who know of each other and have each other's number can do more than ten onlookers.
+
+In the plan both are [recipients](guide:recipient): they approve nothing and sign nothing, they only learn that an answer is missing.
+"""
+
+[[section]]
+id = "course"
+cs.title = "Jeden pátek od 22:30 do půlnoci"
+en.title = "One Friday from 22:30 to midnight"
+cs.body = """
+Ve 22:30 odejde otázka, jestli je Mai doma. SMS fungují celou dobu. Půlnoc přejde a odpověď nikde. V tu chvíli [okno končí](guide:window-closed) a plán ví jen to, že odpovědět šlo a nikdo neodpověděl. Jestli Mai spí, sedí u kamarádky nebo hledá klíče, to nezkouší uhodnout.
+
+Než se cokoli pohne, podívá se na to každý ze tří nezávislých serverů sám. Dva ze tří serverů musí vidět totéž a tady jim to zabere 2 minuty. Vypadá to jako zbytečnost, ale díky tomu tvou sestru nevzbudí jediný popletený počítač. Říká se tomu [shoda serverů](rule:node-agreement). Když nevznikne do 1 hodiny, mají servery ještě jedno kolo. Pokud se neshodnou ani v něm, plán se zastaví a nikdo se nic nedozví. Proč je to rozumnější než hádat, vysvětluje téma o tom, že se [servery musí shodnout](topic:server-agreement).
+
+Pak odejde upozornění, obě ženy dostanou totéž a jen jednou. Stojí v něm, že chybí kontakt. Není tam trasa ani slovo „nebezpečí“. Na rozmyšlenou se už nečeká, protože se nic nepředává.
+
+Celé je to ovšem jen simulace a [Mainu cestu domů si v ní můžeš projít](simulation:evening-walk) minutu po minutě. Vedle ní si pusť i večer, kdy odpověď přijde. Tak vypadá [obyčejný cyklus, o kterém se nikdo nedozví](use_case:regular-check-in), a takových pátků má být naprostá většina.
+"""
+en.body = """
+At 22:30 the question goes out: is Mai home? SMS works the whole time. Midnight passes and there is no answer. At that point [the window closes](guide:window-closed), and the plan knows only that an answer was possible and none came. Whether Mai is asleep, at a friend's place or looking for her keys, it does not try to guess.
+
+Before anything moves, each of three independent nodes takes a look for itself. Two of the three nodes must see the same thing, and here that takes them 2 minutes. It may look like fuss, but thanks to it no single confused computer wakes your sister. This is called [node agreement](rule:node-agreement). If it does not come about within 1 hour, the nodes get one more round. If they cannot agree in that one either, the plan stops and nobody hears a thing. Why that is wiser than guessing is the subject of [servers that must agree](topic:server-agreement).
+
+Then the notice goes out, the same one to both women, and only once. It says that contact is missing. It has no route in it, nor the word "danger". There is no further wait, because nothing is being handed over.
+
+All of it is only a simulation, of course, and you can [go through Mai's walk home in it](simulation:evening-walk) minute by minute. Next to it, play an evening when the answer does come. That is [an ordinary cycle nobody hears about](use_case:regular-check-in), and by far most Fridays should look like that.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Vybitý mobil, odpověď z ulice a spadlá brána"
+en.title = "A flat battery, an answer from the street and a broken gateway"
+cs.body = """
+Většina upozornění bude mít nudný důvod: vybitá baterka, telefon v kapse kabátu, spánek. Plán takové ticho počítá, protože SMS fungovaly a na víc nevidí. Když se to ale stane třikrát za sebou, čtvrté upozornění už nikdo nebere vážně. Pomáhá malý zvyk: nejdřív zamknout, pak odpovědět, teprve potom si zout boty.
+
+Horší je chyba, které si nevšimneš. Kód se dá opsat i cestou, aby byl pokoj. Cyklus se tím zavře a na zbytek cesty už nikdo nečeká. Plán neověří, odkud píšeš. Věří ti.
+
+Třetí slabina je samotná brána. [Neznámý stav není mlčení](rule:unknown-is-not-silence), a tak se plán při výpadku SMS zastaví a nedá vědět nikomu. Sestra proto nesmí brát tichý telefon jako důkaz, že jsi doma. Po takovém [zastavení v neznámém stavu](guide:unknown-state) navíc neodejde otázka ani další pátek, dokud plán znovu nepodepíšeš. A pozor: ve vzorovém plánu všechno končí i samotným upozorněním. Kdo chce pokračovat, musí ho před dalším pátkem znovu spustit.
+"""
+en.body = """
+Most notices will have a dull reason: a flat battery, a phone in a coat pocket, sleep. The plan counts such silence, because SMS worked and it can see no further. But if it happens three times in a row, nobody takes the fourth notice seriously. A small habit helps: lock the door first, then answer, and only then take off your shoes.
+
+Worse is the mistake you do not notice. You can type in the code on the way, just to have it done. That closes the cycle, and nobody is waiting for the rest of your walk. The plan does not check where you are writing from. It believes you.
+
+The third weak spot is the gateway itself. [Unknown is not silence](rule:unknown-is-not-silence), so when SMS is down the plan stops and tells no one. Your sister must therefore not take a quiet phone as proof that you are home. After such a [stop in an unknown state](guide:unknown-state), no question goes out the next Friday either, until you sign the plan again. And mind this: in the sample plan everything also ends with the notice itself. Anyone who wants to go on has to start it again before the following Friday.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Domluva, bez které je upozornění k ničemu"
+en.title = "The agreement a notice is useless without"
+cs.body = """
+Představ si, že o půlnoci dostanou dvě ženy stejnou větu. Každá si pomyslí, že to řeší ta druhá. Proto potřebuješ domluvu dřív než plán. U Mai by mohla vypadat třeba takhle:
+
+1. Spolubydlící se podívá do pokoje a zavolá Mai.
+2. Když to Mai nezvedne, ozve se sestře. Ta zkusí práci a kamarádky.
+3. Když ji nenajdou do předem dohodnuté doby, volají 112. Když mají vážnou obavu dřív, volají hned a důkaz k tomu nepotřebují.
+
+Dohodnutá doba je na tom to nejtěžší, tak ji nenechávejte na půlnoc. Vyjděte z toho, že okno už jednou uplynulo a že Mai mezitím mohla desetkrát zavolat. Dopište si k domluvě i adresu práce a obvyklou trasu. Plán je nezná a při volání o pomoc se budou hodit.
+
+Řekni jim také, co v upozornění není. Neznamená, že se něco stalo. Nikdo za něj nemá Mai vynadat, jinak ho příště zruší a nebude mít nic. Stačí krátké „jsem doma, usnula jsem“ a konec debaty.
+
+Vyplatí se i domluvená věta pro chvíli, kdy zvedneš telefon, ale nemůžeš mluvit. Něco nenápadného, co by jinak neřekl nikdo z vás.
+
+A když blízcí začnou tlačit na sdílení polohy, zkus jim ukázat, že hlídat se dá i méně. Podobně to má [Karel, který žije sám](audience:living-alone): děti by mu rády volaly každé ráno a on hledal něco mezi dozorem a tichem.
+"""
+en.body = """
+Imagine two women getting the same sentence at midnight. Each thinks the other one is dealing with it. So you need a deal before you need a plan. For Mai it might go like this:
+
+1. The flatmate looks into the bedroom and rings Mai.
+2. If Mai does not pick up, she calls the sister, who tries the workplace and Mai's friends.
+3. If they have not found her by a time agreed beforehand, they call 112. If they are seriously worried sooner, they call at once, and they need no proof for that.
+
+The agreed time is the hardest part, so do not leave it until midnight. Bear in mind that the window has already passed once and that Mai could have called ten times since. Add the address of her workplace and her usual route to the deal. The plan does not know them, and they will be useful in a call for help.
+
+Tell them as well what the notice does not say. It does not mean that something happened. Nobody should scold Mai for it, or she will cancel it next time and have nothing at all. A short "I'm home, I fell asleep" ends the matter.
+
+It also pays to have an agreed sentence for when you pick up but cannot talk. Something that sounds harmless and that none of you would otherwise say.
+
+And if your people start pressing you to share your location, show them that less watching can be enough. It is much the same for [Karel, who lives alone](audience:living-alone): his children would love to ring every morning, and he looked for something between supervision and silence.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Na co je 112 a na co je tahle zkouška"
+en.title = "What 112 is for, and what this rehearsal is for"
+cs.body = """
+Dnešní verze nic neposílá. V pátek ti žádná otázka nepřijde, sestra se nic nedozví a Mai je vymyšlená. Neměň proto kvůli plánu, kudy a v kolik chodíš domů. Nikdo na tebe přes něj nedohlíží.
+
+Když máš strach nebo se něco děje, volej hned [tísňovou linku 112](out:emergency-112). Na žádné okno nečekej. Devadesát minut stačí k tomu, aby si někdo všiml, že chybíš, ale na pomoc je to pozdě. Pokud tě někdo opakovaně sleduje nebo se ti už něco stalo, obrať se na [Bílý kruh bezpečí](out:white-circle-of-safety). Radí obětem trestných činů i jejich blízkým.
+
+Na příští pátek ti dobře poslouží i obyčejný budík u spolubydlící a jedna zpráva, až zamkneš. K čemu je tedy dobré si hrát s plánem? V [simulátoru](feature:simulator) v klidu zjistíš, jestli ti vyhovuje takové okno, takoví dva lidé a taková věta v upozornění. Pomůže [lekce o tom, jak plán procvičit](lesson:rehearse-then-review), a celé téma [zkoušky nanečisto](topic:rehearsal). Co si z nich odneseš, využiješ i v dohodě bez počítače.
+"""
+en.body = """
+Today's version sends nothing. No question will come to you on Friday, your sister will hear nothing, and Mai is made up. So do not change your route or your hours because of a plan. Nobody is watching over you through it.
+
+If you are afraid or something is happening, call [the emergency number 112](out:emergency-112) at once. Do not wait for any window. Ninety minutes is enough for someone to notice that you are missing, but too late to be of help. If somebody keeps following you, or something has already happened to you, in Czechia you can turn to [Bílý kruh bezpečí](out:white-circle-of-safety), the White Circle of Safety. It advises victims of crime and the people close to them. Other countries have victim support of their own.
+
+For next Friday, a plain alarm on your flatmate's phone and one text once you have locked the door will serve you well. So why play with a plan at all? In the [simulator](feature:simulator) you can find out in peace whether such a window, two such people and such a sentence in the notice suit you. The [lesson on practising a plan](lesson:rehearse-then-review) helps, and so does the topic of [rehearsing before you trust it](topic:rehearsal). What you learn there is useful in a deal without a computer too.
+"""
+
+[[question]]
+cs.q = "Můžu blízké upozornit dřív, než okno skončí?"
+en.q = "Can I alert my people before the window ends?"
+cs.a = "Ve vzorovém plánu ano. Mai může během okna sama poslat podepsané volání o pomoc a na konec okna se pak nečeká. Dostanou ho ale jen ty dvě ženy, ne policie ani záchranka, a dnes jen v simulaci. V nebezpečí volej nejdřív 112."
+en.a = "In the sample plan, yes. While the window is open Mai can send a signed call for help herself, and then nobody waits for the window to end. But it goes only to those two women, not to the police or an ambulance, and today only in the simulation. In danger, call 112 first."
+
+[[question]]
+cs.q = "Co když odpovím až po půlnoci?"
+en.q = "What if I answer only after midnight?"
+cs.a = "Jakmile upozornění odešlo, pozdní odpověď se jen zapíše a zpátky ho nevezme. Není tu žádná lhůta na rozmyšlenou jako u plánů, které něco předávají. Nejrychlejší je zavolat oběma lidem a říct jim, že jsi doma."
+en.a = "Once the notice has gone out, a late answer is only written down and does not take it back. There is no time for second thoughts here, unlike in plans that hand something over. The quickest thing is to ring both people and say you are home."
+
+[[question]]
+cs.q = "Dá se odpovědět i jinak než opsáním kódu?"
+en.q = "Is there another way to answer than typing in a code?"
+cs.a = "Maina ukázka umí jen SMS. Na webu najdeš i popis toho, jak by fungovalo [potvrzení dotykem v mobilu](connector:mobile-push), skutečné ale zatím není ani jedno. U pohodlnější cesty si dej pozor, ať nepotvrzuješ bezmyšlenkovitě ještě na ulici."
+en.a = "Mai's example uses SMS only. The site also describes how [confirming with a tap on your phone](connector:mobile-push) would work, but neither of them is real yet. With an easier way, take care not to confirm without thinking while you are still in the street."
+
+[[question]]
+cs.q = "Co když jeden pátek jdu domů jindy?"
+en.q = "What if I walk home at another time one Friday?"
+cs.a = "Otázka odejde ve 22:30 tak jako tak, protože o změně směny plán neví. Odpovědět můžeš odkudkoli, jen tím pro ten večer skončí. Když se ti čas posune natrvalo, změň rozvrh a [podepiš upravený plán](guide:revise-plan). Pro jediný večer je lepší domluvit se přímo se spolubydlící."
+en.a = "The question goes out at 22:30 all the same, because the plan knows nothing of a changed shift. You can answer from anywhere, but that ends it for the evening. If your hours change for good, change the schedule and [sign the edited plan](guide:revise-plan). For a single evening it is better to arrange it directly with your flatmate."

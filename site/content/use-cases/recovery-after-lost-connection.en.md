@@ -15,8 +15,8 @@ id = "recovery-after-outage"
 inputs = ["Node C offline in round 0", "Node B with a stale view in round 0"]
 kind = "use_case"
 lang = "en"
-og_alt = "Recovery after a lost connection – A Grand Finale card illustrating the made-up people the page is for: A divided network: one node unreachable, another with an older view. The round fails; after…"
-og_image = "social/en/use-case-recovery-after-outage.png"
+og_alt = "Recovery after a lost connection – A Grand Finale card picturing the made-up people the page is for: A divided network: one node unreachable, another with an older view. The round fails; after…"
+og_image = "social/en/use-case-recovery-after-outage.jpg"
 outcome = "Round 0 fails on disagreement, round 1 agrees, and after the [hold](/grand-finale/en/glossary/#hold) the [simulated effect](/grand-finale/en/glossary/#simulated-effect) runs under the same [effect](/grand-finale/en/glossary/#action) id."
 path = "en/use-cases/recovery-after-lost-connection/"
 readers = ["conflict-zones"]
@@ -788,6 +788,10 @@ title = "A safe path to an effect"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3", "step-17:release.4", "step-18:release.4", "release.3:release.4", "release.4:release.5"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3", "step-17", "step-18", "release.4", "release.5"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

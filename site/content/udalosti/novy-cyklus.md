@@ -20,8 +20,8 @@ kind_singular = "Událost"
 lang = "cs"
 lead = "Cyklus je jedno opakování plánu: výzva, čekání na odpověď a podle výsledku klid, nebo další kroky. Jeho začátek zapisuje plán sám, podle rozvrhu."
 motives = ["Pevný rytmus znamená, že nikdo nemusí hádat, kdy se plán ozve: termín je daný předem.", "Jasný začátek dává každé další události místo; odpověď, která přišla dřív, se do tohoto cyklu nepočítá.", "Kontrola plánu před prvním cyklem zajistí, že poběží jen verze, kterou jsi podepsal."]
-og_alt = "Začíná nový cyklus: plán se ozve podle rozvrhu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Každý cyklus začíná ve chvíli, kterou určuje tvůj plán. Zápis o jeho začátku je…"
-og_image = "social/cs/activity-cycle-opened.png"
+og_alt = "Začíná nový cyklus: plán se ozve podle rozvrhu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Každý cyklus začíná ve chvíli, kterou určuje tvůj plán. Zápis o jeho začátku je…"
+og_image = "social/cs/activity-cycle-opened.jpg"
 path = "udalosti/novy-cyklus/"
 position = [1, 12]
 readers = ["everyone"]
@@ -111,6 +111,10 @@ description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam neb
 id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
 
 [[extra.related]]
 key = "actions"

@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
-og_alt = "A server runbook for whoever takes your infrastructure over – A Grand Finale card illustrating the made-up people the page is for: Simulated. A written guide to what runs where, how to shut it down…"
-og_image = "social/en/connector-infrastructure-runbook.png"
+og_alt = "A server runbook for whoever takes your infrastructure over – A Grand Finale card picturing the made-up people the page is for: Simulated. A written guide to what runs where, how to shut it down…"
+og_image = "social/en/connector-infrastructure-runbook.jpg"
 path = "en/connectors/release/infrastructure-runbook-handover/"
 readers = ["self-hosters", "maintainers-founders"]
 reversibility = "irreversible"
@@ -320,6 +320,10 @@ status = "proposed"
 status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
+
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
 
 [[extra.related]]
 description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."

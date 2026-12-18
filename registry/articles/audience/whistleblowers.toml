@@ -1,0 +1,157 @@
+# Whistleblowers: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Než cokoli komu slíbíš, prober svou situaci s právníkem, který se oznamováním zabývá.",
+  "Napiš si jednou větou, co má předání způsobit. Co té větě neslouží, do balíku nepatří.",
+  "Rozhodni, jestli mají editor a právník dostat totéž. Jestli ne, dnešní plán na to nestačí.",
+  "Představ si týden bez telefonu a najdi, čím by i tak šlo podepsat odvolání.",
+  "Přehraj si v simulaci Petřino odvolání a na stránce scénáře zjisti, jak dopadne odvolání cizím klíčem.",
+  "Do zkoušky piš jen smyšlená jména a smyšlené názvy dokumentů.",
+]
+en.checklist = [
+  "Before you promise anything to anyone, talk your situation over with a lawyer who knows whistleblowing.",
+  "Write down in one sentence what the handover should achieve. Whatever does not serve that sentence stays out of the bundle.",
+  "Decide whether the editor and the lawyer should get the same thing. If not, today's plan is not enough.",
+  "Imagine a week without your phone and work out what you would sign a stand-down with.",
+  "Play Petra's stand-down in the simulation, then see on the scenario's page what becomes of one signed with a stranger's key.",
+  "Use only made-up names and made-up document titles in a rehearsal.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Nejtěžší otázka není komu, ale kdy"
+en.title = "The hardest question is not who, but when"
+cs.body = """
+Dokud máš dokumenty u sebe, rozhoduješ o nich každý den znovu. Můžeš počkat, poradit se, stránku vyřadit. Jakmile je má někdo další, tahle volnost končí. Editor se začne ptát, právník začne jednat a ty už jen odpovídáš na to, co se děje.
+
+Petra proto nehledá způsob, jak balík odeslat co nejrychleji. Hledá způsob, jak ho neodeslat omylem. Připravila ho pro editora a právníka a oba si vybrala sama. Nechce ale, aby o chvíli předání rozhodla náhoda: ztracený telefon, pobyt v nemocnici nebo známý, který to myslel dobře a pospíšil si.
+
+Na druhé straně je stejně nepříjemná možnost. Materiál leží v zásuvce, ví o něm jediný člověk a ten zrovna nemůže mluvit. Obvyklé řešení zní „dej kopii někomu, komu věříš“. Tím ale na jeho bedra přesuneš celé rozhodnutí, a často i riziko. Plán to rozděluje: jeden člověk potvrzuje, že tě nezastihl, jiný přijímá dokumenty a poslední slovo zůstává tobě. Proč je dobré tyto role nemíchat, vysvětluje [lekce o příjemci a hranicích předání](lesson:recipient-and-control).
+"""
+en.body = """
+As long as the documents are with you, you decide about them afresh every day. You can wait, take advice, pull out a page. Once somebody else has them, that freedom is over. The editor starts asking, the lawyer starts acting, and you only respond to what is going on.
+
+So Petra is not looking for the fastest way to send her bundle. She is looking for a way not to send it by accident. She prepared it for an editor and a lawyer and picked both herself. But she does not want chance to choose the moment: a lost phone, a stay in hospital, or a friend who meant well and hurried.
+
+The opposite outcome is just as unpleasant. The material lies in a drawer, one person knows about it, and that person cannot speak right now. The usual answer is "give a copy to someone you trust". But that puts the whole decision on their shoulders, and often the risk too. The plan splits it up: one person confirms that they could not reach you, another receives the documents, and the last word stays with you. Why these roles are better kept apart is explained in the [lesson on recipients and the limits of a handover](lesson:recipient-and-control).
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Co si rozmyslet, než balík zapíšeš do plánu"
+en.title = "What to think through before a bundle goes into a plan"
+cs.body = """
+Začni u toho, kdo dokumenty dostane. [Příjemce](guide:recipient) v plánu nic nepodepisuje a o průběhu nerozhoduje, jen na konci něco dostane. U Petry jsou dva a dostali by tentýž dokument ve stejnou chvíli. To je dobré vědět předem. Pokud chceš, aby právník viděl materiál jako první a editor až po jeho radě, dnešní plán to neumí. Zvláštní [podmínky pro každý účinek](feature:separate-effect-conditions) jsou zatím návrh, v jednom cyklu je jen jedno předání.
+
+Pak vyber přátele, kterých se plán zeptá. Jejich úkol je nudný a má takový zůstat: zkusit tě sehnat a podepsat, jak to dopadlo. Nemusejí vědět, co je v balíku. Hodí se ale, aby na jeho osudu neměli vlastní zájem. Kolega z místa, o kterém dokumenty mluví, se snadno dostane do kouta. Klidnější volbou bývá [nezávislý svědek](guide:independent-witness), který tě zná odjinud.
+
+Nakonec plán podepíšeš svým klíčem. Od té chvíle platí přesně to, co v něm stojí. Kdyby někdo vyměnil příjemce nebo zkrátil čekání, podpis přestane sedět a plán se zastaví, protože [běžet smí jen verze s tvým podpisem](rule:authorized-revision). Totéž se týká tebe: i drobná oprava chce nový podpis.
+"""
+en.body = """
+Start with who gets the documents. A [recipient](guide:recipient) signs nothing in the plan and has no say in how it runs; they only receive something at the end. Petra has two, and both would get the same document at the same moment. That is worth knowing beforehand. If you want the lawyer to see the material first and the editor only after their advice, today's plan cannot do it. Separate [conditions for each effect](feature:separate-effect-conditions) are still a proposal, and one cycle holds a single handover.
+
+Then choose the friends the plan will ask. Their task is dull and should stay dull: try to get hold of you and sign how it went. They do not need to know what is in the bundle. It does help if they have no stake in what becomes of it. A colleague from the very place the documents are about is easily pushed into a corner. An [independent witness](guide:independent-witness) who knows you from elsewhere tends to be the calmer choice.
+
+Finally you sign the plan with your key. From then on, exactly what it says applies. If someone swapped a recipient or shortened the waiting, the signature would no longer fit and the plan would stop, because [only the version you signed may run](rule:authorized-revision). The same goes for you: even a small correction needs a new signature.
+"""
+
+[[section]]
+id = "course"
+cs.title = "Petra se vrací, když už lhůta běží"
+en.title = "Petra comes back while the hold is running"
+cs.body = """
+Petra leží v nemocnici a telefon nemá. Cesty k ní přitom podle hlášení fungovaly celých 7 dní, takže plán její ticho započítá. O nemocnici neví a nic takového netvrdí. Osloví tři přátele. Ana a Ben podepíšou, že Petru nezastihli, třetí přítel se neozve. Dva ze tří přátel stačí, aby se šlo dál, ale ne k předání. Na stejném stavu se ještě musí shodnout servery plánu.
+
+Teprve pak začne [ochranná lhůta, ve které vyhrává odvolání](rule:hold-and-stand-down). Trvá 24 hodin a žádná splněná podmínka ji nezkrátí. Právě v ní se Petra dostane ke svému klíči. Podepíše odvolání, plán podpis ověří a cyklus zavře. Editor ani právník se nedozvědí, jak blízko to bylo, protože plán se na ně do té chvíle vůbec neobrátil.
+
+Důležité je i to, co Petra dělat nemusela. Nevysvětlovala, kde byla. Nemusela přesvědčovat Anu s Benem, aby svůj podpis vzali zpět, protože podepsali pravdu. [Přehraj si celý příběh v simulaci](simulation:confidential-bundle). Jiné konce najdeš [na stránce scénáře](use_case:confidential-bundle): odvolání po lhůtě se jen zapíše jako pozdní a předání už nevrátí. V této verzi je to naštěstí pořád jen smyšlený dokument.
+"""
+en.body = """
+Petra is in hospital and has no phone. According to the reports, the ways to her worked for the full 7 days, so the plan counts her silence. It does not know about the hospital and claims nothing of the kind. It turns to three friends. Ana and Ben sign that they could not get hold of Petra; the third friend does not respond. Two of three friends are enough to go on, but not to hand anything over. The plan's nodes still have to agree on the same state.
+
+Only then does the [hold begin, in which a stand-down wins](rule:hold-and-stand-down). It lasts 24 hours and no fulfilled condition makes it shorter. That is when Petra gets to her key. She signs a stand-down, the plan checks the signature and closes the cycle. The editor and the lawyer do not learn how close it was, because until then the plan has not turned to them at all.
+
+What Petra did not have to do matters too. She did not explain where she had been. She did not have to talk Ana and Ben into taking their signatures back, because what they signed was true. [Play the whole story in the simulation](simulation:confidential-bundle). Other endings are [on the scenario's page](use_case:confidential-bundle): a stand-down after the hold is only written down as late and undoes no handover. In this version, luckily, that is still just a made-up document.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Klíč, nátlak a lidé kolem serverů"
+en.title = "The key, pressure and the people who run the servers"
+cs.body = """
+Petřin příběh má slabé místo, které se snadno přehlédne. Podepsané odvolání chce klíč. Kdyby ho měla jen v telefonu, o který přišla, zbyla by jí jediná cesta: pozdní odpověď kódem z e-mailu, a k té se musí dostat do schránky z počítače, kterému věří. Platí to i obráceně. Kdo čte tvou poštu, může předání stejným kódem zastavit taky. Záložní [přístupový klíč](connector:passkey-webauthn) na jiném zařízení je zatím jen návrh a byl by to další předmět, který může někdo najít. Správná odpověď záleží na tom, čeho se bojíš víc, a patří do rozhovoru s odborníkem.
+
+Cizí odvolání plán odmítne. Každý podpis je [svázaný s tímto plánem a tímto cyklem](rule:evidence-binding), takže nepomůže ani okopírovaný starý. Jak vypadá celá řada podobných pokusů, ukazuje scénář [podvržených odpovědí](use_case:forged-replies). Kdo by však získal samotný klíč, může předání zastavit místo tebe nebo podepsat novou verzi s jinými příjemci. A když tě k podpisu někdo přinutí, plán to nepozná.
+
+Poslední mez je nejméně vidět. Kdo provozuje počítač s čitelnými dokumenty, může je otevřít nebo předat a žádnou shodu k tomu nepotřebuje. Pravidla platí jen uvnitř programu. Proto existuje návrh na [balík zašifrovaný pro konkrétního příjemce](feature:encrypted-bundle). Hotový není. Poctivý přehled toho, co plán neřeší, najdeš v [modelu hrozeb](architecture:threat-model).
+"""
+en.body = """
+Petra's story has a weak spot that is easy to miss. A signed stand-down takes the key. If it had been just on the phone she lost, one way would be left: a late answer with the code from the e-mail, and for that she must get into her mailbox from a computer she trusts. It cuts both ways. Whoever reads your mail can stop the handover with the same code. A spare [passkey](connector:passkey-webauthn) on another device is only a proposal so far, and it would be one more thing somebody could find. The right answer depends on what worries you more, and it belongs in a talk with an expert.
+
+A stranger's stand-down is refused. Every signature is [tied to this plan and this cycle](rule:evidence-binding), so copying an old one does not help either. The scenario with [forged replies](use_case:forged-replies) shows a whole string of such attempts. But anyone who got the key itself could stop the handover in your place, or sign a new version with other recipients. And if somebody forces you to sign, the plan cannot tell.
+
+The last limit is the hardest to see. Whoever runs a computer that holds readable documents can open them or pass them on, and needs nobody's agreement for it. The rules apply only inside the program. That is why there is a proposal for a [bundle encrypted to one particular recipient](feature:encrypted-bundle). It is not finished. The [threat model](architecture:threat-model) gives an honest list of what the plan does not solve.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Kolik komu říct"
+en.title = "How much to tell whom"
+cs.body = """
+Přátelům stačí málo, ale to málo musí být pravda. Třeba takhle: „Mám plán pro případ, že se dlouho neozvu. Zeptá se tě, jestli jsi se mnou mluvil. Nic dalšího po tobě nechce a víc ti teď říct nemůžu.“ Ta poslední věta je férová. Člověk ví, že je tu něco citlivého, a může odmítnout. Počítej také s tím, že v žádosti uvidí, koho dalšího se plán ptá. Jestli se vaši známí nemají dozvědět jeden o druhém, nedávej je do stejného plánu.
+
+S právníkem je rozhovor jiný. Ptej se ho ještě předtím, než ho zapíšeš: smí takové dokumenty převzít, co s nimi udělá první den a co by udělal, kdyby se s tebou nemohl spojit? U Petry je právník zároveň příjemce, takže by o dalším kroku uvažoval bez ní. To je velká důvěra a má být vyslovená nahlas.
+
+Editor zase potřebuje vědět, na co se dívá. Hromada souborů bez vysvětlení nikomu neposlouží. Krátký průvodní list, který říká, co dokumenty ukazují a co naopak neukazují, ušetří omyly. Jména lidí, kterých se věc netýká, do něj nepatří. Rozmysli si i větu pro chvíli, kdy předání odvoláš: [odvolat můžeš bez udání důvodu](guide:stand-down) a nikomu ho nedlužíš.
+"""
+en.body = """
+Friends need to know little, but that little must be true. For example: "I have a plan in case I go quiet for a long time. It will ask whether you spoke to me. It wants nothing else from you, and I cannot tell you more now." The last sentence is the fair part. They know that something sensitive is involved, and they can say no. Bear in mind as well that the request shows who else is being asked. If people you know should not learn of each other, do not put them in the same plan.
+
+The talk with a lawyer is different. Ask before you name them: may they take such documents at all, what would they do with them first, and what would they do if they could not get in touch with you? In Petra's plan the lawyer is also a recipient, so they would weigh the next step without her. That is a lot of trust, and it should be said out loud.
+
+An editor needs to know what they are looking at. A pile of files with no explanation serves nobody. A short cover note saying what the documents show, and what they do not show, prevents mistakes. The names of people who have nothing to do with the matter stay out of it. Think too about the moment you call the handover off: you can [stand down without giving a reason](guide:stand-down), and you owe nobody one.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Nejdřív rada, potom plán"
+en.title = "Advice first, a plan second"
+cs.body = """
+Tohle je simulace. Nic neodešle, nic neuschová a nechrání tvoji totožnost. Skutečné dokumenty ani skutečná jména do ní nepatří. Nenahradí ani úřední oznámení. To, jestli se obrátíš na úřad, na svého zaměstnavatele, nebo na redakci, může mít různé právní následky a záleží i na pořadí. Proto se ptej dřív, než něco předáš, ne potom.
+
+V Česku vede [Ministerstvo spravedlnosti stránky pro oznamovatele](out:czech-whistleblower-office), kde najdeš vysvětlení pojmů a cestu k podání oznámení. Bezplatné právní poradenství lidem, kteří narazili na korupci, nabízí [Transparency International](out:transparency-cz). Jestli uvažuješ o médiích, řada redakcí přijímá podklady přes systém [SecureDrop](out:securedrop). Než ho použiješ, přečti si celý jeho návod pro zdroje. A na nic z toho nepoužívej pracovní počítač.
+
+Plán má smysl teprve vedle takové rady. Odpovídá na jedinou otázku: co se má stát s rozhodnutím, které už padlo, když se k němu chvíli nemůžeš dostat. Kdo potřebuje hlavně vědět, jak se pozná pravý podpis od cizího, najde víc u [právničky Lucíe](audience:human-rights-defenders). Všechny chvíle, kdy máš ještě poslední slovo, shrnuje téma [kdy jde vše zastavit](topic:stopping).
+"""
+en.body = """
+This is a simulation. It sends nothing, stores nothing safely and does not protect your identity. Real documents and real names do not belong in it. Nor does it replace an official report. Whether you turn to an authority, to your employer or to a newsroom can have different legal consequences, and the order matters too. So ask before you hand anything over, not afterwards.
+
+In Czechia the [Ministry of Justice runs a site for whistleblowers](out:czech-whistleblower-office) that explains the terms and leads to the way of filing a report. [Transparency International](out:transparency-cz) offers free legal advice to people who have come across corruption. If you are thinking of the media, a number of newsrooms accept material through [SecureDrop](out:securedrop). Read the whole of its guide for sources before you use it. And do none of this on a work computer.
+
+A plan makes sense only beside such advice. It answers a single question: what should happen to a decision you have already made when you cannot get to it for a while. If you mainly need to know how a real signature is told from a stranger's, there is more in the story of [Lucía the lawyer](audience:human-rights-defenders). Every moment at which the last word is still yours is gathered under the topic [when you can stop it](topic:stopping).
+"""
+
+[[question]]
+cs.q = "Co když si to rozmyslím úplně?"
+en.q = "What if I change my mind altogether?"
+cs.a = "Odvolání zavře jen tento cyklus a další výzva přijde v běžném termínu. Když už balík předat nechceš nikdy, uprav plán a novou verzi podepiš. Odvolávat ho pokaždé znovu by znamenalo spoléhat na to, že se ke klíči vždycky dostaneš včas."
+en.a = "A stand-down closes only this cycle, and the next challenge comes at its usual time. If you never want to hand the bundle over, change the plan and sign the new version. Standing it down again and again would mean relying on always getting to your key in time."
+
+[[question]]
+cs.q = "Mohou přátelé předání spustit beze mě?"
+en.q = "Can my friends set off the handover without me?"
+cs.a = "Sami ne. Plán se jich ptá až po ověřeném tichu a po jejich podpisech následuje shoda serverů i ochranná lhůta. Kdyby se ale dva domluvili a podepsali nepravdu, plán by to nepoznal. Zastavit to bys pak mohl už jen ty, odvoláním nebo pozdní odpovědí, a proto záleží na tom, koho vybereš."
+en.a = "Not on their own. The plan asks them only after verified silence, and their signatures are followed by the nodes' agreement and the hold. But if two of them got together and signed something untrue, the plan would not notice. Then only you could still stop it, with a stand-down or a late answer, which is why it matters whom you choose."
+
+[[question]]
+cs.q = "Pozná plán, že odvolání opravdu píšu já?"
+en.q = "Can the plan tell that the stand-down is really mine?"
+cs.a = "Pozná, že ho podepsal tvůj klíč a že patří k tomuto cyklu. Tak [ověřuje každý důkaz](feature:evidence-verification). Nepozná, čí ruka klíč držela ani jestli jednala dobrovolně. Podpis cizím klíčem odmítne a zapíše, ale běžící lhůtu tím nezastaví."
+en.a = "It can tell that your key signed it and that it belongs to this cycle. That is how it [verifies every piece of evidence](feature:evidence-verification). It cannot tell whose hand held the key, or whether they acted freely. A signature by a stranger's key is refused and recorded, but it does not stop a hold that is running."
+
+[[question]]
+cs.q = "Může plán dokumenty rovnou zveřejnit?"
+en.q = "Can the plan simply publish the documents?"
+cs.a = "Ne. Vzorový plán zná jen předání dvěma jmenovaným lidem, a i to pouze simuluje. Zveřejnění je jiný krok: nejde vzít zpět a může zasáhnout lidi, kteří o ničem nevědí. Takové rozhodnutí má dělat člověk, který dokumenty četl, po poradě s právníkem."
+en.a = "No. The sample plan knows only a handover to two named people, and even that is just simulated. Publishing is a different step: it cannot be taken back, and it can hurt people who know nothing about it. That decision belongs to a person who has read the documents and talked to a lawyer."

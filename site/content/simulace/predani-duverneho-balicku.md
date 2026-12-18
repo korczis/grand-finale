@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "confidential-bundle"
 kind = "simulation"
 lang = "cs"
-og_alt = "Předání důvěrného balíku a odvolání v ochranné lhůtě – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17…"
-og_image = "social/cs/simulation-confidential-bundle.png"
+og_alt = "Předání důvěrného balíku a odvolání v ochranné lhůtě – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17…"
+og_image = "social/cs/simulation-confidential-bundle.jpg"
 path = "simulace/predani-duverneho-balicku/"
 readers = ["whistleblowers"]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
@@ -490,6 +490,10 @@ path = "simulace/vypadek-kontaktu/"
 state = "paused"
 state_label = "Pozastaveno"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

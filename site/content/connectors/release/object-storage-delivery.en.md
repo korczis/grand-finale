@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
-og_alt = "Time-limited links to files in S3-compatible storage – A Grand Finale card illustrating the made-up people the page is for: Proposed. Named people receive signed links to chosen files in…"
-og_image = "social/en/connector-object-storage-delivery.png"
+og_alt = "Time-limited links to files in S3-compatible storage – A Grand Finale card picturing the made-up people the page is for: Proposed. Named people receive signed links to chosen files in S3-compatible…"
+og_image = "social/en/connector-object-storage-delivery.jpg"
 path = "en/connectors/release/object-storage-delivery/"
 readers = ["journalists", "digital-legacy", "researchers"]
 reversibility = "revocable"
@@ -280,11 +280,6 @@ title = "People you trust"
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
 
 [[extra.tags]]
 id = "server-agreement"

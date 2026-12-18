@@ -1,0 +1,187 @@
+# Travelling solo: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zjisti, na který den túry padne začátek dalšího cyklu, a napiš si to k trase.",
+  "Na výzvu, která běží teď, odpověz ještě před odchodem, ať máš čistý stůl.",
+  "Jdeš-li na delší přechod, nastav delší okno a novou verzi plánu podepiš doma.",
+  "Vyzkoušej si, že umíš plán zastavit jen s tím, co neseš v batohu.",
+  "Řekni přátelům, odkdy dokdy budeš bez signálu a kde tě zastihnou potom.",
+  "Nech doma trasu a hodinu, po které má někdo volat horskou službu.",
+]
+en.checklist = [
+  "Find out on which day of the hike the next cycle begins, and write it next to your route.",
+  "Answer the check-in that is open now before you leave, so that nothing is pending.",
+  "For a longer crossing, lengthen the window and sign the changed plan while you are at home.",
+  "Test that you can stop the plan with only what you carry in your rucksack.",
+  "Tell your friends from when to when you will have no signal, and where they can find you afterwards.",
+  "Leave your route at home, with the hour after which somebody should call mountain rescue.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Proč podpis z domova nic nezastavil"
+en.title = "Why a signature from home stopped nothing"
+cs.body = """
+Klára chodí po horách sama. Doma vždycky řekne, kdy se vrátí, a kdo to slyší, ten se do té doby nediví. Stejně jednala i s plánem: než si sbalila batoh, podepsala, že příští cyklus nemá nic dělat. Připadalo jí to vyřízené.
+
+Jenže člověk rozumí souvislostem a plán ne. Každý cyklus je pro něj nová věc a odvolání se ptá jen na jediné: běží cyklus, kterého se týkám? Tehdy neběžel. Podpis byl pravý, jen přišel brzy, a plán ho proto nepočítal. Když nový cyklus začal, nic ho nebrzdilo.
+
+Vypadá to jako schválnost. Zkus si ale představit podpis, který by platil napořád a na všechno. Na jaře s ním něco zastavíš, zapomeneš na něj a na podzim plán mlčí, i když ho zrovna potřebuješ. Proto je každý důkaz [vázaný na jeden plán a jeden cyklus](rule:evidence-binding).
+
+Tahle stránka je o plánu, na jehož konci se něco předává. Jestli chceš jen to, aby tě po delším tichu sháněla sestra nebo kamarád, sedne ti spíš [jiná Klára a její měsíc mimo kontakt](audience:away-for-a-while).
+"""
+en.body = """
+Klára hikes alone. She always tells people at home when she will be back, and whoever hears it does not wonder until then. She treated the plan the same way: before she packed, she signed that the next cycle should do nothing. To her, that settled it.
+
+But a person understands context and a plan does not. To the plan every cycle is a new matter, and a stand-down faces one question: is the cycle it belongs to running? At that time it was not. The signature was genuine, only too early, so the plan did not count it. When the new cycle began, nothing was in its way.
+
+It looks like red tape. But imagine a signature that worked for ever and for everything. You stop something with it in spring, forget about it, and in autumn the plan stays quiet just when you need it. That is why every piece of evidence is [tied to one plan and one cycle](rule:evidence-binding).
+
+This page is about a plan that hands something over at its end. If you only want a sister or a friend to look for you after a long silence, [another Klára and her month out of contact](audience:away-for-a-while) will suit you better.
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Co před túrou funguje místo odvolání"
+en.title = "What works before a hike instead of a stand-down"
+cs.body = """
+Dobrá zpráva je, že plán se dá na túru připravit. Jen jinak, než to zkusila Klára. Máš tři možnosti:
+
+1. **Odpověz a hned vyraz.** [Výzvy odcházejí po 14 dnech](feature:regular-challenges). Po odpovědi máš klid až do té příští a potom ještě celé její okno. Kratší túra se sem vejde beze změny.
+2. **Nastav delší okno.** Ve vzorovém plánu je na odpověď 7 dní. Když půjdeš déle, uprav ho doma a [podepiš novou verzi](guide:revise-plan). Nepodepsaná změna neplatí a plán s ní stojí.
+3. **Odvolej hned po startu.** Když [nový cyklus začne](guide:cycle-opened) a ty máš ještě signál, odvolání ho zavře dřív, než se plán kohokoli zeptá. Den startu znáš předem.
+
+Jak velkou rezervu máš, si snadno spočítáš. U Kláry je to 7 dní na odpověď, potom 3 dny pro přátele a nakonec 24 hodin ochranné lhůty. Porovnej to s nejdelším úsekem, kde nebudeš mít signál, a přičti špatné počasí. Když ti to vychází jen o chlup, nevychází to. Počítej přitom hlavně s prvním číslem: jakmile uplyne, začnou tě přátelé shánět a mají o tebe starost.
+
+Pak se podívej do batohu. Odvolání se podepisuje klíčem. Když ho máš jen v počítači doma, signál na chatě ti nepomůže. Naštěstí existuje jednodušší záloha: i opožděná odpověď [kódem z SMS](connector:sms-check-in) cyklus zavře a stačí k ní telefon. Kde přesně máš klíč a co z plánu opravdu potřebuješ, si ujasni u [lekce o rozhodování před cestou](lesson:plan-before-an-absence).
+"""
+en.body = """
+The good news is that you can prepare the plan for a hike. Just not the way Klára tried. You have three options:
+
+1. **Answer, then set off.** [Check-ins go out every 14 days](feature:regular-challenges). Once you have answered, you are free until the next one, and then for the whole of its window. A shorter hike fits in with no change at all.
+2. **Set a longer window.** In the sample plan there are 7 days to answer. If you will be out longer, change it at home and [sign the new version](guide:revise-plan). An unsigned change does not count, and the plan stands still with it.
+3. **Stand down right after the start.** When [a new cycle begins](guide:cycle-opened) and you still have signal, a stand-down closes it before the plan asks anyone. You know the starting day in advance.
+
+It is easy to work out how much room you have. For Klára it is 7 days to answer, then 3 days for her friends, and at the end a hold of 24 hours. Compare that with your longest stretch without signal, and add some bad weather. If it only just fits, it does not fit. And go mainly by the first number: once it has passed, your friends start looking for you and worrying.
+
+Then look into your rucksack. A stand-down is signed with a key. If yours is only on the computer at home, signal at the hut will not help. Luckily there is a simpler backup: a late answer with the [code from the SMS](connector:sms-check-in) closes the cycle too, and a phone is enough for it. The [lesson on deciding before you leave](lesson:plan-before-an-absence) helps you settle where your key is and what you really need from the plan.
+"""
+
+[[section]]
+id = "course"
+cs.title = "Dvě stejná odvolání, dva různé výsledky"
+en.title = "Two identical stand-downs, two different results"
+cs.body = """
+Na první výzvu odpověděla Klára za 1 den. Nazítří podepsala odvolání pro příští cyklus a šla balit. Nový cyklus začal podle rozvrhu, Klára už byla na hřebeni a 7 dní neodpověděla. Cesty k ní přitom fungovaly.
+
+Plán se zeptal přátel. Ana podepsala, že Kláru nezastihla, a Ben totéž o 6 hodin později. Dva podpisy stačily, ale plán i tak nechal doběhnout celé okno přátel. Teprve potom se ozvaly servery. Když se dva ze tří serverů shodly, rozběhla se ochranná lhůta 24 hodin.
+
+Pak došla Klára na chatu a telefon se probral. Od shody serverů uběhlo 11 hodin. Poslala přesně to odvolání, které podepsala už doma. Stejný text, stejný podpis. Jediný rozdíl byl v tom, že cyklus teď běžel. Plán ho zavřel a nikdo nic nedostal. Že má poslední slovo Klára, a ne servery, zaručuje pravidlo o [ochranné lhůtě a odvolání](rule:hold-and-stand-down).
+
+V [simulaci obou odvolání](simulation:planned-absence) si najdi ta dvě místa a porovnej je. Po tom prvním jde všechno dál úplně stejně, jako by ho nikdo neposlal. Po druhém se příběh zastaví uprostřed kroku.
+"""
+en.body = """
+Klára answered the first check-in within 1 day. The day after, she signed a stand-down for the next cycle and went to pack. The new cycle began on schedule. By then she was on a ridge, and for 7 days she did not answer. The ways to her worked all the same.
+
+The plan asked her friends. Ana signed that she had not been able to contact Klára, and Ben signed the same 6 hours later. Two signatures were enough, but the plan still let the friends' window run to its end. Only then did the nodes speak up. When two of the three nodes agreed, a hold of 24 hours began.
+
+Then Klára walked into a hut and her phone came back to life. The nodes had agreed 11 hours earlier. She sent exactly the stand-down she had signed at home. Same text, same signature. The only difference was that the cycle was now running. The plan closed it and nobody got anything. That the last word is Klára's, and not the nodes', is down to the rule on [the hold and the stand-down](rule:hold-and-stand-down).
+
+Find those two places in the [simulation of both stand-downs](simulation:planned-absence) and compare them. After the first one everything goes on just as if nobody had sent it. After the second the story stops in mid-step.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Co kdyby Klára na chatu nedošla včas"
+en.title = "What if Klára had not made it to the hut in time"
+cs.body = """
+Klářin příběh skončil dobře jen proto, že signál přišel včas. Kdyby ji bouřka zdržela na druhé straně hřebene o noc déle, mohla lhůta skončit dřív, než by se k telefonu dostala. V simulaci by pak proběhlo předání. Odvolání, které přijde potom, se jen zapíše a zpátky nic nevezme. Nespoléhej tedy na to, že to stihneš. Spoléhej na okno, které túru i s rezervou přesáhne.
+
+Plán ti s tím sám nepomůže. Kontroluje brány a servery, ne počasí a terén. Tvoje ticho vypadá jako každé jiné a nikdo kvůli tomu nebude čekat déle. [Kdy se má ptát přátel a jak dlouho čekat](feature:escalation-grace), tomu ho musíš naučit předem.
+
+A ještě jedna past: jedno odvolání zavře jeden cyklus. Klára z chaty zastavila ten, který běžel. Kdyby šla dál, příští výzva by odešla v obvyklém termínu a všechno by začalo znovu. Na dlouhý přechod je proto lepší jedna podepsaná změna než hrst odvolání. Kdo jen přišel pozdě, tomu pomůže i [obyčejná odpověď po termínu](use_case:late-reply).
+"""
+en.body = """
+Klára's story ended well only because the signal came in time. Had a storm kept her on the far side of the ridge for a night longer, the hold could have ended before she got to a phone. In the simulation a handover would then have followed. A stand-down that comes afterwards is only written down and takes nothing back. So do not count on making it. Count on a window that is longer than your hike, with some to spare.
+
+The plan will not help you with that on its own. It checks gateways and servers, not weather and terrain. Your silence looks like any other, and nobody will wait longer because of it. [When to ask your friends and how long to wait](feature:escalation-grace) is something you have to teach it beforehand.
+
+One more trap: one stand-down closes one cycle. From the hut Klára stopped the one that was running. Had she walked on, the next check-in would have gone out on its usual date and it would all have begun again. For a long crossing, one signed change is better than a handful of stand-downs. And if you are simply late, [an ordinary answer after the deadline](use_case:late-reply) will do.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Co říct Aně a Benovi, než vypneš telefon"
+en.title = "What to tell Ana and Ben before you switch off your phone"
+cs.body = """
+Ana a Ben neudělali nic špatně. Sháněli Kláru, nesehnali ji a pravdivě to podepsali. Jenže právě jejich dva podpisy posunuly plán dál. Ušetřila by je jedna věta před odjezdem: „Do neděle budu nahoře bez signálu, pak zavolám.“
+
+Přátelé mají na odpověď tři dny a nikdo je nenutí podepsat hned první večer. Když vědí, že se máš ozvat z údolí, můžou to zkusit znovu. Jakmile tě jeden z nich opravdu zastihne, [podepíše to](connector:trusted-friend-attestation) a cyklus končí. Nikdy po nich ale nechtěj podpis za rozhovor, který se nekonal. Příště by už neznamenal nic.
+
+Z chaty zavolej i jim. Odvolání je vzkaz pro plán, ne pro lidi, a Ana s Benem by jinak měli dál jen nepřijatý hovor.
+
+Nakonec si promluv s tím, komu by na konci něco připadlo. Má vědět, že do poslední chvíle rozhoduješ ty, a že když nic nedostane, je to běžný výsledek. Jak takového člověka vybrat, probírá [lekce o příjemci a hranicích](lesson:recipient-and-control). Možná by se ti líbilo poslat sestře krátký vzkaz hned a dokumenty až později. To plán zatím neumí: [vlastní podmínky pro každý krok](feature:separate-effect-conditions) jsou jen návrh.
+"""
+en.body = """
+Ana and Ben did nothing wrong. They tried to contact Klára, failed, and signed it truthfully. Yet it was their two signatures that moved the plan on. One sentence before she left would have spared them: "I'll be up there without signal until Sunday, then I'll ring."
+
+Friends have three days to answer, and nobody makes them sign on the first evening. If they know you mean to call from the valley, they can try again. As soon as one of them really gets through to you, they [sign that](connector:trusted-friend-attestation) and the cycle ends. But never ask them to sign for a talk that did not take place. Next time their signature would mean nothing.
+
+Call them from the hut as well. A stand-down is a message to the plan, not to people, and Ana and Ben would otherwise be left with nothing but an unanswered call.
+
+Finally, talk to the person who would be given something at the end. They should know that the decision is yours until the last moment, and that getting nothing is a normal outcome. The [lesson on the recipient and the limits](lesson:recipient-and-control) covers how to choose them. You may like the idea of a short note to your sister at once and the documents only later. The plan cannot do that yet: [separate conditions for each step](feature:separate-effect-conditions) are only a proposal.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Kdo ti v horách opravdu pomůže"
+en.title = "Who really helps you in the mountains"
+cs.body = """
+Všechno, co se tu Kláře přihodilo, byla simulace s vymyšleným dokumentem. Nic nikam neodešlo a na skutečnou túru s plánem dnes nepočítej. Ani hotový by nevěděl, kudy jdeš, nepoznal by, že bloudíš nebo máš zlomenou nohu, a nikoho by ti nepřivolal.
+
+Kdo chodí sám, potřebuje hlavně jednoho člověka v údolí. Ten má mít na papíře tvou trasu, místo, kam máš dojít, a hodinu, po které zvedne telefon. Počítá se tu na hodiny, ne na cykly. Podmínky, rady a kontakty pro české hory najdeš u [Horské služby](out:czech-mountain-rescue). Přečti si je doma, dokud máš připojení, a ulož si číslo.
+
+Když se něco stane, volej [evropskou tísňovou linku 112](out:emergency-112). Platí v celé Evropské unii a hovor může projít i přes síť jiného operátora, než máš ty.
+
+K plánu se vrať, až budeš zpátky v suchu. Dobrý začátek je přehled toho, [kdy se dá všechno zastavit](topic:stopping), a stránka o tom, [jak odvolání podepsat](guide:stand-down). Je příjemnější to zjišťovat u kuchyňského stolu než s jednou čárkou signálu za chatou.
+"""
+en.body = """
+Everything that happened to Klára here was a simulation with a made-up document. Nothing was sent anywhere, so do not count on the plan for a real hike today. Even a finished one would not know which way you went, could not tell that you were lost or had a broken leg, and would not bring anybody to you.
+
+Anyone who walks alone mostly needs one person in the valley. That person should have your route on paper, the place you are heading for and the hour after which they pick up the phone. Here it is hours that count, not cycles. For the Czech mountains, conditions, advice and contacts are with the [Czech Mountain Rescue Service](out:czech-mountain-rescue). Elsewhere, look up the local one. Read it at home while you are online, and save the number.
+
+If something happens, call [112, the European emergency number](out:emergency-112). It works all over the European Union, and the call may get through on another operator's network than yours.
+
+Come back to the plan when you are dry again. A good start is the overview of [when everything can be stopped](topic:stopping) and the page on [how to sign a stand-down](guide:stand-down). It is nicer to find that out at the kitchen table than behind a hut with one bar of signal.
+"""
+
+[[question]]
+cs.q = "Může být odvolání k něčemu, i když ho podepíšu předem?"
+en.q = "Is a stand-down signed in advance of any use?"
+cs.a = "Ano, ale musíš ho poslat znovu, až ten cyklus poběží. Klára udělala přesně to a její druhý pokus platil. Plán ho nezahodil jako kopii prvního. Rozhoduje, kdy odvolání přijal, ne kdy vzniklo."
+en.a = "Yes, but you have to send it again once that cycle is running. Klára did exactly that, and her second try counted. The plan did not throw it away as a copy of the first. What matters is when it received the stand-down, not when you wrote it."
+
+[[question]]
+cs.q = "Jde plán na dobu túry prostě vypnout?"
+en.q = "Can I simply switch the plan off for the hike?"
+cs.a = "Vypínač s datem návratu nemá. Plán běží jen v podepsané verzi, takže nepodepsaná úprava ho zastaví. Jenže pak stojí i po tvém návratu, dokud si na podpis nevzpomeneš. Delší okno je spolehlivější, protože se k němu nemusíš vracet hned po příchodu."
+en.a = "It has no switch with a return date. The plan runs only in a signed version, so an unsigned change stops it. But then it stays stopped after you are back, until you remember to sign. A longer window is more reliable, because nothing depends on your memory on the day you return."
+
+[[question]]
+cs.q = "Na chatě není signál, ale mají wi-fi. Pomůže to?"
+en.q = "The hut has no signal but it does have wi-fi. Does that help?"
+cs.a = "Ano. Vzorový plán se ptá i poštou, takže stačí otevřít schránku a [odpovědět kódem z e-mailu](connector:email-check-in). Cyklus to zavře i po termínu, pokud ještě běží. Ověř si doma, že se k poště dostaneš i bez potvrzovací SMS, která by na chatě nepřišla."
+en.a = "Yes. The sample plan also asks by mail, so you only need to open your mailbox and [answer with the code from the e-mail](connector:email-check-in). That closes the cycle even after the deadline, as long as it is still running. Check at home that you can get into your mail without a login SMS, which would not come through at the hut."
+
+[[question]]
+cs.q = "Pozná plán, že jsem v pořádku, podle fotky z vrcholu?"
+en.q = "Will the plan see that I am fine from my summit photo?"
+cs.a = "Ne. Fotka na síti se za odpověď nepočítá, i když ji přátelé uvidí a uklidní se. Mohla se nahrát sama, až telefon chytil signál, nebo ji přidal někdo jiný. Plán čeká na tvůj podpis nebo na kód z výzvy."
+en.a = "No. A photo online does not count as an answer, even if your friends see it and relax. It may have uploaded by itself when the phone found signal, or someone else may have posted it. The plan waits for your signature or for the code from the check-in."
+
+[[question]]
+cs.q = "Hodí se takový plán na odpolední výlet?"
+en.q = "Is such a plan any good for an afternoon walk?"
+cs.a = "Nehodí. Počítá ve dnech, ne v hodinách, a než by se vůbec někoho zeptal, byl by výlet dávno zapomenutý. Na odpoledne stačí člověk, který ví, kam jdeš a kdy máš být zpátky, a který v danou hodinu opravdu zavolá."
+en.a = "No. It counts in days, not hours, and by the time it asked anybody the walk would be long forgotten. For an afternoon, one person is enough who knows where you are going and when you should be back, and who really calls at that hour."

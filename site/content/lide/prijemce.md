@@ -9,7 +9,7 @@ alt = "en/people/recipient/"
 alt_lang = "en"
 catalog_key = "people"
 consequences = ["Kdo mezi příjemci účinku není, jeho obsah nedostane.", "Doručený účinek už odvolání nevrátí: historie se nepřepisuje.", "Když příjemce zároveň podepisuje svědectví jako přítel, jeho slovo ztrácí nezávislost; proto se hodí nezávislý svědek."]
-example = "Jana připraví pro syna Marka archiv rodinných fotek. Marek nedostane nic, dokud plán neprojde celou cestou, a když se Jana během ochranné lhůty ozve, archiv nikam nejde. V simulaci se zapíše jako syntetický dokument do místní schránky."
+example = "Jana připraví pro svého bratra archiv rodinných fotek. Bratr nedostane nic, dokud plán neprojde celou cestou, a když se Jana během ochranné lhůty ozve, archiv nikam nejde. V simulaci se zapíše jako syntetický dokument do místní schránky."
 graph_alt = "Co tomu předchází a co následuje: Příjemce: ten, komu je účinek určený"
 graph_src = "gen/graph/guide-people-recipient.cs.json"
 graphs = ["gen/graph/run-family-archive-handover.cs.json"]
@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "cs"
 lead = "Příjemce je ten, pro koho jsi něco připravil. V plánu nehlasuje; čeká jen na to, co pro něj platí."
 motives = ["Chceš, aby to, co pro něj máš, dostal právě on, a nikdo jiný.", "Příjemce chce mít jistotu, že dopis nepřišel omylem kvůli výpadku nebo vybitému telefonu."]
-og_alt = "Příjemce: ten, komu je účinek určený – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo…"
-og_image = "social/cs/people-recipient.png"
+og_alt = "Příjemce: ten, komu je účinek určený – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo…"
+og_image = "social/cs/people-recipient.jpg"
 path = "lide/prijemce/"
 portrait = "gen/person-recipient.svg"
 position = [4, 7]
@@ -122,6 +122,26 @@ id = "coordinator"
 image = "gen/person-coordinator.svg"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
+
+[[extra.read_in]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.related]]
 key = "people"

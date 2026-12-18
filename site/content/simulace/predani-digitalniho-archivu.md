@@ -14,8 +14,8 @@ editor = "simulace/"
 id = "archive-handover"
 kind = "simulation"
 lang = "cs"
-og_alt = "Předání digitálního archivu určenému příjemci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Předání digitálního archivu určenému příjemci: počet kroků 16, výsledek…"
-og_image = "social/cs/simulation-archive-handover.png"
+og_alt = "Předání digitálního archivu určenému příjemci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Předání digitálního archivu určenému příjemci: počet kroků 16, výsledek…"
+og_image = "social/cs/simulation-archive-handover.jpg"
 path = "simulace/predani-digitalniho-archivu/"
 readers = ["digital-legacy"]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
@@ -444,6 +444,10 @@ path = "simulace/po-jizde-se-neozval/"
 state = "effected"
 state_label = "Upozorněno"
 title = "Po jízdě na motorce se neozval"
+
+[[extra.read_in]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

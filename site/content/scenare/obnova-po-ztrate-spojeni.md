@@ -15,8 +15,8 @@ id = "recovery-after-outage"
 inputs = ["Server C mimo provoz v kole 0", "Server B se zastaralým pohledem v kole 0"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo…"
-og_image = "social/cs/use-case-recovery-after-outage.png"
+og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo…"
+og_image = "social/cs/use-case-recovery-after-outage.jpg"
 outcome = "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po [ochranné lhůtě](/grand-finale/slovnik/#hold) proběhne [simulovaný účinek](/grand-finale/slovnik/#simulated-effect) se stejným identifikátorem."
 path = "scenare/obnova-po-ztrate-spojeni/"
 readers = ["conflict-zones"]
@@ -788,6 +788,10 @@ title = "Bezpečná cesta k účinku"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3", "step-17:release.4", "step-18:release.4", "release.3:release.4", "release.4:release.5"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3", "step-17", "step-18", "release.4", "release.5"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
+
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

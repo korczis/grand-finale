@@ -15,8 +15,8 @@ graph_src = "gen/graph/arch-threat-model.en.json"
 id = "threat-model"
 kind = "architecture"
 lang = "en"
-og_alt = "Threat model and privacy – A Grand Finale card illustrating the made-up people the page is for: What the system protects against and what it does not: forged and replayed evidence, outages, coercion…"
-og_image = "social/en/architecture-threat-model.png"
+og_alt = "Threat model and privacy – A Grand Finale card picturing the made-up people the page is for: What the system protects against and what it does not: forged and replayed evidence, outages, coercion…"
+og_image = "social/en/architecture-threat-model.jpg"
 path = "en/architecture/threat-model/"
 question = "What does Grand Finale protect against, and what not?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -62,6 +62,18 @@ path = "en/"
 [[extra.crumbs]]
 label = "Mechanisms and principles"
 path = "en/architecture/"
+
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.sources]]
 path = ".ai/repo/adrs/0009-threshold-custody.md"

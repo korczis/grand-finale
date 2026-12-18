@@ -17,8 +17,8 @@ id = "trusted-person-reaches"
 inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that a way to Klára worked the whole time", 'A signed "I reached her" within 3 days']
 kind = "use_case"
 lang = "en"
-og_alt = "Someone you trust gets in touch – A Grand Finale card illustrating the made-up people the page is for: Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to…"
-og_image = "social/en/use-case-trusted-person-reaches.png"
+og_alt = "Someone you trust gets in touch – A Grand Finale card picturing the made-up people the page is for: Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get…"
+og_image = "social/en/use-case-trusted-person-reaches.jpg"
 outcome = "The [plan](/grand-finale/en/glossary/#plan) asks her sister, a [friend](/grand-finale/en/glossary/#friend) and a neighbour to get in touch. Her sister reaches her, signs it, and the [cycle closes](/grand-finale/en/glossary/#complete)."
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 readers = ["away-for-a-while"]
@@ -241,6 +241,14 @@ waiting = "Waiting for the next cycle or evidence"
 edges = ["", "", "challenge:window", "window:friends", "step-5:friends.2", "friends:friends.2", "friends.2:confirmed"]
 nodes = ["challenge", "challenge", "window", "friends", "step-5", "friends.2", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

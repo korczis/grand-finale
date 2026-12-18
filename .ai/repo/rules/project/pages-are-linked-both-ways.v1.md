@@ -7,7 +7,7 @@ description: "The built site's link graph, counted inside <main> only, gives eve
 statement: "A page is published only when at least min_in other pages link to it and it links to at least min_out pages, both counted inside <main> (never the navigation, sidebar or footer), with min_in and min_out read from site/link-graph.json; a page below the floor is listed there with its reason, and the gate refuses a listed page that passes, a listed page that does not exist and a listing without a reason."
 status: active
 class: blocking
-depends_on: [project.audience-pages-meet-the-bar@1]
+depends_on: [project.audience-pages-meet-the-bar@2]
 tags: [product, atlas, quality]
 
 x-majordomus:

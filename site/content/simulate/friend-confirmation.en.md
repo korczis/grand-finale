@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "friend-confirmation"
 kind = "simulation"
 lang = "en"
-og_alt = "A friend's confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: A friend's confirmation closes the cycle: 9 steps, outcome “closed”. The command line's…"
-og_image = "social/en/simulation-friend-confirmation.png"
+og_alt = "A friend's confirmation closes the cycle – A Grand Finale card picturing the made-up people the page is for: A friend's confirmation closes the cycle: 9 steps, outcome “closed”. The command line's…"
+og_image = "social/en/simulation-friend-confirmation.jpg"
 path = "en/simulate/friend-confirmation/"
 readers = ["family-friends"]
 timeline_alt = "Timeline (derived from the simulation): A friend's confirmation closes the cycle"
@@ -286,6 +286,10 @@ path = "en/simulate/digital-archive-handover/"
 state = "effected"
 state_label = "Handed over"
 title = "Passing a digital archive to a designated recipient"
+
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

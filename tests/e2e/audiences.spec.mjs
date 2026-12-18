@@ -4,6 +4,7 @@
 // it does not do", and every link inside the page leading to a page that exists. The hub links
 // every audience, opens with its intro and the simulation notice above the fold, and labels each
 // card with persona, name and "this is you if". Nothing here is typed per page.
+// The long text of each page is tested by articles.spec.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, expect, ROOT, sitemapUrls, test } from './fixtures.mjs';

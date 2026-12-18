@@ -14,8 +14,8 @@ id = "stopping"
 kind = "topic"
 lang = "cs"
 lead = "Než plán cokoli udělá, běží ochranná lhůta. Dokud neskončí, zastavíš vše podepsaným odvoláním nebo platnou odpovědí, i pozdní. Po účinku už ne."
-og_alt = "Kdy jde vše zastavit – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ochranná lhůta, podepsané odvolání a pozdní odpověď: do kdy máš poslední slovo ty."
-og_image = "social/cs/topic-stopping.png"
+og_alt = "Kdy jde vše zastavit – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ochranná lhůta, podepsané odvolání a pozdní odpověď: do kdy máš poslední slovo ty."
+og_image = "social/cs/topic-stopping.jpg"
 path = "temata/kdy-jde-vse-zastavit/"
 readers = ["everyone"]
 title_tag = "Kdy jde vše zastavit · Grand Finale"
@@ -462,6 +462,18 @@ title = "Tvoje pravidla a meze"
 description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
 
 [[extra.tags]]
 id = "stopping"

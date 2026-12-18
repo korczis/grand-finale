@@ -8,14 +8,14 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 150
+count = 151
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
 lang = "cs"
 lead = "Plán si sestavíš a napíšeš k němu vlastní pravidlo. Pravidlo jen navrhuje a meze hlídá engine. Každá změna zruší podpis, takže platí jen to, co jsi schválil."
-og_alt = "Tvoje pravidla a meze – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak si plán upravíš, co smí tvoje pravidlo navrhnout a co nikdy nepřekročí ani po změně."
-og_image = "social/cs/topic-own-rules.png"
+og_alt = "Tvoje pravidla a meze – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak si plán upravíš, co smí tvoje pravidlo navrhnout a co nikdy nepřekročí ani po změně."
+og_image = "social/cs/topic-own-rules.jpg"
 path = "temata/vlastni-pravidla/"
 readers = ["everyone"]
 title_tag = "Tvoje pravidla a meze · Grand Finale"
@@ -238,6 +238,11 @@ title = "Pro koho"
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.items]]
+description = "Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci, kterou si projdeš."
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.groups]]
 at = "scenare/"

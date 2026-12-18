@@ -315,7 +315,7 @@ consequences = [
   "Doručený účinek už odvolání nevrátí: historie se nepřepisuje.",
   "Když příjemce zároveň podepisuje svědectví jako přítel, jeho slovo ztrácí nezávislost; proto se hodí nezávislý svědek.",
 ]
-example = "Jana připraví pro syna Marka archiv rodinných fotek. Marek nedostane nic, dokud plán neprojde celou cestou, a když se Jana během ochranné lhůty ozve, archiv nikam nejde. V simulaci se zapíše jako syntetický dokument do místní schránky."
+example = "Jana připraví pro svého bratra archiv rodinných fotek. Bratr nedostane nic, dokud plán neprojde celou cestou, a když se Jana během ochranné lhůty ozve, archiv nikam nejde. V simulaci se zapíše jako syntetický dokument do místní schránky."
 
 [[entry.cs.faq]]
 q = "Dozví se příjemce předem, že je v plánu?"
@@ -345,7 +345,7 @@ consequences = [
   "A delivered effect is not undone by a stand-down: history is not rewritten.",
   "When a recipient also attests as a friend, their word loses independence; that is where an independent witness helps.",
 ]
-example = "Jana prepares an archive of family photos for her son Marek. Marek receives nothing until the plan has passed the whole path, and if Jana gets in touch during the hold, the archive goes nowhere. In the simulation it is written as a synthetic document to a local outbox."
+example = "Jana prepares an archive of family photos for her brother. He receives nothing until the plan has passed the whole path, and if Jana gets in touch during the hold, the archive goes nowhere. In the simulation it is written as a synthetic document to a local outbox."
 
 [[entry.en.faq]]
 q = "Will a recipient know in advance that they are in the plan?"

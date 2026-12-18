@@ -17,8 +17,8 @@ graph_src = "gen/graph/rule-authorized-revision.en.json"
 id = "authorized-revision"
 kind = "rule"
 lang = "en"
-og_alt = "Only an authorized plan revision runs – A Grand Finale card illustrating the made-up people the page is for: The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor…"
-og_image = "social/en/rule-authorized-revision.png"
+og_alt = "Only an authorized plan revision runs – A Grand Finale card picturing the made-up people the page is for: The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor…"
+og_image = "social/en/rule-authorized-revision.jpg"
 path = "en/rules/authorized-revision/"
 proposed = false
 readers = ["whistleblowers", "maintainers-founders"]
@@ -207,6 +207,10 @@ title = "A new cycle opens: the plan checks in on schedule"
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

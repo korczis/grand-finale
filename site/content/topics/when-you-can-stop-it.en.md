@@ -14,8 +14,8 @@ id = "stopping"
 kind = "topic"
 lang = "en"
 lead = "Before the plan does anything, a hold runs. Until it ends, you stop everything with a signed stand-down or a valid reply, even a late one. After the effect you cannot."
-og_alt = "When you can stop it – A Grand Finale card illustrating the made-up people the page is for: The hold, a signed stand-down and a late reply: until when the last word is yours."
-og_image = "social/en/topic-stopping.png"
+og_alt = "When you can stop it – A Grand Finale card picturing the made-up people the page is for: The hold, a signed stand-down and a late reply: until when the last word is yours."
+og_image = "social/en/topic-stopping.jpg"
 path = "en/topics/when-you-can-stop-it/"
 readers = ["everyone"]
 title_tag = "When you can stop it · Grand Finale"
@@ -462,6 +462,18 @@ title = "Your rules and their limits"
 description = "How to walk through the plan step by step before you trust it, including an outage or a forgery."
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [[extra.tags]]
 id = "stopping"

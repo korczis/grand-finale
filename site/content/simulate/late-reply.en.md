@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "late-reply"
 kind = "simulation"
 lang = "en"
-og_alt = "A late reply stops the cycle – A Grand Finale card illustrating the made-up people the page is for: A late reply stops the cycle: 9 steps, outcome “stopped in time”. The command line's engine, in…"
-og_image = "social/en/simulation-late-reply.png"
+og_alt = "A late reply stops the cycle – A Grand Finale card picturing the made-up people the page is for: A late reply stops the cycle: 9 steps, outcome “stopped in time”. The command line's engine, in your…"
+og_image = "social/en/simulation-late-reply.jpg"
 path = "en/simulate/late-reply/"
 readers = ["digital-legacy"]
 timeline_alt = "Timeline (derived from the simulation): A late reply stops the cycle"
@@ -302,6 +302,10 @@ path = "en/simulate/no-node-agreement/"
 state = "paused"
 state_label = "Paused"
 title = "Missing node agreement leads to a pause"
+
+[[extra.read_in]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

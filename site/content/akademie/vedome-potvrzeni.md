@@ -13,8 +13,8 @@ id = "confirmation-is-evidence"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 4
-og_alt = "Odpověď je víc než aktivita na internetu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou…"
-og_image = "social/cs/lesson-confirmation-is-evidence.png"
+og_alt = "Odpověď je víc než aktivita na internetu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou…"
+og_image = "social/cs/lesson-confirmation-is-evidence.jpg"
 path = "akademie/vedome-potvrzeni/"
 prompt = "Během čekání se na sociální síti objevil naplánovaný příspěvek. Uzavře tím plán cyklus?"
 readers = ["journalists", "self-hosters"]
@@ -355,6 +355,18 @@ offset = "+1d"
 path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
 timeline = "gen/timeline-automated-activity.svg"
 title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."

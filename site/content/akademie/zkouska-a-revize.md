@@ -13,8 +13,8 @@ id = "rehearse-then-review"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 6
-og_alt = "Procvič plán dřív, než mu začneš věřit – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti…"
-og_image = "social/cs/lesson-rehearse-then-review.png"
+og_alt = "Procvič plán dřív, než mu začneš věřit – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co…"
+og_image = "social/cs/lesson-rehearse-then-review.jpg"
 path = "akademie/zkouska-a-revize/"
 prompt = "Jeden scénář prošel. Dokládá to, že jsou produkční kanály a šifrované předání bezpečné?"
 readers = ["self-hosters", "family-friends"]
@@ -308,6 +308,14 @@ offset = "+12d1h"
 path = "simulace/obnova-po-ztrate-spojeni/?step=20#s20"
 timeline = "gen/timeline-partition-recovery.svg"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.read_in]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.rules]]
 description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."

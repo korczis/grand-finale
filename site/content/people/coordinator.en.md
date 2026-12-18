@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "en"
 lead = "Friends say whether they reached you. Coordinators watch something else: that several independent computers agree on what actually happened in the plan."
 motives = ["They run a coordinator of their own because they do not want any single server to decide something irreversible.", "They want neither a network outage nor one coordinator's stale view to set anything off.", "They add a second, technical lock beside the friends' human word."]
-og_alt = "Coordinator (a plan server): checks that everyone sees the same – A Grand Finale card illustrating the made-up people the page is for: An independent computer that confirms, before any effect, that…"
-og_image = "social/en/people-coordinator.png"
+og_alt = "Coordinator (a plan server): checks that everyone sees the same – A Grand Finale card picturing the made-up people the page is for: An independent computer that confirms, before any effect, that it…"
+og_image = "social/en/people-coordinator.jpg"
 path = "en/people/coordinator/"
 portrait = "gen/person-coordinator.svg"
 position = [3, 7]
@@ -113,6 +113,10 @@ id = "trusted-friend"
 image = "gen/person-trusted-friend.svg"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.related]]
 key = "actions"

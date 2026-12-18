@@ -1,0 +1,165 @@
+# Digital legacy: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Rozděl archiv na tři hromádky: co rozdáš hned, co má počkat a co nemá dostat nikdo.",
+  "Popiš fotky, u kterých už jen ty víš, kdo na nich je.",
+  "Pošli příjemci malou ukázku a ověř, že ji na svém počítači otevře.",
+  "Nastav si nástroje pro odkaz účtu přímo u Googlu a Applu.",
+  "Zeptej se tří přátel, kteří z archivu nic nemají, jestli by se podepsali.",
+  "Přehraj si v simulaci celé předání a hledej místo, kde bys ho chtěl zastavit.",
+  "Na všechno, co má cenu v penězích, si domluv schůzku s notářem.",
+]
+en.checklist = [
+  "Sort the archive into three piles: what you give away now, what should wait, and what nobody should get.",
+  "Write captions for the photographs where only you still know who is in them.",
+  "Send the recipient a small sample and check that it opens on their computer.",
+  "Set up the legacy tools that Google and Apple offer for your accounts.",
+  "Ask three friends who gain nothing from the archive whether they would sign.",
+  "Play the whole handover in the simulation and look for the point where you would want to stop it.",
+  "For anything worth money, make an appointment with a notary.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Krabice na půdě a složka za heslem"
+en.title = "A box in the attic and a folder behind a password"
+cs.body = """
+Staré fotky ležely v krabici na půdě. Kdo krabici našel, ten se podíval. Dnes leží v telefonu, na disku a ve dvou cloudech a každé z těch míst chce jiné heslo. Jana má navíc naskenované dopisy a nahrávky. Kdyby je jednou nikdo neuměl otevřít, bylo by to stejné, jako by nikdy nebyly.
+
+Opačná obava je méně nápadná. V dopisech jsou i staré hádky. Na fotkách jsou lidé, kteří s ničím nesouhlasili. Takový archiv nemá odejít dřív, než je čas, a už vůbec ne proto, že Jana na chalupě nechala telefon v kabátu. Co jednou někdo uvidí, to už nejde vzít zpátky.
+
+Většina návodů řeší jen první půlku: jak věci předat. Těžší je ta druhá: jak je do té doby nepředat. Na ní stojí celý plán. Ticho je v něm jen důvod zeptat se dál, nikdy důvod něco poslat. Než začneš cokoli nastavovat, pomůže krátká lekce [nejdřív rozhodni, potom nastav](lesson:plan-before-an-absence).
+"""
+en.body = """
+Old photographs used to lie in a box in the attic. Whoever found the box had a look. Today they sit in a phone, on a drive and in two clouds, and each of those places wants a different password. Jana also has scanned letters and recordings. If one day nobody can open them, it will be as if they had never existed.
+
+The opposite worry is easier to miss. The letters hold old quarrels too. The photographs show people who never agreed to anything. An archive like that must not leave before its time, and certainly not because Jana left her phone in a coat at the cottage. Once somebody has seen a thing, you cannot make it unseen.
+
+Most advice covers only the first half: how to hand things over. The second half is harder: how not to hand them over until then. The whole plan rests on that. In it, silence is only a reason to ask further, never a reason to send something. Before you set anything up, a short lesson helps you [decide first and plan afterwards](lesson:plan-before-an-absence).
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Nejdřív archiv zmenši, pak ho popiš"
+en.title = "First make the archive smaller, then label it"
+cs.body = """
+Nejlepší předání je to, které udělá člověk sám. Projdi archiv a zeptej se u každé části, proč by měla čekat. Svatební album rodičů může mít bratr už v neděli. Společné video z dovolené taky. Plán nech jen na to, co čekat opravdu musí. Bude menší a bude v něm míň věcí, které se můžou pokazit.
+
+Potom přijdou na řadu popisky. Za pár let bude důležitější věta „teta Božena, vlevo, u babičky na dvoře“ než ostrost snímku. Čtyřicet skoro stejných záběrů nikdo procházet nebude. Vyber jeden, napiš k němu jméno a místo a ostatní odlož stranou. Co všechno čeká na toho, kdo [předává rodinné fotky a videa](connector:photo-video-delivery), je dobré si přečíst předem, hlavně kvůli skrytým údajům o poloze.
+
+Mysli i na to, čím se to celé otevře. Nahrávka dědečkova hlasu ve formátu, který zná jen starý diktafon, je pro bratra prázdný soubor. Převeď ji na běžný zvuk a vedle fotek nech obyčejný textový seznam, co kde leží. Kdo archiv dostane, začne právě u něj.
+
+Zvlášť si rozmysli tyhle tři věci:
+
+- **Jeden příjemce, jeden účel.** Ve vzorovém plánu jde archiv jen k bratrovi. Dopis pro dceru v něm sice je, ale nikam nejde. [Vlastní podmínky pro každou věc](feature:separate-effect-conditions) jsou zatím návrh.
+- **Zámek.** Archiv zamčený pro jediného člověka, tedy [šifrovaný balík](feature:encrypted-bundle), ještě neexistuje. Skutečné dopisy proto do plánu nedávej.
+- **Hesla.** Do archivu nepatří. Mají vlastní cestu, třeba [nouzový přístup ke správci hesel](connector:password-manager-emergency-access).
+"""
+en.body = """
+The best handover is the one you make yourself. Go through the archive and ask of each part why it should wait. Your brother can have your parents' wedding album this Sunday. The same goes for the holiday video you are both in. Keep the plan for what truly has to wait. It will be smaller, and fewer things in it can go wrong.
+
+Captions come next. In a few years the words "Aunt Božena, on the left, in Grandma's yard" will matter more than how sharp the picture is. Nobody will go through forty shots that are almost the same. Pick one, add a name and a place, and put the others aside. It is worth reading in advance what awaits anyone [passing on family photos and videos](connector:photo-video-delivery), above all because of the hidden location data.
+
+Think about what will open it all, too. A recording of Grandfather's voice in a format only an old dictaphone knows is an empty file to your brother. Convert it to ordinary audio, and keep a plain text list beside the photographs saying what is where. Whoever receives the archive will start with that list.
+
+Think about these three things separately:
+
+- **One recipient, one purpose.** In the sample plan the archive goes to the brother only. The letter for the daughter is listed there but goes nowhere. [Separate conditions for each thing](feature:separate-effect-conditions) are only a proposal so far.
+- **The lock.** An archive locked for one single person, an [encrypted bundle](feature:encrypted-bundle), does not exist yet. So do not put real letters into the plan.
+- **Passwords.** They do not belong in the archive. They have a way of their own, such as [emergency access to a password manager](connector:password-manager-emergency-access).
+"""
+
+[[section]]
+id = "course"
+cs.title = "Pět dveří mezi tichem a bratrem"
+en.title = "Five doors between silence and the brother"
+cs.body = """
+Představ si cestu archivu jako chodbu s pěti dveřmi. První se otevřou, až když Jana 7 dní neodpoví. Druhé jen tehdy, když cesty k ní prokazatelně fungovaly. Za třetími čekají přátelé: ve vzorovém běhu se podepíše Ana a po 6 hodinách Ben. Čtvrté dveře otevřou dva ze tří serverů, když vidí totéž. Páté jsou nejdůležitější, protože za nimi se 24 hodin jen čeká na Janu.
+
+U všech pěti dveří platí, že Janin podpis chodbu zavře. Nemusí nic vysvětlovat ani nikoho přemlouvat. Plán také nezná postranní vchod: [bezpečná cesta k předání](rule:safe-path-to-action) se kontroluje ještě před spuštěním a plán, který by přátele přeskočil, se vůbec nepřijme.
+
+Nejvíc ti to řekne, když si [předání archivu pustíš v simulaci](simulation:archive-handover). Nedívej se jen na konec. U každých dveří se zastav a zeptej se, co bys v tu chvíli dělal ty. Byl bys na cestách? Věděl bys, že se přátelé už podepsali? Když ti některé čekání přijde krátké, našel jsi, co změnit. Délku čekání na přátele i to poslední zdržení si určuješ sám, jak popisuje stránka [eskalace a ochranná lhůta](feature:escalation-grace).
+"""
+en.body = """
+Picture the way of the archive as a corridor with five doors. The first opens only when Jana has not answered for 7 days. The second opens only if the ways to her verifiably worked. Friends wait behind the third: in the sample run Ana signs, and 6 hours later so does Ben. The fourth door opens when two of three servers see the same thing. The fifth matters most, because behind it the plan does nothing for 24 hours but wait for Jana.
+
+At each of the five doors Jana's signature closes the corridor. She does not have to explain anything or persuade anyone. Nor is there a side entrance: the [safe path to a handover](rule:safe-path-to-action) is checked before the plan ever starts, and a plan that skipped the friends would not be accepted at all.
+
+You learn most when you [play the archive handover in the simulation](simulation:archive-handover). Do not look only at the end. Stop at each door and ask what you would be doing at that moment. Would you be travelling? Would you know that the friends had already signed? If one of the waits feels short to you, you have found what to change. You decide how long to wait for the friends and how long the final delay is, as the page on [escalation and grace](feature:escalation-grace) describes.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Plán stárne rychleji než fotky"
+en.title = "A plan ages faster than photographs"
+cs.body = """
+Rodina se mění. Bratr se odstěhuje, změní adresu nebo se s Janou na čas nebaví. Fotky zůstávají stejné, ale plán už ukazuje na někoho, komu by je dnes nedala. Nikdo ji na to neupozorní. Vyplatí se proto jeden pevný den v roce, třeba po Vánocích, kdy si přečteš, kdo co dostane. Jen nezapomeň, že [upravený plán potřebuje nový podpis](guide:revise-plan). Dokud ho nemá, stojí.
+
+Druhá slabina je střet zájmů. Kdyby bratr archiv dostal a zároveň potvrzoval, že Janu nezastihl, vypadalo by to divně i u poctivého člověka. Plán takovou shodu jmen sám nepozná. Mezi přátele proto vyber aspoň jednoho, kdo z toho nic nemá: takového [nezávislého svědka](connector:independent-witness).
+
+A pak je tu chvíle, kdy už je pozdě. Podle pravidla o [ochranné lhůtě a odvolání](rule:hold-and-stand-down) má Janin podpis přednost až do posledního okamžiku čekání. Když přijde potom, plán si ho zapíše, ale archiv zpátky nevezme. Stejně slabý by byl každý plán, ke kterému má někdo druhý klíč. Kdo už dnes drží čitelnou kopii na disku v šuplíku, ten se žádných podmínek ptát nemusí. Projdi si tedy i staré disky a sdílené složky. A označ, která kopie je ta poslední. Dvě skoro stejné složky s názvem „rodina“ by bratrovi daly víc otázek než odpovědí.
+"""
+en.body = """
+Families change. A brother moves away, gets a new address, or is not on speaking terms with Jana for a while. The photographs stay the same, but the plan now points at someone she would not give them to today. Nobody will remind her. So it pays to keep one fixed day a year, say after Christmas, for reading who gets what. Just remember that [a changed plan needs a new signature](guide:revise-plan). Until it has one, it stands still.
+
+The second weak spot is a conflict of interest. If the brother received the archive and also confirmed that he could not reach Jana, it would look odd even with an honest man. The plan cannot spot that the two are the same person. So choose at least one friend who gains nothing from it, an [independent witness](connector:independent-witness).
+
+And then there is the moment when it is too late. Under the rule on the [hold and the stand-down](rule:hold-and-stand-down), Jana's signature wins until the very last instant of the wait. If it comes afterwards, the plan writes it down but does not take the archive back. Any plan is just as weak if somebody has a second key to it. Whoever already keeps a readable copy on a drive in a drawer need not ask about conditions. So go through your old drives and shared folders too. And mark which copy is the latest. Two nearly identical folders called "family" would leave your brother with more questions than answers.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Co říct bratrovi, dceři a přátelům"
+en.title = "What to tell the brother, the daughter and the friends"
+cs.body = """
+Dostat rodinný archiv není jen dárek, je to i práce. Řekni to nahlas a dej druhému možnost odmítnout. Jana by mohla bratrovi říct: „Chci, abys ty fotky jednou opatroval. Nejsou jen tvoje. Když si o ně řekne sestřenice, udělej jí kopii.“ Jedna taková věta předejde sporu, který by žádný program nevyřešil. Co přesně znamená být [příjemcem](guide:recipient), si můžete projít spolu.
+
+S dcerou je to jiné. Tady nejde o práci, ale o dopis. Někdo chce, aby o něm adresát věděl. Jiný si ho radši nechá pro sebe. Obojí je v pořádku, jen si to rozhodni sám a nenech to prozradit náhodě. A pokud jí chceš říct něco důležitého, řekni jí to letos. Dopis může počkat, rozhovor nemusí.
+
+Přátelům naopak obsah neříkej. Potřebují vědět tři věci: že se jich plán jednou může zeptat, že podepisují jen vlastní zkušenost a že tím nic nikomu nedávají. Janina kamarádka Ana má o své roli celou stránku: [co po tobě chce přítelův plán](audience:family-friends). Pošli ji těm třem, které vybereš, a zeptej se jich, co jim na ní nebylo jasné.
+"""
+en.body = """
+Receiving a family archive is not only a gift, it is also work. Say so aloud and give the other person a chance to refuse. Jana might tell her brother: "I want you to look after these pictures one day. They are not only yours. If our cousin asks for them, make her a copy." One sentence like that prevents a quarrel no program could settle. You can read together what it means to be a [recipient](guide:recipient).
+
+With the daughter it is different. This is not about work but about a letter. Some people want the person to know about it. Others would rather keep it to themselves. Both are fine, but make that decision yourself and do not let chance reveal it. And if there is something important you want to tell her, tell her this year. A letter can wait, a conversation need not.
+
+Friends, on the other hand, should not hear what is in the archive. They need to know three things: that the plan may ask them one day, that they sign only for what they know first-hand, and that by signing they give nobody anything. Jana's friend Ana has a whole page on her part: [what a friend's plan wants from you](audience:family-friends). Send it to the three you choose and ask them what was unclear.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Co patří notáři a co velkým službám"
+en.title = "What belongs to a notary and what to the big services"
+cs.body = """
+Tohle není závěť a nic, co se jí podobá. Plán neurčí, komu patří dům, peníze ani autorská práva k fotkám. O dědictví rozhoduje zákon a závěť. S tou ti pomůže [notář, kterého najdeš v seznamu Notářské komory](out:czech-notaries). Když má archiv i cenu v penězích, třeba sbírka starých negativů, zmiň se tam o něm také.
+
+Pro účty použij nejdřív to, co nabízejí samy služby. [Správce neaktivních účtů Google](out:google-inactive-account) umí po zvolené době nečinnosti předat vybraná data lidem, které určíš. Apple má pro totéž [kontakt pro odkaz účtu](out:apple-legacy-contact), který potřebuje přístupový klíč a úřední doklad. Obojí nastavíš za jedno odpoledne a funguje to už dnes.
+
+Od těchto nástrojů se plán liší otázkou, kterou klade. Google sleduje, jestli se účet používá. Plán se ptá tebe a po tobě tvých přátel. Jenže zatím jen nanečisto: všechno je simulace, nikomu nic neodešle a vymyšlený archiv v ní nahrazuje ten tvůj. Vezmi ji jako cvičení, ve kterém si ujasníš pravidla [bezpečného předání](topic:handover). Samotné fotky zatím chrání obyčejná záloha na dvou místech.
+"""
+en.body = """
+This is not a will, nor anything like one. The plan does not decide who owns the house, the money or the copyright in the pictures. The law and a will decide about an inheritance. In the Czech Republic, [a notary from the Chamber's public list](out:czech-notaries) can help you with one; elsewhere, ask a local notary or solicitor. If the archive is also worth money, a collection of old negatives for example, mention it there as well.
+
+For accounts, use what the services themselves offer first. Google's [Inactive Account Manager](out:google-inactive-account) can pass chosen data to people you name after a period of inactivity that you set. Apple has a [Legacy Contact](out:apple-legacy-contact) for the same purpose, who needs an access key and an official document. You can set up both in an afternoon, and they work today.
+
+The plan differs from these tools in the question it asks. Google watches whether an account is in use. The plan asks you, and after you your friends. But so far only as a rehearsal: everything is a simulation, it sends nothing to anyone, and a made-up archive stands in for yours. Take it as an exercise in working out your rules for a [safe handover](topic:handover). For now, the pictures themselves are protected by an ordinary backup in two places.
+"""
+
+[[question]]
+cs.q = "Může archiv dostat víc lidí najednou?"
+en.q = "Can several people receive the archive?"
+cs.a = "Ano, předání smí mít víc příjemců. Všichni ale dostanou totéž a za stejných podmínek. Když má mít každý něco jiného, potřebuješ dnes pro každou věc zvláštní plán. Často je jednodušší vybrat jednoho správce a domluvit se s ním, komu udělá kopii."
+en.a = "Yes, a handover may have more than one recipient. But they all get the same thing under the same conditions. If each person should have something different, today you need a separate plan for each thing. It is often simpler to choose one keeper and agree who gets a copy from them."
+
+[[question]]
+cs.q = "Co když příjemce archiv nebude chtít?"
+en.q = "What if the recipient does not want the archive?"
+cs.a = "Plán za něj náhradníka nevybere. Proto se ptej předem a ptej se znovu, když se jeho život změní: malý byt, nová rodina, stěhování do ciziny. Jestli odmítne, zapiš někoho jiného a plán znovu podepiš. Je to nepříjemný rozhovor, ale teď ho ještě můžeš vést ty."
+en.a = "The plan will not choose a replacement. So ask in advance, and ask again when their life changes: a small flat, a new family, a move abroad. If they refuse, name someone else and sign the plan again. It is an awkward conversation, but now you can still be the one to have it."
+
+[[question]]
+cs.q = "Používám telefon každý den. Nestačí to jako znamení, že mám být v klidu?"
+en.q = "I use my phone every day. Is that not enough of a sign?"
+cs.a = "Nestačí. Telefon může mít v ruce kdokoli a zálohy fotek běží samy. Plán proto čeká na odpověď, kterou dáš schválně, a o tom je celé téma [vědomého potvrzení](topic:confirmation). Když termín zmeškáš, pořád můžeš odpovědět později, dokud čekání před předáním neskončilo."
+en.a = "It is not. Anyone can be holding the phone, and photo backups run by themselves. That is why the plan waits for an answer you give on purpose, which is what the topic of [deliberate confirmation](topic:confirmation) is about. If you miss the deadline, you can still answer later, as long as the wait before the handover has not ended."

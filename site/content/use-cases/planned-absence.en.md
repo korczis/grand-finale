@@ -16,8 +16,8 @@ id = "planned-absence"
 inputs = ["A [stand-down](/grand-finale/en/glossary/#stand-down) signed before the [cycle](/grand-finale/en/glossary/#cycle) begins", "[Verified silence](/grand-finale/en/glossary/#verified-silence) for the whole [window](/grand-finale/en/glossary/#window) and the [friends](/grand-finale/en/glossary/#friend) agreeing", "The same stand-down again during the [hold](/grand-finale/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
-og_alt = "A planned absence: a stand-down ahead is not enough – A Grand Finale card illustrating the made-up people the page is for: A stand-down signed before its cycle begins stops nothing. The same…"
-og_image = "social/en/use-case-planned-absence.png"
+og_alt = "A planned absence: a stand-down ahead is not enough – A Grand Finale card picturing the made-up people the page is for: A stand-down signed before its cycle begins stops nothing. The same stand-down…"
+og_image = "social/en/use-case-planned-absence.jpg"
 outcome = "The [plan](/grand-finale/en/glossary/#plan) did not count the stand-down sent ahead. Only the second one, which came during the hold, stopped it, and nothing was handed over."
 path = "en/use-cases/planned-absence/"
 readers = ["solo-travellers"]
@@ -668,6 +668,10 @@ waiting = "Waiting for the next cycle or evidence"
 edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "step-6:challenge.2", "confirmed:challenge.2", "confirmed:challenge.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "step-13:friends.2", "step-14:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-19:release.2", "step-20:release.2", "release:release.2", "step-22:release.3", "release.2:release.3"]
 nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "step-6", "challenge.2", "challenge.2", "window.2", "policy", "friends", "friends", "step-13", "step-14", "friends.2", "quorum", "quorum", "release", "step-19", "step-20", "release.2", "step-22", "release.3"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+2d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+24d", "+24d", "+24d", "+24d", "+24d1h", "+24d1h", "+24d1h", "+24d12h", "+24d12h"]
+
+[[extra.read_in]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

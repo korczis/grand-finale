@@ -20,8 +20,8 @@ kind_singular = "Akce"
 lang = "cs"
 lead = "Nejsilnější hlas přítele: „Mluvil jsem s ním.“ Jeden takový podpis stačí, aby se cyklus v klidu uzavřel."
 motives = ["Víš, že je autor plánu v pořádku, jen třeba ztratil telefon, a nechceš, aby plán zbytečně pokračoval.", "Jedním podpisem ušetříš starosti ostatním přátelům i autorovi plánu."]
-og_alt = "Podepsat, že jsi ho zastihl: cyklus se uzavře – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přítel, který autora plánu opravdu zastihl, to podepíše. Jedno platné svědectví…"
-og_image = "social/cs/actions-attest-contact.png"
+og_alt = "Podepsat, že jsi ho zastihl: cyklus se uzavře – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Přítel, který autora plánu opravdu zastihl, to podepíše. Jedno platné svědectví o…"
+og_image = "social/cs/actions-attest-contact.jpg"
 path = "akce/atestovat-kontakt/"
 position = [3, 10]
 readers = ["everyone"]
@@ -107,6 +107,14 @@ description = "Přítel, kterého plán požádal, podepíše, že autora plánu
 id = "attest-no-contact"
 path = "akce/atestovat-nezastizeni/"
 title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
+
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
 [[extra.related]]
 key = "people"

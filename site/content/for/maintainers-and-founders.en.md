@@ -9,6 +9,7 @@ weight = 9
 alt = "pro-koho/spravci-a-zakladatele/"
 alt_lang = "cs"
 at_risk = false
+connector_groups = ["people", "crypto", "code", "continuity"]
 decision = "The end of the 72-hour hold decides. Until then Marek stops everything with a signed stand-down or a valid, even late, reply."
 helps = "You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts signing, the nodes agreeing and a hold. Silence alone proves nothing. Taking over a project can itself be an attack, so no single voice can start it. A single voice can stop it, though: once one trusted contact confirms having reached Marek, the cycle closes and nothing is handed over."
 id = "maintainers-founders"
@@ -17,8 +18,8 @@ image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hol
 kind = "audience"
 lang = "en"
 limit = "Grand Finale does not transfer a repository, registry rights or deploy keys today; it only simulates the handover."
-og_alt = "A project that is not left without a maintainer – A Grand Finale card illustrating the made-up people the page is for: Name a successor for your repository, package registry and deploys in advance…"
-og_image = "social/en/audience-maintainers-founders.png"
+og_alt = "A project that is not left without a maintainer – A Grand Finale card picturing the made-up people the page is for: Name a successor for your repository, package registry and deploys in advance, so a…"
+og_image = "social/en/audience-maintainers-founders.jpg"
 path = "en/for/maintainers-and-founders/"
 portrait = "img/persona-maintainers-founders.webp"
 readers = ["maintainers-founders"]
@@ -40,6 +41,168 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[extra.article]
+characters = 9128
+checklist = ["List every place where only you hold the rights: repository, registry, domain, deployment, payments.", "Ask your successor whether they want to do it, and check their account with them in person.", "Choose trusted contacts so that at least one knows you outside the project and none of them is the successor.", "Write a handover runbook without passwords, and have somebody prepare a trial release by it.", "Set a successor and a second owner in the very places where the project lives.", "Add a sentence to the project saying that a handover has rules and that asking in a thread does not meet them."]
+minutes = 9
+outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories", "https://doc.rust-lang.org/cargo/reference/publishing.html", "https://docs.npmjs.com/transferring-a-package-from-a-user-account-to-another-user-account/", "https://www.nkcr.cz/"]
+
+[[extra.article.links]]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.article.links]]
+path = "en/features/trusted-contacts/"
+title = "Trusted contacts"
+
+[[extra.article.links]]
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/simulate/project-handover-to-successor/"
+title = "Simulation: Handing a project to a named successor"
+
+[[extra.article.links]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.article.links]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/rules/authorized-revision/"
+title = "Only an authorized plan revision runs"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
+[[extra.article.links]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.article.links]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/features/self-hosting/"
+title = "Self-hosted independent nodes"
+
+[[extra.article.links]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.article.links]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.article.questions]]
+a = "No. In the sample they get only the runbook, and only in a simulation. Rights come from the service where the project lives, under its own rules. The runbook should tell the successor what to ask for and where, whom to write to and in which order."
+q = "Will the successor get rights to the project from the plan?"
+
+[[extra.article.questions]]
+a = "Standing the plan down ahead of time is not enough, as Klára found out in the [scenario](/grand-finale/en/glossary/#scenario) of a [planned absence](/grand-finale/en/use-cases/planned-absence/). Before you go, sign a version with a longer window and tell your contacts when you will be back. If they know about the trip, they will not chase you in vain."
+q = "What if I am leaving for a longer trip without a connection?"
+
+[[extra.article.questions]]
+a = "No, the plan has no legal effect. Contracts and authorities decide who may act, sign and pay for a company. Talk to a lawyer, or find a [notary](https://www.nkcr.cz/) if your company is Czech. Leave only practical things to the plan, such as what runs where."
+q = "Can I pass on a whole company like this?"
+
+[[extra.article.questions]]
+a = "Enough to make a release by it, and nothing that would allow a release on its own. Write down the names of accounts and keys, not what is in them. A good test: if it became public tomorrow, would that be embarrassing or dangerous?"
+q = "How much should the runbook give away?"
+
+[[extra.article.sections]]
+body = """
+When Marek goes quiet, his library does not stop working at once. People go on downloading the old version. The trouble comes with the first serious bug: a fix lies finished in a thread and nobody can release it. Users start making their own copies, and soon it is unclear which one is the real one.
+
+That is when somebody helpful turns up. They have a few good fixes behind them, write politely and offer to take the project over. Maybe they mean it honestly. Maybe they want their code inside dozens of other projects. From outside it looks the same, and haste plays into the hands of the worse of the two.
+
+So Marek does not want his successor to be picked under pressure and without him. He decided himself, in peace. The [plan](/grand-finale/en/glossary/#plan) does not look for a suitable person, it only watches for the moment when what Marek signed in advance applies. Neither silence nor one voice is enough for that. It takes the [agreement of his trusted contacts](/grand-finale/en/rules/friends-quorum/). Anyone who comes with "this is abandoned, give me the rights" gets a simple answer: that has been settled, and this is not the way."""
+id = "article-why"
+title = "The hard part is not finding a successor but telling who it is"
+
+[[extra.article.sections]]
+body = """
+Start with the successor. They must know about it, they must agree, and you should know what they will do with the project. Carrying on is only one option. Closing it decently and telling people where to go next is a good service too. Check the account the handover should point to when you meet in person. Anyone can open one with a similar name.
+
+Marek picked his trusted contacts from different worlds. Eva looks after the project with him, although she cannot publish releases herself. Filip sends fixes. Gita is a [friend](/grand-finale/en/glossary/#friend) and knows nothing about libraries. That is why she is there. Eva and Filip would notice a quiet repository, but Gita knows that Marek is just moving house. If all three knew him only from threads, they would sign the same for the same reason, and their voices would weigh as much as one. The feature [trusted contacts](/grand-finale/en/features/trusted-contacts/) describes how the plan works with such people. The successor is not one of them, because they would be signing in their own favour. That is why an [independent witness](/grand-finale/en/people/independent-witness/) pays off.
+
+Finally, write a runbook that can be used without you:
+
+- how a release is made, step by step, including what sometimes goes wrong;
+- what runs where, who pays for it and when the domain runs out;
+- which keys exist and who issues new ones, never the keys themselves;
+- what you have promised people and which versions you still fix;
+- what is better left alone for the first few weeks."""
+id = "article-setup"
+title = "A successor, trusted contacts and a runbook that works"
+
+[[extra.article.sections]]
+body = """
+The plan asked Marek, and for 7 days he did not answer. All three ways to him worked the whole time, so the silence counts. Then it was his contacts' turn. Eva signed that she had not reached him, and another 6 hours later Filip signed the same. Two of three contacts are enough, and still the plan did not move.
+
+It was waiting for their [window](/grand-finale/en/glossary/#window) to end, the full 3 days. Gita could still have written that she had spoken to Marek that morning. That would have closed the whole [cycle](/grand-finale/en/glossary/#cycle), even with two signatures already on the table. So the plan does not rush off at the first count that is high enough. It leaves room for the person who knows more than the others.
+
+Then the nodes agreed within 1 hour and the last wait before the handover began. The [hold](/grand-finale/en/rules/hold-and-stand-down/) takes 72 hours. It is time for Marek: he gets back to a computer, sees what is coming and calls it off with one signature. If he has lost the laptop with his key, the code from the check-in is enough, sent by e-mail or SMS, because a late but valid answer stops everything too.
+
+In the [simulated handover](/grand-finale/en/simulate/project-handover-to-successor/) he did not write. The successor received the runbook, once and alone. The archive of the source code, which is also in the plan, went to nobody."""
+id = "article-course"
+title = "Why the handover takes longer than it would have to"
+
+[[extra.article.sections]]
+body = """
+Two contacts can agree to sign something untrue. That alone does not help them as long as Marek answers. But if he happened not to, they would bring the plan as far as the [hold](/grand-finale/en/glossary/#hold), and if he stayed silent through that too, the runbook would go out. So the runbook must hold nothing that opens a door by itself. If the wrong person gets it, it should be of no use to them.
+
+The other way round is easier. Any contact can close the cycle by signing that they have spoken to Marek, even out of kindness. The plan would sooner hand over nothing than hand over by mistake. But if this keeps happening, the successor will wait in vain and nobody will know why.
+
+A stranger posing as Marek gets stuck elsewhere. The plan rejects [forged answers](/grand-finale/en/use-cases/forged-replies/) and notes the reason for each in its record. And when the servers find no common ground, say because [two of them do not respond](/grand-finale/en/use-cases/no-node-agreement/), nothing is handed over.
+
+The most common fault will be an ordinary one, though: the plan grows old. The successor changes jobs, Filip stops contributing, the runbook describes the old way of releasing. Writing in a new name is not enough, because [only the version you signed](/grand-finale/en/rules/authorized-revision/) runs. Go through it after every big release. The release itself will remind you."""
+id = "article-trouble"
+title = "What happens when someone is wrong or lies"
+
+[[extra.article.sections]]
+body = """
+What the successor needs to hear most is what they do not have. They have no rights today, and Marek's silence gives them none. If somebody asks them in a thread, they should point to the agreed procedure and promise nothing. Tell them also that they may refuse, even later. And agree on how they would begin: announce the change, then go through who has access to what, and only after that release a first fix. The [recipient's role](/grand-finale/en/people/recipient/) in the plan is a quiet one: they have no vote and sign nothing.
+
+Explain one trap of the project to your trusted contacts. Marek's account can look busy without Marek. A bot merges an update, a scheduled job publishes a nightly build. So before Eva signs "I reached him", she should really have spoken to him. The lesson on why [an answer is more than activity](/grand-finale/en/academy/deliberate-check-ins/) shows why [traces](/grand-finale/en/glossary/#trace) online are not enough.
+
+For the users a short note in the project's description will do: a handover has rules set in advance, and rights are not given out in a thread. You need not name the successor there. Anyone who wanted the project would know at once whom to lean on.
+
+In a company, add your partners and the accountant. They will not ask about the code but about invoices, contracts and access to the bank. Let them know the plan does not help with that, and settle it separately."""
+id = "article-people"
+title = "What to tell the successor, the contacts and the users"
+
+[[extra.article.sections]]
+body = """
+This version only simulates. It sends the runbook to nobody and transfers no rights. Even a finished plan would stay put whenever it paused and you could not sign a new version. So first use what the services can do themselves:
+
+- **The forge.** With a personal account you can [invite a successor for your repositories on GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories). They need an account and have to accept. Find out beforehand when access opens to them, and on what grounds.
+- **The crates.io registry.** You can add [another owner](https://doc.rust-lang.org/cargo/reference/publishing.html) as a person or as a team. A person can remove even you, while a team only publishes and yanks versions. To start with, a team is the gentler choice.
+- **The npm registry.** You can [add another maintainer to a package](https://docs.npmjs.com/transferring-a-package-from-a-user-account-to-another-user-account/) and stay on yourself. A package named like `@name/package` cannot be moved to another account.
+
+If several people stand behind the project, move it from a personal account to an organisation. The rights then belong to its members and do not hang on a single login.
+
+A second owner is a risk from today, not one day. A plan could keep gentler and harder steps apart: first [invite a collaborator](/grand-finale/en/connectors/release/collaborator-access-grant/), and only later [transfer the repository](/grand-finale/en/connectors/release/repository-transfer-to-successor/). But [separate conditions for each step](/grand-finale/en/features/separate-effect-conditions/) are still a proposal, and a cycle has a single [effect](/grand-finale/en/glossary/#action) today. [Running it on your own servers](/grand-finale/en/features/self-hosting/) is a proposal too. If you have that in mind, there is more on the page of [Vít the administrator](/grand-finale/en/for/self-hosters/)."""
+id = "article-elsewhere"
+title = "Pass on the rights where the project lives"
 
 [[extra.connectors_detection]]
 description = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
@@ -241,6 +404,10 @@ label = "For developers"
 path = "en/use-cases/project-handover-to-successor/?view=developer"
 title = "Handing a project to a named successor"
 view = "developer"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.related_audiences]]
 description = "Shares: Forged and replayed replies · The hold and the stand-down · Only an authorized plan revision runs · Separate conditions per effect"

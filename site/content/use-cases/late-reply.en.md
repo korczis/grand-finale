@@ -16,8 +16,8 @@ id = "late-reply"
 inputs = ["A signed reply to [cycle](/grand-finale/en/glossary/#cycle) 0's [challenge](/grand-finale/en/glossary/#challenge) delivered after the [window](/grand-finale/en/glossary/#window)"]
 kind = "use_case"
 lang = "en"
-og_alt = "A late reply stops the cycle – A Grand Finale card illustrating the made-up people the page is for: The principal misses the window but answers the same challenge during the escalation to friends. A…"
-og_image = "social/en/use-case-late-reply.png"
+og_alt = "A late reply stops the cycle – A Grand Finale card picturing the made-up people the page is for: The principal misses the window but answers the same challenge during the escalation to friends. A…"
+og_image = "social/en/use-case-late-reply.jpg"
 outcome = "The cycle is stood down; no release starts."
 path = "en/use-cases/late-reply/"
 readers = ["digital-legacy", "conflict-zones", "family-business", "solo-travellers"]
@@ -461,6 +461,14 @@ waiting = "Waiting for the next cycle or evidence"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

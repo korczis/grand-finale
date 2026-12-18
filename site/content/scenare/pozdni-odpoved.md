@@ -16,8 +16,8 @@ id = "late-reply"
 inputs = ["Podepsaná odpověď na [výzvu](/grand-finale/slovnik/#challenge) [cyklu](/grand-finale/slovnik/#cycle) 0 doručená po konci [okna](/grand-finale/slovnik/#window)"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Pozdní odpověď cyklus zastaví – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď…"
-og_image = "social/cs/use-case-late-reply.png"
+og_alt = "Pozdní odpověď cyklus zastaví – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď…"
+og_image = "social/cs/use-case-late-reply.jpg"
 outcome = "Cyklus je odvolaný, předání se nespustí."
 path = "scenare/pozdni-odpoved/"
 readers = ["digital-legacy", "conflict-zones", "family-business", "solo-travellers"]
@@ -461,6 +461,14 @@ waiting = "Čeká na další cyklus nebo důkaz"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
+
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

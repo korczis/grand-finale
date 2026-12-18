@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "regular-check-in"
 kind = "simulation"
 lang = "cs"
-og_alt = "Běžné potvrzení: odpovíš a nic se neděje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „uzavřeno“. Stejný…"
-og_image = "social/cs/simulation-regular-check-in.png"
+og_alt = "Běžné potvrzení: odpovíš a nic se neděje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „uzavřeno“. Stejný…"
+og_image = "social/cs/simulation-regular-check-in.jpg"
 path = "simulace/bezne-potvrzeni/"
 readers = ["living-alone"]
 timeline_alt = "Časová osa (odvozená ze simulace): Běžné potvrzení: odpovíš a nic se neděje"
@@ -315,6 +315,14 @@ path = "simulace/opatrna-politika/"
 state = "paused"
 state_label = "Pozastaveno"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."

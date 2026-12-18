@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "recovery-after-outage"
 kind = "simulation"
 lang = "cs"
-og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Obnova po ztrátě spojení: neshoda serverů a nové kolo: počet kroků 20…"
-og_image = "social/cs/simulation-recovery-after-outage.png"
+og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Obnova po ztrátě spojení: neshoda serverů a nové kolo: počet kroků 20…"
+og_image = "social/cs/simulation-recovery-after-outage.jpg"
 path = "simulace/obnova-po-ztrate-spojeni/"
 readers = ["conflict-zones"]
 timeline_alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshoda serverů a nové kolo"
@@ -597,6 +597,10 @@ path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
 state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

@@ -13,8 +13,8 @@ id = "plan-before-an-absence"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 4
-og_alt = "Nejdřív rozhodni, potom nastav plán – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné…"
-og_image = "social/cs/lesson-plan-before-an-absence.png"
+og_alt = "Nejdřív rozhodni, potom nastav plán – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné…"
+og_image = "social/cs/lesson-plan-before-an-absence.jpg"
 path = "akademie/plan-predem/"
 prompt = "Chceš, aby dopis dostala dcera a rodinný archiv bratr. Stačí pro obojí jedna podmínka?"
 readers = ["digital-legacy", "family-friends"]
@@ -229,6 +229,14 @@ offset = "+11d1h"
 path = "simulace/predani-digitalniho-archivu/?step=16#s16"
 timeline = "gen/timeline-family-archive-handover.svg"
 title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."

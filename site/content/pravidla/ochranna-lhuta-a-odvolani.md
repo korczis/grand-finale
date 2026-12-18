@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-late-confir
 id = "hold-and-stand-down"
 kind = "rule"
 lang = "cs"
-og_alt = "Ochranná lhůta a odvolání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího…"
-og_image = "social/cs/rule-hold-and-stand-down.png"
+og_alt = "Ochranná lhůta a odvolání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího…"
+og_image = "social/cs/rule-hold-and-stand-down.jpg"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 proposed = false
 readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "family-business", "solo-travellers"]
@@ -477,6 +477,14 @@ title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 [[extra.questions]]
 path = "otazky/#late"
 title = "Co když odpovím pozdě?"
+
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

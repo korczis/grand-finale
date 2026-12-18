@@ -9,6 +9,7 @@ weight = 11
 alt = "pro-koho/rodinna-firma/"
 alt_lang = "cs"
 at_risk = false
+connector_groups = ["channels", "people", "documents", "secrets", "continuity"]
 decision = "What decides is whether a valid answer comes before the hold ends. Until then it stops everything, even long after the deadline."
 helps = "The end of the window is not your last chance. The plan first asks your friends and then still waits out the hold. All that time even a late answer counts, and it weighs as much as a stand-down."
 id = "family-business"
@@ -17,8 +18,8 @@ image_alt = "Illustration: an open workshop ledger, an hourglass, the line of a 
 kind = "audience"
 lang = "en"
 limit = "Grand Finale transfers no company, accounts or signing rights and does not replace a power of attorney. Settle access to the bank and your contracts in advance with the bank and a lawyer."
-og_alt = "A family business: a late reply breaks nothing – A Grand Finale card illustrating the made-up people the page is for: A workshop owner misses the deadline and answers while her friends are being…"
-og_image = "social/en/audience-family-business.png"
+og_alt = "A family business: a late reply breaks nothing – A Grand Finale card picturing the made-up people the page is for: A workshop owner misses the deadline and answers while her friends are being asked…"
+og_image = "social/en/audience-family-business.jpg"
 path = "en/for/family-business/"
 portrait = "img/persona-family-business.webp"
 readers = ["family-business"]
@@ -34,6 +35,149 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[extra.article]
+characters = 9220
+checklist = ["Open last year's calendar and find the time when you could not keep up with answering anyone.", "Set the time for your answer by that, not by a quiet January.", "Put the open orders, deposits and promised dates on one sheet of paper.", "Choose three people who really do come to your workshop.", "Go to the bank and ask who may pay the rent when you are not there.", "Play the late reply in the simulation and watch what the plan stops doing after it.", "Agree with your friends that they come to the workshop and do not just dial your number."]
+minutes = 9
+outside = ["https://www.nkcr.cz/", "https://bitwarden.com/help/emergency-access/"]
+
+[[extra.article.links]]
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
+[[extra.article.links]]
+path = "en/simulate/late-reply/"
+title = "Simulation: A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/features/trusted-contacts/"
+title = "Trusted contacts"
+
+[[extra.article.links]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.article.links]]
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
+[[extra.article.links]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.article.links]]
+path = "en/features/escalation-and-grace/"
+title = "Escalation and grace periods"
+
+[[extra.article.questions]]
+a = "No. The [cycle closes](/grand-finale/en/glossary/#complete) as stood down, and the next check-in goes out on [schedule](/grand-finale/en/glossary/#schedule) as if nothing had happened. There is no penalty and no stricter regime. The only thing worth the effort is to call the friends whom the plan asked in the meantime."
+q = "Do I have to repair anything after a late reply?"
+
+[[extra.article.questions]]
+a = "A [stand-down](/grand-finale/en/glossary/#stand-down) sent ahead does not help, because it counts only for a [cycle](/grand-finale/en/glossary/#cycle) that is already running. That is exactly what caught out [Klára on her way to the mountains](/grand-finale/en/for/solo-travellers/). Before the season, set a longer time for your answer instead. Afterwards you can shorten it again. Both are a new version of the plan, which you have to sign."
+q = "Can I switch the plan off for a while before the fair?"
+
+[[extra.article.questions]]
+a = "Mostly not, and that is as it should be. As long as you can answer or your friends can find you, nothing is handed over. For an illness you need a stand-in: someone who knows the sheet with the orders, can get into the workshop and may make payments at the bank. Agree on it with them in advance."
+q = "Does the plan help if I fall ill and cannot work?"
+
+[[extra.article.questions]]
+a = "If she is one of the friends in the plan and signs that she found you, the cycle closes even without you. But that counts only once. The next check-in is yours to answer again. How much time the friends get is something you set in the part about [asking friends and waiting](/grand-finale/en/features/escalation-and-grace/)."
+q = "What if the neighbour finds me in the workshop and I still do not answer?"
+
+[[extra.article.sections]]
+body = """
+When Ester goes quiet before the fair, anyone who knows her knows why. She is gluing spines, drying boards, and her hands are covered in paste. In January the same silence would mean something else. No [plan](/grand-finale/en/glossary/#plan) can tell the difference by itself. It sees only that the ways to her worked and that there is no answer.
+
+For a small firm, though, a false alarm is expensive. It is enough for word to go round the market that Ester is packing up. A customer wants the deposit back, the paper supplier suddenly asks to be paid in advance. The good name of the workshop she took over from her parents takes years to build and one afternoon to spoil.
+
+But doing nothing is a risk too. Who was promised a binding by the end of the month? What does the handmade paper from that lady in the hills cost? She carries all of it in her head. If she could not work for a longer time, nobody would even know whom to call. So the plan has to grant two wishes that pull against each other: let her work in peace, and do not leave the workshop standing without a word. That is why it tells a missed deadline from a last chance. The topic of [when everything can be stopped](/grand-finale/en/topics/when-you-can-stop-it/) is about the second one."""
+id = "article-why"
+title = "In a workshop, silence is a sign of work"
+
+[[extra.article.sections]]
+body = """
+The sample plan gives you 7 days to answer. That is plenty for a quiet month and too little before a fair. Take last year's calendar and find when you were worst at answering messages. For some it is December, for others harvest time or the tax return. Set the [window](/grand-finale/en/glossary/#window) by that season. A short window will chase you when you are busiest. A long one costs something too: it is that much later before anyone looks for you.
+
+Then choose a way that finds you while you work. A phone under a pile of paper is not a good start. If a computer with your orders is always on in the workshop, a [check-in by e-mail](/grand-finale/en/connectors/detection/email-check-in/) may be better, as you will see it among the other post. And feel free to add a second way to your home. The sample plan also has a signed answer in a Git repository. That is a programmer's habit, and a bookbinder would choose something she opens every day instead.
+
+An ordinary sheet of paper does most of the work. It should list:
+
+- open orders, who placed them and what has been paid,
+- promised dates and the fairs where you have a stall,
+- suppliers, prices and whom to call when material runs out,
+- who may collect finished work and where it is kept.
+
+Passwords and logins do not belong on it, they have a way of their own. The page about an [operational handover](/grand-finale/en/connectors/release/operational-handover/) helps you shape such an overview. The sheet is useful even if you never start a plan: when you are in bed with flu, for example."""
+id = "article-setup"
+title = "Set the plan by your worst month"
+
+[[extra.article.sections]]
+body = """
+In the sample run the window closes and nobody has answered. The plan asks the [friends](/grand-finale/en/glossary/#friend). Ana is quick: after only 2 hours she signs that she has not spoken to Ester. One more signature like hers and the friends' part would be complete. At that same moment Ester is standing at the press and knows nothing about it.
+
+Then she sits down for a coffee, opens the computer and answers. It is 1 day after the deadline. The plan checks two things: that the signature is hers, and that she is answering this very check-in and not one from the spring. Both are right. That is the end of it. Nobody waits for Ben or Cyril, nobody calls the servers, and the wait before a handover never begins.
+
+Play it and [follow the late reply step by step](/grand-finale/en/simulate/late-reply/). Notice above all what did not happen. Ana's signature was not a mistake, she told the truth about what she knew. Ester's signature simply outweighed it, as the rule on the [hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/) describes. Had Ester stayed quiet even then, the plan would have gone on waiting for the friends. Without a second signature it would have stopped. With one, the servers would come next, and at the end 24 hours of waiting for her alone."""
+id = "article-course"
+title = "One signature in the middle of the asking"
+
+[[extra.article.sections]]
+body = """
+The worst habit grows out of kindness. Ester has her hands full, so she tells her nephew: "Just write back to them that yes, all fine." From then on the plan measures nothing. The nephew will keep answering even when Ester is not in the workshop. The plan wants a [deliberate confirmation](/grand-finale/en/rules/deliberate-confirmation/), but it cannot tell whose hand is on the keyboard. So lend your key or your code to nobody, not to the accountant and not to your best helper.
+
+The second mistake is to trust that the workshop can be seen. A sent invoice, a new photo on the profile or an open shop is not an answer. Nobody can tell from a running business whether you are behind it. The story in which [activity confirms nothing](/grand-finale/en/use-cases/activity-is-not-proof/) goes into detail.
+
+The third is answering late every time. Once does no harm. But when the plan asks your friends before every fair, they stop taking it seriously and sign without even picking up the phone. Read a late answer as a sign that your time is too short. Make it longer and [sign the plan again](/grand-finale/en/actions/revise-a-plan/). And remember that truly too late means after a handover. Then your signature is only written down.
+
+And one more quiet mistake: an old sheet. Paper gets dearer, a supplier closes, three of the five orders are finished. Anyone acting on such an overview will call a customer who took the book home long ago. Rewrite it after every fair, when you are counting the takings anyway. Put the date at the top, so that it is clear what can be trusted."""
+id = "article-trouble"
+title = "When a kind nephew answers for you"
+
+[[extra.article.sections]]
+body = """
+Do not put only your family into the plan. They worry about you, and often they sit at the same table as you. Someone who walks past the workshop is useful: the neighbour from the bakery, a supplier, a colleague from the fairs. Tell them one concrete thing: "If the plan asks you, do not ring me. Knock on the workshop door." With a person whose hands are covered in glue, that is the surest way. Read together what your [trusted contacts](/grand-finale/en/features/trusted-contacts/) can confirm and what they cannot.
+
+Ester should also call Ana when it is over. The plan has closed, but Ana may still be worried. A few words will do: "Thanks for asking about me. I had the fair, next time I will answer sooner." Then Ana knows that her signature was not wasted, and next time she will search just as honestly.
+
+You need not tell customers and suppliers about the plan. It sounds like preparing for the end, although it is the very opposite. At home, though, raise the question the plan will not settle: who would want to run the workshop, and whether anyone would. Perhaps your daughter does not want to bind books and would be glad to say so at last. It is better to know today than to read it on a sheet of paper."""
+id = "article-people"
+title = "Whom to tell about the plan and whom not"
+
+[[extra.article.sections]]
+body = """
+The plan hands the workshop to nobody. It gives no one the right to sign, pays no rent and deals with no trade licence. All of that is arranged by daylight, at a counter, with a stamp. Start at the bank and ask how to add a second person to the account and what they may do. Draw up a power of attorney with a lawyer, so that it says exactly what the other person may do. If you live in Czechia, [a notary on the Chamber's list](https://www.nkcr.cz/) can certify the signature on it.
+
+Keep the passwords to your shop and your mail in a password manager. Some offer [emergency access for a person you choose](https://bitwarden.com/help/emergency-access/): they ask for it, and you have time to refuse. That beats a notebook in a drawer, because the password is not lying about anywhere.
+
+What is left for the plan? One thing: that the right sheet of paper goes to the right person, and no sooner than it must. But today it can only rehearse that. Everything is a simulation with a made-up document, so do not rely on it for your workshop yet. If your firm lives on the internet, you will feel closer to the story of Marek, who looks after [a project with a single maintainer](/grand-finale/en/for/maintainers-and-founders/). And to get a feel for the whole thing, there is a lesson on how to [rehearse a plan before you trust it](/grand-finale/en/academy/rehearse-and-review/)."""
+id = "article-elsewhere"
+title = "The bank, a power of attorney and a vault for passwords"
 
 [[extra.connectors_detection]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -194,6 +338,14 @@ label = "Story"
 path = "en/use-cases/late-reply/?view=story"
 title = "A late reply stops the cycle"
 view = "story"
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle · The hold and the stand-down · Escalation and grace periods"

@@ -13,8 +13,8 @@ id = "plan-before-an-absence"
 kind = "academy-lesson"
 lang = "en"
 minutes = 4
-og_alt = "Make your decisions before you make a plan – A Grand Finale card illustrating the made-up people the page is for: Choose what matters, the people involved, the conditions and the recipients. Turn…"
-og_image = "social/en/lesson-plan-before-an-absence.png"
+og_alt = "Make your decisions before you make a plan – A Grand Finale card picturing the made-up people the page is for: Choose what matters, the people involved, the conditions and the recipients. Turn your…"
+og_image = "social/en/lesson-plan-before-an-absence.jpg"
 path = "en/academy/plan-ahead/"
 prompt = "Your daughter should receive a letter and your brother the family archive. Should one decision govern both?"
 readers = ["digital-legacy", "family-friends"]
@@ -229,6 +229,14 @@ offset = "+11d1h"
 path = "en/simulate/digital-archive-handover/?step=16#s16"
 timeline = "gen/timeline-family-archive-handover.svg"
 title = "Passing a digital archive to a designated recipient"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
