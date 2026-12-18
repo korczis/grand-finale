@@ -13,6 +13,7 @@ Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence,
 
 | File | What it is |
 |---|---|
+| [alert.rs](alert.rs) | Safety alerts `grand-finale.safety-alert/v1` (I0137): what a recipient is told, saying what is known and what is unknown. |
 | [contain.rs](contain.rs) | Inside, outside or unknown, given accuracy (ADR 0015 decision 3). |
 | [fence.rs](fence.rs) | Geofences: circle, polygon with holes and route corridor, in integers (ADR 0015 decision 8). |
 | [geojson.rs](geojson.rs) | Geofences as GeoJSON (RFC 7946), a projection for map editors (ADR 0015 decision 8). |

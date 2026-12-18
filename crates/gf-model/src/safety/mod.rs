@@ -5,6 +5,8 @@
 //! number a signed contract carries is an integer (GF-CJ1 refuses fractions): positions are
 //! degrees times 10^7, distances whole metres, times whole seconds.
 //!
+//! - [`alert`]: what a recipient is told: event, certainty, last observation, location in scope,
+//!   next step, and a delivery state that stands only on a receipt.
 //! - [`smooth`]: fixes smoothed with AlgoGlyph's One Euro filter before a decision.
 //! - [`track`]: geofence events from an observation log, and stale, unavailable, revoked or
 //!   implausible fixes that stay unknown.
@@ -19,6 +21,7 @@
 //! - [`contain`]: inside, outside or unknown, given a fix's accuracy and the fence's hysteresis.
 //! - [`fence`]: geofence shapes (circle, polygon with holes, corridor) and their validation.
 
+pub mod alert;
 pub mod contain;
 pub mod fence;
 pub mod geojson;
