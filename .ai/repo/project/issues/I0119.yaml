@@ -5,13 +5,19 @@ slug: safety-cli
 priority: p0
 profile: implementation
 parallel_safe: true
-objective: "grand-finale safety simulate <session> <observations> --now prints the trace and its digest."
+objective: "grand-finale safety simulate <scenario> [--session <session>] prints the trace and its digest, with the observations and the moment of reading taken from the scenario, and the browser's engine gives the same result."
 why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
 scope:
   - "crates/gf-cli/"
+  - "crates/gf-wasm/"
+  - "crates/gf-model/src/safety/"
+  - "tests/e2e/"
+  - "docs/wiki/"
 depends_on: ["I0132"]
 acceptance_criteria:
   - "CLI tests replay both reference fixtures to their recorded digests"
+  - "A browser test compares every case with the command line's JSON"
+  - "A session changed after it was signed raises nothing, in both"
 validation:
   - "cargo test"
   - "npm run test:e2e"

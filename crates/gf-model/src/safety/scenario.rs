@@ -352,3 +352,22 @@ pub fn run_scenario(
     let f = failures(sc, &trace);
     Ok((trace, f))
 }
+
+/// A replay as the command line and the browser hand it over: one shape, so equal JSON means the
+/// same run.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct SafetyRun {
+    pub trace: SafetyTrace,
+    pub trace_digest: String,
+    pub failures: Vec<String>,
+}
+
+/// [`run_scenario`] with the digest of its trace.
+pub fn simulate(session: &SafetySession, sc: &SafetyScenario) -> Result<SafetyRun, Problem> {
+    let (trace, failures) = run_scenario(session, sc)?;
+    Ok(SafetyRun {
+        trace_digest: trace.digest(),
+        trace,
+        failures,
+    })
+}

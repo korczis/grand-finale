@@ -6,6 +6,8 @@ use gf_engine::eval::{evaluate, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Scenario};
 use gf_model::crypto::test_signing_key;
 use gf_model::describe::describe;
+use gf_model::safety::scenario::{self, SafetyRun, SafetyScenario};
+use gf_model::safety::session::SafetySession;
 use gf_model::time::{parse_instant, parse_span};
 use gf_model::validate::{authorize, parse_and_validate};
 use gf_model::{LogEntry, Plan};
@@ -24,6 +26,10 @@ const USAGE: &str = "grand-finale <command>
                                           the log, trace and outbox and resumes from them
   evaluate <plan.json> <log.jsonl> <now>  evaluate a log at a virtual instant (JSON trace)
   check [<scenarios-dir>]                 run every scenario and check its expectation
+  safety simulate <scenario.json> [--session <session.json>] [--json]
+                                          replay a safety session (a ride, a walk home): what was
+                                          observed, who would be told what, and the trace digest
+  safety check [<safety-dir>]             replay every case of every session and check it
 
 Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage.";
 
@@ -319,6 +325,117 @@ fn check(dir: &Path) -> Result<ExitCode, String> {
     })
 }
 
+/// The session of a case that names none: `<case's folder>.session.json`, beside that folder.
+fn session_for(case: &Path) -> Result<PathBuf, String> {
+    let folder = case.parent().filter(|p| p.file_name().is_some());
+    let folder = folder.ok_or("give the session with --session <session.json>")?;
+    let name = folder.file_name().unwrap_or_default().to_string_lossy();
+    Ok(folder.with_file_name(format!("{name}.session.json")))
+}
+
+/// A safety case, the session it replays and the run.
+fn safety_case(
+    path: &Path,
+    session: Option<&String>,
+) -> Result<(SafetySession, SafetyScenario, SafetyRun), String> {
+    let parse = |p: &Path, e: serde_json::Error| format!("{}: {e}", p.display());
+    let case: SafetyScenario = serde_json::from_str(&read(path)?).map_err(|e| parse(path, e))?;
+    let of = match session {
+        Some(p) => PathBuf::from(p),
+        None => session_for(path)?,
+    };
+    let session: SafetySession = serde_json::from_str(&read(&of)?).map_err(|e| parse(&of, e))?;
+    let run = scenario::simulate(&session, &case)
+        .map_err(|p| format!("{}: {}: {}", path.display(), p.code, p.message))?;
+    Ok((session, case, run))
+}
+
+fn failed(failures: usize) -> ExitCode {
+    ExitCode::from(u8::from(failures > 0))
+}
+
+fn safety_simulate(args: &[String]) -> Result<ExitCode, String> {
+    let (mut path, mut session, mut json) = (None, None, false);
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--session" => session = Some(it.next().ok_or("--session needs a file")?),
+            "--json" => json = true,
+            p => path = Some(p),
+        }
+    }
+    let path = Path::new(path.ok_or("safety simulate needs a scenario")?);
+    let (session, case, run) = safety_case(path, session)?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&run).unwrap());
+        return Ok(failed(run.failures.len()));
+    }
+    println!("session {} {}", session.id, session.digest());
+    println!("case {}: {}\n{}\n", case.id, case.title, case.summary);
+    for e in &run.trace.events {
+        let code = e.code.as_deref().unwrap_or_default();
+        println!("{}", format!("{} {:<28} {code}", e.at, e.rule).trim_end());
+    }
+    for a in &run.trace.alerts {
+        println!("\nto {} at {}", a.recipient, a.raised_at);
+        println!("  {}", a.render().replace('\n', "\n  "));
+    }
+    println!("\nphase: {}", phase(&run));
+    println!("trace {}", run.trace_digest);
+    for f in &run.failures {
+        println!("EXPECTATION FAILED: {f}");
+    }
+    Ok(failed(run.failures.len()))
+}
+
+/// The session's phase as the contract spells it.
+fn phase(run: &SafetyRun) -> String {
+    let v = serde_json::to_value(run.trace.phase).unwrap();
+    v.as_str().unwrap_or_default().to_string()
+}
+
+fn safety_check(dir: &Path) -> Result<ExitCode, String> {
+    let mut cases = Vec::new();
+    for e in std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))? {
+        let folder = e.map_err(|e| e.to_string())?.path();
+        let Ok(files) = std::fs::read_dir(&folder) else {
+            continue;
+        };
+        cases.extend(
+            files
+                .filter_map(|e| e.ok().map(|e| e.path()))
+                .filter(|p| p.to_string_lossy().ends_with(".scenario.json")),
+        );
+    }
+    cases.sort();
+    if cases.is_empty() {
+        return Err(format!("{}: no safety cases", dir.display()));
+    }
+    let mut bad = 0;
+    println!(
+        "{:<52} {:<10} {:<6} trace digest",
+        "case", "phase", "alerts"
+    );
+    for p in &cases {
+        let (session, case, run) = safety_case(p, None)?;
+        let ok = run.failures.is_empty();
+        bad += usize::from(!ok);
+        println!(
+            "{:<52} {:<10} {:<6} {} {}",
+            format!("{}/{}", session.id, case.id),
+            phase(&run),
+            run.trace.alerts.len(),
+            &run.trace_digest[7..23],
+            if ok { "ok" } else { "FAILED" }
+        );
+        for f in &run.failures {
+            println!("    {f}");
+        }
+    }
+    println!("{} case(s), {bad} failed", cases.len());
+    Ok(failed(bad))
+}
+
 fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
     match args.first().map(String::as_str) {
         Some("validate") => {
@@ -383,6 +500,12 @@ fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
             );
             Ok(ExitCode::SUCCESS)
         }
+        Some("safety") if args.get(1).is_some_and(|a| a == "simulate") => {
+            safety_simulate(&args[2..])
+        }
+        Some("safety") if args.get(1).is_some_and(|a| a == "check") => safety_check(Path::new(
+            args.get(2).map(String::as_str).unwrap_or("fixtures/safety"),
+        )),
         Some("check") => check(Path::new(
             args.get(1)
                 .map(String::as_str)

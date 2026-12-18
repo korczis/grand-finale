@@ -21,6 +21,8 @@
 //! - `{"op": "safety_validate", "session": {...}}`: `{"ok", "digest", "problems"}`;
 //! - `{"op": "safety_sign_test", "session": {...}, "by": "id"}`: the session approved by `by`
 //!   with its public test key, for the editor and the simulator only;
+//! - `{"op": "safety_simulate", "session": {...}, "scenario": {...}}`: one case replayed, the same
+//!   JSON as `grand-finale safety simulate --json`: `{"trace", "trace_digest", "failures"}`;
 //! - `{"op": "geo_sign_test", "observation": {...}}`: an observation signed with its observer's
 //!   test key, for synthetic tracks;
 //! - `{"op": "geo_evaluate", "session": {...}, "entries": [...], "now": "..."}`: the geo trace;
@@ -40,6 +42,7 @@ use gf_model::graph::project;
 use gf_model::safety::fence::{check_fences, Geofence};
 use gf_model::safety::geojson::{fences_from_geojson, fences_to_geojson};
 use gf_model::safety::observe::{GeoEntry, GeoObservation};
+use gf_model::safety::scenario::{simulate, SafetyScenario};
 use gf_model::safety::session::{approve, SafetySession};
 use gf_model::safety::track::geo_evaluate;
 use gf_model::safety::Problem;
@@ -82,6 +85,11 @@ fn safety(op: &str, req: &Value) -> Result<Value, String> {
             let s = field!(req, "session", SafetySession);
             let by = req.get("by").and_then(Value::as_str).ok_or("missing by")?;
             Ok(serde_json::to_value(approve(s, by, &test_signing_key(by))).unwrap())
+        }
+        "safety_simulate" => {
+            let s = field!(req, "session", SafetySession);
+            let sc = field!(req, "scenario", SafetyScenario);
+            Ok(serde_json::to_value(simulate(&s, &sc).map_err(problem)?).unwrap())
         }
         "geo_sign_test" => {
             let o = field!(req, "observation", GeoObservation);
@@ -601,6 +609,46 @@ mod tests {
             "provenance": "synthetic", "sensor_time": at, "signature": ""
         }}));
         json!({"seq": seq, "at": at, "observation": observation})
+    }
+
+    /// Every recorded case of every fixture session gives its recorded trace through the op the
+    /// browser calls; a session changed after it was signed is never replayed.
+    #[test]
+    fn safety_simulate_gives_the_recorded_traces() {
+        let dir =
+            std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/safety");
+        let read = |p: std::path::PathBuf| -> Value {
+            serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap()
+        };
+        let mut seen = 0;
+        for name in ["motorcycle-ride", "walk-home"] {
+            let session = read(dir.join(format!("{name}.session.json")));
+            for e in std::fs::read_dir(dir.join(name)).unwrap() {
+                let file = e.unwrap().file_name().into_string().unwrap();
+                let Some(case) = file.strip_suffix(".scenario.json") else {
+                    continue;
+                };
+                let scenario = read(dir.join(name).join(&file));
+                let run =
+                    ok(json!({"op": "safety_simulate", "session": session, "scenario": scenario}));
+                let recorded = read(dir.join(name).join(format!("{case}.trace.json")));
+                assert_eq!(run["trace"], recorded, "{name}/{case}");
+                assert_eq!(run["failures"], json!([]), "{name}/{case}");
+                seen += 1;
+            }
+        }
+        assert!(seen > 1);
+
+        let mut session = read(dir.join("motorcycle-ride.session.json"));
+        let scenario = read(dir.join("motorcycle-ride/route-deviation.scenario.json"));
+        session["geofences"][0]["half_width_m"] = json!(100_000);
+        let run = ok(json!({"op": "safety_simulate", "session": session, "scenario": scenario}));
+        assert_eq!(run["trace"]["phase"], "draft");
+        assert_eq!(run["trace"]["alerts"], json!([]));
+        assert!(!run["failures"].as_array().unwrap().is_empty());
+        session["id"] = json!("another-ride");
+        let e = err(json!({"op": "safety_simulate", "session": session, "scenario": scenario}));
+        assert!(e.starts_with("scenario_session"), "{e}");
     }
 
     #[test]
