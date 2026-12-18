@@ -58,6 +58,7 @@
 
 {% set ltitle = trans(key="full_use_case", lang=lang) %}{% set litems = [ex.use_case] %}{% set lid = "use-case" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="also_see", lang=lang) %}{% set litems = ex.also %}{% set lid = "also" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="similar_audiences", lang=lang) %}{% set litems = ex.related_audiences %}{% set lid = "related-audiences" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = ex.features %}{% set lid = "features" %}{% include "gf/parts/links.html" %}
 {% if ex.connectors_detection is defined %}{% set ltitle = trans(key="c_connectors_detection", lang=lang) %}{% set litems = ex.connectors_detection %}{% set lid = "connectors-detection" %}{% include "gf/parts/links.html" %}{% endif %}

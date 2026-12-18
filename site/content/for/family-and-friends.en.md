@@ -549,6 +549,20 @@ path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
 
+[[extra.related_audiences]]
+description = "Shares: Escalation and grace periods"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.related_audiences]]
+description = "Shares: Forged and replayed replies"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own release conditions"
+
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
 id = "friend-attestation"

@@ -673,6 +673,20 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.related_audiences]]
+description = "Sdílí: Ověření důkazů"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.related_audiences]]
+description = "Sdílí: Neznámý stav není mlčení"
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"

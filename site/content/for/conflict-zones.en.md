@@ -360,6 +360,27 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[[extra.related_audiences]]
+description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"
+id = "self-hosters"
+image = "gen/audience-nodes.svg"
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.related_audiences]]
+description = "Shares: A late reply stops the cycle"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.related_audiences]]
+description = "Shares: Unknown is not silence"
+id = "journalists"
+image = "gen/audience-outage.svg"
+path = "en/for/journalists/"
+title = "A journalist off the grid: a missed check-in is not an outage"
+
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"

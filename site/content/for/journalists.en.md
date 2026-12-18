@@ -673,6 +673,20 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.related_audiences]]
+description = "Shares: Evidence verification"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own release conditions"
+
+[[extra.related_audiences]]
+description = "Shares: Unknown is not silence"
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

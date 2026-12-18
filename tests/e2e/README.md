@@ -15,6 +15,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 |---|---|
 | [academy.spec.mjs](academy.spec.mjs) | The Academy uses the same localized routes and synthetic scenarios as the rest of the atlas. |
 | [atlas.spec.mjs](atlas.spec.mjs) | The connector atlas: every connector of the public inventory has a page in both languages, reachable from its family's explorer; the explorer filters, compares and keeps its state in the URL; the page is complete without JavaScript; a connector page shows the status the inventory derived, leads into a simulation and back to its use cases; no built page carries anything that looks like a live credential. |
+| [audiences.spec.mjs](audiences.spec.mjs) | The bar every "who it is for" page meets (rule project.audience-pages-meet-the-bar), walked over every audience page the sitemap lists, in both languages: the story's parts, a way into the simulation, similar situations, rules and features, and every link inside the page leading to a page that exists. |
 | [coverage-setup.mjs](coverage-setup.mjs) | Clears the previous run's coverage so the gate judges this run only. |
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |

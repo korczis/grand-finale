@@ -360,6 +360,27 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[[extra.related_audiences]]
+description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda uzlů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"
+id = "self-hosters"
+image = "gen/audience-nodes.svg"
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.related_audiences]]
+description = "Sdílí: Pozdní odpověď cyklus zastaví"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.related_audiences]]
+description = "Sdílí: Neznámý stav není mlčení"
+id = "journalists"
+image = "gen/audience-outage.svg"
+path = "pro-koho/novinari/"
+title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+
 [[extra.rules]]
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"

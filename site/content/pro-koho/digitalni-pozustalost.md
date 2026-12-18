@@ -726,6 +726,27 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.related_audiences]]
+description = "Sdílí: Ochranná lhůta a odvolání · Předání šifrovaného balíku · Samostatné podmínky každého účinku"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.related_audiences]]
+description = "Sdílí: Eskalace a ochranná lhůta"
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.related_audiences]]
+description = "Sdílí: Pozdní odpověď cyklus zastaví"
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"

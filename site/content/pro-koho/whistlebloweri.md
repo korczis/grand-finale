@@ -328,6 +328,27 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.related_audiences]]
+description = "Sdílí: Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Předání šifrovaného balíku"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď"
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.related_audiences]]
+description = "Sdílí: Ověření důkazů"
+id = "journalists"
+image = "gen/audience-outage.svg"
+path = "pro-koho/novinari/"
+title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"

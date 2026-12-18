@@ -19,7 +19,7 @@ lang = "en"
 og_alt = "For integrators and self-hosters: one plan, one decision"
 og_image = "social/en/audience-self-hosters.png"
 path = "en/for/self-hosters/"
-situation = "An operator wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+situation = "Vít runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
 title_tag = "For integrators and self-hosters: one plan, one decision"
 
@@ -732,6 +732,20 @@ id = "simulator"
 path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
+
+[[extra.related_audiences]]
+description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.related_audiences]]
+description = "Shares: A safe path to an effect"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

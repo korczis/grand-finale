@@ -714,6 +714,63 @@ impl Ctx<'_> {
     }
 }
 
+/// The audiences most like `a`, derived from what they share (use cases, rules, features), each
+/// with the shared items named: at most three, most shared first, registry order on ties. The
+/// registry check refuses an audience that shares nothing with any other, so none is a dead end.
+fn related_audiences(ctx: &Ctx, reg: &Registry, a: &Audience, lang: &str) -> Vec<Value> {
+    let mut ranked: Vec<(usize, usize, Vec<String>, &Audience)> = Vec::new();
+    for (i, b) in reg.audiences.iter().enumerate() {
+        if b.id == a.id {
+            continue;
+        }
+        let mut shared = Vec::new();
+        let ucs_a: Vec<&String> = std::iter::once(&a.use_case).chain(&a.also).collect();
+        for u in std::iter::once(&b.use_case).chain(&b.also) {
+            if ucs_a.contains(&u) {
+                shared.push(
+                    ctx.link_use_case(u, lang)["title"]
+                        .as_str()
+                        .unwrap_or_default()
+                        .to_string(),
+                );
+            }
+        }
+        for r in b.rules.iter().filter(|r| a.rules.contains(r)) {
+            shared.push(
+                ctx.link_rule(r, lang)["title"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string(),
+            );
+        }
+        for f in b.features.iter().filter(|f| a.features.contains(f)) {
+            shared.push(
+                ctx.link_feature(f, lang)["title"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string(),
+            );
+        }
+        if !shared.is_empty() {
+            ranked.push((shared.len(), i, shared, b));
+        }
+    }
+    ranked.sort_by(|x, y| y.0.cmp(&x.0).then(x.1.cmp(&y.1)));
+    ranked
+        .into_iter()
+        .take(3)
+        .map(|(_, _, shared, b)| {
+            let mut link = ctx.link_audience(&b.id, lang);
+            link["description"] = json!(format!(
+                "{}: {}",
+                reg.ui(lang, "shares"),
+                shared.join(" · ")
+            ));
+            link
+        })
+        .collect()
+}
+
 trait Texts {
     type T;
     fn get(&self, lang: &str) -> &Self::T;
@@ -1252,6 +1309,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .iter()
                     .map(|f| ctx.link_feature(f, lang))
                     .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "related_audiences".into(),
+                json!(related_audiences(&ctx, reg, a, lang)),
             );
             extra.insert(
                 "image".into(),
@@ -2000,6 +2061,41 @@ fn check_registry(ctx: &mut Ctx) {
         }
     }
     for a in &reg.audiences {
+        let shares = |b: &Audience| {
+            let ucs: Vec<&String> = std::iter::once(&a.use_case).chain(&a.also).collect();
+            std::iter::once(&b.use_case)
+                .chain(&b.also)
+                .any(|u| ucs.contains(&u))
+                || b.rules.iter().any(|r| a.rules.contains(r))
+                || b.features.iter().any(|f| a.features.contains(f))
+        };
+        if !reg.audiences.iter().any(|b| b.id != a.id && shares(b)) {
+            probs.push(format!(
+                "audience '{}': shares no use case, rule or feature with any other audience, so its page links to no similar situation",
+                a.id
+            ));
+        }
+        if a.rules.len() < 2 || a.features.is_empty() {
+            probs.push(format!(
+                "audience '{}': wants at least 2 rules and 1 feature",
+                a.id
+            ));
+        }
+        for l in LANGS {
+            let t = a.get(l);
+            if t.situation.split_whitespace().count() < 25 {
+                probs.push(format!(
+                    "audience '{}' ({l}): the story's situation is under 25 words",
+                    a.id
+                ));
+            }
+            if t.decision.split_whitespace().count() < 12 {
+                probs.push(format!(
+                    "audience '{}' ({l}): the deciding moment is under 12 words",
+                    a.id
+                ));
+            }
+        }
         for u in std::iter::once(&a.use_case).chain(&a.also) {
             if !has("use_case", u) {
                 probs.push(format!("audience '{}': unknown use case '{u}'", a.id));

@@ -726,6 +726,27 @@ path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
 
+[[extra.related_audiences]]
+description = "Shares: The hold and the stand-down · Encrypted bundle handover · Separate conditions per effect"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own release conditions"
+
+[[extra.related_audiences]]
+description = "Shares: Escalation and grace periods"
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.related_audiences]]
+description = "Shares: A late reply stops the cycle"
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"

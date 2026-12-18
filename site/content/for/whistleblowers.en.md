@@ -328,6 +328,27 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.related_audiences]]
+description = "Shares: The hold and the stand-down · Separate conditions per effect · Encrypted bundle handover"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.related_audiences]]
+description = "Shares: Forged and replayed replies"
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.related_audiences]]
+description = "Shares: Evidence verification"
+id = "journalists"
+image = "gen/audience-outage.svg"
+path = "en/for/journalists/"
+title = "A journalist off the grid: a missed check-in is not an outage"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"
