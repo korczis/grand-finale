@@ -1,0 +1,22 @@
+id: I0058
+milestone: M009
+title: "Public-release and key-handover connectors stay documented until the engine refuses unsafe ones"
+slug: release-connectors-stay-documented
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The effect type has no audience or classification field, so the 9 public-release and 6 key-handover connectors derive documented, never simulated, until the engine models and refuses them."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+scope:
+  - "xtask/src/connectors.rs"
+  - "registry/connectors/"
+depends_on: []
+acceptance_criteria:
+  - "The 15 connectors show documented"
+  - "The derivation names why"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

@@ -1,0 +1,24 @@
+id: I0056
+milestone: M009
+title: "README and site state the Lean invariants exactly: which are full, partial or modelled only"
+slug: invariants-stated-exactly
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The claim 'INV-001..015 machine-checked' becomes the derived fact: 15 kernel-checked theorems, 11 fully against the engine model, INV-006, INV-008 and INV-015 partial, INV-010 a modelled extension the engine lacks; no Lean-to-Rust conformance run."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+scope:
+  - "README.md"
+  - "formal/"
+  - "xtask/"
+  - "site/"
+depends_on: []
+acceptance_criteria:
+  - "The statement is generated from formal/invariants.toml, never typed"
+  - "gen --check refuses a stale one"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

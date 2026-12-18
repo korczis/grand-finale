@@ -1,0 +1,22 @@
+id: I0053
+milestone: M009
+title: "The rules page says what the engine enforces in the simulation, not that nobody can bypass it"
+slug: rules-not-unbypassable
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "rules_desc drops 'nobody can bypass' and 'proven'; it says the simulated engine enforces the rules and which tests show it, and links the operator-bypass limit."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+scope:
+  - "registry/site.toml"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "No public copy says unbypassable or proven unless a Lean theorem is linked"
+  - "The rules index links the operator limit"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

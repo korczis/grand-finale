@@ -1,0 +1,21 @@
+id: I0057
+milestone: M009
+title: "Test the four simulation-only guards of the validator"
+slug: simulation-only-guards-tested
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "live_carrier, real_document, unknown_document and unknown_recipient (crates/gf-model/src/validate.rs) each refuse a mutated reference plan in one table-driven Rust test."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+scope:
+  - "crates/gf-model/"
+depends_on: []
+acceptance_criteria:
+  - "One test case per guard, each failing without its guard"
+  - "cargo test passes in CI"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
