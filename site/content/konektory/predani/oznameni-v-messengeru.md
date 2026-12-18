@@ -54,6 +54,13 @@ image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -124,7 +131,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
@@ -289,6 +296,26 @@ visibility_label = "omezený okruh"
 [[extra.simulated_by]]
 kind = "typ účinku"
 ref = "effect.simulated_notify"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [extra.text]
 configure = ["Založ bota a ulož jeho přístup na hostitele plánu, nikam jinam.", "Požádej příjemce, aby s botem začali konverzaci nebo ho pozvali do soukromé místnosti; v Matrixu volte šifrovanou místnost.", "Napiš zprávu bez hesel a citlivého obsahu; citlivé věci nech šifrovanému archivu nebo předání dokumentů.", "Pošli zkušební zprávu a domluvte se, podle čeho příjemci pravou poznají."]

@@ -149,6 +149,21 @@ visibility_label = "recipients only"
 kind = "simulator capability"
 ref = "channel.chain.simulated"
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Create a separate address just for check-ins and register it.", "Sign a test challenge to make sure your wallet can produce the signature.", "Choose how often a challenge comes and how long you have to answer; allow for network queues.", "Decide whether a public timing trail is acceptable, or choose another channel."]
 demo = "The automated activity simulation shows an ordinary wallet transaction during the window. The host records it and refuses it as confirmation, just like a commit or a scheduled post."

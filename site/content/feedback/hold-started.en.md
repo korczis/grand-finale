@@ -222,6 +222,11 @@ path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
 
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
 [[extra.trace]]
 id = "cancel.stand_down"
 label = "The principal stands down: nothing happens"

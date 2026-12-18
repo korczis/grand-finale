@@ -217,6 +217,16 @@ ref = "channel.git.simulated"
 kind = "typ důkazu"
 ref = "evidence.response"
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
 [extra.text]
 configure = ["V plánu vyber repozitář a větev, kam budeš odpovídat.", "Zaregistruj veřejnou část klíče, kterým commity podepisuješ.", "Zvol, jak často přijde výzva a jak dlouho je okno na odpověď.", "Vyzkoušej si v simulaci jednu odpověď včas, jednu pozdě a jednu podvrženou."]
 demo = "Simulace podvržených a zopakovaných odpovědí ukáže, jak hostitel odmítne odpověď s cizím podpisem i starou odpověď na minulou výzvu, a proč cyklus zůstane otevřený."

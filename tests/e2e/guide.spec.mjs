@@ -4,6 +4,7 @@
 // its own moment. Every related link is shown back on its target. Kinds and entries are read from
 // the built site's own markup, never typed here. One test per page: a slow runner then bounds a
 // page, not the whole walk.
+// @covers entry catalog
 import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const urls = sitemapUrls();

@@ -193,6 +193,15 @@ Rules every change keeps:
   meant for real use registers keys its owner generated.
 - **Unknown fields are refused** in every contract type (`deny_unknown_fields`).
 
+## The same data for programs
+
+Every entry the site publishes is also a JSON document under
+[`/api/v1/`](https://korczis.github.io/grand-finale/api/v1/index.json), in both languages, with JSON
+Schemas and an OpenAPI 3.1 file. The tools list, read, search, check a plan, simulate a scenario and
+explain a run. [`registry/tools.toml`](registry/tools.toml) declares them once, and they are offered
+three ways: as forms on the [API page](https://korczis.github.io/grand-finale/en/api/), to browsers
+with WebMCP, and by a local MCP server over stdio. No tool releases, signs, sends or reads a key.
+
 ## Commands
 
 ```sh
@@ -209,6 +218,7 @@ node scripts/readme-index.mjs                # refresh every folder's README.md 
 node scripts/readme-index.mjs --check        # fail on a missing, stale or undescribed one
 npm ci && node scripts/site-build.mjs        # the site exactly as CI builds it (site/public)
 node scripts/site-build.mjs --serve          # zola serve with the same inputs
+node scripts/mcp-server.mjs --lang en        # the tools over MCP (stdio), from the built site
 ```
 
 The toolchain is pinned in `rust-toolchain.toml` (1.98.1 with the wasm32 target; MSRV 1.90),

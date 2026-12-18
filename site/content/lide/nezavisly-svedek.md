@@ -385,6 +385,11 @@ id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 +++
 Pro plán je nezávislý svědek obyčejný registrovaný přítel: má vlastní klíč a podepisuje „zastihl jsem“, nebo „nezastihl jsem“ podle stejných pravidel. Nezávislým ho dělá tvoje volba: nefiguruje mezi příjemci žádného účinku, takže na tom, jak cyklus dopadne, nic nezíská ani neztratí.
 

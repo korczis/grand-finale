@@ -152,6 +152,21 @@ status_label = "proposed"
 title = "PGP-signed challenge"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.text]
 configure = ["Give the tool its own key and register its public half.", "Set the tool to fetch the challenge and send the answer only when you trigger it by hand.", "Choose how often a challenge comes and how long you have to answer.", "Try one valid, one replayed and one unsigned answer."]
 demo = "No simulation covers this connector yet. How the host refuses forged and replayed answers is shown by the forged and replayed replies simulation on simulated email, SMS and Git."

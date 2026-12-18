@@ -68,6 +68,26 @@ url = "https://github.com/korczis/grand-finale/blob/main/Cargo.toml"
 [[extra.sources]]
 path = ".ai/manifest.yaml"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/manifest.yaml"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 +++
 **AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revision](/grand-finale/en/glossary/#plan-revision) `bc0e3f06`): the `algoglyph-kernels` crate with its `workflow` feature is a pinned dependency; the [validator](/grand-finale/en/glossary/#validator) uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
 

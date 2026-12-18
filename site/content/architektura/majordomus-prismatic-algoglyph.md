@@ -68,6 +68,26 @@ url = "https://github.com/korczis/grand-finale/blob/main/Cargo.toml"
 [[extra.sources]]
 path = ".ai/manifest.yaml"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/manifest.yaml"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 +++
 **AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revize](/grand-finale/slovnik/#plan-revision) `bc0e3f06`): crate `algoglyph-kernels` s funkcí `workflow` je připnutá závislost; [validátor](/grand-finale/slovnik/#validator) jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
 

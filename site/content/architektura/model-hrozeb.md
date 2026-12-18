@@ -64,6 +64,26 @@ path = "architektura/"
 [[extra.sources]]
 path = ".ai/repo/adrs/0009-threshold-custody.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 +++
 Implementováno: vazba důkazů na [plán](/grand-finale/slovnik/#plan), [cyklus](/grand-finale/slovnik/#cycle), účel a [výzvu](/grand-finale/slovnik/#challenge); odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; [neznámý stav](/grand-finale/slovnik/#unknown) místo domnělého mlčení; bezpečná cesta k [účinku](/grand-finale/slovnik/#action); [odvolání](/grand-finale/slovnik/#stand-down) v [ochranné lhůtě](/grand-finale/slovnik/#hold).
 

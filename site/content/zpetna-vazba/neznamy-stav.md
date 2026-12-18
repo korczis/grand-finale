@@ -220,6 +220,11 @@ path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
 
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
 [[extra.trace]]
 id = "challenge.no_channel"
 label = "Výzvu nelze odeslat: žádný kanál"

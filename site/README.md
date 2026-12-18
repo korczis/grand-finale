@@ -25,6 +25,7 @@ The Zola site: the README tree rendered as one page per folder, Flowbite 4, Alpi
 | [landing.toml](landing.toml) | Localized editorial presentation copy. |
 | [language-parity.json](language-parity.json) | — |
 | [link-graph.json](link-graph.json) | — |
+| [page-bar.json](page-bar.json) | — |
 | [site-kit.json](site-kit.json) | Your decisions, even when you can't make them: a programmable, verifiable safeguard for continuity, safety and digital legacy, simulated end to end. |
 
 <!-- readme-index:end -->

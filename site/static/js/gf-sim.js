@@ -1,6 +1,6 @@
 // The simulation pages' Alpine components. The engine is the Rust core compiled to WASM
-// (crates/gf-wasm, raw C ABI: gf_alloc, gf_free, gf_call returning (ptr << 32) | len); it is
-// fetched only when a reader runs a simulation or opens the editor (load on use).
+// (crates/gf-wasm, called through gf-wasm.js); it is fetched only when a reader runs a simulation
+// or opens the editor (load on use).
 (() => {
   const base = () => document.body.dataset.base || '/';
   let engine = null;
@@ -10,24 +10,8 @@
     engine = (async () => {
       const res = await fetch(`${base()}wasm/gf_wasm.wasm`);
       if (!res.ok) throw new Error(`gf_wasm.wasm: HTTP ${res.status}`);
-      const { instance } = await WebAssembly.instantiate(await res.arrayBuffer(), {});
-      const x = instance.exports;
-      const enc = new TextEncoder();
-      const dec = new TextDecoder();
-      return (request) => {
-        const bytes = enc.encode(JSON.stringify(request));
-        const ptr = x.gf_alloc(bytes.length);
-        new Uint8Array(x.memory.buffer, ptr, bytes.length).set(bytes);
-        const packed = BigInt.asUintN(64, BigInt(x.gf_call(ptr, bytes.length)));
-        x.gf_free(ptr, bytes.length);
-        const outPtr = Number(packed >> 32n);
-        const outLen = Number(packed & 0xffffffffn);
-        const text = dec.decode(new Uint8Array(x.memory.buffer, outPtr, outLen).slice());
-        x.gf_free(outPtr, outLen);
-        const reply = JSON.parse(text);
-        if (!reply.ok) throw new Error(reply.error);
-        return reply.result;
-      };
+      const [{ engineFrom }, bytes] = await Promise.all([import(`${base()}js/gf-wasm.js`), res.arrayBuffer()]);
+      return engineFrom(bytes);
     })();
     // A failed load is forgotten, so the next run fetches the engine again.
     engine.catch(() => { engine = null; });
