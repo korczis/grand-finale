@@ -6,6 +6,7 @@
 //!   scripts/site-build.mjs rasterizes them.
 
 mod fixtures;
+mod graph;
 mod portrait;
 mod site;
 mod svg;

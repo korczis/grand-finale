@@ -48,6 +48,7 @@ title = "Friends' quorum: k distinct friends with distinct keys"
 [extra.sim]
 cycles = 2
 data = "sim/cautious-policy.json"
+graph = "gen/graph/journalist-cautious.en.json"
 now = "2027-01-31T09:00:00Z"
 plan = "journalist-cautious"
 plan_digest = "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73"

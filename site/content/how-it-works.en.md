@@ -9,6 +9,7 @@ weight = 1
 alt = "jak-to-funguje/"
 alt_lang = "cs"
 graph = "gen/plan.svg"
+graph_src = "gen/graph/journalist.en.json"
 intro = "A plan is the graph of one cycle. The scheduler repeats it; the runtime evaluates it over a log of signed evidence and produces intents only, it never sends anything by itself."
 kind = "how"
 lang = "en"
@@ -196,6 +197,7 @@ label = "Missed: check again next cycle"
 [extra.sim]
 cycles = 1
 data = "sim/silent-release.json"
+graph = "gen/graph/journalist.en.json"
 now = "2027-01-16T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

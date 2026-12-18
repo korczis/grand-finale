@@ -11,6 +11,10 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 
 **Path:** [Grand Finale](../../../README.md) / [site](../../README.md) / [static](../README.md) / gen
 
+| Folder | What it holds |
+|---|---|
+| [graph/](graph/README.md) | Graph projections (grand-finale.graph/v1), one per plan and language, that cargo xtask gen derives for the graph component gfGraph. |
+
 | File | What it is |
 |---|---|
 | [audience-archive.svg](audience-archive.svg) | — |

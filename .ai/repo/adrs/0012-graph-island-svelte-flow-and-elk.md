@@ -38,9 +38,16 @@ Cytoscape.js + ELK. Do not silently add Svelte or React."
    no second framework, no production server.
 3. **The engine stays the authority:** validation and simulation call gf-wasm; the graph never
    evaluates a plan in JavaScript.
-4. **Pinned versions** (2026-12-18, npm, public registry): `cytoscape` 3.35.1 (MIT),
-   `cytoscape-elk` 2.4.0 (MIT), `elkjs` 0.12.2 (EPL-2.0 or GPL-3.0-or-later, used unmodified,
-   its notice shipped with the built asset).
+4. **Pinned versions** (2026-12-18, npm, public registry): `cytoscape` 3.35.1 (MIT) and
+   `elkjs` 0.12.2 (EPL-2.0 or GPL-3.0-or-later, used unmodified, its notice shipped with the
+   built asset). ELK is called directly (`elk-api.js` with `elk-worker.min.js` as a web worker)
+   and its positions and port-pinned orthogonal routes are applied as a Cytoscape preset, so
+   `cytoscape-elk` is not used: the adapter cannot keep ELK's ports and bend points, which the
+   readable routing needs (I0068, 2026-12-18).
+6. **One component, enforced:** `gfGraph` in `site/static/js/gf-graph.js`, mounted by
+   `site/templates/gf/parts/graph.html` from a `grand-finale.graph/v1` projection that
+   `cargo xtask gen` derives (`xtask/src/graph.rs`); rule `project.graphs-are-responsive` and
+   `tests/e2e/graph.spec.mjs` keep it fitting every width with no sideways scroll.
 5. **Not chosen:** Svelte Flow (`@xyflow/svelte`): a second framework and build step beside
    Alpine for one feature; reopening it needs a comparative spike and a new ADR.
 
