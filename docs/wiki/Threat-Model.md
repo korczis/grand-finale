@@ -37,6 +37,7 @@ defences below are proven in simulation and tests only.
 | Forged or unregistered attestations | Friends are registered keys; each statement is bound to plan digest and cycle | `evidence.rejected.not_registered_friend`, `.signature_mismatch` | `forged-attestations` |
 | A friend who changes their answer | Counted as an abstention and flagged; the quorum becomes unknown | `attestation.conflicting`, `quorum.conflict` | `conflicting-attestations` |
 | A provider outage that looks like silence | Silence counts only on channels verified healthy and complete for the whole window | `window.unknown_observation` | `channel-outage` |
+| A monitor that promises the whole window and then dies | A health report counts only up to the moment it was received; the window waits one hour for a true one, then it is unknown | `window.unknown_observation` | `a_report_vouches_for_no_moment_after_it_was_received` |
 | A sender lying about time | The host assigns receive time and position; non-monotonic entries are refused | `evidence.rejected.non_monotonic` | `non_monotonic_and_misnumbered_entries_are_refused` |
 | Malformed input | Recorded, never interpreted | `evidence.rejected.malformed` | `malformed-and-duplicates` |
 | A partitioned or stale coordinator | Acknowledgments bind the evidence position; a mismatch fails the round | `coordination.disagreement` | `partition-recovery` |

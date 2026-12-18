@@ -44,7 +44,7 @@ def ingestStep (now : Instant) (st : IngestSt) (e : RawEntry) : IngestSt :=
     let st1 := { st with raw := st.raw ++ [t] }
     if e.seq != st.idx then { st1 with idx := st.idx + 1 }
     else if before st.last t then { st1 with idx := st.idx + 1 }
-    else if st.log.any (fun x => x.ev == e.ev) && !e.ev.isCancel then
+    else if st.log.any (fun x => x.ev == e.ev) && !e.ev.mayRepeat then
       { st1 with last := some t, idx := st.idx + 1 }
     else
       { st1 with last := some t, idx := st.idx + 1, log := st.log ++ [⟨e.seq, t, e.ev⟩] }
@@ -55,12 +55,12 @@ def ingest (now : Instant) (raw : List RawEntry) : IngestSt :=
 
 /-- Well-formed ingest state (INV-014): every accepted entry was received at or before `now` and
 at or before the last accepted time; accepted entries are in non-decreasing receive time, with
-strictly increasing positions and pairwise distinct evidence except repeated stand-downs; every position is below the next
+strictly increasing positions and pairwise distinct evidence except repeated stand-downs and health reports; every position is below the next
 index; and the last accepted time is not in the future. -/
 def IngestSt.WF (now : Instant) (st : IngestSt) : Prop :=
   (∀ e ∈ st.log, e.recv ≤ now) ∧
   (∀ e ∈ st.log, ∃ l, st.last = some l ∧ e.recv ≤ l) ∧
-  st.log.Pairwise (fun a b => a.recv ≤ b.recv ∧ a.seq < b.seq ∧ (a.ev = b.ev → b.ev.isCancel = true)) ∧
+  st.log.Pairwise (fun a b => a.recv ≤ b.recv ∧ a.seq < b.seq ∧ (a.ev = b.ev → b.ev.mayRepeat = true)) ∧
   (∀ e ∈ st.log, e.seq < st.idx) ∧
   (∀ l, st.last = some l → l ≤ now)
 
@@ -127,7 +127,7 @@ theorem ingestStep_wf (now : Instant) (st : IngestSt) (e : RawEntry) (h : st.WF 
                 refine ⟨hB' a ha, ?_, ?_⟩
                 · rw [hseq']; exact hD a ha
                 · intro heq
-                  cases hc : e.ev.isCancel with
+                  cases hc : e.ev.mayRepeat with
                   | true => rfl
                   | false =>
                     exfalso
@@ -145,7 +145,7 @@ theorem ingestStep_wf (now : Instant) (st : IngestSt) (e : RawEntry) (h : st.WF 
 /-- A stand-down received in order is always kept, whatever was received before it. -/
 theorem ingestStep_keeps_cancel (now : Instant) (st : IngestSt) (e : RawEntry) (t : Instant)
     (hstop : st.stopped = false) (hrecv : e.recv = some t) (hnow : t ≤ now)
-    (hseq : e.seq = st.idx) (hlast : before st.last t = false) (hc : e.ev.isCancel = true) :
+    (hseq : e.seq = st.idx) (hlast : before st.last t = false) (hc : e.ev.mayRepeat = true) :
     (⟨e.seq, t, e.ev⟩ : Entry) ∈ (ingestStep now st e).log := by
   have hn : ¬ t > now := Int.not_lt.mpr hnow
   simp [ingestStep, hstop, hrecv, hn, hseq, hlast, hc]

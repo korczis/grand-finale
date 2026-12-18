@@ -114,7 +114,9 @@ by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_pat
 
 ### Warning codes
 
-`no_parent` (a revision after 1 without `parent_digest`), `minority_threshold`, `weaker_quorum` (a quorum
+`no_parent` (a revision after 1 without `parent_digest`), `minority_threshold`, `window_fills_the_period` (the window
+and the hour its channel reports may take leave no time before the next cycle, which is then skipped),
+`weaker_quorum` (a quorum
 that failed is asked again for fewer friends on the way to an action), `unreachable`,
 `reference_not_passed` (a route leads to a window or a quorum without its challenge or attestation),
 `unauthorized` (the runtime pauses an unauthorized revision).

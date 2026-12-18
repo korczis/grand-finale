@@ -25,11 +25,11 @@ def QuorumMet (cfg : Cfg) (k : Nat) (q : Ident) : Prop :=
     ∃ fs : List Ident, (∀ f ∈ fs, ValidNoContact cfg k f) ∧ thr ≤ distinctKeys cfg.plan fs
 
 /-- Window node `w` elapsed on evidence: at least `minHealthy` channels verified healthy and
-complete for a whole window of its duration. -/
+complete, by entries of the log, for a whole window of its duration. -/
 def WindowMet (cfg : Cfg) (w : Ident) : Prop :=
   ∃ n c d req mh, cfg.plan.node? w = some n ∧ n.spec = .window c d req mh ∧
-    ∃ (chs : List Ident) (a : Instant),
-      mh ≤ (chs.filter (fun c => healthy cfg c a (a + d) (a + d))).length
+    ∃ (chs : List Ident) (a : Instant) (seen : List Entry), (∀ e ∈ seen, e ∈ cfg.log) ∧
+      mh ≤ (chs.filter (fun c => healthy c a (a + d) seen)).length
 
 /-- A step of the path is backed by evidence. -/
 def StepOK (cfg : Cfg) (k : Nat) (st : Step) : Prop :=
@@ -121,6 +121,32 @@ theorem challengeStep_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c
         · intro hk; simp at hk
         · intro hk; simp at hk
 
+/-- The entries a settled window reads after its end come from the list it was given. -/
+theorem settled_got {chs : List Ident} {a b limit now : Instant} {early : List Entry} :
+    ∀ (rest : List Entry) (t : Instant) (got : List Entry) (r : Instant × List Entry),
+      settled chs a b limit now early t got rest = some r → ∀ e ∈ r.2, e ∈ got ∨ e ∈ rest := by
+  intro rest
+  induction rest with
+  | nil =>
+    intro t got r h e he
+    unfold settled at h
+    split at h
+    · simp only [Option.some.injEq] at h; subst h; exact Or.inl he
+    · dsimp only at h
+      split at h
+      · simp at h
+      · simp only [Option.some.injEq] at h; subst h; exact Or.inl he
+  | cons x rest ih =>
+    intro t got r h e he
+    unfold settled at h
+    split at h
+    · simp only [Option.some.injEq] at h; subst h; exact Or.inl he
+    · rcases ih _ _ _ h e he with h' | h'
+      · rcases List.mem_append.mp h' with h' | h'
+        · exact Or.inl h'
+        · simp only [List.mem_singleton] at h'; subst h'; exact Or.inr List.mem_cons_self
+      · exact Or.inr (List.mem_cons_of_mem _ h')
+
 theorem windowStep_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c : Ident} {d : Span} {req mh : Nat}
     {n : Node} (hn : cfg.plan.node? s.node = some n) (hsp : n.spec = .window c d req mh)
     (h : Inv cfg k base s) : Inv cfg k base (windowStep cfg k s c d req mh).state := by
@@ -134,10 +160,24 @@ theorem windowStep_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c : 
     · split
       · exact h
       · split
-        · rename_i hh
-          apply inv_advance h
-          refine ⟨fun hk => by simp at hk, fun _ _ => ⟨n, c, d, req, mh, hn, hsp, ch.channels, s.t, hh⟩⟩
-        · exact inv_advance h (stepOK_trivial (Or.inl (by simp)) (Or.inr (by simp)))
+        · split
+          · exact h
+          · exact h
+        · rename_i t got hgot
+          split
+          · exact h
+          · split
+            · rename_i hh
+              apply inv_advance h
+              refine ⟨fun hk => by simp at hk, fun _ _ => ⟨n, c, d, req, mh, hn, hsp, ch.channels,
+                s.t, _, ?_, hh⟩⟩
+              intro e he
+              rcases List.mem_append.mp he with he | he
+              · exact (List.mem_filter.mp he).1
+              · have := settled_got _ _ _ _ hgot e he
+                simp only [List.not_mem_nil, false_or] at this
+                exact (List.mem_filter.mp this).1
+            · exact inv_advance h (stepOK_trivial (Or.inl (by simp)) (Or.inr (by simp)))
 
 theorem branchStep_inv {cfg : Cfg} {k m : Nat} {base : List Intent} {s : St} {rs : List Ident} (h : Inv cfg k base s) :
     Inv cfg k base (branchStep cfg k m s rs).state := by
