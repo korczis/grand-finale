@@ -559,6 +559,9 @@ test('findings are marked in the drawing at the step, the outcome and the connec
   const before = await elapsed.inputValue();
   await elapsed.selectOption('release');
   await expect.poll(() => marked('bad')).toEqual(['release', 'window', 'window:elapsed', 'window:elapsed']);
+  // The mark is a shape too, not only a colour: a double border on a step, a diamond at an outcome.
+  expect(await canvas(page, "cy.$id('release').style('border-style')")).toBe('double');
+  expect(await canvas(page, "cy.nodes('.port.bad').map((n) => n.style('shape'))")).toEqual(['diamond']);
   await figure.locator('[data-graph-text] summary').click();
   await expect(said.filter({ hasText: 'Fix: A route to the effect skips one of the safeguards' })).toHaveCount(1);
   await figure.locator('[data-graph-live]').getByRole('button', { name: /^A pre-approved effect/ }).click();
