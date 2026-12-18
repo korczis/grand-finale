@@ -264,6 +264,7 @@ pub(super) fn for_audience(ctx: &Ctx, audience: &str, lang: &str) -> Vec<Value> 
                    "status": STATUS, "status_label": status_label(reg, lang, STATUS),
                    "steps": steps,
                    "sim": {"title": uc.get(lang).title, "path": sim},
+                   "editor": format!("{}?template={}#editor", route(Kind::Simulate, lang, None), t.scenario),
                    "plan": {"id": plan.id, "path": t.plan, "url": ctx.gh(&t.plan)}})
         })
         .collect()

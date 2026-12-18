@@ -9,6 +9,7 @@ weight = 1
 alt = "akademie/plan-predem/"
 alt_lang = "cs"
 answer = "Not necessarily. Each effect can have its own conditions, recipient and waiting period. Separating them reduces unintended delivery."
+graphs = ["gen/graph/family-legacy.en.json"]
 id = "plan-before-an-absence"
 kind = "academy-lesson"
 lang = "en"
@@ -32,6 +33,62 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/family-legacy.en.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.en.json"
+title = "The designated recipient gets the archive"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "It went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+11d1h"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the brother"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "en/simulate/digital-archive-handover/"
+state = "effected"
+state_label = "Handed over"
+title = "Passing a digital archive to a designated recipient"
+
+[extra.cases.use_case]
+description = "Jana does not answer and her brother receives the family archive, but only after two friends, the nodes and the hold."
+id = "archive-handover"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
 
 [[extra.connectors]]
 description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
@@ -121,13 +178,6 @@ id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
-
-[[extra.use_cases]]
-description = "Jana does not answer and her brother receives the family archive, but only after two friends, the nodes and the hold."
-id = "archive-handover"
-path = "en/use-cases/digital-archive-handover/"
-sim = "en/simulate/digital-archive-handover/"
-title = "Passing a digital archive to a designated recipient"
 +++
 ## Start with people, not technology
 

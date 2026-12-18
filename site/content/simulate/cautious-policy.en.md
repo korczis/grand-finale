@@ -41,8 +41,61 @@ state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:recheck", "", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
 nodes = ["schedule", "challenge", "window", "policy", "missed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "recheck"
+
+[[extra.player.path.cycles.path]]
+node = "missed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [extra.prev]
 path = "en/simulate/activity-is-not-proof/"

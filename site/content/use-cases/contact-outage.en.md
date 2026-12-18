@@ -309,8 +309,27 @@ status = "implemented"
 title = "Evidence verification"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
 nodes = ["schedule", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "unknown"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

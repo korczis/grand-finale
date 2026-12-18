@@ -6,7 +6,7 @@
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
 {%- set total = ex.steps | length %}
-<div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }})" @keydown.window="key($event)">
+<div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }}, {{ ex.player.edges | json_encode() }}, {{ ex.player.path | json_encode() }})" @keydown.window="key($event)">
 <div x-data="gfViews({{ ex.views | json_encode() }})" data-scenario-views>
 <header class="mb-6">
   <p class="mb-3 flex flex-wrap items-center gap-2">{% set sv = ex.sim.state %}{% set svl = ex.sim.state_label %}{% include "gf/parts/state.html" %}<span class="inline-flex items-center gap-2 rounded-base bg-neutral-secondary-medium px-3 py-1 text-sm font-medium text-heading" data-ribbon><span aria-hidden="true">◇</span>{{ trans(key="story_ribbon", lang=lang) }}</span></p>

@@ -1,0 +1,26 @@
+id: I0191
+milestone: M011
+title: "A reader adds and removes steps of a plan in the editor"
+slug: editor-steps
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Each step of the plan editor except the schedule can be duplicated, with its settings and the steps that follow, and removed together with its connections. The validator judges the plan that results, in words and at the step concerned, and every change can be undone."
+why: "With I0184 and I0185 a reader changes values and the course of a plan, but not which steps it has. It is the third part of I0071, which keeps drawing connections on the canvas."
+scope:
+  - "registry/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: [I0185]
+acceptance_criteria:
+  - "A new step that nothing leads to is named by the validator as a warning, with a way to the step"
+  - "Removing a required safeguard is refused in words and the plan cannot be run"
+  - "A run goes through an added and connected step"
+  - "Undoing every change returns the digest and the valid signature of the first revision"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

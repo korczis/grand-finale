@@ -19,6 +19,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
 | [graph.html](graph.html) | The one node graph (rule project.graphs-are-responsive, component gfGraph in js/gf-graph.js). |
 | [links.html](links.html) | A titled list of links: `ltitle`, `litems`, `lid`. |
+| [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
 | [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the plan graph, the narration of the current step and the scrubber, all on one step. |
 | [sheet.html](sheet.html) | A scenario's story on one A4 sheet (I0193). |

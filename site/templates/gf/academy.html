@@ -1,4 +1,5 @@
-{#- A lesson: educational copy, one no-JS self-check and linked real simulation scenarios. -#}
+{#- A lesson: educational copy, one no-JS self-check and its situations played in place: each card
+    and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). -#}
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
@@ -6,6 +7,7 @@
   <p class="mb-3 text-base font-semibold text-fg-brand">{{ trans(key="nav_academy", lang=lang) }} · {{ ex.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</p>
   <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
   <p class="mt-4 max-w-3xl text-lg leading-relaxed text-body">{{ ctx.description }}</p>
+  <a href="#practice" class="mt-5 inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft">{{ trans(key="academy_practice", lang=lang) }} ↓</a>
 </header>
 <div class="grid items-start gap-8 xl:grid-cols-12">
   <div class="min-w-0 xl:col-span-8">
@@ -20,24 +22,29 @@
     </section>
   </div>
   <aside class="min-w-0 xl:col-span-4">
-    <section class="rounded-xl border border-default bg-neutral-primary p-5" aria-labelledby="practice-h">
-      <h2 id="practice-h" class="text-xl font-bold text-heading">{{ trans(key="academy_practice", lang=lang) }}</h2>
-      <ul class="mt-4 grid gap-3" data-academy-practice>
-        {%- for c in ex.use_cases %}
-        <li class="rounded-base border border-default p-4">
-          <p class="font-semibold text-heading">{{ c.title }}</p>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <a href="{{ base }}{{ c.sim }}" class="inline-flex min-h-11 items-center rounded-base bg-brand px-3 text-base font-semibold text-white hover:bg-brand-strong" data-academy-simulation>{{ trans(key="open_simulation", lang=lang) }}</a>
-            <a href="{{ base }}{{ c.path }}" class="inline-flex min-h-11 items-center px-2 font-medium text-fg-brand hover:underline">{{ trans(key="section_use_cases", lang=lang) }}</a>
-          </div>
-        </li>
-        {%- endfor %}
-      </ul>
-      <p class="mt-4 text-base text-body-subtle">{{ trans(key="simulation_badge", lang=lang) }}</p>
-    </section>
     {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "lesson-rules" %}{% include "gf/parts/links.html" %}
   </aside>
 </div>
+<section id="practice" class="mt-12 scroll-mt-20" aria-labelledby="practice-h" x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.cases[0].id }}')" @keydown.window="key($event)" data-cases>
+  <h2 id="practice-h" class="text-2xl font-bold text-heading">{{ trans(key="academy_practice", lang=lang) }}</h2>
+  <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="academy_practice_lead", lang=lang) }}</p>
+  <ul class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3" data-academy-practice>
+    {%- for c in ex.cases %}
+    <li class="flex flex-col rounded-base border border-default bg-neutral-primary p-4" :class="id === '{{ c.id }}' && 'border-brand ring-1 ring-brand'" data-practice="{{ c.id }}">
+      <p>{% set sv = c.end %}{% set svl = c.end_label %}{% include "gf/parts/state.html" %}</p>
+      <h3 class="mt-2 text-lg font-semibold text-heading">{{ c.title }}</h3>
+      <p class="mt-1 flex-1 text-base text-body">{{ trans(key="how_col_decided", lang=lang) }}: {{ c.decided.label }} <span class="font-mono text-sm">({{ c.decided.offset }})</span></p>
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a href="?case={{ c.id }}" @click.prevent="choose('{{ c.id }}')" :aria-current="id === '{{ c.id }}' && 'true'" x-cloak class="inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong" data-academy-play><span aria-hidden="true">▶</span>{{ trans(key="academy_play", lang=lang) }}<span class="sr-only">: {{ c.title }}</span></a>
+        <a href="{{ base }}{{ c.use_case.sim }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" data-academy-simulation>{{ trans(key="academy_full", lang=lang) }}<span class="sr-only">: {{ c.use_case.title }}</span> →</a>
+      </div>
+      <a href="{{ base }}{{ c.use_case.path }}" class="mt-1 inline-flex min-h-11 items-center text-base text-fg-brand hover:underline" data-academy-use-case>{{ c.use_case.title }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p x-cloak x-show="failed" class="mt-3 text-base text-fg-danger-strong" data-case-error>{{ trans(key="sim_error", lang=lang) }}: <span x-text="failed"></span></p>
+  {% set p_nav = false %}{% include "gf/parts/player.html" %}
+</section>
 {% set ltitle = trans(key="c_related", lang=lang) %}{% set litems = ex.connectors %}{% set lid = "lesson-connectors" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = ex.features %}{% set lid = "lesson-features" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="related_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "lesson-audiences" %}{% include "gf/parts/links.html" %}

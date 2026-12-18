@@ -1,0 +1,25 @@
+id: I0171
+milestone: M016
+title: "The build refuses orphans, broken relations and dead journeys"
+slug: relation-and-journey-checks
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Check that every relation in the registries resolves, every published entity is reached, and each audience's journey from its page to a running simulation and back works."
+why: "Mission section 8: navigation, backlinks and next steps are derived, so a gap is a defect the build can see."
+scope:
+  - "scripts/"
+  - "registry/"
+  - "tests/e2e/"
+depends_on: [I0170]
+acceptance_criteria:
+  - "A relation to a missing id, an orphan page and a journey step without a target each fail the build, and a fixture test shows each refusal"
+  - "The journeys are derived from the audiences and their stories, not typed"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

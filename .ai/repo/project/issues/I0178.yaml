@@ -1,0 +1,26 @@
+id: I0178
+milestone: M016
+title: "Glossary terms are linked where they are used and every answer names its source"
+slug: glossary-and-faq-links
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Link each glossary term at its first use on technical pages, link every FAQ answer to the rule, feature or demonstration it rests on, and make both searchable by address."
+why: "Mission section 4J."
+scope:
+  - "registry/"
+  - "xtask/src/"
+  - "site/templates/gf/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "A term without a use, an answer without a source and a duplicated definition each fail the generator"
+  - "A term or answer can be opened by its own address"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

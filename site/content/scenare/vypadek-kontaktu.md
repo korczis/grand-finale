@@ -309,8 +309,27 @@ status = "implemented"
 title = "Ověření důkazů"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
 nodes = ["schedule", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "unknown"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

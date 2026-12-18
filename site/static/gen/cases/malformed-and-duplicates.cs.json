@@ -26,6 +26,7 @@
   },
   "end": "confirmed",
   "end_label": "Cyklus se v klidu uzavře",
+  "graph": "gen/graph/journalist.cs.json",
   "id": "malformed-and-duplicates",
   "moments": [
     {
@@ -56,6 +57,30 @@
       "waited": "23h"
     }
   ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "confirmed"
+          },
+          {
+            "node": "confirmed",
+            "outcome": "closed"
+          }
+        ]
+      }
+    ]
+  },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
   "schema": "grand-finale.case/v1",

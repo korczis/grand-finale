@@ -1,0 +1,28 @@
+id: M016
+title: "The product atlas: every page inventoried, connected and explorable"
+slug: product-atlas
+order: 160
+priority: p0
+problem: "The owner pasted the product atlas mission on 2026-12-18 (knowledge product-atlas-mission-2026-12-18): pages were improved one family at a time, nobody can list which pages lack a purpose, a visual, a link or a test, and the graph, timeline, rules and simulation of one scenario do not move together."
+outcome: "A generated inventory covers every public page in both languages and its gaps only shrink; /jak-to-funguje/ is the synchronised reference experience; every page family meets the same semantic contract from the same registries and engine traces."
+scope:
+  - "site/"
+  - "scripts/"
+  - "xtask/"
+  - "registry/"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/"
+acceptance_criteria:
+  - "Every URL of the built site is in the inventory with its family, audience, purpose, status and gaps"
+  - "No published entity is an orphan and no relation points to a missing entity; the build refuses both"
+  - "Every interactive view reads an engine trace or the engine itself, never a JavaScript copy of a policy"
+  - "Independent review findings are recorded with evidence and closed by a fix or a written reason"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/ and the production browser run on it"
+depends_on: []
+created_at: 2026-12-18
+updated_at: 2026-12-18
