@@ -1360,6 +1360,11 @@ impl<'p> Ev<'p> {
                     self.ev(at, Some(k), Some(node), "accepted", rule, detail, Some(seq));
                     return End::Cancelled { at };
                 }
+                // A server that disagrees or votes hold fails the round, but not the principal's
+                // right to stop it: the rest of the round is still read for a stand-down.
+                if disputed.is_some() {
+                    continue;
+                }
                 let Evidence::Ack {
                     coordinator,
                     cycle,
@@ -1413,7 +1418,7 @@ impl<'p> Ev<'p> {
                 if *evidence_position != pos || dl != &format_instant(deadline) {
                     self.ev(at, Some(k), Some(node), "rejected", "coordination.disagreement", format!("{coordinator} acknowledged position {evidence_position}, the host holds {pos}: views differ"), Some(seq));
                     disputed = Some(format!("{coordinator} saw a different evidence position"));
-                    break;
+                    continue;
                 }
                 if *vote == Vote::Hold {
                     self.ev(
@@ -1426,7 +1431,7 @@ impl<'p> Ev<'p> {
                         Some(seq),
                     );
                     disputed = Some(format!("{coordinator} voted hold"));
-                    break;
+                    continue;
                 }
                 if proceed.insert(coordinator.clone()) {
                     self.ev(

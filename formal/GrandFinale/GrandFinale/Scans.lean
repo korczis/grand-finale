@@ -53,6 +53,12 @@ theorem ackOk_true {cfg : Cfg} {coord : Coordination} {c : Ident} {cyc : Nat} {a
     simp only [hv, Bool.and_eq_true, List.contains_iff_mem] at h
     exact ⟨h.1, v, rfl, h.2⟩
 
+/-- A disputed round never agrees. -/
+theorem scanDisputed_not_agreed {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInfo)}
+    {rest : List Entry} {t : Instant} : scanDisputed cfg k chs rest ≠ .agreed t := by
+  unfold scanDisputed
+  split <;> simp
+
 /-- A round agrees only when `threshold` distinct coordinators sent a `GoodAck` in the scanned
 evidence. -/
 theorem scanRound_agreed {cfg : Cfg} {k : Nat} {node : Ident} {coord : Coordination}
@@ -81,10 +87,10 @@ theorem scanRound_agreed {cfg : Cfg} {k : Nat} {node : Ident} {coord : Coordinat
           · exact ih p at_ hrest hnd hp h
           · rename_i h2
             split at h
-            · simp at h
+            · exact absurd h scanDisputed_not_agreed
             · rename_i h3
               split at h
-              · simp at h
+              · exact absurd h scanDisputed_not_agreed
               · rename_i h4
                 have h1' : (cyc = k ∧ act = node) ∧ rd = r := by simpa using h1
                 have h3' : epos = pos ∧ dl' = dl := by simpa using h3
@@ -163,6 +169,47 @@ theorem findCancel_some {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInf
   cases h : findCancel cfg k chs l with
   | some c => exact ⟨c, rfl⟩
   | none => exact absurd hs (findCancel_none l h e he)
+
+/-- A stand-down anywhere in a round's evidence is heard: the round ends cancelled, or it had agreed
+before (the hold is then scanned by `findCancel`). It never ends disputed or open, whatever the
+coordinators sent. -/
+theorem scanRound_hears_standDown {cfg : Cfg} {k : Nat} {node : Ident} {coord : Coordination}
+    {r pos : Nat} {dl : Instant} {chs : List (Ident × ChallengeInfo)} :
+    ∀ (l : List Entry) (p : List Ident),
+      (∃ e ∈ l, standDown cfg k chs e.ev = some true) →
+      (∃ t, scanRound cfg k node coord r pos dl chs l p = .cancelled t) ∨
+      ∃ t, scanRound cfg k node coord r pos dl chs l p = .agreed t := by
+  intro l
+  induction l with
+  | nil => intro p h; obtain ⟨e, he, _⟩ := h; simp at he
+  | cons x rest ih =>
+    intro p h
+    obtain ⟨e, he, hs⟩ := h
+    by_cases hx : standDown cfg k chs x.ev = some true
+    · exact .inl ⟨x.recv, by simp [scanRound, hx]⟩
+    · have hr : ∃ e ∈ rest, standDown cfg k chs e.ev = some true := by
+        rcases List.mem_cons.mp he with rfl | he
+        · exact absurd hs hx
+        · exact ⟨e, he, hs⟩
+      have hd : ∃ t, scanDisputed cfg k chs rest = .cancelled t := by
+        obtain ⟨e', he', hs'⟩ := hr
+        obtain ⟨t, ht⟩ := findCancel_some rest e' he' hs'
+        exact ⟨t, by simp [scanDisputed, ht]⟩
+      have hx' : (standDown cfg k chs x.ev == some true) = false := by simp [hx]
+      simp only [scanRound, hx', Bool.false_eq_true, ↓reduceIte]
+      split
+      · split
+        · exact ih p hr
+        · split
+          · exact ih p hr
+          · split
+            · exact .inl hd
+            · split
+              · exact .inl hd
+              · split
+                · exact .inr ⟨_, rfl⟩
+                · exact ih _ hr
+      · exact ih p hr
 
 /-- What an effect needs (`Ev::action`): R1 on the path, an agreeing round, no stand-down from
 the agreement to the end of the hold, the end of the hold reached, and exactly one new intent. -/

@@ -1,0 +1,25 @@
+id: I0185
+milestone: M001
+title: "A stand-down is heard in a server round that already failed"
+slug: stand-down-in-a-disputed-round
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The principal's signed stand-down, or a valid late reply, received at any moment before the hold ends prevents the effect, also when a server has already disagreed or voted hold in the current round."
+why: "Found on 2026-12-18 by running every claim of the public decision tables through the engine: after a disagreement or a hold vote the engine left the round's loop and never read the rest of its evidence, so a valid stand-down between that vote and the round's deadline was lost without a trace and the simulated release followed. INV-011 proves the promise only from the servers' agreement on."
+scope:
+  - "crates/gf-engine/"
+  - "formal/"
+depends_on: []
+acceptance_criteria:
+  - "A stand-down or a valid late reply at every full hour before the hold ends prevents the release, over every fixture that ends in one and over a round with a hold vote"
+  - "The Lean model follows the engine and proves that a stand-down anywhere in a round is heard"
+  - "No existing fixture's trace digest changes"
+validation:
+  - "cargo test -p gf-engine"
+  - "cargo xtask gen --check"
+  - "python3 formal/check.py"
+evidence_required:
+  - "the merge commit and the served build that carries the engine"
+created_at: 2026-12-18
+updated_at: 2026-12-18
