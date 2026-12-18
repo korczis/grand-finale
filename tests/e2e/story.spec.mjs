@@ -154,7 +154,7 @@ test('keys, the slider and the record move the step; typing and the graph keep t
   expect((await state(page)).step, 'the slider moves by itself, the page handler stays out').toBe(5);
   await page.locator('[data-scrub]').fill('7');
   expect((await state(page)).step).toBe(7);
-  await page.locator('[data-moment="1"] > a').click();
+  await page.locator('[data-when="1"] > a').click();
   expect((await state(page)).step, 'a moment opens on its first step').toBe(1);
   await page.locator('#s2 a').first().click();
   expect((await state(page)).step).toBe(2);

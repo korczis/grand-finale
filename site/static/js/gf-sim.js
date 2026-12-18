@@ -108,9 +108,9 @@
       /** Where the current step is shown: the player, or the step's line in a view that shows the
        * timeline or the record instead; null where no view on the page shows a step. */
       place() {
-        const line = document.querySelector('[data-timeline] [aria-current=step]');
-        return [document.getElementById('player'), line, document.getElementById(`s${this.step}`)]
-          .find((x) => x && x.getClientRects().length > 0) ?? null;
+        return ['#player', '[data-timeline] [aria-current=step]', `#s${this.step}`]
+          .flatMap((x) => [...document.querySelectorAll(x)])
+          .find((x) => x.getClientRects().length > 0) ?? null;
       },
       /** Keep the player in view: stepping moves the page only when the player is off screen;
        * playing (`start`) brings it to the top. */

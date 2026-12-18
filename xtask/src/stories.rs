@@ -154,11 +154,13 @@ fn moments(steps: &[Value]) -> Vec<Value> {
     let shown = steps.iter().filter(|s| s["kind"] != "policy" && !pause(s));
     for s in shown.chain(steps.iter().filter(pause)) {
         let at = if pause(&s) { &last } else { &s["offset"] };
+        // One sheet counts those who said the same (`said`); the record names each of them.
+        let label = s.get("said").unwrap_or(&s["label"]);
         match out.last_mut() {
-            Some(x) if x["offset"] == *at && x["label"] == s["label"] => {
+            Some(x) if x["offset"] == *at && x["label"] == *label => {
                 x["times"] = json!(x["times"].as_u64().unwrap_or(1) + 1);
             }
-            _ => out.push(json!({"offset": at, "label": s["label"], "times": 1})),
+            _ => out.push(json!({"offset": at, "label": label, "times": 1})),
         }
     }
     out

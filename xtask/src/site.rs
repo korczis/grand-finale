@@ -1442,6 +1442,7 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
             }
         };
         // Two friends who say the same thing are two people: the step names who spoke.
+        let said = label.clone();
         let label = match speaker(&e.detail) {
             Some(id) => format!("{label} ({})", who_label(reg, lang, id)),
             None => label,
@@ -1474,6 +1475,7 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
             "kind_label": reg.ui(lang, &format!("ev_{}", e.kind)),
             "engine_rule": e.rule,
             "label": label,
+            "said": said,
             "detail": e.detail,
             "waiting": waiting,
             "intervene": intervene,

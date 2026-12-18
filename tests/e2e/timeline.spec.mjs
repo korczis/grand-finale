@@ -25,11 +25,11 @@ for (const url of SIMS) {
     const line = page.locator('[data-timeline=play]');
     const seen = await line.evaluate((el) => ({
       height: el.getBoundingClientRect().height,
-      moments: el.querySelectorAll('[data-moment]').length,
+      moments: el.querySelectorAll('[data-when]').length,
       open: [...el.querySelectorAll('[data-moment-body]')].filter((b) => b.getClientRects().length).length,
       rows: [...el.querySelectorAll('[data-step]')].filter((r) => r.getClientRects().length && !r.classList.contains('sr-only') && !r.ariaCurrent).map((r) => r.getBoundingClientRect().height),
-      heads: [...el.querySelectorAll('[data-moment] > a')].map((a) => a.getBoundingClientRect().height),
-      who: [...el.querySelectorAll('[data-intervene]')].map((p) => p.textContent.trim()),
+      heads: [...el.querySelectorAll('[data-when] > a')].map((a) => a.getBoundingClientRect().height),
+      who: [...el.querySelectorAll('[data-who]')].map((p) => p.textContent.trim()),
     }));
     expect(seen.open, 'only the current moment is open').toBe(1);
     expect(Math.max(...seen.heads), 'a moment is a line or two').toBeLessThanOrEqual(80);
@@ -46,10 +46,10 @@ test('the timeline, the graph, the keys and the address are on one step', async 
   // The link opens on the player, not on a card far below it.
   await expect(page.locator('#player')).toBeInViewport();
   await expect(page.locator('[data-graph-canvas]')).toBeInViewport({ ratio: 0.9 });
-  const open = page.locator('[data-moment]').filter({ has: page.locator('[data-moment-body][data-open]') });
-  await expect(open).toHaveAttribute('data-moment', '1');
-  await page.locator('[data-moment="3"] > a').click();
-  await expect(open).toHaveAttribute('data-moment', '3');
+  const open = page.locator('[data-when]').filter({ has: page.locator('[data-moment-body][data-open]') });
+  await expect(open).toHaveAttribute('data-when', '1');
+  await page.locator('[data-when="3"] > a').click();
+  await expect(open).toHaveAttribute('data-when', '3');
   await expect(page).toHaveURL(/\?step=3#s3$/);
   await expect(page.locator('#s3')).toHaveAttribute('aria-current', 'step');
   // The rule that decided the step is offered at that step only.
@@ -58,17 +58,17 @@ test('the timeline, the graph, the keys and the address are on one step', async 
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#s4')).toHaveAttribute('aria-current', 'step');
   await expect(page.locator('[data-now]')).toContainText('4/16');
-  await expect(page.locator('[data-moment="3"] [data-gap]')).toHaveText('7 dní bez události');
+  await expect(page.locator('[data-when="3"] [data-gap]')).toHaveText('7 dní bez události');
 });
 
 test('two people who say the same are told apart, and a refusal shows on a closed moment', async ({ page }) => {
   await page.goto(`${BASE}en/simulate/digital-archive-handover/`);
   await ready(page);
-  await expect(page.locator('[data-moment="7"] > a')).toContainText('(Ana)');
-  await expect(page.locator('[data-moment="8"] > a')).toContainText('(Ben)');
+  await expect(page.locator('[data-when="7"] > a')).toContainText('(Ana)');
+  await expect(page.locator('[data-when="8"] > a')).toContainText('(Ben)');
   await page.goto(`${BASE}simulace/podvrzene-odpovedi/`);
   await ready(page);
-  const closed = page.locator('[data-moment]').filter({ hasText: 'něco bylo odmítnuto' }).filter({ hasNot: page.locator('[data-moment-body][data-open]') });
+  const closed = page.locator('[data-when]').filter({ hasText: 'něco bylo odmítnuto' }).filter({ hasNot: page.locator('[data-moment-body][data-open]') });
   await expect(closed.first().locator('> a')).toBeVisible();
 });
 
@@ -92,7 +92,7 @@ test.describe('no JavaScript', () => {
   test('every moment is open and every step readable', async ({ page }) => {
     await page.goto(`${BASE}simulace/predani-digitalniho-archivu/`);
     const line = page.locator('[data-timeline=play]');
-    const n = await line.locator('[data-moment]').count();
+    const n = await line.locator('[data-when]').count();
     expect(n).toBe(7);
     for (const b of await line.locator('[data-moment-body]').all()) await expect(b).toBeVisible();
     await expect(line.locator('[data-step]')).toHaveCount(16);

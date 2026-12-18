@@ -174,7 +174,7 @@ for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
       const step = page.locator(`[data-step="${n}"]`);
       await expect(step).toHaveAttribute('aria-current', 'step');
       await expect(step.locator('[data-step-label]')).toHaveText(label);
-      await expect(page.locator('[data-moment]').filter({ has: step })).toContainText(offset);
+      await expect(page.locator('[data-when]').filter({ has: step })).toContainText(offset);
     }
     expect(page.consoleErrors).toEqual([]);
   });

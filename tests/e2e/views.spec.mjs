@@ -45,7 +45,7 @@ for (const [lang, url] of Object.entries(ARCHIVE)) {
     const digest = cli.trace_digest ?? cli.trace.digest;
     const events = (cli.trace ?? cli).events;
     await expect(page.locator('[data-source] code')).toHaveAttribute('title', digest);
-    await expect(page.locator('#view-audit ol > li')).toHaveCount(events.length);
+    await expect(page.locator('#view-audit [data-record-step]')).toHaveCount(events.length);
     for (const v of VIEWS) {
       await page.locator(`[data-tab="${v}"]`).click();
       await expect.poll(() => shown(page), v).toEqual([v]);
@@ -179,7 +179,7 @@ for (const url of ALL) {
     const said = await page.locator('#view-audit [data-record-step]').evaluateAll((all) => all.map((tr) => [tr.dataset.rule, tr.querySelector('[data-at]').dateTime]));
     expect(said, url).toEqual(events.map((e) => [e.rule, e.at]));
     // The timeline has the same steps at the same times, in the words of the record.
-    const line = await page.locator('#view-timeline [data-step]').evaluateAll((all) => all.map((li) => [li.closest('[data-moment]').querySelector('time').dateTime, li.querySelector('[data-step-label]').textContent.trim()]));
+    const line = await page.locator('#view-timeline [data-step]').evaluateAll((all) => all.map((li) => [li.closest('[data-when]').querySelector('time').dateTime, li.querySelector('[data-step-label]').textContent.trim()]));
     const words = await page.locator('#view-audit [data-record-step]').evaluateAll((all) => all.map((tr) => [tr.querySelector('[data-at]').dateTime, tr.querySelector('[data-record-label]').textContent.trim()]));
     expect(line, url).toEqual(words);
   });
@@ -197,7 +197,7 @@ test('a step keeps its place in every view, and keys move it only where a step i
   expect(await step(page), 'the story shows no step').toBe(5);
   // A moment chosen on the timeline is shown in the graph.
   await page.locator('[data-tab="timeline"]').click();
-  await page.locator('#view-timeline [data-step="7"] a').first().click();
+  await page.locator('#view-timeline [data-when="7"] > a').click();
   await expect.poll(() => shown(page)).toEqual(['flow']);
   await expect(page.locator('#view-flow [data-step="7"]')).toBeVisible();
   await page.waitForSelector('[data-graph][data-dir]');
@@ -275,7 +275,7 @@ test.describe('no JavaScript', () => {
       await page.goto(BASE + url);
       for (const v of VIEWS) await expect(page.locator(`#view-${v} h2`), `${url} ${v}`).toBeVisible();
       await expect(page.locator('[data-engine-end]').first()).toBeVisible();
-      await expect(page.locator('#view-audit ol > li').last()).toBeVisible();
+      await expect(page.locator('#view-audit [data-record-step]').last()).toBeVisible();
       await expect(page.getByRole('tablist')).toBeHidden();
     }
   });
