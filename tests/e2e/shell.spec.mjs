@@ -15,22 +15,25 @@ test('every sidebar entry has an icon that draws something', async ({ page }) =>
   }
 });
 
+test('the simulation pages are found, and some carry a picture', async ({ page }) => {
+  expect(stories.length).toBeGreaterThan(1);
+  await page.goto(stories.find((u) => u.endsWith('/simulace/predani-digitalniho-archivu/')));
+  expect(await page.locator('main img[src*="gen/audience-"]').count()).toBeGreaterThan(0);
+});
+
 for (const scheme of ['light', 'dark']) {
-  test(`a ${scheme} simulation page shows the ${scheme} illustration`, async ({ page }) => {
-    expect(stories.length).toBeGreaterThan(1);
-    await page.emulateMedia({ colorScheme: scheme });
-    await page.setViewportSize({ width: 1440, height: 900 });
-    let pictured = 0;
-    for (const url of stories) {
+  for (const url of stories) {
+    test(`a ${scheme} simulation page shows the ${scheme} illustration: ${url.split('/').at(-2)}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(url);
       // A simulation of no particular person carries no illustration.
-      if (!await page.locator('main img[src*="gen/audience-"]').count()) continue;
-      pictured += 1;
+      const pictures = page.locator('main img[src*="gen/audience-"]');
+      if (!await pictures.count()) return;
       const shown = await page.locator('main img[src*="gen/audience-"]:visible').evaluateAll((is) =>
         is.map((i) => i.getAttribute('src')));
       expect(shown.length, url).toBeGreaterThan(0);
       expect(shown.filter((s) => s.endsWith('-dark.svg') !== (scheme === 'dark')), url).toEqual([]);
-    }
-    expect(pictured).toBeGreaterThan(0);
-  });
+    });
+  }
 }
