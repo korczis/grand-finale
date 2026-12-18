@@ -31,7 +31,9 @@ Document `grand-finale.evidence/v1`. Each entry is `{seq, at, source, evidence}`
   an entry whose `seq` is not its index (`evidence.rejected.bad_position`), and an entry received
   earlier than the one before it (`evidence.rejected.non_monotonic`).
 - **Duplicates count once.** An entry identical (in GF-CJ1) to an earlier one is ignored as
-  `evidence.duplicate`.
+  `evidence.duplicate`. A stand-down and an SOS are the exceptions: they are never counted, and
+  the earlier copy may have come before its cycle opened, so every copy is read (scenario
+  `early-stand-down`).
 - **Append-only storage.** A stored log accepts only an extension of itself; a log that would
   rewrite a stored position is refused.
 
@@ -133,7 +135,7 @@ rejected with its code.
 Fixture scenarios (PR #1), each with an expectation the CI checks: `timely-confirmation`,
 `automated-activity`, `malformed-and-duplicates`, `forged-and-replayed`, `forged-attestations`,
 `conflicting-attestations`, `friend-confirms-contact`, `channel-outage`, `late-confirmation`,
-`cancel-during-hold`, `cancel-after-effect`. Tests in `semantics.rs`:
+`cancel-during-hold`, `early-stand-down`, `cancel-after-effect`. Tests in `semantics.rs`:
 `event_order_in_the_input_does_not_change_decisions`,
 `non_monotonic_and_misnumbered_entries_are_refused`, `cancellation_versus_decision_ordering`,
 and the property test `no_release_without_the_full_path` over random noise.

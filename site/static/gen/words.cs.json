@@ -85,6 +85,7 @@
   "issue_unreachable": "K tomuto kroku nevede žádná cesta.",
   "issue_unsafe_notice_path": "K bezpečnostnímu upozornění vede cesta, která přeskakuje signál, na kterém má stát, nebo pokračuje po nejistém výsledku.",
   "issue_unsafe_path": "K účinku vede cesta, která vynechává některou pojistku nebo pokračuje po nejistém výsledku.",
+  "issue_weaker_quorum": "Když se shoda v kroku „{value}“ nesejde, plán se zeptá znovu a spokojí se s menším počtem přátel. Účinek tak ve skutečnosti hlídá jen tento nižší počet.",
   "node_action": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
   "node_attestation": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
   "node_branch": "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.",

@@ -114,7 +114,8 @@ by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_pat
 
 ### Warning codes
 
-`no_parent` (a revision after 1 without `parent_digest`), `minority_threshold`, `unreachable`,
+`no_parent` (a revision after 1 without `parent_digest`), `minority_threshold`, `weaker_quorum` (a quorum
+that failed is asked again for fewer friends on the way to an action), `unreachable`,
 `unauthorized` (the runtime pauses an unauthorized revision).
 
 ## Digest and authorization

@@ -28,7 +28,7 @@ const inView = (page) => page.evaluate(() => {
 const MISSION = {
   'timely-confirmation': 'confirmed', 'late-confirmation': 'cancelled', 'forged-and-replayed': 'paused',
   'channel-outage': 'paused', 'friend-confirms-contact': 'confirmed', 'friends-disagree': 'confirmed', 'conflicting-attestations': 'paused',
-  'no-agreement': 'paused', 'cancel-during-hold': 'cancelled', 'partition-recovery': 'effected',
+  'no-agreement': 'paused', 'cancel-during-hold': 'cancelled', 'early-stand-down': 'cancelled', 'partition-recovery': 'effected',
 };
 
 // One test per situation, so they run side by side. Each starts at the situation before it, so the

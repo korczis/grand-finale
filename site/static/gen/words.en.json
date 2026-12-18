@@ -85,6 +85,7 @@
   "issue_unreachable": "No route leads to this step.",
   "issue_unsafe_notice_path": "A route to the safety notice skips the signal it must rest on or continues after an uncertain outcome.",
   "issue_unsafe_path": "A route to the effect skips one of the safeguards or continues after an uncertain outcome.",
+  "issue_weaker_quorum": "When “{value}” is not met, the plan asks again and settles for fewer friends. So only this lower number really protects the effect.",
   "node_action": "A pre-authorized simulated effect behind node agreement and a hold.",
   "node_attestation": "Escalates to registered friends and collects their signed attestations.",
   "node_branch": "Your rule picks one of the routes set in advance; any failure means unknown.",

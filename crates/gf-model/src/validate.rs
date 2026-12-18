@@ -754,6 +754,39 @@ pub fn validate(plan: &Plan) -> Report {
         )),
     }
 
+    // A quorum that failed and is then asked again for fewer friends: allowed, but the first
+    // threshold no longer protects the action, so the author is told.
+    if errors.iter().all(|e| e.code != "cycle") {
+        let threshold = |id: &str| match plan.node(id).map(|n| &n.spec) {
+            Some(NodeSpec::Quorum { threshold, .. }) => Some(*threshold),
+            _ => None,
+        };
+        for (i, n) in plan.nodes.iter().enumerate() {
+            let Some(asked) = threshold(&n.id) else {
+                continue;
+            };
+            let stricter = plan.nodes.iter().find_map(|q| {
+                let first = threshold(&q.id).filter(|t| *t > asked)?;
+                after(plan, &q.id, "unmet")
+                    .contains(n.id.as_str())
+                    .then_some((&q.id, first))
+            });
+            let releases = after(plan, &n.id, "met").iter().any(|id| {
+                matches!(
+                    plan.node(id).map(|n| &n.spec),
+                    Some(NodeSpec::Action { .. })
+                )
+            });
+            if let (Some((q, first)), true) = (stricter, releases) {
+                warnings.push(issue(
+                    "weaker_quorum",
+                    format!("nodes[{i}].spec.threshold"),
+                    format!("when '{q}' is not met with {first}, this quorum settles for {asked}"),
+                ));
+            }
+        }
+    }
+
     // Reachability and the static safety invariant S1 (only on an acyclic graph).
     if errors.iter().all(|e| e.code != "cycle") && schedules.len() == 1 {
         let start = schedules[0].id.as_str();
@@ -854,6 +887,28 @@ pub fn validate(plan: &Plan) -> Report {
         warnings,
         inferred,
     }
+}
+
+/// Every step a plan can reach once `node` ends with the outcome `on`.
+fn after<'p>(plan: &'p Plan, node: &str, on: &str) -> BTreeSet<&'p str> {
+    let mut reached = BTreeSet::new();
+    let mut next: Vec<&str> = plan
+        .edges
+        .iter()
+        .filter(|e| e.from == node && e.on == on)
+        .map(|e| e.to.as_str())
+        .collect();
+    while let Some(id) = next.pop() {
+        if reached.insert(id) {
+            next.extend(
+                plan.edges
+                    .iter()
+                    .filter(|e| e.from == id)
+                    .map(|e| e.to.as_str()),
+            );
+        }
+    }
+    reached
 }
 
 /// Why a schedule-to-action path with these flags may not reach `effect` (S1 and S1a), if it may

@@ -380,7 +380,10 @@ fn cancellation_versus_decision_ordering() {
         s.events.push(SimEvent {
             cycle: 0,
             after: gf_model::time::format_span(after),
-            act: Act::Cancel { tamper: None },
+            act: Act::Cancel {
+                of_cycle: None,
+                tamper: None,
+            },
             repeat: 1,
         });
         s.until = "20d".into();
@@ -395,6 +398,95 @@ fn cancellation_versus_decision_ordering() {
             assert!(rules(&r.trace).contains(&"cancel.after_effect"));
         }
     }
+}
+
+/// I0196: a stand-down sent before its cycle opens stops nothing yet, and must not make the engine
+/// drop the same one when it arrives again in time. Votes sent twice still count once.
+#[test]
+fn an_early_stand_down_does_not_swallow_the_same_one_in_time() {
+    let p = plan("journalist");
+    let s = scenario("early-stand-down");
+    let held = run(&p, &s);
+    assert_eq!(held.trace.cycles[1].result, "cancelled");
+    // Without the second copy the early one alone stops nothing: the same plan releases.
+    let mut alone = s.clone();
+    alone
+        .events
+        .retain(|e| !(e.cycle == 1 && matches!(e.act, Act::Cancel { .. })));
+    assert_eq!(run(&p, &alone).trace.cycles[1].result, "effected");
+    // A friend's attestation delivered twice is still one voice.
+    let mut one_friend = alone.clone();
+    one_friend
+        .events
+        .retain(|e| !matches!(&e.act, Act::Attest { friend, .. } if friend == "friend.ben"));
+    for e in &mut one_friend.events {
+        if matches!(e.act, Act::Attest { .. }) {
+            e.repeat = 2;
+        }
+    }
+    let t = run(&p, &one_friend).trace;
+    assert!(rules(&t).contains(&"evidence.duplicate"));
+    assert_eq!(t.cycles[1].result, "paused");
+    assert!(t.intents.iter().all(|i| i.kind != "simulated_release"));
+}
+
+/// Asking again for fewer friends after a quorum failed is the author's choice, and the validator
+/// says what it costs; asking again for as many is not reported.
+#[test]
+fn a_weaker_quorum_behind_a_failed_one_is_reported() {
+    let base = plan("journalist");
+    let quorum = base
+        .nodes
+        .iter()
+        .find(|n| matches!(n.spec, NodeSpec::Quorum { .. }))
+        .unwrap()
+        .clone();
+    let found = |threshold: u32| {
+        let mut p = base.clone();
+        let mut again = quorum.clone();
+        again.id = "quorum_again".into();
+        if let NodeSpec::Quorum { threshold: t, .. } = &mut again.spec {
+            *t = threshold;
+        }
+        let out: Vec<Edge> = p
+            .edges
+            .iter()
+            .filter(|e| e.from == quorum.id)
+            .cloned()
+            .collect();
+        for mut e in out {
+            e.from = again.id.clone();
+            p.edges.push(e);
+        }
+        for e in &mut p.edges {
+            if e.from == quorum.id && e.on == "unmet" {
+                e.to = again.id.clone();
+            }
+        }
+        p.nodes.push(again);
+        let r = validate(&p);
+        assert!(r.ok, "{:?}", r.errors);
+        r.warnings
+            .iter()
+            .filter(|w| w.code == "weaker_quorum")
+            .map(|w| w.message.clone())
+            .collect::<Vec<_>>()
+    };
+    let NodeSpec::Quorum { threshold, .. } = quorum.spec else {
+        unreachable!()
+    };
+    assert_eq!(threshold, 2);
+    let weaker = found(1);
+    assert_eq!(weaker.len(), 1);
+    assert!(
+        weaker[0].contains(&format!("'{}'", quorum.id)),
+        "{weaker:?}"
+    );
+    assert!(found(2).is_empty());
+    assert!(validate(&base)
+        .warnings
+        .iter()
+        .all(|w| w.code != "weaker_quorum"));
 }
 
 /// The promise of every page and of the README: the principal stops the plan at any moment before

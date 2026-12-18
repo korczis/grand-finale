@@ -90,8 +90,10 @@ pub enum Act {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         tamper: Option<String>,
     },
-    /// The principal's signed stand-down.
+    /// The principal's signed stand-down, for this cycle or (`of_cycle`) one that has not opened yet.
     Cancel {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        of_cycle: Option<u32>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         tamper: Option<String>,
     },
@@ -535,15 +537,16 @@ fn materialize(
                 signature,
             }
         }
-        Act::Cancel { tamper } => {
+        Act::Cancel { of_cycle, tamper } => {
+            let cycle = of_cycle.unwrap_or(e.cycle);
             let signer = if tamper.as_deref() == Some("wrong_key") {
                 "key.attacker".to_string()
             } else {
                 principal.clone()
             };
-            let st = cancel_statement(digest, e.cycle);
+            let st = cancel_statement(digest, cycle);
             Evidence::Cancel {
-                cycle: e.cycle,
+                cycle,
                 signature: sign_statement(&test_signing_key(&signer), &st),
             }
         }

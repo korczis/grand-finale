@@ -6,7 +6,7 @@ priority: p0
 profile: implementation
 parallel_safe: false
 objective: "A valid signed stand-down received while its cycle is open stops that cycle, whatever was received before it."
-why: "evaluate_with in crates/gf-engine/src/eval.rs drops an entry identical to an earlier one (evidence.duplicate) without asking when the earlier one arrived. A Cancel carries only its cycle and signature, so a repeat is always identical. A stand-down received before its cycle opens is in no window and stops nothing; the same stand-down repeated during the hold is then dropped as a duplicate and stops nothing either. Reproduced on 2026-12-18 by adding one early copy to the log of the scenario cancel-during-hold: the recorded log gives cycle.stood_down, the log with the early copy gives evidence.duplicate and no stand-down. This is a safety fix, so the owner approves the design before it lands (owner record of the next clean push)."
+why: "evaluate_with in crates/gf-engine/src/eval.rs drops an entry identical to an earlier one (evidence.duplicate) without asking when the earlier one arrived. A Cancel carries only its cycle and signature, so a repeat is always identical. A stand-down received before its cycle opens is in no window and stops nothing; the same stand-down repeated during the hold is then dropped as a duplicate and stops nothing either. Reproduced on 2026-12-18 by adding one early copy to the log of the scenario cancel-during-hold: the recorded log gives cycle.stood_down, the log with the early copy gives evidence.duplicate and no stand-down. The same holds for a signed SOS: on motorcycle-ride an early copy turns sos.verified into evidence.duplicate and the plan pauses without a notice. This is a safety fix, so the owner approved the design before it landed, both times on 2026-12-18 in session df513bc2: asked whether to fix the stand-down, 'Ano, opravit (Recommended)' (a stand-down received in an open cycle stops it even if the same one came earlier; sending one ahead still stops nothing); asked whether to fix the SOS the same way, 'Ano, opravit stejně (Recommended)'."
 scope:
   - "crates/gf-engine/"
   - "formal/"
@@ -14,8 +14,9 @@ scope:
 depends_on: []
 acceptance_criteria:
   - "A scenario sends the stand-down before its cycle and again during the hold, and the cycle ends stood down"
+  - "An SOS sent before its cycle and again during it is verified and raises its notice"
   - "A duplicate still never counts twice towards a quorum, a round or a required number of confirmations"
-  - "The Lean model and the trace documentation say the same as the engine"
+  - "The Lean model says the same for the stand-down (it has no SOS), and the trace documentation for both"
 validation:
   - "cargo test --workspace"
   - "cargo xtask gen --check"

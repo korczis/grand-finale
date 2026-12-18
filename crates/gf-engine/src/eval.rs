@@ -1821,7 +1821,13 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
             let key =
                 to_canonical(&serde_json::to_value(&e.evidence).expect("evidence serializes"))
                     .unwrap_or_default();
-            if !seen.insert(key) {
+            // A stand-down and an SOS are never counted: the first one read in an open cycle acts.
+            // So a repeat is not a duplicate. The earlier copy may have come before its cycle
+            // opened, where nothing reads it, and dropping this one would leave the release
+            // running or the call for help unheard.
+            let repeated = !seen.insert(key);
+            let acts_once = matches!(e.evidence, Evidence::Cancel { .. } | Evidence::Sos { .. });
+            if repeated && !acts_once {
                 ev.ev(
                     at,
                     None,

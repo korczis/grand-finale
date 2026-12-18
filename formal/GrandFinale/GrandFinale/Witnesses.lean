@@ -214,6 +214,14 @@ example : (⟨[], []⟩ : Ledger).WF := by simp [Ledger.WF]
 example : (ingest 300 [⟨0, some 10, .activity 1⟩, ⟨1, some 5, .activity 2⟩]).log.length = 1 := by
   decide
 
+/-! A stand-down received twice is kept twice, so an early copy does not hide the one that arrives in
+time; any other repeat is counted once. -/
+
+example : (ingest 300 [⟨0, some 10, .cancel 1 7⟩, ⟨1, some 90, .cancel 1 7⟩]).log.length = 2 := by
+  decide
+example : (ingest 300 [⟨0, some 10, .activity 1⟩, ⟨1, some 90, .activity 1⟩]).log.length = 1 := by
+  decide
+
 /-! ### INV-015: the fixture's document is declared and synthetic; the gate drops a secret on a
 public connector and passes it once declassified. -/
 

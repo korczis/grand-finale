@@ -408,6 +408,7 @@ mod tests {
             "partition-recovery",
             "cancel-after-effect",
             "cancel-during-hold",
+            "early-stand-down",
             "no-agreement",
             "channel-outage",
             "timely-confirmation",
