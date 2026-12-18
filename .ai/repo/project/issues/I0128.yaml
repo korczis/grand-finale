@@ -1,0 +1,22 @@
+id: I0128
+milestone: M014
+title: "Fixes smoothed with AlgoGlyph's One Euro filter"
+slug: geo-smoothing
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "The algoglyph-kernels one-euro feature at the pinned revision smooths fixes in local metres; parameters are scaled integers; an unknown fix resets it."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "Cargo.toml"
+  - "Cargo.lock"
+  - "crates/gf-model/"
+depends_on: ["I0127"]
+acceptance_criteria:
+  - "A noisy track inside a fence never yields exit, the same track crossing yields one exit, and Cargo.lock gains no package"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18
