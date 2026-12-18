@@ -1,0 +1,22 @@
+id: I0081
+milestone: M012
+title: "Each connector page has its own social preview"
+slug: connector-social-card
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Each connector page gets its own Open Graph card with the persona or scene of its story, at native resolution."
+why: "The owner's orders of 2026-12-18 (relayed verbatim by 84767; and in chat: dark and light inconsistent, charts look bad, handover pages unfinished), one five-minute deliverable per issue as the owner chose the same day."
+scope:
+  - "xtask/src/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: []  # after 84767's per-page cards (I0100, not yet recorded on main)
+acceptance_criteria:
+  - "No two connector pages share an og:image; each image is 1200x630"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production in light and dark"
+created_at: 2026-12-18
+updated_at: 2026-12-18

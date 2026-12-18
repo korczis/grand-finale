@@ -347,6 +347,7 @@ kind_label = "cycle"
 label = "A new cycle opens"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
@@ -361,6 +362,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
@@ -375,6 +377,7 @@ kind_label = "outcome"
 label = "Unknown: the observation is incomplete"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -393,6 +396,7 @@ kind_label = "status"
 label = "The plan pauses"
 n = 4
 node = "review"
+node_kind = "pause"
 offset = "+7d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 +++

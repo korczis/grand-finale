@@ -15,10 +15,40 @@ const MUTED: &str = "#64748b";
 const BRAND: &str = "#1d4ed8";
 const BRAND_SOFT: &str = "#dbe6ff";
 const PAPER: &str = "#f6f8fc";
+const CARD: &str = "#ffffff";
+const LINE: &str = "#cbd5e1";
 const GREEN: &str = "#047857";
 const RED: &str = "#b91c1c";
 const AMBER: &str = "#b45309";
 const VIOLET: &str = "#6d28d9";
+
+/// The two pictures a page inlines (timeline, plan graph) name each colour as a CSS variable with
+/// its light value as the fallback: the page maps the variables to its theme tokens
+/// (site/styles/app.css, `.gf-svg`), so the picture follows light and dark, while as an <img>
+/// (README, wiki) it keeps the light palette. The illustrations and social cards stay plain hex,
+/// for librsvg.
+fn themed(svg: String) -> String {
+    [
+        (INK, "ink"),
+        (MUTED, "muted"),
+        (BRAND, "brand"),
+        (BRAND_SOFT, "brand-soft"),
+        (PAPER, "paper"),
+        (CARD, "card"),
+        (LINE, "line"),
+        (GREEN, "green"),
+        (RED, "red"),
+        (AMBER, "amber"),
+        (VIOLET, "violet"),
+    ]
+    .iter()
+    .fold(svg, |s, (hex, name)| {
+        s.replace(
+            &format!("\"{hex}\""),
+            &format!("\"var(--gf-{name}, {hex})\""),
+        )
+    })
+}
 
 fn esc(s: &str) -> String {
     s.replace('&', "&amp;")
@@ -88,16 +118,26 @@ pub fn timeline(sim: &Sim) -> String {
     let days = (span as f64 / 86_400.0).ceil() as i64;
     let (w, left, right) = (960.0_f64, 40.0_f64, 30.0_f64);
     let x = |t: i64| left + (t - t0) as f64 / (days * 86_400) as f64 * (w - left - right);
-    let mut stacks: BTreeMap<i64, u32> = BTreeMap::new();
-    let mut rows = 0;
+    // Each marker takes the lowest row whose previous marker is at least one marker width away, so
+    // events hours apart never print over each other (they did at d7 and d10 of the reference).
+    const GAP: f64 = 30.0;
+    let mut row_x: Vec<f64> = Vec::new();
+    let mut row_of: Vec<usize> = Vec::with_capacity(events.len());
     for e in events {
-        let t = parse_instant(&e.at).unwrap_or(t0);
-        let c = stacks.entry(t).or_insert(0);
-        *c += 1;
-        rows = rows.max(*c);
+        let cx = x(parse_instant(&e.at).unwrap_or(t0));
+        let r = match row_x.iter().position(|last| cx - last >= GAP) {
+            Some(r) => r,
+            None => {
+                row_x.push(f64::NEG_INFINITY);
+                row_x.len() - 1
+            }
+        };
+        row_x[r] = cx;
+        row_of.push(r);
     }
-    let h = 70.0 + rows as f64 * 26.0 + 30.0;
-    let axis = h - 30.0;
+    let rows = row_x.len().max(1);
+    let h = 70.0 + rows as f64 * 30.0 + 34.0;
+    let axis = h - 34.0;
     let mut s = open(w as u32, h as u32, &format!("timeline {}", sim.scenario));
     let _ = writeln!(
         s,
@@ -119,7 +159,7 @@ pub fn timeline(sim: &Sim) -> String {
             "<line x1=\"{xx:.1}\" y1=\"{axis}\" x2=\"{xx:.1}\" y2=\"{}\" stroke=\"{MUTED}\"/>",
             axis + 6.0
         );
-        let _ = writeln!(s, "<text x=\"{xx:.1}\" y=\"{}\" font-size=\"12\" fill=\"{MUTED}\" text-anchor=\"middle\">d{d}</text>", axis + 20.0);
+        let _ = writeln!(s, "<text x=\"{xx:.1}\" y=\"{}\" font-size=\"14\" fill=\"{MUTED}\" text-anchor=\"middle\">d{d}</text>", axis + 24.0);
         d += step;
     }
     // Cycle openings as bands.
@@ -129,36 +169,33 @@ pub fn timeline(sim: &Sim) -> String {
             let _ = writeln!(s, "<line x1=\"{xx:.1}\" y1=\"20\" x2=\"{xx:.1}\" y2=\"{axis}\" stroke=\"{BRAND}\" stroke-dasharray=\"4 4\" opacity=\"0.5\"/>");
             let _ = writeln!(
                 s,
-                "<text x=\"{:.1}\" y=\"16\" font-size=\"12\" fill=\"{BRAND}\">#{}</text>",
+                "<text x=\"{:.1}\" y=\"16\" font-size=\"14\" fill=\"{BRAND}\">#{}</text>",
                 xx + 4.0,
                 c.cycle
             );
         }
     }
-    let mut placed: BTreeMap<i64, u32> = BTreeMap::new();
     for (i, e) in events.iter().enumerate() {
         let t = parse_instant(&e.at).unwrap_or(t0);
-        let row = placed.entry(t).or_insert(0);
-        let cy = axis - 22.0 - *row as f64 * 26.0;
-        *row += 1;
+        let cy = axis - 24.0 - row_of[i] as f64 * 30.0;
         let cx = x(t);
         let col = kind_color(&e.kind);
         let _ = writeln!(s, "<line x1=\"{cx:.1}\" y1=\"{:.1}\" x2=\"{cx:.1}\" y2=\"{axis}\" stroke=\"{col}\" opacity=\"0.25\"/>", cy + 11.0);
         match e.kind.as_str() {
             "rejected" | "ignored" => {
-                let _ = writeln!(s, "<rect x=\"{:.1}\" y=\"{:.1}\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#fff\" stroke=\"{col}\" stroke-width=\"2\"/>", cx - 11.0, cy - 11.0);
+                let _ = writeln!(s, "<rect x=\"{:.1}\" y=\"{:.1}\" width=\"22\" height=\"22\" rx=\"4\" fill=\"{CARD}\" stroke=\"{col}\" stroke-width=\"2\"/>", cx - 11.0, cy - 11.0);
             }
             "intent" | "late" => {
-                let _ = writeln!(s, "<path d=\"M{cx:.1} {:.1} l13 13 l-13 13 l-13 -13 z\" fill=\"#fff\" stroke=\"{col}\" stroke-width=\"2\"/>", cy - 13.0);
+                let _ = writeln!(s, "<path d=\"M{cx:.1} {:.1} l13 13 l-13 13 l-13 -13 z\" fill=\"{CARD}\" stroke=\"{col}\" stroke-width=\"2\"/>", cy - 13.0);
             }
             _ => {
-                let _ = writeln!(s, "<circle cx=\"{cx:.1}\" cy=\"{cy:.1}\" r=\"11\" fill=\"#fff\" stroke=\"{col}\" stroke-width=\"2\"/>");
+                let _ = writeln!(s, "<circle cx=\"{cx:.1}\" cy=\"{cy:.1}\" r=\"12\" fill=\"{CARD}\" stroke=\"{col}\" stroke-width=\"2\"/>");
             }
         }
-        let _ = writeln!(s, "<text x=\"{cx:.1}\" y=\"{:.1}\" font-size=\"11\" font-weight=\"700\" fill=\"{col}\" text-anchor=\"middle\">{}</text>", cy + 4.0, i + 1);
+        let _ = writeln!(s, "<text x=\"{cx:.1}\" y=\"{:.1}\" font-size=\"13\" font-weight=\"700\" fill=\"{col}\" text-anchor=\"middle\">{}</text>", cy + 4.5, i + 1);
     }
     s.push_str("</svg>\n");
-    s
+    themed(s)
 }
 
 /// The plan graph: layers by longest path from the entry, edges labelled with their outcome.
@@ -177,7 +214,7 @@ pub fn plan_graph(plan: &Plan, highlight: Option<&str>) -> String {
     for id in &ids {
         columns.entry(layer[id]).or_default().push(id);
     }
-    let (bw, bh, gx, gy, pad) = (150.0_f64, 56.0_f64, 60.0_f64, 26.0_f64, 24.0_f64);
+    let (bw, bh, gx, gy, pad) = (168.0_f64, 62.0_f64, 76.0_f64, 30.0_f64, 24.0_f64);
     let rows = columns.values().map(Vec::len).max().unwrap_or(1) as f64;
     let w = pad * 2.0 + columns.len() as f64 * (bw + gx) - gx;
     let h = pad * 2.0 + rows * (bh + gy) - gy + 10.0;
@@ -216,7 +253,7 @@ pub fn plan_graph(plan: &Plan, highlight: Option<&str>) -> String {
         };
         let _ = writeln!(s, "<path d=\"M{x1:.1} {y1:.1} C{mx:.1} {y1:.1} {mx:.1} {y2:.1} {x2:.1} {y2:.1}\" fill=\"none\" stroke=\"{col}\" stroke-width=\"{}\" opacity=\"{op}\" marker-end=\"url(#a)\"{}/>", if on { 2.5 } else { 1.5 }, if e.on == "unknown" { " stroke-dasharray=\"5 4\"" } else { "" });
         let ly = (y1 + y2) / 2.0 - 4.0;
-        let _ = writeln!(s, "<text x=\"{mx:.1}\" y=\"{ly:.1}\" font-size=\"11\" fill=\"{col}\" text-anchor=\"middle\" opacity=\"{op}\" paint-order=\"stroke\" stroke=\"{PAPER}\" stroke-width=\"4\">{}</text>", esc(&e.on));
+        let _ = writeln!(s, "<text x=\"{mx:.1}\" y=\"{ly:.1}\" font-size=\"13\" fill=\"{col}\" text-anchor=\"middle\" opacity=\"{op}\" paint-order=\"stroke\" stroke=\"{PAPER}\" stroke-width=\"4\">{}</text>", esc(&e.on));
     }
     for n in &plan.nodes {
         let (x, y) = pos[n.id.as_str()];
@@ -229,20 +266,20 @@ pub fn plan_graph(plan: &Plan, highlight: Option<&str>) -> String {
         let (fill, stroke, sw) = if hot {
             (BRAND_SOFT, BRAND, 3)
         } else {
-            ("#ffffff", "#cbd5e1", 1)
+            (CARD, LINE, 1)
         };
         let _ = writeln!(s, "<g opacity=\"{op}\"><rect x=\"{x:.1}\" y=\"{y:.1}\" width=\"{bw}\" height=\"{bh}\" rx=\"10\" fill=\"{fill}\" stroke=\"{stroke}\" stroke-width=\"{sw}\"/>");
-        let _ = writeln!(s, "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"14\" font-weight=\"700\" fill=\"{INK}\">{}</text>", x + 12.0, y + 23.0, esc(&n.id));
+        let _ = writeln!(s, "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"15\" font-weight=\"700\" fill=\"{INK}\">{}</text>", x + 12.0, y + 26.0, esc(&n.id));
         let _ = writeln!(
             s,
-            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"12\" fill=\"{MUTED}\">{}</text></g>",
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"13\" fill=\"{MUTED}\">{}</text></g>",
             x + 12.0,
-            y + 42.0,
+            y + 47.0,
             esc(n.spec.kind())
         );
     }
     s.push_str("</svg>\n");
-    s
+    themed(s)
 }
 
 // --- Illustrations: one visual language. A pulse line (the principal's check-ins) breaks into a

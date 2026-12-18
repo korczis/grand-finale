@@ -646,6 +646,7 @@ kind_label = "cycle"
 label = "A new cycle opens"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -660,6 +661,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -674,6 +676,7 @@ kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -692,6 +695,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 4
 node = "policy"
+node_kind = "branch"
 offset = "+7d"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -710,6 +714,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 5
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -728,6 +733,7 @@ kind_label = "request"
 label = "Registered friends asked"
 n = 6
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -742,6 +748,7 @@ kind_label = "accepted"
 label = "A friend attests: no contact"
 n = 7
 node = "friends"
+node_kind = "attestation"
 offset = "+8d"
 waiting = "A friend attests: no contact (+8d6h)"
 
@@ -760,6 +767,7 @@ kind_label = "accepted"
 label = "A friend attests: no contact"
 n = 8
 node = "friends"
+node_kind = "attestation"
 offset = "+8d6h"
 waiting = "The friends' window ends (+10d)"
 
@@ -778,6 +786,7 @@ kind_label = "outcome"
 label = "The friends' window ends"
 n = 9
 node = "friends"
+node_kind = "attestation"
 offset = "+10d"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -792,6 +801,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 10
 node = "quorum"
+node_kind = "quorum"
 offset = "+10d"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -810,6 +820,7 @@ kind_label = "outcome"
 label = "The friends' quorum is met"
 n = 11
 node = "quorum"
+node_kind = "quorum"
 offset = "+10d"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -828,6 +839,7 @@ kind_label = "request"
 label = "A node-agreement round opens"
 n = 12
 node = "release"
+node_kind = "action"
 offset = "+10d"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -842,6 +854,7 @@ kind_label = "accepted"
 label = "A node acknowledges the same state"
 n = 13
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "The principal stands down: nothing happens (+10d12h)"
 
@@ -856,6 +869,7 @@ kind_label = "accepted"
 label = "A node acknowledges the same state"
 n = 14
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "The principal stands down: nothing happens (+10d12h)"
 
@@ -870,6 +884,7 @@ kind_label = "outcome"
 label = "The plan's servers agree; the hold runs"
 n = 15
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "The principal stands down: nothing happens (+10d12h)"
 
@@ -888,6 +903,7 @@ kind_label = "accepted"
 label = "The principal stands down: nothing happens"
 n = 16
 node = "release"
+node_kind = "action"
 offset = "+10d12h"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -906,6 +922,7 @@ kind_label = "outcome"
 label = "The cycle closes"
 n = 17
 node = ""
+node_kind = "schedule"
 offset = "+10d12h"
 waiting = "Waiting for the next cycle or evidence"
 +++

@@ -90,6 +90,7 @@ kind_label = "cycle"
 label = "A new cycle opens"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Deliberate confirmation accepted (+2d)"
 
@@ -104,6 +105,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Deliberate confirmation accepted (+2d)"
 
@@ -118,6 +120,7 @@ kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+2d"
 waiting = "A new cycle opens (+14d)"
 
@@ -136,6 +139,7 @@ kind_label = "outcome"
 label = "The window ends confirmed"
 n = 4
 node = "window"
+node_kind = "window"
 offset = "+2d"
 waiting = "A new cycle opens (+14d)"
 
@@ -154,6 +158,7 @@ kind_label = "outcome"
 label = "The cycle closes"
 n = 5
 node = "confirmed"
+node_kind = "complete"
 offset = "+2d"
 waiting = "A new cycle opens (+14d)"
 
@@ -168,6 +173,7 @@ kind_label = "cycle"
 label = "A new cycle opens"
 n = 6
 node = "schedule"
+node_kind = "schedule"
 offset = "+14d"
 waiting = "Deliberate confirmation accepted (+15d)"
 
@@ -182,6 +188,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 7
 node = "challenge"
+node_kind = "challenge"
 offset = "+14d"
 waiting = "Deliberate confirmation accepted (+15d)"
 
@@ -196,6 +203,7 @@ kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 8
 node = "window"
+node_kind = "window"
 offset = "+15d"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -214,6 +222,7 @@ kind_label = "outcome"
 label = "The window ends confirmed"
 n = 9
 node = "window"
+node_kind = "window"
 offset = "+15d"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -232,6 +241,7 @@ kind_label = "outcome"
 label = "The cycle closes"
 n = 10
 node = "confirmed"
+node_kind = "complete"
 offset = "+15d"
 waiting = "Waiting for the next cycle or evidence"
 

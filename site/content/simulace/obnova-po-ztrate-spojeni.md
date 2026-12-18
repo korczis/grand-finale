@@ -109,6 +109,7 @@ kind_label = "cyklus"
 label = "Začíná nový cyklus"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -123,6 +124,7 @@ kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -137,6 +139,7 @@ kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -155,6 +158,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 node = "policy"
+node_kind = "branch"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -173,6 +177,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -191,6 +196,7 @@ kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
 n = 6
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -205,6 +211,7 @@ kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
 n = 7
 node = "friends"
+node_kind = "attestation"
 offset = "+8d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
@@ -223,6 +230,7 @@ kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
 n = 8
 node = "friends"
+node_kind = "attestation"
 offset = "+8d6h"
 waiting = "Okno přátel skončilo (+10d)"
 
@@ -241,6 +249,7 @@ kind_label = "výsledek"
 label = "Okno přátel skončilo"
 n = 9
 node = "friends"
+node_kind = "attestation"
 offset = "+10d"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -255,6 +264,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 node = "quorum"
+node_kind = "quorum"
 offset = "+10d"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -273,6 +283,7 @@ kind_label = "výsledek"
 label = "Shoda přátel splněna"
 n = 11
 node = "quorum"
+node_kind = "quorum"
 offset = "+10d"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -291,6 +302,7 @@ kind_label = "požadavek"
 label = "Začíná kolo shody serverů"
 n = 12
 node = "release"
+node_kind = "action"
 offset = "+10d"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -305,6 +317,7 @@ kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
 n = 13
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "Kolo bez shody (+11d)"
 
@@ -319,6 +332,7 @@ kind_label = "odmítnuto"
 label = "Server plánu vidí jiný stav"
 n = 14
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "Kolo bez shody (+11d)"
 
@@ -337,6 +351,7 @@ kind_label = "výsledek"
 label = "Kolo bez shody"
 n = 15
 node = "release"
+node_kind = "action"
 offset = "+11d"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
@@ -355,6 +370,7 @@ kind_label = "požadavek"
 label = "Začíná kolo shody serverů"
 n = 16
 node = "release"
+node_kind = "action"
 offset = "+11d"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
@@ -369,6 +385,7 @@ kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
 n = 17
 node = "release"
+node_kind = "action"
 offset = "+11d1h"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
@@ -383,6 +400,7 @@ kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
 n = 18
 node = "release"
+node_kind = "action"
 offset = "+11d1h"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
@@ -397,6 +415,7 @@ kind_label = "výsledek"
 label = "Servery plánu se shodly, běží ochranná lhůta"
 n = 19
 node = "release"
+node_kind = "action"
 offset = "+11d1h"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
@@ -415,6 +434,7 @@ kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 20
 node = "release"
+node_kind = "action"
 offset = "+12d1h"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 

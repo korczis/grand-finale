@@ -35,6 +35,7 @@ signatures; a reader understands it by driving it, not by reading a picture of i
 | Cytoscape.js | Network analysis: plan DAGs and trust graphs with layout algorithms, selection and graph queries. | Plain charts. |
 | p5.js | Generative and simulated scenes: a cycle's timeline played as a simulation, evidence arriving over time. | Static diagrams. |
 | three.js | 3D, through one shared renderer per page. | 2D. |
+| ELK.js (`elkjs`, through `cytoscape-elk`) | The layered layout of Cytoscape.js node graphs: the plan editor, the simulation player on the plan graph and the architecture scenes (ADR 0012, owner order 2026-12-18). | A layout that is not a Cytoscape graph's. |
 
 # Required behaviour
 

@@ -1,0 +1,24 @@
+id: I0093
+milestone: M013
+title: "A design-partner call to action through a GitHub issue form"
+slug: design-partner-issue-form
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A call to action on the maintainer path and the landing leads to a GitHub issue form for design partners; the static site collects no data, and no repository setting changes."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - ".github/ISSUE_TEMPLATE/"
+  - "registry/"
+  - "tests/e2e/"
+depends_on:
+  - "I0090"
+acceptance_criteria:
+  - "The issue form exists and the CTA links it"
+  - "The site posts no form and stores nothing"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

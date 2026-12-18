@@ -1,0 +1,26 @@
+id: I0091
+milestone: M013
+title: "A sourced comparison: data and copy for Grand Finale beside the offers that fire on silence"
+slug: sourced-comparison
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A comparison page built from registry data, each row with its source URL and the date it was read; the toggle that plays an auto-grant-after-wait plan beside Grand Finale on the same scenario is 84767's UI, after I0072."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - "registry/"
+  - "xtask/"
+  - "site/content/"
+  - "tests/e2e/"
+depends_on:
+  - "I0072"
+acceptance_criteria:
+  - "Every row carries a source and a read date from the registry"
+  - "No row states a price"
+  - "The toggle plays both traces on one graph"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

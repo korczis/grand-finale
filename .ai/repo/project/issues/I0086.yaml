@@ -1,0 +1,21 @@
+id: I0086
+milestone: M012
+title: "A theme-parity check refuses a surface in the wrong theme"
+slug: theme-parity-gate
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A Playwright check walks every page in light and dark and refuses a surface or control whose colour belongs to the other theme, outside a shrink-only list of intended bands."
+why: "The owner's orders of 2026-12-18 (relayed verbatim by 84767; and in chat: dark and light inconsistent, charts look bad, handover pages unfinished), one five-minute deliverable per issue as the owner chose the same day."
+scope:
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/"
+depends_on: ["I0082", "I0083", "I0085"]
+acceptance_criteria:
+  - "The check fails on the fixture page with a white control in dark mode and passes on the fixed site"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production in light and dark"
+created_at: 2026-12-18
+updated_at: 2026-12-18

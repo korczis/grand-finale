@@ -861,6 +861,7 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
             "offset": offset(sim, &e.at),
             "cycle": e.cycle.unwrap_or(0),
             "node": e.node.clone().unwrap_or_default(),
+            "node_kind": kind,
             "kind": e.kind,
             "kind_label": reg.ui(lang, &format!("ev_{}", e.kind)),
             "engine_rule": e.rule,
@@ -1145,15 +1146,24 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
 
         // How it works.
         let hw = reg.site.how.get(lang);
-        let plan = &ctx.sims[reference].plan;
+        // Each node kind lists the reference simulation's steps its nodes produced, so a card
+        // leads to where that kind acts in the timeline below it.
+        let timeline = steps(ctx, reference, lang);
         let nodes: Vec<Value> = NODE_KINDS
             .iter()
             .map(|k| {
+                let own: Vec<Value> = timeline
+                    .iter()
+                    .filter(|t| t["node_kind"] == k.kind)
+                    .map(|t| json!({"n": t["n"], "label": t["label"]}))
+                    .collect();
                 json!({"kind": k.kind, "outcomes": k.outcomes,
                        "name": ui(&format!("nodename_{}", k.kind)),
-                       "text": ui(&format!("node_{}", k.kind))})
+                       "text": ui(&format!("node_{}", k.kind)),
+                       "steps": own})
             })
             .collect();
+        let plan = &ctx.sims[reference].plan;
         let mut order = Vec::new();
         for n in &plan.nodes {
             order.push(json!({"id": n.id, "kind": n.spec.kind(), "label": n.label}));
@@ -1164,7 +1174,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         extra.insert("node_kinds".into(), json!(nodes));
         extra.insert("plan_nodes".into(), json!(order));
         extra.insert("graph".into(), json!("gen/plan.svg"));
-        extra.insert("timeline".into(), json!(steps(ctx, reference, lang)));
+        extra.insert("timeline".into(), json!(timeline));
         extra.insert("sim".into(), sim_summary(ctx, reference, lang));
         extra.insert(
             "model_path".into(),
