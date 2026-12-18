@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T19:28:21Z
+started_at: 2026-12-18T19:28:03Z
+started_event: sha256:9f4305bd7f604bfd5db05d62802e4e63e5ac355e5fcc0fcaa420cd669a91854e
+verified_at: 2026-12-18T19:28:10Z
+verified_event: sha256:47d42df2f862b21129737f29e19a86a0dfed0b706857ecfd592975bb07dca2c4
+completed_at: 2026-12-18T19:28:21Z
+completed_event: sha256:63cb438a7851ba7b5f645dbe8cb37cb5b24747cfbde9ffa4563ddf6db77ca377
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50361509990) on a6a5814e: audience-view.spec.mjs:10 every page declares whom it is for and which view it is; audience-view.spec.mjs:29 each home card opens its audience's scenario in that audience's view (en) (and 1 more); audience-view.spec.mjs:50 the whole card leads to the story, and the link to the view keeps its own place on it"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50361509990"
+    commit: a6a5814e603cd6d4640a952fce1fe5c249460a71
+    recorded_at: 2026-12-18T19:28:17Z
