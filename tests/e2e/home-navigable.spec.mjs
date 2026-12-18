@@ -4,7 +4,7 @@
 // of links (`data-link-index`): its heading titles the list, and every card in it must be a link.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, LIVE, ROOT, expect, fileFor, hostAnswer, test } from './fixtures.mjs';
+import { BASE, LIVE, ROOT, expect, fileFor, hostAnswer, openPatiently, test } from './fixtures.mjs';
 
 // The promises of the registry, counted rather than typed.
 const PROMISES = fs.readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8').match(/^\[\[promise\]\]$/gm).length;
@@ -28,6 +28,26 @@ test('the live check asks again after a 5xx, and refuses one that stays and any 
     expect((await hostAnswer(h, url, { wait: 0 })).status(), statuses.join()).toBe(status);
     expect(h.asked, statuses.join()).toEqual(Array(times).fill(url));
   }
+});
+
+test('a page the host refuses once is opened again, and one it keeps refusing is not', async ({ page }) => {
+  const url = `${BASE}en/`;
+  let refused = 0;
+  let left = 1;
+  await page.route(url, (route) => {
+    if (left <= 0) return route.fallback();
+    left -= 1;
+    refused += 1;
+    return route.fulfill({ status: 503, body: '' });
+  });
+  openPatiently(page, page.consoleErrors, { wait: 0 });
+  expect((await page.goto(url)).status()).toBe(200);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect(refused).toBe(1);
+  expect(page.consoleErrors, 'the refused load leaves no error behind').toEqual([]);
+  left = Infinity;
+  expect((await page.goto(url)).status()).toBe(503);
+  expect(page.consoleErrors.join(), 'the last refusal does').toContain('503');
 });
 
 for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
