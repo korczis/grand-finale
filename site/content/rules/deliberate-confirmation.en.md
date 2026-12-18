@@ -326,10 +326,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L615"
 
 [extra.enforced.test]
-line = 1756
+line = 1903
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1756"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1903"
 
 [[extra.examples]]
 changes = []
@@ -510,6 +510,10 @@ title = "Why doesn't my commit today count?"
 [[extra.questions]]
 path = "en/faq/#late"
 title = "What if I answer late?"
+
+[[extra.questions]]
+path = "en/faq/#will"
+title = "Is Grand Finale a will?"
 
 [[extra.read_in]]
 path = "en/use-cases/activity-is-not-proof/"

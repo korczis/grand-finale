@@ -1201,7 +1201,7 @@ mod tests {
             "which its page is about",
             "nobody.toml: there is no such page",
             "wants https and a day",
-            "no article cites 'unused'",
+            "no article or answer cites 'unused'",
             "characters, under 90000",
             "no page is a 'poem'",
             "front-matter.schema.json: demands an article of",

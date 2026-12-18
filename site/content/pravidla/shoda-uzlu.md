@@ -548,6 +548,10 @@ title = "Kolo shody koordinátorů: všichni musí vidět totéž"
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
 
+[[extra.questions]]
+path = "otazky/#hosting"
+title = "Kde Grand Finale poběží a kolik bude stát?"
+
 [[extra.read_in]]
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"

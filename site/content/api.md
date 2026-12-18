@@ -806,6 +806,7 @@ endpoints_text = "Každý druh má seznam a v něm jeden dokument na záznam. Po
 entries = "Záznamů"
 example = "Ukázka"
 failed = "Nástroj odmítl:"
+full_text = "Text všech stránek v jednom souboru"
 index = "Seznam všech záznamů"
 invalid = "Plán má chyby:"
 list = "Seznam JSON"

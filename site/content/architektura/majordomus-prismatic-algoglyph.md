@@ -91,7 +91,7 @@ id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
 +++
-**AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revize](/grand-finale/slovnik/#plan-revision) `bc0e3f06`): crate `algoglyph-kernels` s funkcí `workflow` je připnutá závislost; [validátor](/grand-finale/slovnik/#validator) jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
+**AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revize](/grand-finale/slovnik/#plan-revision) `bc0e3f06`): crate `algoglyph-kernels` s funkcí `workflow` je připnutá závislost; [validátor](/grand-finale/slovnik/#validator) jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Dijkstrův algoritmus ze stejného crate hledá, za jak dlouho po [výzvě](/grand-finale/slovnik/#challenge) může nejdřív nastat [účinek](/grand-finale/slovnik/#action); větu o tom i cestu v grafu ukazuje [editor](@/simulace/_index.md). Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
 
 **Majordomus** (MIT, github.com/korczis/prismatic-majordomus): repozitář je pod jeho dohledem: vrstva `.ai/` (manifest `ai-repository/v1`, `policy.yaml`, pravidla), projekce `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, životní [cyklus](/grand-finale/slovnik/#cycle) úkolů a záznamy rozhodnutí. Běhová integrace (Grand Finale jako zdroj důkazů pro Majordomus) je návrh v ADR 0010.
 

@@ -326,10 +326,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L615"
 
 [extra.enforced.test]
-line = 1756
+line = 1903
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1756"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1903"
 
 [[extra.examples]]
 changes = []
@@ -510,6 +510,10 @@ title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
 [[extra.questions]]
 path = "otazky/#late"
 title = "Co když odpovím pozdě?"
+
+[[extra.questions]]
+path = "otazky/#will"
+title = "Je Grand Finale závěť?"
 
 [[extra.read_in]]
 path = "scenare/aktivita-neni-potvrzeni/"

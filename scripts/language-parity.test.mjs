@@ -109,6 +109,19 @@ test('an exception needs a reason and must still be needed', () => {
   assert.deepEqual(found({}, { by_words: { ...POLICY.by_words, '/jina/': 'x' } }), ['/jina/ links: no link made from words leads here, remove it from by_words']);
 });
 
+test('a document with an address per language is one document, linked by each language at its own', () => {
+  const [cs, en] = ['https://law.example/cs/27/', 'https://law.example/27/'];
+  const link = (u) => `<a href="${u}">27</a>`;
+  const both = { cs: BODY.cs + link(cs), en: BODY.en + link(en) };
+  const twins = (reason) => ({ ...POLICY, twins: [{ cs, en, reason }] });
+  assert.deepEqual(found(both, twins('one text of the law in two languages')), []);
+  assert.equal(found(both).length, 2, 'undeclared, the two addresses are two links');
+  assert.deepEqual(found(both, twins(' ')), [`${en} links: its twins entry has no reason`]);
+  assert.deepEqual(found({}, twins('x')), [`${en} links: no English page links it, remove it from twins`]);
+  assert.deepEqual(found({ cs: BODY.cs + link(en), en: BODY.en + link(en) }, twins('x')),
+    [`/strana/ links: only in Czech: ${en}`, `/strana/ links: only in English: ${cs}`]);
+});
+
 test('the command judges a built site with the translation table of this repository', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'parity-'));
   const script = fileURLToPath(new URL('./language-parity.mjs', import.meta.url));

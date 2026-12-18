@@ -806,6 +806,7 @@ endpoints_text = "Every kind has a list and one document per entry in it. The co
 entries = "Entries"
 example = "Example"
 failed = "The tool refused:"
+full_text = "The text of every page in one file"
 index = "Index of every entry"
 invalid = "The plan has errors:"
 list = "List as JSON"

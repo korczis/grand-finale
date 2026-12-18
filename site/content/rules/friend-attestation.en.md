@@ -545,6 +545,10 @@ title = "A friend's attestation: did they reach you or not?"
 path = "en/faq/#friends"
 title = "What do friends see and confirm?"
 
+[[extra.questions]]
+path = "en/faq/#advance-declaration"
+title = "Does a plan decide who looks after me when I cannot decide?"
+
 [[extra.read_in]]
 path = "en/connectors/detection/trusted-friend-attestation/"
 title = "Friends you trust confirm whether they reached you"

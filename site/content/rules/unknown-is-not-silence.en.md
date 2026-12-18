@@ -601,6 +601,10 @@ title = "Does Grand Finale decide that someone died?"
 path = "en/faq/#outage"
 title = "What if the SMS gateway or e-mail goes down?"
 
+[[extra.questions]]
+path = "en/faq/#deceased-data"
+title = "Does the GDPR cover the data of someone who died?"
+
 [[extra.read_in]]
 path = "en/connectors/detection/"
 title = "Detection connectors"

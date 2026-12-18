@@ -545,6 +545,10 @@ title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
 path = "otazky/#friends"
 title = "Co přátelé vidí a co potvrzují?"
 
+[[extra.questions]]
+path = "otazky/#advance-declaration"
+title = "Určí plán, kdo se o mě postará, když nebudu moct rozhodovat?"
+
 [[extra.read_in]]
 path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
 title = "Když se neozveš: potvrzení od přátel, kterým věříš"
