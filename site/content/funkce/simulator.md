@@ -94,5 +94,12 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.use_cases]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
 +++
 Simulátor odpovídá jen na to, co runtime skutečně zveřejnil (výzvy, eskalace, kola), podepisuje veřejnými testovacími klíči a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.

@@ -8,6 +8,8 @@ weight = 11
 [extra]
 alt = "en/simulate/regular-check-in/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/timely-confirmation.scenario.json --json"
+editor = "simulace/"
 id = "regular-check-in"
 kind = "simulation"
 lang = "cs"
@@ -23,6 +25,36 @@ id = "confirmation-is-evidence"
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
+[[extra.counter]]
+path = "simulace/vypadek-kontaktu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.counter]]
+path = "simulace/obnova-po-ztrate-spojeni/"
+state = "effected"
+state_label = "Předáno"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.counter]]
+path = "simulace/nedosazena-shoda-uzlu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.counter]]
+path = "simulace/podvrzene-odpovedi/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.counter]]
+path = "simulace/aktivita-neni-potvrzeni/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Aktivita není potvrzení"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -30,6 +62,22 @@ path = ""
 [[extra.crumbs]]
 label = "Simulace"
 path = "simulace/"
+
+[extra.next]
+path = "simulace/predani-projektu-nastupci/"
+state = "effected"
+state_label = "Předáno"
+title = "Předání projektu jmenovanému nástupci"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
+offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
+
+[extra.prev]
+path = "simulace/opatrna-politika/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
@@ -93,6 +141,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
 [[extra.steps]]
@@ -108,6 +157,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
 [[extra.steps]]
@@ -123,6 +173,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "Okno skončilo potvrzením"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -142,6 +193,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "Cyklus uzavřen"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -161,6 +213,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+2d"
+then = "Začíná nový cyklus"
 waiting = "Začíná nový cyklus (+14d)"
 
 [[extra.steps]]
@@ -176,6 +229,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
 [[extra.steps]]
@@ -191,6 +245,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
 [[extra.steps]]
@@ -206,6 +261,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.steps.rule]
@@ -225,6 +281,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.steps.rule]
@@ -244,7 +301,12 @@ n = 10
 node = "confirmed"
 node_kind = "complete"
 offset = "+15d"
+then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.story]
+outcome = "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
+situation = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
 
 [extra.use_case]
 description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."

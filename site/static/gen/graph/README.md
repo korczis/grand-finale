@@ -19,5 +19,7 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [journalist-cautious.en.json](journalist-cautious.en.json) | Synthetic journalist, cautious policy: escalate after two missed cycles |
 | [journalist.cs.json](journalist.cs.json) | Synthetic journalist: check-in every 14 days |
 | [journalist.en.json](journalist.en.json) | Synthetic journalist: check-in every 14 days |
+| [maintainer-founder.cs.json](maintainer-founder.cs.json) | Synthetic maintainer: the handover runbook goes to the named successor alone |
+| [maintainer-founder.en.json](maintainer-founder.en.json) | Synthetic maintainer: the handover runbook goes to the named successor alone |
 
 <!-- readme-index:end -->

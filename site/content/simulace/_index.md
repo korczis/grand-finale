@@ -118,4 +118,13 @@ scenario = "timely-confirmation"
 state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.items]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+path = "simulace/predani-projektu-nastupci/"
+plan = "maintainer-founder"
+scenario = "maintainer-handover"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Předání projektu jmenovanému nástupci"
 +++

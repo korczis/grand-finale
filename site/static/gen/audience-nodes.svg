@@ -10,5 +10,5 @@
 <rect x="250" y="165" width="96" height="34" rx="6" fill="#fff" stroke="#0b1020" stroke-width="2.5"/><rect x="250" y="205" width="96" height="34" rx="6" fill="#fff" stroke="#0b1020" stroke-width="2.5"/><circle cx="264" cy="182" r="4" fill="#047857"/><circle cx="264" cy="222" r="4" fill="#b45309"/>
 <circle cx="346" cy="165" r="16" fill="#fff" stroke="#b45309" stroke-width="3"/><path d="M341 159 v12 M351 159 v12" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
 <path d="M182 134 C220 134 220 199 248 199 M182 264 C220 264 220 230 248 230" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
-<rect x="400" y="120" width="200" height="150" rx="10" fill="#0b1020"/><text x="416" y="152" font-size="14" fill="#93c5fd" font-family="monospace">$ grand-finale</text><text x="416" y="176" font-size="14" fill="#e2e8f0" font-family="monospace">  check</text><text x="416" y="206" font-size="14" fill="#86efac" font-family="monospace">ok  15/15</text>
+<rect x="400" y="120" width="200" height="150" rx="10" fill="#0b1021" stroke="#64748b"/><text x="416" y="152" font-size="14" fill="#93c5fd" font-family="monospace">$ grand-finale</text><text x="416" y="176" font-size="14" fill="#e2e8f0" font-family="monospace">  check</text><text x="416" y="206" font-size="14" fill="#86efac" font-family="monospace">ok  15/15</text>
 </svg>

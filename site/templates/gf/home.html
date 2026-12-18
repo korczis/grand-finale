@@ -39,7 +39,7 @@
         {% if loop.first %}
         <article class="gf-featured-story overflow-hidden rounded-base border border-default bg-neutral-primary-soft" data-persona="{{ a.id }}">
           <a href="{{ base }}{{ a.path }}" class="gf-featured-photo block overflow-hidden focus:ring-4 focus:ring-brand-medium" aria-label="{{ a.title }}">
-            <img src="{{ base }}img/persona-{{ a.id }}.webp" alt="" width="960" height="720" loading="lazy" decoding="async">
+            <img src="{{ base }}{{ a.portrait }}" alt="" width="960" height="720" loading="lazy" decoding="async">
           </a>
           <div class="gf-featured-content flex flex-col justify-center p-6 sm:p-9 lg:p-12">
             <p class="gf-kicker mb-4">{{ copy.fiction }}</p>
@@ -55,7 +55,7 @@
         {% for a in ex.audiences %}{% if not loop.first %}
         <li class="flex" data-persona="{{ a.id }}">
           <a href="{{ base }}{{ a.path }}" class="gf-story-card group flex w-full flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-4 focus:ring-brand-medium motion-reduce:transition-none">
-            <div class="gf-story-photo overflow-hidden"><img src="{{ base }}img/persona-{{ a.id }}.webp" alt="" width="768" height="480" loading="lazy" decoding="async"></div>
+            <div class="gf-story-photo overflow-hidden"><img src="{{ base }}{{ a.portrait }}" alt="" width="768" height="480" loading="lazy" decoding="async"></div>
             <div class="flex flex-1 flex-col p-5 sm:p-6">
               <p class="gf-kicker mb-3">{{ copy.fiction }}</p>
               <h3 class="text-xl font-bold leading-snug text-heading group-hover:text-fg-brand">{{ a.title }}</h3>
