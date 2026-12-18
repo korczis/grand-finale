@@ -42,6 +42,7 @@ characters = 7667
 checklist = ["Vyznač si do trasy dny, kdy odejde výzva, a u každého okna aspoň jednu noc v místě se signálem.", "Když se to nepodaří, nastav delší okno a novou verzi plánu podepiš ještě doma.", "Popros tři lidi, kteří tě umějí shánět každý jinak, a řekni jim, co mají podepsat a co ne.", "Urči jednoho člověka, který převezme věc, když tě nikdo nezastihne a plán se zastaví.", "Nech doma itinerář: noclehy, telefony na chaty a datum, po kterém má někdo jednat.", "Nainstaluj si aplikaci na přivolání pomoci a vyzkoušej si, jak se ovládá."]
 minutes = 7
 outside = ["https://www.zachrankaapp.cz/", "https://drozd.mzv.gov.cz/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pro-koho/na-cestach-bez-doprovodu/"
@@ -283,6 +284,10 @@ title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
 
 [[extra.related_audiences]]
 description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"

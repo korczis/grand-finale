@@ -43,6 +43,93 @@ label = "registered, inert"
 status = "inert"
 summary = "Real SMS. Inert: delivery receipts are not yet a verified observation."
 
+[extra.article]
+characters = 4988
+checklist = ["Choose a pickup place that will work without you and without a password.", "Tell the person who keeps the thing that somebody may come for it one day.", "Write on a card for the recipient's wallet whom to ring after the message.", "Try to cut the message to two sentences and read it aloud to somebody.", "After every move, check that the place and the number are still right."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.article.links]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.article.questions]]
+a = 'Nobody would be there to read his reply, and the plan would do nothing about it. So do not put a question or a "let me know" in the text. Rather give the name of a person who really does pick up the phone.'
+q = "What if Dad replies to the message?"
+
+[[extra.article.questions]]
+a = "Not by itself. Once it has been sent, the plan ends and corrects nothing. If you come back too late, ring Dad first and then Lea, so that she keeps the letter. To stop the message from going out at all, it is enough to answer before the [hold](/grand-finale/en/glossary/#hold) ends."
+q = "Can a second text follow to say that all is well?"
+
+[[extra.article.sections]]
+body = """
+Marek's dad is in his workshop, his hands oily, when the phone beeps in his pocket. His glasses are in the kitchen. He reads the first words and guesses the rest. This is the moment such a message is written for, not quiet reading at a table. So the name of the person he should ring belongs right at the start.
+
+There is less room than it seems. One text message holds 160 characters, but a single Czech "ř" or "ě" is enough to bring that down to 70. A longer text is split, and an older phone may show it in pieces. Two short sentences are therefore worth more than four nice ones.
+
+Then there is the tone. The words "Marek's [plan](/grand-finale/en/glossary/#plan)" and "letter" side by side will frighten even a man who is afraid of nothing. Yet nobody knows why Marek is not answering, and the plan does not claim to. So add it: "We do not know the reason." It spares his dad a journey full of guesses. The plan will explain nothing more to him, because [a recipient learns nothing of how it went](/grand-finale/en/people/recipient/)."""
+id = "article-day"
+title = "Dad reads it without his glasses"
+
+[[extra.article.sections]]
+body = """
+Imagine that Dad deletes the message by mistake before he has finished it. Does he still know where to go? If so, a text message is the right choice, because it only reminds him of what you agreed. If not, you are trying to squeeze in something he should have known long ago. Then an [e-mail that explains](/grand-finale/en/connectors/release/email-message/) is better, and one Sunday afternoon together better still.
+
+The same question picks the place. A [friend](/grand-finale/en/glossary/#friend) or a sister knows Dad by his face and does not ask him for a password. You pay for it in that she knows about the letter and carries it in her head. Stored files need no go-between. But an [encrypted archive](/grand-finale/en/connectors/release/encrypted-archive/), for one, is still a proposal, and the recipient would have to look after a key for years. Ask yourself honestly whether your dad would find it.
+
+Leave links out, even genuine ones. Once you teach Dad that a link from an [unknown](/grand-finale/en/glossary/#unknown) number is there to be tapped, the next such message will not be written by you. In this a text is worse than paper: by looking at them you cannot tell the real one from the false."""
+id = "article-choose"
+title = "Would he find the way without it?"
+
+[[extra.article.sections]]
+body = """
+The plan writes only to the people it names. If Dad is in it, Dad gets the message. Lea, who keeps the letter, learns nothing at all. So first she hears the doorbell, and then from an upset father that her brother is not answering. Or worse: she is on holiday, and Dad stands before a locked door. Here one message can hurt two people at once, and nobody can give them that evening back. So put Lea in the plan as a recipient too, and write a sentence that makes sense to both: "Dad, the letter is at Lea's. Lea, he will come for it."
+
+The other oddity is in the plan itself. Today a [cycle](/grand-finale/en/glossary/#cycle) ends with one [effect](/grand-finale/en/glossary/#action) at most, so "hand over a document and send a text as well" does not fit in. [Separate conditions for each thing](/grand-finale/en/features/separate-effect-conditions/) are still a proposal. This means that the letter must already be at Lea's before the plan starts to run. The lock here is not the plan, it is Lea. She could hand it over at any time.
+
+You will notice in time if you ask Lea now and then: do you still have it? When Lea moves house or falls out with Marek, the letter goes with her, but the old sentence stays in the plan. Such a change needs a [new signed version](/grand-finale/en/actions/revise-a-plan/), not just a phone call."""
+id = "article-trouble"
+title = "Lea opens the door and knows nothing"
+
+[[extra.article.sections]]
+body = """
+Today the plan sends no text message, everything takes place only as a simulation. But the whole thing can be built without it. Seal the letter in an envelope, write a name and a date on it and give it to somebody you trust. Then tell them when to hand it over. For example when Dad comes and asks for it himself.
+
+For Dad, write a card for his wallet: "If you get a message about a letter, ring Lea on the number you already have." It protects better than any password. The sender's number will not show him which message is real, because it can be faked. But when he dials a number he knows himself, he knows who picks up. Then send him a trial text from your own phone and let him tell you what he made of it.
+
+In the [simulation of the archive handover](/grand-finale/en/simulate/digital-archive-handover/), notice how long it takes before anything is sent. Then play the run in which [a single server answers](/grand-finale/en/use-cases/no-node-agreement/). Everything else is met, and still Dad would get nothing. How much patience such a handover takes, and why, is summed up in the topic of [safe handover](/grand-finale/en/topics/safe-handover/)."""
+id = "article-today"
+title = "An envelope, a card and one phone call"
+
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
@@ -191,6 +278,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
 [[extra.related]]
 description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
 family = "release"
@@ -328,7 +419,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.related]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -352,23 +443,23 @@ kind = "effect type"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#alert-a-person-or-a-team"
 title = "Alert a person or a team"
 
 [extra.text]
-configure = ["Agree with each recipient beforehand where they would collect a message and how they prove it is them.", "Write a short text with no content and no secret: who is writing, that something is waiting, and where.", "Check the numbers with a test SMS and agree how the recipient will recognise the real one.", "Attach the SMS to the effect it announces, so it goes out only together with it."]
-demo = "The archive handover simulation shows when the plan may run an effect and that it runs once. The SMS notice is a separate effect that goes through the same chain as the handover it announces."
-failure = "When the gateway or carrier does not deliver the SMS, the host records it against the effect. The handover itself does not fail: it waits at the pickup place. The plan can send the notice on another channel too, such as email."
+configure = ["Agree with each recipient beforehand where they would collect a message and how they prove it is them.", "Write a short text with no content and no secret: who is writing, that something is waiting, and where.", "Check the numbers with a test SMS and agree how the recipient will recognise the real one.", "Put what the SMS announces at the agreed place beforehand; the plan does not do both in one cycle."]
+demo = "The archive handover simulation shows when the plan may run an effect and that it runs once. An SMS notice would be an effect of its own that goes through the same chain as a handover."
+failure = "When the gateway or carrier does not deliver the SMS, the host records it against the effect. What lies at the agreed place keeps waiting there, only the recipient does not know. The plan does not try another way, so agree on the place beforehand."
 inputs = ["the plan's decision that the effect may run", "a short notice text and the recipient's number"]
 interacts = "Belongs with a document handover, an encrypted archive or personal letters: it announces that something is waiting. It delivers nothing itself and never carries a secret."
 name = "SMS retrieval notice"
@@ -382,7 +473,7 @@ story = """Marek knows his father will never open an email, but always has his p
 story_title = "A message for Dad"
 threats = "An SMS is not encrypted and the carrier sees it. The number may have passed to someone else and a SIM can be fraudulently swapped, so the SMS opens nothing on its own. Scam texts with links are common, so the recipient should know beforehand that a genuine notice only points to a place they already know and that they need not trust a link in it. A sent SMS cannot be taken back."
 timing = "Once sent, the SMS cannot be changed or recalled. The host records it as a completed effect and never sends it twice. What waits at the pickup place follows that connector's own rules, such as how long access stays valid."
-valid = "Only the plan's decision under this effect's own rule, usually together with the handover it announces: verified silence, the friends' quorum, node agreement and a hold with no stand-down. A carrier's delivery report does not mean the recipient read it, and it confirms nothing."
+valid = "Only the plan's decision under this effect's own rule. One cycle carries out a single effect today, so the SMS announces something that already lies at the agreed place. It takes verified silence, the friends' quorum, node agreement and a hold with no stand-down. A carrier's delivery report does not mean the recipient read it, and it confirms nothing."
 visibility_note = "The recipient and their carrier see the SMS. That is why it carries no content and no secret, only a notice."
 what = "The SMS is only a doorbell. It tells the recipient that something is waiting and reminds them where and how to collect it: at a place they know from an earlier agreement, with something only they hold. The message, letter or document itself is never in the SMS."
 who = "People who rarely read email but always have their phone: parents, siblings, friends. Each gets one short message to the number listed under their name in the plan."

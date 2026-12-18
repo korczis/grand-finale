@@ -37,6 +37,95 @@ view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[extra.article]
+characters = 4513
+checklist = ["Zeptej se sám sebe, jestli by vadilo, kdyby si vzkaz nikdy nikdo nepustil. Co by chybělo, to napiš.", "Na začátku nahrávky řekni, pro koho je a kdy vznikla.", "Poslechni si ji až druhý den a vyřaď každou větu, po které by se chtěl člověk ptát dál.", "Pověz ještě jednomu dospělému, že nahrávka pro dítě existuje.", "Domluvte si doma otázku, na kterou umí odpovědět jen rodina."]
+minutes = 5
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-fotek-a-videi/"
+title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.article.questions]]
+a = "Spíš ne. Nevíš, kdy a proč se k ní člověk dostane, a samotné ticho neříká nic o tom, jak ti je. Mluv tak, aby vzkaz dával smysl, i kdybys zrovna seděl ve vedlejším pokoji. Takový se navíc líp poslouchá."
+q = "Mám v nahrávce říct, že je pro případ, že se neozvu?"
+
+[[extra.article.questions]]
+a = "Předala by se ta, kterou jsi schválil naposled. Nenahrávej proto nic, co platí jen letos, třeba výčitku nebo slib. Když cítíš, že vzkaz už není pravda, vyřaď ho z plánu hned a změnu podepiš. Nový vzkaz natoč, až na něj bude klid."
+q = "Co když nahrávku jednou budu chtít změnit a nestihnu to?"
+
+[[extra.article.sections]]
+body = """
+Jana zkouší ukolébavku nahrát v kuchyni, když už je klid. Na prvním pokusu hučí lednička a z koupelny volá Lea, že chce vodu. Jana ho chce smazat. Pak ho pustí manželovi a ten se usměje právě u té vody. Na nahrávce pro blízké nevadí, že je slyšet byt. Vadí, když není slyšet člověk. Stačí položit telefon blíž a vypnout rádio.
+
+Na začátek řekne, pro koho vzkaz je a který je rok. Zní to úředně, ale soubor se časem přejmenuje, zkopíruje, přestěhuje do jiného telefonu. Hlas si svůj štítek nese s sebou.
+
+Na jaře nahraje novou verzi a do [plánu](/grand-finale/slovnik/#plan) patří jen ta. Tu loňskou ale nemaž, nech ji doma mezi fotkami. Za pár let bude zajímavé poslouchat, jak se změnila Lea i Jana. Co má opravdu čekat a co patří do rodinné krabice už dnes, pomůže rozdělit lekce o [příjemci a možnosti odvolání](/grand-finale/akademie/prijemce-a-kontrola/)."""
+id = "article-day"
+title = "Ukolébavka s hučící ledničkou"
+
+[[extra.article.sections]]
+body = """
+Někdo nahrávku blízkého člověka nedokáže poslouchat celé měsíce. Někdo nikdy. Proto se před nahráváním zeptej, co by se v takovém případě stalo. Když odpovíš „přišla by o něco důležitého“, nemluv a piš. Číslo smlouvy nebo prosba, ať zavolá tetě, patří na papír nebo mezi [předané dokumenty](/grand-finale/konektory/predani/predani-soukromych-dokumentu/). Jestli odpovíš „nic, je to dárek“, je hlas to pravé.
+
+[Osobní dopis](/grand-finale/konektory/predani/osobni-dopisy/) stojí uprostřed. Dá se odložit v půlce, přečíst na třikrát a vrátit se k jedné větě. Nahrávka běží svým tempem a posluchač se v ní těžko orientuje. Zato v ní uslyší, jak se při tom směješ. Nic ti nebrání udělat obojí: slova napsat a zazpívat jen písničku.
+
+Obraz přidávej, jen když má co ukázat. Video se hodí na ruce: jak babička balí knedlíky, jak se seřizuje staré kolo. U vzkazu z očí do očí bývá tvář spíš navíc, protože se lidé před kamerou hlídají a mluví pak cize. Kdo nerad mluví do telefonu, může vzkaz někomu vyprávět a nechat ho ptát se, rozhovor zní přirozeněji než projev. A záběry z dovolené, kde na nikoho zvlášť nemluvíš, patří k [fotkám a videím](/grand-finale/konektory/predani/predani-fotek-a-videi/)."""
+id = "article-choose"
+title = "Vadilo by, kdyby si to nikdy nepustila?"
+
+[[extra.article.sections]]
+body = """
+Nahrávka je pro Leu, ale příjemcem je její táta. Dává to smysl, Lea je malá. Jenže plán končí u něj. O Lee nic neví a nehlídá, jestli se k ní písnička dostala. Táta může každý rok usoudit, že je ještě brzy. Nebo se přestěhují a Lea najde starý telefon sama, v noci a se sluchátky. Vzít to zpátky nepůjde, i kdyby táta chtěl.
+
+Pojistka je jednoduchá a s technikou nesouvisí. Řekni ještě jednomu dospělému, třeba kmotře, že nahrávka existuje. Co v ní je, vědět nemusí. Stačí, když se za pár let zeptá, jestli ji Lea už slyšela. K souboru připiš, kdy by sis přála, aby ho Lea slyšela, a že rozhodnutí je přesto na tátovi.
+
+Druhá potíž je v tom, že se nahrávky nejde na nic zeptat. Věta „jednou pochopíš, proč jsme se tenkrát odstěhovali“ otevře otázku a nechá dítě s ní samotné. Takové věci řekni osobně, nebo vůbec.
+
+A pozor na oznámení předem. Je to druhý krok vedle samotného předání a dnešní plán zvládne v jednom [cyklu](/grand-finale/slovnik/#cycle) jen jeden. Než budou hotové [podmínky pro každý krok zvlášť](/grand-finale/funkce/samostatne-podminky-ucinku/), musíš [příjemce](/grand-finale/lide/prijemce/) připravit ty."""
+id = "article-trouble"
+title = "Vzkaz, který má předat někdo druhý"
+
+[[extra.article.sections]]
+body = """
+Plán zatím žádný hlas nepřevezme ani nepřehraje. V simulaci [putuje k bratrovi vymyšlený archiv](/grand-finale/simulace/predani-digitalniho-archivu/) a nahrávku si místo něj musíš představit. Na nahrávání ale nic čekat nemusí. Vezmi telefon a nahraj dnes to, co doma děláš bez přemýšlení: písničku, pohádku s tvými hlasy, přezdívku psa. Pak popros o totéž někoho staršího z rodiny. Dokud sedíte u jednoho stolu, můžeš se zeptat i na slova, kterým v písničce nerozumíš, a kdo ji doma zpíval první.
+
+Soubor ulož jako běžný zvuk na dvě místa, která se nepokazí zároveň. Nedávej ho na veřejnou stránku. Z ukázky hlasu se dnes dá vyrobit napodobenina a s tou někdo může zavolat babičce o peníze. Proto si doma domluvte otázku, kterou cizí člověk nezodpoví, a pravidlo, že se v takové chvíli zavěsí a volá zpět na známé číslo.
+
+Jestli přemýšlíš i o tom, co mají tví blízcí dělat, když se ti chvíli nikdo nedovolá, je na to stránka [pro rodinu a přátele](/grand-finale/pro-koho/rodina-a-pratele/)."""
+id = "article-today"
+title = "Nahraj ji, i když nikam nepůjde"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -204,7 +293,7 @@ title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.related]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -224,7 +313,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -268,25 +357,25 @@ kind = "typ účinku"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#soukrome-dorucit-obsah"
 title = "Soukromě doručit obsah"
 
 [extra.text]
-configure = ["Nahraj vzkaz pro každého příjemce zvlášť, v klidu a třeba víckrát.", "Zvol, jak se příjemce o vzkazu dozví a kde si ho vyzvedne.", "Nastav podmínky a ochrannou lhůtu; klidně přísnější než pro praktické zprávy.", "Starší nahrávky časem nahraď; plán předá poslední schválenou verzi."]
+configure = ["Nahraj vzkaz v klidu a třeba víckrát; vzkaz pro někoho dalšího patří do vlastního plánu.", "Zvol, jak se příjemce o vzkazu dozví a kde si ho vyzvedne.", "Nastav podmínky a ochrannou lhůtu; klidně přísnější než pro praktické zprávy.", "Starší nahrávky časem nahraď; plán předá poslední schválenou verzi."]
 demo = "Simulace předání archivu ukáže celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a jedno simulované předání. Místo nahrávky se simuluje syntetický dokument."
 failure = "Když se předání nepovede, hostitel to zapíše a nahrávka dál čeká; nikomu jinému se nepředá. Po výpadku sítě a obnově proběhne účinek nejvýš jednou."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "nahrávka a její příjemce"]
-interacts = "Patří k osobním dopisům a předání fotek. Oznámení, že vzkaz čeká, nese SMS, e-mail nebo messenger."
+interacts = "Patří k osobním dopisům a předání fotek. Samostatné oznámení předem by potřebovalo druhý plán: jeden cyklus dnes provede jediný účinek."
 name = "Osobní nahrávka"
 not_built = "Skutečné předání nahrávek neexistuje; simulace předává syntetický dokument do místní schránky odchozích účinků. Nahrávání, šifrované uložení ani přehrávač pro příjemce postavené nejsou."
 outputs = ["nahrávka u příjemce (v této verzi simulovaně)", "záznam účinku v deníku"]
@@ -294,13 +383,13 @@ payload = ["Zvukový nebo video vzkaz pro jednoho příjemce.", "Krátké oznám
 permissions = ["Místo, kde nahrávky čekají šifrované, dostupné jen hostiteli plánu.", "Pro každého příjemce cesta převzetí a oznámení, že vzkaz čeká.", "Žádná nahrávka není nikde veřejně."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Předání nahrávky", "Záznam výsledku"]
 retention = "Deník účinků uchová identifikátor účinku, příjemce, otisk nahrávky a čas předání. Nahrávka sama v deníku není."
-story = "Jana zpívá své malé dceři Lee každý večer stejnou ukolébavku. Nahrála ji na telefon spolu s pár větami, které by jí chtěla říct, až bude starší. Nahrávku dostane Janin muž, ne Lea přímo, a s oznámením předem, aby sám rozhodl, kdy ji dceři pustí. Plán nic nepředal a Jana nahrávku každé jaro nahraje znovu, protože Lea roste."
+story = "Jana zpívá své malé dceři Lee každý večer stejnou ukolébavku. Nahrála ji na telefon spolu s pár větami, které by jí chtěla říct, až bude starší. Nahrávku by dostal Janin muž, ne Lea přímo. Jana mu o ní řekla, aby sám rozhodl, kdy ji dceři pustí. Plán nic nepředal a Jana nahrávku každé jaro nahraje znovu, protože Lea roste."
 story_title = "Ukolébavka"
 threats = "Nahrávka tvého hlasu a tváře je cenná i pro podvodníky: kdyby unikla, dá se zneužít k napodobení tvého hlasu. Proto čeká šifrovaná a předává se jen jmenovanému příjemci. Vzkaz, který dorazí nečekaně, může zasáhnout; proto nejdřív oznámení. Po předání ho nejde vzít zpět."
 timing = "Po předání má příjemce nahrávku natrvalo a pustí si ji, kdy chce. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní."
 valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 visibility_note = "Nahrávku slyší a vidí jen její příjemce. Nic se nezveřejňuje."
-what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce nejdřív dostane oznámení, že na něj vzkaz čeká, a pustí si ho, až bude chtít."
+what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce si ho pustí, až bude chtít; že na něj jednou může čekat, mu řekni předem sám."
 who = "Lidé, pro které vzkaz nahraješ: děti, partner, rodiče, přátelé. Každý dostane jen svou nahrávku. Dobré je, když o ní nejdřív dostanou oznámení, ne rovnou přehrávání."
 
 [[extra.text.faq]]
@@ -309,7 +398,7 @@ id = "q1"
 q = "Může nahrávku slyšet někdo jiný než příjemce?"
 
 [[extra.text.faq]]
-a = "Ne. Nejdřív dostane oznámení, že vzkaz čeká, a pustí si ho, až bude připravený."
+a = "Ne. Pustí si ho, až bude připravený. Samostatné oznámení předem plán nepošle, proto mu o vzkazu řekni sám."
 id = "q2"
 q = "Musí si ji příjemce pustit hned?"
 

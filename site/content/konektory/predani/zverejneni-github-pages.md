@@ -38,6 +38,93 @@ view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 
+[extra.article]
+characters = 4031
+checklist = ["Napiš, co dělat, když projekt neodpovídá, a zveřejni to hned.", "Najdi na stránce každou větu o někom jiném a ověř si ji přímo u něj.", "Rozhodni, kdo bude moct text opravit, až ty nebudeš na příjmu.", "Uveď společnou adresu, ne osobní telefon jednoho člověka.", "Nech stránku přečíst uživatele, který o programování nic neví."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.article.links]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.article.links]]
+path = "konektory/predani/vydani-na-githubu/"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.article.links]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.article.questions]]
+a = "To je něco jiného. Naplánovaná stránka vyjde, i když budeš v pořádku a jen ji zapomeneš posunout. Navíc svádí okolí k omylu: [naplánovaný příspěvek](/grand-finale/scenare/aktivita-neni-potvrzeni/) vypadá jako známka, že jsi u počítače, a přitom o tobě neříká nic."
+q = "Nestačí stránku naplánovat na pevné datum?"
+
+[[extra.article.questions]]
+a = "Jen když s tím souhlasí, a i tak radši uveď roli a společnou adresu. Jméno na veřejné stránce přitáhne dotazy všech uživatelů naráz. A kdyby ten člověk ze spolku odešel, ty už ho ze stránky nesmažeš."
+q = "Mám na stránce jmenovat lidi ze spolku?"
+
+[[extra.article.sections]]
+body = """
+Představ si uživatele Markova nástroje v sobotu ráno. Má doma cizí vrtačku, chce ji vrátit a aplikace neodpovídá. O repozitáři nikdy neslyšel. Zkusí to znovu, pak zadá název do vyhledávače a klikne na první výsledek. Na té stránce zůstane pár vteřin a hledá jedinou věc: co mám teď udělat?
+
+Text, který si Marek píše pro vlastní klid, na to obvykle neodpovídá. Začíná historií projektu a poděkováním. Pro souseda je důležité něco jiného: jestli se půjčené věci ještě někde evidují, kdo má jejich seznam a kam se ozvat. Patří to nahoru, ještě před první odstavec o tom, jak to všechno vzniklo.
+
+Stránka také prozrazuje víc lidem, než kolika radí. Seznam ulic, kde se půjčuje nářadí, nebo jméno správce skladu už z internetu nikdo nevezme zpátky. Co smí ven a co má zůstat mezi sousedy, si rozmysli podle toho, [komu je zpráva určená](/grand-finale/lide/prijemce/)."""
+id = "article-day"
+title = "Soused drží půjčenou vrtačku a neví, komu napsat"
+
+[[extra.article.sections]]
+body = """
+Zveřejnit stránku je snadné. Horší je druhý den, kdy se změní kontakt. Pages visí na Markově repozitáři a do něj spolek nesmí. Oznámení by tak dál posílalo lidi na adresu, která neplatí, a nikdo by s tím nic nezmohl.
+
+Jestli má projekt kdo převzít, obrať to. Pošli spolku [připravený text soukromě](/grand-finale/konektory/predani/e-mailova-zprava/) a ať ho vydá sám, na svém webu a ve chvíli, kdy bude pravdivý. Může ho pak i opravovat. Pro Marka je to navíc mírnější krok, protože omyl uvidí pár lidí, ne celý internet.
+
+Pages mají smysl tam, kde nástupce není, nebo kde uživatelé chodí právě na tuhle adresu. Pro [web na vlastním hostingu](/grand-finale/konektory/predani/zverejneni-webove-stranky/) zase mluví to, že přístup k němu může mít víc lidí. Zaplatíš za to účtem, který musí někdo hradit. A vývojářům stačí [vydání s poznámkou](/grand-finale/konektory/predani/vydani-na-githubu/), jenže soused s vrtačkou ho nikdy nenajde."""
+id = "article-choose"
+title = "Kdo tu stránku opraví, až v ní bude chyba?"
+
+[[extra.article.sections]]
+body = """
+„Projekt převzal spolek, data jsou v bezpečí.“ Když to Marek píše, platí to. Spolek se ale mezitím může rozejít nebo si to rozmyslet. Stránka by pak vyšla přesně tak, jak ji schválil, a tvrdila by něco, co už není pravda. Kontrola otisku na to nepřijde, porovnává znaky, ne skutečnost. Lidé by podle té věty jednali a své záznamy si třeba ani nestáhli.
+
+Piš proto tak, aby text unesl zpoždění. Místo „data jsou v bezpečí“ napiš, kdy a kam se naposledy zálohovala. Místo „převzal to spolek“ napiš, na čem jste se dohodli a kterého dne. A sliby, které má plnit někdo jiný, vynech.
+
+Všimnout si chyby včas umí jen ten, o kom se píše. Dej spolku text přečíst a řekni mu, ať se ozve, až se něco změní. Oprava pak znamená [upravit plán a znovu ho podepsat](/grand-finale/akce/upravit-plan/), ne jen přepsat soubor v repozitáři. S jiným souborem by otisk neseděl a nevyšlo by nic."""
+id = "article-trouble"
+title = "Věta, která byla pravdivá jen v den, kdy vznikla"
+
+[[extra.article.sections]]
+body = """
+[Plán](/grand-finale/slovnik/#plan) dnes nic nezveřejní a nasazení stránky ani nesimuluje. Možná ho k tomu ani nepotřebuješ. Stránka s názvem „Když se projekt neozývá“ může viset na webu už teď. Řekni na ní, kdo další má přístup, jak si stáhnout vlastní záznamy a po jaké době ticha si má člověk hledat náhradu. Nikoho neděsí, nic neprozrazuje a můžeš ji kdykoli opravit. Poslouží i tehdy, když budeš jen na dovolené.
+
+Do plánu pak zbude jen to, co předem říct nechceš. Zeptej se, jestli tam opravdu něco takového je. Když ano, přehraj si [zastavení v ochranné lhůtě](/grand-finale/simulace/predani-duverneho-balicku/) a představ si, že místo balíku dokumentů čeká tvoje stránka.
+
+Vyzkoušej i čtenáře. Ukaž text sousedovi na telefonu, po chvíli mu ho vezmi a zeptej se, co by teď udělal. Jestli odpoví „nevím, asi počkám“, chybí v něm první věta. Další otázky, které se vyplatí položit před zveřejněním, najdeš u tématu [bezpečného předání](/grand-finale/temata/bezpecne-predani/)."""
+id = "article-today"
+title = "Většinu té stránky můžeš zveřejnit hned"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -270,6 +357,11 @@ title = "Tvoje pravidla a meze"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/predani/#zverejnit-pripraveny-obsah"

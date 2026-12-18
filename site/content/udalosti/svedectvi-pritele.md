@@ -115,6 +115,10 @@ id = "window-closed"
 path = "udalosti/okno-skoncilo/"
 title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
 
+[[extra.read_in]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

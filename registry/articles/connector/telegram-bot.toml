@@ -1,0 +1,105 @@
+# Telegram bot: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Projdi si v Telegramu seznam přihlášených zařízení a odhlas všechna, která nepoznáváš.",
+  "Zapni heslo pro dvoufázové ověření a ulož si ho jinam než do zpráv v Telegramu.",
+  "Podívej se, po jak dlouhé nečinnosti se tvůj účet sám smaže, a porovnej to se svými cestami.",
+  "Vyber druhou cestu, která nestojí na stejném telefonním čísle.",
+  "Domluv se s rodinou, kde se najdete, kdyby Telegram u jednoho z vás přestal jít.",
+]
+en.checklist = [
+  "Go through the list of signed-in devices in Telegram and sign out every one you do not recognise.",
+  "Turn on the password for two-step verification and keep it somewhere other than your Telegram messages.",
+  "See after how long an absence your account deletes itself, and compare that with your trips.",
+  "Choose a second way that does not rest on the same phone number.",
+  "Agree with your family where you will find each other if Telegram stops working for one of you.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Bot mezi rodinou a fotbalovou skupinou"
+en.title = "A bot between the family and the football group"
+cs.body = """
+Tomáš si píše s rodinou celý týden. Řeší třeba, kdo vyzvedne babičku, nebo posílá fotku psa. Kdyby se někdo z příbuzných zeptal, jestli je Tomáš v pořádku, odpověď je jasná: vždyť před chvílí psal. Plán o ničem z toho neví. Bot vidí jen to, co mu Tomáš napíše, a [běžný provoz na účtu](rule:activity-is-not-confirmation) by stejně nepočítal.
+
+Pro Tomáše to znamená jednu zprávu navíc. Opíše kód a jde dál, z mobilu nebo z počítače, protože Telegram má na obou. Na odpověď má ve vzorovém plánu 7 dní, spěchat tedy nemusí.
+
+Potíž přijde nenápadně. Konverzace s botem se ozve jednou za čas, a tak klesne pod rodinu, fotbal a skupinu domu. Brzy je mimo obrazovku. Stačí si ji připnout nahoru a neztlumit ji spolu s ostatními. Je to maličkost, jenže bez ní se z nejpohodlnější cesty stane ta, na kterou se zapomíná nejsnáz.
+"""
+en.body = """
+Tomáš writes to his family all week. They might settle who will pick up Grandma, or he sends a picture of the dog. If a relative asked whether Tomáš is all right, the answer would be plain: he wrote just now. The plan knows none of it. The bot sees only what Tomáš writes to it, and [ordinary traffic on an account](rule:activity-is-not-confirmation) would not count anyway.
+
+For Tomáš this means one more message. He copies the code and carries on, from his phone or from his computer, because he has Telegram on both. The sample plan gives him 7 days to answer, so there is no hurry.
+
+The trouble comes quietly. The chat with the bot speaks up only now and then, so it sinks below the family, the football and the group for the block of flats. Soon it is off the screen. It is enough to pin it to the top and not to mute it along with the others. It is a small thing, but without it the most comfortable way turns into the one that is easiest to forget.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Telegram a SMS stojí na jednom čísle"
+en.title = "Telegram and SMS rest on one number"
+cs.body = """
+Nabízí se dvojice Telegram a [SMS](connector:sms-check-in). Vypadá jako dvě různé cesty, jenže účet v Telegramu patří k telefonnímu číslu. Kdo číslo získá, čte tvoje esemesky a může se zkusit přihlásit i do Telegramu. Zastaví ho jen heslo pro dvoufázové ověření. Bez něj máš jednu cestu ve dvou kabátech. Lepším partnerem je [e-mail](connector:email-check-in), pokud se do něj dostaneš i bez kódu z SMS.
+
+[Matrix](connector:matrix-check-in) ti dá šifrovanou místnost a vlastní server, pokud o něj stojíš. Zaplatíš za to nastavováním a tím, že tam nejspíš budeš mít jen bota. Telegram nechce nic, protože ho už otevíráš. Cena je jinde: provozovatel ví, že se pravidelně ozýváš nějakému plánu, a kdy.
+
+Rozhoduj se tedy podle toho, co by vadilo. Kdo jen chce, aby se rodina nebála, zůstane u Telegramu a nic tím nezkazí. Komu by uškodilo už to, že má takový plán, ten ho do Telegramu dávat nemá. A jako jediná cesta se nehodí nikomu, protože o tom, kde Telegram poběží, nerozhoduješ ty.
+"""
+en.body = """
+Telegram and [SMS](connector:sms-check-in) look like a natural pair. They seem to be two different ways, but a Telegram account belongs to a phone number. Whoever gets hold of the number reads your texts and can try to sign in to Telegram as well. Only the password for two-step verification stops them. Without it you have one way in two coats. A better partner is [e-mail](connector:email-check-in), as long as you can get into it without a code from a text message.
+
+[Matrix](connector:matrix-check-in) gives you an encrypted room, and a server of your own if you care for one. You pay with the setting up, and with the bot probably being the only one you talk to there. Telegram asks for nothing, because you open it already. Its price lies elsewhere: the operator knows that you report to some plan regularly, and when.
+
+So decide by what would hurt. If you only want your family not to worry, stay with Telegram, it does no harm. If the mere fact of having such a plan could damage you, do not put it there. And as the only way it suits nobody, because where Telegram runs is not up to you.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Jinde funguje, u tebe ne"
+en.title = "It works elsewhere, but not where you are"
+cs.body = """
+Představ si, že přijedeš do země, kde Telegram přes noc zablokovali. Doma běží dál a plán, který si jeho stav ověřuje odtamtud, uvidí všechno v pořádku. O tvé síti neví. Ticho se začne počítat, i když ses k výzvě neměl jak dostat. Chrání tě jen zkouška vedená z místa, kde opravdu jsi, nebo druhá cesta. Když ověřených cest zbude málo, plán se [zastaví a čeká na člověka](use_case:contact-outage). Po příjezdu proto pošli rodině jednu zprávu přes Telegram a jednu druhou cestou. Když projde jen jedna, víš hned první den, na kterou se spolehnout, a ne až po konci okna.
+
+Jiná past je převzatý účet. Stará přeposlaná zpráva neprojde, cizí kód také ne. Kdo je ale přihlášený jako ty, čte aktuální kód a odpoví jím správně. Plán nepozná rozdíl, protože [ověřuje kód, ne člověka](rule:evidence-binding). Všimneš si toho v seznamu přihlášených zařízení a podle přečtené výzvy, kterou jsi neotevřel.
+
+Pozor i na dvojníky. Bot s podobným jménem a stejným obrázkem se vyrobí snadno. Konverzaci proto otevírej z připnutého místa, nikdy z odkazu, který ti někdo poslal. Co všechno může zkusit [ten, kdo chce plán zablokovat](guide:adversary), má vlastní stránku.
+"""
+en.body = """
+Imagine you arrive in a country where Telegram was blocked overnight. At home it still runs, and a plan that checks on it from there sees everything in order. It knows nothing of your network. The silence starts to count, though you had no way to get to the check-in. Only a test made from where you really are protects you, or a second way. When too few ways can be verified, the plan [stops and waits for a person](use_case:contact-outage). So once you arrive, send your family one message over Telegram and one by the other way. If only one gets through, you know from the start which to rely on, and not only after the window has ended.
+
+Another trap is an account somebody has taken over. An old forwarded message fails, and so does a code from somewhere else. But whoever is signed in as you reads the current code and answers with it correctly. The plan cannot tell the difference, because it [checks the code, not the person](rule:evidence-binding). You notice it in the list of signed-in devices, and by a check-in marked as read that you never opened.
+
+Watch out for doubles too. A bot with a similar name and the same picture is easy to make. So open the chat from where you pinned it, never from a link somebody sent you. What else may be tried by [someone who wants to block a plan](guide:adversary) has a page of its own.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Úklid v účtu, který se vyplatí i bez plánu"
+en.title = "Tidying your account pays off even without a plan"
+cs.body = """
+Bot plánu zatím není a výzvu by ti neposlal ani nanečisto. Dnešní verze simuluje jen e-mail, SMS a Git. Kdyby ti tedy v Telegramu psal někdo jménem tohoto projektu, nevěř mu. Nereaguj, žádný kód mu neposílej a konverzaci zavři.
+
+Zato účet si můžeš uklidit hned. Najdi v nastavení, po jaké době nečinnosti se sám smaže. Kdo odjíždí nadlouho, o něj může přijít právě ve chvíli, kdy ho bude chtít použít. A zkus si představit, že ráno Telegram nejde: víš zpaměti aspoň jedno číslo někoho z rodiny? Napiš si ho na papír do peněženky.
+
+Pak si pusť [šest pokusů odpovědět za Petru](simulation:forged-replies). Jeden je přesně Tomášův omyl, tedy stará odpověď poslaná znovu. Uvidíš, že plán u každého zapíše důvod a žádný nezapočítá. Komu jde o kraje, kde služby padají častěji, tomu víc řekne stránka pro lidi [tam, kde vypadává spojení](audience:conflict-zones).
+"""
+en.body = """
+There is no bot for the plan yet, and it would not send you a check-in even as a rehearsal. Today's version simulates only e-mail, SMS and Git. So if somebody writes to you on Telegram in the name of this project, do not trust them. Do not react, send them no code, and close the chat.
+
+Your account, on the other hand, can be tidied now. Find out in the settings after how long without use it deletes itself. Anyone leaving for a long time may lose it just when they want to use it. And imagine that Telegram does not work in the morning: do you know at least one relative's number by heart? Write it on a piece of paper in your wallet.
+
+Then play the [six attempts to answer for Petra](simulation:forged-replies). One of them is exactly Tomáš's slip, an old answer sent again. You will see that the plan writes down a reason for each and counts none. If your concern is places where services fail more often, the page for people [where connections break down](audience:conflict-zones) will tell you more.
+"""
+
+[[question]]
+cs.q = "Může za mě odpovědět někdo z rodinné skupiny?"
+en.q = "Can someone from the family group answer for me?"
+cs.a = "Ze svého účtu ne, i kdyby znal kód. Takový návrh počítá jen s tvým zaregistrovaným účtem. Z tvého odemčeného telefonu by to ale šlo, a plán by nic nepoznal. Proto telefon zamykej a výzvu nepřeposílej do skupiny ani ze žertu."
+en.a = "Not from their own account, even if they knew the code. The design accepts only your registered account. From your unlocked phone it would work, though, and the plan would notice nothing. So lock your phone, and do not forward a check-in to the group, not even as a joke."
+
+[[question]]
+cs.q = "Co když si změním telefonní číslo?"
+en.q = "What if I change my phone number?"
+cs.a = "Telegram umí účet převést na nové číslo, udělej to dřív, než staré zrušíš. Číslo může časem dostat někdo jiný. Jestli máš v plánu i SMS, změní se ti naráz obě cesty, takže je zkontroluj společně."
+en.a = "Telegram can move an account to a new number, so do it before you cancel the old one. In time the number may be given to somebody else. If SMS is in your plan as well, both ways change at once, so check them together."

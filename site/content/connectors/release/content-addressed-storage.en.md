@@ -38,6 +38,93 @@ view = "reference"
 visibility = "public"
 visibility_label = "public"
 
+[extra.article]
+characters = 5376
+checklist = ["Write down the name of whoever would want the content switched off. If you find none, you do not need this network.", "Upload nothing real in advance, not even in encrypted form.", "Note who will keep a copy in the long run and who will pay for it.", "Test the network only with a picture that could just as well hang on a notice board.", "Imagine a person from the text asking you one day to delete it, and try to answer them."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
+[[extra.article.links]]
+path = "en/connectors/release/object-storage-delivery/"
+title = "Time-limited links to files in S3-compatible storage"
+
+[[extra.article.links]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.article.links]]
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.article.links]]
+path = "en/simulate/no-node-agreement/"
+title = "Simulation: Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/features/encrypted-bundle/"
+title = "Encrypted bundle handover"
+
+[[extra.article.links]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.article.questions]]
+a = "They can. A computer looking for content asks others about it, and those may write it down. For readers in a region where inconvenient sites get switched off, that is a real risk. So offer them another way as well, for instance through a newsroom abroad."
+q = "Can anyone see who downloads the report?"
+
+[[extra.article.questions]]
+a = "That is no lock. In an open network it is possible to watch what content is on offer, so someone you never gave the address to may find it. Keeping quiet about it only delays publication. What should not be public does not belong there at all."
+q = "Is it enough to tell nobody the address after uploading?"
+
+[[extra.article.sections]]
+body = """
+An ordinary link says where a thing lies. An address in a network such as IPFS says what it is. Lea sends a colleague a string of characters, and it does not matter who the file comes from. Either the content fits the address and it is her report, or it does not and a program that checks will refuse it. But whoever opens the file in a browser through somebody else's gateway has to trust that gateway. A newsroom's site being switched off changes nothing, as long as at least somebody holds a copy.
+
+In an ordinary week there is another side to it. Say Lea finds a typing error in the name of a village in the finished report. On a website she would mend it in a moment. Here the correction makes different content, and so a different address. The old version stays wherever it has got to. A garbled name can be lived with. A witness's name left in by mistake is worse, above all for the witness.
+
+The yardstick that follows is plain. What belongs here is a text you would have carved in stone in front of the house of everyone it speaks of. A report on rights abuses seldom passes it whole. A summary often does, the testimonies do not. What part of sensitive material may go out in an ordinary place is examined by [the public evidence archive](/grand-finale/en/connectors/release/public-evidence-archive/)."""
+id = "article-day"
+title = "A typing error that stays for good"
+
+[[extra.article.sections]]
+body = """
+Files disappear for two reasons. Either nobody looks after them, or somebody wants them gone. For the first, this network is needlessly hard. Two copies that are kept up by two different people will do, or [storage with links that expire](/grand-finale/en/connectors/release/object-storage-delivery/). There access ends when it should.
+
+Only when you can name who would have a site switched off does an address made from the content begin to make sense. You gain independence from any one hosting. You pay with the ability to take anything down, and not only your own. The people in your text, too, lose the chance to ask for deletion from someone who can really do it. Have you asked them?
+
+If you want to protect content rather than spread it, you are looking for the very opposite: [an encrypted archive for named recipients](/grand-finale/en/connectors/release/encrypted-archive/). And if you are in two minds, stay with the private way. From there you can always move on to the public one, never the other way round."""
+id = "article-choose"
+title = "Are you afraid of neglect or of a switch?"
+
+[[extra.article.sections]]
+body = """
+The cleverest idea tends to be the worst one here. Lea knows that she must not upload the open report in advance. But what about uploading it encrypted and giving out the key later? The network would be ready and nobody could read a thing.
+
+Yet an encrypted file is out there too. Anyone can store it and wait. One day the key leaks, a flaw turns up in the program, or the password proves to have been weak. On that day the report opens without a [plan](/grand-finale/en/glossary/#plan), without [friends](/grand-finale/en/glossary/#friend) and without [the chance to stop everything](/grand-finale/en/topics/when-you-can-stop-it/). The surest protection for an unpublished file is still that strangers do not have it at all.
+
+The opposite surprise awaits those who count on eternity. Uploading is not keeping. Somebody has to [hold](/grand-finale/en/glossary/#hold) a copy, or "pin" it, as IPFS puts it. If a single paid service holds it and the card expires, it may happen that nobody offers the file any more, although the address is still valid. In the worst case only those it was written against will have it. You can tell only if you now and then fetch it from somewhere other than where you keep it yourself."""
+id = "article-trouble"
+title = "Encrypted, so surely it does no harm"
+
+[[extra.article.sections]]
+body = """
+Today the plan uploads nothing to any such network, and the simulation lacks that step. What it does show you is [the stop when the nodes do not agree](/grand-finale/en/simulate/no-node-agreement/). Notice that a machine left alone must not decide. [The consent of several independent nodes](/grand-finale/en/rules/node-agreement/) is just what you would want before a step that cannot be undone. But beware: if an operator held both the readable content and the right to upload, they could get round that whole safeguard alone. Only [handing over an encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is meant to prevent that, and it is still a proposal.
+
+Get to know the network with something that does not matter. Take a picture without people and without location data, upload it, switch your computer off and ask a friend to fetch it. You will see whether anybody else held a copy. Then change some small thing in the picture and upload it again. You have two addresses and can take back neither.
+
+Leave the real report off the network for now. Compute its fingerprint, give that to a lawyer and have them note the date beside it. Later it can support your claim that the text already existed in that form, and you have shown it to nobody. What the plan can and cannot do where the network is unsure is described on the page about [places where connections fail](/grand-finale/en/for/conflict-zones/)."""
+id = "article-today"
+title = "A postcard instead of evidence"
+
 [[extra.audiences]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
@@ -188,6 +275,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
 [[extra.related]]
 description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
 family = "release"
@@ -249,14 +340,14 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#publish-prepared-content"

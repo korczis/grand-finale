@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 31
+count = 28
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "server-agreement"
 kind = "topic"
@@ -234,6 +234,11 @@ path = "en/use-cases/no-answer-after-a-ride/"
 title = "No answer after a motorcycle ride"
 
 [[extra.groups.items]]
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.groups.items]]
 description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
 path = "en/use-cases/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
@@ -318,19 +323,14 @@ path = "en/connectors/detection/role/agreement/"
 title = "What it does: node agreement · Detection connectors"
 
 [[extra.groups.items]]
-description = "What tells a named person that something happened: an email, an SMS, a messenger note or a team alert. Release connectors with this value: 6."
-path = "en/connectors/release/group/messages/"
-title = "Group: Messages and notices · Release connectors"
+description = "Sends nothing: it opens access the recipient uses themselves, limited and recorded. Release connectors with this value: 3."
+path = "en/connectors/release/role/controlled-access/"
+title = "What it does: controlled access · Release connectors"
 
 [[extra.groups.items]]
-description = "Proposed. The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
-path = "en/connectors/detection/matrix-check-in/"
-title = "Check in over Matrix in an encrypted room"
-
-[[extra.groups.items]]
-description = "Simulated. It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
-path = "en/connectors/detection/provider-health-observer/"
-title = "When mail or the SMS gateway is down, silence does not count"
+description = "Makes content available to anyone. A publication cannot be taken back. Release connectors with this value: 8."
+path = "en/connectors/release/role/public-disclosure/"
+title = "What it does: public disclosure · Release connectors"
 
 [[extra.groups.items]]
 description = "Simulated. Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -343,29 +343,14 @@ path = "en/connectors/release/domain-and-dns-handover/"
 title = "Handing a domain and its DNS to a successor, registrar's way"
 
 [[extra.groups.items]]
-description = "Documented. When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
-path = "en/connectors/release/team-escalation/"
-title = "Alerting your team when a member stops checking in"
-
-[[extra.groups.items]]
-description = "Proposed. The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
-path = "en/connectors/release/authorized-workflow-execution/"
-title = "Running one pre-authorized automated workflow"
-
-[[extra.groups.items]]
-description = "Proposed. The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
-path = "en/connectors/release/recovery-procedure-activation/"
-title = "Starting a recovery procedure when the administrator is gone"
-
-[[extra.groups.items]]
 description = "Proposed. Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
 path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
-description = "Proposed. Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
-path = "en/connectors/release/api-token-handover/"
-title = "API access for your successor: a new token, not yours"
+description = "Proposed. The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
+path = "en/connectors/release/content-addressed-storage/"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
 
 [[extra.groups]]
 at = "en/people/"
@@ -455,6 +440,18 @@ title = "When infrastructure fails and then comes back"
 [[extra.read_in]]
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.read_in]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/connectors/detection/matrix-check-in/"
+title = "Check in over Matrix in an encrypted room"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.tags]]
 id = "server-agreement"

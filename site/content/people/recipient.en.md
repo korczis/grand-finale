@@ -143,6 +143,82 @@ title = "A project that is not left without a maintainer"
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
 
+[[extra.read_in]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.read_in]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-pages-publication/"
+title = "A project page on GitHub Pages, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.read_in]]
+path = "en/connectors/release/multi-recipient-package/"
+title = "An encrypted package with a separate part for each recipient"
+
+[[extra.read_in]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.read_in]]
+path = "en/connectors/release/photo-and-video-delivery/"
+title = "Family photos and videos for your people, when you no longer can"
+
+[[extra.read_in]]
+path = "en/connectors/release/personal-recording/"
+title = "A voice or video message for your people, for later"
+
+[[extra.read_in]]
+path = "en/connectors/release/cloud-drive-delegation/"
+title = "Giving your people access to a cloud drive folder"
+
+[[extra.read_in]]
+path = "en/connectors/release/object-storage-delivery/"
+title = "Time-limited links to files in S3-compatible storage"
+
+[[extra.read_in]]
+path = "en/connectors/release/sms-retrieval-notice/"
+title = "An SMS that says where to collect a message securely"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
+
+[[extra.read_in]]
+path = "en/connectors/release/credential-handover/"
+title = "Handing over a password to someone you trust"
+
+[[extra.read_in]]
+path = "en/connectors/release/cryptographic-key-handover/"
+title = "Handing over PGP and cryptographic keys to a successor"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-codes/"
+title = "Recovery codes and backup keys for the people close to you"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

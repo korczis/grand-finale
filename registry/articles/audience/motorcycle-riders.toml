@@ -140,6 +140,8 @@ en.title = "What helps at once, not after one o'clock"
 cs.body = """
 Grand Finale dnes jen simuluje. Žádnou SMS nepošle, nikoho neupozorní, nehodu nepozná a záchranku nezavolá. Na skutečnou jízdu s ním nepočítej.
 
+V editoru u tohoto plánu najdeš ještě jednu cestu: SOS, které by podepsal sám Jonas. Nečeká na konec okna, jen na shodu dvou ze tří serverů, a upozornění by dostali oba jeho lidé. I tohle je dnes jen simulace a volání na 112 nenahradí.
+
 Když se něco stane tobě nebo někomu před tebou, volej [tísňovou linku 112](out:emergency-112). Funguje v celé Evropské unii. Budou se ptát, kde jsi. Pomůže číslo silnice, směr jízdy, nejbližší obec nebo kilometr, pokud ho u cesty najdeš. Když to nevíš, volej i tak.
 
 Telefon voz v kapse bundy, ne v brašně na nádrži: po pádu může motorka skončit jinde než jezdec. V Česku se hodí mít v telefonu [aplikaci Záchranka](out:zachranka-app), která s voláním o pomoc pošle i tvou polohu. Nainstaluj si ji a projdi doma, ne až v příkopu.
@@ -150,6 +152,8 @@ A nejspolehlivější zůstává člověk, který zná tvou trasu, dívá se na 
 """
 en.body = """
 Today Grand Finale only simulates. It sends no text, alerts nobody, cannot recognise an accident and does not call an ambulance. Do not count on it for a real ride.
+
+In the editor you will find one more path in this plan: an SOS that Jonas would sign himself. It does not wait for the end of the window, only for two of the three nodes to agree, and both his people would get the notice. That too is only simulated today, and it does not replace a call to 112.
 
 If something happens to you, or to somebody ahead of you, call [the emergency number 112](out:emergency-112). It works all over the European Union. They will ask where you are. The road number helps, and so do your direction, the nearest village or a kilometre mark if you can find one by the road. If you do not know, call all the same.
 

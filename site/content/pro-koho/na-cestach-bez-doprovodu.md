@@ -41,6 +41,7 @@ characters = 7535
 checklist = ["Zjisti, na který den túry padne začátek dalšího cyklu, a napiš si to k trase.", "Na výzvu, která běží teď, odpověz ještě před odchodem, ať máš čistý stůl.", "Jdeš-li na delší přechod, nastav delší okno a novou verzi plánu podepiš doma.", "Vyzkoušej si, že umíš plán zastavit jen s tím, co neseš v batohu.", "Řekni přátelům, odkdy dokdy budeš bez signálu a kde tě zastihnou potom.", "Nech doma trasu a hodinu, po které má někdo volat horskou službu."]
 minutes = 7
 outside = ["https://www.horskasluzba.cz/", "https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/vazba-dukazu/"
@@ -362,6 +363,14 @@ title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
 
 [[extra.related_audiences]]
 description = "Sdílí: Pozdní odpověď cyklus zastaví · Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Eskalace a ochranná lhůta"

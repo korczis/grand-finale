@@ -157,7 +157,7 @@ id = "decide-when-to-act"
 title = "Decide when to act"
 
 [[extra.groups.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 path = "en/features/evidence-verification/"
 status = "implemented"
 status_label = "implemented in the simulated core"
@@ -587,7 +587,7 @@ href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
 surface = "docs"
 
 [[extra.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 path = "en/features/evidence-verification/"
 status = "implemented"
 status_label = "implemented in the simulated core"

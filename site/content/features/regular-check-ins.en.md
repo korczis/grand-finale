@@ -384,6 +384,14 @@ surface = "docs"
 path = "en/faq/#activity"
 title = "Why doesn't my commit today count?"
 
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
+
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 id = "deliberate-confirmation"

@@ -59,6 +59,7 @@ characters = 8723
 checklist = ["Give your friend a clear yes or no. A silent nod is not enough.", "Write down two more ways to find her: a landline, a neighbour, her work or her sister.", "Ask her what her normal silence looks like and when she switches her phone off on purpose.", "Agree on how you will know that a request is genuine.", "When the plan asks, search first and sign only afterwards.", "Try both signatures in the simulation and see what each of them does."]
 minutes = 9
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/friend-attestation/"
@@ -362,7 +363,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -482,7 +483,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -660,6 +661,10 @@ title = "Living alone: answer now and then, and keep your peace"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/detection/passkey-check-in/"
+title = "Checking in with a passkey, no password"
 
 [[extra.related_audiences]]
 description = "Shares: A friend attests under their own identity · Trusted contacts · Escalation and grace periods"

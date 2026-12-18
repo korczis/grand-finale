@@ -1,0 +1,105 @@
+# Messenger notice: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Rozhodni u každé dvojice příjemců, jestli se o sobě smějí dozvědět.",
+  "Dej botovi i místnosti jméno, které nic neříká cizímu člověku.",
+  "Vypni na telefonech všech příjemců náhled zpráv na zamčené obrazovce.",
+  "Po každé výměně telefonu pošlete do místnosti zkušební větu.",
+  "Připiš k botovi, proč tam je, ať ho nikdo při úklidu nevyhodí.",
+]
+en.checklist = [
+  "Decide for each pair of recipients whether they may learn of each other.",
+  "Give the bot and the room a name that tells a stranger nothing.",
+  "Turn off message previews on the locked screens of all the recipients.",
+  "After every change of phone, send a test sentence to the room.",
+  "Write down next to the bot why it is there, so that nobody tidies it away.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Čtvrtý člen, který nikdy nepromluví"
+en.title = "The fourth member who never speaks"
+cs.body = """
+V Tomášově místnosti se řeší titulky, termíny a kdo koupí kávu. Mezi členy je i bot, který za celou dobu neřekl ani slovo. Tak to má být. Dokud Tomáš [odpovídá na výzvy](use_case:regular-check-in), nemá bot o čem mluvit.
+
+Jenže mlčící účet, u kterého si nikdo nepamatuje, odkud se vzal, vypadá podezřele. Jednoho dne dělá mladší editorka pořádek, projde seznam členů a bota odebere. Jedná správně, jen jí nikdo nic neřekl. Na Telegramu se stane totéž ještě snáz: příjemce najde prázdnou konverzaci s robotem a zablokuje ho. Plán se o tom sám nedoví, dokud nebude chtít něco poslat.
+
+Řešení zabere minutu. Připněte do místnosti jednu větu: kdo bota pozval a že se nemá odebírat. Nepiš do ní, na co přesně čeká. Pokud místnost používáte každý den, dej oznámení do jiné, klidnější. Jinak zpráva, na které záleží, zapadne pod dvaceti odpověďmi o obědě.
+"""
+en.body = """
+In Tomáš's room they settle headlines, deadlines and who is buying the coffee. Among the members is a bot that has not said a word in all that time. That is how it should be. As long as Tomáš [answers his check-ins](use_case:regular-check-in), the bot has nothing to talk about.
+
+But a silent account that nobody remembers inviting looks suspicious. One day the younger editor is tidying up, goes through the list of members and removes the bot. She does the right thing, only nobody told her. On Telegram the same happens even more easily: the recipient finds an empty chat with a robot and blocks it. The plan does not learn of it until it wants to send something.
+
+The remedy takes a minute. Pin one sentence in the room: who invited the bot, and that it should stay. Do not say exactly what it is waiting for. If you use the room every day, put the notice in another, quieter one. Otherwise the message that matters slides away under twenty replies about lunch.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Smějí se příjemci navzájem poznat?"
+en.title = "May the recipients know each other?"
+cs.body = """
+Společná místnost dělá něco, co e-mail poslaný zvlášť neudělá: ukáže všem, kdo je uvnitř. U dvou editorů z jedné redakce to nevadí, naopak. Hned uvidí, že to druhý ví taky, a můžou se domluvit na místě. Šifrování s tím nemá nic společného. Chrání text před cizími, ne jména členů před sebou navzájem.
+
+Když mezi příjemce patří zdroj, právník nebo kamarád z jiného života, je společná místnost chyba. Dej každému vlastní konverzaci. Zaplatíš za to prací: každý musí s botem začít sám a ty to pak u každého zvlášť vyzkoušíš.
+
+Pokud se naopak znají úplně všichni a jde o práci, sáhni po [oznámení do týmového kanálu](connector:team-notification). Zakládat kvůli němu novou aplikaci nemá smysl. Citlivý obsah do zprávy nedávej ani v jednom případě. Má odkázat na [archiv zašifrovaný pro příjemce](connector:encrypted-archive), který je ovšem zatím jen návrh. A kdo v messengeru není doma, tomu pošli [SMS s domluveným místem](connector:sms-retrieval-notice).
+"""
+en.body = """
+A shared room does something that separate e-mails do not: it shows everybody who is inside. With two editors from one newsroom that does no harm, quite the opposite. Each sees at once that the other knows too, and they can settle things on the spot. Encryption has nothing to do with it. It protects the text from strangers, not the members' names from one another.
+
+If the recipients include a source, a lawyer or a friend from another life, a shared room is a mistake. Give each of them a chat of their own. You pay in work: everyone has to start with the bot themselves, and you then have to try it out with each one.
+
+If, on the other hand, they all know each other and it is about work, use a [notice in the team's channel](connector:team-notification). Starting a new app for it makes no sense. Keep sensitive content out of the message in either case. It should point to an [archive encrypted for its recipients](connector:encrypted-archive), though that is still only a proposal. And to somebody who is not at home in a messenger, send a [text naming the agreed place](connector:sms-retrieval-notice).
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Zpráva přišla, ale nejde rozluštit"
+en.title = "The message is there, but cannot be unlocked"
+cs.body = """
+Editor si koupil nový telefon a ze starého se odhlásil. Když se do Matrixu zase přihlásí, může v místnosti najít řádek, ke kterému nemá klíč. Vidí, že bot něco poslal, ale ne co. Plán mezitím zapsal, že účinek proběhl, a dál nedělá nic. Takhle se silná ochrana obrátí proti tomu, koho měla chránit. Pomáhá záloha klíčů a hlavně zkouška po každé změně telefonu, ne až po prázdninách.
+
+Druhé nebezpečí není v šifře, ale na stole. Telefon leží na poradě displejem nahoru a rozsvítí se „Tomášův záložní plán“. Kdo to zahlédne, ví, že Tomáš něco chystá a s kým. Když je mezi příjemci zdroj a někdo mu telefon zabaví, propojí ho s Tomášem samotný název konverzace. Takové spojení už žádné smazání nezruší a odnese ho někdo, kdo o tom nerozhodoval.
+
+Počítej také s tím, že [protivník](guide:adversary) nemusí nic lámat. Komu by se hodilo, aby oznámení nikdy neodešlo, tomu stačí číst Tomášovu poštu a včas za něj opsat kód. [Platná odpověď zastaví cyklus](rule:hold-and-stand-down) až do konce ochranné lhůty, ať kód opsal kdokoli. V záznamu po ní zůstane stopa. Divnou odpověď, kterou nepoznáváš, proto ber vážně.
+"""
+en.body = """
+An editor bought a new phone and signed out of the old one. When he signs in to Matrix again, he may find a line in the room for which he has no key. He sees that the bot sent something, but not what. Meanwhile the plan has recorded that the effect took place, and does nothing more. This is how strong protection turns against the person it was meant to protect. A backup of the keys helps, and above all a test after every change of phone, not after the summer holidays.
+
+The other danger is not in the cipher but on the table. A phone lies face up at a meeting and "Tomáš's backup plan" lights up. Whoever catches sight of it knows that Tomáš is preparing something, and with whom. If a source is among the recipients and their phone is seized, the very name of the chat ties them to Tomáš. No deleting undoes such a link, and the one who pays for it is somebody who had no say.
+
+Bear in mind too that an [adversary](guide:adversary) does not have to break anything. Anyone who would like the notice never to go out only needs to read Tomáš's mail and copy the code for him in time. A [valid answer stops the cycle](rule:hold-and-stand-down) right up to the end of the hold, whoever copied the code. It leaves a trace in the record. So take an odd answer that you do not recognise seriously.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Místnost založte už teď, bota nechte na později"
+en.title = "Open the room now and leave the bot for later"
+cs.body = """
+Tahle verze nic neposílá, ani do Matrixu, ani na Telegram. Oznámení v ní jen simuluje. Místnost ale na bota čekat nemusí. Založte ji, ověřte si navzájem zařízení a domluvte se, kdo první zvedne telefon, když se Tomáš neozve. Dva editoři, kteří to mají vyjasněné, jsou dnes víc než jakýkoli robot. Jak si zabezpečit telefon a vybrat aplikaci, dobře vykládá [příručka Surveillance Self-Defense](out:eff-self-defense).
+
+Potom si pusť [Petřin běh s odvoláním](simulation:confidential-bundle). Všechno bylo splněné a do konce zbýval kus z 24 hodin ochranné lhůty, když Petra po 11 hodinách podepsala stop. Zkus si odpovědět, odkud bys v takovou chvíli podepisoval ty. Pokud je tvůj klíč jen v notebooku, který zůstal v redakci, odpověz aspoň kódem na poslední výzvu. Platí také.
+
+A nakonec úklid: projděte, kdo všechno je v místnostech, které už máte. Nejspíš tam najdeš někoho, kdo už dávno dělá jinde. Další rady pro práci s důvěrným materiálem jsou na stránce pro [oznamovatele](audience:whistleblowers).
+"""
+en.body = """
+This version sends nothing, neither to Matrix nor to Telegram. It only simulates the notice. But the room does not have to wait for a bot. Open it, verify each other's devices and agree who picks up the phone first when Tomáš does not answer. Two editors who have that clear are worth more today than any robot. How to secure a phone and choose an app is well explained in the [Surveillance Self-Defense guide](out:eff-self-defense).
+
+Then play [Petra's run with the stand-down](simulation:confidential-bundle). Everything was met and part of the 24 hours of the hold was left when Petra signed the stop after 11 hours. Try to answer where you would sign from at such a moment. If your key is only in a laptop that stayed in the newsroom, at least answer the last check-in with its code. That counts too.
+
+And finally some tidying: go through who is in the rooms you already have. You will probably find somebody who has long worked elsewhere. More advice on working with confidential material is on the page for [whistleblowers](audience:whistleblowers).
+"""
+
+[[question]]
+cs.q = "Můžu do místnosti pozvat i svůj zdroj?"
+en.q = "Can I invite my source to the room as well?"
+cs.a = "Raději ne. Editoři by viděli jeho účet a on jejich. Zdroj se má nejdřív sám rozhodnout, jestli chce v nějakém plánu vůbec být. Pro první kontakt s redakcí slouží nástroje jako [SecureDrop](out:securedrop), ne tvoje místnost."
+en.a = "Better not. The editors would see the source's account and the source would see theirs. A source should first decide for themselves whether to be in any plan at all. For a first contact with a newsroom there are tools such as [SecureDrop](out:securedrop), not your room."
+
+[[question]]
+cs.q = "Má bot občas napsat něco na zkoušku?"
+en.q = "Should the bot write something now and then as a test?"
+cs.a = "Ano, ale jen v domluvený den a se slovem zkouška na začátku. Když bude psát příliš často, lidé si ho ztlumí. Když nikdy, nepoznáte, že ho někdo odebral nebo že editor zprávy nepřečte."
+en.a = "Yes, but only on an agreed day and with the word test at the start. If it writes too often, people will mute it. If it never writes, you will not notice that somebody removed it, or that an editor cannot read its messages."

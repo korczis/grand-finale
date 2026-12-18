@@ -21,7 +21,7 @@ title = "Když se neozveš: potvrzení od přátel, kterým věříš"
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
 what = "Když se v okně neozveš, plán se zeptá přátel, které sis do něj sám zapsal. Každý z nich podepíše jednoduchou odpověď: zastihl jsem ho, nebo jsem ho nezastihl. Jedno potvrzení, že jsi v pořádku, cyklus uzavře. Aby plán pokračoval dál, musí se na tom, že tě nikdo nezastihl, shodnout předem stanovený počet přátel."
 who = "Pro každého, kdo má pár lidí, kteří by si všimli, že zmizel: rodinu, blízké kamarády, kolegy z redakce. Hodí se i tam, kde ti technika může vypadnout, ale lidé kolem tebe zůstávají."
-valid = "Platí jen odpověď podepsaná klíčem přítele, kterého jsi zaregistroval předem, a vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas, kdy ji přijal hostitel plánu. Na tom, že tě nezastihli, se musí shodnout aspoň tolik přátel, kolik plán vyžaduje; jedno potvrzení, že jsi v pořádku, stačí k uzavření cyklu."
+valid = "Platí jen odpověď podepsaná klíčem přítele, kterého jsi zaregistroval předem, a vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas, kdy ji přijal hostitel plánu. Na tom, že tě nezastihli, se musí shodnout aspoň tolik přátel, kolik plán vyžaduje; k uzavření cyklu ve vzorových plánech stačí jeden podpis, že tě někdo zastihl."
 threats = "Jeden přítel se může mýlit, nechat se oklamat nebo jednat ve vlastním zájmu, proto rozhoduje shoda několika z nich. Kdo ukradne příteli klíč, může podepsat za něj; ani tehdy nezíská víc než jeden hlas. Potvrzení přátel není povolení: neříká, že jsi mrtvý, jen že tě nezastihli. Co se stane potom, rozhoduje plán podle pravidla každého účinku, s ochrannou lhůtou, během níž tvé podepsané odvolání vyhrává."
 permissions = [
   "Veřejné klíče přátel, které zaregistruješ v plánu.",
@@ -34,7 +34,7 @@ configure = [
   "Stanov, kolik z nich se musí shodnout, než plán pokročí.",
   "Vyzkoušej v simulaci, jak přítel potvrdí, že tě zastihl.",
 ]
-failure = "Když se přátelé neozvou nebo se jejich odpovědi rozcházejí, shoda nevznikne a plán čeká. Ticho přátel nikdy neznamená, že se ti něco stalo; znamená jen, že nevíme."
+failure = "Když se přátelé neozvou, shoda nevznikne a plán nepokročí. Když se odpovědi rozcházejí, rozhoduje „zastihl jsem“: tolik takových podpisů, kolik plán žádá, cyklus uzavře. Ticho přátel nikdy neznamená, že se ti něco stalo; znamená jen, že nevíme."
 timing = "Přátelé dostanou výzvu až po zavřeném okně bez tvé odpovědi a mají na ni vlastní lhůtu. Počítají se jen odpovědi, které hostitel přijal v této lhůtě."
 retention = "Hostitel si zapíše, kdo odpověděl, co odpověděl, výsledek ověření podpisu a čas přijetí do neměnného deníku. Soukromé zprávy mezi tebou a přáteli neukládá."
 interacts = "Navazuje na okno, které zůstalo bez odpovědi. Výsledek je jeden z důkazů, které plán vyhodnocuje; účinky spouští až plán podle vlastních pravidel. Doplňuje ho nezávislý svědek, jehož hlas nepatří nikomu z obdarovaných."
@@ -64,7 +64,7 @@ title = "Friends you trust confirm whether they reached you"
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
 what = "When you miss a window, the plan asks the friends you put in it yourself. Each signs a simple answer: I reached them, or I did not. One confirmation that you are fine closes the cycle. For the plan to go further, an agreed number of friends must all say they could not reach you."
 who = "Anyone with a few people who would notice they had gone quiet: family, close friends, colleagues in a newsroom. It also suits places where technology may fail you while the people around you remain."
-valid = "Only an answer signed by a friend's key you registered beforehand, bound to the current cycle and a fresh challenge. What counts is when the plan's host received it. At least as many friends as the plan requires must agree they could not reach you; one confirmation that you are fine is enough to close the cycle."
+valid = "Only an answer signed by a friend's key you registered beforehand, bound to the current cycle and a fresh challenge. What counts is when the plan's host received it. At least as many friends as the plan requires must agree they could not reach you; in the sample plans one signature that somebody reached you is enough to close the cycle."
 threats = "One friend can be wrong, be deceived or act in their own interest, which is why agreement among several decides. Someone who steals a friend's key can sign as them, and still gains no more than one vote. A friend's attestation is not authorization: it does not say you are dead, only that they could not reach you. What happens next is the plan's decision under each effect's own rule, with a hold during which your signed stand-down wins."
 permissions = [
   "The public keys of the friends you register in the plan.",
@@ -77,7 +77,7 @@ configure = [
   "Set how many of them must agree before the plan moves on.",
   "Try in the simulation how a friend confirms they reached you.",
 ]
-failure = "When friends do not answer or their answers disagree, no agreement forms and the plan waits. Your friends' silence never means something happened to you; it only means nobody knows."
+failure = "When friends do not answer, no agreement forms and the plan goes no further. When their answers differ, the word that somebody reached you decides: as many such signatures as the plan asks for close the cycle. Your friends' silence never means something happened to you; it only means nobody knows."
 timing = "Friends get the challenge only after a window closed without your reply, and they have their own deadline for it. Only answers the host received within that deadline count."
 retention = "The host writes who answered, what they answered, the signature check result and the time of receipt to an append-only log. It keeps no private messages between you and your friends."
 interacts = "It follows a window that went unanswered. Its result is one piece of evidence the plan weighs; only the plan starts effects, under its own rules. An independent witness, whose vote belongs to none of the beneficiaries, complements it."
@@ -135,7 +135,7 @@ configure = [
   "Vyzkoušej v simulaci, jak kontakt potvrdí, že se ti ozval.",
 ]
 failure = "Když kontakt neodpoví, plán z toho nic nevyvozuje a čeká. Když jeho zpráva odporuje tomu, co podepsali přátelé, plán zvolí opatrnější cestu."
-timing = "Kontakt dostane výzvu po zavřeném okně bez tvé odpovědi, nebo kdykoli sám uzná za vhodné něco nahlásit. Počítá se čas přijetí na hostiteli."
+timing = "Kontakt dostane výzvu po zavřeném okně bez tvé odpovědi, a odpovědět může, dokud běží lhůta pro přátele. Počítá se čas přijetí na hostiteli."
 retention = "Hostitel zapíše, co kontakt podepsal, výsledek ověření a čas přijetí do neměnného deníku. Lékařské podrobnosti tam nepatří; stačí krátké sdělení."
 interacts = "Doplňuje potvrzení od přátel; jeho hlas může být v plánu jedním z nich. Na doručení zprávy samotnému kontaktovi slouží uvolňovací konektor nouzové eskalace, ne tento."
 demo = "Simulace potvrzení od přítele ukáže, jak podepsané sdělení „ozval se mi“ cyklus uzavře. Stejnou cestou jde zpráva nouzového kontaktu."
@@ -144,7 +144,7 @@ inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "podepsané sdělen
 outputs = ["přijaté sdělení, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
 pipeline = ["Tvůj nouzový kontakt", "Jeho kanál", "Ověření podpisu", "Kontrola výzvy a role", "Pravidlo plánu"]
 story_title = "Eva odpoví za Tomáše"
-story = "Tomáš si zlomí nohu a týden leží v nemocnici s vybitým telefonem. Plán se po zmeškané výzvě zeptá Evy, jeho nouzového kontaktu. Eva podepíše krátké sdělení: je v nemocnici, mluvila jsem s ním dnes ráno. Plán cyklus uzavře a nic dalšího nedělá. Až Tomáš dobije telefon, uvidí v deníku, co Eva napsala."
+story = "Tomáš si zlomí nohu a týden leží v nemocnici s vybitým telefonem. Plán se po zmeškané výzvě zeptá Evy, jeho nouzového kontaktu. Eva podepíše krátké sdělení: je v nemocnici, mluvila jsem s ním dnes ráno. Plán cyklus uzavře a nic dalšího nedělá. Až Tomáš dobije telefon, uvidí v deníku, že ho Eva podpisem potvrdila; její slova tam nejsou, jen otisk."
 
 [[connector.cs.faq]]
 q = "Může nouzový kontakt sám spustit doručení?"
@@ -174,7 +174,7 @@ configure = [
   "Try in the simulation how the contact confirms that you got in touch.",
 ]
 failure = "When the contact does not answer, the plan concludes nothing and waits. When their report contradicts what your friends signed, the plan takes the more cautious route."
-timing = "The contact gets a challenge after a window closed without your reply, or reports on their own whenever they see fit. The host's time of receipt counts."
+timing = "The contact gets a challenge after a window closed without your reply, and can answer while the friends' window is open. The host's time of receipt counts."
 retention = "The host writes what the contact signed, the check result and the time of receipt to an append-only log. Medical details do not belong there; a short statement is enough."
 interacts = "It complements friend attestation; the contact's vote can be one of them in the plan. Delivering a message to the contact is the job of the emergency escalation release connector, not this one."
 demo = "The friend confirmation simulation shows how a signed statement that you got in touch closes the cycle. An emergency contact's report travels the same way."
@@ -183,7 +183,7 @@ inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "the 
 outputs = ["an accepted statement, or a refusal with its reason", "an entry in the evidence log"]
 pipeline = ["Your emergency contact", "Their channel", "Signature check", "Challenge and role check", "The plan's rule"]
 story_title = "Eva answers for Tomáš"
-story = "Tomáš breaks his leg and spends a week in hospital with a dead phone. After the missed challenge the plan asks Eva, his emergency contact. Eva signs a short statement: he is in hospital, I spoke with him this morning. The plan closes the cycle and does nothing more. When Tomáš charges his phone, he sees in the log what Eva wrote."
+story = "Tomáš breaks his leg and spends a week in hospital with a dead phone. After the missed challenge the plan asks Eva, his emergency contact. Eva signs a short statement: he is in hospital, I spoke with him this morning. The plan closes the cycle and does nothing more. When Tomáš charges his phone, he sees in the log that Eva signed for him; her words are not there, only a fingerprint."
 
 [[connector.en.faq]]
 q = "Can the emergency contact trigger a delivery alone?"

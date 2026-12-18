@@ -36,6 +36,145 @@ id = "recipient-and-control"
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
+[extra.article]
+characters = 6661
+checklist = ["Spočítej si jistou rezervu: ve vzorovém plánu je to jen čas, který mají přátelé. S ochrannou lhůtou nepočítej.", "Zjisti, jestli umíš odpovědět i bez svého počítače, třeba kódem z e-mailu.", "Domluv se s přáteli, že jim po pozdní odpovědi sám zavoláš a hledání odvoláš.", "Když odpovídáš pozdě, zkontroluj, že odpovídáš na výzvu tohoto cyklu, ne na starší zprávu.", "Pusť si simulaci a zastav ji mezi Aniným podpisem a Klářinou odpovědí."]
+minutes = 6
+outside = []
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.article.links]]
+path = "zpetna-vazba/cyklus-uzavren/"
+title = "Cyklus uzavřen: jak skončil a co bude dál"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "simulace/pozdni-odpoved/"
+title = "Simulace: Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.questions]]
+a = "Ne. Cyklus se zavřel a další začne ve svém termínu, 14 dní po začátku toho minulého. Něco jiného je pauza. Z té plán dostane jen nová verze, kterou [upravíš a podepíšeš](/grand-finale/akce/upravit-plan/)."
+q = "Musím po pozdní odpovědi plán znovu spouštět?"
+
+[[extra.article.questions]]
+a = "Vyhráváš ty. Odpověď nebo [odvolání](/grand-finale/slovnik/#stand-down), které plán přijme přesně na konci lhůty, ještě platí. Počítá se ale čas přijetí, ne odeslání, takže na to raději nespoléhej a pošli ji hned, jak můžeš."
+q = "Co když se odpověď a konec ochranné lhůty sejdou ve stejnou chvíli?"
+
+[[extra.article.questions]]
+a = "Ne. Odvolaný cyklus počítadlo zmeškaných vynuluje stejně jako včasná odpověď. Hodí se to vědět u plánů, které se přátel ptají až po druhém zmeškání, jako je ten s [opatrnějším pravidlem](/grand-finale/scenare/opatrna-politika/). I tam po pozdní odpovědi začínáš od nuly."
+q = "Počítá se mi zpoždění jako zmeškaný cyklus?"
+
+[[extra.article.questions]]
+a = "Cyklus je zavřený a jeho podpis na tom nic nezmění, ať v něm stojí „zastihl“, nebo „nezastihl“. Nepřičte se ani k příštímu cyklu. Stejně mu ale zavolej. Podpis poslaný po všem znamená, že tě ještě hledal."
+q = "Co když přítel podepíše až po mojí odpovědi?"
+
+[[extra.article.sections]]
+body = """
+Ten příběh svádí k tomu číst ho jako záchranu na poslední chvíli. Klára seběhla z hor, stihla podepsat a předání se nekonalo. Podívej se ale, v jakém stavu byl [plán](/grand-finale/slovnik/#plan) těsně předtím. Měl jediný podpis, Anin. K dalšímu kroku potřebuje dva ze tří [přátel](/grand-finale/slovnik/#friend). Kdyby už nikdo nic neudělal, k předání by nedošlo ani tak.
+
+Plán by se po uplynutí času pro přátele prostě zastavil. A v tom je skutečný rozdíl. Když Klára odpoví, cyklus se zavře a příští výzva odejde ve svém termínu. [Zastavený plán](/grand-finale/zpetna-vazba/plan-pozastaven/) se už na nic neptá a čeká, až mu Klára podepíše novou verzi. Pozdní odpověď ho nerozběhne. Její podpis tedy nezabránil předání. Uchránil plán před tím, aby zůstal stát, aniž by to komukoli oznámil.
+
+Slovo „pozdě“ tu přitom má tři různé významy. Konec okna jen mění, kdo je na řadě: předtím Klára, potom její přátelé. Konec času pro přátele rozhodne, jestli plán půjde dál, nebo se zastaví. Teprve konec [ochranné lhůty](/grand-finale/slovnik/#hold) je definitivní. Klára zmeškala ten první, nejmírnější ze všech. Kdo si tyhle tři konce plete, zbytečně panikaří po prvním, nebo se naopak zbytečně spoléhá na třetí."""
+id = "article-point"
+title = "Co Klářin podpis doopravdy zastavil"
+
+[[extra.article.sections]]
+body = """
+Na konci okna věděl dvě věci: odpověď nepřišla a cesty ke Kláře podle hlášení fungovaly. Na odpověď měla 7 dní a [rytmus výzev](/grand-finale/funkce/pravidelne-vyzvy/) si nastavila sama. O hřebeni, mracích ani o zpožděném sestupu nevěděl nic. Vzorové pravidlo v takové chvíli žádný den navíc nepřidává a osloví přátele hned. Jestli má čekat déle, musíš mu to říct předem; patří to k volbě, [kdy se ptát přátel a jak dlouho čekat](/grand-finale/funkce/eskalace-a-ochranna-lhuta/).
+
+Anin podpis přišel po 2 hodinách. Sám nic nespustil a plán ho jen založil. Dál počítal s tím, že se ještě někdo ozve.
+
+U Klářiny odpovědi pak zkoumal totéž, co by zkoumal včas: klíč, cyklus a výzvu. Jen jí dal jiný význam. Po konci okna už [vědomá odpověď](/grand-finale/pravidla/vedome-potvrzeni/) cyklus nepotvrzuje, ale odvolává. Pro Kláru je to skoro totéž. V záznamu ale zůstane pravda: v okně se neozvala, ozvala se potom.
+
+A proč plán nepočkal, co napíše Ben? Protože Klářina odpověď není další hlas vedle Anina. Přátelé jen zastupují ji, dokud mlčí. Jakmile promluví sama, není koho zastupovat, i kdyby mezitím podepsali všichni tři a shodly se i servery."""
+id = "article-reasons"
+title = "Proč se plán ptal hned a nečekal o den déle"
+
+[[extra.article.sections]]
+body = """
+Klára na hřebeni netušila, že se o ní mluví. Dokud neměla signál, nemohla zjistit, že okno skončilo, natož že se plán ptá jejích přátel.
+
+Ana podepsala, co věděla, a 22 hodin nato už to neplatilo. Nic špatného tím neudělala. Její podpis patří jen k tomuto cyklu a do dalšího se nepřenáší, takže Klára nezačíná příště s jedním hlasem proti sobě.
+
+Možná ale podepsala zbytečně brzy. Kdyby se jí Klára ozvala ještě ten večer a Ana připojila druhý podpis, že ji zastihla, plán by její dva podpisy vzal jako rozpor a nepočítal by ani jeden. Na „nezastihla jsem ji“ je času dost. „Zastihla jsem ji“ naopak podepiš hned, takový [podpis přítelkyně cyklus zavře](/grand-finale/scenare/potvrzeni-pritelem/).
+
+Nejzajímavější je pohled Bena a Cyrila. Mají žádost, aby se pokusili Kláru zastihnout, a plán právě přestal jejich odpověď potřebovat. Hotový plán jim má říct, že [cyklus skončil a hledat nemusí](/grand-finale/zpetna-vazba/cyklus-uzavren/). Tahle verze ale jen simuluje a žádnou zprávu nepošle. Představ si Cyrila, jak po práci nasedá do auta a jede se podívat k ní domů. Jeden Klářin telefonát mu ušetří celý večer. Podpis uklidní plán, lidi musí uklidnit ona.
+
+Redaktor a právník se nedozvěděli ani to, že nějaké zpoždění bylo."""
+id = "article-seen"
+title = "Cyril možná ještě pořád hledá"
+
+[[extra.article.sections]]
+body = """
+Běh by otočil jeden podpis navíc. Kdyby Kláru nezastihl ani Ben a ona mlčela dál, měli by přátelé potřebnou shodu. Pak by přišly na řadu servery a po nich lhůta 24 hodin jen pro ni. Celou tuhle cestu až do simulovaného předání projde [Janin rodinný archiv](/grand-finale/scenare/predani-digitalniho-archivu/). Klářina odpověď by ještě celou tu dobu platila. Po předání by se už jen zapsala.
+
+Opačný směr je taky na dosah. Stačilo, aby se jí Ben dovolal do údolí a podepsal, že s ní mluvil. Cyklus by se zavřel a ona by nemusela dělat vůbec nic.
+
+Třetí možnost se netýká lidí. Kdyby nešlo doložit, že v okně fungovaly aspoň dvě ze tří cest, plán by to za ticho nepovažoval. Zastavil by se a přátel se neptal, jak ukazuje [výpadek kontaktu](/grand-finale/scenare/vypadek-kontaktu/). Ana by pak neměla co podepisovat. Klára by se ale s jedinou pozdní odpovědí z [pauzy](/grand-finale/slovnik/#pause) nedostala.
+
+A pak je tu chyba, která se zvenku tváří jako správný krok. Klára v údolí narychlo odpoví na starší zprávu a její podpis nese číslo jiného cyklu. Plán ho nezapočítá. Ona má pocit, že je hotovo, plán dál čeká na přátele a po Anině jediném podpisu se zastaví. Proto se po pozdní odpovědi vyplatí podívat, jestli je cyklus opravdu odvolaný."""
+id = "article-otherwise"
+title = "Kdyby Ben podepsal a Klára zůstala nahoře"
+
+[[extra.article.sections]]
+body = """
+Pravidlo o [ochranné lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) zní velkoryse: pozdě odpovědět smíš až do jejího konce. Neplánuj ale podle toho nejdelšího možného konce. Ta lhůta začne jen tehdy, když se shodnou přátelé i servery. Když se neshodnou, plán se zastaví dřív. Jisté jsou jen 3 dny, které mají přátelé. To je tvoje rezerva, a ještě ne zadarmo, protože po celou tu dobu tě někdo shání.
+
+Pak si vyzkoušej, čím odpovíš. Klára podepisovala klíčem, který měla v údolí po ruce. Když ho necháš doma, zachrání tě kód z původní výzvy, třeba z [potvrzení e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/). Platí i pozdě. Má to druhou stranu: kdo čte tvoji poštu, může plán zastavit taky, a to až do konce lhůty.
+
+Přehraj si to [v simulaci pozdní odpovědi](/grand-finale/simulace/pozdni-odpoved/) a u každého kroku si řekni, kde bys v tu dobu seděl ty a co bys měl u sebe. Jestli ti to vychází jen s velkým štěstím, potřebuješ delší okno, ne rychlejší nohy.
+
+A když se zpoždění opakuje, počítej i to, co platí ostatní. Tentokrát Ana podepsala už po 2 hodinách. Potřetí si nejspíš řekne, že Klára zase jen sestupuje. Stejnou zkušenost z dílny, kde se odpověď odkládá kvůli zakázkám, popisuje [příběh rodinné firmy](/grand-finale/pro-koho/rodinna-firma/)."""
+id = "article-yours"
+title = "Kolik času po termínu opravdu máš"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -470,6 +609,50 @@ title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
+[[extra.read_in]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.read_in]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.read_in]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.read_in]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.read_in]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.read_in]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.read_in]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"
@@ -783,9 +966,9 @@ path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
 id = "trusted-people"

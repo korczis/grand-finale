@@ -33,6 +33,97 @@ status_label = "navrženo"
 title_tag = "Potvrzení přes oznámení v mobilu jedním dotykem · Grand Finale"
 view = "reference"
 
+[extra.article]
+characters = 4458
+checklist = ["Jeden den si dělej čárku za každé oznámení, které odsuneš, aniž sis ho přečetl, a večer je spočítej.", "Zjisti, které aplikace smějí prorazit režim Nerušit, a rozmysli si, jestli by plán měl být mezi nimi.", "Zapiš si, kdo kromě tebe zná kód k odemčení telefonu.", "Vyber druhou cestu, ke které nepotřebuješ tentýž přístroj.", "Do poznámek k příštímu telefonu si dej na první místo klíče, a teprve potom fotky."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.article.links]]
+path = "simulace/bezne-potvrzeni/"
+title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.article.links]]
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.article.links]]
+path = "lide/duveryhodny-pritel/"
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+
+[[extra.article.questions]]
+a = "Ne. Je to tvoje nastavení a doručovací služba při něm běží dál. Cesta by platila za funkční a ticho by se počítalo. [Okno](/grand-finale/slovnik/#window) proto musí přečkat noc, víkend i dovolenou s vypnutým zvukem, jinak budeš zbytečně plašit přátele."
+q = "Je režim Nerušit pro plán výpadek?"
+
+[[extra.article.questions]]
+a = "Jako připomínka ano, protože si výzvy spíš všimneš. Druhá cesta to ale není. Hodinky obvykle jen opakují, co přišlo do telefonu, a když se telefon ztratí nebo vybije, ztichnou s ním. Za druhou cestu počítej až něco, co funguje samo."
+q = "Pomůže mít aplikaci v telefonu i v hodinkách?"
+
+[[extra.article.sections]]
+body = """
+Lea na zastávce potvrdí [výzvu](/grand-finale/slovnik/#challenge) dřív, než přijede tramvaj. Představ si ale i zbytek jejího týdne. V úterý se oznámení ukáže uprostřed porady a ona ho odsune prstem stranou spolu s pozvánkou do kalendáře a slevou na boty. Večer o něm neví. E-mail by zůstal nepřečtený ve schránce, esemeska v seznamu zpráv. Odsunuté oznámení nezůstane na očích nikde.
+
+Pomáhá, když má výzva stálé místo i v samotné aplikaci. Lea ji pak otevře ve čtvrtek při snídani a podepíše v klidu. Ve vzorovém [plánu](/grand-finale/slovnik/#plan) je na odpověď 7 dní, takže o vteřiny tu vůbec nejde. Rychlost je příjemná, ale to, co rozhoduje, je, jestli si na výzvu vzpomeneš podruhé.
+
+Druhá věc je zvyk. Za den odklepneš spoustu oken a většinu z nich nečteš. Odpověď plánu má být [vědomý krok](/grand-finale/pravidla/vedome-potvrzeni/), a proto by aplikace měla říct, co podepisuješ, a chvilku počkat. Ta půlvteřina navíc není chyba návrhu. Je to rozdíl mezi „jsem tu“ a „nech mě být“."""
+id = "article-day"
+title = "Jedno ťuknutí mezi spoustou jiných"
+
+[[extra.article.sections]]
+body = """
+Nejblíž má k oznámení [přístupový klíč](/grand-finale/konektory/detekce/pristupovy-klic/). Oba podepisují, oba chtějí odemknout zařízení. Rozdíl je v tom, kdo přijde za kým. Oznámení se ozve samo, kdežto na stránku s přístupovým klíčem musíš zajít. Zato se tam můžeš dostat z počítače i z tabletu, a pokud se klíč synchronizuje, přežije i nový mobil. Oznámení je pohodlnější, přístupový klíč odolnější.
+
+Proti [kódu z SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) má podpis jasnou výhodu: nejde opsat ze zamčené obrazovky ani vylákat po telefonu. Cenou je aplikace, kterou musí někdo udržovat, a doručování přes Apple nebo Google. Na telefonu bez jejich služeb by tahle cesta nevedla nikam.
+
+Zkus si odpovědět, co ti hrozí víc. Když zapomínáš, pomůže oznámení. Když měníš telefony nebo je ztrácíš, je rozumnější začít [e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) a oznámení si přidat k němu. Jako jediná cesta se nehodí ani tomu, kdo má mobil pořád v ruce. Právě ten totiž v jednu chvíli přijde o všechno."""
+id = "article-choose"
+title = "Klíč v kapse, nebo klíč na webu"
+
+[[extra.article.sections]]
+body = """
+Koupíš si nový mobil a během večera do něj přeneseš zálohu. Fotky jsou na místě, aplikace plánu taky, dokonce pozdraví tvým jménem. Starý přístroj vymažeš a prodáš. Teprve u příští výzvy vyjde najevo, že něco chybí. Klíč zůstal v čipu starého telefonu, protože ho odtamtud přenést nejde. Podpis novým klíčem by plán odmítl jako cizí.
+
+Horší je druhá půlka. Nový klíč je změna plánu a [změnu musíš podepsat](/grand-finale/pravidla/autorizovana-revize/). Kdyby tvůj jediný klíč bydlel ve vymazaném telefonu, nemáš čím. Nepodepsal bys novou verzi ani [odvolání](/grand-finale/slovnik/#stand-down). Dnešní plán navíc zná jen jeden klíč autora, takže záložní telefon by bylo potřeba do návrhu teprve přidat.
+
+Všimneš si toho včas, když otočíš pořadí: nejdřív [zaregistrovat nový klíč](/grand-finale/akce/zaregistrovat-klic/), podepsat novou verzi, jednou zkusmo odpovědět, a až potom mazat. Podobně nenápadný je kód k odemčení. Na řadě telefonů nahradí otisk prstu, a kdyby to aplikace dovolila, mohl by odpovědět každý, kdo ho zná. Třeba partner, který ti jen chtěl pustit hudbu."""
+id = "article-trouble"
+title = "Nový telefon vypadá stejně, ale není"
+
+[[extra.article.sections]]
+body = """
+Tenhle konektor zatím neexistuje ani nanečisto. Celá dnešní verze jen simuluje, a to e-mail, SMS a Git, oznámení ne. Nejbližší ukázka je [běžné potvrzení](/grand-finale/simulace/bezne-potvrzeni/). Klára v něm po 2 dnech odpoví podpisem a [cyklus](/grand-finale/slovnik/#cycle) se zavře. Místo commitu si představ ťuknutí a máš celý princip. Proč se podepisuje právě tahle jedna výzva, rozebírá téma [důkazy a podpisy](/grand-finale/temata/dukazy-a-podpisy/).
+
+Jestli by ti oznámení vyhovovala, zjistíš i bez plánu. Dej si do kalendáře opakované upozornění na pondělní ráno a po čase se podívej, kolikrát jsi po něm opravdu něco udělal. Když ho pokaždé odsuneš, odsuneš i výzvu. To je cennější zjištění než jakákoli recenze aplikace.
+
+Pak vyzkoušej zámek. Polož zamčený telefon na stůl a popros někoho blízkého, ať zkusí, kolik tvých oznámení přečte nebo vyřídí bez tvého obličeje a prstu. Co zvládne on, zvládne i cizí. A pokud by se plán jednou mohl ptát právě jeho, ukaž mu, [co by jako přítel podepisoval](/grand-finale/lide/duveryhodny-pritel/)."""
+id = "article-today"
+title = "Co si vyzkoušíš bez aplikace"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
@@ -232,9 +323,9 @@ path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [extra.task]
 path = "konektory/detekce/#odpovedet-na-vyzvu"
@@ -243,7 +334,7 @@ title = "Odpovědět na výzvu"
 [extra.text]
 configure = ["Nainstaluj aplikaci a spáruj ji s plánem.", "Nech aplikaci vytvořit klíč a zaregistruj jeho veřejnou část.", "Zapni oznámení a vyzkoušej si jednu odpověď.", "Přidej záložní kanál pro případ ztráty telefonu."]
 demo = "Tento kanál zatím simulace nepokrývá. Totéž pravidlo, podepsanou odpověď na čerstvou výzvu přijatou v okně, ukazuje simulace pravidelného potvrzení na simulovaném e-mailu a SMS."
-failure = "Když doručovací služba oznámení nefunguje nebo telefon dlouho není online a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Klepnutí na staré oznámení po zavření okna se zapíše jako pozdní odpověď. Podpis cizím klíčem se odmítne."
+failure = "Když doručovací služba oznámení nefunguje nebo telefon dlouho není online a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Klepnutí na staré oznámení po zavření okna cyklus nepotvrdí, ale platná odpověď ho ještě zastaví, dokud neskončí ochranná lhůta. Podpis cizím klíčem se odmítne."
 inputs = ["výzva s otiskem plánu, číslem cyklu a nonce doručená jako oznámení", "podpis výzvy klíčem z telefonu"]
 interacts = "Dobře se doplňuje s SMS nebo e-mailem ve stejném okně. Klíč v telefonu je stejného druhu jako u přístupového klíče, takže oba mohou sdílet jedno zařízení."
 name = "Oznámení v telefonu"
@@ -255,7 +346,7 @@ pipeline = ["Ty a tvůj telefon", "Služba oznámení", "Ověření podpisu", "K
 retention = "Do neměnného deníku se zapíše otisk klíče telefonu, výsledek ověření podpisu a čas přijetí. O tvém telefonu se nic dalšího neukládá."
 story = "Lea čeká ráno na tramvaj, když jí na displeji naskočí výzva plánu. Ťukne na ni, telefon pozná její obličej a aplikace odešle podepsanou odpověď. Celé to trvá kratší dobu, než tramvaj přijede. Když jednou telefon zapomene v práci, oznámení zůstane nepřečtené a plán počká na její odpověď e-mailem."
 story_title = "Ťuknutí na zastávce"
-threats = "Doručení oznámení zajišťuje Apple nebo Google; vidí, že ti něco přišlo a kdy, i když obsah zůstane prázdný. Odemčený telefon v cizích rukou může odpovědět za tebe, proto aplikace žádá biometrii při každé odpovědi. Ztracený telefon znamená ztracený klíč: zaregistruj dva telefony nebo měj druhý kanál. Doručovací služby oznámení občas zdrží nebo zahodí."
+threats = "Doručení oznámení zajišťuje Apple nebo Google; vidí, že ti něco přišlo a kdy, i když obsah zůstane prázdný. Odemčený telefon v cizích rukou může odpovědět za tebe, proto aplikace žádá biometrii při každé odpovědi. Ztracený telefon znamená ztracený klíč a plán zná jen jeden tvůj klíč: měj proto druhý kanál, kde odpovíš kódem. Doručovací služby oznámení občas zdrží nebo zahodí."
 timing = "Oznámení obvykle dorazí během vteřin, ale telefon v úsporném režimu ho může doručit až po odemčení. Okno počítá s časem, kdy hostitel přijal podepsanou odpověď."
 valid = "Platí jen podpis klíčem zaregistrovaného telefonu nad výzvou s otiskem plánu, číslem cyklu a nonce, který hostitel přijal během okna. Že se oznámení doručilo, zobrazilo nebo že jsi aplikaci otevřel, se nepočítá: to je jen aktivita. Čas z telefonu nerozhoduje, rozhoduje čas přijetí."
 what = "Plán ti pošle oznámení do aplikace v telefonu. Ťukneš na něj, odemkneš ho otiskem prstu nebo obličejem a aplikace podepíše odpověď na tuto výzvu klíčem, který nikdy neopustí bezpečný čip telefonu. Pro tebe je to pár vteřin, pro plán podepsaný důkaz."

@@ -1,0 +1,105 @@
+# Signed webhook: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš si, co má nástroj udělat, když se nedovolá: jednou to zkusit znovu, nebo to vzdát.",
+  "Přidej mu světlo nebo zprávu, která rozliší „odesláno“ od „přijato“.",
+  "Projdi vlastní automatizace a najdi ty, které by ho mohly spustit bez tebe.",
+  "Ulož klíč nástroje mimo zálohu a mimo repozitář s kódem.",
+  "Najdi někoho, kdo by nástroj uměl vypnout, kdyby se zbláznil.",
+]
+en.checklist = [
+  "Write down what the tool should do when it gets no connection: try once more, or give up.",
+  "Give it a light or a message that tells \"sent\" from \"accepted\".",
+  "Go through your own automations and find those that could trigger it without you.",
+  "Keep the tool's key out of the backup and out of the repository with the code.",
+  "Find somebody who could switch the tool off if it went haywire.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Tlačítko, které musí umět i zčervenat"
+en.title = "A button that has to be able to turn red"
+cs.body = """
+Ondra svoje tlačítko mačká ráno, když se vaří voda na kávu. Po pár týdnech to dělá poslepu. Právě proto je důležité, co tlačítko udělá potom. Když jen cvakne, neví Ondra nic: odpověď mohla odejít, ale taky uvíznout u routeru. Cvaknutí uklidňuje stejně v obou případech.
+
+Dobrý nástroj proto svítí podle toho, co se dozvěděl zpátky. Zeleně až tehdy, když má [potvrzení, že se odpověď počítá](guide:confirmation-receipt). Červeně, když ji plán odmítl. A zhasnuté zůstane, když zrovna není na co odpovídat, protože mezi dvěma výzvami je to nejčastější stav. Teprve takové tlačítko říká pravdu o plánu, a ne jen o svém kontaktu.
+
+Stejná úvaha platí pro zkratku v telefonu i pro příkaz v terminálu. Samotné odeslání zabere minutu programování. Zbytek práce je v tom, aby nástroj poctivě přiznal, že něco nevyšlo. Na tuhle část se při nadšeném víkendovém stavění obvykle nedostane.
+"""
+en.body = """
+Ondra presses his button in the morning while the kettle boils. After a few weeks he does it without looking. That is exactly why it matters what the button does next. If it only clicks, Ondra knows nothing: the answer may have gone out, or it may be stuck at the router. The click is equally soothing in both cases.
+
+So a good tool lights up according to what it has heard back. Green only once it has a [receipt saying that the answer counts](guide:confirmation-receipt). Red when the plan refused it. And not at all when there is nothing to answer, because between two check-ins that is the usual state. Only such a button tells the truth about the plan and not just about its own contact.
+
+The same goes for a shortcut on your phone and for a command in the terminal. Sending alone takes a minute of programming. The rest of the work lies in making the tool admit honestly that something went wrong. In the enthusiasm of a weekend build, that part is usually the one that gets left out.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Kdo ho opraví, až budeš v posteli s horečkou?"
+en.title = "Who will repair it while you are in bed with a fever?"
+cs.body = """
+Vlastní nástroj má jediného technika a tím jsi ty. Dokud se něco porouchá v klidném týdnu, je to zábava. Horší je, když vyprší certifikát nebo se po aktualizaci změní adresa zrovna ve dnech, kdy nemáš sílu sednout k počítači. Plán uvidí funkční cestu a žádnou odpověď. Dnešní plán navíc zná jediný tvůj klíč. Kdyby ho nesl nástroj, zloděj nástroje by za tebe mohl nejen odpovědět, ale i plán odvolat nebo podepsat jeho novou verzi.
+
+[Přístupový klíč](connector:passkey-webauthn) nabízí podobné pohodlí, tedy jeden dotyk, a o jeho opravy se stará výrobce telefonu. [Potvrzení e-mailem](connector:email-check-in) je méně elegantní, ale odpovíš jím z čehokoli, co má obrazovku. Webhook vyhrává v jediném případě: když ti běžné cesty nevyhovují rukám, očím nebo zvykům. Velké tlačítko na stole může být pro někoho jediný způsob, jak odpovědět bez cizí pomoci. To je mnohem lepší důvod než radost z pájení.
+
+A pokud tě láká hlavně to, že by se odpovídalo samo, hledáš jinou věc. [Pravidelný signál ze zařízení](connector:scheduled-heartbeat) řekne, že běží stroj, a nepředstírá nic víc.
+"""
+en.body = """
+A tool of your own has a single technician, and that is you. While things break in a quiet week, it is fun. It is worse when a certificate runs out or an update changes an address on the very days when you have no strength to sit down at a computer. The plan will see a working way and no answer. Besides, today's plan knows a single key of yours. If the tool held it, whoever stole the tool could not only answer for you but also stand the plan down or sign a new version of it.
+
+A [passkey](connector:passkey-webauthn) offers similar comfort, a single touch, and the maker of your phone takes care of the repairs. An [e-mail check-in](connector:email-check-in) is less elegant, but you can answer from anything that has a screen. The webhook wins in one case only: when the usual ways do not suit your hands, your eyes or your habits. A big button on the desk may be the only way for somebody to answer without help. That is a far better reason than the joy of soldering.
+
+And if what tempts you is mainly that it would answer by itself, you are looking for something else. A [regular signal from a device](connector:scheduled-heartbeat) says that a machine is running, and does not pretend anything more.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Jeden stisk, dvě odpovědi"
+en.title = "One press, two answers"
+cs.body = """
+Slušný program se po neúspěchu pokusí znovu. Ondra to tak naprogramoval taky. Jednou ráno zmáčkne tlačítko, jenže domácí síť nejede. Odpoví tedy kódem z telefonu a na tlačítko zapomene. To se ale nevzdalo. Zkouší to dál, den za dnem, až mu síť konečně odpoví. Mezitím odešla další výzva, a tak si nástroj stáhne tu novou, poctivě ji podepíše a odešle.
+
+Plán dostal bezvadnou odpověď. Nese správný klíč, správný cyklus i správnou výzvu. [Vazba na výzvu](rule:evidence-binding) tu nepomůže, protože ji nástroj splnil do puntíku. Jen u toho nebyl Ondra. Nikdo ho nenapadl a nic neselhalo, stačilo jedno slušně míněné „zkus to znovu“.
+
+Poznáš to ze záznamu: je v něm přijatá odpověď z hodiny, kdy jsi spal. Lék je v návrhu nástroje. Stisk má platit pro jedinou výzvu, tu, která byla na řadě v okamžiku stisku, a má se podepsat hned. Když si ji nástroj nemůže stáhnout, ať zčervená a na stisk zapomene. Opakovat se smí už jen odeslání hotové odpovědi. Když pak dorazí pozdě nebo podruhé, plán si s ní poradí a v nejhorším ji [odmítne s uvedením důvodu](guide:evidence-rejected).
+"""
+en.body = """
+A decent program tries again after a failure. Ondra wrote his that way too. One morning he presses the button, but the home network is down. So he answers with a code from his phone and forgets about the button. The button, however, has not given up. It keeps trying, day after day, until the network finally responds. Meanwhile the next check-in has gone out, so the tool fetches that new one, duly signs it and sends it off.
+
+The plan received a flawless answer. It carries the right key, the right cycle and the right check-in. [Binding to the check-in](rule:evidence-binding) does not help here, because the tool met it to the letter. Only Ondra was not there. Nobody attacked him and nothing failed, all it took was one well-meant "try again".
+
+You can tell from the record: it holds an accepted answer from an hour when you were asleep. The cure lies in how the tool is built. A press should be good for one check-in only, the one that was due at the moment of pressing, and it should be signed at once. If the tool cannot fetch it, let it turn red and forget the press. All that may be repeated is sending the finished answer. If that comes late or twice, the plan can deal with it, and at worst it [refuses it and gives the reason](guide:evidence-rejected).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Postav ho, ale nech ho mluvit jen k sobě"
+en.title = "Build it, but let it talk only to itself"
+cs.body = """
+Adresa, na kterou by se webhook dal poslat, zatím neexistuje a dnešní verze tuhle cestu ani nesimuluje. Nástroj si přesto můžeš vyzkoušet celý. Ať po stisku zapíše do souboru datum a hodinu. Nic jiného nepotřebuješ.
+
+Pak mu začni škodit. Vytáhni kabel a zmáčkni ho. Restartuj ho uprostřed odesílání. Půjč ho dítěti nebo kočce. Po čase si sedni nad soubor a ke každému řádku se pokus vybavit, kde jsi stál. Řádky, které si nevybavíš, jsou ty, na kterých by plán jednou postavil závěr, že ses ozval.
+
+Co hostitel pustí a co ne, ukazují [podvrhy poslané za Petru](simulation:forged-replies). Zkus si u každého říct, jestli by ho tvůj nástroj dokázal vyrobit omylem. U opakované staré odpovědi bude odpověď nejspíš ano. Rozdíl mezi stopou a odpovědí najdeš celý v tématu [potvrzení](topic:confirmation), a jestli stavíš víc takových věcí, podívej se, na co narážejí [správci vlastních systémů](audience:self-hosters).
+"""
+en.body = """
+There is no address yet that a webhook could be sent to, and this way is missing even from what today's version simulates. You can still try out the whole tool. Let it write the date and time into a file after each press. You need nothing else.
+
+Then start being nasty to it. Pull out the cable and press it. Restart it in the middle of sending. Lend it to a child or a cat. After a while sit down with the file and try to recall for every line where you were standing. The lines you cannot recall are those from which a plan would one day conclude that you had answered.
+
+What the host lets through and what it does not is shown by the [forgeries sent in Petra's name](simulation:forged-replies). Ask yourself about each whether your tool could produce it by accident. For the old answer sent again, it probably could. The difference between a trace and an answer is set out in full in the topic of [confirmation](topic:confirmation), and if you build more such things, see what trips up [people who run their own systems](audience:self-hosters).
+"""
+
+[[question]]
+cs.q = "Vadí, když tlačítko zmáčknu mezi dvěma výzvami?"
+en.q = "Does it matter if I press the button between two check-ins?"
+cs.a = "Nevadí, ale ani nepomůže. Na zásobu odpovědět nejde a už potvrzený cyklus se podruhé nepotvrdí. Nástroj by ti to měl říct, místo aby cvaknutím předstíral úspěch. Jinak si zvykneš, že jsi odpověděl, a příští výzvu klidně přehlédneš."
+en.a = "It does no harm, but it does not help either. You cannot answer in advance, and a cycle already confirmed is not confirmed twice. The tool should tell you so instead of faking success with a click. Otherwise you get used to having answered and may well miss the next check-in."
+
+[[question]]
+cs.q = "Může zkratka v telefonu odpovědět, když přijdu domů?"
+en.q = "Can a shortcut on my phone answer when I come home?"
+cs.a = "Taková zkratka reaguje na polohu telefonu, ne na tvoje rozhodnutí. Spustí se, i když ho domů přinese někdo jiný. Nech ji nanejvýš připomenout, že výzva čeká. Odeslat odpověď ať smí až po tvém ťuknutí."
+en.a = "Such a shortcut reacts to where the phone is, not to your decision. It runs even if somebody else brings the phone home. Let it remind you at most that a check-in is waiting. Sending the answer should be allowed only after you tap."

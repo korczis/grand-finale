@@ -1,0 +1,148 @@
+# No node agreement: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zapiš si ke každému serveru, kdy naposledy prokazatelně něco podepsal. Když to nevíš, je to první úkol.",
+  "Zařiď zkoušku serverů, která nečeká na to, až se jednou neozveš.",
+  "Přehraj si Vítův a Amiřin běh vedle sebe a najdi kolo, ve kterém se rozejdou.",
+  "Řekni přátelům, že po pauze a nové verzi plánu možná budou podepisovat znovu.",
+  "Vypiš si věci, které nesmějí čekat na tvůj podpis, a vyřeš je mimo plán.",
+]
+en.checklist = [
+  "For each node write down when it last verifiably signed something. If you do not know, that is the first job.",
+  "Arrange a test of the nodes that does not wait for the day you fail to answer.",
+  "Play the runs of Vít and Amira side by side and find the round where they part.",
+  "Tell your friends that after a pause and a new version of the plan they may have to sign again.",
+  "List the things that must not wait for your signature, and settle them outside the plan.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Poslední server neví, proč je sám"
+en.title = "The last node does not know why it is alone"
+cs.body = """
+Server A udělal všechno správně. Má úplný záznam, platný klíč a podepsal hned, jak mohl. Přesto na jeho podpisu nic nestojí, protože mu chybí odpověď na jednoduchou otázku. Spadly B a C, nebo někdo odřízl jeho? Z jeho strany vypadá obojí úplně stejně: ptá se a nikdo neodpovídá.
+
+Vít správnou odpověď zná, protože ty dva stroje sám vypnul. Plán ji nemá od koho získat. Proto se tu nerozhoduje podle toho, jak důvěryhodný je server A, ale podle toho, kolik serverů [potvrdilo stejný stav](rule:node-agreement).
+
+Rozhodující chvíle je konec druhého kola. Do té doby šlo běh zachránit jediným zapnutým strojem. Potom už ne. A je to chvíle zrádná, protože v ní všechno ostatní vychází: ticho je doložené, přátelé podepsali a do předání chybí jeden hlas. Právě tady by leckdo řekl „tak už to pusťte“. Plán takovou možnost nikomu nenabízí.
+
+Vítovi šlo při zkoušce přesně o tohle. Kdo mu odpojí dva servery, může předání zdržet, nebo mu i zabránit. Vynutit si ho tím nemůže. Obě škody jsou skutečné, jenže jen jedna se dá později napravit.
+"""
+en.body = """
+Node A did everything right. It has a complete record, a valid key, and it signed as soon as it could. Yet nothing rests on its signature, because it lacks the answer to a simple question. Did B and C go down, or has somebody cut off A? From its side both look exactly the same: it asks and nobody replies.
+
+Vít knows the answer, because he turned those two machines off himself. The plan has nobody to learn it from. So what counts here is not how trustworthy node A is but how many nodes [confirmed the same state](rule:node-agreement).
+
+The decisive moment is the end of the second round. Until then, switching on a single machine could have saved the run. After that, no longer. And it is a treacherous moment, because everything else adds up: the silence is proven, the friends have signed, and one vote is missing before a handover. This is where many a person would say "oh, just let it through". The plan offers that option to nobody.
+
+This is exactly what Vít wanted to find out. Whoever cuts off two of his nodes can delay the handover or even prevent it. They cannot force one that way. Both kinds of harm are real, but only one of them can be put right later.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Od splněných podmínek k zastavení"
+en.title = "From conditions met to a stop"
+cs.body = """
+Vít si běh připravil tak, aby všechno před servery prošlo. Uběhlo 7 dní, cesty fungovaly, Ana a Ben podepsali. Teprve pak se otevřelo první kolo. Server A odpověděl do 1 hodiny a plán si zapsal jeden hlas ze dvou potřebných. Zbytek dne čekal, protože server, který má jen pomalé spojení, má dostat stejnou šanci.
+
+Druhé kolo začalo od nuly. Server A podepsal podruhé, ale dva podpisy jednoho stroje nejsou dva stroje. Hlas navíc nese číslo kola, takže se [nedá přenést jinam](rule:evidence-binding). Kdyby to šlo, stačilo by osamělému serveru podepisovat dost dlouho a dosáhl by shody sám se sebou.
+
+Proč tedy plán nezkouší třetí kolo, desáté, sté? Protože by se předání mohlo spustit kdykoli v budoucnu, až se stroje náhodou sejdou, a opíralo by se o podpisy přátel, které už dávno nemusí platit. Vítův plán má dvě kola a po nich se zastaví. Konec je znám předem a člověk ví, kdy je na řadě.
+"""
+en.body = """
+Vít set the run up so that everything before the nodes would pass. The 7 days went by, the ways worked, Ana and Ben signed. Only then did the first round open. Node A answered within 1 hour and the plan noted one vote of the two it needed. It waited out the rest of the day, because a node that merely has a slow connection should get the same chance.
+
+The second round started from nothing. A signed again, but two signatures of one machine are not two machines. Besides, a vote carries the number of its round, so it [cannot be moved elsewhere](rule:evidence-binding). If it could, a lonely node would only have to keep signing long enough to reach agreement with itself.
+
+So why does the plan not try a third round, a tenth, a hundredth? Because the handover could then go off at any time in the future, whenever the machines happened to meet, and it would rest on friends' signatures that may long have ceased to be true. Vít's plan has two rounds and then it stops. The end is known beforehand, and people know when it is their turn.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co vypadalo hotové, a nebylo"
+en.title = "What looked finished and was not"
+cs.body = """
+Ana a Ben odvedli svou práci. Zkusili Víta sehnat, nepovedlo se a podepsali to. Od té chvíle nemají žádnou zprávu. Mohou si myslet, že předání proběhlo. Mohou si také myslet, že se Vít ozval a vše skončilo. Pravda je třetí možnost: [plán stojí](guide:plan-paused) a nikomu to neřekl.
+
+Příjemci nevědí nic. U nich to nevadí: nic neměli dostat, dokud neprojde každá podmínka. Horší je to s Vítem. Kdyby nešlo o zkoušku a on byl opravdu mimo dosah, nedozvěděl by se, že jeho plán skončil kvůli dvěma vypnutým strojům. A zrovna on je jediný, kdo ho smí znovu rozběhnout.
+
+V záznamu najdeš, který server potvrdil a kolik hlasů chybělo do termínu. Důvod tam nehledej. Vypnutý stroj, přetržený kabel i útočník, který odpojil dvě přípojky, zanechají stejnou stopu: nic. Rozdíl musí zjistit správce, plán se o něj ani nepokouší.
+"""
+en.body = """
+Ana and Ben did their job. They tried to get hold of Vít, failed and signed that. Since then they have had no news. They may think that the handover has taken place. They may also think that Vít got in touch and it was all over. The truth is a third possibility: [the plan has stopped](guide:plan-paused) and told nobody.
+
+The recipients know nothing. In their case that does no harm: they were to receive nothing until every condition had passed. It is worse for Vít. Had this not been a test and had he really been out of touch, he would not have learned that his plan ended because of two machines that were off. And he of all people is the only one who may start it again.
+
+The record shows which node confirmed and how many votes were missing at the deadline. Do not look there for the reason. A machine switched off, a torn cable and an attacker who cut two lines all leave the same trace: nothing. Finding out which it was is the administrator's work; the plan does not even try.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Jeden zapnutý stroj by stačil"
+en.title = "One machine switched on would have been enough"
+cs.body = """
+Nech server B naskočit před druhým kolem. Dva stroje se shodnou, začne ochranná lhůta 24 hodin a po ní proběhne simulované předání. C přitom může zůstat vypnutý až do konce. Podobný obrat ukazuje Amira, jejíž plán se [po obnovení sítě dočkal shody](use_case:recovery-after-outage). Od Vítova běhu ji dělí hlavně to, že se druhý server vrátil včas.
+
+Ještě poučnější je vypnout od začátku jen jeden. Nestane se vůbec nic. Dva zbylé servery se shodnou v prvním kole a běh dopadne jako [předání, při kterém fungovalo všechno](use_case:archive-handover). To je dobrá i špatná zpráva. Plán ztrátu jednoho stroje unese, jenže ti o ní ani neřekne. Od té chvíle jedeš bez rezervy. Vítův zlý den tak mohl klidně začít dávno předtím, první nenápadnou poruchou, kterou nikdo nehledal.
+
+A co kdyby se ozval sám Vít? Do konce druhého kola by stačil kód z výzvy a cyklus by se klidně zavřel, jako když [Klára odpověděla pozdě](use_case:late-reply). Chvíli po něm už tatáž odpověď nic nespraví. Přehraj si [Vítův běh v simulaci](simulation:no-node-agreement) a najdi v něm místo, kde tahle možnost mizí.
+"""
+en.body = """
+Let node B come up before the second round. A and B agree, a hold of 24 hours begins, and after it the simulated handover takes place. C can stay off to the very end. Amira shows a similar turn: her plan [got its agreement once the network was back](use_case:recovery-after-outage). What sets her apart from Vít is above all that the second node returned in time.
+
+It is even more instructive to turn off just one from the start. Nothing happens at all. The two nodes that are left agree in the first round, and the run ends like [the handover in which everything worked](use_case:archive-handover). That is good news and bad news. The plan can bear the loss of one machine, but it does not tell you about it. From then on you are running without a reserve. Vít's bad day could well have begun long before, with a first quiet fault that nobody was looking for.
+
+And what if Vít himself had got in touch? Until the end of the second round the code from the check-in would have done, and the cycle would have closed quietly, as when [Klára answered late](use_case:late-reply). A moment after it the same answer mends nothing. Play [Vít's run in the simulation](simulation:no-node-agreement) and find the spot where this option disappears.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Slepé místo, které v běžném provozu neuvidíš"
+en.title = "The blind spot you will not see on ordinary days"
+cs.body = """
+Dokud odpovídáš, plán se serverů na nic neptá. Jejich podpis potřebuje až po přátelích. Stroj tedy může stát měsíce a žádný běžný cyklus to neprozradí. Přijde se na to v té nejhorší chvíli, kdy ty neodpovídáš a opravit ho nemá kdo. Zkoušej proto servery zvlášť a pravidelně. Plán to za tebe neudělá a [shoda nezávislých serverů](connector:distributed-node-observation) je dnes stejně jen simulovaná.
+
+Nejsnáz se na to nezapomene, když zkoušku spojíš s vlastní odpovědí. Potvrdíš výzvu a hned potom projdeš tři otázky. Běží každý stroj? Má stejně dlouhý záznam jako ostatní? Umí ještě podepsat svým klíčem? Teprve třetí otázka je ta, na které bude jednou záležet, a právě na ni se běžný dohled neptá.
+
+Počítej i s tím, že pauza na tomhle místě je drahá. Plán rozběhne jen nová verze s tvým podpisem a ta má jiný otisk. Podpisy Any a Bena patří ke staré, takže se nepřenesou. [Podepsat změněný plán](guide:revise-plan) znamená nový cyklus, nové okno na odpověď a případně nové podpisy přátel.
+
+Až se Vít k zastavenému plánu vrátí, má smysl držet se pořadí. Nejdřív zjistit, proč servery mlčely, potom je opravit, a teprve nakonec podepsat. Kdo podepíše hned, dostane stejný plán na stejných rozbitých strojích. Dozvěděl by se to až při dalším tichu, tedy zase pozdě, a přátelé by podruhé podepisovali zbytečně.
+
+Vlastní [provoz na nezávislých strojích](feature:self-hosting) je zatím návrh. Pro dnešek z toho plyne spíš pravidlo než nastavení: plán smí být cestou, jak něco předat, ale neměl by být cestou jedinou. Co firma potřebuje hned, když Vít chybí, musí mít někdo v ruce bez ohledu na tři servery.
+"""
+en.body = """
+As long as you answer, the plan asks the nodes nothing. It needs their signatures only after the friends. So a machine can be down for months and no ordinary cycle will give it away. You find out at the worst moment, when you are not answering and nobody is there to repair it. So test the nodes separately and regularly. The plan will not do it for you, and the [agreement of independent nodes](connector:distributed-node-observation) is only simulated today anyway.
+
+The easiest way not to forget is to tie the test to your own answer. Confirm the check-in and then go through three questions. Is each machine running? Is its record as long as the others'? Can it still sign with its key? The third question is the one that will matter one day, and it is the one that ordinary monitoring does not ask.
+
+Bear in mind too that a pause at this spot is expensive. Only a new version with your signature starts the plan again, and that version has another fingerprint. The signatures of Ana and Ben belong to the old one, so they do not carry over. [Signing a changed plan](guide:revise-plan) means a new cycle, a new window to answer and, if it comes to that, new signatures from the friends.
+
+When Vít comes back to the stopped plan, the order of work matters. First find out why the nodes were silent, then repair them, and only then sign. Whoever signs at once gets the same plan on the same broken machines. They would find out at the next silence, which is too late again, and the friends would have signed in vain for a second time.
+
+[Running it on independent machines](feature:self-hosting) of your own is still a design. For today this gives you a rule more than a setting: the plan may be one way to hand something over, but it should not be the only one. What the company needs at once when Vít is away must be in somebody's hands regardless of three nodes.
+"""
+
+[[question]]
+cs.q = "Pomohlo by snížit potřebný počet na jeden server?"
+en.q = "Would it help to lower the number to one node?"
+cs.a = "Tenhle běh by pak prošel, jenže za cenu, kterou Vít nechce platit. O předání by mohl rozhodnout kterýkoli stroj sám, tedy i ten odříznutý nebo ukradený. Když ti pauzy vadí, přidej raději péči o servery než méně hlasů."
+en.a = "This run would then pass, but at a price Vít does not want to pay. Any machine could decide on a handover alone, including one that is cut off or stolen. If pauses trouble you, give the nodes more care rather than fewer votes."
+
+[[question]]
+cs.q = "Co když servery spadnou až po shodě, během ochranné lhůty?"
+en.q = "What if the nodes go down after they agreed, during the hold?"
+cs.a = "V simulaci už to nic nezmění. Plán se serverů ptá jednou, a jakmile dva potvrdí stejný stav, běží jen lhůta na tvoje odvolání. Jak by se choval skutečný provoz na víc strojích, je otázka pro [návrh spolupráce serverů](architecture:distributed-coordination), ne pro dnešní verzi."
+en.a = "In the simulation that no longer changes anything. The plan asks the nodes once, and as soon as two confirm the same state, only the hold for your stand-down is running. How a real deployment on several machines would behave is a question for the [design of distributed coordination](architecture:distributed-coordination), not for today's version."
+
+[[question]]
+cs.q = "Jak si mám běh vyzkoušet, když nemám žádné servery?"
+en.q = "How do I try this run when I have no nodes?"
+cs.a = "Žádné nepotřebuješ. [Simulátor](feature:simulator) si všechny tři zahraje sám přímo v prohlížeči a nic nikam neposílá. Kdo chce měnit, který server ve kterém kole mlčí, stáhne si projekt a upraví kopii scénáře pro příkazovou řádku. Vracej servery po jednom, dokud plán nepokračuje."
+en.a = "You need none. The [simulator](feature:simulator) plays all three by itself right in the browser and sends nothing anywhere. If you want to change which node is silent in which round, download the project and edit a copy of the scenario for the command line. Bring the nodes back one by one until the plan goes on."
+
+[[question]]
+cs.q = "Co mají dělat Ana a Ben, když po jejich podpisu dlouho nic nepřichází?"
+en.q = "What should Ana and Ben do when nothing comes for a long time after they sign?"
+cs.a = "Hledat Víta dál a zeptat se toho, kdo smí číst záznam. Z ticha po podpisu se nedá vyčíst, jestli plán pokračoval, nebo stojí. Domluvte si proto předem jedno jméno, na které se mohou obrátit. Opravovat servery ani rozhodovat za plán jejich úkol není."
+en.a = "Go on looking for Vít, and ask whoever may read the record. The quiet after a signature does not show whether the plan went on or has stopped. So agree beforehand on one name they can turn to. Repairing nodes or deciding in place of the plan is not their job."

@@ -35,6 +35,133 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[extra.article]
+characters = 7727
+checklist = ['Ask each friend separately when they were last out of reach for long. Under an "everyone" rule their holiday counts too.', "Work out how long it takes until your plan first asks the friends, and decide whether that is too late.", "Decide who will ring the one who has not signed, and when.", "Play the same silence under the usual and the cautious rule, and compare the last lines of the record.", "Sign the plan again after every change of the rule, otherwise it will not run."]
+minutes = 8
+outside = []
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.article.links]]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.article.links]]
+path = "en/activity/attestation-received/"
+title = "A friend's attestation: did they reach you or not?"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/simulate/cautious-policy/"
+title = "Simulation: The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/features/rhai-policies/"
+title = "Your own plan rules"
+
+[[extra.article.links]]
+path = "en/features/visual-editor/"
+title = "Plan editor"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.article.questions]]
+a = "It would not have helped. The plan has already stopped, and his signature belonged to a window that is over. The difference from Tomáš is deliberate: the person who wrote the plan may [stop a cycle even late](/grand-finale/en/rules/hold-and-stand-down/) while it is still running. Friends have only their own window."
+q = "What if Cyril had signed the day after the deadline?"
+
+[[extra.article.questions]]
+a = "No, only those that follow one another count. As soon as you answer once, the count starts from zero again. If you miss one in spring and one in autumn and answer in between, the rule each time just tries another cycle and tells your friends nothing."
+q = "Do missed check-ins add up over a longer time?"
+
+[[extra.article.questions]]
+a = "Because the two pieces of news contradict each other: nobody answered the check-in, yet someone or something is using the account. It may be Tomáš, a bot or a stranger. The usual rule takes no notice of [activity without an answer](/grand-finale/en/use-cases/activity-is-not-proof/) and goes on to the friends. The cautious one hands it to a person to judge."
+q = "Why does the cautious rule stop the plan when activity turns up in place of an answer?"
+
+[[extra.article.questions]]
+a = "Because it issues the next check-in only on schedule. So 7 days passed between the end of the first window and the second check-in, and in that time the plan asked nothing. If such a lull seems long to you, shorten the gap between check-ins rather than the window, and expect to answer more often."
+q = "Why did the plan not try Tomáš again straight after the first miss?"
+
+[[extra.article.sections]]
+body = """
+Two people are silent in this run. Tomáš did not answer the check-in and Cyril did not reply to the request sent to the friends. The plan dealt with the first silence thoroughly: it verified that the ways to Tomáš had worked the whole time, and it gave him a second chance as well. The second silence it did not examine at all. It merely waited for the [window](/grand-finale/en/glossary/#window) to end and added up the signatures.
+
+Yet it was Cyril who decided. Under the usual rule he would not have mattered, because two signatures are enough. Here the plan needed all three, so his doing nothing weighed as much as a spoken "no". Perhaps he was against it. Perhaps he never saw the request because he was on holiday. The plan cannot tell the two apart.
+
+That is the whole point of this [scenario](/grand-finale/en/glossary/#scenario). The [friends' quorum](/grand-finale/en/rules/friends-quorum/) looks like a question of how many people should speak in favour. In fact it also settles how few are enough for nothing to happen. If you want everyone's consent, you give each of them a quiet right to stop the plan. Even the one who does not notice."""
+id = "article-point"
+title = "Two silences, and only one is checked"
+
+[[extra.article.sections]]
+body = """
+When the first window ended, the rule looked at two numbers: how many times in a row Tomáš had been missing, and whether some activity had turned up in place of an answer. Both were zero, so it proposed to try again. The cycle closed and the friends heard nothing. The check-in for the next cycle went out on [schedule](/grand-finale/en/glossary/#schedule), 14 days after the first.
+
+After the second missed window the rule saw one earlier miss and proposed to ask the friends. It added two wishes. It wanted to wait 5 days for them, which fitted the bounds of 1 day to 7 days that Tomáš had approved. And it wanted three signatures rather than two. That passed as well, because [a rule may only make the demands stricter](/grand-finale/en/rules/policy-proposes-host-enforces/). Had it proposed one, the plan would have refused and stopped.
+
+After 5 days there were two signatures. The plan did not wait for the remaining friend a moment longer, because the length of the window is part of what Tomáš signed. It did not ask the nodes, no [hold](/grand-finale/en/glossary/#hold) began and nothing was being made ready for a handover. Take the rule away and you have a plan that would have gone on."""
+id = "article-reasons"
+title = "What the rule wanted and what the plan allowed"
+
+[[extra.article.sections]]
+body = """
+The request to the friends asks one thing only: did you get hold of him or not, and by when must you answer. It does not say how many signatures the plan needs. So Cyril may well have told himself that Ana and Ben would see to it. With another plan he would have been right. What [a friend's attestation](/grand-finale/en/activity/attestation-received/) means, and what it does not, is something he should know before a request comes.
+
+Ana and Ben did their part, and the result never got to them. They do not even know that their two signatures were not enough. Had they guessed, they could have rung Cyril and asked whether he knew about the request. The plan will not prompt them to.
+
+Tomáš had the most information beforehand, since he chose the rule and signed it himself. But how it went he will learn only from the record. And just like his friends, he was not told after the first miss that one last try was left. Anyone who sets such a rule should write that down somewhere they look.
+
+The simplest remedy needs no change to the plan. Tomáš can tell his friends one thing beforehand: "With me every signature counts, so answer even if you could not find me." Cyril would then have known that keeping quiet is not the same as staying out of it."""
+id = "article-seen"
+title = "Cyril had no idea that it all hung on him"
+
+[[extra.article.sections]]
+body = """
+Each of them leads somewhere else. Had he written that he could not get hold of Tomáš either, there would have been three signatures. The nodes would have come next, then the hold, and the end would have looked like the one with [Jana's archive, which the recipient was given](/grand-finale/en/use-cases/digital-archive-handover/). The silence there was the same, only two signatures were enough.
+
+Had he written "I spoke to him" instead, the cycle would have closed at once. One person is enough for that even in the cautious plan, as [the signature that closed a cycle](/grand-finale/en/use-cases/friend-confirmation/) shows. So the strictness works in one direction only. Going on is harder; stopping is as easy as before.
+
+Something that happened long before Cyril can stop the plan too. The cautious rule rests on two misses. If it turns out later that two ways were down during the first of them, the support is gone. The plan asks Tomáš once more, and if he does not answer, it stops without a single request to the friends. Both silences have to be proven.
+
+And beware of a case that sounds alike. The same Tomáš also met with [an outage in which the plan did not know](/grand-finale/en/use-cases/contact-outage/) whether the check-in could be read anywhere at all. There it stopped because of the ways, here because of the people. In both you see a pause, but you repair a different thing: there the monitoring of [channels](/grand-finale/en/glossary/#channel), here the agreement with your friends. The record in the [simulation of the cautious rule](/grand-finale/en/simulate/cautious-policy/) shows the difference in a single line."""
+id = "article-otherwise"
+title = "Two sentences Cyril could have signed"
+
+[[extra.article.sections]]
+body = """
+The cautious rule has two parts, and you need not take both. The second try protects you when you forget once or have no signal. You pay for it in time: Tomáš's friends were asked 21 days after the first check-in, where the usual rule would have asked them after 7 days. Everyone's consent protects against a mistake by two people. You pay for it in this way: one forgotten phone stops everything.
+
+For someone who travels a lot the first part makes sense. On its own it would spare Tomáš an alarm after forgetting once, and one busy friend could not block the plan. Keep the second for people who really do answer and for things that cannot be taken back. Adding one more friend to an "everyone" rule to be on the safe side is well meant, but it makes the rule stricter still: each new person is one more to wait for. A good compromise is often to stay with two signatures and allow more time.
+
+Another compromise, mild conditions for a message and strict ones for documents, is still a design: [each effect with its own conditions](/grand-finale/en/features/separate-effect-conditions/) is not possible within one cycle today.
+
+[Your own rules](/grand-finale/en/features/rhai-policies/) are part of the plan. The [editor](/grand-finale/en/features/visual-editor/) shows what the plan looks like after a change, and the simulation what it would do. Simulating is all this version can do: it sends nothing to friends and hands nothing to anyone. A new version counts only once you have signed it, so nobody but you can bring in a different rule on the quiet."""
+id = "article-yours"
+title = "When it pays to want everyone"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -1064,6 +1191,26 @@ offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+
 [[extra.read_in]]
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.read_in]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.read_in]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
 
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."

@@ -1,0 +1,111 @@
+# Check-in window observer: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zapiš si konec okna do kalendáře i s časovým pásmem, ne jen hodinu.",
+  "Nastav si vlastní připomínku na den, kdy máš ještě dost času odpovědět jinudy.",
+  "Projdi letošní kalendář a najdi místa, kde by ses do okna nevešel.",
+  "Spočítej, kdy by se plán ptal přátel, kdyby okno bylo delší.",
+  "Přehraj si pozdní odpověď a najdi okamžik, kdy okno skončilo.",
+]
+en.checklist = [
+  "Put the end of the window in your calendar with its time zone, not just the hour.",
+  "Set a reminder of your own for a day when there is still time to answer another way.",
+  "Go through this year's calendar and find the places where you would not fit into the window.",
+  "Work out when the plan would ask your friends if the window were longer.",
+  "Play the late answer and find the moment at which the window ended.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Okno se otevře, i když o něm nevíš"
+en.title = "The window opens even if you do not know"
+cs.body = """
+Tomáš si výzvy všimne ve čtvrtek a řekne si, že má na odpověď 7 dní. Nemá. Okno se otevřelo v pondělí, když výzva odešla, a čtvrtek z něj už kus ukrojil. Pozorovatel neměří, jak dlouho o výzvě víš. Měří, jak dlouho jsi mohl odpovědět.
+
+Ve vzorovém plánu se okno zavírá zase v pondělí ráno. To je zrádnější, než to vypadá. Kdo úkoly přes víkend odkládá na začátek týdne, usedne k počítači a zjistí, že termín byl před chvílí. Páteční odpoledne je skutečný konec pro každého, kdo o víkendu na zprávy nekouká.
+
+Přesný okamžik konce už do okna nepatří. Odpověď přijatá chvilku před ním ho zavře jako potvrzené, odpověď přijatá přesně v něm je pozdní. Záznam proto [uzavřené okno](guide:window-closed) popisuje jedním ze tří slov a ke každému připíše důvod. Když se výsledek Tomášovi nezdá, nehledá pocit, hledá řádek s časem přijetí.
+"""
+en.body = """
+Tomáš notices the check-in on Thursday and tells himself he has 7 days to answer. He has not. The window opened on Monday, when the check-in went out, and by Thursday a good part of it is gone. The observer does not measure how long you have known about the check-in. It measures how long you could have answered.
+
+In the sample plan the window closes on a Monday morning again. That is more treacherous than it looks. Anyone who puts weekend chores off to the start of the week sits down at the computer and finds that the deadline has just passed. Friday afternoon is the real end for everybody who does not look at messages over the weekend.
+
+The exact moment of the end no longer belongs to the window. An answer received just before it closes the window as confirmed, an answer received exactly at it is late. So the record describes a [closed window](guide:window-closed) with one of three words and adds the reason to each. If the result seems wrong to Tomáš, he does not look for a feeling, he looks for the line with the time of receipt.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Co tě má omluvit: čas, nebo důkaz?"
+en.title = "What should excuse you: time or evidence?"
+cs.body = """
+Proti planému poplachu máš dvě páky a každá pomáhá na jiný průšvih. Delší okno omluví tebe: zapomněl jsi, spal jsi, byl jsi v údolí bez signálu. Přísnější důkaz o cestách omluví svět kolem: spadla brána, pošta stála. Jedno druhé nenahradí. Kdo je často mimo signál a místo okna vylepšuje hlídání, bude mít krásný záznam o tom, že cesty fungovaly, a přátele na telefonu.
+
+Každá páka má cenu. O kolik okno prodloužíš, o tolik později se plán zeptá lidí, kteří by ti mohli pomoct. Za přísnější důkaz platíš častějším zastavením. [Pozorovatel poskytovatele](connector:provider-health-observer) ti k němu dodá podklady, ale kolik cest musí být ověřených, určuješ ty.
+
+S oknem se plete ještě [shoda nezávislých serverů](connector:distributed-node-observation). Ta přichází na řadu mnohem později, když jde o předání, a na délku okna nemá vliv. Když tedy plán zbytečně budí přátele, nepřidávej servery. Uprav okno a [podepiš novou verzi](guide:revise-plan).
+"""
+en.body = """
+Against a false alarm you have two levers, and each helps with a different mishap. A longer window excuses you: you forgot, you were asleep, you were in a valley without signal. Stricter evidence about the ways excuses the world around you: the gateway crashed, the mail stood still. One does not replace the other. If you are often out of signal and improve the monitoring instead of the window, you will have a lovely record that the ways worked, and your friends on the phone.
+
+Each lever has its price. However much you lengthen the window, the plan asks the people who could help you that much later. For stricter evidence you pay with more frequent stops. The [provider observer](connector:provider-health-observer) supplies the material for it, but how many ways have to check out is your decision.
+
+The window is also confused with the [agreement of independent nodes](connector:distributed-node-observation). That has its turn much later, when a handover is at stake, and has no influence on the length of the window. So if the plan keeps waking your friends for nothing, do not add servers. Adjust the window and [sign a new version](guide:revise-plan).
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Termín, který se na jaře posune"
+en.title = "A deadline that moves in spring"
+cs.body = """
+Vzorový plán začíná v pondělí v 9:00 světového času. V Praze je v zimě deset. Tomáš si zvykne, že má na odpověď čas do desáté, a celou zimu to vychází. Pak se změní čas, plán jede dál svým tempem a konec okna padne na jedenáctou. Tomáš získal trochu času a neví o tom. Na podzim se to vrátí, a kdo si mezitím zvykl na jedenáctou, odpoví pozdě.
+
+Na cestách je to ostřejší. V New Yorku končí totéž okno ještě v noci, v Tokiu až večer. Telefon přitom hodiny přepne sám a poznámka „do desáti“ v kalendáři bez pásma se stane nesmyslem. Plánu je jedno, kde zrovna jsi, protože o tom nic neví.
+
+Zjistíš to předem, když si konec okna necháš ukázat v místním čase cíle. Pokud ti tam vychází uprostřed spánku, odpověz už den předtím. A když to přesto nevyjde, odpověz stejně: [do konce ochranné lhůty](rule:hold-and-stand-down) to cyklus zastaví. Delší cesty si ale zaslouží víc než rychlé prsty, poradí stránka pro ty, kdo [cestují sami](audience:solo-travellers).
+"""
+en.body = """
+The sample plan starts on a Monday at 9:00 universal time. In Prague that is ten o'clock in winter. Tomáš gets used to having until ten to answer, and all winter it works out. Then the clocks change, the plan goes on at its own pace, and the end of the window falls at eleven. Tomáš has gained some time and does not know it. In autumn it goes back, and anyone who has meanwhile got used to eleven answers late.
+
+Travelling makes it sharper. In New York the same window ends while it is still night, in Tokyo only in the evening. Your phone changes its clock by itself, and a note saying "until ten" in a calendar without a time zone turns into nonsense. The plan is indifferent to where you are, because it knows nothing about it.
+
+You find out beforehand by having the end of the window shown in the local time of your destination. If it falls in the middle of your sleep there, answer the day before. And if it still goes wrong, answer all the same: [up to the end of the hold](rule:hold-and-stand-down) that stops the cycle. Longer journeys deserve more than quick fingers, though, and the page for those who [travel alone](audience:solo-travellers) has advice.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Nakresli si vlastní okno"
+en.title = "Draw your own window"
+cs.body = """
+Pozorovatel už v simulaci pracuje celý, jen cesty, které hlídá, jsou simulované a nikomu nic nepošlou. Nejvíc se od něj naučíš na [odpovědi, která přišla pozdě](simulation:late-reply). Okno v ní skončí po 7 dnech jako zmeškané a 1 den nato se Klára ozve. Najdi oba řádky v záznamu a všimni si, že ten druhý první neopravil. Jen po něm dostal celý cyklus jiný konec.
+
+Potom vezmi papír a nakresli čáru od pondělí do pondělí. Vyznač na ní, kdy obvykle otevíráš poštu, a vyškrtni hodiny, kdy býváš bez signálu nebo spíš. Co z vyznačených míst zbude, je tvoje skutečné okno. Jestli je to jediné nedělní odpoledne, plán sis nastavil na někoho jiného. Stačí pak jedna návštěva nebo výlet a budeš odpovídat pozdě, i když jsi na nic nezapomněl.
+
+Stejný obrázek udělej pro nejhorší týden roku: svátky, stěhování, uzávěrku. Lekce o [plánu před odjezdem](lesson:plan-before-an-absence) tě provede tím, co s tím. A porovnej si k tomu ještě [výpadek kontaktu](use_case:contact-outage), kde bylo odpovědí stejně málo, ale okno skončilo slovem „neznámo“ a přátel se nikdo neptal.
+"""
+en.body = """
+In the simulation the observer already does its whole job, only the ways it watches are simulated and send nothing to anybody. You learn most from it in the [answer that came late](simulation:late-reply). The window there ends after 7 days as missed, and 1 day later Klára gets in touch. Find both lines in the record and notice that the second did not correct the first. It only gave the whole cycle another ending.
+
+Then take a sheet of paper and draw a line from Monday to Monday. Mark on it when you usually open your mail, and cross out the hours when you tend to have no signal or sleep. Whatever is left of the marked places is your real window. If that is a single Sunday afternoon, you have set the plan up for somebody else. Then one visit or one trip is enough for you to answer late, although you forgot nothing.
+
+Make the same picture for the worst week of your year: holidays, moving house, a deadline. The lesson on [planning before you leave](lesson:plan-before-an-absence) takes you through what to do about it. And compare it with the [contact outage](use_case:contact-outage), where there were just as few answers, but the window ended with the word "unknown" and nobody asked the friends.
+"""
+
+[[question]]
+cs.q = "Zavře se okno hned, jak odpovím?"
+en.q = "Does the window close as soon as I answer?"
+cs.a = "Ve vzorovém plánu ano, protože mu stačí jedna platná odpověď. Cyklus je tím potvrzený a na konec okna už se nečeká. Plán ale může chtít odpověď dvěma cestami. Pak okno běží dál, dokud nemá obě."
+en.a = "In the sample plan it does, because one valid answer is enough for it. The cycle is then confirmed and nobody waits for the end of the window. But a plan may ask for an answer by two ways. Then the window keeps running until it has both."
+
+[[question]]
+cs.q = "Může mi někdo okno v půlce zkrátit?"
+en.q = "Can somebody shorten my window halfway through?"
+cs.a = "Nepozorovaně ne. Délka okna je součást podepsaného plánu a každá změna podpis zneplatní. Kdo by ji přepsal bez tebe, dosáhl by jen toho, že se plán zastaví. Pokud ji měníš sám, počítej s tím, že začínáš s novou verzí."
+en.a = "Not without it showing. The length of the window is part of the signed plan, and any change makes the signature invalid. Whoever rewrote it without you would only bring the plan to a stop. If you change it yourself, expect to start with a new version."
+
+[[question]]
+cs.q = "Má smysl odpovědět, když okno skončilo jako neznámé?"
+en.q = "Is there any point in answering when the window ended as unknown?"
+cs.a = "Plán tím znovu nerozběhneš. Po neznámém výsledku stojí a čeká na novou verzi s tvým podpisem, ne na opožděný kód. Nejdřív zjisti, o které cestě chybělo hlášení, nech ji opravit a teprve potom podepisuj. Přátelům zavolat nemusíš, plán se jich na nic neptal."
+en.a = "It will not set the plan going again. After an unknown result it stands still and waits for a new version with your signature, not for a delayed code. First find out which way had no report, have it repaired, and only then sign. There is no need to ring your friends, because the plan asked them nothing."

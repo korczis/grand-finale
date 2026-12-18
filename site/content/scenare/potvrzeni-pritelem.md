@@ -12,7 +12,7 @@ alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/friend-confirms-contact.scenario.json --json"
 editor = "simulace/"
 id = "friend-confirmation"
-inputs = ["Hlášení [zdraví kanálů](/grand-finale/slovnik/#channel-health)", "Podepsané [potvrzení](/grand-finale/slovnik/#confirmation) „zastihla jsem ho“ vázané na [plán](/grand-finale/slovnik/#plan), [cyklus](/grand-finale/slovnik/#cycle) a [výzvu](/grand-finale/slovnik/#challenge) [přátelům](/grand-finale/slovnik/#friend)"]
+inputs = ["Hlášení [zdraví kanálů](/grand-finale/slovnik/#channel-health)", "Podepsané [potvrzení](/grand-finale/slovnik/#confirmation) „zastihla jsem ji“ vázané na [plán](/grand-finale/slovnik/#plan), [cyklus](/grand-finale/slovnik/#cycle) a [výzvu](/grand-finale/slovnik/#challenge) [přátelům](/grand-finale/slovnik/#friend)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Potvrzení přítelem uzavře cyklus – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora…"
@@ -34,6 +34,133 @@ description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectv�
 id = "trusted-people"
 path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
+
+[extra.article]
+characters = 6704
+checklist = ["Řekni přátelům, že telefonát nestačí. Platí až podpis, a to jen do konce jejich okna.", "Nauč je počkat s „nezastihla“ až na konec. Kdo ho podepíše moc brzy, svoje pozdější „zastihla“ zahodí.", "Dej jim cestu, jak ti rychle vzkázat „odpověz sám“. Po konci jejich okna můžeš plán zastavit už jen ty.", "Rozmysli si, jestli má opravdu stačit jediné „zastihla“, nebo chceš dvě.", "Pokaždé, když plán změníš, dej přátelům vědět, že starý podpis na novou verzi neplatí."]
+minutes = 6
+outside = []
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.article.links]]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.article.links]]
+path = "zpetna-vazba/zadost-pratelum/"
+title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.article.links]]
+path = "funkce/duveryhodne-kontakty/"
+title = "Důvěryhodné kontakty"
+
+[[extra.article.links]]
+path = "simulace/potvrzeni-pritelem/"
+title = "Simulace: Potvrzení přítelem uzavře cyklus"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.article.links]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.article.questions]]
+a = "Druhý, opačný podpis už Aně nepomůže: plán oba vezme jako rozpor a na konci okna se zastaví. Cyklus může ještě zavřít Ben nebo Cyril, pokud s Janou mluvili. Nejjednodušší je, aby na výzvu [odpověděla Jana sama, i když je po termínu](/grand-finale/scenare/pozdni-odpoved/)."
+q = "Co když Ana napsala „nezastihla“ a Jana jí zavolá o hodinu později?"
+
+[[extra.article.questions]]
+a = "Ne. Podpis odpovídá na žádost, a ta vzniká až po konci Janina okna. Do té doby Ana nemá na co odpovědět. Jestli jsou spolu na dovolené, ať jí radši připomene telefon. Janina vlastní odpověď všechno vyřídí dřív, než se plán zeptá kohokoli dalšího."
+q = "Může Ana podepsat předem, že bude s Janou celý týden?"
+
+[[extra.article.questions]]
+a = "Nepozná. Ověří klíč, ne ruku, která ho drží. Podpis jiným klíčem odmítne, ale odemčený telefon s jejím klíčem ho zmate. Co se z podpisu dá vyčíst a co už ne, shrnuje téma [důkazy a podpisy](/grand-finale/temata/dukazy-a-podpisy/)."
+q = "Jak plán pozná, že podepsala Ana, a ne někdo s jejím telefonem?"
+
+[[extra.article.questions]]
+a = "Plán by takový podpis přijal, protože na den rozhovoru se neptá. Poctivější je ale zavolat znovu. Žádost chce vědět, jestli Janu umíš sehnat teď, ne jestli jste spolu byly minulý týden na kávě. Nový hovor trvá chvilku a Ana pak nemusí přemýšlet, co vlastně podepsala."
+q = "Smí Ana podepsat „zastihla“, když s Janou mluvila ještě před žádostí?"
+
+[[extra.article.sections]]
+body = """
+Zkus si ten samý den přehrát s horším začátkem. Ben se Janě nedovolá a podepíše to. Cyril také. Dva podpisy „nezastihl“ jsou přesně tolik, kolik plán potřebuje, aby směl pokračovat. A teprve potom se ozve Ana: mluvila jsem s ní.
+
+Co vyhraje? Ana, a to okamžitě. Pravidlo říká, že jediné platné „zastihla“ [cyklus zavře, i když ostatní napsali opak](/grand-finale/akce/atestovat-kontakt/). Nehlasuje se tu. Ben ani Cyril nelhali, Janu opravdu nesehnali. Jenže neúspěšný pokus říká něco o pokusu, kdežto rozhovor říká něco o Janě.
+
+V ukázkovém běhu byla Ana první a o dramatické předjíždění nešlo. Stejně je dobré vědět, že na pořadí mezi lidmi nezáleží, dokud jejich [okno](/grand-finale/slovnik/#window) běží. U jednoho a téhož člověka naopak pořadí rozhoduje o všem. Kdo podepsal „zastihla“, ten cyklus zavřel a nic pozdějšího to nezmění. Kdo začal opačně, zahodil oba svoje hlasy.
+
+Je v tom i kus zdvořilosti. Kdyby Anin podpis jen ubral jeden bod Benovi a Cyrilovi, museli by se ti tři dohadovat, komu věřit. Takhle není o čem. Stačí, aby jeden člověk z celé trojice Janu opravdu slyšel, a ostatní nemusejí nic odvolávat ani opravovat. Jejich podpisy zůstanou v záznamu tak, jak byly, pravdivé a k ničemu nepotřebné."""
+id = "article-point"
+title = "Jedno ano přebije dvě ne"
+
+[[extra.article.sections]]
+body = """
+Představ si obě chyby vedle sebe. Ana podepíše „zastihla“, a není to pravda. Plán přijde o jeden cyklus a příští výzva se Jany zeptá znovu. Teď to otoč: někdo podepíše „nezastihla“, protože se mu nechtělo volat. Kdyby to stačilo jednou, posunul by plán k předání jediný lenoch. Levná chyba smí projít na jeden podpis, drahá ne.
+
+Ještě než se plán kohokoli zeptal, musel mít doložené, že aspoň dvě ze tří cest k Janě fungovaly. [Bez toho jde o neznámý stav](/grand-finale/pravidla/neznamy-stav/) a přátelé by žádnou žádost nedostali. Po konci okna dostali 3 dny, protože [čekání na ně patří k plánu](/grand-finale/funkce/eskalace-a-ochranna-lhuta/), ne k jeho zdržení.
+
+U Anina podpisu pak plán prošel čtyři věci: jestli ji Jana zapsala, jestli podpis sedí na tuhle verzi plánu, na tenhle cyklus a na tuhle žádost. Neptal se, jak dlouho mluvily. Kdyby Jana plán mezitím upravila a Ana podepsala starou verzi, odmítl by ji, i kdyby měla pravdu. Říká to pravidlo, podle kterého [přítel odpovídá pod vlastním klíčem](/grand-finale/pravidla/atestace-pritele/) a na jednu určitou otázku."""
+id = "article-reasons"
+title = "Proč jedno „zastihla“ stačí a jedno „nezastihla“ ne"
+
+[[extra.article.sections]]
+body = """
+Z [žádosti, kterou přátelé dostanou](/grand-finale/zpetna-vazba/zadost-pratelum/), se Ana dozvěděla málo: Jana neodpověděla, cesty k ní fungovaly, tady je termín. Chyběla v ní jedna důležitá věc, totiž co přijde, když se nikdo neozve. Ukázkový plán za přáteli pokračuje k předání dokumentu. Jiné plány se v tom místě prostě zastaví. Ze žádosti se to nepozná.
+
+Pro Anu z toho plyne jednoduchá rada: chovej se, jako by na tom záleželo. Nemusí se Jany vyptávat, co v plánu má, ani hádat, komu by co připadlo. Stačí, že podpis neodloží na víkend.
+
+Jana jí to mohla ulehčit předem. Věta „za vámi třemi je v mém plánu ještě něco důležitého, tak mě prosím začněte shánět hned a podpis, že jste se mnou mluvili, neodkládejte“ neprozradí, o co jde, a přesto Aně řekne přesně to, co v žádosti nestojí. Kdo svým lidem nic neřekne, spoléhá na to, že budou spěchat bez důvodu.
+
+Jana na druhé straně zjistí, že cyklus zavřela Ana a kdy. Důvod, proč si byla Ana jistá, v záznamu nestojí, je tam jen jeho otisk. Jenže otisk krátké věty jde uhodnout zkoušením, takže „mluvily jsme v nemocnici“ do poznámky nepatří. Ben s Cyrilem nevědí ani to, že je konec. V dnešní verzi jim to nikdo nenapíše, leda Ana."""
+id = "article-seen"
+title = "Ana nevěděla, co drží v ruce"
+
+[[extra.article.sections]]
+body = """
+Nejhorší verze toho dne začíná úplně stejně dobře. Ana Janu zastihne, zasmějí se tomu a Ana má pocit, že je vyřízeno. Nepodepíše nic. Ben s Cyrilem mezitím poctivě napíší, že Janu nesehnali. Plán vidí dva podpisy jedním směrem a žádný opačný. Po okně přátel jde dál a nic v něm nenapoví, že jedna z přítelkyň celou dobu zná odpověď. Kam taková cesta vede, uvidíš u [předání rodinného archivu](/grand-finale/scenare/predani-digitalniho-archivu/).
+
+A teď to, co čeká málokdo. Když si Ana po konci okna vzpomene, už nepomůže. Její „zastihla“ by přišlo pozdě a plán by ho nezapočítal. Od té chvíle může z těch čtyř lidí předání zastavit jen Jana sama: [odvoláním](/grand-finale/slovnik/#stand-down), nebo opožděnou odpovědí, třeba kódem z SMS. Ana tedy nemá hledat tlačítko, ale znovu vytočit Janino číslo a říct jí to naplno: teď už to musíš zastavit ty.
+
+Opačný případ, kdy se není čeho bát, ukazuje [Klára v horách](/grand-finale/scenare/ozve-se-ti-blizky-clovek/). Její plán nic nepředává, takže zapomenutý podpis ho jen zastaví."""
+id = "article-otherwise"
+title = "Stejný telefonát, jen bez podpisu"
+
+[[extra.article.sections]]
+body = """
+Ana má v Janině plánu zvláštní postavení. Sama nic nespustí, ale když se plán přátel zeptá, může sama cyklus ukončit. Mezi lidmi, kterým věříš, je to dobré nastavení. Jestli se ale bojíš, že by někdo mohl na jednoho z nich tlačit, dá se v plánu chtít i dvojí „zastihla“. Zaplatíš za to: upřímný podpis jediné kamarádky, která s tebou opravdu mluvila, už nebude stačit. Když dva ostatní podepíší „nezastihl“, půjde plán dál k předání i přes ni.
+
+Dvojí potvrzení má ještě jeden háček. Dva lidé by tě museli sehnat během stejných tří dnů, a když jsi opravdu z dosahu, bývá těžké mluvit i s jedním. Vyplatí se jen tam, kde je nátlak pravděpodobnější než obyčejná smůla. Pro rodinu a kamarády to většinou neplatí.
+
+Při výběru [důvěryhodných kontaktů](/grand-finale/funkce/duveryhodne-kontakty/) se proto neptej jen „kdo mě zná“. Ptej se, kdo věci dotahuje. Člověk, který ti zavolá a podpis odbude slovy „to udělám potom“, je v tomhle místě slabší než ten, kdo volá později, ale dodělá to.
+
+Celé to zatím existuje jen jako simulace: Ana je vymyšlená a podpisy jsou cvičné. [Její den si projdi i s přáteli](/grand-finale/simulace/potvrzeni-pritelem/) a zastav se tam, kde plán přečte podpis. Jak by takový podpis jednou vypadal ve skutečnosti, popisuje návrh [potvrzení od přátel](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/)."""
+id = "article-yours"
+title = "Kolik moci dát jedné kamarádce"
 
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
@@ -457,6 +584,38 @@ waiting = "Čeká na další cyklus nebo důkaz"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "friends:friends.2", "friends.2:confirmed"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "friends.2", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
+[[extra.read_in]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.read_in]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.read_in]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.read_in]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

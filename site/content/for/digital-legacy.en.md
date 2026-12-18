@@ -52,6 +52,7 @@ characters = 8772
 checklist = ["Sort the archive into three piles: what you give away now, what should wait, and what nobody should get.", "Write captions for the photographs where only you still know who is in them.", "Send the recipient a small sample and check that it opens on their computer.", "Set up the legacy tools that Google and Apple offer for your accounts.", "Ask three friends who gain nothing from the archive whether they would sign.", "Play the whole handover in the simulation and look for the point where you would want to stop it.", "For anything worth money, make an appointment with a notary."]
 minutes = 9
 outside = ["https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/academy/plan-ahead/"
@@ -340,7 +341,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -480,7 +481,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -697,6 +698,14 @@ title = "Living alone: answer now and then, and keep your peace"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/release/domain-and-dns-handover/"
+title = "Handing a domain and its DNS to a successor, registrar's way"
+
+[[extra.read_in]]
+path = "en/connectors/release/static-website-publication/"
+title = "A web page that goes live only when your plan allows it"
 
 [[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle · The hold and the stand-down · Separate conditions per effect · Escalation and grace periods"

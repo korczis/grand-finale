@@ -35,6 +35,142 @@ id = "plan-before-an-absence"
 path = "akademie/plan-predem/"
 title = "Nejdřív rozhodni, potom nastav plán"
 
+[extra.article]
+characters = 6211
+checklist = ["Spočítej si, jak dlouho bys musel být bez přístupu ke všem cestám, aby plán došel až na konec. Je to dost?", "Vysvětli přátelům, že mlčení není nesouhlas. Kdo tě zastihl, musí to podepsat.", "Sepiš si, co po předání zůstane nevyřízené, a najdi pro to jiné místo než tenhle plán.", "Řekni bratrovi nebo jinému příjemci, že od plánu před předáním žádnou zprávu nedostane.", "Pusť si stejný příběh s opatrnějším pravidlem a rozhodni, který z obou konců ti sedí víc."]
+minutes = 6
+outside = []
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.article.links]]
+path = "zpetna-vazba/ochranna-lhuta-bezi/"
+title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
+
+[[extra.article.links]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.article.links]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.links]]
+path = "funkce/simulator/"
+title = "Simulátor s virtuálním časem"
+
+[[extra.article.questions]]
+a = "Přátelé mluví o Janě, servery o záznamu. Kdyby jeden počítač přišel o Janinu odpověď, zůstal by mu jen obraz ticha a jednal by podle něj. Proto musí nejmíň dva vidět totéž. Co se stane, když jeden z nich pracuje se starším stavem, ukazuje [obnova po ztrátě spojení](/grand-finale/scenare/obnova-po-ztrate-spojeni/)."
+q = "Proč ještě servery, když už Ana a Ben podepsali?"
+
+[[extra.article.questions]]
+a = "Její zpráva se zapíše jako pozdní a archiv bratrovi nikdo nevezme. Plán v té chvíli už neběží a nový by musela znovu podepsat. Zbývá domluva mezi sourozenci. Proto je dobré, když příjemce předem ví, že se může stát i tohle, a co má pak udělat."
+q = "Co když se Jana ozve ráno po předání?"
+
+[[extra.article.questions]]
+a = "Ne. Po restartu si plán celý záznam přehraje od začátku a dojde ke stejnému rozhodnutí se stejným označením, takže pozná, že už proběhlo. V [simulátoru](/grand-finale/funkce/simulator/) si to ověříš snadno: kolikrát běh pustíš, tolikrát skončí jedním předáním."
+q = "Mohl by bratr dostat archiv dvakrát, třeba po restartu serveru?"
+
+[[extra.article.sections]]
+body = """
+Všimni si toho, co se v Janině běhu nestalo. Ana podepsala, po 6 hodinách přišel podpis od Bena a tím měl plán všechno, co od přátel potřeboval. Přesto se nehnul z místa. Dál nechal běžet [okno](/grand-finale/slovnik/#window) přátel až do poslední minuty.
+
+Na co čekal, když třetí hlas k ničemu nepotřeboval? Na námitku. Cyril se mohl Janě dovolat poslední den a jediné jeho „zastihl jsem ji“ by oba podpisy přebilo. Stejně tak mohla odpovědět Jana. Souhlas se tu sbírá rychle, ale nesouhlas dostane celý svůj čas. Teprve když nepřišel, vyhodnotil plán [shodu přátel](/grand-finale/pravidla/shoda-pratel/) a šel dál.
+
+Právě tahle chvíle odděluje předání od všech ostatních konců. Jiné [scénáře](/grand-finale/slovnik/#scenario) na tomhle webu skončí dřív, protože v nich někdo promluví nebo protože plán něco neví. Tady bylo všechno doložené a nepromluvil nikdo, kdo mohl."""
+id = "article-point"
+title = "Dva podpisy ležely na stole a plán čekal dál"
+
+[[extra.article.sections]]
+body = """
+Když běh rozložíš podle toho, komu které čekání patří, přestane vypadat jako zdržování.
+
+- **Prvních 7 dní patřilo Janě.** Plán nedělal nic, jen si nechal dokládat, že cesty k ní fungují. Potřeboval aspoň dvě ze tří cest, jinak by platilo, že [neví, a tedy nesmí dál](/grand-finale/pravidla/neznamy-stav/).
+- **Další 3 dny patřily přátelům.** Ti vědí věci, které se měřit nedají.
+- **Potom přišly na řadu servery.** Dostaly na to 1 den, stačila jim 1 hodina. Neposuzovaly Janu. Porovnaly, jestli mají všechny v záznamu totéž, aby nerozhodl ten, kterému chybí poslední zpráva. Kdyby jeden ukázal jiný stav dřív, než se dva shodnou, celé kolo propadne. O tom je pravidlo [shody serverů](/grand-finale/pravidla/shoda-uzlu/).
+- **Posledních 24 hodin patřilo zase Janě.** Je to [ochranná lhůta, ve které rozhoduje jen ona](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/).
+
+Pořadí není náhoda. Plán se nejdřív ptá toho, kdo ví nejvíc, a slovo mu na konci vrátí. A protože by se dalo splést i při sestavování, kontroluje se [celá cesta k předání](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/) dvakrát: před spuštěním na papíře a znovu těsně předtím, než se plán obrátí na servery."""
+id = "article-reasons"
+title = "Komu patřil který den"
+
+[[extra.article.sections]]
+body = """
+Cyril neodpověděl. Třeba žádost přehlédl, třeba mu bylo hloupé psát „nezastihl“, když to ani nezkusil. Možná si myslel, že tím věc zdržuje. Nezdržel ji ani o minutu. Plán jeho mlčení nebral jako souhlas, ale ani jako námitku, a dva podpisy mu stačily. Kdyby s Janou mluvil a nechal si to pro sebe, bratr by archiv dostal stejně.
+
+Ana s Benem podepsali pravdu a dál už nic neslyšeli. Nikdo po nich už nic nechtěl, a tak se ani nedozvědí, že právě jejich dva podpisy stačily. Není to maličkost. Kdo si myslí, že jeho hlas je jeden z mnoha, shání méně důkladně než ten, kdo ví, že může být poslední. Řekni jim to proto předem ty.
+
+Jana od první výzvy až do konce nedostala v tomhle běhu nic nového. Popis [zprávy o začátku ochranné lhůty](/grand-finale/zpetna-vazba/ochranna-lhuta-bezi/) na webu najdeš, dnešní verze ji ale neposílá. Kdo tedy odloží první výzvu se slovy „odpovím zítra“, ten by na další upozornění čekal marně.
+
+Bratr před předáním nevěděl o ničem. Potom v simulaci dostal archiv a k němu jen obecný důvod, bez jmen těch, kdo podepsali. A dcera? Té plán neřekl vůbec nic, ani že dopis pro ni existuje. Že ho někde má hledat, by se dozvěděla jedině od Jany."""
+id = "article-seen"
+title = "Co si asi myslel Cyril"
+
+[[extra.article.sections]]
+body = """
+Konců, které by vyšly jinak, je spousta a skoro všechny začínají u Jany. Kód opsaný z SMS kdykoli před koncem [ochranné lhůty](/grand-finale/slovnik/#hold) by předání zrušil. Jak to vypadá, když se člověk vrátí až v ní, ukazuje [Petra s důvěrným balíkem](/grand-finale/scenare/predani-duverneho-balicku/). Stačil by i jediný přítel s opačnou zprávou: to je příběh, ve kterém [Ana Janě zavolá](/grand-finale/scenare/potvrzeni-pritelem/).
+
+Nejzajímavější je ale změna, které by si zvenku nikdo nevšiml. Nech všechno stejné, i oba podpisy, a vyměň jen pravidlo, podle kterého plán postupuje. [Opatrnější pravidlo](/grand-finale/scenare/opatrna-politika/) se po prvním zmeškání přátel vůbec neptá. Když na ně dojde, chce souhlas úplně všech. Podpisy od Any a Bena by v něm nestačily a Cyrilovo mlčení by plán zastavilo.
+
+Žádné z obou pravidel není to správné. Janino dojde k cíli i tehdy, když jeden přítel zrovna nereaguje. To opatrné se radši zastaví, i kdyby měl archiv zůstat zamčený. Vybíráš si, která z těch dvou možností by ti vadila víc."""
+id = "article-otherwise"
+title = "Stejné ticho, stejné podpisy, jiný konec"
+
+[[extra.article.sections]]
+body = """
+Na jednu věc se snadno zapomene: předáním Janin plán končí. Žádná další výzva neodejde, přátelé se už nikdy nezeptají a dopis pro dceru v něm zůstane ležet. Dnešní plán zvládne jeden cíl. [Vlastní podmínky pro každou věc](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím jen navržené, a tak má dopis dostat svůj vlastní plán, nebo ještě lépe obyčejnou obálku.
+
+Pak se podívej na čísla. [Výzvy po 14 dnech](/grand-finale/funkce/pravidelne-vyzvy/) a okno na 7 dní sedí někomu, kdo je skoro pořád k zastižení. Když jezdíš na dlouhé cesty bez telefonu, natáhni nejdřív svoje okno a teprve potom [čekání na přátele](/grand-finale/funkce/eskalace-a-ochranna-lhuta/). Obráceně bys jen nechal tři lidi déle hledat.
+
+Počítej i s tím, co v běhu vidět není. Jana tu přestala odpovídat zrovna ve chvíli, kdy výzva odešla. Kdyby se odmlčela až den po své odpovědi, čekalo by se nejdřív na příští výzvu a celá cesta by začala teprve potom. K bratrovi by se archiv dostal až za několik týdnů. Pro fotky je to v pořádku. Pro číslo pojistky nebo klíč od sklepa, kde teče voda, rozhodně ne. Takové věci ať má bratr rovnou.
+
+Janin archiv je vymyšlený a její bratr nic nedostal, celé předání je jen simulace. Právě proto má smysl [projít si ho krok za krokem](/grand-finale/simulace/predani-digitalniho-archivu/). U každého čekání si odpověz, kde bys v tu dobu byl ty a co by ti bránilo odpovědět. Jestli tě nenapadne nic obyčejného, třeba hory nebo rozbitý mobil, máš čas nastavený rozumně."""
+id = "article-yours"
+title = "Po předání už plán nepokračuje"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -157,7 +293,7 @@ visibility_label = "jen příjemci"
 [[extra.connectors_release]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -597,7 +733,7 @@ visibility_label = "omezený okruh"
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -1394,6 +1530,58 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
 
+[[extra.read_in]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.read_in]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.read_in]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.read_in]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.read_in]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.read_in]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.read_in]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
@@ -1514,7 +1702,7 @@ title = "O co jde"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Výzva přijde každých 14 dní třemi cestami a Jana má 7 dní na odpověď. Když se neozve, smí se plán zeptat tří přátel. Dál pokračuje, jen když dva z nich podepíšou, že ji nezastihli, a když se na stejném stavu shodnou dva ze tří serverů. Nakonec běží ochranná lhůta 24 hodin. Dokud neskončí, má Jana poslední slovo."]
+text = ["Výzva odejde každých 14 dní třemi cestami a Jana má 7 dní na odpověď. Když se neozve, smí se plán zeptat tří přátel. Dál pokračuje, jen když dva z nich podepíšou, že ji nezastihli, a když se na stejném stavu shodnou dva ze tří serverů. Nakonec běží ochranná lhůta 24 hodin. Dokud neskončí, má Jana poslední slovo."]
 title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]
@@ -1906,14 +2094,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "handover"

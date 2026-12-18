@@ -1,8 +1,8 @@
 {#- The guide pages that link to this page (xtask/src/catalog.rs backlinks): one titled list per
     kind, read from `ex.guide`; nothing when no entry links here. -#}
 {%- if ex.guide %}
-<section class="mt-12 rounded-base border border-default bg-neutral-secondary-soft p-6" aria-labelledby="guide-links">
-  <h2 id="guide-links" class="text-xl font-bold text-heading">{{ trans(key="catalog_explained", lang=lang) }}</h2>
+<section class="gf-panel gf-section bg-neutral-secondary-soft" aria-labelledby="guide-links">
+  <h2 id="guide-links" class="gf-h2-box">{{ trans(key="catalog_explained", lang=lang) }}</h2>
   <div class="mt-4 grid gap-6 md:grid-cols-2">
     {%- for g in ex.guide %}
     <div>
