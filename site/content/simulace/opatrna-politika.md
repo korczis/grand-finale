@@ -10,6 +10,7 @@ alt = "en/simulate/cautious-policy/"
 alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/cautious-policy.scenario.json --json"
 counter = []
+editor = "simulace/"
 id = "cautious-policy"
 kind = "simulation"
 lang = "cs"

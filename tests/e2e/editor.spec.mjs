@@ -98,3 +98,41 @@ test('the engine failing is reported in the editor', async ({ page, context }) =
   await page.locator('#editor').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-editor=status]')).toContainText('HTTP 500');
 });
+
+// Every story opens its own plan in the editor: the template comes from the URL, wins over a
+// plan saved in this browser, is what Reset returns to, and simulates to the story's own end.
+for (const [lang, story] of [['cs', 'simulace/predani-digitalniho-archivu/'], ['en', 'en/simulate/friend-confirmation/']]) {
+  test(`a story opens its plan in the editor as a template (${lang})`, async ({ page }) => {
+    await page.goto(`${BASE}${story}`);
+    const scenario = (await page.locator('[data-scenario]').textContent()).trim();
+    const outcome = await page.locator('[data-outcome]').getAttribute('data-outcome');
+    const plan = JSON.parse(await (await page.request.get(`${BASE}sim/${scenario}.json`)).text()).plan;
+    await page.evaluate(([k, p]) => localStorage.setItem(k, JSON.stringify({ ...p, id: 'saved-elsewhere' })), [KEY, plan]);
+    await page.locator('[data-open-editor]').click();
+    await expect(page).toHaveURL(new RegExp(`\\?template=${scenario}#editor$`));
+    await page.locator('#editor').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
+    await expect(page.locator('[data-editor=template] a')).toHaveAttribute('href', `${BASE}${story}`);
+    await expect(page.locator('[data-editor=scenario]')).toHaveValue(scenario);
+    expect(await page.evaluate(() => document.querySelector('#editor')._x_dataStack[0].plan.id)).toBe(plan.id);
+    await page.locator('[data-editor=simulate]').click();
+    await expect(page.locator('[data-editor=state]')).toHaveText(outcome);
+    // Reset returns to the template, and the plan saved before is still there to load.
+    const first = plan.nodes.find((n) => typeof n.spec.duration === 'string');
+    await page.locator(`[data-field="${first.id}.duration"]`).fill('9d');
+    await page.locator(`[data-field="${first.id}.duration"]`).press('Tab');
+    await page.locator('[data-editor=reset]').click();
+    await expect(page.locator(`[data-field="${first.id}.duration"]`)).toHaveValue(first.spec.duration);
+    await page.locator('[data-editor=load]').click();
+    expect(await page.evaluate(() => document.querySelector('#editor')._x_dataStack[0].plan.id)).toBe('saved-elsewhere');
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
+test('an unknown template opens the reference plan', async ({ page }) => {
+  await page.goto(`${BASE}en/simulate/?template=no-such-scenario#editor`);
+  await page.locator('#editor').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
+  await expect(page.locator('[data-editor=template]')).toBeHidden();
+  await expect(page.locator('[data-field="window.duration"]')).toHaveValue('7d');
+});

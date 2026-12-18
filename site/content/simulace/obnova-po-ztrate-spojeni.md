@@ -9,6 +9,7 @@ weight = 5
 alt = "en/simulate/recovery-after-lost-connection/"
 alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/partition-recovery.scenario.json --json"
+editor = "simulace/"
 id = "recovery-after-outage"
 kind = "simulation"
 lang = "cs"

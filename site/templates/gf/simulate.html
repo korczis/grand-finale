@@ -17,6 +17,7 @@
   x-data="gfEditor('{{ base }}', {{ ex.items | json_encode() }})">
   <h2 id="editor-h" class="text-2xl font-bold text-heading">{{ trans(key="editor", lang=lang) }}</h2>
   <p class="mt-2 text-body">{{ trans(key="editor_hint", lang=lang) }}</p>
+  <p class="mt-3 rounded-base border border-default bg-neutral-primary-soft p-3 text-base text-body" x-cloak x-show="template" data-editor="template">{{ trans(key="editor_template", lang=lang) }}: <a class="font-medium text-fg-brand hover:underline" :href="template && '{{ base }}' + template.path" x-text="template && template.title"></a></p>
   <noscript><p class="mt-3 text-base sm:text-sm text-body">{{ trans(key="editor_noscript", lang=lang) }}</p></noscript>
   <div x-cloak x-show="plan" class="mt-4">
     <div class="flex flex-wrap gap-2" role="group" aria-label="{{ trans(key='editor', lang=lang) }}">

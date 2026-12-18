@@ -9,6 +9,7 @@ weight = 7
 alt = "simulace/pozdni-odpoved/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/late-confirmation.scenario.json --json"
+editor = "en/simulate/"
 id = "late-reply"
 kind = "simulation"
 lang = "en"

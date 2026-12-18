@@ -9,6 +9,7 @@ weight = 4
 alt = "simulace/predani-duverneho-balicku/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/cancel-during-hold.scenario.json --json"
+editor = "en/simulate/"
 id = "confidential-bundle"
 kind = "simulation"
 lang = "en"

@@ -9,6 +9,7 @@ weight = 3
 alt = "simulace/vypadek-kontaktu/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/channel-outage.scenario.json --json"
+editor = "en/simulate/"
 id = "contact-outage"
 kind = "simulation"
 lang = "en"

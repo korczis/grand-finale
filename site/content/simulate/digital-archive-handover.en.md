@@ -10,6 +10,7 @@ alt = "simulace/predani-digitalniho-archivu/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/family-archive-handover.scenario.json --json"
 counter = []
+editor = "en/simulate/"
 id = "archive-handover"
 kind = "simulation"
 lang = "en"

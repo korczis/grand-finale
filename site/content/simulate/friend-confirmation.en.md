@@ -9,6 +9,7 @@ weight = 2
 alt = "simulace/potvrzeni-pritelem/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/friend-confirms-contact.scenario.json --json"
+editor = "en/simulate/"
 id = "friend-confirmation"
 kind = "simulation"
 lang = "en"

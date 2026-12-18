@@ -9,6 +9,7 @@ weight = 8
 alt = "en/simulate/forged-replies/"
 alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/forged-and-replayed.scenario.json --json"
+editor = "simulace/"
 id = "forged-replies"
 kind = "simulation"
 lang = "cs"

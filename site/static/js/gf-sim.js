@@ -179,6 +179,9 @@
       branches: [],
       scenario: '',
       result: null,
+      // A template is a fixture scenario named in the URL (`?template=<scenario>`): its plan
+      // opens in the editor and its own scenario is the one offered first.
+      template: null,
       // The editor offers only the scenarios written for the plan it holds: a scenario of
       // another plan would replay evidence that plan never asked for.
       fit() {
@@ -189,11 +192,14 @@
         }
       },
       async init() {
-        // The editor loads the engine when it scrolls into view.
+        const t = new URLSearchParams(location.search).get('template');
+        this.template = this.all.find((b) => b.scenario === t) || null;
+        // The editor loads the engine when it scrolls into view; a template asked for in the URL
+        // wins over a plan saved in this browser, which stays saved until the reader loads it.
         const io = new IntersectionObserver(async (entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
           io.disconnect();
-          const saved = this.read();
+          const saved = this.template ? null : this.read();
           if (saved) this.plan = saved;
           else await this.reset();
           await this.check();
@@ -248,8 +254,12 @@
           await this.check();
         }
       },
+      /** Back to the template the page was opened with, or to the reference plan. */
       async reset() {
-        this.plan = await fetchJson(`${siteBase}sim/plan.json`);
+        if (this.template) {
+          this.plan = (await fetchJson(`${siteBase}sim/${this.template.scenario}.json`)).plan;
+          this.scenario = this.template.scenario;
+        } else this.plan = await fetchJson(`${siteBase}sim/plan.json`);
         this.result = null;
         this.note = '';
         this.errors = '';

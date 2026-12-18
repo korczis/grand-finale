@@ -9,6 +9,7 @@ weight = 4
 alt = "en/simulate/confidential-bundle-release/"
 alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/cancel-during-hold.scenario.json --json"
+editor = "simulace/"
 id = "confidential-bundle"
 kind = "simulation"
 lang = "cs"

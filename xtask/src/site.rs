@@ -1443,6 +1443,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "cli".into(),
                 json!(format!("grand-finale simulate {fixture} --json")),
             );
+            // The editor opens this page's plan as a template: one route, derived.
+            extra.insert("editor".into(), json!(route(Kind::Simulate, lang, None)));
             extra.insert(
                 "player".into(),
                 json!({"nodes": st.iter().map(|v| v["node"].clone()).collect::<Vec<_>>(),

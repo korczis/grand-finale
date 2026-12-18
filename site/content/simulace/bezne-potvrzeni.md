@@ -9,6 +9,7 @@ weight = 11
 alt = "en/simulate/regular-check-in/"
 alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/timely-confirmation.scenario.json --json"
+editor = "simulace/"
 id = "regular-check-in"
 kind = "simulation"
 lang = "cs"

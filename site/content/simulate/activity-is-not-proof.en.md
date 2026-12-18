@@ -9,6 +9,7 @@ weight = 9
 alt = "simulace/aktivita-neni-potvrzeni/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/automated-activity.scenario.json --json"
+editor = "en/simulate/"
 id = "activity-not-proof"
 kind = "simulation"
 lang = "en"

@@ -9,6 +9,7 @@ weight = 6
 alt = "en/simulate/no-node-agreement/"
 alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/no-agreement.scenario.json --json"
+editor = "simulace/"
 id = "no-node-agreement"
 kind = "simulation"
 lang = "cs"

@@ -9,6 +9,7 @@ weight = 6
 alt = "simulace/nedosazena-shoda-uzlu/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/no-agreement.scenario.json --json"
+editor = "en/simulate/"
 id = "no-node-agreement"
 kind = "simulation"
 lang = "en"

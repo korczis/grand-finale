@@ -9,6 +9,7 @@ weight = 5
 alt = "simulace/obnova-po-ztrate-spojeni/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/partition-recovery.scenario.json --json"
+editor = "en/simulate/"
 id = "recovery-after-outage"
 kind = "simulation"
 lang = "en"

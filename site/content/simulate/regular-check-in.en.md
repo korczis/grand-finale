@@ -9,6 +9,7 @@ weight = 11
 alt = "simulace/bezne-potvrzeni/"
 alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/timely-confirmation.scenario.json --json"
+editor = "en/simulate/"
 id = "regular-check-in"
 kind = "simulation"
 lang = "en"

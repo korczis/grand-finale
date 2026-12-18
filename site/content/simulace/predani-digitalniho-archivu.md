@@ -10,6 +10,7 @@ alt = "en/simulate/digital-archive-handover/"
 alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/family-archive-handover.scenario.json --json"
 counter = []
+editor = "simulace/"
 id = "archive-handover"
 kind = "simulation"
 lang = "cs"
