@@ -47,3 +47,19 @@ arrived cut off after its section 1). Question and answer verbatim:
   + poctivivy pribeh" (session 0c79eb9d-1937-449e-be67-a377694e6c2f). Building M014 starts now,
   in the brief's order, beside the pre-alpha queue; every page states what is built and what is
   not.
+
+## Hosted CI stall: wait, no self-hosted runner
+
+2026-12-18 about 02:35Z, session 0c79eb9d-1937-449e-be67-a377694e6c2f. GitHub Actions had run
+almost no hosted job on the korczis account for about an hour (grand-finale: 37 runs queued, one
+job started in that hour; prismatic-majordomus and korczis.github.io stalled too). Actions were
+enabled and the account's Actions usage cost nothing. Question and answer verbatim:
+
+- Question: "GitHub Actions má na účtu korczis skoro hodinu 0 běžících jobů (grand-finale: 37 ve
+  frontě, za hodinu se rozběhl jediný job; prismatic-majordomus a korczis.github.io stojí taky).
+  Actions jsou zapnuté a vyúčtování ukazuje 0 Kč. Čekají na to #48 (graf), #52 (laťka
+  /pro-koho/) a 11 PR Safety enginu. Co s tím?"
+- Answer: "Čekat na hosted (Recommended)"
+- Consequence: no self-hosted runner is registered for this public repository and no queued run
+  is cancelled; the merge queue waits, and work continues locally with the site build and the
+  Playwright suite run as CI runs them.
