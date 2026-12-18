@@ -14,7 +14,7 @@
 {% block body %}
 {%- for g in ex.groups %}
 <section class="gf-section" aria-labelledby="group-{{ g.id }}">
-  <h2 id="group-{{ g.id }}" class="gf-h2 mb-3">{{ g.title }}</h2>
+  <h2 id="group-{{ g.id }}" class="gf-h2 mb-3"><a href="{% if g.id == 'people' %}{{ base }}{{ trans(key='path_people', lang=lang) }}{% else %}#group-{{ g.id }}{% endif %}" class="gf-heading-link">{{ g.title }}</a></h2>
   <dl class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
     {%- for t in g.terms %}
     <div id="{{ t.id }}" class="p-5 target:bg-brand-softer" data-term>

@@ -16,24 +16,24 @@
 </header>
 
 <section aria-labelledby="ways">
-  <h2 id="ways" class="gf-h2 mb-4">{{ w.ways }}</h2>
+  <h2 id="ways" class="gf-h2 mb-4"><a href="#ways" class="gf-heading-link">{{ w.ways }}</a></h2>
   <ol class="grid gap-4 lg:grid-cols-3">
-    <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_files }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_files_text }}</p>
+    <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading"><a href="#endpoints" class="gf-heading-link">{{ w.way_files }}</a></h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_files_text }}</p>
       <p class="mt-4 flex flex-wrap gap-2"><a href="{{ base }}{{ ex.files.openapi }}" class="{{ button }}" data-file="openapi">{{ w.openapi }}</a><a href="{{ base }}{{ ex.files.index }}" class="{{ button }}" data-file="index">{{ w.index }}</a></p></li>
-    <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_browser }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_browser_text }}</p>
+    <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading"><a href="#console" class="gf-heading-link">{{ w.way_browser }}</a></h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_browser_text }}</p>
       <p class="mt-4 flex flex-wrap gap-2"><a href="#console" class="{{ button }}">{{ w.console }}</a><a href="{{ base }}{{ ex.files.tools }}" class="{{ button }}" data-file="tools">{{ w.tools_file }}</a></p></li>
-    <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_server }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_server_text }}</p>
+    <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading"><a href="#server" class="gf-heading-link">{{ w.way_server }}</a></h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_server_text }}</p>
       <p class="mt-4"><a href="#server" class="{{ button }}">{{ w.server_how }}</a></p></li>
   </ol>
 </section>
 
 <section class="gf-section" aria-labelledby="endpoints">
-  <h2 id="endpoints" class="gf-h2">{{ w.endpoints }}</h2>
+  <h2 id="endpoints" class="gf-h2"><a href="#endpoints" class="gf-heading-link">{{ w.endpoints }}</a></h2>
   <p class="mb-4 mt-2 text-base text-body">{{ w.endpoints_text }}</p>
   <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-kinds>
     {%- for k in ex.kinds %}
     <li class="{{ card }} flex flex-col" data-kind="{{ k.id }}">
-      <h3 class="flex items-baseline justify-between gap-3 text-lg font-semibold"><a href="{{ base }}{{ k.path }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ k.name }}</a><span class="text-base font-medium text-body"><span class="sr-only">{{ w.entries }}: </span><span data-count>{{ k.count }}</span></span></h3>
+      <div class="flex items-baseline justify-between gap-3"><h3 class="text-lg font-semibold"><a href="{{ base }}{{ k.path }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ k.name }}</a></h3><p class="text-base font-medium text-body"><span class="sr-only">{{ w.entries }}: </span><span data-count>{{ k.count }}</span></p></div>
       <p class="mt-1 flex-1 text-base text-body">{{ k.text }}</p>
       <p class="mt-3 flex flex-wrap gap-x-4"><a href="{{ base }}{{ k.index }}" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand underline hover:no-underline">{{ w.list }}<span class="sr-only">: {{ k.name }}</span></a><a href="{{ base }}{{ k.example.file }}" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand underline hover:no-underline">{{ w.example }}<span class="sr-only">: {{ k.example.title }}</span></a></p>
     </li>
@@ -42,7 +42,7 @@
 </section>
 
 <section class="gf-section" aria-labelledby="console">
-  <h2 id="console" class="gf-h2">{{ w.console }}</h2>
+  <h2 id="console" class="gf-h2"><a href="#console" class="gf-heading-link">{{ w.console }}</a></h2>
   <p class="mt-2 text-base text-body">{{ w.console_text }}</p>
   <noscript><p class="mt-3 text-base text-body">{{ w.no_script }}</p></noscript>
   <p class="gf-card mt-4 bg-neutral-primary-soft text-base text-heading" role="status" x-data="gfOffer" :data-webmcp="state" data-webmcp="webmcp_off">
@@ -54,7 +54,7 @@
   <div class="mt-6 grid gap-6">
     {%- for t in ex.tools %}
     <article id="tool-{{ t.name }}" class="{{ card }}" aria-labelledby="tool-{{ t.name }}-h" data-tool="{{ t.name }}" x-data="gfTool('{{ t.name }}', {{ t.types | json_encode() }}, {{ t.example | json_encode() }})">
-      <h3 id="tool-{{ t.name }}-h" class="flex flex-wrap items-baseline gap-x-3 text-xl font-semibold text-heading">{{ t.title }} <code class="text-sm font-normal text-body-subtle">{{ t.name }}</code></h3>
+      <h3 id="tool-{{ t.name }}-h" class="flex flex-wrap items-baseline gap-x-3 text-xl font-semibold text-heading"><a href="#tool-{{ t.name }}-h" class="gf-heading-link">{{ t.title }} <code class="text-sm font-normal text-body-subtle">{{ t.name }}</code></a></h3>
       <p class="mt-2 text-base text-body">{{ t.description }}</p>
       <form class="mt-4 grid gap-4 md:grid-cols-2" @submit.prevent="run()">
         {%- for p in t.params %}
@@ -105,7 +105,7 @@
 </section>
 
 <section class="gf-section" aria-labelledby="server">
-  <h2 id="server" class="gf-h2">{{ w.server_how }}</h2>
+  <h2 id="server" class="gf-h2"><a href="#server" class="gf-heading-link">{{ w.server_how }}</a></h2>
   <p class="mt-2 text-base text-body">{{ w.server_how_text }}</p>
   <pre tabindex="0" aria-label="{{ w.server_how }}" class="{{ code }} mt-4"><code data-config>{{ ex.config }}</code></pre>
   <p class="mt-3"><a href="{{ config.extra.repo_url }}/blob/main/scripts/mcp-server.mjs" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand underline hover:no-underline"><code>scripts/mcp-server.mjs</code></a></p>

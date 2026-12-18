@@ -11,7 +11,7 @@
       <p class="mt-3 text-base"><a href="{{ there }}" data-lang-switch hreflang="{{ other_lang }}" lang="{{ other_lang }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ trans(key="lang_name", lang=other_lang) }}</a></p>
     </div>
     <div id="site-map">
-      <h2 class="mb-3 text-base font-semibold uppercase text-heading">{{ trans(key="sections", lang=lang) }}</h2>
+      <h2 class="mb-3 text-base font-semibold uppercase text-heading"><a href="{{ base }}{{ trans(key='path_home', lang=lang) }}" class="gf-heading-link">{{ trans(key="sections", lang=lang) }}</a></h2>
       <ul class="text-base">
         {%- set order = trans(key="nav_order", lang=lang) %}{% set guide = trans(key="guide_order", lang=lang) %}{% set order = order ~ " " ~ guide %}
         {%- for k in order | split(pat=" ") %}
@@ -20,7 +20,7 @@
       </ul>
     </div>
     <div>
-      <h2 class="mb-3 text-base font-semibold uppercase text-heading">{{ aud.title }}</h2>
+      <h2 class="mb-3 text-base font-semibold uppercase text-heading"><a href="{{ base }}{{ trans(key='path_audiences', lang=lang) }}" class="gf-heading-link">{{ aud.title }}</a></h2>
       <ul class="text-base">
         {%- for it in aud.extra.items %}
         <li><a href="{{ base }}{{ it.path }}" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ it.title }}</a></li>
@@ -28,7 +28,7 @@
       </ul>
     </div>
     <div>
-      <h2 class="mb-3 text-base font-semibold uppercase text-heading">{{ ucs.title }}</h2>
+      <h2 class="mb-3 text-base font-semibold uppercase text-heading"><a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="gf-heading-link">{{ ucs.title }}</a></h2>
       <ul class="text-base">
         {%- for it in ucs.extra.items %}
         <li><a href="{{ base }}{{ it.path }}" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ it.title }}</a></li>
@@ -36,7 +36,7 @@
       </ul>
     </div>
     <div>
-      <h2 class="mb-3 text-base font-semibold uppercase text-heading">{{ trans(key="project", lang=lang) }}</h2>
+      <h2 class="mb-3 text-base font-semibold uppercase text-heading"><a href="{{ base }}{{ trans(key='path_about', lang=lang) }}" class="gf-heading-link">{{ trans(key="project", lang=lang) }}</a></h2>
       <ul class="text-base">
         {%- for k in trans(key="engineers_keys", lang=lang) | split(pat=" ") %}
         <li><a href="{{ base }}{{ trans(key='path_' ~ k, lang=lang) }}" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="nav_" ~ k, lang=lang) }}</a></li>

@@ -21,14 +21,14 @@
     <div class="gf-section grid gap-4 md:grid-cols-2">
       <section id="motives" class="gf-panel" aria-labelledby="motives-h">
         <h2 id="motives-h" class="gf-h2-box mb-4 flex items-center gap-2">
-          <svg class="h-5 w-5 text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.01 6.001C6.5 1 1 8 5.782 13.001L12.011 20l6.23-7C23 8 17.5 1 12.01 6.002Z"/></svg>
-          {{ trans(key="catalog_motives", lang=lang) }}</h2>
+          <a href="#motives-h" class="gf-heading-link inline-flex items-center gap-2"><svg class="h-5 w-5 text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.01 6.001C6.5 1 1 8 5.782 13.001L12.011 20l6.23-7C23 8 17.5 1 12.01 6.002Z"/></svg>
+          {{ trans(key="catalog_motives", lang=lang) }}</a></h2>
         <ul class="space-y-3 text-body">{% for m in ex.motives %}<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>{{ m }}</span></li>{% endfor %}</ul>
       </section>
       <section id="consequences" class="gf-panel" aria-labelledby="consequences-h">
         <h2 id="consequences-h" class="gf-h2-box mb-4 flex items-center gap-2">
-          <svg class="h-5 w-5 text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
-          {{ trans(key="catalog_consequences", lang=lang) }}</h2>
+          <a href="#consequences-h" class="gf-heading-link inline-flex items-center gap-2"><svg class="h-5 w-5 text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
+          {{ trans(key="catalog_consequences", lang=lang) }}</a></h2>
         <ul class="space-y-3 text-body">{% for c in ex.consequences %}<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>{{ c }}</span></li>{% endfor %}</ul>
       </section>
     </div>
@@ -40,7 +40,7 @@
     {%- endif %}
     {%- if ex.steps | length > 0 %}
     <section id="steps" class="gf-section" aria-labelledby="steps-h">
-      <h2 id="steps-h" class="gf-h2 mb-4">{{ trans(key="catalog_steps", lang=lang) }}</h2>
+      <h2 id="steps-h" class="gf-h2 mb-4"><a href="#steps-h" class="gf-heading-link">{{ trans(key="catalog_steps", lang=lang) }}</a></h2>
       <ol class="relative space-y-6 border-s border-default ms-4">
         {%- for s in ex.steps %}
         <li class="ms-8"><span class="absolute -start-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-softer text-sm font-bold text-fg-brand ring-4 ring-neutral-primary dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><p class="pt-1 text-body">{{ s }}</p></li>
@@ -49,7 +49,7 @@
     </section>
     {%- endif %}
     <section id="context" class="gf-section" aria-labelledby="context-h">
-      <h2 id="context-h" class="gf-h2 mb-4">{{ trans(key="diagram_moment", lang=lang) }}</h2>
+      <h2 id="context-h" class="gf-h2 mb-4"><a href="#context-h" class="gf-heading-link">{{ trans(key="diagram_moment", lang=lang) }}</a></h2>
       {% set g_src = ex.graph_src %}{% set g_max = 0 %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
     </section>
   </div>
@@ -73,14 +73,14 @@
 {% include "gf/parts/moments.html" %}
 {%- if ex.trace | length > 0 %}
 <section id="trace" class="gf-section" aria-labelledby="trace-h">
-  <h2 id="trace-h" class="gf-h2 mb-2">{{ trans(key="catalog_trace", lang=lang) }}</h2>
+  <h2 id="trace-h" class="gf-h2 mb-2"><a href="#trace-h" class="gf-heading-link">{{ trans(key="catalog_trace", lang=lang) }}</a></h2>
   <p class="mb-3 text-sm text-body-subtle">{{ trans(key="catalog_trace_note", lang=lang) }}</p>
   <ul class="flex flex-wrap gap-2">{% for t in ex.trace %}<li class="rounded-base border border-default bg-neutral-primary px-3 py-2 text-sm"><span class="font-medium text-heading">{{ t.label }}</span> <code class="ms-1 text-sm text-body-subtle">{{ t.id }}</code></li>{% endfor %}</ul>
 </section>
 {%- endif %}
 {%- if ex.faq | length > 0 %}
 <section id="faq" class="gf-section" aria-labelledby="faq-h">
-  <h2 id="faq-h" class="gf-h2 mb-3">{{ trans(key="catalog_faq", lang=lang) }}</h2>
+  <h2 id="faq-h" class="gf-h2 mb-3"><a href="#faq-h" class="gf-heading-link">{{ trans(key="catalog_faq", lang=lang) }}</a></h2>
   <div class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
     {%- for q in ex.faq %}
     <details class="group p-4"><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-medium text-heading">{{ q.q }}<svg class="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg></summary><p class="mt-2 text-body">{{ q.a }}</p></details>

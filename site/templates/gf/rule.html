@@ -11,7 +11,7 @@
   <p class="mt-3 text-lg text-body">{{ ctx.description }}</p>
 </header>
 <section class="gf-section" aria-labelledby="diagram" data-diagram>
-  <h2 id="diagram" class="gf-h2 mb-3">{{ trans(key="diagram_rule", lang=lang) }}</h2>
+  <h2 id="diagram" class="gf-h2 mb-3"><a href="#diagram" class="gf-heading-link">{{ trans(key="diagram_rule", lang=lang) }}</a></h2>
   {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
 </section>
 <div class="overflow-x-auto rounded-base border border-default">
@@ -25,7 +25,7 @@
 </div>
 {%- set w = ex.words %}
 <section class="gf-section" id="examples" aria-labelledby="examples-h" data-rule-examples>
-  <h2 id="examples-h" class="gf-h2 mb-2">{{ w.examples_h }}</h2>
+  <h2 id="examples-h" class="gf-h2 mb-2"><a href="#examples-h" class="gf-heading-link">{{ w.examples_h }}</a></h2>
   {%- if ex.proposed %}
   <p class="gf-card bg-neutral-secondary-soft text-base text-body" data-proposed>{{ w.proposed }}</p>
   {%- elif ex.examples is defined %}
@@ -55,7 +55,7 @@
     {%- endfor %}
   </div>
   <div class="gf-card mt-6 bg-neutral-secondary-soft" x-data="gfRuleRun('{{ base }}{{ ex.examples_data }}', {{ ex.examples | length }}, {{ ex.ends | json_encode() }})" data-rule-run data-js>
-    <h3 class="text-lg font-semibold text-heading">{{ w.try_h }}</h3>
+    <h3 id="try" class="text-lg font-semibold text-heading"><a href="#try" class="gf-heading-link">{{ w.try_h }}</a></h3>
     <p class="mt-1 text-base text-body">{{ w.try_lead }}</p>
     <fieldset class="mt-3">
       <legend class="text-sm font-medium text-heading">{{ w.example }}</legend>
@@ -94,11 +94,11 @@
 {% set g_focus = "" %}{% include "gf/parts/moments.html" %}
 {%- endif %}
 <section class="gf-section" id="engine" aria-labelledby="eng">
-  <h2 id="eng" class="gf-h2 mb-2">{{ trans(key="engine_rules", lang=lang) }}</h2>
+  <h2 id="eng" class="gf-h2 mb-2"><a href="#eng" class="gf-heading-link">{{ trans(key="engine_rules", lang=lang) }}</a></h2>
   <ul class="flex flex-wrap gap-2">{% for e in ex.engine_rules %}<li><code class="break-all rounded-base bg-neutral-secondary-medium px-2 py-1 text-base sm:text-sm text-heading">{{ e }}{% if e is ending_with(pat=".") %}*{% endif %}</code></li>{% endfor %}</ul>
 </section>
 <section class="gf-section" id="evidence" aria-labelledby="evd">
-  <h2 id="evd" class="gf-h2 mb-2">{{ trans(key="evidence", lang=lang) }}</h2>
+  <h2 id="evd" class="gf-h2 mb-2"><a href="#evd" class="gf-heading-link">{{ trans(key="evidence", lang=lang) }}</a></h2>
   <dl class="grid gap-x-4 gap-y-2 text-base sm:text-sm sm:grid-cols-[12rem_1fr]">
     {%- if ex.enforced is defined and ex.enforced.function is defined %}
     <dt class="text-body-subtle">{{ w.function }}</dt><dd><a class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand underline hover:no-underline" href="{{ ex.enforced.function.url }}" data-enforced="function">{{ ex.enforced.function.name }} ({{ ex.enforced.function.path }}:{{ ex.enforced.function.line }})</a></dd>
@@ -113,7 +113,7 @@
 </section>
 {%- if ex.applied | length > 0 %}
 <section class="gf-section" id="applied" aria-labelledby="app">
-  <h2 id="app" class="gf-h2 mb-3">{{ trans(key="related_use_cases", lang=lang) }}</h2>
+  <h2 id="app" class="gf-h2 mb-3"><a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="gf-heading-link">{{ trans(key="related_use_cases", lang=lang) }}</a></h2>
   <ul class="space-y-3">
     {%- for u in ex.applied %}
     <li class="gf-card">

@@ -13,7 +13,7 @@
     with its status and source, every connection linking both ends. -#}
 {%- set g = load_data(path="static/" ~ ex.graph_src, format="json") %}
 <section class="gf-section" aria-labelledby="parts" data-arch-graph="{{ g.plan }}">
-  <h2 id="parts" class="gf-h2 mb-3">{{ trans(key="arch_parts", lang=lang) }}</h2>
+  <h2 id="parts" class="gf-h2 mb-3"><a href="#parts" class="gf-heading-link">{{ trans(key="arch_parts", lang=lang) }}</a></h2>
   <ul class="grid gap-3 sm:grid-cols-2">
     {%- for n in g.nodes %}
     <li id="part-{{ n.id }}" class="gf-card bg-neutral-primary-soft target:border-brand target:ring-2 target:ring-brand" data-node="{{ n.id }}" data-kind="{{ n.kind }}">
@@ -24,7 +24,7 @@
     </li>
     {%- endfor %}
   </ul>
-  <h3 class="mb-2 mt-6 text-lg font-semibold text-heading">{{ trans(key="arch_links", lang=lang) }}</h3>
+  <h3 id="links" class="mb-2 mt-6 text-lg font-semibold text-heading"><a href="#links" class="gf-heading-link">{{ trans(key="arch_links", lang=lang) }}</a></h3>
   <ul class="divide-y divide-default rounded-base border border-default">
     {%- for e in g.edges %}
     <li class="px-4 py-1" data-edge="{{ e.id }}">
@@ -36,7 +36,7 @@
   <p class="mt-3"><a class="inline-flex min-h-11 items-center text-base sm:text-sm text-fg-brand underline hover:no-underline" href="{{ base }}{{ ex.graph_src }}" data-graph-json>{{ trans(key="arch_data", lang=lang) }}</a></p>
 </section>
 <section class="gf-section" aria-labelledby="src">
-  <h2 id="src" class="gf-h2 mb-2">{{ trans(key="evidence", lang=lang) }}</h2>
+  <h2 id="src" class="gf-h2 mb-2"><a href="#src" class="gf-heading-link">{{ trans(key="evidence", lang=lang) }}</a></h2>
   <ul class="text-base sm:text-sm">
     {%- for s in ex.sources %}<li><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ s.url }}">{{ s.path }}</a></li>{% endfor %}
     <li><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ ex.adr.url }}">{{ ex.adr.path }}</a></li>
