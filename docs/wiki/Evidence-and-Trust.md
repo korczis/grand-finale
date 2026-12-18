@@ -115,7 +115,14 @@ names each channel without a report, and the moment its reports stop.
   silence an escalation may follow.
 - Fewer: `unknown` (`window.unknown_observation`), which pauses.
 
-A report that arrives after the window has decided does not change that decision.
+**A late report of an outage withdraws the silence.** When a report received after the decision says
+that a counted channel was not healthy in the window, the channel stops counting
+(`evidence.accepted.late_outage`). With fewer than `min_healthy_channels` left, the cycle pauses at
+that moment (`pause.silence_withdrawn`), whether the friends are being asked, the servers are agreeing
+or the hold is running; a tie with the end of the hold goes to the pause. After the effect the report
+is only recorded (`evidence.late_outage.after_effect`). A monitor that takes its warning back restores
+nothing. Any other report that arrives after the decision changes nothing. See
+[ADR 0017](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0017-a-late-outage-report-withdraws-the-silence.md).
 
 A challenge whose channels are all reported down when it is due is `unknown`
 (`challenge.no_channel`).

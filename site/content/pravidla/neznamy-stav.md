@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/rules/unknown-is-not-silence/"
 alt_lang = "en"
-engine_rules = ["window.unknown_observation", "window.elapsed_healthy"]
+engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "unknown-is-not-silence"
 kind = "rule"
@@ -477,7 +477,7 @@ text = "Aspoň `min_healthy_channels` [kanálů](/grand-finale/slovnik/#channel)
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Monitory kanálů (v této verzi simulátor); hlášení doručené po konci okna se nepočítá."
+text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/grand-finale/slovnik/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -492,7 +492,7 @@ text = "`elapsed` ([ověřené mlčení](/grand-finale/slovnik/#verified-silence
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje [účinek](/grand-finale/slovnik/#action)."
+text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje účinek. Hlášení o výpadku, které přijde až po účinku, se jen zaznamená."
 
 [[extra.tags]]
 id = "silence"

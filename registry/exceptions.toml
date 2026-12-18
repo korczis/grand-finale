@@ -108,6 +108,72 @@ with = [
 ]
 expect = { state = "paused", cycles = ["paused"], intents = { simulated_escalation_notice = 0, simulated_release = 0 }, rules = ["window.unknown_observation"], absent_rules = ["window.elapsed_healthy"] }
 
+# I0207: two of the three channels were down on day 2, and it is said only later: while the friends
+# are asked, while the servers agree, and at the very end of the hold.
+[[run]]
+use_case = "contact-outage"
+row = "outage-said-late"
+until = "12d"
+without = [{ do = "health" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy" },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "no_contact" },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ben", observation = "no_contact" },
+  { cycle = 0, after = "2d", do = "health", channel = "ch.sms", span = "1d", status = "down", complete = false, received = "8d6h" },
+  { cycle = 0, after = "2d", do = "health", channel = "ch.email", span = "1d", status = "down", complete = false, received = "8d6h" },
+]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn"], absent_rules = ["quorum.met"] }
+
+[[run]]
+use_case = "contact-outage"
+row = "outage-said-late"
+until = "12d"
+without = [{ do = "health" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy" },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "no_contact" },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ben", observation = "no_contact" },
+  { cycle = 0, after = "2d", do = "health", channel = "ch.sms", span = "1d", status = "down", complete = false, received = "10d30m" },
+  { cycle = 0, after = "2d", do = "health", channel = "ch.email", span = "1d", status = "down", complete = false, received = "10d30m" },
+]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn"], absent_rules = ["coordination.agreed"] }
+
+[[run]]
+use_case = "contact-outage"
+row = "outage-said-late"
+until = "12d"
+without = [{ do = "health" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy" },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "no_contact" },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ben", observation = "no_contact" },
+  { cycle = 0, after = "2d", do = "health", channel = "ch.sms", span = "1d", status = "down", complete = false, received = "10d12h" },
+  { cycle = 0, after = "2d", do = "health", channel = "ch.email", span = "1d", status = "down", complete = false, received = "10d12h" },
+]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_release = 0 }, rules = ["window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn"], absent_rules = ["effect.simulated_release"] }
+
+[[run]]
+use_case = "contact-outage"
+row = "outage-said-after"
+until = "12d"
+without = [{ do = "health" }]
+with = [
+  { cycle = 0, after = "0h", do = "health", channel = "ch.email", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.sms", span = "7d", status = "healthy" },
+  { cycle = 0, after = "0h", do = "health", channel = "ch.git", span = "7d", status = "healthy" },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ana", observation = "no_contact" },
+  { cycle = 0, after = "8d", do = "attest", friend = "friend.ben", observation = "no_contact" },
+  { cycle = 0, after = "2d", do = "health", channel = "ch.sms", span = "1d", status = "down", complete = false, received = "11d6h" },
+  { cycle = 0, after = "2d", do = "health", channel = "ch.email", span = "1d", status = "down", complete = false, received = "11d6h" },
+]
+expect = { state = "effected", cycles = ["effected"], intents = { simulated_release = 1 }, rules = ["evidence.late_outage.after_effect"], absent_rules = ["pause.silence_withdrawn"] }
+
 [[run]]
 use_case = "confidential-bundle"
 row = "stand-down-other-key"

@@ -75,13 +75,16 @@ pub enum Act {
     LinkFetch { channel: String },
     /// Routine activity: a commit, a scheduled post, a hashtag, a chain transaction.
     Activity { source: String },
-    /// A channel monitor reports health for [after, after + span).
+    /// A channel monitor reports health for [after, after + span). It is received once it can be
+    /// true, or later: `received` after the cycle opened.
     Health {
         channel: String,
         span: String,
         status: HealthStatus,
         #[serde(default = "yes")]
         complete: bool,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        received: Option<String>,
     },
     /// A friend attests for this cycle's escalation.
     Attest {
@@ -391,6 +394,10 @@ fn at_window_ends(trace: &Trace, pending: &mut Vec<Pending>) -> bool {
             continue;
         };
         let start = parse_instant(from).expect("written by the simulator");
+        // A report that is late on purpose stays late.
+        if parse_instant(to).ok() != Some(p.at) {
+            continue;
+        }
         let Some(&end) = ends.range(start + 1..p.at).next() else {
             continue;
         };
@@ -531,6 +538,7 @@ fn materialize(
             span,
             status,
             complete,
+            received,
         } => {
             let to = at + parse_span(span).map_err(|x| x.0)?;
             let report = Evidence::ChannelHealth {
@@ -543,7 +551,12 @@ fn materialize(
             // A monitor says at once that something is wrong. That all was well it can say only
             // once the span is over; `at_window_ends` splits it where a window needs it earlier.
             let all_well = *status == HealthStatus::Healthy && *complete;
-            return Ok(vec![(if all_well { to } else { at }, report)]);
+            let known = if all_well { to } else { at };
+            let said = match received {
+                Some(after) => open + parse_span(after).map_err(|x| x.0)?,
+                None => known,
+            };
+            return Ok(vec![(said.max(known), report)]);
         }
         Act::Attest {
             friend,

@@ -255,6 +255,18 @@ struct Settled {
     said: Vec<(String, Observed)>,
 }
 
+/// What a window's `elapsed` stands on: the channels that were vouched for, the span they were
+/// vouched for, and how many of them the plan needs. An outage reported later takes one away.
+struct Vouched {
+    node: String,
+    from: Instant,
+    to: Instant,
+    channels: BTreeSet<String>,
+    need: usize,
+    /// The first log entry the window's decision did not read.
+    read: usize,
+}
+
 struct ChallengeInfo {
     nonce: String,
     purpose: String,
@@ -305,6 +317,8 @@ struct Ev<'p> {
     last_window: Option<(i64, i64, i64, i64)>,
     /// Challenges issued in the cycle being evaluated.
     challenges: BTreeMap<String, ChallengeInfo>,
+    /// The windows this cycle passed as verified silence.
+    vouched: Vec<Vouched>,
 }
 
 impl<'p> Ev<'p> {
@@ -422,17 +436,104 @@ impl<'p> Ev<'p> {
         }
     }
 
-    /// Look for a stand-down in [from, to] (inclusive end: a tie goes to the stand-down).
-    fn find_cancel(
+    /// A true report of an outage during a window this cycle passed as verified silence (I0207). It
+    /// takes its channel away from that window for good: a monitor that corrects itself again gives
+    /// nothing back.
+    fn note_outage(&mut self, cycle: u32, node: &str, position: usize) {
+        let (seq, at) = (self.log[position].seq, self.log[position].at);
+        for (window, channel, left, need) in self.withdraw(position) {
+            self.ev(
+                at,
+                Some(cycle),
+                Some(node),
+                "accepted",
+                "evidence.accepted.late_outage",
+                format!("{channel} was not healthy for the whole of {window} after all: {left} verified channel(s) left, {need} needed"),
+                Some(seq),
+            );
+        }
+    }
+
+    /// When a window already passed has fewer verified channels left than the plan needs, its
+    /// silence was never verified, and the cycle pauses before any effect.
+    fn pause_unverified(
         &mut self,
         cycle: u32,
         node: &str,
-        from: Instant,
-        to_inclusive: Instant,
-    ) -> Option<Instant> {
-        let first = self.log.partition_point(|e| e.at < from);
-        let end = self.log.partition_point(|e| e.at <= to_inclusive);
-        self.cancel_among(cycle, node, first..end)
+        at: Instant,
+        summary: &mut CycleSummary,
+    ) -> Option<End> {
+        let short = self.vouched.iter().find(|v| v.channels.len() < v.need)?;
+        let window = short.node.clone();
+        self.ev(
+            at,
+            Some(cycle),
+            Some(node),
+            "status",
+            "pause.silence_withdrawn",
+            format!("the silence in {window} is no longer verified: safe pause before any effect"),
+            None,
+        );
+        summary.path.push(Step {
+            node: node.into(),
+            kind: self.plan.node(node).map_or("", |n| n.spec.kind()).into(),
+            outcome: "paused".into(),
+            at: format_instant(at),
+        });
+        Some(End::Paused {
+            node: node.into(),
+            reason: format!("{window}: an outage reported late left too few verified channels"),
+        })
+    }
+
+    /// Read one log entry for an outage, and stop on it when it leaves a silence unverified.
+    fn outage(
+        &mut self,
+        cycle: u32,
+        node: &str,
+        position: usize,
+        summary: &mut CycleSummary,
+    ) -> Option<End> {
+        self.note_outage(cycle, node, position);
+        self.pause_unverified(cycle, node, self.log[position].at, summary)
+    }
+
+    /// Take away the channels this log entry says were not healthy in a window already passed:
+    /// the window, the channel, how many remain and how many the plan needs.
+    fn withdraw(&mut self, position: usize) -> Vec<(String, String, usize, usize)> {
+        let e = &self.log[position];
+        let Evidence::ChannelHealth { channel, .. } = e.ev else {
+            return Vec::new();
+        };
+        let mut taken = Vec::new();
+        for v in self.vouched.iter_mut().filter(|v| position >= v.read) {
+            let mut said = Observed::new(v.from, v.to);
+            said.add(channel, e);
+            if said.failed && v.channels.remove(channel) {
+                taken.push((v.node.clone(), channel.clone(), v.channels.len(), v.need));
+            }
+        }
+        taken
+    }
+
+    /// What stops the cycle among these positions of the log: the first stand-down, or the first
+    /// outage that leaves the silence of a window already passed unverified.
+    fn stop_among(
+        &mut self,
+        cycle: u32,
+        node: &str,
+        positions: std::ops::Range<usize>,
+        summary: &mut CycleSummary,
+    ) -> Option<End> {
+        for i in positions {
+            if let Some(at) = self.cancel_among(cycle, node, i..i + 1) {
+                return Some(End::Cancelled { at });
+            }
+            if let Some(paused) = self.outage(cycle, node, i, summary) {
+                return Some(paused);
+            }
+        }
+        None
     }
 
     /// The first stand-down among these positions of the log.
@@ -586,6 +687,7 @@ impl<'p> Ev<'p> {
         let mut t = open;
         let mut node = plan.schedule().expect("validated").id.clone();
         self.challenges.clear();
+        self.vouched.clear();
         let mut attests: BTreeMap<String, AttestResult> = BTreeMap::new();
         let mut path: Vec<(String, String, String)> = Vec::new();
         self.ev(
@@ -715,6 +817,9 @@ impl<'p> Ev<'p> {
                     // apart here: a policy reads how many refusals a window saw.
                     let mut refused_sos: Vec<&Evidence> = Vec::new();
                     for i in self.entries_in(ws, we) {
+                        // While this window is open the principal may still answer or call for help,
+                        // so an outage in an earlier one is noted here and acts at the end.
+                        self.note_outage(k, &node, i);
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
                         if let Some(r) = self.cancel_valid(k, ev) {
                             if r.is_ok() {
@@ -870,6 +975,8 @@ impl<'p> Ev<'p> {
                             "a verified SOS: only a class A safety notice may follow",
                             None,
                         );
+                        // A call for help stands on no silence: no report about a channel stops it.
+                        self.vouched.clear();
                         "sos".into()
                     } else if let Some(at) = confirmed_at {
                         t = at;
@@ -894,13 +1001,16 @@ impl<'p> Ev<'p> {
                             why: "waiting for a deliberate confirmation".into(),
                         };
                     } else {
+                        if let Some(paused) = self.pause_unverified(k, &node, we, summary) {
+                            return paused;
+                        }
                         let settled = self.settled(&ch.channels, ws, we);
                         // What the principal sends while the reports are awaited still counts: the
                         // next step reads the log from the decision on.
                         let ended = self.log.partition_point(|e| e.at < we);
                         let read = settled.as_ref().map_or(self.log.len(), |s| s.read);
-                        if let Some(at) = self.cancel_among(k, &node, ended..read) {
-                            return End::Cancelled { at };
+                        if let Some(stopped) = self.stop_among(k, &node, ended..read, summary) {
+                            return stopped;
                         }
                         let Some(Settled { at, said, .. }) = settled else {
                             return End::Pending {
@@ -926,6 +1036,18 @@ impl<'p> Ev<'p> {
                         self.last_window =
                             Some((healthy as i64, ch.channels.len() as i64, activity, rejected));
                         if healthy >= need {
+                            self.vouched.push(Vouched {
+                                node: node.clone(),
+                                from: ws,
+                                to: we,
+                                channels: said
+                                    .iter()
+                                    .filter(|(_, o)| o.said() == Some(true))
+                                    .map(|(c, _)| c.clone())
+                                    .collect(),
+                                need,
+                                read,
+                            });
                             self.ev(
                                 t,
                                 Some(k),
@@ -1088,6 +1210,9 @@ impl<'p> Ev<'p> {
                                 Some(seq),
                             );
                             return End::Cancelled { at };
+                        }
+                        if let Some(paused) = self.outage(k, &node, i, summary) {
+                            return paused;
                         }
                         let Evidence::Attestation {
                             friend,
@@ -1563,6 +1688,9 @@ impl<'p> Ev<'p> {
                     self.ev(at, Some(k), Some(node), "accepted", rule, detail, Some(seq));
                     return End::Cancelled { at };
                 }
+                if let Some(paused) = self.outage(k, node, i, summary) {
+                    return paused;
+                }
                 // A server that disagrees or votes hold fails the round, but not the principal's
                 // right to stop it: the rest of the round is still read for a stand-down.
                 if disputed.is_some() {
@@ -1725,8 +1853,11 @@ impl<'p> Ev<'p> {
             format!("coordinators agree; hold until {}", format_instant(he)),
             None,
         );
-        if let Some(at) = self.find_cancel(k, node, agreed, he) {
-            return End::Cancelled { at };
+        // The end of the hold is inside: a tie goes to the stop.
+        let held =
+            self.log.partition_point(|e| e.at < agreed)..self.log.partition_point(|e| e.at <= he);
+        if let Some(stopped) = self.stop_among(k, node, held, summary) {
+            return stopped;
         }
         if he > self.now {
             return End::Pending {
@@ -1806,6 +1937,21 @@ impl<'p> Ev<'p> {
                 Some(seq),
             );
         }
+        // So is a late outage: the effect was decided on the reports there were.
+        for i in self.log.partition_point(|e| e.at <= he)..self.log.len() {
+            let (seq, at) = (self.log[i].seq, self.log[i].at);
+            for (window, channel, ..) in self.withdraw(i) {
+                self.ev(
+                    at,
+                    Some(k),
+                    Some(node),
+                    "late",
+                    "evidence.late_outage.after_effect",
+                    format!("{channel} was not healthy for the whole of {window}: reported after the simulated effect, the effect stands"),
+                    Some(seq),
+                );
+            }
+        }
         End::Effected { at: he }
     }
 }
@@ -1831,6 +1977,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
         every: 0,
         first: 0,
         last_window: None,
+        vouched: Vec::new(),
         challenges: BTreeMap::new(),
     };
     let mut cycles: Vec<CycleSummary> = Vec::new();

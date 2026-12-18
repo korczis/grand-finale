@@ -29,6 +29,16 @@ cs = "Pozdní platná odpověď: odvolání"
 en = "Valid late reply: stand-down"
 
 [[label]]
+id = "evidence.accepted.late_outage"
+cs = "Pozdní zpráva: kanál v okně nefungoval"
+en = "Late report: a channel was down in the window"
+
+[[label]]
+id = "evidence.late_outage.after_effect"
+cs = "Zpráva o výpadku po účinku: jen záznam"
+en = "Outage reported after the effect: recorded only"
+
+[[label]]
 id = "evidence.duplicate"
 cs = "Duplicitní záznam započten jednou"
 en = "Duplicate entry counted once"
@@ -176,6 +186,11 @@ id = "cycle."
 match = "prefix"
 cs = "Cyklus uzavřen"
 en = "The cycle closes"
+
+[[label]]
+id = "pause.silence_withdrawn"
+cs = "Mlčení už není ověřené: plán se pozastavil"
+en = "The silence is no longer verified: the plan pauses"
 
 [[label]]
 id = "pause."
