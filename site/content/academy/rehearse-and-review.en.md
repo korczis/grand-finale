@@ -8,7 +8,6 @@ weight = 6
 [extra]
 alt = "akademie/zkouska-a-revize/"
 alt_lang = "cs"
-answer = "No. A simulation demonstrates behaviour in the tested case with synthetic data, not production readiness."
 graphs = ["gen/graph/journalist-cautious.en.json", "gen/graph/journalist.en.json"]
 id = "rehearse-then-review"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "One scenario passed. Does that establish that production channels and 
 title_tag = "Rehearse your plan before you trust it · Grand Finale"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
@@ -75,7 +74,7 @@ state_label = "Paused"
 title = "The same silence, a more cautious rule"
 
 [extra.cases.use_case]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -122,7 +121,7 @@ state_label = "Paused"
 title = "Forged and replayed replies"
 
 [extra.cases.use_case]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -169,11 +168,26 @@ state_label = "Paused"
 title = "Contact outage: unknown, not escalation"
 
 [extra.cases.use_case]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.choices]]
+right = false
+text = "Yes, the engine decides the same way every time."
+why = "The same input gives the same result, but only for this situation. The simulation uses no real channels and no real encryption."
+
+[[extra.choices]]
+right = true
+text = "No, it shows only the behaviour in this situation."
+why = "A simulation demonstrates behaviour in the tested case with synthetic data, not production readiness. Even the handover at its end is only a record; nothing is sent."
+
+[[extra.choices]]
+right = false
+text = "Yes, once every scenario passes."
+why = "Even all scenarios together do not test what they leave out: real providers, keys and people."
 
 [[extra.connectors]]
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
@@ -281,6 +295,14 @@ id = "recipient-and-control"
 minutes = 6
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Recovery after a lost connection"
+label = "Simulated effect (nothing is sent)"
+offset = "+12d1h"
+path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
+timeline = "gen/timeline-partition-recovery.svg"
+title = "Recovery after a lost connection"
 
 [[extra.rules]]
 description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."

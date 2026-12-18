@@ -81,7 +81,7 @@ state_label = "Předáno"
 title = "Předání digitálního archivu určenému příjemci"
 
 [extra.cases.use_case]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -165,14 +165,14 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.related.items]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"

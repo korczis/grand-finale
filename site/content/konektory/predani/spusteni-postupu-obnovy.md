@@ -35,14 +35,14 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -293,21 +293,21 @@ id = "q2"
 q = "Proč se postup sám neopakuje, když selže?"
 
 [[extra.use_cases]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.use_cases]]
-description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.use_cases]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"

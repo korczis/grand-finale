@@ -42,7 +42,7 @@ graph_src = "gen/graph/journalist.cs.json"
 id = "trusted-contacts"
 kind = "feature"
 lang = "cs"
-limits = "Rotace klíčů přátel uprostřed cyklu je návrh."
+limits = "Rotace klíčů přátel uprostřed [cyklu](/grand-finale/slovnik/#cycle) je návrh."
 og_alt = "Důvěryhodné kontakty – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus…"
 og_image = "social/cs/feature-trusted-contacts.png"
 path = "funkce/duveryhodne-kontakty/"
@@ -57,14 +57,14 @@ path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -157,17 +157,17 @@ status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.use_cases]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
 id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 +++
-Každý přítel je ověřovatel s rolí `friend` a vlastním veřejným klíčem Ed25519. Plán se dvěma přáteli se stejným klíčem neprojde. Potvrzení nese otisk důvodu pozorování; text důvodu zůstává u přítele. Svědectví lidí je oddělené od shody serverů.
+Každý [přítel](/grand-finale/slovnik/#friend) je [ověřovatel](/grand-finale/slovnik/#verifier) s rolí `friend` a vlastním veřejným klíčem Ed25519. [Plán](/grand-finale/slovnik/#plan) se dvěma přáteli se stejným klíčem neprojde. [Potvrzení](/grand-finale/slovnik/#confirmation) nese otisk důvodu pozorování; text důvodu zůstává u přítele. [Svědectví](/grand-finale/slovnik/#attestation) lidí je oddělené od [shody serverů](/grand-finale/slovnik/#node-agreement).

@@ -34,14 +34,14 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -296,21 +296,21 @@ id = "q2"
 q = "Does the message go after the first missed check-in?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.use_cases]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"

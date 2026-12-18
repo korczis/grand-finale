@@ -10,7 +10,7 @@ alt = "en/for/self-hosters/"
 alt_lang = "en"
 at_risk = false
 decision = "Rozhoduje práh shody serverů (2 ze 3) v rámci kola; po posledním kole bez shody nastává pauza."
-helps = "Totéž rozhodovací jádro běží na serveru, v příkazové řádce i v prohlížeči a dojde ke stejnému výsledku do posledního bitu. Oprávnění hlídá plán při běhu, ne formulář."
+helps = "Totéž rozhodovací jádro běží v příkazové řádce i v prohlížeči a dojde ke stejnému výsledku do posledního bitu. Oprávnění hlídá plán při běhu, ne formulář. Servery plánu jsou zatím jen simulované."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
@@ -21,10 +21,10 @@ og_alt = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí – Kart
 og_image = "social/cs/audience-self-hosters.png"
 path = "pro-koho/integratori/"
 portrait = "img/persona-self-hosters.webp"
-situation = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
 templates = []
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -39,7 +39,7 @@ path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.also]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
@@ -696,8 +696,136 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
 
+[extra.sheet]
+else_title = "Co se může stát"
+lead = "Vít nevěří systému, který si nemůže přečíst. Než mu svěří něco skutečného, vypne v simulaci dva ze tří serverů a sleduje, co plán udělá. Zastaví se. Jeden server sám rozhodnout nesmí."
+name = "Vít"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Platné potvrzení kdykoli před účinkem cyklus uzavře."
+when = "Po platném potvrzení"
+
+[[extra.sheet.else]]
+then = "Nedosažená shoda serverů je pauza, nikdy tichý souhlas."
+when = "Při neznámém stavu"
+
+[[extra.sheet.else]]
+then = "Simulovaný účinek jde do lokální schránky jednou na identifikátor účinku, i po restartu."
+when = "Když jsou splněné podmínky účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Kolo bez shody"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Kolo bez shody"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Servery se neshodly: pauza"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce jednou provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Totéž rozhodovací jádro běží v příkazové řádce i v prohlížeči a dojde ke stejnému výsledku do posledního bitu. Oprávnění hlídá plán při běhu, ne formulář. Servery plánu jsou zatím jen simulované."]
+title = "Jak plán pomáhá"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
+title = "Krok za krokem"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["Rozhoduje práh shody serverů (2 ze 3) v rámci kola; po posledním kole bez shody nastává pauza."]
+title = "Rozhodující okamžik"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale za tebe nic neprovozuje: žádná hostovaná služba, žádné zálohy, žádný dohled nad tvými stroji."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+scenario = "no-agreement"
+
+[extra.story]
+name = "Vít"
+paragraph = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce jednou provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."
+perex = "Vít nevěří systému, který si nemůže přečíst. Než mu svěří něco skutečného, vypne v simulaci dva ze tří serverů a sleduje, co plán udělá. Zastaví se. Jeden server sám rozhodnout nesmí."
+sentence = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
+
 [extra.use_case]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"

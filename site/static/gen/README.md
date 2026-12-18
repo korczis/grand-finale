@@ -178,6 +178,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-cautious-policy.svg](timeline-cautious-policy.svg) | — |
 | [timeline-channel-outage.svg](timeline-channel-outage.svg) | — |
 | [timeline-conflicting-attestations.svg](timeline-conflicting-attestations.svg) | — |
+| [timeline-early-stand-down.svg](timeline-early-stand-down.svg) | — |
 | [timeline-family-archive-handover.svg](timeline-family-archive-handover.svg) | — |
 | [timeline-forged-and-replayed.svg](timeline-forged-and-replayed.svg) | — |
 | [timeline-forged-attestations.svg](timeline-forged-attestations.svg) | — |

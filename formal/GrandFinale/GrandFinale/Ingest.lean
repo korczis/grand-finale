@@ -8,7 +8,8 @@ monotonic receive times, duplicates, future entries"): an entry without a valid 
 refused; the first entry received after `now` stops ingestion (it does not exist yet); every
 entry up to there counts towards positions (`raw_times`); a misnumbered entry (`seq` differs from
 its index) is refused as `bad_position`; a receive time earlier than the previous accepted one is
-refused as `non_monotonic`; evidence identical to an earlier entry is a duplicate, counted once.
+refused as `non_monotonic`; evidence identical to an earlier entry is a duplicate, counted once. A
+stand-down is never a duplicate: the earlier copy may have come before its cycle opened.
 -/
 
 namespace GrandFinale
@@ -43,7 +44,7 @@ def ingestStep (now : Instant) (st : IngestSt) (e : RawEntry) : IngestSt :=
     let st1 := { st with raw := st.raw ++ [t] }
     if e.seq != st.idx then { st1 with idx := st.idx + 1 }
     else if before st.last t then { st1 with idx := st.idx + 1 }
-    else if st.log.any (fun x => x.ev == e.ev) then
+    else if st.log.any (fun x => x.ev == e.ev) && !e.ev.isCancel then
       { st1 with last := some t, idx := st.idx + 1 }
     else
       { st1 with last := some t, idx := st.idx + 1, log := st.log ++ [⟨e.seq, t, e.ev⟩] }
@@ -54,12 +55,12 @@ def ingest (now : Instant) (raw : List RawEntry) : IngestSt :=
 
 /-- Well-formed ingest state (INV-014): every accepted entry was received at or before `now` and
 at or before the last accepted time; accepted entries are in non-decreasing receive time, with
-strictly increasing positions and pairwise distinct evidence; every position is below the next
+strictly increasing positions and pairwise distinct evidence except repeated stand-downs; every position is below the next
 index; and the last accepted time is not in the future. -/
 def IngestSt.WF (now : Instant) (st : IngestSt) : Prop :=
   (∀ e ∈ st.log, e.recv ≤ now) ∧
   (∀ e ∈ st.log, ∃ l, st.last = some l ∧ e.recv ≤ l) ∧
-  st.log.Pairwise (fun a b => a.recv ≤ b.recv ∧ a.seq < b.seq ∧ a.ev ≠ b.ev) ∧
+  st.log.Pairwise (fun a b => a.recv ≤ b.recv ∧ a.seq < b.seq ∧ (a.ev = b.ev → b.ev.isCancel = true)) ∧
   (∀ e ∈ st.log, e.seq < st.idx) ∧
   (∀ l, st.last = some l → l ≤ now)
 
@@ -126,14 +127,28 @@ theorem ingestStep_wf (now : Instant) (st : IngestSt) (e : RawEntry) (h : st.WF 
                 refine ⟨hB' a ha, ?_, ?_⟩
                 · rw [hseq']; exact hD a ha
                 · intro heq
-                  apply hdup
-                  rw [List.any_eq_true]
-                  exact ⟨a, ha, by simp [heq]⟩
+                  cases hc : e.ev.isCancel with
+                  | true => rfl
+                  | false =>
+                    exfalso
+                    apply hdup
+                    have hany : st.log.any (fun x => x.ev == e.ev) = true := by
+                      rw [List.any_eq_true]
+                      exact ⟨a, ha, by simpa using heq⟩
+                    simp [hany, hc]
               · intro x hx
                 rcases List.mem_append.mp hx with hx | hx
                 · exact Nat.lt_succ_of_lt (hD x hx)
                 · simp only [List.mem_singleton] at hx; subst hx; rw [hseq']; exact Nat.lt_succ_self _
               · intro l hl; simp only [Option.some.injEq] at hl; subst hl; exact htn
+
+/-- A stand-down received in order is always kept, whatever was received before it. -/
+theorem ingestStep_keeps_cancel (now : Instant) (st : IngestSt) (e : RawEntry) (t : Instant)
+    (hstop : st.stopped = false) (hrecv : e.recv = some t) (hnow : t ≤ now)
+    (hseq : e.seq = st.idx) (hlast : before st.last t = false) (hc : e.ev.isCancel = true) :
+    (⟨e.seq, t, e.ev⟩ : Entry) ∈ (ingestStep now st e).log := by
+  have hn : ¬ t > now := Int.not_lt.mpr hnow
+  simp [ingestStep, hstop, hrecv, hn, hseq, hlast, hc]
 
 theorem foldl_ingest_wf (now : Instant) :
     ∀ (raw : List RawEntry) (st : IngestSt), st.WF now → (raw.foldl (ingestStep now) st).WF now := by

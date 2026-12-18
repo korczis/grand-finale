@@ -19,17 +19,18 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 |---|---|
 | [about.html](about.html) | The About page: the project at five lengths, from registry/about.toml (xtask/src/about.rs). |
 | [academy-index.html](academy-index.html) | The bilingual learning path. |
-| [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and its situations played in place: each card and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). |
+| [academy.html](academy.html) | A lesson: educational copy, a question whose answers explain themselves without JavaScript, the engine step that decides it, and its situations played in place: each card and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
-| [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules. |
+| [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules; and the same story on one A4 sheet (?view=a4). |
 | [catalog.html](catalog.html) | A catalogue kind's index (xtask/src/catalog.rs): its lead, tabs to every other kind of the guide with their counts, and a card per entry. |
 | [connector-facet.html](connector-facet.html) | A facet of the connector atlas (kind connector-facet: every value with its explanation and count) and one value of it (kind connector-facet-value: what it means, its connectors, how they divide along the family's other facets, the sibling values, the same value in the other family and their use cases), each with a way into the explorer filtered to it. |
 | [connector.html](connector.html) | One connector, customer first: what it does for you, who it is for, what counts (or what triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next, a way into the simulation, and its derived status. |
 | [connectors-family.html](connectors-family.html) | One connector family: every connector as a card grouped by its group (complete without JavaScript), plus the explorer (search, facet filters, comparison) from js/gf-atlas.js, whose state lives in the URL. |
 | [connectors.html](connectors.html) | The connector atlas: the two families (detection, release), each with its groups and counts, derived from registry/connectors/*.toml by cargo xtask gen; each group links to its own page. |
 | [entry.html](entry.html) | One guide entry of any kind (registry/catalog/*.toml, xtask/src/catalog.rs): the lead, the explanation, why it matters and what follows, an example and steps; then the situations it happens in, played in place and opened on the entry's own moment (gfCases in js/gf-sim.js); then its trace records, questions and related pages. |
-| [faq.html](faq.html) | FAQ: every question has its own anchor. |
+| [faq.html](faq.html) | FAQ: every question has its own anchor, and every answer names the rule, feature or demonstration it rests on (the generator refuses one that names none). |
 | [feature.html](feature.html) | A feature: its real status, what it does, the plan graph with its node highlighted, its limits and where it is used; the configuration fragment read from the reference plan sits behind the "For engineers" disclosure. |
+| [glossary.html](glossary.html) | The glossary: each term at its own address, with its name in the other language, one definition and the pages that use it (collected by the generator while it links them). |
 | [home.html](home.html) | Customer-first landing. |
 | [how.html](how.html) | How it works: what the plan does in every situation the engine has run on it, the kinds of node it is made of, and the reference run as a static record; all derived. |
 | [list.html](list.html) | A section's index: its items with status or simulated state, from the generated front matter. |
@@ -37,6 +38,6 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [rule.html](rule.html) | A rule: trigger, conditions, authority, time boundary, result and exceptions as a table; the engine's rule ids; source, tests and ADR; every simulation step where it decided. |
 | [simulate.html](simulate.html) | The simulation index: every branch (one per use case, its simulated end state) and the plan editor, which runs the same engine in the browser. |
 | [simulation.html](simulation.html) | One simulation as a story (knowledge simulation-design-brief-2026-12-18): who, what happened and how it ended first; the plan graph plays the engine's steps with a narration; the proof (digest, command line, input) last. |
-| [use_case.html](use_case.html) | A use case: situation, actors and inputs, the timeline derived from its simulation, the decision table, consequences for recipients, the simulation and the rules. |
+| [use_case.html](use_case.html) | A scenario in switchable views (project.presentation-doctrine line 2, I0046): story, A4 sheet, flow, timeline, decisions, audit, legal and developer are projections of one engine run, kept in the URL as ?view=. |
 
 <!-- readme-index:end -->

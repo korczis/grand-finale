@@ -8,7 +8,6 @@ weight = 5
 [extra]
 alt = "akademie/prijemce-a-kontrola/"
 alt_lang = "cs"
-answer = "No. A valid cancellation during the hold stops the handover. After real delivery, not every consequence can be automatically reversed."
 graphs = ["gen/graph/journalist.en.json"]
 id = "recipient-and-control"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "Checks have passed, but a valid cancellation arrives during the hold. 
 title_tag = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -75,7 +74,7 @@ state_label = "Waiting"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -122,11 +121,26 @@ state_label = "Waiting"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.choices]]
+right = false
+text = "Yes, the checks have already passed."
+why = "The hold exists precisely so that the plan can still be stopped after every check."
+
+[[extra.choices]]
+right = false
+text = "Only if the friends agree with the cancellation."
+why = "A cancellation needs only your valid signature for this cycle. Neither friends nor servers approve it."
+
+[[extra.choices]]
+right = true
+text = "No, a valid cancellation stops the handover."
+why = "A cancellation during the hold closes the cycle and nothing leaves. After real delivery, not every consequence can be automatically reversed."
 
 [[extra.connectors]]
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
@@ -295,6 +309,14 @@ id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
+label = "The principal stands down: nothing happens"
+offset = "+10d12h"
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+timeline = "gen/timeline-cancel-during-hold.svg"
+title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

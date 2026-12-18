@@ -25,6 +25,13 @@ What is measured, and where:
 
 - **Story.** The registry check refuses a situation under 25 words, a deciding moment under 12
   words, steps outside 3 to 4, and a missing language.
+- **Four lengths.** Each story is told as a sentence (the hub's card and every link to the page),
+  a lead (under the title), a paragraph (the situation) and one A4 sheet (`?view=a4`, printed
+  alone). The sheet is composed from the fields above and from the engine's run. The generator
+  refuses a length outside its limits, a text over LIX 40, a duration the plan and its run do not
+  have, a hold or a "two of three" that is not the plan's, a challenge said to have arrived, an
+  effect not called simulated and a character not introduced as made up (`xtask/src/stories.rs`,
+  I0194).
 - **Limit.** Each audience says what Grand Finale does not do for its person (it is not a will,
   it protects no one in the field, it checks nothing for a friend). The registry check refuses a
   `limit` that is missing or under 8 words in either language (`limit_problems` in

@@ -1,0 +1,13 @@
+{#- Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and
+    compares its digest with the build's, and the same command for the CLI (`ex.cli`). -#}
+<div class="mt-4 flex flex-wrap items-center gap-3">
+  <button type="button" @click="run()" class="inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-run>{{ trans(key="sim_run", lang=lang) }}</button>
+  <span class="text-base" aria-live="polite" data-result>
+    <span x-show="busy" class="text-body">{{ trans(key="sim_loading", lang=lang) }}</span>
+    <span x-show="error" class="text-fg-danger-strong"><span>{{ trans(key="sim_error", lang=lang) }}: </span><span x-text="error"></span></span>
+    <span x-show="digest && match" class="text-fg-success-strong" data-match="true">✓ {{ trans(key="sim_match", lang=lang) }} (<span x-text="events"></span> {{ trans(key="sim_events", lang=lang) }})</span>
+    <span x-show="digest && !match" class="text-fg-danger-strong" data-match="false">✕ {{ trans(key="sim_mismatch", lang=lang) }} (<code x-text="digest.slice(0, 16)"></code>)</span>
+  </span>
+</div>
+<p class="mt-4 text-sm font-semibold text-heading">{{ trans(key="story_cli", lang=lang) }}</p>
+<pre class="mt-1 overflow-x-auto rounded-base bg-neutral-secondary-medium p-3 text-sm text-heading"><code data-cli>{{ ex.cli }}</code></pre>

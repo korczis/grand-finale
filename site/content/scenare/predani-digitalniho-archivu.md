@@ -9,20 +9,23 @@ weight = 1
 actors = ["Jana (vymyšlená postava)", "Její přátelé Ana, Ben a Cyril", "Tři nezávislé servery (simulované)", "Příjemce: Janin bratr"]
 alt = "en/use-cases/digital-archive-handover/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/family-archive-handover.scenario.json --json"
+editor = "simulace/"
 id = "archive-handover"
-inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná potvrzení přátel „nezastihl/a jsem ji“", "Souhlas dvou ze tří serverů v prvním kole"]
+inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná [potvrzení](/grand-finale/slovnik/#confirmation) [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem ji“", "Souhlas dvou ze tří serverů v prvním kole"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Předání digitálního archivu určenému příjemci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené…"
 og_image = "social/cs/use-case-archive-handover.png"
-outcome = "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru plán eviduje, ale žádný jeho krok ho nepředává."
+outcome = "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru [plán](/grand-finale/slovnik/#plan) eviduje, ale žádný jeho krok ho nepředává."
 path = "scenare/predani-digitalniho-archivu/"
 recipients = "Archiv dostane jen Janin bratr (v simulaci). Dcera z tohoto plánu nedostane nic: žádný jeho krok dopis nepředává a samostatné podmínky pro dopis jsou zatím jen navržené. Nikdo jiný nedostane nic."
 sim_path = "simulace/predani-digitalniho-archivu/"
 situation = "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala."
-table = [["Běžný průběh", "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala.", "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru plán eviduje, ale žádný jeho krok ho nepředává."], ["Výjimka", "Jana se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá"], ["Výjimka", "U jedné cesty nejde ověřit, že fungovala", "Neznámý stav, plán počká"], ["Výjimka", "Potvrdí jen jeden přítel", "Přátelé se neshodli, plán počká"]]
+table = [["Běžný průběh", "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala.", "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru plán eviduje, ale žádný jeho krok ho nepředává.", ["Dojde k předání (simulace)"]], ["Výjimka", "Jana se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "U dvou ze tří cest nejde ověřit, že fungovaly", "Neznámý stav, plán počká", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden přítel", "Potvrzení je málo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
 title_tag = "Předání digitálního archivu určenému příjemci · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
@@ -31,7 +34,7 @@ path = "akademie/plan-predem/"
 title = "Nejdřív rozhodni, potom nastav plán"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
@@ -910,6 +913,41 @@ id = "effect-simulated"
 path = "zpetna-vazba/simulovany-ucinek/"
 title = "Simulovaný účinek: co by se stalo, ale nestalo"
 
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "effected"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
@@ -944,6 +982,108 @@ id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
+
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Jana chce, aby rodinné fotografie dostal jednou její bratr a nikdo jiný. Samotné ticho ale nic neznamená. Plán proto nejdřív ověří, že cesty k ní fungovaly, zeptá se přátel a ještě den počká."
+name = "Jana"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Cyklus se uzavře, nic se nepředá"
+when = "Jana se ozve kdykoli před koncem ochranné lhůty"
+
+[[extra.sheet.else]]
+then = "Neznámý stav, plán počká"
+when = "U dvou ze tří cest nejde ověřit, že fungovaly"
+
+[[extra.sheet.else]]
+then = "Potvrzení je málo, plán počká"
+when = "Potvrdí jen jeden přítel"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Jana, vymyšlená postava, roky třídí rodinné fotografie, nahrávky a dopisy. Ví přesně, kdo je má jednou dostat: její bratr a nikdo jiný. Bojí se dvou věcí. Že archiv skončí zamčený za heslem, které nikdo nezná. A že ho někdo dostane omylem, jen proto, že se chvíli neozvala."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Výzva přijde každých 14 dní třemi cestami a Jana má 7 dní na odpověď. Když se neozve, smí se plán zeptat tří přátel. Dál pokračuje, jen když dva z nich podepíšou, že ji nezastihli, a když se na stejném stavu shodnou dva ze tří serverů. Nakonec běží ochranná lhůta 24 hodin. Dokud neskončí, má Jana poslední slovo."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Výzva odešla a 7 dní na ni nikdo neodpověděl. Cesty k Janě po celou dobu fungovaly, takže šlo o ověřené ticho, ne o výpadek. Ana podepsala, že Janu nezastihla, a po 6 hodinách totéž podepsal Ben. Cyril se neozval a nebylo to potřeba. Když okno přátel skončilo, dva servery se shodly. Uplynulo 24 hodin bez odvolání a archiv dostal Janin bratr, právě jednou."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Plán neví, proč Jana mlčí, a nic o tom netvrdí. Není to závěť: nepřevádí majetek ani dědická práva. Osobní dopis pro dceru v plánu je, ale žádný jeho krok ho nepředává."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+scenario = "family-archive-handover"
 
 [extra.sim]
 cycles = 1
@@ -1290,4 +1430,10 @@ waiting = "Simulovaný účinek proběhl, plán skončil"
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
+
+[extra.story]
+name = "Jana"
+paragraph = "Plán poslal Janě výzvu e-mailem, SMS a do Git repozitáře. Sedm dní neodpověděla, i když všechny tři cesty fungovaly. Plán se proto zeptal Any, Bena a Cyrila. Ana a Ben podepsali, že Janu nezastihli. Po třech dnech se okno přátel zavřelo a dva ze tří serverů potvrdily stejný stav. Pak běžela ochranná lhůta 24 hodin, ve které by Jana všechno zastavila jedním podpisem. Neozvala se, a tak archiv dostal její bratr. Archiv je vymyšlený a všechno proběhlo jen v simulaci."
+perex = "Jana chce, aby rodinné fotografie dostal jednou její bratr a nikdo jiný. Samotné ticho ale nic neznamená. Plán proto nejdřív ověří, že cesty k ní fungovaly, zeptá se přátel a ještě den počká."
+sentence = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 +++

@@ -419,7 +419,7 @@ Nejzávažnější otevřená hrozba je **provozovatel**. Kvórum i shoda jsou d
 
 ## 13. Výsledky simulací {#results}
 
-Jádro se ověřuje na 18 scénářích. Každý má předem zapsané, jak mají cykly skončit, kolik účinků smí vzniknout a která pravidla se musí použít. Otisky stop jsou součástí zveřejněných souborů a jiná kontrola odmítne změnu, po které by nesouhlasily. Tabulka ukazuje 18 situací, které web přehrává. Všechny hodnoty pocházejí ze stop jádra, ne z textu.
+Jádro se ověřuje na 19 scénářích. Každý má předem zapsané, jak mají cykly skončit, kolik účinků smí vzniknout a která pravidla se musí použít. Otisky stop jsou součástí zveřejněných souborů a jiná kontrola odmítne změnu, po které by nesouhlasily. Tabulka ukazuje 19 situací, které web přehrává. Všechny hodnoty pocházejí ze stop jádra, ne z textu.
 
 | Situace | Jak skončila | Co rozhodlo | Kdy | Otisk stopy |
 |---|---|---|---|---|
@@ -429,6 +429,7 @@ Jádro se ověřuje na 18 scénářích. Každý má předem zapsané, jak mají
 | [Opatrnější pravidlo plán zastaví](@/simulace/opatrna-politika.md) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +26d | `fe5a4b3a9e78` |
 | [Vypadne poskytovatel spojení](https://korczis.github.io/grand-finale/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d | `5af73f77a1cc` |
 | [Přítel si protiřečí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=conflicting-attestations) | Systém se zastaví a čeká na člověka | Potvrzení si odporují, shodu nelze určit | +10d | `ac49ba14fae9` |
+| [Odvolání pošleš předem a pak znovu včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=early-stand-down) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +24d12h | `a2c4aeb6a7d6` |
 | [Archiv převezme určený příjemce](@/simulace/predani-digitalniho-archivu.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `56c39fb425e0` |
 | [Někdo podvrhne tvou odpověď](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-and-replayed) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +24d | `3e4538d52f46` |
 | [Někdo se vydává za přátele](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-attestations) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `4ba3349cddd9` |

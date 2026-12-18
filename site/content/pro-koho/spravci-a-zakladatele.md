@@ -9,31 +9,31 @@ weight = 7
 alt = "en/for/maintainers-and-founders/"
 alt_lang = "en"
 at_risk = false
-decision = "Rozhoduje konec 72hodinové ochranné lhůty. Do té chvíle Marek vše zastaví podepsaným odvoláním nebo platnou, i pozdní odpovědí."
-helps = "Ty určíš, kdo a kdy. Nástupce jmenuješ předem a předání stojí na důkazech: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů plánu a ochranná lhůta. Samotné ticho nic nedokazuje. Převzetí projektu může být samo cestou útoku, proto ho jeden hlas nespustí. Zastavit ho ale jeden hlas může: stačí, aby jeden ze strážců potvrdil, že s Markem mluvil, a cyklus skončí bez předání."
+decision = "Rozhoduje konec ochranné lhůty 72 hodin. Do té chvíle Marek vše zastaví svým podpisem: odvoláním, nebo platnou odpovědí, i když přijde pozdě."
+helps = "Ty určíš, kdo a kdy. Nástupce jmenuješ předem. Předání pak stojí na důkazech: ověřené ticho, podpis dvou ze tří strážců, shoda serverů a ochranná lhůta. Samotné ticho nic nedokazuje. Převzetí projektu může být samo cestou útoku, proto ho jeden hlas nespustí. Zastavit ho ale jeden hlas může: stačí, aby jeden strážce potvrdil, že s Markem mluvil."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak větev repozitáře, která po předem dohodnuté cestě přejde k jedinému jmenovanému nástupci."
 kind = "audience"
 lang = "cs"
-limit = "Grand Finale dnes nepřevede repozitář, nepředá práva v registru balíčků ani klíče k nasazení; předání jen simuluje."
+limit = "Grand Finale dnes předání jen simuluje. Repozitář, práva v registru ani klíče k nasazení nepřevede."
 og_alt = "Projekt, který nezůstane bez správce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo…"
 og_image = "social/cs/audience-maintainers-founders.png"
 path = "pro-koho/spravci-a-zakladatele/"
 portrait = "gen/persona-successor.svg"
-situation = "Marek sám spravuje knihovnu, na které stojí desítky dalších projektů. Jen on má práva k forge, registru balíčků i nasazení. Když se odmlčí, vydání se zastaví – a kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
-steps = ["Každých 14 dní Markovi přijde výzva (dnes jen v simulaci; později e-mailem, SMS nebo podepsanou odpovědí v Git repozitáři).", "Když do 7 dnů neodpoví a aspoň dvě ze tří cest k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity. Na odpověď mají 3 dny.", "Až když dva z nich potvrdí, že ho nezastihli, a servery plánu se shodnou, začne 72hodinová ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
+steps = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když do 7 dnů neodpoví a aspoň dvě ze tří cest k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity. Na odpověď mají 3 dny.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
 title_tag = "Projekt, který nezůstane bez správce · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.also]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.also]]
-description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
@@ -276,6 +276,119 @@ path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
+[extra.sheet]
+else_title = "Co se může stát"
+lead = "Na Markově knihovně stojí desítky projektů a práva k ní má jen on. Nástupce proto jmenuje předem. Plán se nejdřív ptá Marka, pak strážců, a nakonec Markovi nechá ještě 72 hodin, aby vše zastavil."
+name = "Marek"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Cyklus se uzavře a nic se nepředá."
+when = "Po platném potvrzení"
+
+[[extra.sheet.else]]
+then = "Když nejde ověřit, že aspoň dvě ze tří cest k Markovi fungovaly, je stav neznámý: plán se pozastaví a čeká na člověka."
+when = "Při neznámém stavu"
+
+[[extra.sheet.else]]
+then = "Když platí všechny podmínky, dostane nástupce předávací postup právě jednou (zatím v simulaci). Převod repozitáře, práva v registru a klíče k nasazení jsou samostatné kroky, které dnes nic neprovede."
+when = "Když jsou splněné podmínky účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+13d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Marek, vymyšlená postava, spravuje sám knihovnu a stojí na ní desítky dalších projektů. Práva k forge, registru balíčků i nasazení má jen on. Když se odmlčí, nová verze nevyjde. A kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Ty určíš, kdo a kdy. Nástupce jmenuješ předem. Předání pak stojí na důkazech: ověřené ticho, podpis dvou ze tří strážců, shoda serverů a ochranná lhůta. Samotné ticho nic nedokazuje. Převzetí projektu může být samo cestou útoku, proto ho jeden hlas nespustí. Zastavit ho ale jeden hlas může: stačí, aby jeden strážce potvrdil, že s Markem mluvil."]
+title = "Jak plán pomáhá"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když do 7 dnů neodpoví a aspoň dvě ze tří cest k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity. Na odpověď mají 3 dny.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
+title = "Krok za krokem"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["Rozhoduje konec ochranné lhůty 72 hodin. Do té chvíle Marek vše zastaví svým podpisem: odvoláním, nebo platnou odpovědí, i když přijde pozdě."]
+title = "Rozhodující okamžik"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale dnes předání jen simuluje. Repozitář, práva v registru ani klíče k nasazení nepřevede."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+scenario = "maintainer-handover"
+
+[extra.story]
+name = "Marek"
+paragraph = "Marek, vymyšlená postava, spravuje sám knihovnu a stojí na ní desítky dalších projektů. Práva k forge, registru balíčků i nasazení má jen on. Když se odmlčí, nová verze nevyjde. A kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
+perex = "Na Markově knihovně stojí desítky projektů a práva k ní má jen on. Nástupce proto jmenuje předem. Plán se nejdřív ptá Marka, pak strážců, a nakonec Markovi nechá ještě 72 hodin, aby vše zastavil."
+sentence = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
+
 [[extra.templates]]
 editor = "simulace/?template=maintainer-handover#editor"
 id = "maintainer-founder"
@@ -354,7 +467,7 @@ node = "missed"
 text = "Cyklus se uzavře jako zmeškaný a plán to zkusí znovu v dalším cyklu."
 
 [extra.use_case]
-description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
 id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"

@@ -121,7 +121,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -176,10 +176,10 @@ status = "implemented"
 title = "Only an authorized plan revision runs"
 
 [[extra.use_cases]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 +++
-The editor shows what follows from your plan: the order things happen in, what they need, and where the plan stops by itself. It enforces nothing; the plan does that when it runs. Any change to the content voids the old signature, so a changed plan counts only once you approve it again.
+The editor shows what follows from your [plan](/grand-finale/en/glossary/#plan): the order things happen in, what they need, and where the plan stops by itself. It enforces nothing; the plan does that when it runs. Any change to the content voids the old signature, so a changed plan counts only once you approve it again.

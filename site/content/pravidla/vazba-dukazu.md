@@ -32,7 +32,7 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
@@ -69,7 +69,7 @@ n = 13
 offset = "+19d"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
@@ -182,12 +182,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Jakákoli odpověď, potvrzení přítele, potvrzení serveru nebo odvolání."
+text = "Jakákoli odpověď, [potvrzení](/grand-finale/slovnik/#confirmation) [přítele](/grand-finale/slovnik/#friend), potvrzení serveru nebo [odvolání](/grand-finale/slovnik/#stand-down)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Prohlášení se ověří v kanonické podobě GF-CJ1 proti otisku připnutému pro cyklus."
+text = "Prohlášení se ověří v kanonické podobě [GF-CJ1](/grand-finale/slovnik/#canonical-json) proti otisku připnutému pro [cyklus](/grand-finale/slovnik/#cycle)."
 
 [[extra.table]]
 key = "authority"
@@ -197,7 +197,7 @@ text = "Držitel registrovaného klíče pro danou roli."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Platnost uvedená ve výzvě."
+text = "Platnost uvedená ve [výzvě](/grand-finale/slovnik/#challenge)."
 
 [[extra.table]]
 key = "result"
@@ -218,14 +218,14 @@ path = "fixtures/scenarios/forged-and-replayed.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
 
 [[extra.use_cases]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.use_cases]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"

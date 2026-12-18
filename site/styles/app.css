@@ -92,6 +92,10 @@ main code {
 .gf-band { padding-block: clamp(3rem, 6vw, 6.5rem); }
 .gf-section-head { max-width: 54rem; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
 .gf-heading { max-width: 41rem; font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); letter-spacing: -.035em; font-weight: 720; text-wrap: balance; }
+/* A heading that leads to its page reads as a heading; hover and keyboard focus show the link. */
+.gf-heading-link { color: inherit; text-decoration: none; border-radius: .25rem; }
+.gf-heading-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.gf-heading-link:focus-visible { outline: 3px solid var(--color-fg-brand); outline-offset: 4px; }
 .gf-section-lead { max-width: 48rem; margin-top: 1rem; line-height: 1.65; font-size: var(--text-base); }
 .gf-kicker { color: var(--color-fg-brand); font-weight: 650; font-size: var(--text-sm); line-height: 1.45; letter-spacing: .025em; }
 .gf-section-head .gf-kicker { margin-bottom: .7rem; }
@@ -192,4 +196,48 @@ main code {
   .format table { display: table; overflow: visible; font-size: var(--text-xs); }
   h2, h3, figure, tr, blockquote { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
+}
+
+/* A page with a story sheet prints that sheet alone, on one A4 page, whichever view is open and in
+   either theme (gf/parts/sheet.html). Everything that neither holds the sheet nor is in it goes. */
+@page sheet {
+  size: A4;
+  margin: 13mm 15mm;
+}
+@media print {
+  body:has([data-sheet]) *:not(:has([data-sheet]), [data-sheet], [data-sheet] *) {
+    display: none !important;
+  }
+  *:has([data-sheet]) {
+    display: block !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    background: #fff !important;
+  }
+  [data-sheet] {
+    page: sheet;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: var(--print-sm);
+    line-height: 1.4;
+  }
+  [data-sheet],
+  [data-sheet] * {
+    color: #000 !important;
+    background: #fff !important;
+    border-color: #bbb !important;
+  }
+  [data-sheet] h3 { font-size: var(--print-xl); line-height: 1.2; }
+  [data-sheet] h4 { font-size: var(--print-base); }
+  [data-sheet] [data-sheet-lead] { font-size: var(--print-lg); line-height: 1.4; }
+  [data-sheet] section { break-inside: avoid; }
+  [data-sheet] [data-sheet-part] { margin-top: 3mm; }
+  [data-sheet] [data-sheet-run] { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; padding-top: 3mm; }
+  [data-sheet] :is([data-sheet-moments], [data-sheet-else], [data-sheet-source]) { font-size: var(--print-xs); line-height: 1.35; }
+  [data-sheet] [data-sheet-source] { margin-top: 4mm; }
 }

@@ -1,6 +1,6 @@
 //! Geofences as GeoJSON (I0131): every kind round-trips exactly through text, polygon rings are
-//! closed on export and opened on import, and a mismatched kind, a shape in properties, an unknown
-//! property or a bad coordinate is refused.
+//! closed on export and opened on import, and a mismatched kind, a shape in properties, a size field
+//! of another kind or a missing one, an unknown property or a bad coordinate is refused.
 
 use gf_model::safety::fence::{check_fences, FenceKind, FenceRole, Geofence};
 use gf_model::safety::geojson::*;
@@ -232,5 +232,71 @@ fn malformed_features_are_refused() {
     assert_eq!(
         (e.code.as_str(), e.path.as_str()),
         ("geojson_not_feature", "features[1]")
+    );
+}
+
+#[test]
+fn a_feature_carries_the_size_of_its_own_kind_and_of_no_other() {
+    let [circle, polygon, corridor] = [0, 1, 2].map(|i| to_geojson(&fences()[i]));
+    let refused_at = |mut f: Value, edit: &dyn Fn(&mut Value), field: &str, says: &str| {
+        edit(&mut f["properties"]);
+        let e = from_geojson(&f, "f").unwrap_err();
+        assert_eq!(
+            (e.code.as_str(), e.path.as_str()),
+            (
+                "geojson_kind_fields",
+                format!("f.properties.{field}").as_str()
+            ),
+            "{}",
+            e.message
+        );
+        assert!(e.message.contains(says), "{}", e.message);
+    };
+    let add = |field: &'static str| move |p: &mut Value| p[field] = json!(30);
+    let drop = |field: &'static str| {
+        move |p: &mut Value| {
+            p.as_object_mut().unwrap().remove(field);
+        }
+    };
+
+    // Another kind's size: a radius on a polygon or a corridor, a half width on a circle or a
+    // polygon. Each names the kind the field belongs to.
+    refused_at(
+        polygon.clone(),
+        &add("radius_m"),
+        "radius_m",
+        "belongs to a 'circle' fence",
+    );
+    refused_at(
+        corridor.clone(),
+        &add("radius_m"),
+        "radius_m",
+        "not to a 'corridor' one",
+    );
+    refused_at(
+        circle.clone(),
+        &add("half_width_m"),
+        "half_width_m",
+        "not to a 'circle' one",
+    );
+    refused_at(
+        polygon,
+        &add("half_width_m"),
+        "half_width_m",
+        "belongs to a 'corridor' fence",
+    );
+
+    // Its own size left out.
+    refused_at(
+        circle,
+        &drop("radius_m"),
+        "radius_m",
+        "a 'circle' fence carries its radius_m",
+    );
+    refused_at(
+        corridor,
+        &drop("half_width_m"),
+        "half_width_m",
+        "carries its half_width_m",
     );
 }

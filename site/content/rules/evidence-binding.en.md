@@ -32,7 +32,7 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -69,7 +69,7 @@ n = 13
 offset = "+19d"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -182,12 +182,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "Any reply, attestation, node acknowledgment or stand-down."
+text = "Any reply, [attestation](/grand-finale/en/glossary/#attestation), node acknowledgment or [stand-down](/grand-finale/en/glossary/#stand-down)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "The statement is verified in its GF-CJ1 canonical form against the digest pinned for the cycle."
+text = "The statement is verified in its [GF-CJ1](/grand-finale/en/glossary/#canonical-json) canonical form against the digest pinned for the [cycle](/grand-finale/en/glossary/#cycle)."
 
 [[extra.table]]
 key = "authority"
@@ -197,7 +197,7 @@ text = "The holder of the registered key for the role."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The expiry stated in the challenge."
+text = "The expiry stated in the [challenge](/grand-finale/en/glossary/#challenge)."
 
 [[extra.table]]
 key = "result"
@@ -218,14 +218,14 @@ path = "fixtures/scenarios/forged-and-replayed.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
 
 [[extra.use_cases]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
 [[extra.use_cases]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"

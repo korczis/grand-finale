@@ -1,0 +1,85 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "early-stand-down",
+  "title": "A stand-down sent early and again during the hold",
+  "summary": "The principal confirms cycle 0 and already signs a stand-down for cycle 1, which is not open yet and so stops nothing. In cycle 1 they fall silent, everything agrees, and the same stand-down arrives again during the hold. It is not dropped as a duplicate: cancellation wins and nothing is released.",
+  "plan": "journalist",
+  "until": "27d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.git"
+    },
+    {
+      "cycle": 0,
+      "after": "2d",
+      "do": "cancel",
+      "of_cycle": 1
+    },
+    {
+      "cycle": 1,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 1,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 1,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 1,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 1,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 1,
+      "after": "10d12h",
+      "do": "cancel"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed",
+      "cancelled"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "coordination.agreed",
+      "cancel.stand_down"
+    ],
+    "absent_rules": [
+      "evidence.duplicate"
+    ]
+  }
+}

@@ -21,9 +21,9 @@ og_alt = "A digital legacy you stay in control of – A Grand Finale card illust
 og_image = "social/en/audience-digital-legacy.png"
 path = "en/for/digital-legacy/"
 portrait = "img/persona-digital-legacy.webp"
-situation = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
-steps = ["Every 14 days a challenge reaches Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
+steps = ["Every 14 days a challenge goes out to Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
 title_tag = "A digital legacy you stay in control of · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -38,7 +38,7 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.also]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -568,6 +568,119 @@ path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
 
+[extra.sheet]
+else_title = "What can happen"
+lead = "Jana has been sorting the family archive for years and knows who should have it one day. She does not want anything to move just because she is quiet for a while. The plan asks her first, then her friends, and until the hold ends the last word is hers."
+name = "Jana"
+source = "The times and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "The cycle closes and nothing is sent."
+when = "After a valid confirmation"
+
+[[extra.sheet.else]]
+then = "If the ways to reach Jana cannot be shown to have worked, the state is unknown: the plan pauses and waits for a person."
+when = "When the state is unknown"
+
+[[extra.sheet.else]]
+then = "Once every condition holds, her brother receives the archive exactly once (simulated for now). This plan hands the letter to nobody: its one effect is the archive. Separate conditions for the letter are only proposed so far."
+when = "When the effect's conditions hold"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["You decide in advance who gets what and what must hold before anything moves. Any valid confirmation from you closes the cycle, even a late one, until the hold ends."]
+title = "How the plan helps"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Every 14 days a challenge goes out to Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
+title = "Step by step"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["The end of the 24-hour hold decides: until then Jana stops everything with a signed stand-down or a valid, even late, reply."]
+title = "The deciding moment"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale is not a will: it transfers no ownership or inheritance rights and replaces neither a notary nor inheritance proceedings."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+scenario = "family-archive-handover"
+
+[extra.story]
+name = "Jana"
+paragraph = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
+perex = "Jana has been sorting the family archive for years and knows who should have it one day. She does not want anything to move just because she is quiet for a while. The plan asks her first, then her friends, and until the hold ends the last word is hers."
+sentence = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
+
 [[extra.templates]]
 editor = "en/simulate/?template=family-archive-handover#editor"
 id = "family-legacy"
@@ -646,7 +759,7 @@ node = "missed"
 text = "The cycle closes as missed and the plan tries again next cycle."
 
 [extra.use_case]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

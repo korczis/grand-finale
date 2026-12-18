@@ -17,4 +17,18 @@ validation:
 evidence_required:
   - "the merged pull request and its green CI"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T06:33:13Z
+started_at: 2026-12-18T06:33:10Z
+started_event: sha256:acb7a113e1c4883ae65ac36e769f222fb0e45aaec7d3d4ef9e5000f9073e52e0
+verified_at: 2026-12-18T06:33:11Z
+verified_event: sha256:47342f326bfec3ae49398037692eeb9ea9c3a543ba8d7293969771103626990f
+completed_at: 2026-12-18T06:33:13Z
+completed_event: sha256:e88daed38611124a7929dfab6af13a7a7f993e1d29b9e9e7513db1e055c2caba
+evidence:
+  - covers: "the merged pull request and its green CI"
+    type: ci
+    command: "cargo test --workspace --locked (workflow ci on the merge commit)"
+    result: "PR #82 merged as 24fcad87d7d42fb3e215b106dbaf05ef24a03f05; ci run 50225664046 green on it; tests walking_home_enters_dwells_and_arrives, a_destination_without_dwell_arrives_on_entering, leaving_a_zone_exits_once_after_the_band, leaving_a_route_is_a_deviation, noise_within_the_band_never_flips_a_side pass; production serves 24fcad87d7d42fb3e215b106dbaf05ef24a03f05"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50225664046"
+    commit: 24fcad87d7d42fb3e215b106dbaf05ef24a03f05
+    recorded_at: 2026-12-18T06:33:09Z

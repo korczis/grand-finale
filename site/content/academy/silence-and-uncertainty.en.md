@@ -8,7 +8,6 @@ weight = 3
 [extra]
 alt = "akademie/ticho-a-nejistota/"
 alt_lang = "cs"
-answer = "No. Observation may be incomplete. The safe default is to mark the state unknown and wait."
 graphs = ["gen/graph/journalist.en.json"]
 id = "unknown-is-a-state"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "The SMS gateway was down and nobody replied. Is that grounds to start 
 title_tag = "Silence is not proof: what if contact fails? · Grand Finale"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -75,7 +74,7 @@ state_label = "Paused"
 title = "Contact outage: unknown, not escalation"
 
 [extra.cases.use_case]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
@@ -131,11 +130,26 @@ state_label = "Handed over"
 title = "Recovery after a lost connection"
 
 [extra.cases.use_case]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
+
+[[extra.choices]]
+right = true
+text = "No, the plan stops and waits."
+why = "Observation may be incomplete. When too few channels are verified, the engine marks the state unknown and pauses."
+
+[[extra.choices]]
+right = false
+text = "Yes, the time to answer has run out."
+why = "A deadline that passed says nothing by itself. An answer may have been sent and not arrived because of the outage."
+
+[[extra.choices]]
+right = false
+text = "Yes, a gateway outage is a warning sign."
+why = "An outage says something about the gateway, not about the person. An unknown observation is not the same as verified silence."
 
 [[extra.connectors]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
@@ -346,6 +360,14 @@ id = "confirmation-is-evidence"
 minutes = 4
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
+label = "Unknown: the observation is incomplete"
+offset = "+7d"
+path = "en/simulate/contact-outage/?step=3#s3"
+timeline = "gen/timeline-channel-outage.svg"
+title = "Contact outage: unknown, not escalation"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

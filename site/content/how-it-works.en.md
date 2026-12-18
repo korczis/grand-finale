@@ -11,7 +11,7 @@ alt_lang = "cs"
 graph = "gen/plan.svg"
 graph_src = "gen/graph/journalist.en.json"
 graphs = ["gen/graph/journalist.en.json"]
-intro = "A plan is the graph of one cycle. The scheduler repeats it; the runtime evaluates it over a log of signed evidence and produces intents only, it never sends anything by itself."
+intro = "A [plan](/grand-finale/en/glossary/#plan) is the graph of one [cycle](/grand-finale/en/glossary/#cycle). The scheduler repeats it; the runtime evaluates it over a [log of signed evidence](/grand-finale/en/glossary/#evidence-log) and produces [intents](/grand-finale/en/glossary/#intent) only, it never sends anything by itself."
 kind = "how"
 lang = "en"
 model_path = "en/architecture/plan-model/"
@@ -241,6 +241,40 @@ path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
 state_label = "Waiting"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.en.json"
+title = "You send the stand-down early, then again in time"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 21
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+24d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
 
 [[extra.cases]]
 end = "paused"

@@ -8,7 +8,6 @@ weight = 2
 [extra]
 alt = "en/academy/deliberate-check-ins/"
 alt_lang = "en"
-answer = "Ne. Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu."
 graphs = ["gen/graph/journalist.cs.json"]
 id = "confirmation-is-evidence"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "Během čekání se na sociální síti objevil naplánovaný přísp�
 title_tag = "Odpověď je víc než aktivita na internetu · Grand Finale"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -75,7 +74,7 @@ state_label = "Čeká"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
@@ -122,7 +121,7 @@ state_label = "Pozastaveno"
 title = "Aktivita není potvrzení"
 
 [extra.cases.use_case]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
@@ -169,11 +168,26 @@ state_label = "Pozastaveno"
 title = "Podvržená a znovu použitá odpověď"
 
 [extra.cases.use_case]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[[extra.choices]]
+right = false
+text = "Ano, příspěvek dokazuje, že jsi v pořádku."
+why = "Příspěvek se mohl naplánovat týdny předem. O tom, kdo a kdy ho napsal, nic nedokládá."
+
+[[extra.choices]]
+right = false
+text = "Ano, ale jen když je to tvůj účet."
+why = "Ani vlastní účet nestačí. Příspěvek neodpovídá na konkrétní výzvu tohoto cyklu a mohl ho odeslat kdokoli s přístupem k účtu."
+
+[[extra.choices]]
+right = true
+text = "Ne, neodpovídá na výzvu tohoto cyklu."
+why = "Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu. Engine takovou aktivitu zapíše a pokračuje v čekání."
 
 [[extra.connectors]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -328,6 +342,14 @@ id = "plan-before-an-absence"
 minutes = 4
 path = "akademie/plan-predem/"
 title = "Nejdřív rozhodni, potom nastav plán"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
+label = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+1d"
+path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Aktivita není potvrzení"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."

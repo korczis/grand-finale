@@ -69,8 +69,8 @@ url = "https://github.com/korczis/grand-finale/blob/main/Cargo.toml"
 path = ".ai/manifest.yaml"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/manifest.yaml"
 +++
-**AlgoGlyph** (MIT, github.com/korczis/algoglyph, revision `bc0e3f06`): the `algoglyph-kernels` crate with its `workflow` feature is a pinned dependency; the validator uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
+**AlgoGlyph** (MIT, github.com/korczis/algoglyph, [revision](/grand-finale/en/glossary/#plan-revision) `bc0e3f06`): the `algoglyph-kernels` crate with its `workflow` feature is a pinned dependency; the [validator](/grand-finale/en/glossary/#validator) uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
 
-**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): the repository is supervised by it: the `.ai/` layer (manifest `ai-repository/v1`, policy, rules), the `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` projections, the task lifecycle and decision records. A runtime integration (Grand Finale as an evidence source for Majordomus) is a design in ADR 0010.
+**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): the repository is supervised by it: the `.ai/` layer (manifest `ai-repository/v1`, `policy.yaml`, rules), the `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` projections, the task lifecycle and decision records. A runtime integration (Grand Finale as an evidence source for Majordomus) is a design in ADR 0010.
 
-**Prismatic**: no public reusable contract for this domain was found (the only public package is an Elixir SDK for another API). No "powered by Prismatic" claim; the adapter boundary and the issue stay open.
+**Prismatic**: no public reusable contract for this domain was found (the only public package is an Elixir SDK for another API). No "powered by Prismatic" claim; the [adapter](/grand-finale/en/glossary/#adapter) boundary and the issue stay open.
