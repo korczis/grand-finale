@@ -54,6 +54,8 @@ pub struct Inferred {
     pub action_paths: u64,
     /// Nodes not reachable from the schedule.
     pub unreachable: Vec<String>,
+    /// The least time from a due check-in to each action (a valid plan only).
+    pub soonest: Vec<Soonest>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -897,6 +899,9 @@ pub fn validate(plan: &Plan) -> Report {
         }
     }
 
+    if errors.is_empty() {
+        inferred.soonest = soonest(plan);
+    }
     inferred.capabilities = caps.into_iter().collect();
     let digest = plan_digest(plan);
     let authorization = match &plan.authorization {

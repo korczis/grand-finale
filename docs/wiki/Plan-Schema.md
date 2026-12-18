@@ -97,6 +97,7 @@ by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_pat
 | `inferred.order` | The evaluation order. |
 | `inferred.action_paths` | Distinct schedule-to-action paths. |
 | `inferred.unreachable` | Nodes not reachable from the schedule. |
+| `inferred.soonest` | For each action of a valid plan, the least time from a due check-in to its effect and the route that takes it. A lower bound, never a forecast. |
 
 ### Error codes
 

@@ -26,10 +26,31 @@ exactly as it is.
 | Component | Source, revision, licence | How it is used | State |
 |---|---|---|---|
 | AlgoGlyph `algoglyph-kernels` (`workflow`) | github.com/korczis/algoglyph, `bc0e3f06808d50fde423e8cbd1f7764503b0ffb8`, MIT | git dependency; `topo_order` checks acyclicity and gives the node order; `INPUT_NODE` (`input`) is a reserved node id | implemented |
+| AlgoGlyph `algoglyph-kernels` (`workflow::search`) | the same dependency and revision | Dijkstra's algorithm finds the least time from a due check-in to each action: `inferred.soonest`, one sentence with its route in the editor and in `grand-finale describe` (I0225) | implemented |
 | AlgoGlyph WASM pattern | same repository | raw C ABI (`gf_alloc`, `gf_free`, `gf_call`) without wasm-bindgen | implemented (pattern, no code copied) |
 | Majordomus | github.com/korczis/prismatic-majordomus, MIT | supervises the repository: `.ai/` layer, rules, task lifecycle, hooks, decision records | implemented (development process) |
 | Majordomus as a consumer of Grand Finale traces | — | Grand Finale's trace and evidence log as an evidence source for Majordomus | design |
 | Prismatic | no public reusable contract for this domain found | none; no "powered by Prismatic" claim | open issue |
+
+## How AlgoGlyph is integrated further (2026-12-18)
+
+The owner asked for AlgoGlyph in several ways: optional, over various channels, as a tech demo,
+sustainable, and widened if it proves itself. Every use passes these five conditions:
+
+1. **It answers a question a reader asks.** A kernel with no decision behind it is not added.
+2. **One pinned revision.** Every use compiles from the revision above. Nothing is loaded from
+   AlgoGlyph at run time, so the site works when AlgoGlyph does not; a link explains the algorithm.
+3. **Compared with something that is not the kernel.** The bound is compared with a walk over every
+   route and with every effect of every recorded run and of random evidence.
+4. **It proposes, the engine decides.** A kernel's result is derived, stays outside the plan's
+   digest and releases nothing.
+5. **It can be taken out.** One module per use (`gf_model::soonest`), behind the project's own types.
+
+The next use starts when the one before it is live and a reader or a peer asks for more: a shared
+graph form for AlgoGlyph's MCP tool `algoglyph_graph_dijkstra`, so that a second server can check
+the bound, and breadth-first search for the steps no effect can happen without. Two uses were
+refused: a Bayesian belief that a person is gone, because silence is unknown and never a
+probability (`project.silence-is-not-death`), and a kernel for graph layout, which ELK does.
 
 ## Consequences
 
