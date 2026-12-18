@@ -62,10 +62,13 @@ sequenceDiagram
   evidence position is the number of log entries received when the round opened.
 - A coordinator that acknowledges a different position has a different view of the evidence:
   `coordination.disagreement`, and the round fails. A `hold` vote fails it too
-  (`coordination.hold`).
-- A round without enough acknowledgments by its deadline fails (`coordination.round_failed`).
-  The next round can recover, for example after a partition heals. After the last failed round
-  the action pauses (`coordination.pause`).
+  (`coordination.hold`). Nothing is recorded as failed yet: until the round's deadline the
+  principal can still stand down, and the status names that deadline.
+- A round without agreement fails at its deadline (`coordination.round_failed`), and only then
+  does the next one open. It can recover, for example after a partition heals. The action pauses
+  at the deadline of the last failed round (`coordination.pause`).
+- No moment of a trace is later than the trace's own `now`, and a trace only grows: what a reader
+  saw at noon stands unchanged at the beginning of the trace they read in the evening.
 - The effect id is stable across rounds, so a retried round can never produce a second effect.
 
 **Assumptions** (ADR 0008): nodes are unavailable, or honest with a stale view. Byzantine nodes

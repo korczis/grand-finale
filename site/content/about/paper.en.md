@@ -461,7 +461,7 @@ The engine is checked against 22 scenarios. Each states in advance how its cycle
 | [You reply late](https://korczis.github.io/grand-finale/en/how-it-works/?case=late-confirmation) | Stopped by you | Valid late reply: stand-down | +8d | `659da8acd88c` |
 | [The named successor takes over the project](@/simulate/project-handover-to-successor.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +13d1h | `396c72eba151` |
 | [A damaged message and a duplicate arrive](https://korczis.github.io/grand-finale/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `0683f98e0f35` |
-| [Too few servers answer](https://korczis.github.io/grand-finale/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `363e680e083a` |
+| [Too few servers answer](https://korczis.github.io/grand-finale/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `759fdcb65e46` |
 | [The network splits and heals](https://korczis.github.io/grand-finale/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
 | [No answer after a motorcycle ride](@/simulate/no-answer-after-a-ride.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +3h12m | `f5342bf10956` |
 | [Two friends cannot reach you](https://korczis.github.io/grand-finale/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |

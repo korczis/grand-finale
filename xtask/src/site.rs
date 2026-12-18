@@ -1066,8 +1066,6 @@ pub struct Sim {
     pub plan_json: Value,
     pub scenario_json: Value,
     pub trace: Trace,
-    /// The engine's own order and times: the step each entry became (`runs::settle`).
-    pub record: Vec<(usize, String)>,
     pub opened: i64,
 }
 
@@ -1114,11 +1112,10 @@ fn simulate(root: &Path, scenario: &str) -> Result<Sim, String> {
     let plan_text =
         std::fs::read_to_string(root.join(&plan_file)).map_err(|e| format!("{plan_file}: {e}"))?;
     let plan: Plan = serde_json::from_str(&plan_text).map_err(|e| format!("{plan_file}: {e}"))?;
-    let mut r = run_scenario(&plan, &s);
+    let r = run_scenario(&plan, &s);
     if !r.failures.is_empty() {
         return Err(format!("{file}: expectation failed: {:?}", r.failures));
     }
-    let record = runs::settle(&mut r.trace.events);
     let opened = r
         .trace
         .cycles
@@ -1131,7 +1128,6 @@ fn simulate(root: &Path, scenario: &str) -> Result<Sim, String> {
         scenario_json: serde_json::from_str(&text).map_err(|e| e.to_string())?,
         plan,
         trace: r.trace,
-        record,
         opened,
     })
 }
@@ -2377,9 +2373,6 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(cases::by_moment(reg, &ctx.sims[&u.scenario], &st, lang)),
             );
             extra.insert("steps".into(), json!(st));
-            if let Some(record) = runs::record(&ctx.sims[&u.scenario], &st) {
-                extra.insert("record".into(), json!(record));
-            }
             extra.insert("sim".into(), summary.clone());
             extra.insert("sim_path".into(), json!(sim_path));
             extra.insert("views".into(), json!(SCENARIO_VIEWS));
