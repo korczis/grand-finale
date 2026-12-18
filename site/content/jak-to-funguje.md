@@ -29,11 +29,19 @@ name = "Plán kontrol"
 outcomes = ["due"]
 text = "Otevře každý cyklus podle deklarovaného opakování."
 
+[[extra.node_kinds.steps]]
+label = "Začíná nový cyklus"
+n = 1
+
 [[extra.node_kinds]]
 kind = "challenge"
 name = "Výzva k ozvání"
 outcomes = ["issued", "unknown"]
 text = "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech."
+
+[[extra.node_kinds.steps]]
+label = "Výzva odeslána (simulovaně)"
+n = 2
 
 [[extra.node_kinds]]
 kind = "window"
@@ -41,11 +49,19 @@ name = "Čas na odpověď"
 outcomes = ["confirmed", "elapsed", "unknown"]
 text = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
 
+[[extra.node_kinds.steps]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+
 [[extra.node_kinds]]
 kind = "branch"
 name = "Rozhodne pravidlo"
 outcomes = ["unknown"]
 text = "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav."
+
+[[extra.node_kinds.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
 
 [[extra.node_kinds]]
 kind = "attestation"
@@ -53,11 +69,39 @@ name = "Dotaz na přátele"
 outcomes = ["contact", "collected", "unknown"]
 text = "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení."
 
+[[extra.node_kinds.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 5
+
+[[extra.node_kinds.steps]]
+label = "Požádáni registrovaní přátelé"
+n = 6
+
+[[extra.node_kinds.steps]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 7
+
+[[extra.node_kinds.steps]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 8
+
+[[extra.node_kinds.steps]]
+label = "Okno přátel skončilo"
+n = 9
+
 [[extra.node_kinds]]
 kind = "quorum"
 name = "Shoda přátel"
 outcomes = ["met", "unmet", "unknown"]
 text = "k různých přátel potvrdilo, že tě nezastihli."
+
+[[extra.node_kinds.steps]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 10
+
+[[extra.node_kinds.steps]]
+label = "Shoda přátel splněna"
+n = 11
 
 [[extra.node_kinds]]
 kind = "action"
@@ -65,16 +109,38 @@ name = "Předem schválený účinek"
 outcomes = []
 text = "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě."
 
+[[extra.node_kinds.steps]]
+label = "Začíná kolo shody serverů"
+n = 12
+
+[[extra.node_kinds.steps]]
+label = "Server plánu potvrzuje stejný stav"
+n = 13
+
+[[extra.node_kinds.steps]]
+label = "Server plánu potvrzuje stejný stav"
+n = 14
+
+[[extra.node_kinds.steps]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+
+[[extra.node_kinds.steps]]
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+
 [[extra.node_kinds]]
 kind = "pause"
 name = "Pauza"
 outcomes = []
+steps = []
 text = "Bezpečně zastaví plán do nové autorizované revize."
 
 [[extra.node_kinds]]
 kind = "complete"
 name = "Konec cyklu"
 outcomes = []
+steps = []
 text = "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší."
 
 [[extra.plan_nodes]]
@@ -191,6 +257,7 @@ kind_label = "cyklus"
 label = "Začíná nový cyklus"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -205,6 +272,7 @@ kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -219,6 +287,7 @@ kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -237,6 +306,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 node = "policy"
+node_kind = "branch"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -255,6 +325,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -273,6 +344,7 @@ kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
 n = 6
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -287,6 +359,7 @@ kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
 n = 7
 node = "friends"
+node_kind = "attestation"
 offset = "+8d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
@@ -305,6 +378,7 @@ kind_label = "přijato"
 label = "Přítel potvrzuje: nezastihl/a"
 n = 8
 node = "friends"
+node_kind = "attestation"
 offset = "+8d6h"
 waiting = "Okno přátel skončilo (+10d)"
 
@@ -323,6 +397,7 @@ kind_label = "výsledek"
 label = "Okno přátel skončilo"
 n = 9
 node = "friends"
+node_kind = "attestation"
 offset = "+10d"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -337,6 +412,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 node = "quorum"
+node_kind = "quorum"
 offset = "+10d"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -355,6 +431,7 @@ kind_label = "výsledek"
 label = "Shoda přátel splněna"
 n = 11
 node = "quorum"
+node_kind = "quorum"
 offset = "+10d"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -373,6 +450,7 @@ kind_label = "požadavek"
 label = "Začíná kolo shody serverů"
 n = 12
 node = "release"
+node_kind = "action"
 offset = "+10d"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -387,6 +465,7 @@ kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
 n = 13
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
@@ -401,6 +480,7 @@ kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
 n = 14
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
@@ -415,6 +495,7 @@ kind_label = "výsledek"
 label = "Servery plánu se shodly, běží ochranná lhůta"
 n = 15
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
@@ -433,6 +514,7 @@ kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
 node = "release"
+node_kind = "action"
 offset = "+11d1h"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 

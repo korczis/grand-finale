@@ -1,0 +1,22 @@
+id: I0070
+milestone: M011
+title: "Premium renderer: node cards per kind, labelled edges, themes, keyboard"
+slug: graph-renderer
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "Custom node cards for the nine node kinds and labelled edges by outcome, semantic states with text as well as colour, light and dark from the derived tokens, responsive canvas, keyboard navigation."
+why: "The owner's Visual Graph Engine mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012), its milestone M3."
+scope:
+  - "site/"
+depends_on: [I0068]
+acceptance_criteria:
+  - "Visual regression at phone and desktop, light and dark"
+  - "Keyboard alone selects, focuses and opens every node"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

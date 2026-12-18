@@ -138,3 +138,26 @@ main code {
   .gf-featured-photo img { max-height:none; }
 }
 @media (prefers-reduced-motion: reduce) { .gf-story-photo img { transition:none; } .gf-story-card:hover .gf-story-photo img { transform:none; } }
+
+/* An inlined data picture (xtask/src/svg.rs `themed`: the timeline, the plan graph) names its
+   colours as --gf-* variables; here they take the theme's tokens, so it follows light and dark.
+   It keeps its natural size (labels at their real pixels) and scrolls inside its box when wider. */
+.gf-svg {
+  --gf-ink: var(--color-heading);
+  --gf-muted: var(--color-body);
+  --gf-brand: var(--color-fg-brand);
+  --gf-brand-soft: var(--color-brand-softer);
+  --gf-paper: var(--color-neutral-primary-soft);
+  --gf-card: var(--color-neutral-primary);
+  --gf-line: var(--color-default-medium);
+  --gf-green: var(--color-fg-success);
+  --gf-red: var(--color-fg-danger);
+  --gf-amber: var(--color-fg-warning);
+  --gf-violet: var(--color-fg-purple);
+}
+.gf-svg svg {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin-inline: auto;
+}

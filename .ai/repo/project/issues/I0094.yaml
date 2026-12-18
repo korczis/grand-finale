@@ -1,0 +1,23 @@
+id: I0094
+milestone: M013
+title: "Shareable simulation permalinks with verdict-specific social cards (84767)"
+slug: verdict-permalink-cards
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A simulation's outcome has a permalink whose social card states the verdict and its status tier, e.g. paused with 1 of 3 channels verified; assigned to session 84767, built on the I0100 card pipeline. It waits for I0100 (the card pipeline, on its own branch); add it to depends_on when I0100 is on main."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - "xtask/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Every simulation outcome has a permalink and a card"
+  - "Each card carries the status tier"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

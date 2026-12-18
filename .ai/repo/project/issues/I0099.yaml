@@ -1,0 +1,23 @@
+id: I0099
+milestone: M013
+title: "External review prep: cryptography and the Rhai sandbox"
+slug: external-review-prep
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A review packet for an external review of the signatures, the bundle and the Rhai sandbox, starting from the one threat model (I0087), with the questions a reviewer must answer. It waits for I0087 (the threat model data, on its own branch); add it to depends_on when I0087 is on main."
+why: "ADR 0013, from the market study of 2026-12-18 (.ai/repo/knowledge/curated/market-study-2026-12-18.md)."
+scope:
+  - ".ai/repo/"
+  - "docs/"
+depends_on:
+  - "I0098"
+acceptance_criteria:
+  - "The packet names every primitive and its test"
+  - "It links the threat model rather than restating it"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
