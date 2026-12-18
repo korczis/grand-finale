@@ -6,13 +6,13 @@ priority: p0
 profile: implementation
 parallel_safe: true
 objective: "The Pages deploy job needs rust, msrv and lean, so a red engine or proof never reaches production."
-why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing. The second criterion was reworded on 2026-12-18. It said 'A red gate blocks deploy, shown on a test branch'; deploy, engine and proofs run on main only, so no test branch can show it with the workflow as written, and running them there would deploy a branch. A run on main that had a red gate shows the same."
 scope:
   - ".github/workflows/"
 depends_on: []
 acceptance_criteria:
   - "deploy's needs include every gate"
-  - "A red gate blocks deploy, shown on a test branch"
+  - "A red gate blocks deploy, shown by a run on main whose deploy and verify jobs were skipped"
 validation:
   - "cargo test --workspace"
 evidence_required:

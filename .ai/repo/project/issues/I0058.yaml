@@ -6,13 +6,13 @@ priority: p0
 profile: implementation
 parallel_safe: true
 objective: "The effect type has no audience or classification field, so the 9 public-release and 6 key-handover connectors derive documented, never simulated, until the engine models and refuses them."
-why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing."
+why: "Found by the claims-vs-code audit of 100e21b (hub session, 2026-12-18), finding verified against the source before filing. The first criterion was reworded on 2026-12-18. It said 'The 15 connectors show documented'; on production all nine public connectors and six of the seven key connectors show proposed, because they have no adapter at all, which is below documented. What the issue protects, and what the test holds, is that none of them reads as simulated."
 scope:
   - "xtask/src/connectors.rs"
   - "registry/connectors/"
 depends_on: []
 acceptance_criteria:
-  - "The 15 connectors show documented"
+  - "No connector that publishes or hands over a key shows a status above documented, so none reads as simulated"
   - "The derivation names why"
 validation:
   - "cargo test --workspace"
