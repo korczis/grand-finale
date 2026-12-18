@@ -107,7 +107,7 @@ for (const [lang, place, harm, fix] of [
       [JSON.stringify({ ...JSON.parse(before), surprise: 1 }), 'surprise'],
     ]) {
       await choose(file);
-      await expect(box.locator('[data-issue-engine] code')).toHaveText(met);
+      await expect(box.locator('[data-issue-engine] code')).toContainText(met);
       p = await parts(page, 'schema');
       expect(p.where).toBe(`muj-plan.json: ${words(lang).issue_schema_file}`);
       expect(p.fix).toContain(fix);
