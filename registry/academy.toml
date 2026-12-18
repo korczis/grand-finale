@@ -17,8 +17,6 @@ cs.description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se r
 en.description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
 cs.prompt = "Chceš, aby dopis dostala dcera a rodinný archiv bratr. Stačí pro obojí jedna podmínka?"
 en.prompt = "Your daughter should receive a letter and your brother the family archive. Should one decision govern both?"
-cs.answer = "Ne nutně. Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Oddělením omezíš nechtěné předání."
-en.answer = "Not necessarily. Each effect can have its own conditions, recipient and waiting period. Separating them reduces unintended delivery."
 cs.body = """
 ## Začni lidmi, ne technologií
 
@@ -52,6 +50,29 @@ List three things worth preserving or passing on: perhaps a personal letter, fam
 Explore the model archive handover. Observe who has which authority and how the decision evolves from the check-in to a possible delivery. Use fictional data only; the available version delivers nothing for real.
 """
 
+[lesson.proof]
+use_case = "archive-handover"
+engine_rule = "effect.simulated_release"
+
+[[lesson.choice]]
+cs.text = "Ano, jedna podmínka je přehlednější."
+en.text = "Yes, one condition is easier to follow."
+cs.why = "Společná podmínka znamená, že dopis i archiv odejdou vždy zároveň, i když jeden z nich má počkat nebo se nemá předat vůbec."
+en.why = "A shared condition sends the letter and the archive together every time, even when one of them should wait or should not go at all."
+
+[[lesson.choice]]
+right = true
+cs.text = "Ne nutně, každé předání může mít vlastní podmínky."
+en.text = "Not necessarily, each handover can have its own conditions."
+cs.why = "Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Plán v simulaci předává jen archiv a jen bratrovi; dopis dceři by byl samostatný plán."
+en.why = "Each effect can have its own conditions, recipient and waiting period. The plan in the simulation hands over only the archive and only to the brother; the letter to the daughter would be a plan of its own."
+
+[[lesson.choice]]
+cs.text = "Na podmínkách nezáleží, rozhodnou přátelé."
+en.text = "The conditions do not matter, the friends decide."
+cs.why = "Přátelé dosvědčují jen to, jestli jsou s tebou v kontaktu. Co se předá, komu a kdy, určuješ ty předem v plánu."
+en.why = "Friends attest only whether they are in contact with you. What is handed over, to whom and when is what you set in the plan beforehand."
+
 [[lesson]]
 id = "confirmation-is-evidence"
 slug_cs = "vedome-potvrzeni"
@@ -68,8 +89,6 @@ cs.description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a pr
 en.description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
 cs.prompt = "Během čekání se na sociální síti objevil naplánovaný příspěvek. Uzavře tím plán cyklus?"
 en.prompt = "A scheduled social media post appears during the waiting window. Does it close the cycle?"
-cs.answer = "Ne. Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu."
-en.answer = "No. It does not prove a deliberate reply from an authorized person to this particular challenge and cycle."
 cs.body = """
 ## Vědomá odpověď
 
@@ -101,6 +120,29 @@ A check-in is not meant to track a person. It is intended to establish that they
 Run the regular check-in and then the automated-activity scenario. Their outcomes may differ even though both include an incoming message.
 """
 
+[lesson.proof]
+use_case = "activity-not-proof"
+engine_rule = "evidence.ignored.activity_is_not_confirmation"
+
+[[lesson.choice]]
+cs.text = "Ano, příspěvek dokazuje, že jsi v pořádku."
+en.text = "Yes, the post proves you are fine."
+cs.why = "Příspěvek se mohl naplánovat týdny předem. O tom, kdo a kdy ho napsal, nic nedokládá."
+en.why = "The post may have been scheduled weeks ahead. It shows nothing about who wrote it or when."
+
+[[lesson.choice]]
+cs.text = "Ano, ale jen když je to tvůj účet."
+en.text = "Yes, but only if the account is yours."
+cs.why = "Ani vlastní účet nestačí. Příspěvek neodpovídá na konkrétní výzvu tohoto cyklu a mohl ho odeslat kdokoli s přístupem k účtu."
+en.why = "Your own account is not enough. The post does not answer this cycle's challenge, and anyone with access to the account could have sent it."
+
+[[lesson.choice]]
+right = true
+cs.text = "Ne, neodpovídá na výzvu tohoto cyklu."
+en.text = "No, it does not answer this cycle's challenge."
+cs.why = "Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu. Engine takovou aktivitu zapíše a pokračuje v čekání."
+en.why = "It does not prove a deliberate reply from an authorized person to this particular challenge and cycle. The engine records such activity and keeps waiting."
+
 [[lesson]]
 id = "unknown-is-a-state"
 slug_cs = "ticho-a-nejistota"
@@ -117,8 +159,6 @@ cs.description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, v
 en.description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
 cs.prompt = "SMS brána byla mimo provoz a nikdo neodpověděl. Je důvod zahájit předání?"
 en.prompt = "The SMS gateway was down and nobody replied. Is that grounds to start a delivery?"
-cs.answer = "Ne. Pozorování může být neúplné. Výchozí bezpečná reakce je označit stav jako neznámý a počkat."
-en.answer = "No. Observation may be incomplete. The safe default is to mark the state unknown and wait."
 cs.body = """
 ## Neznámý stav
 
@@ -146,6 +186,29 @@ A verified completed observation window and incomplete observation are not the s
 Watch the outage scenario pause. Then explore how delayed events and renewed agreement affect the recovery scenario. Neither this guide nor the simulator provides protection in a real emergency.
 """
 
+[lesson.proof]
+use_case = "contact-outage"
+engine_rule = "window.unknown_observation"
+
+[[lesson.choice]]
+right = true
+cs.text = "Ne, plán se zastaví a počká."
+en.text = "No, the plan stops and waits."
+cs.why = "Pozorování může být neúplné. Když není ověřeno dost kanálů, engine označí stav jako neznámý a pozastaví se."
+en.why = "Observation may be incomplete. When too few channels are verified, the engine marks the state unknown and pauses."
+
+[[lesson.choice]]
+cs.text = "Ano, lhůta na odpověď uplynula."
+en.text = "Yes, the time to answer has run out."
+cs.why = "Uplynulá lhůta sama nic neříká. Odpověď mohla být odeslána a nedorazit právě kvůli výpadku."
+en.why = "A deadline that passed says nothing by itself. An answer may have been sent and not arrived because of the outage."
+
+[[lesson.choice]]
+cs.text = "Ano, výpadek brány je varovný signál."
+en.text = "Yes, a gateway outage is a warning sign."
+cs.why = "Výpadek vypovídá o bráně, ne o člověku. Neznámé pozorování není totéž co ověřené ticho."
+en.why = "An outage says something about the gateway, not about the person. An unknown observation is not the same as verified silence."
+
 [[lesson]]
 id = "trusted-people"
 slug_cs = "duveryhodni-lide"
@@ -162,8 +225,6 @@ cs.description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědec
 en.description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
 cs.prompt = "Dva servery se shodují, ale žádný přítel nepotvrdil kontakt. Je strojová shoda svědectvím?"
 en.prompt = "Two servers agree, but no friend has attested to contact. Does machine agreement count as human testimony?"
-cs.answer = "Ne. Shoda serverů řeší koordinaci. Svědectví přítele je samostatný důkaz od oprávněné osoby."
-en.answer = "No. Server agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person."
 cs.body = """
 ## Souhlas s rolí
 
@@ -191,6 +252,29 @@ A human attestation describes what a person knows and is authorized to report. I
 Follow the scenario where a friend manages to reach the plan's author. Then compare a situation where the system nodes do not achieve the required agreement.
 """
 
+[lesson.proof]
+use_case = "activity-not-proof"
+engine_rule = "quorum.unmet"
+
+[[lesson.choice]]
+cs.text = "Ano, dva servery jsou víc než jeden přítel."
+en.text = "Yes, two servers outweigh one friend."
+cs.why = "Počty se nesčítají. Server nikdy neviděl tebe, jen stejný zápis v deníku jako druhý server."
+en.why = "The two are not added up. A server has never seen you, only the same entry in the log as the other server."
+
+[[lesson.choice]]
+right = true
+cs.text = "Ne, svědectví přátel nic nenahradí."
+en.text = "No, nothing replaces the friends' testimony."
+cs.why = "Shoda serverů řeší koordinaci. Svědectví přítele je samostatný důkaz od oprávněné osoby. Když v simulaci nikdo ze tří přátel nic nedosvědčí, plán se zastaví dřív, než se serverů vůbec zeptá."
+en.why = "Server agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person. When none of the three friends attests anything in the simulation, the plan stops before it asks the servers at all."
+
+[[lesson.choice]]
+cs.text = "Ano, pokud servery patří přátelům."
+en.text = "Yes, if the servers belong to the friends."
+cs.why = "Komu server patří, nic nemění. Svědectví podepisuje člověk, který se ti skutečně pokusil ozvat."
+en.why = "Who owns a server changes nothing. Testimony is signed by a person who actually tried to reach you."
+
 [[lesson]]
 id = "recipient-and-control"
 slug_cs = "prijemce-a-kontrola"
@@ -207,8 +291,6 @@ cs.description = "Nauč se odlišit soukromé předání od zveřejnění a pro�
 en.description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
 cs.prompt = "Ověření proběhla, ale v ochranné lhůtě dorazí platné odvolání. Má předání pokračovat?"
 en.prompt = "Checks have passed, but a valid cancellation arrives during the hold. Should delivery continue?"
-cs.answer = "Ne. Platné odvolání v ochranné lhůtě předání zastavuje. Po skutečném předání nelze automaticky vzít zpět všechny následky."
-en.answer = "No. A valid cancellation during the hold stops the handover. After real delivery, not every consequence can be automatically reversed."
 cs.body = """
 ## Soukromé předání není publikace
 
@@ -236,6 +318,29 @@ Consider metadata, an incorrectly chosen recipient, lost authorization and coerc
 Open the confidential-bundle scenario and follow the cancellation. Grand Finale simulates effects here; the public version provides neither real bundle encryption nor delivery. Never enter credentials or sensitive material.
 """
 
+[lesson.proof]
+use_case = "confidential-bundle"
+engine_rule = "cancel.stand_down"
+
+[[lesson.choice]]
+cs.text = "Ano, ověření už proběhla."
+en.text = "Yes, the checks have already passed."
+cs.why = "Ochranná lhůta je tu právě proto, aby šlo plán zastavit i po všech ověřeních."
+en.why = "The hold exists precisely so that the plan can still be stopped after every check."
+
+[[lesson.choice]]
+cs.text = "Jen pokud s odvoláním souhlasí přátelé."
+en.text = "Only if the friends agree with the cancellation."
+cs.why = "K odvolání stačí tvůj platný podpis pro tento cyklus. Přátelé ani servery ho neschvalují."
+en.why = "A cancellation needs only your valid signature for this cycle. Neither friends nor servers approve it."
+
+[[lesson.choice]]
+right = true
+cs.text = "Ne, platné odvolání předání zastaví."
+en.text = "No, a valid cancellation stops the handover."
+cs.why = "Odvolání v ochranné lhůtě uzavře cyklus a nic neodejde. Po skutečném předání už nejde automaticky vzít zpět všechny následky."
+en.why = "A cancellation during the hold closes the cycle and nothing leaves. After real delivery, not every consequence can be automatically reversed."
+
 [[lesson]]
 id = "rehearse-then-review"
 slug_cs = "zkouska-a-revize"
@@ -252,8 +357,6 @@ cs.description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpově
 en.description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
 cs.prompt = "Jeden scénář prošel. Dokládá to, že jsou produkční kanály a šifrované předání bezpečné?"
 en.prompt = "One scenario passed. Does that establish that production channels and encrypted delivery are secure?"
-cs.answer = "Ne. Simulace dokládá chování v testovaném scénáři se syntetickými daty, nikoli připravenost produkční služby."
-en.answer = "No. A simulation demonstrates behaviour in the tested case with synthetic data, not production readiness."
 cs.body = """
 ## Testuj i to, co nechceš zažít
 
@@ -288,3 +391,26 @@ Do more than walk a scenario that looks right. For each intended outcome, define
 
 Try the supplied scenarios and follow their decision traces. Real operation would separately require verification of real adapters, security, recovery and operational assumptions. Today's website is a learning environment and simulator, not an activated safety net.
 """
+
+[lesson.proof]
+use_case = "recovery-after-outage"
+engine_rule = "effect.simulated_release"
+
+[[lesson.choice]]
+cs.text = "Ano, engine rozhoduje pokaždé stejně."
+en.text = "Yes, the engine decides the same way every time."
+cs.why = "Stejný vstup dá stejný výsledek, ale jen pro tuto situaci. Skutečné kanály ani šifrování simulace nepoužívá."
+en.why = "The same input gives the same result, but only for this situation. The simulation uses no real channels and no real encryption."
+
+[[lesson.choice]]
+right = true
+cs.text = "Ne, dokládá jen chování v této situaci."
+en.text = "No, it shows only the behaviour in this situation."
+cs.why = "Simulace dokládá chování v testovaném scénáři se syntetickými daty, nikoli připravenost produkční služby. I předání na konci je jen zápis, nic se neposílá."
+en.why = "A simulation demonstrates behaviour in the tested case with synthetic data, not production readiness. Even the handover at its end is only a record; nothing is sent."
+
+[[lesson.choice]]
+cs.text = "Ano, když projdou všechny scénáře."
+en.text = "Yes, once every scenario passes."
+cs.why = "Ani všechny scénáře neověří to, co neobsahují: skutečné poskytovatele, klíče a lidi."
+en.why = "Even all scenarios together do not test what they leave out: real providers, keys and people."

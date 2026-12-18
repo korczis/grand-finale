@@ -8,7 +8,6 @@ weight = 4
 [extra]
 alt = "akademie/duveryhodni-lide/"
 alt_lang = "cs"
-answer = "No. Server agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person."
 id = "trusted-people"
 kind = "academy-lesson"
 lang = "en"
@@ -32,6 +31,21 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist off the grid: a missed check-in is not an outage"
+
+[[extra.choices]]
+right = false
+text = "Yes, two servers outweigh one friend."
+why = "The two are not added up. A server has never seen you, only the same entry in the log as the other server."
+
+[[extra.choices]]
+right = true
+text = "No, nothing replaces the friends' testimony."
+why = "Server agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person. When none of the three friends attests anything in the simulation, the plan stops before it asks the servers at all."
+
+[[extra.choices]]
+right = false
+text = "Yes, if the servers belong to the friends."
+why = "Who owns a server changes nothing. Testimony is signed by a person who actually tried to reach you."
 
 [[extra.connectors]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
@@ -108,6 +122,14 @@ id = "unknown-is-a-state"
 minutes = 5
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Activity is not confirmation"
+label = "The friends' quorum is not met"
+offset = "+10d"
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Activity is not confirmation"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

@@ -8,7 +8,6 @@ weight = 6
 [extra]
 alt = "akademie/zkouska-a-revize/"
 alt_lang = "cs"
-answer = "No. A simulation demonstrates behaviour in the tested case with synthetic data, not production readiness."
 id = "rehearse-then-review"
 kind = "academy-lesson"
 lang = "en"
@@ -32,6 +31,21 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
+
+[[extra.choices]]
+right = false
+text = "Yes, the engine decides the same way every time."
+why = "The same input gives the same result, but only for this situation. The simulation uses no real channels and no real encryption."
+
+[[extra.choices]]
+right = true
+text = "No, it shows only the behaviour in this situation."
+why = "A simulation demonstrates behaviour in the tested case with synthetic data, not production readiness. Even the handover at its end is only a record; nothing is sent."
+
+[[extra.choices]]
+right = false
+text = "Yes, once every scenario passes."
+why = "Even all scenarios together do not test what they leave out: real providers, keys and people."
 
 [[extra.connectors]]
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
@@ -108,6 +122,14 @@ id = "recipient-and-control"
 minutes = 6
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Recovery after a lost connection"
+label = "Simulated effect (nothing is sent)"
+offset = "+12d1h"
+path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
+timeline = "gen/timeline-partition-recovery.svg"
+title = "Recovery after a lost connection"
 
 [[extra.rules]]
 description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."

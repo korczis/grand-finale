@@ -8,7 +8,6 @@ weight = 1
 [extra]
 alt = "en/academy/plan-ahead/"
 alt_lang = "en"
-answer = "Ne nutně. Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Oddělením omezíš nechtěné předání."
 id = "plan-before-an-absence"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +31,21 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.choices]]
+right = false
+text = "Ano, jedna podmínka je přehlednější."
+why = "Společná podmínka znamená, že dopis i archiv odejdou vždy zároveň, i když jeden z nich má počkat nebo se nemá předat vůbec."
+
+[[extra.choices]]
+right = true
+text = "Ne nutně, každé předání může mít vlastní podmínky."
+why = "Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Plán v simulaci předává jen archiv a jen bratrovi; dopis dceři by byl samostatný plán."
+
+[[extra.choices]]
+right = false
+text = "Na podmínkách nezáleží, rozhodnou přátelé."
+why = "Přátelé dosvědčují jen to, jestli jsou s tebou v kontaktu. Co se předá, komu a kdy, určuješ ty předem v plánu."
 
 [[extra.connectors]]
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
@@ -114,6 +128,14 @@ id = "confirmation-is-evidence"
 minutes = 4
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+11d1h"
+path = "simulace/predani-digitalniho-archivu/?step=16#s16"
+timeline = "gen/timeline-family-archive-handover.svg"
+title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."

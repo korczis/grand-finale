@@ -18,7 +18,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | File | What it is |
 |---|---|
 | [academy-index.html](academy-index.html) | The bilingual learning path. |
-| [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and linked real simulation scenarios. |
+| [academy.html](academy.html) | A lesson: educational copy, a question whose answers explain themselves without JavaScript, the engine step that decides it, and linked real simulation scenarios. |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
 | [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, the way into the simulation and the exact rules. |
 | [connector.html](connector.html) | One connector, customer first: what it does for you, who it is for, what counts (or what triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next, a way into the simulation, and its derived status. |

@@ -8,7 +8,6 @@ weight = 3
 [extra]
 alt = "en/academy/silence-and-uncertainty/"
 alt_lang = "en"
-answer = "Ne. Pozorování může být neúplné. Výchozí bezpečná reakce je označit stav jako neznámý a počkat."
 id = "unknown-is-a-state"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +31,21 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.choices]]
+right = true
+text = "Ne, plán se zastaví a počká."
+why = "Pozorování může být neúplné. Když není ověřeno dost kanálů, engine označí stav jako neznámý a pozastaví se."
+
+[[extra.choices]]
+right = false
+text = "Ano, lhůta na odpověď uplynula."
+why = "Uplynulá lhůta sama nic neříká. Odpověď mohla být odeslána a nedorazit právě kvůli výpadku."
+
+[[extra.choices]]
+right = false
+text = "Ano, výpadek brány je varovný signál."
+why = "Výpadek vypovídá o bráně, ne o člověku. Neznámé pozorování není totéž co ověřené ticho."
 
 [[extra.connectors]]
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
@@ -121,6 +135,14 @@ id = "confirmation-is-evidence"
 minutes = 4
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
+label = "Neznámý stav: pozorování neúplné"
+offset = "+7d"
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+timeline = "gen/timeline-channel-outage.svg"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

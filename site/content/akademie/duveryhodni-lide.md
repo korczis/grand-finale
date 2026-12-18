@@ -8,7 +8,6 @@ weight = 4
 [extra]
 alt = "en/academy/trusted-people/"
 alt_lang = "en"
-answer = "Ne. Shoda serverů řeší koordinaci. Svědectví přítele je samostatný důkaz od oprávněné osoby."
 id = "trusted-people"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +31,21 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+
+[[extra.choices]]
+right = false
+text = "Ano, dva servery jsou víc než jeden přítel."
+why = "Počty se nesčítají. Server nikdy neviděl tebe, jen stejný zápis v deníku jako druhý server."
+
+[[extra.choices]]
+right = true
+text = "Ne, svědectví přátel nic nenahradí."
+why = "Shoda serverů řeší koordinaci. Svědectví přítele je samostatný důkaz od oprávněné osoby. Když v simulaci nikdo ze tří přátel nic nedosvědčí, plán se zastaví dřív, než se serverů vůbec zeptá."
+
+[[extra.choices]]
+right = false
+text = "Ano, pokud servery patří přátelům."
+why = "Komu server patří, nic nemění. Svědectví podepisuje člověk, který se ti skutečně pokusil ozvat."
 
 [[extra.connectors]]
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
@@ -108,6 +122,14 @@ id = "unknown-is-a-state"
 minutes = 5
 path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
+label = "Shoda přátel nesplněna"
+offset = "+10d"
+path = "simulace/aktivita-neni-potvrzeni/?step=13#s13"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Aktivita není potvrzení"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

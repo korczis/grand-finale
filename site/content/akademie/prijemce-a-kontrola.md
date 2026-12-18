@@ -8,7 +8,6 @@ weight = 5
 [extra]
 alt = "en/academy/recipient-and-control/"
 alt_lang = "en"
-answer = "Ne. Platné odvolání v ochranné lhůtě předání zastavuje. Po skutečném předání nelze automaticky vzít zpět všechny následky."
 id = "recipient-and-control"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +31,21 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.choices]]
+right = false
+text = "Ano, ověření už proběhla."
+why = "Ochranná lhůta je tu právě proto, aby šlo plán zastavit i po všech ověřeních."
+
+[[extra.choices]]
+right = false
+text = "Jen pokud s odvoláním souhlasí přátelé."
+why = "K odvolání stačí tvůj platný podpis pro tento cyklus. Přátelé ani servery ho neschvalují."
+
+[[extra.choices]]
+right = true
+text = "Ne, platné odvolání předání zastaví."
+why = "Odvolání v ochranné lhůtě uzavře cyklus a nic neodejde. Po skutečném předání už nejde automaticky vzít zpět všechny následky."
 
 [[extra.connectors]]
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
@@ -128,6 +142,14 @@ id = "trusted-people"
 minutes = 5
 path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
+label = "Tvoje odvolání: nic se nestane"
+offset = "+10d12h"
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+timeline = "gen/timeline-cancel-during-hold.svg"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

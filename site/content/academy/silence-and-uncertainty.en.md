@@ -8,7 +8,6 @@ weight = 3
 [extra]
 alt = "akademie/ticho-a-nejistota/"
 alt_lang = "cs"
-answer = "No. Observation may be incomplete. The safe default is to mark the state unknown and wait."
 id = "unknown-is-a-state"
 kind = "academy-lesson"
 lang = "en"
@@ -32,6 +31,21 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
+
+[[extra.choices]]
+right = true
+text = "No, the plan stops and waits."
+why = "Observation may be incomplete. When too few channels are verified, the engine marks the state unknown and pauses."
+
+[[extra.choices]]
+right = false
+text = "Yes, the time to answer has run out."
+why = "A deadline that passed says nothing by itself. An answer may have been sent and not arrived because of the outage."
+
+[[extra.choices]]
+right = false
+text = "Yes, a gateway outage is a warning sign."
+why = "An outage says something about the gateway, not about the person. An unknown observation is not the same as verified silence."
 
 [[extra.connectors]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
@@ -121,6 +135,14 @@ id = "confirmation-is-evidence"
 minutes = 4
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
+label = "Unknown: the observation is incomplete"
+offset = "+7d"
+path = "en/simulate/contact-outage/?step=3#s3"
+timeline = "gen/timeline-channel-outage.svg"
+title = "Contact outage: unknown, not escalation"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
