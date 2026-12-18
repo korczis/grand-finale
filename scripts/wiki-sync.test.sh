@@ -85,6 +85,22 @@ for l in $(sed -n '/wiki-tree:begin/,/wiki-tree:end/p' "$SRC/docs/wiki/_Sidebar.
 done
 expect "$missing" 0 "every sidebar tree link has a generated page"
 
+# A wiki page links another by its name. GitHub opens `Page.md` as raw text and an unknown name as
+# an empty editor, so both are dead here. Prints "<page>: <link>" for each; code blocks are skipped.
+dead_links() { # <directory of pages>...
+  local names; names=" $(find "$@" -maxdepth 1 -name '*.md' ! -path "$SRC/docs/wiki/README.md" -exec basename {} .md \; | tr '\n' ' ')"
+  find "$@" -maxdepth 1 -name '*.md' ! -path "$SRC/docs/wiki/README.md" -exec awk -v names="$names" '
+    FNR == 1 { code = 0; page = FILENAME; sub(/.*\//, "", page) }
+    /^```/ { code = !code; next }
+    !code { s = $0; while (match(s, /\]\([^) ]+\)/)) {
+      l = substr(s, RSTART + 2, RLENGTH - 3); s = substr(s, RSTART + RLENGTH); n = l; sub(/#.*/, "", n)
+      if (l !~ /^(#|[a-z]+:)/ && !index(names, " " n " ")) print page ": " l } }' {} +
+}
+mkdir links; printf '[a](Two) [b](Two.md) [c](Nine#x) [d](#here) [e](https://example.invalid/x.md)\n```\n[f](Eight)\n```\n' > links/One.md; printf 'two\n' > links/Two.md
+expect "$(dead_links links | tr '\n' ';')" "One.md: Two.md;One.md: Nine#x;" "a link to raw text or to no page is dead"
+dead="$(dead_links "$SRC/docs/wiki" tree)"; [ -z "$dead" ] || echo "$dead" | sed 's/^/  /'
+expect "$dead" "" "every link between wiki pages opens a page"
+
 # The repository tree is derived: a hand edit inside its markers fails readme-index --check, and the
 # default run restores it. Run on a copy, so the checkout under test is never written.
 mkdir copy && (cd "$SRC" && git ls-files -z --cached --others --exclude-standard | xargs -0 tar -cf -) | tar -xf - -C copy
