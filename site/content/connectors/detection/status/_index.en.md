@@ -55,6 +55,14 @@ facet = "sensitivity"
 path = "en/connectors/detection/sensitivity/"
 title = "Sensitivity"
 
+[[extra.linked]]
+label = "proposed"
+path = "en/connectors/detection/status/proposed/"
+
+[[extra.linked]]
+label = "simulated"
+path = "en/connectors/detection/status/simulated/"
+
 [[extra.values]]
 count = 10
 explore = "en/connectors/detection/?status=proposed"

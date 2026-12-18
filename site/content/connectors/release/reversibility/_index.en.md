@@ -67,6 +67,14 @@ facet = "reversibility"
 path = "en/connectors/release/reversibility/"
 title = "Reversibility"
 
+[[extra.linked]]
+label = "revocable"
+path = "en/connectors/release/reversibility/revocable/"
+
+[[extra.linked]]
+label = "irreversible"
+path = "en/connectors/release/reversibility/irreversible/"
+
 [[extra.values]]
 count = 0
 label = "reversible"

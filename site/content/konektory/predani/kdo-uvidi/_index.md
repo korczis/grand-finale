@@ -67,6 +67,18 @@ facet = "reversibility"
 path = "konektory/predani/vratnost/"
 title = "Vratnost"
 
+[[extra.linked]]
+label = "jen příjemci"
+path = "konektory/predani/kdo-uvidi/jen-prijemci/"
+
+[[extra.linked]]
+label = "omezený okruh"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
+
+[[extra.linked]]
+label = "veřejné"
+path = "konektory/predani/kdo-uvidi/verejne/"
+
 [[extra.values]]
 count = 16
 explore = "konektory/predani/?visibility=recipients"

@@ -67,6 +67,30 @@ facet = "reversibility"
 path = "konektory/predani/vratnost/"
 title = "Vratnost"
 
+[[extra.linked]]
+label = "upozornění"
+path = "konektory/predani/co-dela/upozorneni/"
+
+[[extra.linked]]
+label = "soukromé doručení"
+path = "konektory/predani/co-dela/soukrome-doruceni/"
+
+[[extra.linked]]
+label = "řízený přístup"
+path = "konektory/predani/co-dela/rizeny-pristup/"
+
+[[extra.linked]]
+label = "delegování"
+path = "konektory/predani/co-dela/delegovani/"
+
+[[extra.linked]]
+label = "změna stavu"
+path = "konektory/predani/co-dela/zmena-stavu/"
+
+[[extra.linked]]
+label = "zveřejnění"
+path = "konektory/predani/co-dela/zverejneni/"
+
 [[extra.values]]
 count = 7
 explore = "konektory/predani/?role=notification"

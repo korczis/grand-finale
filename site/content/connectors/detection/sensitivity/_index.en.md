@@ -55,6 +55,22 @@ facet = "sensitivity"
 path = "en/connectors/detection/sensitivity/"
 title = "Sensitivity"
 
+[[extra.linked]]
+label = "low sensitivity"
+path = "en/connectors/detection/sensitivity/low/"
+
+[[extra.linked]]
+label = "medium sensitivity"
+path = "en/connectors/detection/sensitivity/medium/"
+
+[[extra.linked]]
+label = "high sensitivity"
+path = "en/connectors/detection/sensitivity/high/"
+
+[[extra.linked]]
+label = "critical sensitivity"
+path = "en/connectors/detection/sensitivity/critical/"
+
 [[extra.values]]
 count = 9
 explore = "en/connectors/detection/?sensitivity=low"

@@ -67,6 +67,18 @@ facet = "reversibility"
 path = "en/connectors/release/reversibility/"
 title = "Reversibility"
 
+[[extra.linked]]
+label = "recipients only"
+path = "en/connectors/release/visibility/recipients/"
+
+[[extra.linked]]
+label = "restricted"
+path = "en/connectors/release/visibility/restricted/"
+
+[[extra.linked]]
+label = "public"
+path = "en/connectors/release/visibility/public/"
+
 [[extra.values]]
 count = 16
 explore = "en/connectors/release/?visibility=recipients"

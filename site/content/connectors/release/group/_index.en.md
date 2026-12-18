@@ -67,6 +67,30 @@ facet = "reversibility"
 path = "en/connectors/release/reversibility/"
 title = "Reversibility"
 
+[[extra.linked]]
+label = "Messages and notices"
+path = "en/connectors/release/group/messages/"
+
+[[extra.linked]]
+label = "Documents and media"
+path = "en/connectors/release/group/documents/"
+
+[[extra.linked]]
+label = "Keys and credentials"
+path = "en/connectors/release/group/secrets/"
+
+[[extra.linked]]
+label = "Code, repositories and infrastructure"
+path = "en/connectors/release/group/code/"
+
+[[extra.linked]]
+label = "Publication"
+path = "en/connectors/release/group/publication/"
+
+[[extra.linked]]
+label = "Continuity and operations"
+path = "en/connectors/release/group/continuity/"
+
 [[extra.values]]
 count = 6
 explore = "en/connectors/release/?group=messages"

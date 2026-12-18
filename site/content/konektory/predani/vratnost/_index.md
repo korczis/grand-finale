@@ -67,6 +67,14 @@ facet = "reversibility"
 path = "konektory/predani/vratnost/"
 title = "Vratnost"
 
+[[extra.linked]]
+label = "odvolatelné"
+path = "konektory/predani/vratnost/odvolatelne/"
+
+[[extra.linked]]
+label = "nevratné"
+path = "konektory/predani/vratnost/nevratne/"
+
 [[extra.values]]
 count = 0
 label = "vratné"

@@ -55,6 +55,22 @@ facet = "sensitivity"
 path = "konektory/detekce/citlivost/"
 title = "Citlivost"
 
+[[extra.linked]]
+label = "nízká citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[[extra.linked]]
+label = "střední citlivost"
+path = "konektory/detekce/citlivost/stredni-citlivost/"
+
+[[extra.linked]]
+label = "vysoká citlivost"
+path = "konektory/detekce/citlivost/vysoka-citlivost/"
+
+[[extra.linked]]
+label = "kritická citlivost"
+path = "konektory/detekce/citlivost/kriticka-citlivost/"
+
 [[extra.values]]
 count = 9
 explore = "konektory/detekce/?sensitivity=low"

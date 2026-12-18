@@ -67,6 +67,14 @@ facet = "reversibility"
 path = "konektory/predani/vratnost/"
 title = "Vratnost"
 
+[[extra.linked]]
+label = "navrženo"
+path = "konektory/predani/stav/navrzeno/"
+
+[[extra.linked]]
+label = "simulováno"
+path = "konektory/predani/stav/simulovano/"
+
 [[extra.values]]
 count = 24
 explore = "konektory/predani/?status=proposed"

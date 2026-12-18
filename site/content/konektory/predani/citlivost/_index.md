@@ -67,6 +67,18 @@ facet = "reversibility"
 path = "konektory/predani/vratnost/"
 title = "Vratnost"
 
+[[extra.linked]]
+label = "střední citlivost"
+path = "konektory/predani/citlivost/stredni-citlivost/"
+
+[[extra.linked]]
+label = "vysoká citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[[extra.linked]]
+label = "kritická citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
 [[extra.values]]
 count = 0
 label = "nízká citlivost"

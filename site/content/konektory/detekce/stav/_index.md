@@ -55,6 +55,14 @@ facet = "sensitivity"
 path = "konektory/detekce/citlivost/"
 title = "Citlivost"
 
+[[extra.linked]]
+label = "navrženo"
+path = "konektory/detekce/stav/navrzeno/"
+
+[[extra.linked]]
+label = "simulováno"
+path = "konektory/detekce/stav/simulovano/"
+
 [[extra.values]]
 count = 10
 explore = "konektory/detekce/?status=proposed"

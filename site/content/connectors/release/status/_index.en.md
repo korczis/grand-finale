@@ -67,6 +67,14 @@ facet = "reversibility"
 path = "en/connectors/release/reversibility/"
 title = "Reversibility"
 
+[[extra.linked]]
+label = "proposed"
+path = "en/connectors/release/status/proposed/"
+
+[[extra.linked]]
+label = "simulated"
+path = "en/connectors/release/status/simulated/"
+
 [[extra.values]]
 count = 24
 explore = "en/connectors/release/?status=proposed"

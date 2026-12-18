@@ -55,6 +55,30 @@ facet = "sensitivity"
 path = "konektory/detekce/citlivost/"
 title = "Citlivost"
 
+[[extra.linked]]
+label = "přenos"
+path = "konektory/detekce/co-dela/prenos/"
+
+[[extra.linked]]
+label = "ověření identity"
+path = "konektory/detekce/co-dela/overeni-identity/"
+
+[[extra.linked]]
+label = "svědectví člověka"
+path = "konektory/detekce/co-dela/svedectvi-cloveka/"
+
+[[extra.linked]]
+label = "vnější důkaz"
+path = "konektory/detekce/co-dela/vnejsi-dukaz/"
+
+[[extra.linked]]
+label = "pozorování"
+path = "konektory/detekce/co-dela/pozorovani/"
+
+[[extra.linked]]
+label = "shoda serverů"
+path = "konektory/detekce/co-dela/shoda-serveru/"
+
 [[extra.values]]
 count = 7
 explore = "konektory/detekce/?role=transport"

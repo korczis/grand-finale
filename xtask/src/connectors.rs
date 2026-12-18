@@ -1009,6 +1009,15 @@ fn facet_pages(
         );
         extra.insert("explore".into(), json!(route(family_kind(fam), lang, None)));
         extra.insert("values".into(), json!(values));
+        // The values that have pages, for the page's ItemList.
+        extra.insert(
+            "linked".into(),
+            json!(f
+                .present()
+                .map(|(v, _)| json!({"label": vlabel(f.name, v),
+                                     "path": value_path(reg, fam, f.name, v, lang)}))
+                .collect::<Vec<_>>()),
+        );
         extra.insert("facets".into(), json!(&others));
         out.push(Page {
             kind: facet_kind(fam, false),

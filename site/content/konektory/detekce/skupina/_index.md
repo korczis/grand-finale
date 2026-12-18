@@ -55,6 +55,22 @@ facet = "sensitivity"
 path = "konektory/detekce/citlivost/"
 title = "Citlivost"
 
+[[extra.linked]]
+label = "Komunikační kanály"
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
+
+[[extra.linked]]
+label = "Kryptografické potvrzení"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
+
+[[extra.linked]]
+label = "Lidé a důkazy"
+path = "konektory/detekce/skupina/lide-a-dukazy/"
+
+[[extra.linked]]
+label = "Technické pozorování"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
+
 [[extra.values]]
 count = 6
 explore = "konektory/detekce/?group=channels"

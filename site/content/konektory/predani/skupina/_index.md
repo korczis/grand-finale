@@ -67,6 +67,30 @@ facet = "reversibility"
 path = "konektory/predani/vratnost/"
 title = "Vratnost"
 
+[[extra.linked]]
+label = "Zprávy a upozornění"
+path = "konektory/predani/skupina/zpravy-a-upozorneni/"
+
+[[extra.linked]]
+label = "Dokumenty a média"
+path = "konektory/predani/skupina/dokumenty-a-media/"
+
+[[extra.linked]]
+label = "Klíče a přístupy"
+path = "konektory/predani/skupina/klice-a-pristupy/"
+
+[[extra.linked]]
+label = "Kód, repozitáře a infrastruktura"
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
+
+[[extra.linked]]
+label = "Zveřejnění"
+path = "konektory/predani/skupina/zverejneni/"
+
+[[extra.linked]]
+label = "Kontinuita a provoz"
+path = "konektory/predani/skupina/kontinuita-a-provoz/"
+
 [[extra.values]]
 count = 6
 explore = "konektory/predani/?group=messages"

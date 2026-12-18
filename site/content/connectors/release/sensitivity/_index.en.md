@@ -67,6 +67,18 @@ facet = "reversibility"
 path = "en/connectors/release/reversibility/"
 title = "Reversibility"
 
+[[extra.linked]]
+label = "medium sensitivity"
+path = "en/connectors/release/sensitivity/medium/"
+
+[[extra.linked]]
+label = "high sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[[extra.linked]]
+label = "critical sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
+
 [[extra.values]]
 count = 0
 label = "low sensitivity"

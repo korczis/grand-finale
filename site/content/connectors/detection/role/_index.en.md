@@ -55,6 +55,30 @@ facet = "sensitivity"
 path = "en/connectors/detection/sensitivity/"
 title = "Sensitivity"
 
+[[extra.linked]]
+label = "transport"
+path = "en/connectors/detection/role/transport/"
+
+[[extra.linked]]
+label = "authentication"
+path = "en/connectors/detection/role/authenticator/"
+
+[[extra.linked]]
+label = "a person's attestation"
+path = "en/connectors/detection/role/attestation/"
+
+[[extra.linked]]
+label = "external evidence"
+path = "en/connectors/detection/role/evidence/"
+
+[[extra.linked]]
+label = "observation"
+path = "en/connectors/detection/role/observer/"
+
+[[extra.linked]]
+label = "node agreement"
+path = "en/connectors/detection/role/agreement/"
+
 [[extra.values]]
 count = 7
 explore = "en/connectors/detection/?role=transport"

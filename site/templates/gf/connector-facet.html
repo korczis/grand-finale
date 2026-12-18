@@ -98,8 +98,7 @@
     {%- endfor %}
   </ul>
 </section>
-{%- set linked = ex.values | filter(attribute="path") %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":{{ ctx.title | json_encode() | safe }},"numberOfItems":{{ linked | length }},"itemListElement":[{% for v in linked %}{"@type":"ListItem","position":{{ loop.index }},"name":{{ v.label | json_encode() | safe }},"url":{{ (base ~ v.path) | json_encode() | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":{{ ctx.title | json_encode() | safe }},"numberOfItems":{{ ex.linked | length }},"itemListElement":[{% for v in ex.linked %}{"@type":"ListItem","position":{{ loop.index }},"name":{{ v.label | json_encode() | safe }},"url":{{ (base ~ v.path) | json_encode() | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
 {%- endif %}
 
 <nav aria-labelledby="facets" class="mt-10" data-facets>

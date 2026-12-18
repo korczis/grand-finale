@@ -67,6 +67,30 @@ facet = "reversibility"
 path = "en/connectors/release/reversibility/"
 title = "Reversibility"
 
+[[extra.linked]]
+label = "notification"
+path = "en/connectors/release/role/notification/"
+
+[[extra.linked]]
+label = "private delivery"
+path = "en/connectors/release/role/private-delivery/"
+
+[[extra.linked]]
+label = "controlled access"
+path = "en/connectors/release/role/controlled-access/"
+
+[[extra.linked]]
+label = "delegation"
+path = "en/connectors/release/role/delegation/"
+
+[[extra.linked]]
+label = "state change"
+path = "en/connectors/release/role/state-change/"
+
+[[extra.linked]]
+label = "public disclosure"
+path = "en/connectors/release/role/public-disclosure/"
+
 [[extra.values]]
 count = 7
 explore = "en/connectors/release/?role=notification"

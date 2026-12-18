@@ -55,6 +55,22 @@ facet = "sensitivity"
 path = "en/connectors/detection/sensitivity/"
 title = "Sensitivity"
 
+[[extra.linked]]
+label = "Communication channels"
+path = "en/connectors/detection/group/channels/"
+
+[[extra.linked]]
+label = "Cryptographic proof"
+path = "en/connectors/detection/group/crypto/"
+
+[[extra.linked]]
+label = "People and evidence"
+path = "en/connectors/detection/group/people/"
+
+[[extra.linked]]
+label = "Technical observation"
+path = "en/connectors/detection/group/observation/"
+
 [[extra.values]]
 count = 6
 explore = "en/connectors/detection/?group=channels"
