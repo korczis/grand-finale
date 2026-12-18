@@ -237,3 +237,29 @@ between 17:35Z and 17:59Z, in Czech; quoted as asked.
 - Correction to the third question: it said that no approval of I0196 was on record. One was. The
   issue's own `why` quotes "Ano, opravit (Recommended)" and "Ano, opravit stejně (Recommended)" from
   session df513bc2, given before the repair landed. The question was not needed; the answer agrees.
+
+## The fourth train, and the wiki once more
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18 at
+19:01Z and answered at 19:35Z, in Czech; quoted as asked.
+
+- Question: "Smím nechat sloučit PR #128 v Grand Finale do main a tím ho nasadit na veřejný web?
+  Přináší celou cestu motorkáře Jonáše od příběhu až po příkazovou řádku a jeho jízdu minutu po
+  minutě (odchod z trasy, ztracená poloha, zapomenuté ohlášení). K tomu tři opravy: uzavřený cyklus
+  se konečně hlásí jako uzavřený, graf řekne, když se nepodařilo ho nakreslit, a engine už do
+  záznamu nezapíše okamžik, který teprve přijde. Rozhodnutí ani účinky enginu se nemění. Všechno je
+  simulace."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Až bude celé CI zelené a web poslouží a ověří #123. Místně prošlo všech
+  1909 testů v prohlížeči. Cena: změní se otisk záznamu jednoho uloženého scénáře (no-agreement) a
+  čeká nás jedno další nasazení."
+- Question: "Smím po nasazení #128 jednou znovu zveřejnit wiki Grand Finale na GitHubu? Čtyři
+  odkazy na stránce Derivation Map dnes otevírají syrový text místo stránky. Oprava je v #128, na
+  veřejnou wiki se ale dostane až novým zveřejněním."
+- Answer: "Ano, po #128 (Recommended)"
+- What the option said: "Zveřejním ji jednou z hlavní větve, až bude #128 na produkci ověřený.
+  Nejdřív zkontroluji, že nikdo wiki ručně neupravil a že v ní není nic soukromého. Cena: veřejná
+  změna více stránek najednou."
+- Consequence: #128 lands once its checks are green and production serves and has verified #123.
+  The session that asked merges it. The wiki is then published once from main; the answer covers
+  that one publication.
