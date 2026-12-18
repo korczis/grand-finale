@@ -148,3 +148,13 @@ at about 04:45Z, in Czech; quoted as asked.
 - Consequence: #84 lands once its checks pass. What today's site lacks is carried over from #8,
   #10 and #12 into new pull requests, and the three are closed with a link to them; the old
   design does not replace today's.
+
+## The site's palette: today's blue
+
+In the same session, typed by the owner in the chat at about 06:15Z, after being told that #10
+left one choice, AlgoGlyph's orange palette or today's blue.
+
+- Owner, verbatim: "dnesni modra"
+- Consequence: the site keeps its blue brand. #10 (the palette and surfaces derived from
+  AlgoGlyph) is closed unmerged, and no generator recolours the site from AlgoGlyph. AlgoGlyph
+  stays the source of kernels, not of colours.

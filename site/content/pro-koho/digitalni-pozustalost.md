@@ -500,6 +500,24 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "lide/ty/"
+title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
+
+[[extra.guide.items]]
+description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
 [[extra.limits]]
 path = "funkce/samostatne-podminky-ucinku/"
 text = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
@@ -551,6 +569,7 @@ status = "implemented"
 title = "Bezpečná cesta k účinku"
 
 [[extra.templates]]
+editor = "simulace/?template=family-archive-handover#editor"
 id = "family-legacy"
 persona = "Jana (vymyšlená postava) připravuje rodinný archiv pro bratra a osobní dopis pro dceru. Chce předem rozhodnout, kdo co dostane a co musí platit, než se cokoli pohne."
 status = "simulated"

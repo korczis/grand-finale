@@ -50,9 +50,9 @@ cycle = 0
 detail = "the principal's signed stand-down for this cycle"
 edge = "quorum:met"
 engine_rule = "cancel.stand_down"
-gate = "waiting"
-gate_label = "Čeká na shodu serverů a ochrannou lhůtu, zatím nic neodešlo"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
@@ -97,9 +97,9 @@ cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
 edge = "policy:escalate"
 engine_rule = "evidence.accepted.late_confirmation"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Pozdní platná odpověď: odvolání"
@@ -174,6 +174,78 @@ id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "lide/ty/"
+title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
+
+[[extra.guide.items]]
+description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Nezávislý koordinátor podepíše, že vidí stejný plán, cyklus, akci, kolo a stav důkazů. Až se jich shodne dost, začne ochranná lhůta."
+id = "acknowledge-round"
+path = "akce/potvrdit-kolo-shody/"
+title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
+
+[[extra.guide.items]]
+description = "Podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už nic nevrátí."
+id = "stand-down"
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.guide.items]]
+description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za jakých podmínek se smí každý účinek stát. Nebezpečný plán se nepřijme."
+id = "set-up-plan"
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když se koordinátoři shodnou, začne ochranná lhůta. Plán ti řekne, do kdy přesně platí tvé odvolání; do té doby se nic nepředá."
+id = "hold-started"
+path = "zpetna-vazba/ochranna-lhuta-bezi/"
+title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
+
+[[extra.guide.items]]
+description = "Když projdou všechny podmínky, plán zapíše, co by komu předal a proč. V tomto vydání se nic neodešle: účinek existuje jen v simulaci."
+id = "effect-simulated"
+path = "zpetna-vazba/simulovany-ucinek/"
+title = "Simulovaný účinek: co by se stalo, ale nestalo"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Po shodě koordinátorů běží předem daná lhůta. Až do jejího konce včetně tvé podepsané odvolání nebo platná pozdní odpověď všechno zastaví."
+id = "hold-running"
+path = "udalosti/ochranna-lhuta-bezi/"
+title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.guide.items]]
+description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už se jen zapíše."
+id = "stand-down-received"
+path = "udalosti/odvolani-prijato/"
+title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 
 [[extra.lessons]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."

@@ -93,8 +93,16 @@
           ],
         };
       }),
-      edges: g.edges.map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
+      edges: drawable(g).map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
     };
+  }
+
+  /** The edges that have both ends. A plan being edited may wire an outcome or a step it no longer
+   * has, or one outcome twice: the validator names it, and the text version still lists it. */
+  function drawable(g) {
+    const steps = new Set(g.nodes.map((n) => n.id));
+    const ports = new Set(g.nodes.flatMap((n) => n.outcomes.map((o) => `${n.id}:${o}`)));
+    return g.edges.filter((e) => steps.has(e.to) && ports.delete(`${e.from}:${e.outcome}`));
   }
 
   /** A node's height: the kind's name and the plan's label, wrapped to the node's width. */
@@ -235,11 +243,14 @@
   }
 
   document.addEventListener('alpine:init', () => {
-    window.Alpine.data('gfGraph', (src, focus = '', max = 0) => ({
+    window.Alpine.data('gfGraph', (src, focus = '', max = 0, live = false) => ({
+      live,
       state: 'idle',
       error: '',
       dir: '',
       full: false,
+      // The newest projection could not be drawn, so the canvas shows an earlier one.
+      behind: false,
       hint: false,
       graph: null,
       selected: null,
@@ -255,6 +266,7 @@
       home: 1,
       from: null,
       pinch: null,
+      finger: { x: 0, y: 0, swiped: false },
       hintTimer: null,
       init() {
         this.fig = this.$el;
@@ -265,10 +277,15 @@
         }, { rootMargin: '400px' });
         io.observe(this.fig);
         // A graph the page hides has no width to lay out for; showing it fires this again.
-        this.ro = new ResizeObserver(() => this.cy && this.$refs.canvas.clientWidth && this.layout());
-        window.addEventListener('gf:step', (ev) => this.mark(ev.detail.node, ev.detail.edge));
+        this.ro = new ResizeObserver(() => this.cy && this.$refs.canvas.clientWidth && this.draw());
+        window.addEventListener('gf:step', (ev) => {
+          // The inspector explains the node the reader chose; a step elsewhere ends that choice.
+          if (this.selected && this.selected.id !== ev.detail.node) this.select('', false);
+          this.mark(ev.detail.node, ev.detail.edge);
+        });
         // A trace or a step may arrive before the drawing exists; it is kept and applied after.
         window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
+        if (live) window.addEventListener('gf:graph', (ev) => this.show(ev.detail));
         new MutationObserver(() => this.cy && this.cy.style(style()))
           .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
       },
@@ -280,7 +297,8 @@
             if (!r.ok) throw new Error(`${src}: HTTP ${r.status}`);
             return r.json();
           })]);
-          this.graph = g;
+          // A projection of the plan being edited may have arrived while the libraries loaded.
+          this.graph = this.graph || g;
           const cy = cytoscape({
             container: this.$refs.canvas, style: style(), elements: [],
             userZoomingEnabled: false, userPanningEnabled: false, boxSelectionEnabled: false,
@@ -290,16 +308,44 @@
           // to the one Cytoscape hands its events.
           cy.__v_skip = true;
           this.cy = cy;
-          this.cy.on('tap', 'node.node', (ev) => this.pick(ev.target.id(), false));
-          this.cy.on('tap', (ev) => ev.target === ev.cy && this.select(null, false));
+          const chosen = (act) => (ev) => !this.finger.swiped && act(ev);
+          this.cy.on('tap', 'node.node', chosen((ev) => this.pick(ev.target.id(), false)));
+          this.cy.on('tap', chosen((ev) => ev.target === ev.cy && this.pick('', false)));
           this.$refs.canvas.__gf = this;
-          await this.layout();
-          this.ro.observe(this.$refs.canvas);
+          await this.draw();
+          // The player shows its bar only once its situation is loaded, which can be later.
+          const bar = this.bar();
+          if (bar) this.ro.observe(bar);
           if (focus) this.select(focus, false);
-          this.state = 'ready';
         } catch (e) {
           this.state = 'error';
           this.error = String(e.message || e);
+        }
+      },
+      /** Draw another projection: the plan in the editor after an edit. The path an earlier
+       * simulation took belongs to the earlier plan, so it goes. */
+      async show(g) {
+        this.graph = g;
+        this.trace(null);
+        if (!this.cy) return;
+        await this.draw();
+        if (this.selected) this.select(this.selected.id, false);
+      },
+      /** Lay out and say how it went: the first drawing that succeeds makes the figure ready
+       * (also after a failure), a later failure leaves the previous one and marks it behind. */
+      async draw() {
+        const done = this.layout();
+        const run = this.seq;
+        try {
+          await done;
+          if (run !== this.seq) return;
+          this.behind = false;
+          if (this.state !== 'ready') this.ro.observe(this.$refs.canvas);
+          this.state = 'ready';
+        } catch (e) {
+          this.behind = this.state === 'ready';
+          this.error = String(e.message || e);
+          if (!this.behind) this.state = 'error';
         }
       },
       /** Lay out for the current width: left to right when that reads at full size, else top
@@ -322,13 +368,14 @@
         const scale = Math.min(1, width / laid.width);
         let h = this.full ? window.innerHeight - 72 : Math.max(220, Math.ceil(laid.height * scale) + 4);
         // On a phone or tablet the drawing takes about half the screen, so the narration beside
-        // it stays in view.
-        if (max && !this.full) h = Math.min(h, innerWidth < 1024 ? Math.max(220, Math.round(innerHeight / 2)) : max);
+        // it stays in view, and never reaches under the bar of the player it stands in.
+        if (max && !this.full) h = Math.min(h, innerWidth < 1024 ? Math.max(220, Math.min(Math.round(innerHeight / 2), this.room())) : max);
         this.$refs.canvas.style.height = `${h}px`;
         const sel = this.selected && this.selected.id;
+        const els = elements(this.graph, laid, dir, size);
         this.cy.batch(() => {
           this.cy.elements().remove();
-          this.cy.add(elements(this.graph, laid, dir, size));
+          this.cy.add(els);
         });
         this.cy.resize();
         this.dir = dir;
@@ -338,6 +385,20 @@
         if (this.now) this.mark(this.now, this.via);
         this.fig.dataset.dir = dir;
         this.fig.dataset.scale = this.cy.zoom().toFixed(2);
+      },
+      /** The controls of the player this drawing stands in; null outside of one. */
+      bar() {
+        return this.fig.closest('#player')?.querySelector('[data-scrubber]') ?? null;
+      },
+      /** The height left for the canvas between the top of its player, where a deep link and every
+       * step bring the page, and the player's bar at the bottom of the screen. */
+      room() {
+        const player = this.fig.closest('#player');
+        const bar = this.bar();
+        // On a short screen the bar follows the drawing instead of staying on the screen.
+        if (!bar || getComputedStyle(bar).position !== 'sticky') return Infinity;
+        const above = this.$refs.canvas.getBoundingClientRect().top - player.getBoundingClientRect().top;
+        return Math.floor(innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - above - bar.offsetHeight - 8);
       },
       /** The whole drawing; one taller than the canvas (a height limit) fits the width and
        * starts at the top, the current step then keeps itself in view. */
@@ -379,8 +440,16 @@
       /** Two fingers pinch and pan; one finger is left to the page unless in full screen. */
       touch(ev) {
         const t = ev.touches;
+        if (ev.type === 'touchstart') this.finger = { x: t[0].clientX, y: t[0].clientY, swiped: false };
         if (t.length !== 2) {
           this.pinch = null;
+          // Cytoscape listens on the window and holds the page still when a finger starts on a
+          // card. Outside full screen it does not hear one finger move, so the page scrolls from
+          // anywhere; the tap it then reports at the end is a swipe, not a choice.
+          if (ev.type === 'touchmove' && !this.full) {
+            ev.stopPropagation();
+            if (Math.hypot(t[0].clientX - this.finger.x, t[0].clientY - this.finger.y) > 8) this.finger.swiped = true;
+          }
           return;
         }
         ev.preventDefault();
@@ -410,6 +479,8 @@
         if (ev.pointerType === 'touch') return;
         if (ev.type === 'pointerdown' && ev.button === 0) {
           this.from = { x: ev.clientX, y: ev.clientY };
+          // A swipe before it says nothing about this click.
+          this.finger.swiped = false;
           return;
         }
         if (ev.type === 'pointermove' && this.from) {
@@ -422,9 +493,23 @@
       toggleFull() {
         this.full = !this.full;
         document.documentElement.classList.toggle('overflow-hidden', this.full);
+        // Full screen covers the page, so nothing behind it can be reached by keyboard.
+        for (let el = this.fig; el !== document.body; el = el.parentElement) {
+          for (const x of el.parentElement.children) if (x !== el) x.inert = this.full;
+        }
         this.cy.userZoomingEnabled(this.full);
         this.cy.userPanningEnabled(this.full);
-        this.$nextTick(() => this.layout());
+        this.$nextTick(() => {
+          this.draw();
+          // The control that had the focus may be gone with the full screen.
+          if (!this.full) this.fig.querySelector('[data-graph-full]').focus({ preventScroll: true });
+        });
+      },
+      /** To the selected step's fields, which full screen would cover. */
+      editStep() {
+        if (this.full) this.toggleFull();
+        // After the full screen gave the focus back, so the field keeps it.
+        this.$nextTick(() => window.dispatchEvent(new CustomEvent('gf:edit', { detail: { node: this.selected.id } })));
       },
       /** Select a node (or none), show it in the inspector and, when asked, centre it. */
       select(id, center) {
@@ -442,7 +527,8 @@
       /** A reader chose a node (a tap, the text version, the inspector): select it and say so,
        * so a simulation on the page can move to the step on it. */
       pick(id, center) {
-        this.select(id, center);
+        // Without the drawing the text version still moves the simulation.
+        if (this.cy) this.select(id, center);
         window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id } }));
       },
       /** Mark the node the simulation's current step is on and the edge that led to it, and bring

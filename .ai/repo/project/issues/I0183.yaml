@@ -5,7 +5,7 @@ milestone: M011
 priority: p0
 profile: implementation
 parallel_safe: true
-objective: "On /jak-to-funguje/ and /en/how-it-works/ a reader chooses a situation (a timely, late or forged reply, a provider outage, a friend reaching them, friends contradicting each other, servers that do not agree, a stand-down during the hold, a healed partition) and the plan graph, the timeline, the explanation, the rule and the engine run in the browser all show the same step of the same trace, shared by a link."
+objective: "On /jak-to-funguje/ and /en/how-it-works/ a reader chooses a situation (a timely, late or forged reply, a provider outage, a friend reaching them, a friend contradicting themselves, friends who disagree, servers that do not agree, a stand-down during the hold, a healed partition) and the plan graph, the timeline, the explanation, the rule and the engine run in the browser all show the same step of the same trace, shared by a link."
 why: "The owner's atlas mission of 2026-12-18 (section 4B): the page must be the definitive interactive explanation, with graph, timeline, explanation, rule and simulation in sync, from canonical engine traces. Before this it showed one picture of the plan and one static run."
 scope:
   - "site/"
@@ -20,6 +20,9 @@ acceptance_criteria:
   - "The engine in the browser and the command line give the same trace digest for each situation"
   - "The address restores the situation and the step; back returns to the one before"
   - "Without JavaScript the comparison and the reference run carry every fact"
+  - "While a situation loads, or when it cannot be loaded, nothing of the one before can be stepped, shared or proved"
+  - "Each step offers only an intervention that can still work at that moment"
+  - "A phone shows the current moment, the drawing and the controls at once; one finger scrolls the page from anywhere"
 validation:
   - "cargo xtask gen --check"
   - "cargo test -p xtask"

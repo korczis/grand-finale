@@ -55,6 +55,11 @@
       nodes,
       edges: [],
       offsets,
+      labels: [],
+      loading: false,
+      adjusted: false,
+      missed: null,
+      copied: '',
       step: 1,
       playing: false,
       timer: null,
@@ -75,18 +80,40 @@
         url.searchParams.set('step', String(n));
         url.hash = `s${n}`;
       },
-      go(n) {
-        if (n < 1 || n > this.total) return;
-        this.step = n;
+      /** What other components ask of the player: a step from the graph's full screen (`gf:go`).
+       * They ask by an event, because a component nested in this one that called `go` itself would
+       * run it against its own `mark` and `now`. */
+      hear() {
+        window.addEventListener('gf:go', (ev) => this.go(this.step + ev.detail.by));
+      },
+      /** The step an address asks for: a whole number inside the run, else the nearest one, and
+       * then the reader is told (`adjusted`) and the address is put right. */
+      ask(text) {
+        const n = Number(text);
+        this.step = Math.min(Math.max(1, Math.trunc(n) || 1), this.total);
+        if (text === null || this.step === n) return;
+        this.adjusted = true;
+        this.write();
+      },
+      write() {
         const url = new URL(location.href);
-        this.address(url, n);
+        this.address(url, this.step);
         history.replaceState(null, '', url);
+      },
+      go(n) {
+        if (!this.ready || this.loading || n < 1 || n > this.total) return;
+        this.step = n;
+        this.missed = null;
+        this.adjusted = false;
+        this.copied = '';
+        this.write();
         this.mark();
         this.focus(true);
       },
       /** The next step on `node` after the current one (wrapping to the start); a node the
        * trace never reached moves nothing. */
       seek(node) {
+        if (!node) return false;
         const after = this.nodes.findIndex((x, i) => i >= this.step && x === node);
         const i = after >= 0 ? after : this.nodes.indexOf(node);
         if (i < 0) return false;
@@ -129,11 +156,14 @@
         this.playing = false;
       },
       /** ← and → move a step, the space bar plays and pauses; never while typing, inside the
-       * graph (its arrows pan) or over a control that the space bar already presses. */
+       * graph (its arrows pan), over a control that the space bar already presses, in a region
+       * that scrolls by these keys, or while the player is out of sight. */
       key(ev) {
         const t = ev.target;
-        if (ev.altKey || ev.ctrlKey || ev.metaKey || t.isContentEditable) return;
-        if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph]')) return;
+        if (!this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || t.isContentEditable) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph], [role=region][tabindex]')) return;
+        const box = this.$refs.player.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > innerHeight) return;
         if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
           ev.preventDefault();
           this.go(this.step + (ev.key === 'ArrowRight' ? 1 : -1));
@@ -143,6 +173,7 @@
         }
       },
       async run() {
+        if (this.loading) return;
         const run = ++this.runs;
         this.busy = true;
         this.error = '';
@@ -174,8 +205,9 @@
       init() {
         const q = new URLSearchParams(location.search).get('step');
         const h = /^#s(\d+)$/.exec(location.hash);
-        const n = Number(q || (h && h[1]) || 1);
-        this.step = Math.min(Math.max(1, n || 1), total);
+        this.labels = [...document.querySelectorAll('[data-step-label]')].map((x) => x.textContent);
+        this.ask(q || (h && h[1]));
+        this.hear();
         // Both ways: a node chosen in the graph moves to the next step on it.
         window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
         this.$nextTick(() => {
@@ -196,44 +228,60 @@
       id: first,
       chosen: null,
       failed: '',
-      missed: null,
       init() {
+        this.hear();
         window.addEventListener('gf:node', (ev) => this.node(ev.detail.node));
-        // Back and forward; a plain in-page anchor fires it too and leaves the situation alone.
+        // Back and forward; a plain in-page anchor fires it too, names the view already shown and
+        // leaves it alone.
         window.addEventListener('popstate', () => {
-          if ((new URLSearchParams(location.search).get('case') || first) !== this.id) this.restore(true);
+          const q = new URLSearchParams(location.search);
+          const other = (q.get('case') || first) !== this.id;
+          if (other || Number(q.get('step') || 1) !== this.step) this.restore(other);
         });
         const q = new URLSearchParams(location.search);
         this.restore(q.has('case') || q.has('step'));
       },
-      /** The situation and step the address names; an unknown one is the first. */
-      restore(show) {
+      /** The situation and step the address names; an unknown situation is the first one. */
+      async restore(show) {
         const q = new URLSearchParams(location.search);
         const id = q.get('case');
-        return this.open(cases.some((c) => c.id === id) ? id : first, Number(q.get('step')) || 1, show);
+        const known = id === null || cases.some((c) => c.id === id);
+        const at = known && id ? id : first;
+        await this.open(at, q.get('step') ?? String(this.start(at)), show);
+        if (known || !this.ready) return;
+        this.adjusted = true;
+        this.write();
+      },
+      /** The step a situation opens on: the moment the page is about, else the first. */
+      start(id) {
+        return cases.find((c) => c.id === id).start || 1;
       },
       address(url, n) {
         url.searchParams.set('case', this.id);
         url.searchParams.set('step', String(n));
       },
-      /** A reader chose a situation: it starts from its first step and gets its own entry in
+      /** A reader chose a situation, or a moment in it: it opens there and gets its own entry in
        * the browser's history. */
-      async choose(id) {
+      async choose(id, n = this.start(id)) {
         const playing = this.playing;
         this.pause();
         const url = new URL(location.href);
         url.searchParams.set('case', id);
-        url.searchParams.set('step', '1');
+        url.searchParams.set('step', String(n));
         url.hash = '';
         history.pushState(null, '', url);
-        await this.open(id, 1, true);
+        await this.open(id, String(n), true);
         if (playing && this.ready) this.play();
       },
-      async open(id, n, show) {
+      async open(id, step, show) {
         this.id = id;
         this.failed = '';
         this.missed = null;
-        // The path drawn for the situation before no longer holds, nor does its proof.
+        this.adjusted = false;
+        this.copied = '';
+        // Until the new situation is here nothing can be stepped or checked: the steps and the
+        // data on the page still belong to the one before. Its drawn path and its proof go at once.
+        this.loading = true;
         this.runs += 1;
         this.busy = false;
         this.digest = '';
@@ -248,16 +296,36 @@
           this.nodes = c.steps.map((s) => s.node);
           this.edges = c.steps.map((s) => s.edge);
           this.offsets = c.steps.map((s) => s.offset);
-          this.step = Math.min(Math.max(1, n), this.total);
+          this.labels = c.steps.map((s) => s.label);
+          this.loading = false;
           this.ready = true;
+          this.ask(step);
           // The path this situation took, from the same trace the steps come from.
           window.dispatchEvent(new CustomEvent('gf:trace', { detail: c.path }));
           this.mark();
           if (show) this.$nextTick(() => this.focus(false, true));
         } catch (e) {
           if (this.id !== id) return;
+          this.loading = false;
           this.ready = false;
           this.failed = String(e.message || e);
+          // The graph must not keep a place of the situation before.
+          window.dispatchEvent(new CustomEvent('gf:step', { detail: { n: 0, node: '', edge: '' } }));
+        }
+      },
+      /** Bring the current moment's chip into the strip: on every step, and when the strip gets its
+       * size (a hidden one cannot be scrolled, and nothing says when the player is revealed). */
+      strip() {
+        const chip = this.$refs.strip.querySelector('[aria-current=step]')?.closest('li');
+        if (chip) this.$refs.strip.scrollLeft = chip.offsetLeft - 96;
+      },
+      /** Copy the address of this view; where the browser refuses, say where to find it. */
+      async share() {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          this.copied = 'yes';
+        } catch {
+          this.copied = 'no';
         }
       },
       /** The step shown now; an empty one until the situation is loaded. */
@@ -272,7 +340,7 @@
       /** A node was chosen in the graph: go to its step, or say which situations reach it. */
       node(id) {
         this.missed = null;
-        if (!this.ready || this.seek(id)) return;
+        if (!id || !this.ready || this.seek(id)) return;
         this.missed = this.cases.filter((c) => c.nodes.includes(id));
       },
     }));
@@ -287,6 +355,21 @@
       auth: '',
       errors: '',
       note: '',
+      // What the validator refuses and what it only warns about, each with the step and field it
+      // is about; the site's words for fields and codes; why the graph does not show the plan
+      // (`plan`: the engine cannot read it, `load`: a part of the editor did not load).
+      issues: [],
+      warnings: [],
+      words: {},
+      trouble: '',
+      // The plans before and after the one shown, as text: undoing a change brings back the very
+      // revision it changed, with its digest and its signature.
+      past: [],
+      future: [],
+      // The engine's last projection: it knows which outcomes each step has.
+      drawing: null,
+      // The edit after which the engine could no longer read the plan: its report names no field.
+      cause: null,
       all: branches,
       branches: [],
       scenario: '',
@@ -304,6 +387,7 @@
         }
       },
       async init() {
+        window.addEventListener('gf:edit', (ev) => this.goTo(ev.detail.node));
         const t = new URLSearchParams(location.search).get('template');
         this.template = this.all.find((b) => b.scenario === t) || null;
         // The editor loads the engine when it scrolls into view; a template asked for in the URL
@@ -334,26 +418,150 @@
       shown(n, f) {
         return Array.isArray(n.spec[f]) ? n.spec[f].join(', ') : n.spec[f];
       },
-      async check() {
+      /** The site's word for a field or a code; an imported plan may hold a field it has none for. */
+      word(key, fallback) {
+        return this.words[key] || fallback;
+      },
+      /** A field's label: its meaning may depend on the kind of step it belongs to. */
+      label(n, f) {
+        if (f.startsWith('on:')) return this.word(`wire_${f.slice(3)}`, f.slice(3));
+        return this.word(`field_${n.spec.type}_${f}`, this.word(`field_${f}`, f));
+      },
+      /** A validator finding in the reader's words, with the value and the range it names, and the
+       * step and field its path leads to: `nodes[<n>].spec.<field>`, `nodes.<id>` or `edges[<n>]`. */
+      explain(e) {
+        const at = /^(nodes|edges)\[(\d+)\](?:\.spec\.([\w.]+))?/.exec(e.path);
+        const item = at ? this.plan[at[1]][Number(at[2])] : {};
+        const cause = (e.code === 'schema' && this.cause) || {};
+        const id = cause.node || (at ? item.from || item.id : e.path.replace(/^nodes\./, ''));
+        const n = this.plan.nodes.find((x) => x.id === id);
+        const [, value = ''] = /'([^']*)'/.exec(e.message) || [];
+        const on = item.on || (e.code === 'unhandled_outcome' && value);
+        const key = cause.field || (on ? `on:${on}` : at && at[3]);
+        const field = n && (on || this.fields(n).includes(key)) ? key : '';
+        const range = (/(\w+)\.\.=(\w+)/.exec(e.message) || []).slice(1).join('–');
+        const text = this.word(`issue_${e.code}`, e.message).replace('{value}', () => value).replace('{range}', range);
+        const where = n ? `${this.word(`nodename_${n.spec.type}`, n.spec.type)} (${n.id})${field ? `, ${this.label(n, field)}` : ''}` : '';
+        return { ...e, text, where, node: n ? n.id : '', field };
+      },
+      /** The id of the message that explains what is wrong with a field, or nothing. */
+      wrong(node, field) {
+        const k = this.issues.findIndex((e) => e.node === node && e.field === field);
+        return k < 0 ? null : `editor-issues-${k}`;
+      },
+      /** Move to a node's field: the named one, else its first. */
+      goTo(node, field = '') {
+        const box = this.$root.querySelector(`[data-node-fields="${CSS.escape(node)}"]`);
+        const input = box && (box.querySelector(`[data-field="${CSS.escape(`${node}.${field}`)}"]`) || box.querySelector('input, select'));
+        if (!input) return;
+        // A connection's choice sits in a closed section.
+        for (const d of box.querySelectorAll('details')) d.open = d.open || d.contains(input);
+        input.focus();
+      },
+      /** The graph marks the node whose field the reader is in. */
+      here(node) {
+        window.dispatchEvent(new CustomEvent('gf:step', { detail: { node } }));
+      },
+      /** A result belongs to the plan and the scenario it was computed from: when either changes,
+       * it goes, and so does the path it marked in the graph. */
+      forget() {
+        this.result = null;
+        window.dispatchEvent(new CustomEvent('gf:trace', { detail: null }));
+      },
+      async check(cause = null) {
         this.fit();
+        this.forget();
+        this.cause = cause;
+        let call;
         try {
-          const call = await load();
-          this.report = call({ op: 'validate', plan: this.plan });
-          this.errors = this.report.errors.map((e) => `${e.code}: ${e.message}`).join('; ');
-          const a = this.report.authorization || {};
-          this.auth = a.reason ? `${a.state}: ${a.reason}` : a.state || '';
+          call = await load();
         } catch (e) {
-          this.report = { ok: false, errors: [] };
-          this.errors = String(e.message || e);
-          this.auth = '';
+          // Nothing was checked, so nothing is said about the plan.
+          Object.assign(this, { report: null, issues: [], warnings: [], auth: '', trouble: 'load', errors: String(e.message || e) });
+          return;
+        }
+        // Without the site's words the plan is still checked, in the engine's own.
+        if (!this.words.issue_bad_span) this.words = await fetchJson(`${siteBase}gen/words.${document.documentElement.lang}.json`).catch(() => ({}));
+        this.report = call({ op: 'validate', plan: this.plan });
+        this.issues = this.report.errors.map((e) => this.explain(e));
+        this.warnings = this.report.warnings.map((e) => this.explain(e));
+        this.errors = this.issues.map((e) => `${e.where ? `${e.where}: ` : ''}${e.text} (${e.code})`).join(' ');
+        const a = this.report.authorization;
+        this.auth = a.reason ? `${a.state}: ${a.reason}` : a.state;
+        this.trouble = this.report.digest ? '' : 'plan';
+        if (this.trouble) return;
+        try {
+          this.drawing = call({ op: 'project', plan: this.plan, words: this.words });
+          window.dispatchEvent(new CustomEvent('gf:graph', { detail: this.drawing }));
+        } catch (e) {
+          this.trouble = 'load';
         }
       },
+      /** Keep the plan as it is, before a change to it. */
+      remember() {
+        this.past.push(JSON.stringify(this.plan));
+        this.future = [];
+      },
+      /** One change back or forward: `from` gives the plan, `to` takes the one shown. */
+      async travel(from, to) {
+        to.push(JSON.stringify(this.plan));
+        this.plan = JSON.parse(from.pop());
+        await this.check();
+      },
+      /** The outcomes of a step, each with the step that follows: those its kind has, then those
+       * only a leftover connection names. */
+      wires(n) {
+        const drawn = this.drawing && this.drawing.nodes.find((x) => x.id === n.id);
+        const has = drawn ? drawn.outcomes : [];
+        const own = (this.plan.edges || []).filter((e) => e.from === n.id);
+        return [...new Set([...has, ...own.map((e) => e.on)])].map((on) => ({
+          on, known: has.includes(on), to: (own.find((e) => e.on === on) || { to: '' }).to,
+        }));
+      },
+      /** The steps a connection may lead to: any other one, except the schedule that opens a cycle. */
+      followers(n) {
+        return this.plan.nodes.filter((x) => x.id !== n.id && x.spec.type !== 'schedule');
+      },
+      /** Lead an outcome to another step, or nowhere; the validator judges the plan that results. */
+      async connect(from, on, to) {
+        this.remember();
+        const at = this.plan.edges.findIndex((e) => e.from === from && e.on === on);
+        if (at >= 0) this.plan.edges.splice(at, 1);
+        if (to) this.plan.edges.splice(at >= 0 ? at : this.plan.edges.length, 0, { from, to, on });
+        await this.check();
+      },
+      /** A new step is a copy of one the plan has, with the same settings and the same steps after
+       * it. Nothing leads to it yet; the validator says so and the reader connects it. */
+      async copyStep(i) {
+        this.remember();
+        const { nodes, edges } = this.plan;
+        const from = nodes[i].id;
+        const stem = from.replace(/-\d+$/, '').slice(0, 60);
+        let k = 2;
+        while (nodes.some((n) => n.id === `${stem}-${k}`)) k += 1;
+        const id = `${stem}-${k}`;
+        nodes.splice(i + 1, 0, { ...JSON.parse(JSON.stringify(nodes[i])), id });
+        edges.push(...edges.filter((e) => e.from === from).map((e) => ({ ...e, from: id })));
+        await this.check();
+        this.$nextTick(() => this.goTo(id));
+      },
+      /** Take a step away with every connection from it and to it; what the plan then lacks, the
+       * validator says. The way back is at hand: the focus goes to undo. */
+      async removeStep(i) {
+        // The button asked goes with the step, and nothing can be looked up from it afterwards.
+        const undo = this.$root.querySelector('[data-editor=undo]');
+        this.remember();
+        const [{ id }] = this.plan.nodes.splice(i, 1);
+        this.plan.edges = this.plan.edges.filter((e) => e.from !== id && e.to !== id);
+        await this.check();
+        this.$nextTick(() => undo.focus());
+      },
       async edit(i, f, value) {
+        this.remember();
         const n = this.plan.nodes[i];
         if (Array.isArray(n.spec[f])) n.spec[f] = value.split(',').map((x) => x.trim()).filter(Boolean);
         else n.spec[f] = typeof n.spec[f] === 'number' ? Number(value) : value;
-        this.result = null;
-        await this.check();
+        await this.check(this.report && this.report.digest ? { node: n.id, field: f } : this.cause);
       },
       save() {
         localStorage.setItem(KEY, JSON.stringify(this.plan));
@@ -362,23 +570,25 @@
       async loadSaved() {
         const saved = this.read();
         if (saved) {
+          this.remember();
           this.plan = saved;
           await this.check();
         }
       },
       /** Back to the template the page was opened with, or to the reference plan. */
       async reset() {
+        if (this.plan) this.remember();
         if (this.template) {
           this.plan = (await fetchJson(`${siteBase}sim/${this.template.scenario}.json`)).plan;
           this.scenario = this.template.scenario;
         } else this.plan = await fetchJson(`${siteBase}sim/plan.json`);
-        this.result = null;
         this.note = '';
         this.errors = '';
         await this.check();
       },
       async sign() {
         const call = await load();
+        this.remember();
         this.plan = call({ op: 'sign_test', plan: this.plan });
         await this.check();
       },
@@ -393,14 +603,18 @@
       async importJson(ev) {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
-        this.errors = '';
+        // A file the engine cannot read as a plan is refused, and the plan in the editor stays.
         try {
-          this.plan = JSON.parse(await file.text());
+          const call = await load();
+          const text = await file.text();
+          const { digest, errors: [e] } = call({ op: 'validate', plan: text });
+          if (!digest) throw new Error(`${this.word(`issue_${e.code}`, '')} (${e.code}: ${e.message})`);
+          this.remember();
+          this.plan = JSON.parse(text);
         } catch (e) {
           this.errors = String(e.message || e);
           return;
         }
-        this.result = null;
         await this.check();
       },
       /** The command that replays the same plan and scenario in the CLI: the exported file under
@@ -415,6 +629,11 @@
           const call = await load();
           const fixture = await fetchJson(`${siteBase}sim/${this.scenario}.json`);
           this.result = call({ op: 'simulate', plan: this.plan, scenario: fixture.scenario });
+          const { trace } = this.result;
+          window.dispatchEvent(new CustomEvent('gf:trace', { detail: trace }));
+          // The step the plan ended on comes into view, so the drawing shows the outcome too; an
+          // unsigned plan takes no step at all.
+          for (const end of trace.cycles.flatMap((c) => c.path).slice(-1)) this.here(end.node);
         } catch (e) {
           this.errors = String(e.message || e);
         }

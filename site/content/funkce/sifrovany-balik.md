@@ -62,6 +62,31 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.guide.items]]
+description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "lide/provozovatel/"
+title = "Provozovatel: plán hostuje, ale nerozhoduje"
+
+[[extra.guide.items]]
+description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"

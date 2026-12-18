@@ -50,9 +50,9 @@ cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 edge = "challenge:issued"
 engine_rule = "window.unknown_observation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "Unknown: the observation is incomplete"
@@ -97,7 +97,7 @@ detail = "fx-49137fa79de930ac: simulated effect (inert)"
 edge = "quorum:met"
 engine_rule = "effect.simulated_release"
 gate = "released"
-gate_label = "The simulated effect ran"
+gate_label = "It went out (in the simulation only)"
 intervene = "Nobody: the effect ran and history is not rewritten"
 kind = "intent"
 kind_label = "effect intent"
@@ -176,6 +176,127 @@ id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "en/people/you/"
+title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.guide.items]]
+description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.guide.items]]
+description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide.items]]
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
+id = "attest-no-contact"
+path = "en/actions/attest-no-contact/"
+title = "Attest no contact: a friend signs that they could not reach"
+
+[[extra.guide.items]]
+description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
+id = "simulate-plan"
+path = "en/actions/simulate-a-plan/"
+title = "Simulate a plan: a whole cycle as a dry run, step by step"
+
+[[extra.guide.items]]
+description = "A channel health record says whether delivery worked for the whole window. Only then does silence count; otherwise the state is unknown and the plan pauses."
+id = "report-channel-health"
+path = "en/actions/report-channel-health/"
+title = "Report channel health: no proof of health, no silence"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan sends you a fresh challenge with a deadline. You answer with your signature or the code and that is it. It means nothing more."
+id = "challenge-notice"
+path = "en/feedback/challenge-notice/"
+title = "Challenge notice: the plan asks whether you are well"
+
+[[extra.guide.items]]
+description = "At the end of a cycle the plan says how it ended (confirmed, missed or stood down) and when the next one starts. Missed never means something happened to you."
+id = "cycle-closed"
+path = "en/feedback/cycle-closed/"
+title = "Cycle closed: how it ended and what comes next"
+
+[[extra.guide.items]]
+description = "When the plan cannot verify that your channels worked for the whole window, your silence does not count. The state is unknown and the plan pauses safely."
+id = "unknown-state"
+path = "en/feedback/unknown-state/"
+title = "Unknown state: the plan does not know, so it stops"
+
+[[extra.guide.items]]
+description = "When the required number of distinct friends sign that they could not reach you, the plan says so and only then asks coordinators. It is no conclusion about your life."
+id = "quorum-reached"
+path = "en/feedback/quorum-reached/"
+title = "Quorum reached: enough people could not reach you, nothing more"
+
+[[extra.guide.items]]
+description = "When the plan refuses an answer, attestation or acknowledgment, it says why: an old cycle, another challenge, a bad signature, or mere activity."
+id = "refusal-explained"
+path = "en/feedback/refusal-explained/"
+title = "Refusal explained: why a piece of evidence does not count"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Being online, reading mail or pushing a commit is recorded, but the plan never takes it as an answer. An automated link fetch is rejected outright."
+id = "activity-ignored"
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
+[[extra.guide.items]]
+description = "A record of whether a channel worked and delivered everything. Only with it can the plan treat silence as silence; without it the state is unknown."
+id = "channel-health-recorded"
+path = "en/activity/channel-health-recorded/"
+title = "Channel health recorded: could you be reached at all?"
+
+[[extra.guide.items]]
+description = "When the window ends, the plan decides only on what it received by then: a confirmation, silence on verified healthy channels, or unknown."
+id = "window-closed"
+path = "en/activity/window-closed/"
+title = "The window closes: confirmed, verified silence, or unknown"
+
+[[extra.guide.items]]
+description = "After the friends' window the plan counts how many distinct friends with distinct keys signed not reached. A missing quorum never authorizes anything."
+id = "quorum-evaluated"
+path = "en/activity/quorum-evaluated/"
+title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
 [[extra.lessons]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."

@@ -60,6 +60,53 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
+id = "simulate-plan"
+path = "en/actions/simulate-a-plan/"
+title = "Simulate a plan: a whole cycle as a dry run, step by step"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When every condition holds, the plan records what it would release, to whom and why. In this release nothing is sent: the effect exists only in the simulation."
+id = "effect-simulated"
+path = "en/feedback/effect-simulated/"
+title = "Simulated effect: what would happen, but did not"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Every cycle opens at the moment your plan sets. Its opening is that cycle's first line in the decision trace, and all else in it follows."
+id = "cycle-opened"
+path = "en/activity/cycle-opened/"
+title = "A new cycle opens: the plan checks in on schedule"
+
 [[extra.questions]]
 path = "en/faq/#ready"
 title = "Can I use it today to protect someone at risk?"

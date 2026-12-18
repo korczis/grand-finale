@@ -62,6 +62,11 @@ const TRACES: &[(&str, &str, &str)] = &[
         "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8",
     ),
     (
+        "friends-disagree",
+        "awaiting",
+        "sha256:0fb24368dc89188082d2e1482988d8362a38e3181f64aaa4ee338fa915fcd50a",
+    ),
+    (
         "late-confirmation",
         "awaiting",
         "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2",

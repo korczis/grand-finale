@@ -159,6 +159,53 @@ path = "funkce/samohostovani/"
 status = "proposed"
 title = "Nezávislé servery, které si provozuješ sám"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
+id = "coordinator"
+image = "gen/person-coordinator.svg"
+path = "lide/koordinator/"
+title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Nezávislý koordinátor podepíše, že vidí stejný plán, cyklus, akci, kolo a stav důkazů. Až se jich shodne dost, začne ochranná lhůta."
+id = "acknowledge-round"
+path = "akce/potvrdit-kolo-shody/"
+title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když potřebný počet různých přátel podepíše, že tě nezastihli, plán to oznámí a teprve pak se ptá nezávislých koordinátorů. Není to závěr o tvém životě."
+id = "quorum-reached"
+path = "zpetna-vazba/shoda-pratel/"
+title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
+
+[[extra.guide.items]]
+description = "Když se koordinátoři shodnou, začne ochranná lhůta. Plán ti řekne, do kdy přesně platí tvé odvolání; do té doby se nic nepředá."
+id = "hold-started"
+path = "zpetna-vazba/ochranna-lhuta-bezi/"
+title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným termínem potvrdit, že vidí stejný stav deníku. Bez shody se plán pozastaví."
+id = "coordination-round"
+path = "udalosti/kolo-shody-uzlu/"
+title = "Kolo shody koordinátorů: všichni musí vidět totéž"
+
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"

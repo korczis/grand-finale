@@ -253,7 +253,7 @@ impl Writer<'_, '_> {
                     vec![
                         ui(&format!("nodename_{kind}")),
                         format!("`{kind}`"),
-                        crate::graph::sub(&n.spec, plan, &|k| ui(k)),
+                        gf_model::graph::sub(&n.spec, plan, &|k| ui(k)),
                         ui(&format!("node_{kind}")),
                     ]
                 });

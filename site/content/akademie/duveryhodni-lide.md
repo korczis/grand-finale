@@ -50,9 +50,9 @@ cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
 edge = "policy:escalate"
 engine_rule = "attestation.contact"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: zastihl/a"
@@ -85,7 +85,7 @@ id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
-title = "Servery se neshodnou"
+title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
@@ -93,8 +93,8 @@ cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
 edge = "quorum:met"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Čeká na shodu serverů a ochrannou lhůtu, zatím nic neodešlo"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -150,6 +150,91 @@ id = "trusted-contacts"
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
 title = "Důvěryhodné kontakty"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
+id = "trusted-friend"
+image = "gen/person-trusted-friend.svg"
+path = "lide/duveryhodny-pritel/"
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+
+[[extra.guide.items]]
+description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
+id = "coordinator"
+image = "gen/person-coordinator.svg"
+path = "lide/koordinator/"
+title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
+
+[[extra.guide.items]]
+description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Přítel, kterého plán požádal, podepíše, že autora plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
+id = "attest-no-contact"
+path = "akce/atestovat-nezastizeni/"
+title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
+
+[[extra.guide.items]]
+description = "Přítel, který autora plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
+id = "attest-contact"
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.guide.items]]
+description = "Nezávislý koordinátor podepíše, že vidí stejný plán, cyklus, akci, kolo a stav důkazů. Až se jich shodne dost, začne ochranná lhůta."
+id = "acknowledge-round"
+path = "akce/potvrdit-kolo-shody/"
+title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
+
+[[extra.guide.items]]
+description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za jakých podmínek se smí každý účinek stát. Nebezpečný plán se nepřijme."
+id = "set-up-plan"
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když se neozveš a kanály prokazatelně fungovaly, plán požádá přátele, které sis vybral, aby tě zkusili zastihnout a podepsali, jak to dopadlo."
+id = "friends-asked"
+path = "zpetna-vazba/zadost-pratelum/"
+title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
+
+[[extra.guide.items]]
+description = "Když potřebný počet různých přátel podepíše, že tě nezastihli, plán to oznámí a teprve pak se ptá nezávislých koordinátorů. Není to závěr o tvém životě."
+id = "quorum-reached"
+path = "zpetna-vazba/shoda-pratel/"
+title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Po ověřeném mlčení plán požádá tvé přátele o podepsané svědectví. Jedno platné „zastihl/a jsem“ cyklus uzavře, „nezastihl/a“ se sčítá."
+id = "attestation-received"
+path = "udalosti/svedectvi-pritele/"
+title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
+
+[[extra.guide.items]]
+description = "Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným termínem potvrdit, že vidí stejný stav deníku. Bez shody se plán pozastaví."
+id = "coordination-round"
+path = "udalosti/kolo-shody-uzlu/"
+title = "Kolo shody koordinátorů: všichni musí vidět totéž"
 
 [[extra.lessons]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."

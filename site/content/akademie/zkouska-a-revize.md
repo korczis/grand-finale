@@ -50,8 +50,8 @@ cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
 edge = "friends:collected"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -97,8 +97,8 @@ cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
 edge = "friends:collected"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -136,7 +136,7 @@ id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
 src = "gen/cases/channel-outage.cs.json"
-title = "Vypadne operátor"
+title = "Vypadne poskytovatel spojení"
 
 [extra.cases.decided]
 at = "2027-01-11T09:00:00Z"
@@ -144,8 +144,8 @@ cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 edge = "challenge:issued"
 engine_rule = "window.unknown_observation"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -208,6 +208,37 @@ id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"
 title = "Editor plánu"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "lide/provozovatel/"
+title = "Provozovatel: plán hostuje, ale nerozhoduje"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis. Dokud novou verzi nepodepíšeš, plán stojí a nic nespustí."
+id = "revise-plan"
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav, neshoda koordinátorů, nepodepsaná změna. Rozběhne ho jen tvá podepsaná verze."
+id = "plan-paused"
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
 
 [[extra.lessons]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."

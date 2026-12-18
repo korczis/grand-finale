@@ -36,7 +36,7 @@ title = "A journalist off the grid: an outage is not silence"
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
+end_label = "The cycle closes calmly"
 graph = "gen/graph/journalist.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
@@ -50,9 +50,9 @@ cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
 edge = "policy:escalate"
 engine_rule = "attestation.contact"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: contact"
@@ -85,7 +85,7 @@ id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.en.json"
-title = "The servers do not agree"
+title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
@@ -93,9 +93,9 @@ cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
 edge = "quorum:met"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Waits for the servers to agree and for the hold; nothing has left"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
@@ -150,6 +150,91 @@ id = "trusted-contacts"
 path = "en/features/trusted-contacts/"
 status = "implemented"
 title = "Trusted contacts"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
+id = "trusted-friend"
+image = "gen/person-trusted-friend.svg"
+path = "en/people/trusted-friend/"
+title = "Trusted friend: signs whether they reached you"
+
+[[extra.guide.items]]
+description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
+id = "coordinator"
+image = "gen/person-coordinator.svg"
+path = "en/people/coordinator/"
+title = "Coordinator (a plan server): checks that everyone sees the same"
+
+[[extra.guide.items]]
+description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
+id = "attest-no-contact"
+path = "en/actions/attest-no-contact/"
+title = "Attest no contact: a friend signs that they could not reach"
+
+[[extra.guide.items]]
+description = "A friend who really reached the plan's author signs it. One valid contact attestation closes the cycle, and no effect happens."
+id = "attest-contact"
+path = "en/actions/attest-contact/"
+title = "Attest contact: a friend's signature closes the cycle"
+
+[[extra.guide.items]]
+description = "An independent coordinator signs that it sees the same plan, cycle, action, round and evidence. Once enough of them agree, the hold begins."
+id = "acknowledge-round"
+path = "en/actions/acknowledge-a-round/"
+title = "Acknowledge a round: a coordinator signs what it sees"
+
+[[extra.guide.items]]
+description = "You decide how often a challenge comes, how long to wait, whom to ask and under which conditions each effect may happen. An unsafe plan is refused."
+id = "set-up-plan"
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When you stay silent and your channels provably worked, the plan asks the friends you chose to try to reach you and to sign how it went."
+id = "friends-asked"
+path = "en/feedback/friends-asked/"
+title = "Friends asked: try to reach them and sign the result"
+
+[[extra.guide.items]]
+description = "When the required number of distinct friends sign that they could not reach you, the plan says so and only then asks coordinators. It is no conclusion about your life."
+id = "quorum-reached"
+path = "en/feedback/quorum-reached/"
+title = "Quorum reached: enough people could not reach you, nothing more"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "After verified silence the plan asks your friends for a signed attestation. One valid reached closes the cycle; each not reached is counted."
+id = "attestation-received"
+path = "en/activity/attestation-received/"
+title = "A friend's attestation: did they reach you or not?"
+
+[[extra.guide.items]]
+description = "Before an effect comes anywhere near, independent coordinators must confirm in a timed round that they see the same state of the log. Without agreement the plan pauses."
+id = "coordination-round"
+path = "en/activity/coordination-round/"
+title = "A coordinators' round: each confirms the same state"
 
 [[extra.lessons]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."

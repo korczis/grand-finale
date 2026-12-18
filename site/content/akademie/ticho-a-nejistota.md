@@ -42,7 +42,7 @@ id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
 src = "gen/cases/channel-outage.cs.json"
-title = "Vypadne operátor"
+title = "Vypadne poskytovatel spojení"
 
 [extra.cases.decided]
 at = "2027-01-11T09:00:00Z"
@@ -50,8 +50,8 @@ cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 edge = "challenge:issued"
 engine_rule = "window.unknown_observation"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -97,7 +97,7 @@ detail = "fx-49137fa79de930ac: simulated effect (inert)"
 edge = "quorum:met"
 engine_rule = "effect.simulated_release"
 gate = "released"
-gate_label = "Simulovaný účinek proběhl"
+gate_label = "Předání proběhlo (jen v simulaci)"
 intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
 kind = "intent"
 kind_label = "záměr účinku"
@@ -176,6 +176,127 @@ id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "lide/ty/"
+title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
+
+[[extra.guide.items]]
+description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "lide/provozovatel/"
+title = "Provozovatel: plán hostuje, ale nerozhoduje"
+
+[[extra.guide.items]]
+description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto výzvu a tento cyklus; aktivita online se nepočítá."
+id = "confirm-check-in"
+path = "akce/potvrdit-vyzvu/"
+title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Přítel, kterého plán požádal, podepíše, že autora plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
+id = "attest-no-contact"
+path = "akce/atestovat-nezastizeni/"
+title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
+
+[[extra.guide.items]]
+description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
+id = "simulate-plan"
+path = "akce/vyzkouset-plan/"
+title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+
+[[extra.guide.items]]
+description = "Záznam o stavu kanálu říká, zda doručování fungovalo celé okno. Jen pak se mlčení počítá; jinak je stav neznámý a plán se pozastaví."
+id = "report-channel-health"
+path = "akce/nahlasit-stav-kanalu/"
+title = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Na začátku cyklu ti plán pošle čerstvou výzvu s termínem. Odpovíš podpisem nebo kódem a je hotovo. Nic víc výzva neznamená a sama nic nespouští."
+id = "challenge-notice"
+path = "zpetna-vazba/vyzva-k-potvrzeni/"
+title = "Výzva k potvrzení: plán se ptá, jestli jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Na konci cyklu plán řekne, jak skončil: potvrzený, zmeškaný, nebo odvolaný, a kdy začne další. Zmeškaný neznamená, že se ti něco stalo."
+id = "cycle-closed"
+path = "zpetna-vazba/cyklus-uzavren/"
+title = "Cyklus uzavřen: jak skončil a co bude dál"
+
+[[extra.guide.items]]
+description = "Když plán nemůže ověřit, že tvé kanály fungovaly po celé okno, tvoje mlčení se nepočítá. Stav je neznámý a plán se bezpečně zastaví."
+id = "unknown-state"
+path = "zpetna-vazba/neznamy-stav/"
+title = "Neznámý stav: plán neví, a proto se zastaví"
+
+[[extra.guide.items]]
+description = "Když potřebný počet různých přátel podepíše, že tě nezastihli, plán to oznámí a teprve pak se ptá nezávislých koordinátorů. Není to závěr o tvém životě."
+id = "quorum-reached"
+path = "zpetna-vazba/shoda-pratel/"
+title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
+
+[[extra.guide.items]]
+description = "Když plán odpověď, svědectví nebo potvrzení odmítne, řekne proč: starý cyklus, cizí výzva, neplatný podpis, nebo jen aktivita. A co udělat místo toho."
+id = "refusal-explained"
+path = "zpetna-vazba/vysvetlene-odmitnuti/"
+title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
+
+[[extra.guide.items]]
+description = "Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav, neshoda koordinátorů, nepodepsaná změna. Rozběhne ho jen tvá podepsaná verze."
+id = "plan-paused"
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to nepovažuje. Automatické otevření odkazu rovnou odmítne."
+id = "activity-ignored"
+path = "udalosti/aktivita-nepotvrzuje/"
+title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[[extra.guide.items]]
+description = "Záznam o tom, jestli kanál fungoval a doručoval úplně. Jen s ním může plán brát mlčení jako mlčení; bez něj je stav neznámý."
+id = "channel-health-recorded"
+path = "udalosti/stav-kanalu/"
+title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+
+[[extra.guide.items]]
+description = "Na konci okna plán rozhodne jen podle toho, co do té doby přijal: potvrzení, mlčení na ověřeně zdravých kanálech, nebo neznámý stav."
+id = "window-closed"
+path = "udalosti/okno-skoncilo/"
+title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+
+[[extra.guide.items]]
+description = "Po okně přátel plán spočítá, kolik různých přátel s různými klíči podepsalo „nezastihl/a“. Chybějící shoda nikdy nic nepovolí."
+id = "quorum-evaluated"
+path = "udalosti/shoda-pratel/"
+title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 
 [[extra.lessons]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."

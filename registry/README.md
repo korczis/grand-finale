@@ -13,6 +13,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 
 | Folder | What it holds |
 |---|---|
+| [catalog/](catalog/README.md) | The guide: one TOML file per kind (people, actions, feedback, activity), each entry rendered as its own bilingual page with motives, consequences, the situations it happens in and links shown both ways. |
 | [connectors/](connectors/README.md) | The connector atlas: detection connectors (how the plan learns you are there) and release connectors (what it may deliver), one TOML file per family and group; status derived from the engine. |
 
 | File | What it is |
@@ -26,6 +27,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [site.toml](site.toml) | Site-wide text: the home page, section pages, FAQ and UI strings. |
 | [templates.toml](templates.toml) | Plan templates: one per fixture plan in fixtures/plans/ that a cycle scenario replays, each a persona and a plain-language text for every node of its plan, in Czech and English. |
 | [trace.toml](trace.toml) | Labels for the rule ids the engine writes into a decision trace. |
+| [typography.json](typography.json) | — |
 | [use_cases.toml](use_cases.toml) | Use cases: one page pair each (cs /scenare/<slug_cs>/, en /en/use-cases/<slug_en>/) and one simulation pair (/simulace/<slug_cs>/, /en/simulate/<slug_en>/). |
 
 <!-- readme-index:end -->

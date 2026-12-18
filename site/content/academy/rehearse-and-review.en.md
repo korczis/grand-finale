@@ -50,9 +50,9 @@ cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
 edge = "friends:collected"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
@@ -97,9 +97,9 @@ cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
 edge = "friends:collected"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
@@ -144,9 +144,9 @@ cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 edge = "challenge:issued"
 engine_rule = "window.unknown_observation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "Unknown: the observation is incomplete"
@@ -208,6 +208,37 @@ id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
 title = "Plan editor"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You can change your plan at any time, but every change of content invalidates your signature. Until you sign the new version, the plan stands still."
+id = "revise-plan"
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
 
 [[extra.lessons]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."

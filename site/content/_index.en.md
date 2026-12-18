@@ -203,12 +203,32 @@ description = "What Grand Finale is, why it exists and what it does today: in on
 path = "en/about/"
 title = "About"
 
+[[extra.sections]]
+description = "Who takes part in a plan: you, your friends, coordinators, recipients, an independent witness, the operator, and anyone who would abuse it."
+path = "en/people/"
+title = "People and roles"
+
+[[extra.sections]]
+description = "What each person can do in a plan: confirm they are well, sign an attestation, stand down, register a key or revise the plan."
+path = "en/actions/"
+title = "Actions"
+
+[[extra.sections]]
+description = "What the plan tells you at each step: that a challenge arrived, that a confirmation counts, that a state is unknown, or why it refused."
+path = "en/feedback/"
+title = "Feedback"
+
+[[extra.sections]]
+description = "What a cycle writes to its log: a new challenge, a reply, a channel report, an attestation, agreement, the hold, and rejected evidence."
+path = "en/activity/"
+title = "Activity"
+
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "The principal (with the code or a signature)"
+intervene = "You (with the code or a signature)"
 kind = "request"
 kind_label = "request"
 label = "Challenge issued (simulated)"
@@ -224,7 +244,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "The principal (with a code or signature until the window ends)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "outcome"
 kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
@@ -244,7 +264,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "request"
 kind_label = "request"
 label = "Registered friends asked"
@@ -260,7 +280,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "The principal (late reply or stand-down)"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is met"
@@ -280,7 +300,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+intervene = "You (late reply or stand-down until the hold ends)"
 kind = "outcome"
 kind_label = "outcome"
 label = "The plan's nodes agree; the hold runs"

@@ -109,6 +109,78 @@ path = "en/features/visual-editor/"
 status = "implemented"
 title = "Plan editor"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
+id = "coordinator"
+image = "gen/person-coordinator.svg"
+path = "en/people/coordinator/"
+title = "Coordinator (a plan server): checks that everyone sees the same"
+
+[[extra.guide.items]]
+description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "An independent coordinator signs that it sees the same plan, cycle, action, round and evidence. Once enough of them agree, the hold begins."
+id = "acknowledge-round"
+path = "en/actions/acknowledge-a-round/"
+title = "Acknowledge a round: a coordinator signs what it sees"
+
+[[extra.guide.items]]
+description = "You decide how often a challenge comes, how long to wait, whom to ask and under which conditions each effect may happen. An unsafe plan is refused."
+id = "set-up-plan"
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.guide.items]]
+description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
+id = "simulate-plan"
+path = "en/actions/simulate-a-plan/"
+title = "Simulate a plan: a whole cycle as a dry run, step by step"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When every condition holds, the plan records what it would release, to whom and why. In this release nothing is sent: the effect exists only in the simulation."
+id = "effect-simulated"
+path = "en/feedback/effect-simulated/"
+title = "Simulated effect: what would happen, but did not"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Before an effect comes anywhere near, independent coordinators must confirm in a timed round that they see the same state of the log. Without agreement the plan pauses."
+id = "coordination-round"
+path = "en/activity/coordination-round/"
+title = "A coordinators' round: each confirms the same state"
+
+[[extra.guide.items]]
+description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."
+id = "hold-running"
+path = "en/activity/hold-running/"
+title = "The hold is running: the last moment to stop everything"
+
 [extra.source]
 path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"

@@ -262,6 +262,54 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto výzvu a tento cyklus; aktivita online se nepočítá."
+id = "confirm-check-in"
+path = "akce/potvrdit-vyzvu/"
+title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Na začátku cyklu ti plán pošle čerstvou výzvu s termínem. Odpovíš podpisem nebo kódem a je hotovo. Nic víc výzva neznamená a sama nic nespouští."
+id = "challenge-notice"
+path = "zpetna-vazba/vyzva-k-potvrzeni/"
+title = "Výzva k potvrzení: plán se ptá, jestli jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Když plán ověří tvou odpověď a přiřadí ji k této výzvě, dá ti vědět, že platí a kdy přijde další výzva. Bez toho nepředpokládej, že se počítá."
+id = "confirmation-receipt"
+path = "zpetna-vazba/potvrzeni-prijeti/"
+title = "Potvrzení přijetí: tvoje odpověď platí"
+
+[[extra.guide.items]]
+description = "Na konci cyklu plán řekne, jak skončil: potvrzený, zmeškaný, nebo odvolaný, a kdy začne další. Zmeškaný neznamená, že se ti něco stalo."
+id = "cycle-closed"
+path = "zpetna-vazba/cyklus-uzavren/"
+title = "Cyklus uzavřen: jak skončil a co bude dál"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Každý cyklus začíná ve chvíli, kterou určuje tvůj plán. Zápis o jeho začátku je v rozhodovací stopě první řádek toho cyklu a od něj se odvíjí vše další."
+id = "cycle-opened"
+path = "udalosti/novy-cyklus/"
+title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
+
+[[extra.guide.items]]
+description = "Podepsaná odpověď na čerstvou výzvu, která dorazí v okně, okno potvrdí. Rozhoduje, kdy ji plán přijal, ne čas, který uvádí odesílatel."
+id = "response-received"
+path = "udalosti/odpoved-prijata/"
+title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
+
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
 id = "deliberate-confirmation"
@@ -316,7 +364,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -348,7 +396,7 @@ at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
@@ -368,7 +416,7 @@ at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno skončilo potvrzením"
@@ -404,7 +452,7 @@ at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -436,7 +484,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
@@ -456,7 +504,7 @@ at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "1 valid confirmation(s), 1 required"
 engine_rule = "window.confirmed"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno skončilo potvrzením"

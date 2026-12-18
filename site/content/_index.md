@@ -203,6 +203,26 @@ description = "Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě
 path = "o-projektu/"
 title = "O projektu"
 
+[[extra.sections]]
+description = "Kdo v plánu vystupuje: ty, přátelé, koordinátoři, příjemci, nezávislý svědek, provozovatel i ten, kdo by plán rád zneužil."
+path = "lide/"
+title = "Lidé a role"
+
+[[extra.sections]]
+description = "Co může kdo v plánu udělat: potvrdit, že je v pořádku, podepsat svědectví, odvolat, zaregistrovat klíč nebo plán upravit."
+path = "akce/"
+title = "Akce"
+
+[[extra.sections]]
+description = "Co ti plán v každém kroku řekne: že výzva přišla, že potvrzení platí, že je stav neznámý, nebo proč něco odmítl."
+path = "zpetna-vazba/"
+title = "Zpětná vazba"
+
+[[extra.sections]]
+description = "Co se v cyklu zapisuje do deníku: nová výzva, odpověď, hlášení o kanálu, svědectví, shoda, ochranná lhůta i odmítnutý důkaz."
+path = "udalosti/"
+title = "Události"
+
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
@@ -224,7 +244,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -244,7 +264,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
@@ -260,7 +280,7 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "Ty (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Shoda přátel splněna"
@@ -280,7 +300,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Servery plánu se shodly, běží ochranná lhůta"

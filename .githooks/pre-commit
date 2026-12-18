@@ -11,3 +11,8 @@ node scripts/readme-index.mjs --check --index || exit $?
 if git diff --cached --name-only | grep -qE '^site/(content/|front-matter\.schema\.json$)|^scripts/front-matter'; then
   node scripts/front-matter.mjs --index || exit $?
 fi
+# The type scale (rule project.typography-is-derived): a stale generated file, or a size typed
+# beside it, when its config, its generator or a stylesheet, template or script is staged.
+if git diff --cached --name-only | grep -qE '^(registry/typography\.json|scripts/typography\.mjs|site/(styles|templates|static/js)/)'; then
+  node scripts/typography.mjs --check || exit $?
+fi

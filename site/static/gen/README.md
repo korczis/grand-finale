@@ -153,6 +153,13 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [connector-trusted-friend-attestation-cs.svg](connector-trusted-friend-attestation-cs.svg) | — |
 | [connector-trusted-friend-attestation-en.svg](connector-trusted-friend-attestation-en.svg) | — |
 | [hero.svg](hero.svg) | — |
+| [person-adversary.svg](person-adversary.svg) | — |
+| [person-coordinator.svg](person-coordinator.svg) | — |
+| [person-independent-witness.svg](person-independent-witness.svg) | — |
+| [person-operator.svg](person-operator.svg) | — |
+| [person-principal.svg](person-principal.svg) | — |
+| [person-recipient.svg](person-recipient.svg) | — |
+| [person-trusted-friend.svg](person-trusted-friend.svg) | — |
 | [persona-successor.svg](persona-successor.svg) | — |
 | [plan-challenge.svg](plan-challenge.svg) | — |
 | [plan-confirmed.svg](plan-confirmed.svg) | — |
@@ -175,6 +182,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-forged-and-replayed.svg](timeline-forged-and-replayed.svg) | — |
 | [timeline-forged-attestations.svg](timeline-forged-attestations.svg) | — |
 | [timeline-friend-confirms-contact.svg](timeline-friend-confirms-contact.svg) | — |
+| [timeline-friends-disagree.svg](timeline-friends-disagree.svg) | — |
 | [timeline-late-confirmation.svg](timeline-late-confirmation.svg) | — |
 | [timeline-maintainer-handover.svg](timeline-maintainer-handover.svg) | — |
 | [timeline-malformed-and-duplicates.svg](timeline-malformed-and-duplicates.svg) | — |
@@ -182,5 +190,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-partition-recovery.svg](timeline-partition-recovery.svg) | — |
 | [timeline-silent-release.svg](timeline-silent-release.svg) | — |
 | [timeline-timely-confirmation.svg](timeline-timely-confirmation.svg) | — |
+| [words.cs.json](words.cs.json) | — |
+| [words.en.json](words.en.json) | — |
 
 <!-- readme-index:end -->

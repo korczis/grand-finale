@@ -495,6 +495,24 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "en/people/you/"
+title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.guide.items]]
+description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
 [[extra.limits]]
 path = "en/features/regular-check-ins/"
 text = "Real e-mail, SMS and Git channels are inert."
@@ -534,6 +552,7 @@ status = "implemented"
 title = "Neither activity nor a link fetch is a confirmation"
 
 [[extra.templates]]
+editor = "en/simulate/?template=channel-outage#editor"
 id = "journalist"
 persona = "Tomáš (a made-up character) is on assignment and does not always have signal. His material may be decided on evidence only: a missed challenge means nothing by itself, and an unknown state pauses the plan."
 status = "simulated"
@@ -610,6 +629,7 @@ node = "missed"
 text = "The cycle closes as missed and the plan tries again next cycle."
 
 [[extra.templates]]
+editor = "en/simulate/?template=cautious-policy#editor"
 id = "journalist-cautious"
 persona = "Tomáš (a made-up character) wants the same plan, only more cautious: escalate only after a second missed cycle, ask all three friends to confirm, and hand any unclear activity to a person to review."
 status = "simulated"

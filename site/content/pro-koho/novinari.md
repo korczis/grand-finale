@@ -495,6 +495,24 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "lide/ty/"
+title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
+
+[[extra.guide.items]]
+description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
 [[extra.limits]]
 path = "funkce/pravidelne-vyzvy/"
 text = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
@@ -534,6 +552,7 @@ status = "implemented"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [[extra.templates]]
+editor = "simulace/?template=channel-outage#editor"
 id = "journalist"
 persona = "Tomáš (vymyšlená postava) je na reportáži a nemá vždy signál. O jeho podkladech se smí rozhodnout jen na základě důkazů: zmeškaná výzva sama nic neznamená a neznámý stav plán pozastaví."
 status = "simulated"
@@ -610,6 +629,7 @@ node = "missed"
 text = "Cyklus se uzavře jako zmeškaný a plán to zkusí znovu v dalším cyklu."
 
 [[extra.templates]]
+editor = "simulace/?template=cautious-policy#editor"
 id = "journalist-cautious"
 persona = "Tomáš (vymyšlená postava) chce stejný plán, jen opatrnější: eskalovat až po druhém zmeškaném cyklu, žádat potvrzení všech tří přátel a jakoukoli nejasnou aktivitu předat člověku k posouzení."
 status = "simulated"

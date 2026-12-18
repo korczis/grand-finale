@@ -165,6 +165,36 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto výzvu a tento cyklus; aktivita online se nepočítá."
+id = "confirm-check-in"
+path = "akce/potvrdit-vyzvu/"
+title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán odpověď, svědectví nebo potvrzení odmítne, řekne proč: starý cyklus, cizí výzva, neplatný podpis, nebo jen aktivita. A co udělat místo toho."
+id = "refusal-explained"
+path = "zpetna-vazba/vysvetlene-odmitnuti/"
+title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to nepovažuje. Automatické otevření odkazu rovnou odmítne."
+id = "activity-ignored"
+path = "udalosti/aktivita-nepotvrzuje/"
+title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
 id = "activity-is-not-confirmation"
@@ -212,7 +242,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Ty (odpovědí na výzvu)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -244,7 +274,7 @@ at = "2027-01-04T12:00:00Z"
 cycle = 0
 detail = "a link fetch on ch.email is automated, not deliberate"
 engine_rule = "evidence.rejected.automated_link_fetch"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "rejected"
 kind_label = "odmítnuto"
 label = "Důkaz odmítnut"
@@ -264,7 +294,7 @@ at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "activity (git_commit) does not answer a challenge"
 engine_rule = "evidence.ignored.activity_is_not_confirmation"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "ignored"
 kind_label = "ignorováno"
 label = "Aktivita zaznamenána, nepotvrzuje"
@@ -284,7 +314,7 @@ at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "activity (scheduled_social_post) does not answer a challenge"
 engine_rule = "evidence.ignored.activity_is_not_confirmation"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "ignored"
 kind_label = "ignorováno"
 label = "Aktivita zaznamenána, nepotvrzuje"
@@ -304,7 +334,7 @@ at = "2027-01-08T09:00:00Z"
 cycle = 0
 detail = "activity (chain_transaction) does not answer a challenge"
 engine_rule = "evidence.ignored.activity_is_not_confirmation"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem, podpisem nebo odvoláním)"
 kind = "ignored"
 kind_label = "ignorováno"
 label = "Aktivita zaznamenána, nepotvrzuje"
@@ -324,7 +354,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
 engine_rule = "window.elapsed_healthy"
-intervene = "Ty (do konce okna kódem nebo podpisem)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
@@ -344,7 +374,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 3)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "Ty (platnou odpovědí na výzvu cyklu)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -364,7 +394,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -384,7 +414,7 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"

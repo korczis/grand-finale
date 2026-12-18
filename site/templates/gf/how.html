@@ -15,7 +15,8 @@
 <section aria-labelledby="cases-h">
   <h2 id="cases-h" class="text-2xl font-bold text-heading"><a href="#cases-h" class="hover:text-fg-brand">{{ trans(key="how_cases_h", lang=lang) }}</a></h2>
   <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="how_cases_lead", lang=lang) }}</p>
-  <p x-cloak x-show="failed" class="mt-3 text-base text-fg-danger-strong" data-case-error>{{ trans(key="sim_error", lang=lang) }}: <span x-text="failed"></span></p>
+  <div role="alert"><template x-if="failed"><p class="mt-3 flex flex-wrap items-center gap-3 text-base text-fg-danger-strong" data-case-error><span>{{ trans(key="how_load_error", lang=lang) }} <code class="break-all" x-text="failed"></code></span><button type="button" @click="restore(true)" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 font-medium text-heading hover:bg-neutral-secondary-soft" data-retry>{{ trans(key="how_retry", lang=lang) }}</button></p></template></div>
+  <div role="status"><template x-if="adjusted"><p class="mt-3 text-base text-body" data-adjusted>{{ trans(key="how_adjusted", lang=lang) }}</p></template></div>
 </section>
 
 {% set p_nav = true %}{% include "gf/parts/player.html" %}
@@ -23,7 +24,7 @@
 <section class="mt-12" aria-labelledby="compare-h" data-compare>
   <h2 id="compare-h" class="text-2xl font-bold text-heading"><a href="#compare-h" class="hover:text-fg-brand">{{ trans(key="how_compare_h", lang=lang) }}</a></h2>
   <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="how_compare_lead", lang=lang) }}</p>
-  <div class="mt-4 overflow-x-auto rounded-base border border-default" tabindex="0" role="region" aria-labelledby="compare-h">
+  <div class="mt-4 overflow-x-auto rounded-base border border-default" tabindex="0" role="region" aria-label="{{ trans(key='how_table', lang=lang) }}">
     <table class="w-full min-w-[44rem] text-left text-base sm:text-sm text-body">
       <thead class="bg-neutral-secondary-soft text-sm text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="how_case_pick", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_end", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_decided", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_when", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_left", lang=lang) }}</th></tr></thead>
       <tbody>{% for c in ex.cases %}

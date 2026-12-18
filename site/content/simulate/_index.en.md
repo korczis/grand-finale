@@ -7,6 +7,7 @@ title = "Simulation"
 [extra]
 alt = "simulace/"
 alt_lang = "cs"
+graph_src = "gen/graph/journalist.en.json"
 kind = "list-simulate"
 lang = "en"
 og_alt = "Simulation – A Grand Finale card illustrating the made-up people the page is for: Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
