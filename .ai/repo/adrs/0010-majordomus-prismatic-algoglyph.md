@@ -55,6 +55,10 @@ graph as a ready question for AlgoGlyph's MCP tool `algoglyph_graph_dijkstra`. A
 servers connected asks there and compares. We call nothing, and an answer recorded from that server
 keeps the form tested.
 
+**Algorithms live there (I0228).** The owner decided the same day that a general algorithm is never
+implemented here: a missing one is added to AlgoGlyph, whole, and used from there (rule
+`project.algorithms-live-in-algoglyph`). The safety geometry moves first.
+
 The next use starts when the one before it is live and a reader or a peer asks for more:
 breadth-first search for the steps no effect can happen without. Two uses were
 refused: a Bayesian belief that a person is gone, because silence is unknown and never a

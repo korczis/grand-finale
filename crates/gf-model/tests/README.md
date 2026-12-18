@@ -18,6 +18,7 @@ Integration tests of `gf-model`. The simulation-only guards read the versioned f
 
 | File | What it is |
 |---|---|
+| [routes.rs](routes.rs) | `routes` against a walk written here: on random graphs, with loops, loose ends and a step left out, both give the same answer for every pair of steps. |
 | [safety_alert.rs](safety_alert.rs) | I0137: an alert says what is known and unknown, and never claims delivery without evidence. |
 | [safety_contain.rs](safety_contain.rs) | Inside, outside or unknown (I0127): containment does not depend on where a ring starts or which way it runs, a hole is outside, and a fix whose accuracy and hysteresis band straddles the boundary is always unknown. |
 | [safety_fences.rs](safety_fences.rs) | Geofence shapes and their validation (I0126): a test per refusal, each message checked. |

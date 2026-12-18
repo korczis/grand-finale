@@ -61,3 +61,18 @@ for (const [lang, slugs] of Object.entries(PAGES)) {
     }
   });
 }
+
+test('each use of AlgoGlyph leads to its algorithm (I0228)', async ({ page }) => {
+  for (const path of ['architektura', 'en/architecture']) {
+    const url = `${BASE}${path}/majordomus-prismatic-algoglyph/`;
+    await page.goto(url);
+    const links = await page.locator('[data-algorithm]').evaluateAll((as) => as.map((a) => [a.dataset.algorithm, a.href, a.textContent.trim()]));
+    expect(new Set(links.map(([id]) => id)).size, url).toBeGreaterThanOrEqual(3);
+    for (const [id, href, text] of links) {
+      expect(href, url).toBe(`https://korczis.github.io/algoglyph/#/p/${id}`);
+      expect(text, url).not.toBe('');
+    }
+    // A part that uses no algorithm has no such link.
+    await expect(page.locator('[data-node="majordomus"] [data-algorithm]')).toHaveCount(0);
+  }
+});

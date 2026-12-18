@@ -15,6 +15,7 @@ use crate::canonical::{digest_value, plan_signing_view};
 use crate::crypto::verify_statement;
 use crate::evidence::plan_statement;
 use crate::plan::*;
+use crate::routes::{leads, reaches_without};
 use crate::soonest::{soonest, waits, Soonest, Wait};
 use crate::time::{parse_instant, parse_span, DAY, HEALTH_SETTLE, HOUR};
 use algoglyph_kernels::workflow::planner::{topo_order, Binding, PortRef, INPUT_NODE};
@@ -85,22 +86,6 @@ fn issue(code: &str, path: impl Into<String>, message: impl Into<String>) -> Iss
         path: path.into(),
         message: message.into(),
     }
-}
-
-/// Whether a route leads from `start` to `goal` that does not pass `skipped`.
-fn reaches_without(plan: &Plan, start: &str, goal: &str, skipped: &str) -> bool {
-    let mut seen = BTreeSet::from([skipped]);
-    let mut open = vec![start];
-    while let Some(id) = open.pop() {
-        if !seen.insert(id) {
-            continue;
-        }
-        if id == goal {
-            return true;
-        }
-        open.extend(plan.edges.iter().filter(|e| e.from == id).map(|e| &*e.to));
-    }
-    false
 }
 
 pub fn valid_id(s: &str) -> bool {
@@ -813,16 +798,13 @@ pub fn validate(plan: &Plan) -> Report {
             };
             let stricter = plan.nodes.iter().find_map(|q| {
                 let first = threshold(&q.id).filter(|t| *t > asked)?;
-                after(plan, &q.id, "unmet")
-                    .contains(n.id.as_str())
-                    .then_some((&q.id, first))
+                leads(plan, &q.id, "unmet", &n.id).then_some((&q.id, first))
             });
-            let releases = after(plan, &n.id, "met").iter().any(|id| {
-                matches!(
-                    plan.node(id).map(|n| &n.spec),
-                    Some(NodeSpec::Action { .. })
-                )
-            });
+            let releases = plan
+                .nodes
+                .iter()
+                .filter(|a| matches!(a.spec, NodeSpec::Action { .. }))
+                .any(|a| leads(plan, &n.id, "met", &a.id));
             if let (Some((q, first)), true) = (stricter, releases) {
                 warnings.push(issue(
                     "weaker_quorum",
@@ -867,7 +849,7 @@ pub fn validate(plan: &Plan) -> Report {
                 NodeSpec::Quorum { attestation, .. } => ("attestation", attestation),
                 _ => continue,
             };
-            if plan.node(named).is_some() && reaches_without(plan, start, &n.id, named) {
+            if plan.node(named).is_some() && reaches_without(plan, start, &n.id, Some(named)) {
                 warnings.push(issue(
                     "reference_not_passed",
                     format!("nodes[{i}].spec.{field}"),
@@ -953,28 +935,6 @@ pub fn validate(plan: &Plan) -> Report {
         warnings,
         inferred,
     }
-}
-
-/// Every step a plan can reach once `node` ends with the outcome `on`.
-fn after<'p>(plan: &'p Plan, node: &str, on: &str) -> BTreeSet<&'p str> {
-    let mut reached = BTreeSet::new();
-    let mut next: Vec<&str> = plan
-        .edges
-        .iter()
-        .filter(|e| e.from == node && e.on == on)
-        .map(|e| e.to.as_str())
-        .collect();
-    while let Some(id) = next.pop() {
-        if reached.insert(id) {
-            next.extend(
-                plan.edges
-                    .iter()
-                    .filter(|e| e.from == id)
-                    .map(|e| e.to.as_str()),
-            );
-        }
-    }
-    reached
 }
 
 /// Why a schedule-to-action path with these flags may not reach `effect` (S1 and S1a), if it may

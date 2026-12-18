@@ -492,8 +492,20 @@ struct ArchNode {
     /// A repository path that must exist, or empty for a proposed part with no source yet.
     #[serde(default)]
     source: String,
+    /// The AlgoGlyph package whose algorithm this part runs or asks for (I0228), or empty. The part
+    /// links to its interactive page, and a test holds the package to its proof, tests and texts.
+    #[serde(default)]
+    algorithm: String,
     cs: String,
     en: String,
+}
+
+/// Where AlgoGlyph shows an algorithm: its picture, code, proof and text.
+fn algorithm_url(id: &str) -> String {
+    if id.is_empty() {
+        return String::new();
+    }
+    format!("https://korczis.github.io/algoglyph/#/p/{id}")
 }
 
 #[derive(Deserialize, Clone)]
@@ -567,6 +579,8 @@ fn topology(
                 "unwired": [],
                 "source": n.source,
                 "source_url": if n.source.is_empty() { String::new() } else { gh(&n.source) },
+                "algorithm": n.algorithm,
+                "algorithm_url": algorithm_url(&n.algorithm),
             })
         })
         .collect();
@@ -4716,6 +4730,10 @@ mod tests {
         );
         assert!(used.len() > 2, "{used:?}");
         assert_eq!(shown, used);
+        // Each of them names the algorithm it uses, so its page is one step away.
+        for n in page.node.iter().filter(|n| used.contains(&n.source)) {
+            assert!(!n.algorithm.is_empty(), "{} names no algorithm", n.id);
+        }
         // The second opinion calls no kernel: its file holds the question for AlgoGlyph's server.
         let asked = std::fs::read_to_string(root.join(source("second-opinion"))).unwrap();
         assert!(asked.contains("algoglyph_graph_dijkstra"));
@@ -4725,6 +4743,82 @@ mod tests {
         for text in [&page.cs.body, &page.en.body] {
             assert!(text.contains(&rev[..8]), "{}", &rev[..8]);
         }
+    }
+
+    /// Where cargo keeps the AlgoGlyph revision that is compiled: the whole repository at the pin.
+    fn algoglyph(root: &Path) -> std::path::PathBuf {
+        let out = std::process::Command::new(env!("CARGO"))
+            .args(["metadata", "--format-version", "1", "--locked", "--offline"])
+            .current_dir(root)
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        let meta: Value = serde_json::from_slice(&out.stdout).unwrap();
+        let kernels = meta["packages"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|p| p["name"] == "algoglyph-kernels")
+            .unwrap();
+        let manifest = Path::new(kernels["manifest_path"].as_str().unwrap());
+        manifest.ancestors().nth(3).unwrap().to_path_buf()
+    }
+
+    /// What a package needs to count as a full implementation, and does not have.
+    fn missing(package: &Path) -> Vec<&'static str> {
+        const PARTS: [&str; 7] = [
+            "README.md",
+            "algorithm.rhai",
+            "algorithm.lean",
+            "cases.json",
+            "contract.json",
+            "i18n/cs.md",
+            "i18n/en.md",
+        ];
+        let mut out: Vec<&str> = PARTS
+            .into_iter()
+            .filter(|p| {
+                std::fs::read_to_string(package.join(p)).map_or(true, |t| t.trim().is_empty())
+            })
+            .collect();
+        if std::fs::read_dir(package.join("tests")).map_or(true, |d| d.count() == 0) {
+            out.push("tests");
+        }
+        out
+    }
+
+    /// Rule `project.algorithms-live-in-algoglyph`: an algorithm this project uses is, in the very
+    /// revision it compiles, a package with its code, proof, reference cases, contract, tests and a
+    /// text in both languages.
+    #[test]
+    fn every_algorithm_in_use_is_a_whole_package_of_algoglyph() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let reg = Registry::load(&root).unwrap();
+        let home = algoglyph(&root);
+        let ids: BTreeSet<&str> = reg
+            .arch
+            .iter()
+            .flat_map(|a| &a.node)
+            .map(|n| n.algorithm.as_str())
+            .filter(|id| !id.is_empty())
+            .collect();
+        assert!(ids.len() > 2, "{ids:?}");
+        let gaps: Vec<String> = ids
+            .iter()
+            .map(|id| (id, missing(&home.join("algorithms").join(id))))
+            .filter(|(_, gone)| !gone.is_empty())
+            .map(|(id, gone)| format!("{id}: {}", gone.join(", ")))
+            .collect();
+        assert!(
+            gaps.is_empty(),
+            "not whole at the pinned revision: {gaps:#?}"
+        );
+        // The check refuses what it must: a package that is not there lacks every part.
+        assert_eq!(missing(&home.join("algorithms/no-such-algorithm")).len(), 8);
     }
 
     /// The editor explains every code the validator can report and names every field it lets a

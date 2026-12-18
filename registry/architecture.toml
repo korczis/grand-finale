@@ -539,6 +539,7 @@ id = "order"
 kind = "component"
 status = "implemented"
 source = "crates/gf-model/src/validate.rs"
+algorithm = "topological-sort"
 cs = "Pořadí kroků a kontrola smyček"
 en = "The order of steps and the check for cycles"
 
@@ -547,14 +548,25 @@ id = "soonest"
 kind = "component"
 status = "implemented"
 source = "crates/gf-model/src/soonest.rs"
+algorithm = "dijkstra"
 cs = "Nejkratší čas do účinku"
 en = "The least time to an effect"
+
+[[page.node]]
+id = "routes"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/routes.rs"
+algorithm = "dijkstra"
+cs = "Vede krok k jinému kroku?"
+en = "Does one step lead to another?"
 
 [[page.node]]
 id = "smooth"
 kind = "component"
 status = "implemented"
 source = "crates/gf-model/src/safety/smooth.rs"
+algorithm = "one-euro-filter"
 cs = "Vyhlazení polohy"
 en = "Smoothing of positions"
 
@@ -563,6 +575,7 @@ id = "second-opinion"
 kind = "component"
 status = "implemented"
 source = "site/static/js/gf-tools.js"
+algorithm = "dijkstra"
 cs = "Druhý názor přes MCP"
 en = "A second opinion over MCP"
 
@@ -597,6 +610,12 @@ en = "Kahn's algorithm"
 [[page.edge]]
 from = "algoglyph"
 to = "soonest"
+cs = "Dijkstrův algoritmus"
+en = "Dijkstra's algorithm"
+
+[[page.edge]]
+from = "algoglyph"
+to = "routes"
 cs = "Dijkstrův algoritmus"
 en = "Dijkstra's algorithm"
 
