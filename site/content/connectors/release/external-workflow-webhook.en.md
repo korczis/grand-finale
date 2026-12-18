@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
-og_alt = "A signed event that triggers someone else's system or workflow – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan sends a signed, minimal event to a system you…"
-og_image = "social/en/connector-external-workflow-webhook.png"
+og_alt = "A signed event that triggers someone else's system or workflow – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan sends a signed, minimal event to a system you…"
+og_image = "social/en/connector-external-workflow-webhook.jpg"
 path = "en/connectors/release/external-workflow-webhook/"
 readers = ["journalists"]
 reversibility = "irreversible"
@@ -37,6 +37,105 @@ title_tag = "A signed event that triggers someone else's system or workflow"
 view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
+
+[extra.article]
+characters = 4977
+checklist = ["Find out who will be the first to see that the event came, and whether they know what to do.", "List the people affected if the procedure starts for nothing.", "Put a person who is allowed to say no between the event and the first step that cannot be undone.", "Send the system an event with a broken signature. If it passes, connect nothing.", "Restore the receiving system from a backup and send it an old test event once more."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/connectors/release/static-website-publication/"
+title = "A web page that goes live only when your plan allows it"
+
+[[extra.article.links]]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.article.links]]
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
+
+[[extra.article.links]]
+path = "en/connectors/release/authorized-workflow-execution/"
+title = "Running one pre-authorized automated workflow"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
+
+[[extra.article.links]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/simulate/no-node-agreement/"
+title = "Simulation: Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
+[[extra.article.links]]
+path = "en/architecture/self-hosted-check-ins/"
+title = "Self-hosted check-in and escalation workflows"
+
+[[extra.article.links]]
+path = "en/actions/stand-down/"
+title = "Stand down: your signature stops the cycle until the hold ends"
+
+[[extra.article.questions]]
+a = "By design you cannot, and that is a good thing. The event stays in operating logs and backups, where people who know nothing about the plan will see it. Let its meaning be described at the receiver's end. A document belongs to a named person and goes another way."
+q = "Can I add a name or a link to a document to the event?"
+
+[[extra.article.questions]]
+a = "Not by the plan. [Your stand-down](/grand-finale/en/actions/stand-down/) counts until the [hold](/grand-finale/en/glossary/#hold) ends, and after that it is only recorded. So agree with the operator on a brake of their own: who may use it, how you get hold of them, and from which step on it no longer helps."
+q = "Can a procedure still be stopped once it has started?"
+
+[[extra.article.sections]]
+body = """
+Imagine an ordinary morning in the organisation where Marek coordinates volunteers. An event comes into the system: the [plan](/grand-finale/en/glossary/#plan) fingerprint, the [cycle](/grand-finale/en/glossary/#cycle) number, the name of an [effect](/grand-finale/en/glossary/#action), a one-time number and a signature. No person's name, no request. Jana, the [coordinator](/grand-finale/en/glossary/#coordinator), glances at it and should know at once what it means. If she does not, the whole connection is useless.
+
+So the translation belongs on her side. Next to the receiving script there should be a text written for people: Marek did not answer, [friends](/grand-finale/en/glossary/#friend) signed that they could not reach him, and his plan ran to its end. Why he is silent does not follow from that. Ring his family. Draw up the rota without him. Do not cancel any transport until a person approves it.
+
+The best first step tends to be a dull one: open a task, light up a notice. A false alarm then hurts nobody. Once the event is to delete, cancel or [publish something](/grand-finale/en/connectors/release/static-website-publication/) by itself, you have moved a decision that cannot be undone into a script. And the script knows nothing of [the safeguards on the way to an effect](/grand-finale/en/rules/safe-path-to-an-effect/)."""
+id = "article-day"
+title = "Five values and no explanation"
+
+[[extra.article.sections]]
+body = """
+If a person is to react, send them a message they understand. [An alert to chosen colleagues](/grand-finale/en/connectors/release/team-escalation/) carries a sentence, a webhook carries numbers. Sending the event to a system that only turns it into an e-mail anyway gives you one more place where things go wrong.
+
+A webhook pays off when an established procedure runs on the other side, one that somebody maintains and tests without you. It needs to know only that one thing agreed beforehand has happened. If you would first have to write it because of the plan, [starting an approved procedure](/grand-finale/en/connectors/release/authorized-workflow-execution/) is closer to you, as there you approve both the conditions and the step itself. The price of a webhook lies in that border: what is behind it you neither control nor stop.
+
+Do not mix it up with its namesake on the way in. With [a signed webhook](/grand-finale/en/connectors/detection/signed-webhook/) you would answer the plan that you are here. With this one the plan announces something outwards. And if there are people behind the border who know nothing of your plan and may be affected, do not connect it until somebody has told them."""
+id = "article-choose"
+title = "Who is reading at the other end?"
+
+[[extra.article.sections]]
+body = """
+Jana and Marek have tried out that the protocol recognises a second identical event and leaves it alone. That holds as long as the system remembers the numbers it has seen. Now imagine a disk failure. The event had passed, but the answer was lost. The administrator restores the system from an older backup that does not have the number yet. By design the plan is to send the event again under the same number. The protocol does not know it and sets everything going a second time.
+
+What that causes depends on the end of the chain. A task opened twice is closed by someone. An instruction to move, sent out twice, may put people on a road that is no longer safe. The signature was right each time. The memory was missing.
+
+So keep the list of used numbers outside the system that gets restored. Write the steps so that doing them again changes nothing. And after every restore let events only be logged for a while. In the simulation the plan itself can [carry out an effect exactly once](/grand-finale/en/use-cases/recovery-after-lost-connection/), but that promise ends at the receiver's door."""
+id = "article-trouble"
+title = "The backup that forgot"
+
+[[extra.article.sections]]
+body = """
+The plan does not send any event yet, and the simulation does not know one. But the other side is all yours. Write a small test sender with a key of its own and send four messages: a correct one, the same again, one with a broken signature and one for an [unknown](/grand-finale/en/glossary/#unknown) effect. Only the first may pass. Then connect a single step, ideally a notice to Jana, and behind it a button that a person presses. Name somebody else for the day when Jana is away.
+
+After that play [the run in which the nodes did not agree](/grand-finale/en/simulate/no-node-agreement/). For a receiver something quiet follows from it: nothing comes, not even word that [the plan has stopped](/grand-finale/en/feedback/plan-paused/). So when the webhook is silent, that does not mean all is well.
+
+Only a person who reads the plan's record will notice that it has stopped. Settle who that is, and combine it with [a rehearsal that is repeated](/grand-finale/en/academy/rehearse-and-review/). What you can run from the plan at home today and what is still a design is explained on the page about [workflows on your own machines](/grand-finale/en/architecture/self-hosted-check-ins/)."""
+id = "article-today"
+title = "The receiving side you can build now"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -165,6 +264,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
 [[extra.related]]
 description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
 family = "release"
@@ -226,14 +329,9 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#hand-over-control-or-run-a-procedure"
@@ -242,7 +340,7 @@ title = "Hand over control or run a procedure"
 [extra.text]
 configure = ["Agree with the receiving system's operator what the event triggers and who approves it.", "Give them the plan's public key and check that they really verify the signature and the one-time number.", "Make sure the event carries nothing beyond the plan fingerprint, cycle, effect and one-time number.", "Decide what should happen when the receiver does not answer or refuses the event.", "Check in the simulation that nothing is sent without coordinator agreement."]
 demo = "The simulation in which the coordinators do not agree shows that without agreement nothing happens and no event leaves. The simulator does not model sending the event itself yet."
-failure = "When the receiver does not answer or refuses the event, the plan records the outcome with its reason and retries under the effect's rules with the same one-time number, so the receiver recognises the repeat and does not act twice. The plan never sends the event anywhere other than where you named."
+failure = "When the receiver does not answer or refuses the event, the plan records the outcome with its reason. Today's version cannot retry; a real carrier would send the event with the same one-time number, so that the receiver recognises the repeat and does not act twice. The plan never sends the event anywhere other than where you named."
 inputs = ["an authorized plan with a rule for this effect", "the receiver's address and its agreement"]
 interacts = "Fits where a process already exists: an organisation's crisis protocol, a service rotation, a team's automation. Publishing a page or a document are separate effects; a webhook does not replace them."
 name = "External workflow webhook"

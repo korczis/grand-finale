@@ -15,8 +15,8 @@ facet_text = "How far the connector really is. Never estimated: derived from wha
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Status: simulated · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Driven by the Grand Finale engine on made-up data. No real effect is possible. Release…"
-og_image = "social/en/facet-release-status-simulated.png"
+og_alt = "Status: simulated · Release connectors – A Grand Finale card picturing the made-up people the page is for: Driven by the Grand Finale engine on made-up data. No real effect is possible. Release…"
+og_image = "social/en/facet-release-status-simulated.jpg"
 path = "en/connectors/release/status/simulated/"
 readers = ["everyone"]
 title_tag = "Status: simulated · Release connectors · Grand Finale"
@@ -183,7 +183,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.items]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -223,6 +223,11 @@ value = "documented"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
 id = "own-rules"

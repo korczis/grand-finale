@@ -19,8 +19,8 @@ idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo."
-og_alt = "Spuštění postupu obnovy, když správce chybí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá…"
-og_image = "social/cs/connector-recovery-procedure.png"
+og_alt = "Spuštění postupu obnovy, když správce chybí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá…"
+og_image = "social/cs/connector-recovery-procedure.jpg"
 path = "konektory/predani/spusteni-postupu-obnovy/"
 readers = ["self-hosters", "conflict-zones"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "Spuštění postupu obnovy, když správce chybí · Grand Finale"
 view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[extra.article]
+characters = 4672
+checklist = ["Obnov jednu zálohu na jiný stroj a změř, jak dlouho to trvalo.", "Vypiš všechno, co běží pod tvým osobním účtem, a převeď to na účet služby.", "Odhlas stará zařízení a zruš klíče, které už nepoužíváš.", "Nech si od kolegy předvést návrat tvého účtu. Teprve potom si na jedno odpoledne vypni přístup a sledujte, co se zastaví.", "Nastav dohled, který pípne při výpadku. Plán je na to příliš pomalý."]
+minutes = 5
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.article.links]]
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.article.links]]
+path = "simulace/obnova-po-ztrate-spojeni/"
+title = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.links]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.links]]
+path = "architektura/distribuovana-koordinace/"
+title = "Distribuovaná koordinace: co je simulované a co je návrh"
+
+[[extra.article.questions]]
+a = "Raději ne jako automatický krok. Zavřít přístupy jde bez pohledu do dat, kdežto u obnovy musí někdo porovnat, co je novější. Nech ji kolegovi a v postupu uveď jen to, kde záloha leží a jak poznat, že je celá."
+q = "Mám do postupu dát i obnovu ze zálohy?"
+
+[[extra.article.questions]]
+a = "Ne, na plán teď nečekej. Z jiného zařízení hned změň heslo k poště, odhlas všechna ostatní přihlášení a zruš klíče, které na notebooku byly. Jestli v něm byl i tvůj klíč k plánu, podepiš novou verzi s jiným klíčem, jinak může zloděj odpovídat za tebe. Plán se probouzí až po dlouhém tichu, a ty přece mluvíš a můžeš jednat sám."
+q = "Ukradli mi notebook. Pomůže mi postup obnovy?"
+
+[[extra.article.sections]]
+body = """
+Každé ráno přijde zpráva: záloha proběhla v pořádku. Časem ji přesměruješ do složky a přestaneš se na ni dívat. Je zelená, tak co. Že se z té zálohy už celé roky nikdo nepokusil nic obnovit, v ní nestojí.
+
+S přístupy je to podobné. Minulý týden ses přihlásil z tabletu, předtím z počítače u rodičů a loni z notebooku, který jsi pak prodal. Některá z těch přihlášení možná ještě platí. Nic se neděje, dokud se neděje nic. Seznam všech dveří, které jsi otevřel a nezavřel, ti nikdo sám neukáže.
+
+Postup obnovy na těchhle dvou věcech stojí. Zavřel by dveře a přepnul provoz na zálohu. Když nevíš, které dveře to jsou a jestli záloha drží, automat jen rychleji zjistí, že to nefunguje. V běžném týdnu proto neudržuješ žádný [plán](/grand-finale/slovnik/#plan), nýbrž dva seznamy: co se má zavřít a z čeho se má obnovovat. Kdo je má v pořádku, je na tom dobře, i kdyby si [plán nikdy nepostavil](/grand-finale/akce/sestavit-plan/)."""
+id = "article-day"
+title = "Zelený e-mail, který nikdo nečte"
+
+[[extra.article.sections]]
+body = """
+Spočítej si to na vzorovém plánu. [Okno](/grand-finale/slovnik/#window) na odpověď má 7 dní, [přátelé](/grand-finale/slovnik/#friend) pak 3 dny. Potom se shodují servery a nakonec běží [ochranná lhůta](/grand-finale/slovnik/#hold). Teprve po ní by se něco spustilo. Když ti spadne server v úterý ráno, do té doby odejde většina zákazníků. Na výpadek patří dohled a kolega s telefonem, ne plán pro případ tvého ticha.
+
+Co tedy na plán zbývá? Věci, kterým pár týdnů neuškodí: zavřít přístupy, o které se už nikdo nestará, a předat správu tomu, kdo zůstal. Často stačí [jediný krok](/grand-finale/konektory/predani/spusteni-schvaleneho-postupu/), který se snáz zkouší. A když máš kolegu, kterému věříš, je nejlepší obnovou on sám a k tomu [přehled provozu](/grand-finale/konektory/predani/provozni-predani/).
+
+Pozor na to, komu by omyl ublížil. Přepnutím na zálohu může zmizet všechno, co přibylo po ní: objednávka, lékařský záznam, zpráva od člověka v nouzi. Ti lidé to zjistí až ve chvíli, kdy to budou potřebovat. Zpátky se to nedá složit, protože nikdo neví, co chybí."""
+id = "article-choose"
+title = "Vydrží to tak dlouho čekat?"
+
+[[extra.article.sections]]
+body = """
+Postup odvolá tvoje přístupy, přesně jak jsi chtěl. Druhý den neproběhne záloha. Nikdo na ni nesáhl, jen se celé roky spouštěla pod tvým jménem, protože jsi ji kdysi nastavil ze svého účtu. Se stejným účtem možná zhasne i odesílání faktur a obnova certifikátu. Ochrana před jedním rizikem nadělala tři nová.
+
+Na papíře to nepoznáš, protože správce takové vazby sám nevidí. Pomůže zkouška. Ať ti kolega nejdřív ukáže, že tě umí pustit zpátky. Pak si na jedno odpoledne zakaž vlastní účet a sledujte, co přestane fungovat. Co se ozve, převeď na účet, který nepatří žádnému člověku. Teprve pak má smysl nějaké [odvolání](/grand-finale/slovnik/#stand-down) plánovat.
+
+Druhá překvapivá chvíle přijde při velkém výpadku. Právě tehdy bys obnovu čekal, jenže když nejde ověřit, že cesty k tobě fungovaly, plán nic nespustí. Řídí se pravidlem, že [neznámý stav není ticho](/grand-finale/pravidla/neznamy-stav/). Tebe to chrání před zamčenými dveřmi. Servery tím ale nikdo nezachrání, a proto v krajích, [kde vypadává spojení](/grand-finale/pro-koho/konfliktni-oblasti/), potřebuješ člověka na místě. Dej mu jen nejmenší nutný přístup a nejdřív se zeptej, jestli ho chce: kdo tam drží klíč k serverům, může být sám terčem."""
+id = "article-trouble"
+title = "Zamkl tvoje dveře a vypnul zálohy"
+
+[[extra.article.sections]]
+body = """
+Plán dnes žádnou obnovu nespustí. Je to návrh a simulace ho nezná. Nejlepší zkouška je stejně ta skutečná: vezmi včerejší zálohu, nahraj ji na starý počítač a otevři v ní jeden konkrétní soubor. Zapiš si, kolik to zabralo času a na čem ses zasekl. Ten papír je začátek tvého postupu.
+
+Potom projdi nastavení hlavních služeb a najdi seznam přihlášených zařízení. Odhlas, co nepoznáváš. Zabere to chvíli a uděláš tím dnes přesně to, co by plán jednou dělal za tebe.
+
+V simulaci si pusť [obnovu po výpadku sítě](/grand-finale/simulace/obnova-po-ztrate-spojeni/), jen ať tě nezmate název. Neobnovuje se v ní žádný server. Vidíš plán, který po návratu spojení teprve zjišťuje, jestli jeho servery mluví o tomtéž. Jeden [měl po výpadku sítě starší pohled](/grand-finale/scenare/obnova-po-ztrate-spojeni/), a celé první kolo proto propadlo. Vezmi si z toho otázku pro sebe: jak poznáš, že záloha není jen starší pohled na to, co lidé zapsali dnes ráno? Co je na takové shodě skutečné a co jen návrh, vysvětluje stránka o [spolupráci více serverů](/grand-finale/architektura/distribuovana-koordinace/)."""
+id = "article-today"
+title = "Obnov něco dřív, než to bude potřeba"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -265,19 +352,9 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 
 [extra.task]
 path = "konektory/predani/#predat-spravu-nebo-spustit-postup"

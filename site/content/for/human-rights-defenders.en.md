@@ -9,6 +9,7 @@ weight = 13
 alt = "pro-koho/obhajci-lidskych-prav/"
 alt_lang = "cs"
 at_risk = true
+connector_groups = ["channels", "people", "crypto", "documents", "messages"]
 decision = "The signature and the tie to this challenge decide, not the sender's name. A forgery does not confirm her, and by itself it sets nothing off."
 helps = "An answer counts only if it belongs to this challenge and this version of the plan, and carries your signature or code. Every refused attempt is recorded with its reason."
 id = "human-rights-defenders"
@@ -17,8 +18,8 @@ image_alt = "Illustration: three forged signatures refused with a cross, a shiel
 kind = "audience"
 lang = "en"
 limit = "Grand Finale protects neither you nor your clients, and it warns nobody. Whoever gets your key or your codes can answer in your place."
-og_alt = "Human rights defenders: a forged answer does not pass – A Grand Finale card illustrating the made-up people the page is for: Someone keeps answering in a lawyer's place. How the plan recognises a…"
-og_image = "social/en/audience-human-rights-defenders.png"
+og_alt = "Human rights defenders: a forged answer does not pass – A Grand Finale card picturing the made-up people the page is for: Someone keeps answering in a lawyer's place. How the plan recognises a…"
+og_image = "social/en/audience-human-rights-defenders.jpg"
 path = "en/for/human-rights-defenders/"
 portrait = "img/persona-human-rights-defenders.webp"
 readers = ["human-rights-defenders"]
@@ -34,6 +35,149 @@ id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[extra.article]
+characters = 8454
+checklist = ["Go through who can read your mail and messages today, shared office devices included.", "Decide whether a code is enough for an answer, or whether you want only a signature with your key.", "Agree with your friends that they confirm contact with you only after talking to you, never after a text message.", "Name the person who reads the record when the plan stops, and a stand-in for when they cannot.", "Cross out of the plan the names of clients, file numbers and anything that would give them away.", "Play all six forgeries in the simulation and read the reason for each refusal."]
+minutes = 8
+outside = ["https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders", "https://www.accessnow.org/help/"]
+title = "In detail: how to go about it in your situation"
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/pgp-signed-challenge/"
+title = "Signing the challenge with your PGP key"
+
+[[extra.article.links]]
+path = "en/features/trusted-contacts/"
+title = "Trusted contacts"
+
+[[extra.article.links]]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.article.links]]
+path = "en/feedback/refusal-explained/"
+title = "Refusal explained: why a piece of evidence does not count"
+
+[[extra.article.links]]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.article.links]]
+path = "en/simulate/forged-replies/"
+title = "Simulation: Forged and replayed replies"
+
+[[extra.article.links]]
+path = "en/features/evidence-verification/"
+title = "Evidence verification"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.article.links]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.article.questions]]
+a = "No. A forgery confirms nothing and starts nothing. A handover needs the whole path: [verified silence](/grand-finale/en/glossary/#verified-silence), the signatures of two of three friends, the nodes' agreement and the hold. In Lucía's run no friend signed, so the plan stopped long before that."
+q = "Can a forged answer set off a handover?"
+
+[[extra.article.questions]]
+a = "Not from the plan. It writes down when an attempt came, which way, and why it does not count, but it does not look into the sender or guess a name. The record can serve as a starting point for a security expert. It does not show by itself who is behind it."
+q = "Will I learn who pretended to be me?"
+
+[[extra.article.questions]]
+a = "Yours counts. One correct signature closes the cycle, however many invalid attempts came before or after it. Refused messages do not weaken your voice in any way, but do look at them: they tell you that somebody has an interest in your silence."
+q = "What if both I and an impostor answer the challenge?"
+
+[[extra.article.questions]]
+a = "No. The plan needs to know whom to ask, not why someone might want you silent. Leave the names of cases and clients, and any notes on them, where confidentiality protects them. If you are unsure about papers of your own, start with [Petra's story](/grand-finale/en/for/whistleblowers/), which is about handing them over."
+q = "Should the plan say which cases I work on?"
+
+[[extra.article.sections]]
+body = """
+Silence at least raises a question. A message saying "I am fine, I will be in touch after the weekend" closes it. Colleagues relax, the meeting is moved and nobody asks further. Someone who wants to gain time does not have to silence Lucía. A few words written in her place will do.
+
+Lucía has a small office and speaks for people who are often not believed. So she knows how little a sentence is worth without proof. In court she would not accept a letter just because the right name stands at the top. Yet with her own messages everybody around her does exactly that every day: it comes from her number, it sounds like her, so it must be her. A style can be copied from old e-mails, and a number is only a number.
+
+The [plan](/grand-finale/en/glossary/#plan) therefore asks something else. Not who sent the message, but whether it is a [deliberate answer to this very challenge](/grand-finale/en/rules/deliberate-confirmation/) that only the holder of the key or the code could give. A kind tone does not help, and neither does urgency. Why it is not enough for somebody to be plainly online is explained in the [lesson on answers and activity](/grand-finale/en/academy/deliberate-check-ins/)."""
+id = "article-why"
+title = "False calm is worse than silence"
+
+[[extra.article.sections]]
+body = """
+The sample plan takes an answer in three ways: e-mail, SMS and a signature in a Git repository. One is enough. That is handy, but there is a catch. By e-mail and SMS you answer with a code, so whoever reads your mailbox can answer too. A strong key is then no use, because an impostor picks the easier door. Compare what a [reply by e-mail](/grand-finale/en/connectors/detection/email-check-in/) proves and what a [signature with a PGP key](/grand-finale/en/connectors/detection/pgp-signed-challenge/) proves.
+
+If your office shares a mailbox, or an assistant has access to it, that is a reason to leave codes out. The price is plain: you cannot sign from a borrowed phone. So you have to choose whether you worry more about a stranger's answer or about not answering in time yourself. You cannot bring both down to nothing.
+
+The second choice is about people. [Trusted contacts](/grand-finale/en/features/trusted-contacts/) sign with their own key whether they got [hold](/grand-finale/en/glossary/#hold) of you. Three colleagues from the same corridor do not suit Lucía, because the same pressure or the same outage would hit them all at once. A mix is better: someone from the field, someone from the family, someone from another town. Each needs a key, and must still know how to use it in half a year, when they have almost forgotten the whole thing."""
+id = "article-setup"
+title = "The weakest way sets the strength of every answer"
+
+[[extra.article.sections]]
+body = """
+Lucía signs the first [challenge](/grand-finale/en/glossary/#challenge) after only 1 day, which closes that [cycle](/grand-finale/en/glossary/#cycle). Another starts 14 days after the first one did, and this time somebody else is writing. They start by taking her old, genuine answer and sending it again. The plan recognises it as a repeat. Then they try a signature by a stranger's key, a guessed code, another challenge, another cycle and finally another version of the plan. All of it within the first 5 days of the [window](/grand-finale/en/glossary/#window).
+
+None of it passes, because [evidence counts only where it belongs](/grand-finale/en/rules/evidence-binding/). What happens to the entries is more interesting. Each attempt keeps its time and its reason, so nobody asks the office to guess which one is real. What such a [refusal with an explanation](/grand-finale/en/feedback/refusal-explained/) looks like is worth reading before you see your first real one.
+
+After 7 days the window is over and no valid answer has come. The plan turns to the [friends](/grand-finale/en/glossary/#friend), who have 3 days. In this run nobody signs, so there is no [agreement among the friends](/grand-finale/en/rules/friends-quorum/) and the plan stops. Nobody receives anything. [Go through the forgeries one by one in the simulation](/grand-finale/en/simulate/forged-replies/) and imagine a single genuine signature from Lucía among them. The cycle would close and the plan would not ask the friends at all."""
+id = "article-course"
+title = "Six attempts and six entries"
+
+[[extra.article.sections]]
+body = """
+A program cannot be talked round; a person can. Whoever takes over Lucía's account can write to Ana: "Nothing is wrong, just confirm that we spoke." Ana means well and signs. Her signature is genuine, so is her key, and the plan [closes the cycle](/grand-finale/en/glossary/#complete). One such mistake is enough. That is why it must be clear beforehand what "reached her" means: a live call, a video call or a meeting in person, and when in doubt a question whose answer cannot be found in a mailbox.
+
+The second trouble is theft. If somebody gets your key, their signature is yours as far as the plan can see. No [evidence verification](/grand-finale/en/features/evidence-verification/) tells them apart. Nor can it tell that somebody forced you to give your own. The defence lies outside the plan: look after the key and, if you suspect anything, [issue a new version of the plan](/grand-finale/en/actions/revise-a-plan/) with a new one. Try in a quiet week how fast you can do that.
+
+The third thing concerns the stop itself. Six forgeries did not stop Lucía's plan; the missing word of her friends did. The plan warns nobody that somebody keeps trying to answer for her. A person has to notice that the record suddenly holds so many refused attempts. If nobody looks there, the most valuable piece of information stays where it is."""
+id = "article-trouble"
+title = "When the impostor writes to your friends, not to the plan"
+
+[[extra.article.sections]]
+body = """
+Tell the office above all what to do when the plan is standing still. A [paused plan](/grand-finale/en/feedback/plan-paused/) does not start again on its own; it waits for a new version with your signature. So somebody must have the job of opening the record, reading the refused attempts and trying to find you some other way. Lucía names one person and one stand-in. "One of us will have a look" means, in practice, nobody.
+
+Clients do not have to hear about the plan, but they must know what happens to their case when their lawyer cannot be found. That is a matter of representation and confidentiality, not of software. Check with your bar association who may take over a file and how much of it they may see. Only then choose recipients. A friend who is on the list just because they can sign should have no access to the files.
+
+The family will ask it differently: "Will we know that it is really from you?" Answer honestly. The plan can tell for its own challenge. With an ordinary message you have to tell for yourselves, just as before. So it is good to agree at home that nobody sends anything because of an urgent plea online, and that they first call back on a number they already know."""
+id = "article-people"
+title = "The office, the clients and whoever reads the record"
+
+[[extra.article.sections]]
+body = """
+This version neither sends nor watches anything. Lucía and her impostor are both made up and exist only in a simulation. The plan does not secure your phone, does not protect your clients and does not call for help. If you suspect that somebody else reads your mail, do not wait for any plan; turn to people who deal with this.
+
+[Front Line Defenders](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders) support human rights defenders at risk, and their page has a protected form for a first contact. For attacked accounts and devices there is the [Access Now digital security helpline](https://www.accessnow.org/help/). It works day and night, free of charge and in several languages, Spanish among them. It first checks that your case falls within its remit. Read beforehand what it will need from you, and choose a device you trust for the first message.
+
+The plan is useful only for what is left after that: that your "yes" cannot be written without you. If you also hand over confidential papers, see how a [stand-down before a bundle is handed over](/grand-finale/en/use-cases/confidential-bundle-release/) works. What counts as evidence and what does not is gathered in one place under the topic of [evidence and signatures](/grand-finale/en/topics/evidence-and-signatures/)."""
+id = "article-elsewhere"
+title = "Who helps defenders when they need help themselves"
 
 [[extra.connectors_detection]]
 description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
@@ -151,7 +295,7 @@ label = "Walk through the forged replies"
 path = "en/simulate/forged-replies/"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -190,6 +334,22 @@ label = "Story"
 path = "en/use-cases/forged-replies/?view=story"
 title = "Forged and replayed replies"
 view = "story"
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
 
 [[extra.related_audiences]]
 description = "Shares: A confidential bundle and a stand-down in the hold · Forged and replayed replies · Evidence is bound to plan, cycle, purpose and challenge · Evidence verification"

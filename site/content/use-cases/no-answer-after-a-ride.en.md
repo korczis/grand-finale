@@ -17,8 +17,8 @@ id = "ride-without-a-return"
 inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) on Saturday at 10:00, 3 hours to answer", "Proof that the way to Jonas worked the whole time", "Signatures of at least two of the three nodes within 1 hour"]
 kind = "use_case"
 lang = "en"
-og_alt = "No answer after a motorcycle ride – A Grand Finale card illustrating the made-up people the page is for: If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan…"
-og_image = "social/en/use-case-ride-without-a-return.png"
+og_alt = "No answer after a motorcycle ride – A Grand Finale card picturing the made-up people the page is for: If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan…"
+og_image = "social/en/use-case-ride-without-a-return.jpg"
 outcome = "Two of three nodes sign that they saw the same. The [plan](/grand-finale/en/glossary/#plan) then records a simulated notice for his partner and a [friend](/grand-finale/en/glossary/#friend): contact was lost and the cause is [unknown](/grand-finale/en/glossary/#unknown)."
 path = "en/use-cases/no-answer-after-a-ride/"
 readers = ["motorcycle-riders"]
@@ -30,6 +30,139 @@ timeline_alt = "Timeline (derived from the simulation): No answer after a motorc
 title_tag = "No answer after a motorcycle ride · Grand Finale"
 view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
+
+[extra.article]
+characters = 7547
+checklist = ["Decide by when at the latest somebody should know about you, and take off the time the nodes need to agree.", "Find the answer that comes while the nodes are agreeing among the exceptions, and explain aloud why it still counted.", "Make it a habit to do two things after a late return: copy the code and ring both people.", "Read the sentence from the notice to both of them and ask what they would take from it.", "Write down who will confirm that SMS worked for the whole window. Without that the plan tells nobody anything."]
+minutes = 8
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/activity/window-closed/"
+title = "The window closes: confirmed, verified silence, or unknown"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
+
+[[extra.article.links]]
+path = "en/simulate/no-answer-after-a-ride/"
+title = "Simulation: No answer after a motorcycle ride"
+
+[[extra.article.links]]
+path = "en/features/simulator/"
+title = "Simulator with virtual time"
+
+[[extra.article.links]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.article.questions]]
+a = "Because at noon there was nothing to say. The window was open and Jonas still had time to answer. This plan does not even send a reminder. Anyone who wants to know sooner needs a shorter window or an agreed call from lunch, not a message saying that nothing is known yet."
+q = "Why did the plan not speak up at noon?"
+
+[[extra.article.questions]]
+a = "Hardly set it off: an SOS signed with a stranger's key is refused and written down. Silencing it is easier. Whoever holds Jonas's phone and reads the text can copy the code for him, and the [cycle closes](/grand-finale/en/glossary/#complete). So his partner should trust a voice on the phone, not the fact that no message has come."
+q = "Can a stranger set off the notice, or silence it?"
+
+[[extra.article.questions]]
+a = "It depends when. While the nodes are still agreeing, such a report stops the plan and no notice is raised. If it comes only after 13:12, it is merely written down. But by then the two have their sentence, and it is a good thing that they ring Jonas anyway."
+q = "What if it turns out that SMS was not working after all?"
+
+[[extra.article.questions]]
+a = "No, any two different ones count. But they have to speak of the same record. If one came forward first with a different state, the whole round would be lost and the plan would try again in the next."
+q = "Does it matter which two nodes sign?"
+
+[[extra.article.sections]]
+body = """
+At 13:05 the first node signed that it saw the same record. And nothing happened. Jonas's partner knew of nothing, and neither did his friend. Only at 13:12 did a second node join in, and at that moment the notice was written down. Those 7 minutes between the signatures are the most important place in the whole run.
+
+For until the second signature, the last word was still Jonas's. Copying the code would have called everything off, even though his 3 hours were already over. A moment later the same answer would have changed nothing.
+
+Anyone who pictures the plan as an alarm clock set for one will miss this. The [end of the window](/grand-finale/en/activity/window-closed/) announces nothing to anybody. It only allows the plan to start asking its nodes. The decision falls where enough signatures come together."""
+id = "article-point"
+title = "Seven minutes between two signatures"
+
+[[extra.article.sections]]
+body = """
+From ten to one the plan did nothing, and rightly so. It knew that a [question with a one-time code](/grand-finale/en/features/regular-check-ins/) had gone out, that nobody had answered it and that time was still running. It did not know whether Jonas was riding, having lunch or had never set off. There is nothing in that to tell anybody, not even cautiously.
+
+At one came the first question: could Jonas have answered? The report on SMS covered the whole [window](/grand-finale/en/glossary/#window) without a gap, so the plan could write "silent" instead of "we do not know". That difference is guarded by the rule that [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/). Jonas's plan has a single way, so there was nothing in reserve. Had the report been missing, the plan would have had nothing to [hold](/grand-finale/en/glossary/#hold) on to.
+
+The second question was for the nodes: do you all see the same? For [agreement](/grand-finale/en/rules/node-agreement/), two of the three nodes are enough. The third never spoke up, and it did not matter. If the plan insisted on all of them, a single computer switched off would have stopped Jonas's Saturday, and nobody would have heard a thing. If one were enough, the decision might fall to the very one that had not yet heard of Jonas's answer.
+
+A third question is missing. The plan asked no friend for a signature, because what stands at the end is not a document, only a sentence for two people. Differences like this are described under [conditions that each effect should have for itself](/grand-finale/en/features/separate-effect-conditions/)."""
+id = "article-reasons"
+title = "Three hours of doing nothing, then two questions"
+
+[[extra.article.sections]]
+body = """
+In the simulation his partner and his friend would read the same thing: contact could not be made and the cause is unknown. Neither would learn from it that Jonas was on a motorcycle, which way he went or when he was due back. That is no oversight: the plan does not know the route, and the sentence should say only what is certain. Nor does it say that somebody else got the same sentence. If the two do not know each other, each will believe for a while that they are alone with it.
+
+Jonas sees even less. The plan does not announce to him that the time is up, or that two people are starting to worry. Imagine he comes home at two, copies the code and goes for a shower, pleased to have it settled. His [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/) is genuine and the plan writes it down, but it no longer takes the notice back. Meanwhile his partner may be talking to the emergency line. Only a phone call helps now.
+
+The record tells most. Both signatures are in it with their times, and so is the fact that a third is missing. Why that node was silent you will not read there. And why Jonas was silent, still less.
+
+One thing Jonas has to watch himself. With this notice his plan has ended. Next Saturday at ten no check-in will arrive until he signs the plan again, and nobody will remind him of it. If he forgot, he would ride off feeling that somebody will ask after him. So before he starts the engine again, let him look whether the plan is running."""
+id = "article-seen"
+title = "A sentence without a word about a motorcycle"
+
+[[extra.article.sections]]
+body = """
+Leave everything as it was and add just one thing. At 13:06 Jonas rolls into the garage and copies the code. One signature already exists, the other does not yet. The plan calls off the notice it was preparing and nobody hears a thing. You will find this ending among the exceptions on this page, in the row where Jonas answers while the nodes are still agreeing.
+
+It also shows how narrow the gap is. When Klára came down from the mountains and answered late, the plan was only just asking her friends and there was time to spare. [Her late reply](/grand-finale/en/use-cases/late-reply/) stopped it all quite calmly. Jonas has no such cushion, because a notice is meant to be quick.
+
+A signed SOS would have ended it differently too. Jonas would have sent that himself, on the way, and the plan would have waited neither for the window to end nor for the report on SMS, only for the nodes. Two people would have read that he asked for help. It sounds tempting, but a signature needs a key, a signal and a hand that can manage it. And only those two would get it. So in an emergency the first call is to [112](https://digital-strategy.ec.europa.eu/en/policies/112); an SOS in the plan does not replace the emergency line.
+
+And if no other node had joined the first, the plan would have tried a second round and then stood still. That is what happened when [Vít switched off two of his nodes](/grand-finale/en/use-cases/no-node-agreement/)."""
+id = "article-otherwise"
+title = "The same Saturday, with a code at 13:06"
+
+[[extra.article.sections]]
+body = """
+The end of the window is not the time when somebody finds out. Jonas's nodes agreed quickly. But they have 1 hour for it in each of two rounds, so the notice could have dragged on until nearly three in the afternoon. Would you mind that? Then shorten the window, or agree with your people on a time that does not depend on the plan at all. The second is better: it works even on days when the plan stops and says nothing.
+
+The opposite mistake is a window so tight that every longer coffee ends in a notice. If that is what bothers you, add time openly. Do not count on slipping in between two signatures. In the simulation that gap was chance, not a promise. What can be called off, and until when, is summed up under [when you can stop it](/grand-finale/en/topics/when-you-can-stop-it/).
+
+Find out as well [who will watch that SMS works](/grand-finale/en/connectors/detection/provider-health-observer/). With a single way, the whole result rests on it. For now it is only a simulated report, and nothing is really sent.
+
+Then [play both Saturdays in the simulation](/grand-finale/en/simulate/no-answer-after-a-ride/), with an answer at 13:06 and without. The [simulator](/grand-finale/en/features/simulator/) shows each signature separately. What to arrange outside the plan, with a route and people at home, is on the page for [riders who go alone](/grand-finale/en/for/motorcycle-riders/)."""
+id = "article-yours"
+title = "Count back from the moment they should know"
 
 [[extra.audiences]]
 description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
@@ -263,6 +396,10 @@ waiting = "The simulated effect ran; the plan has ended"
 edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]
 nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6", "notice-contact.2", "notice-contact.3"]
 offsets = ["+0m", "+0m", "+3h", "+3h", "+3h5m", "+3h12m", "+3h12m", "+3h12m"]
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -580,12 +717,12 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++

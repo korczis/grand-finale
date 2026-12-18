@@ -20,8 +20,8 @@ kind_singular = "Feedback"
 lang = "en"
 lead = "Only the confirmation receipt says that your answer passed verification. Delivery alone is not enough. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["You need certainty that your answer really counts, not just that it went somewhere.", "You want to know when the next challenge comes, so you can live calmly in between."]
-og_alt = "Confirmation receipt: your answer counts – A Grand Finale card illustrating the made-up people the page is for: When the plan has verified your answer and matched it to this challenge, it says so and…"
-og_image = "social/en/feedback-confirmation-receipt.png"
+og_alt = "Confirmation receipt: your answer counts – A Grand Finale card picturing the made-up people the page is for: When the plan has verified your answer and matched it to this challenge, it says so and…"
+og_image = "social/en/feedback-confirmation-receipt.jpg"
 path = "en/feedback/confirmation-receipt/"
 position = [2, 10]
 readers = ["everyone"]
@@ -166,6 +166,18 @@ id = "challenge-notice"
 path = "en/feedback/challenge-notice/"
 title = "Challenge notice: the plan asks whether you are well"
 
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/connectors/detection/pgp-signed-challenge/"
+title = "Signing the challenge with your PGP key"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
@@ -248,7 +260,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

@@ -15,8 +15,8 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Skupina: Lidé a důkazy · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co o tobě mohou říct lidé, které sis vybral, a dokumenty zvenčí. Podmínky zpřísní…"
-og_image = "social/cs/facet-detection-group-people.png"
+og_alt = "Skupina: Lidé a důkazy · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co o tobě mohou říct lidé, které sis vybral, a dokumenty zvenčí. Podmínky zpřísní…"
+og_image = "social/cs/facet-detection-group-people.jpg"
 path = "konektory/detekce/skupina/lide-a-dukazy/"
 readers = ["everyone"]
 title_tag = "Skupina: Lidé a důkazy · Konektory detekce · Grand Finale"
@@ -238,6 +238,11 @@ title = "Tvoje pravidla a meze"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.use_cases]]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."

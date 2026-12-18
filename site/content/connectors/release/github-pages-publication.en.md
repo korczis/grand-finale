@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
-og_alt = "A project page on GitHub Pages, published by your plan – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan publishes a prepared page on GitHub Pages: the…"
-og_image = "social/en/connector-pages-publication.png"
+og_alt = "A project page on GitHub Pages, published by your plan – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan publishes a prepared page on GitHub Pages: the project's…"
+og_image = "social/en/connector-pages-publication.jpg"
 path = "en/connectors/release/github-pages-publication/"
 readers = ["self-hosters"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "A project page on GitHub Pages, published by your plan"
 view = "reference"
 visibility = "public"
 visibility_label = "public"
+
+[extra.article]
+characters = 4784
+checklist = ["Write down what to do when the project does not answer, and publish that now.", "Find every sentence on the page about somebody else and check it with them directly.", "Decide who will be able to correct the text when you cannot be reached.", "Give a shared address, not one person's private phone number.", "Have the page read by a user who knows nothing about programming."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.article.links]]
+path = "en/connectors/release/static-website-publication/"
+title = "A web page that goes live only when your plan allows it"
+
+[[extra.article.links]]
+path = "en/connectors/release/github-release-publication/"
+title = "A final GitHub release of your project, prepared in advance"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.article.links]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.article.questions]]
+a = "That is something else. A scheduled page goes out even if you are fine and simply forget to move the date. It also misleads people around you: a [scheduled post](/grand-finale/en/use-cases/activity-is-not-proof/) looks like a sign that you are at your computer, and yet it says nothing about you."
+q = "Is it not enough to schedule the page for a fixed date?"
+
+[[extra.article.questions]]
+a = "Only if they agree, and even then better give a role and a shared address. A name on a public page draws every user's questions at once. And if that person left the association, you would not be there to take them off the page."
+q = "Should I name people from the association on the page?"
+
+[[extra.article.sections]]
+body = """
+Picture somebody who uses Marek's tool, on a Saturday morning. They have another person's drill at home, they want to return it, and the app does not respond. They have never heard of a repository. They try again, then type the name into a search engine and click the first result. They stay on that page for a few seconds and look for one thing: what do I do now?
+
+The text Marek writes for his own peace of mind does not usually answer that. It begins with the history of the project and with thanks. What matters to the neighbour is something else: whether the borrowed things are still recorded anywhere, who has the list and whom to contact. That belongs at the top, before the first paragraph on how it all began.
+
+A page also tells things to more people than it advises. A list of streets where tools are lent, or the name of whoever minds the store, can no longer be pulled off the internet by anyone. Decide what may go out and what stays among the neighbours by [whom the message is meant for](/grand-finale/en/people/recipient/)."""
+id = "article-day"
+title = "A neighbour with a borrowed drill and nobody to write to"
+
+[[extra.article.sections]]
+body = """
+Publishing a page is easy. Harder is the next day, when the contact changes. Pages hang on Marek's repository, and the association may not touch that. The notice would keep sending people to an address that is no longer valid, and nobody could do anything about it.
+
+If there is someone to take the project over, turn it round. Send the association the [prepared text in private](/grand-finale/en/connectors/release/email-message/) and let them publish it themselves, on their own site and at a time when it is true. Then they can correct it too. For Marek this is also the gentler step, because a mistake is seen by a few people, not by the whole internet.
+
+Pages make sense where there is no successor, or where users come to exactly this address. In favour of a [website on hosting of your own](/grand-finale/en/connectors/release/static-website-publication/) is that several people can have access to it. You pay for it with a bill that somebody has to settle. And for developers a [release with a note](/grand-finale/en/connectors/release/github-release-publication/) is enough, but the neighbour with the drill will never find it."""
+id = "article-choose"
+title = "Who will correct the page once it has a mistake in it?"
+
+[[extra.article.sections]]
+body = """
+"An association runs the project now and your data is safe." When Marek writes it, it holds. But in the meantime the association may break up or change its mind. The page would then go out exactly as he approved it and claim something no longer true. The fingerprint check does not find this, it compares characters, not reality. People would act on that sentence and perhaps not even download their own records.
+
+So write a text that can bear a delay. Instead of "your data is safe", say when and where it was last backed up. Instead of "an association runs it now", say what you agreed and on which day. And leave out promises that somebody else is to keep.
+
+Only those the text is about can notice the mistake in time. Give it to the association to read and ask them to tell you when something changes. A correction then means [changing the plan and signing it again](/grand-finale/en/actions/revise-a-plan/), not just rewriting the file in the repository. With a different file the fingerprint would not match and nothing would go out."""
+id = "article-trouble"
+title = "A sentence that was true only on the day it was written"
+
+[[extra.article.sections]]
+body = """
+The [plan](/grand-finale/en/glossary/#plan) publishes nothing today and does not even simulate putting a page online. You may not need it for this at all. A page called "When the project does not answer" can be on the web now. Say on it who else has access, how to download one's own records, and after how long a silence people should look for a replacement. It frightens nobody, gives nothing away, and you can correct it at any time. It is useful even when you are merely on holiday.
+
+What remains for the plan is only what you do not want to say in advance. Ask yourself whether there really is such a thing. If so, play the [stop during the hold](/grand-finale/en/simulate/confidential-bundle-release/) and imagine that your page is waiting there in place of a bundle of documents.
+
+Test a reader as well. Show the text to a neighbour on a phone, take it away after a moment and ask what they would do now. If the answer is "no idea, I would probably wait", the first sentence is missing. Further questions worth asking before you publish are under the topic of [a safe handover](/grand-finale/en/topics/safe-handover/)."""
+id = "article-today"
+title = "You can publish most of that page now"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -270,6 +357,11 @@ title = "Your rules and their limits"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/release/#publish-prepared-content"

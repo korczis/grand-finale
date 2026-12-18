@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití služba vydá nové a staré přestanou platit."
-og_alt = "Kódy pro obnovu a záložní klíče pro blízké – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované…"
-og_image = "social/cs/connector-recovery-codes.png"
+og_alt = "Kódy pro obnovu a záložní klíče pro blízké – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované…"
+og_image = "social/cs/connector-recovery-codes.jpg"
 path = "konektory/predani/kody-pro-obnovu/"
 readers = ["digital-legacy", "family-friends"]
 reversibility = "revocable"
@@ -37,6 +37,97 @@ title_tag = "Kódy pro obnovu a záložní klíče pro blízké · Grand Finale"
 view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
+
+[extra.article]
+characters = 4508
+checklist = ["Vygeneruj si u hlavního e-mailu nové kódy a starý soubor ze stažených smaž.", "Vytiskni je pro sebe, nefoť je a heslo drž na jiném místě.", "Použitý kód hned škrtni a podívej se, kolik jich ještě zbývá.", "Zkontroluj záložní telefon a e-mail u účtu, jestli pořád patří tobě.", "Projdi si nanečisto cestu k účtu bez telefonu a bez svého počítače."]
+minutes = 4
+outside = ["https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
+[[extra.article.links]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
+
+[[extra.article.links]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
+[[extra.article.links]]
+path = "simulace/potvrzeni-pritelem/"
+title = "Simulace: Potvrzení přítelem uzavře cyklus"
+
+[[extra.article.links]]
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.article.links]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.questions]]
+a = "Do zamčené skříňky, nebo k člověku, kterému bys dal i klíče od bytu. Kód bez hesla na řadě účtů nestačí, ale nespoléhej na to a heslo nech jinde. Když obálku někdo otevře, vygeneruj si nové kódy a máš klid."
+q = "Kam s papírem, když bydlím sám?"
+
+[[extra.article.questions]]
+a = "Pro tebe často ano. Nespotřebuje se, nejde vyfotit a ztracený kus u účtu jednoduše odebereš. Musíš ho ale přidat předem u každé služby zvlášť. A kdo ho drží, drží kus tvého účtu, takže ho nikomu nedávej do úschovy společně s heslem."
+q = "Není lepší mít druhý bezpečnostní klíč?"
+
+[[extra.article.questions]]
+a = "Podle návrhu nikdo sám. Musí se sejít [ověřené ticho](/grand-finale/slovnik/#verified-silence), podpisy přátel, [shoda serverů](/grand-finale/slovnik/#node-agreement) a [čekání, které můžeš přerušit](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Tomáš je [příjemce](/grand-finale/lide/prijemce/) a ten o ničem nehlasuje. Kdyby měl být zároveň i přítelem, který podepisuje, vyber radši někoho jiného."
+q = "Kdo rozhoduje o tom, že kódy opravdu odejdou?"
+
+[[extra.article.sections]]
+body = """
+Když Eva zapínala u hlavního e-mailu druhý faktor, služba jí ukázala seznam krátkých kódů. Klikla na uložit a soubor zapadl mezi jízdenky a návody k pračce. Dodnes o něm neví. Představ si teď, že jí telefon spadne do vody. Kódy najednou nepotřebuje manžel Tomáš, ale ona.
+
+Na tom je vidět, pro koho ty kódy vlastně jsou. V první řadě pro tebe. Rozbitý nebo ztracený telefon je obyčejná nehoda. Kdo má kódy v pořádku kvůli sobě, má hotovou i půlku práce pro blízké. A kdo by je sám musel hledat, nemá co předat.
+
+Tomáš se přitom nemá nikam přihlašovat jen proto, že je Eva chvíli bez telefonu. Mlčení má spoustu nudných důvodů a [ticho samo není důkaz](/grand-finale/akademie/ticho-a-nejistota/). Dobrý začátek je domluva, že jí nejdřív zavolá k babičce. Kódy patří až na úplný konec řady, ne na její začátek."""
+id = "article-day"
+title = "Soubor mezi staženými"
+
+[[extra.article.sections]]
+body = """
+Podle toho se rozhoduj, ne podle toho, jak je účet starý. Hlavní e-mail není jeden účet. Chodí do něj odkazy na nová hesla ke všem ostatním, takže kdo se do něj dostane, projde postupně skoro všude. Tady zkus napřed, co nabízí služba sama: u Googlu [předání vybraných dat](https://support.google.com/accounts/answer/3036546), u Applu [kontakt pro odkaz účtu](https://support.apple.com/en-us/102631). Přečti si i meze. Apple třeba píše, že hesla z klíčenky takový kontakt nedostane. Chce po něm také úřední doklad, takže pouhé ticho k přístupu nestačí.
+
+Účet, který otevírá jen sám sebe, je snadný. Předplatné novin stačí zrušit a k tomu kódy nikdo nepotřebuje.
+
+Zbývají ty uprostřed, kde je nutné heslo i kód. Obojí by podle návrhu putovalo v jednom [balíčku pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/). Je to pohodlné a má to cenu: ze dvou zámků se stane jeden. Druhý faktor měl zastavit právě toho, kdo získal heslo. V balíčku leží heslo i kód vedle sebe."""
+id = "article-choose"
+title = "Co všechno se tím účtem otevře?"
+
+[[extra.article.sections]]
+body = """
+Kódy ke správci hesel má Eva uložené ve správci hesel. Kódy k e-mailu poslala sama sobě e-mailem. Vypadá to pořádně, dokud se přihlašuje ze svého počítače. Jakmile je ale opravdu potřebuje, leží přesně za dveřmi, které mají otevřít. Tomáš by dostal návod, který začíná přihlášením do Eviny pošty, a tím by skončil. Kdo má správce hesel, vyřeší to lépe jeho [nouzovým přístupem](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/).
+
+Druhá past je počítání. Každý kód platí jednou. Když jich Eva pár spotřebuje a neškrtne, zkouší je Tomáš jeden po druhém a účet se může zamknout. Řada služeb ukazuje, kolik jich zbývá, tak se tam občas podívej.
+
+A nezapomeň na ty na druhém konci. Do Eviny schránky psaly kamarádky, lékařka i škola. S tím, že to bude číst někdo jiný, nepočítaly. Nové kódy zavřou vchod, ale přečtený dopis neodečtou. Jestli se manžel do cizí schránky smí přihlásit, určují podmínky služby a při sporu právník. Dobrý úmysl na tom nic nemění."""
+id = "article-trouble"
+title = "Klíčky zamčené v autě"
+
+[[extra.article.sections]]
+body = """
+Vygeneruj si nové kódy k hlavnímu e-mailu, vytiskni je a ulož je tam, kde máš pas. Staré tím u většiny služeb přestanou platit. Fotku nedělej, rozkopíruje se do cloudu. Na papír napiš jen tolik, aby sis vzpomněl ty, a nikdy ne heslo. Tomáš papír vidět nemusí. Stačí, když ví, kdo rozhoduje a komu má nejdřív zavolat.
+
+Potom zkontroluj záložní číslo u účtu. Snadno tam zůstane číslo, které jsi dávno zrušil a dnes ho má někdo cizí. Tudy se dá dovnitř i bez kódů. A po výměně telefonu se podívej i na papír. Některé služby při novém nastavení druhého faktoru vydají jiné kódy a ty vytištěné přestanou platit, aniž by sis toho všiml.
+
+Dnešní verze jen simuluje a kódy po tobě nesmí chtít nikdo, ani tahle stránka. Rozhodování si ale přehraješ. Když se Jana neozvala, měli [přátelé](/grand-finale/slovnik/#friend) 3 dny na odpověď a [Ana se s ní spojila](/grand-finale/simulace/potvrzeni-pritelem/) hned druhý den. [Její jediný podpis](/grand-finale/akce/atestovat-kontakt/) [cyklus](/grand-finale/slovnik/#cycle) zavřel. Kdyby na konci čekaly Eviny kódy, zůstaly by zamčené. Co se od takové kamarádky chce, vysvětluje stránka pro [rodinu a přátele](/grand-finale/pro-koho/rodina-a-pratele/)."""
+id = "article-today"
+title = "Vytiskni, škrtni, schovej"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
@@ -269,19 +360,9 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/predani/#predat-pristup-nebo-obnovu"
@@ -290,7 +371,7 @@ title = "Předat přístup nebo obnovu"
 [extra.text]
 configure = ["Zjisti, jestli služba nemá dědický nebo obnovovací kontakt; pokud ano, nastav ho tam.", "Pro ostatní účty vygeneruj čerstvé kódy a zašifruj je na svém zařízení pro příjemce.", "Do plánu ulož jen šifrovaný balíček a poznamenej si, kdy kódy obnovit.", "V simulaci si vyzkoušej, že potvrzení přítele cyklus uzavře a nic se nepředá."]
 demo = "Simulace, ve které přítel potvrdí kontakt, ukáže, že se cyklus uzavře a žádné kódy se nepředají."
-failure = "Bez dostatečných důkazů se nic nepředá a plán čeká. Selhané doručení se zkusí znovu se stejným balíčkem a deník předání zapíše jen jednou."
+failure = "Bez dostatečných důkazů se nic nepředá a plán čeká. Selhané doručení dnešní verze neopakuje; skutečný nosič by směl poslat jen tytéž zašifrované kódy."
 inputs = ["šifrovaný balíček s kódy pro obnovu pro jmenovaného příjemce", "rozhodnutí plánu"]
 interacts = "Obvykle jde spolu s předáním hesla do jednoho balíčku pro obnovu. Kde existuje nouzový přístup správce hesel nebo dědický kontakt služby, má přednost."
 name = "Kódy pro obnovu"

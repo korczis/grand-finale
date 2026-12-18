@@ -33,8 +33,8 @@ id = "regular-challenges"
 kind = "feature"
 lang = "en"
 limits = "Real e-mail, SMS and Git channels are inert."
-og_alt = "Regular check-ins – A Grand Finale card illustrating the made-up people the page is for: Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a…"
-og_image = "social/en/feature-regular-challenges.png"
+og_alt = "Regular check-ins – A Grand Finale card picturing the made-up people the page is for: Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git…"
+og_image = "social/en/feature-regular-challenges.jpg"
 path = "en/features/regular-check-ins/"
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "living-alone", "researchers", "solo-travellers", "walking-home"]
 status = "simulated"
@@ -383,6 +383,14 @@ surface = "docs"
 [[extra.questions]]
 path = "en/faq/#activity"
 title = "Why doesn't my commit today count?"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

@@ -9,8 +9,8 @@ alt = "en/features/"
 alt_lang = "en"
 kind = "list-features"
 lang = "cs"
-og_alt = "Funkce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co Grand Finale umí a v jakém je to stavu: od návrhu přes simulaci po ověřený provoz, u každé funkce zvlášť."
-og_image = "social/cs/page-features.png"
+og_alt = "Funkce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co Grand Finale umí a v jakém je to stavu: od návrhu přes simulaci po ověřený provoz, u každé funkce zvlášť."
+og_image = "social/cs/page-features.jpg"
 path = "funkce/"
 readers = ["everyone"]
 title_tag = "Funkce · Grand Finale"
@@ -157,7 +157,7 @@ id = "rozhodnout-kdy-zasahnout"
 title = "Rozhodnout, kdy zasáhnout"
 
 [[extra.groups.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -587,7 +587,7 @@ href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
 surface = "docs"
 
 [[extra.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"

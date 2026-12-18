@@ -9,12 +9,218 @@ alt = "scenare/"
 alt_lang = "cs"
 kind = "list-use_cases"
 lang = "en"
-og_alt = "Use cases – A Grand Finale card illustrating the made-up people the page is for: Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the…"
-og_image = "social/en/page-use_cases.png"
+og_alt = "Use cases – A Grand Finale card picturing the made-up people the page is for: Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
+og_image = "social/en/page-use_cases.jpg"
 path = "en/use-cases/"
 readers = ["everyone"]
 title_tag = "Use cases · Grand Finale"
 view = "overview"
+
+[extra.article]
+characters = 8429
+checklist = ["Decide which ending you would like to see and which one you want to avoid.", "Pick one scenario from each of those two piles, no more.", "Before you play it, write down on paper how you think it will end.", "Find the step after which the ending no longer changed, and say who took it.", "Read in the table of variations what it would have taken to change it.", "Show the scenario to the person who would play the friend in it."]
+minutes = 9
+outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories", "https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "How to find your page"
+
+[[extra.article.links]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.article.links]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.article.links]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.article.links]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.article.links]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.article.links]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.article.links]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.article.links]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.article.links]]
+path = "en/features/simulator/"
+title = "Simulator with virtual time"
+
+[[extra.article.links]]
+path = "en/activity/window-closed/"
+title = "The window closes: confirmed, verified silence, or unknown"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
+[[extra.article.links]]
+path = "en/simulate/"
+title = "Simulation"
+
+[[extra.article.links]]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.article.links]]
+path = "en/actions/attest-contact/"
+title = "Attest contact: a friend's signature closes the cycle"
+
+[[extra.article.questions]]
+a = "It is the same run in two forms. A scenario's page tells it and explains why it ended that way. [The simulations](/grand-finale/en/simulate/) let you play it step by step, so you can stop at any moment and see what the plan knew just then."
+q = "How does a scenario differ from a simulation?"
+
+[[extra.article.questions]]
+a = "Because a handover has only one path and all the others lead elsewhere. The rule on [a safe path to an effect](/grand-finale/en/rules/safe-path-to-an-effect/) sees to that. It is on purpose: when in doubt, a plan should stop rather than send something."
+q = "Why do so few scenarios end in a handover?"
+
+[[extra.article.questions]]
+a = "Yes, and mostly that is how it is. The ordinary answer, the late one, the outage, the forgeries and Petra's stand-down all run on one and the same sample plan. Only what happened during the cycle differs. So you do not pick a scenario instead of a plan, you pick what to test on it."
+q = "Can one plan behave like several of these scenarios?"
+
+[[extra.article.questions]]
+a = "The one in which nothing happens. If you begin with the archive handover, they will talk about the archive and about you, not about the plan. After the quiet run, show them the one with Ana, and straight away [what a signature that someone reached you does](/grand-finale/en/actions/attest-contact/). It is probably the only thing you will ever ask of them, and it takes a few minutes. Open something more complicated together only once they start asking."
+q = "Which scenario should I show my family first?"
+
+[[extra.article.sections]]
+body = """
+An ending spoils a detective story. Here it helps more than anything. A [plan](/grand-finale/en/glossary/#plan) can end in only three ways. The [cycle closes](/grand-finale/en/glossary/#complete) and life goes on. The plan stops and waits for a person. Or an [effect](/grand-finale/en/glossary/#action) takes place, and here that is only ever a simulated one. So ask yourself: which of those endings do I want to see, and which one do I fear?
+
+Names are a poor guide on this page. Klára appears in several stories, and each is about something else. Once she answers in time, once late, and once she calls the plan off too early. Tomáš runs into an outage, then into his own automatic tools, and finally into a strict rule he chose himself. The characters are made up. They are here to show whom each decision touches.
+
+If you would rather start from yourself than from a plot, open the page on [who it is for](/grand-finale/en/for/). That one begins with the way you live. This one begins with the single moment when things turn: no answer came, a gateway failed, a [friend](/grand-finale/en/glossary/#friend) did not sign. If your question starts with "what if", you are in the right place."""
+id = "article-why"
+title = "Start from the ending"
+
+[[extra.article.sections]]
+body = """
+**The cycle closes and nobody receives anything.** These runs differ in who closed them and how late:
+
+- [Klára simply answers](/grand-finale/en/use-cases/regular-check-in/). The dullest of all, and the best yardstick for the rest.
+- [Klára answers after the deadline](/grand-finale/en/use-cases/late-reply/), when the plan is already asking her friends.
+- [Lenka gets her sister on the phone](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/) in a plan that has nothing to hand over.
+- [Ana signs that she reached Jana](/grand-finale/en/use-cases/friend-confirmation/). This plan did have something to hand over, and still it ended.
+- [Petra calls the handover off](/grand-finale/en/use-cases/confidential-bundle-release/) when only a part of the [hold](/grand-finale/en/glossary/#hold) was left.
+- [Klára calls the plan off before her hike](/grand-finale/en/use-cases/planned-absence/) and has to do it a second time.
+
+**The plan stops.** The [pause](/grand-finale/en/glossary/#pause) is the same each time, the reason never is:
+
+- [The ways to Tomáš cannot be verified](/grand-finale/en/use-cases/contact-outage/), so the plan does not even ask anyone.
+- [Vít is left with a single server](/grand-finale/en/use-cases/no-node-agreement/), and that one may not decide alone.
+- [A stranger answers for Petra](/grand-finale/en/use-cases/forged-replies/) and the plan does not believe them.
+- [Only automatic tools speak for Tomáš](/grand-finale/en/use-cases/activity-is-not-proof/).
+- [Tomáš lacks the third signature](/grand-finale/en/use-cases/cautious-policy/), because he wanted everyone to agree.
+
+**An effect takes place in the simulation.** Here, look at all that must hold first:
+
+- [Jana's brother gets the archive](/grand-finale/en/use-cases/digital-archive-handover/), the first complete path worth walking.
+- [Marek's successor gets a set of instructions](/grand-finale/en/use-cases/project-handover-to-successor/), but no rights to the project.
+- [Amira's servers agree at the second attempt](/grand-finale/en/use-cases/recovery-after-lost-connection/), once the network is whole again.
+- [Two people close to Mai get a notice](/grand-finale/en/use-cases/evening-walk-home/). The plan asks no friends and there is no hold.
+- [Jonas is not back from his ride by one](/grand-finale/en/use-cases/no-answer-after-a-ride/), and seven minutes between two signatures decide about the notice.
+
+Pairs tell you the most. Jana and Petra pass the same checks, and one signature at the end makes all the difference. For Vít and Amira alike the first round of servers fails, but Amira gets her network back. Be careful with Petra's forgeries and Tomáš's automatic tools. They are not what stopped the plan, it merely did not count them. It stopped because no friend signed. Had two friends signed that they could not make contact, the run would have gone on to the servers, forgeries and all.
+
+The two Kláras teach something too. The late answer counted, the early [stand-down](/grand-finale/en/glossary/#stand-down) did not. So earlier does not mean safer: the plan counts only what belongs to a [cycle](/grand-finale/en/glossary/#cycle) that is already running."""
+id = "article-choose"
+title = "Three endings and who brought them about"
+
+[[extra.article.sections]]
+body = """
+Nobody sat down and wrote these endings. The author entered only a plan and some events: when an answer came, when a gateway failed, who signed. The conclusion was computed by a [simulator with a clock of its own](/grand-finale/en/features/simulator/). Play a [scenario](/grand-finale/en/glossary/#scenario) ten times and it will end the same way ten times. That is what lets it show you what a single change has caused.
+
+All the runs also keep the same order and never skip a step. First the question, then [the window for an answer](/grand-finale/en/activity/window-closed/), and after it a check that there was a working way to you. Only then do other people and servers get their turn. So on every page you can spot the place where the run parted from the one you already know.
+
+They share one more thing, though it is easy to miss. The recipient suspects nothing the whole time. Jana may confirm her plan for months and her brother will not hear about it from the plan. If you expected the people in a plan to see one another, look up the [part a recipient plays](/grand-finale/en/people/recipient/) and what exactly reaches them, and when.
+
+And no scenario ever says why somebody was silent. As a reader you know, because the story told you. The plan did not know in any of them. As you read, try covering the first paragraph and looking only at the record of events. Suddenly you see what the plan sees: times, signatures and one answer that is missing. It is surprisingly little. That is exactly why it stops so often and waits for someone who knows more."""
+id = "article-shared"
+title = "One frame under different stories"
+
+[[extra.article.sections]]
+body = """
+A scenario will not tell you how likely something is. There are more runs with a fault here than ordinary ones, but that does not mean faults are more common. We chose them because they teach something. Nor will they show how your own friends would act. Ana signs here whenever the scenario tells her to. Your friend may have a flat battery just then.
+
+It tells you nothing about authorities or companies either. In Marek's run the successor gets instructions, but the project itself stays where it was. If you look after code on GitHub, name a successor right there, in the settings for [keeping a GitHub account going](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories). That works today, and no scenario can replace it.
+
+Above all, do not look here for help with something happening right now. The plans on this page only simulate and really send nothing to anyone. When health or safety is at stake, ring [the number 112](https://digital-strategy.ec.europa.eu/en/policies/112). Reading about Mai's way home will not help you in the street.
+
+If none of the endings satisfied you, perhaps you are not looking for a scenario but for a rule of your own. What you may change in a plan, and what you may not, is described in the topic of [your rules and their limits](/grand-finale/en/topics/your-own-rules/). How strict to be is up to you, the basic safeguards stay."""
+id = "article-elsewhere"
+title = "What a scenario cannot answer"
+
+[[extra.article.sections]]
+body = """
+Choose one run and try to guess its ending before you play it. A good first candidate is [Petra's stand-down in the simulation](/grand-finale/en/simulate/confidential-bundle-release/), because its ending is easy to get wrong. Write down one sentence: what will happen and who will decide it. Then go step by step. Wherever you were wrong, your idea of the plan differs from the way it works. Better to find that out here.
+
+Next, spoil the scenario a little. Every page has a table of variations: what if only one friend signed, what if the stand-down came too late. Take the one most likely to happen to you. If you tend to forget deadlines, that is the late answer. If you travel where there is no signal, it will be the outage.
+
+Once you know which ending is yours, open it in the editor straight from the scenario's page and swap the names for made-up ones that fit you. The lesson on [rehearsing a plan first](/grand-finale/en/academy/rehearse-and-review/) will help. Put nothing real into it, not even by accident.
+
+Finally, go back to the dullest run. Nearly all your cycles should look like that. If even that one bothered you, it is better to change how often the plan asks than to hope you will get used to it."""
+id = "article-start"
+title = "Place your bet before you press play"
 
 [[extra.crumbs]]
 label = "Home"
@@ -133,17 +339,12 @@ state_label = "The simulated notice ran; the plan has ended"
 title = "An evening walk home: one notice and nothing more"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
 +++

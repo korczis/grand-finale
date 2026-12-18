@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
-og_alt = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Když tě plán přestane zastihnout, napíše tvému týmu do Slacku…"
-og_image = "social/cs/connector-team-notification.png"
+og_alt = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Když tě plán přestane zastihnout, napíše tvému týmu do Slacku…"
+og_image = "social/cs/connector-team-notification.jpg"
 path = "konektory/predani/oznameni-tymu/"
 readers = ["journalists"]
 reversibility = "irreversible"
@@ -36,6 +36,97 @@ title_tag = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[extra.article]
+characters = 4560
+checklist = ["Projdi seznam členů kanálu a najdi v něm hosty, zákazníky a bývalé kolegy.", "Dej do první věty jméno člověka, který má jednat, a ověř, že o tom ví.", "Napiš i to, co se dělat nemá, dokud se neozveš.", "Před dovolenou porovnej její délku s termíny plánu.", "Uspořádejte jeden den, kdy na tebe tým nesmí, a sepište, co chybělo."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.article.links]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.article.links]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.article.links]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.article.links]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.article.questions]]
+a = "Zavolat mu na číslo, které už máte, zeptat se na něco, co ví jen on, a teprve potom mu vracet přístupy. Zpráva z jeho účtu nestačí a hlas se dá napodobit. Do kanálu ať napíše Ondra sám, že je zpátky, protože plán nic neodvolá a po [účinku](/grand-finale/slovnik/#action) už neběží."
+q = "Co má tým udělat, když se Ondra po zprávě ozve?"
+
+[[extra.article.questions]]
+a = "Ne. Plán důvod nezná a ty ho předem také ne. Napiš jen, že ses neozval a kdo teď co dělá. Cokoli navíc by tým začal vykládat po svém a k tobě by se to vrátilo jako drb."
+q = "Má ve zprávě stát, proč nejsem k zastižení?"
+
+[[extra.article.sections]]
+body = """
+Do [kanálu](/grand-finale/slovnik/#channel) #provoz píší hlavně stroje. Záloha hotová, disk z poloviny plný, test prošel, test neprošel. Lidé si zvykli takové řádky přejíždět očima a polovina týmu má kanál ztlumený. A právě sem by jednou přišla věta, že Ondra neodpovídá. Od dalšího robota, se stejnou ikonou a stejně suchým tónem.
+
+Aby si jí někdo všiml, musí začínat jinak než ostatní. Ne „Upozornění: nedostupnost uživatele“, ale „Evo, od teď máš certifikáty a zálohy ty“. Jméno na začátku udělá víc než tři vykřičníky. Dobrý text má ještě druhou půlku: co počká. Bez ní začne někdo horlivý restartovat servery, které běžely v pořádku.
+
+Zpráva přitom nepřijde hned. Ondrův tým by o pár dnech ticha věděl dřív než [plán](/grand-finale/slovnik/#plan), protože by mu chyběl na poradě. Vzorový plán [posílá výzvu jednou za 14 dní](/grand-finale/funkce/pravidelne-vyzvy/) a na odpověď nechává 7 dní. Hodí se tedy na to, co tým přehlédne, ne na spadlý web. Na ten máte telefon."""
+id = "article-day"
+title = "Robot mezi roboty"
+
+[[extra.article.sections]]
+body = """
+Kanál je výborný na první a slabý na druhé. Když zprávu vidí osm lidí, každý z nich rozumně předpokládá, že ji řeší někdo povolanější. Za hodinu pod ní bude pět smutných obličejů a nula prodloužených certifikátů. Pokud potřebuješ, aby jeden člověk něco udělal, napiš [přímo vybraným kolegům](/grand-finale/konektory/predani/upozorneni-tymu/) a kanál nech být.
+
+Společný kanál si vyber, když má zmatek víc zdrojů: klienti se ptají, kolega čeká na schválení a další už píše Ondrovi třetí zprávu. Tam pomůže, že všichni najednou vědí totéž. Platíš za to soukromím. O Ondrově mlčení se dozví i lidé, kterým do toho nic není, a prosba, ať na to zapomenou, nepomůže.
+
+Kdo stojí jen o to, aby se práce nezastavila, nemusí o sobě oznamovat nic. [Příručka k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/), kterou Eva dostane předem, vyřeší většinu výpadků bez jediné zprávy. A kdo pracuje sám pro několik zákazníků, žádný kanál nemá. Pro něj je lepší [e-mail každému zvlášť](/grand-finale/konektory/predani/e-mailova-zprava/)."""
+id = "article-choose"
+title = "Mají to vědět, nebo to má někdo udělat?"
+
+[[extra.article.sections]]
+body = """
+Ondra odjede na ostrov bez signálu a celý tým mu přeje hezké počasí. Plánu to neřekl. Jeho [přátelé](/grand-finale/slovnik/#friend) popravdě podepíší, že ho nezastihli, servery se shodnou a do kanálu přijde oznámení, že Eva přebírá provoz. Eva je svědomitá. Změní hesla, odebere Ondrovi přístupy a zruší jeho klíče, přesně podle postupu. Ondra se vrátí opálený a nemá se kam přihlásit. Nikdo neudělal chybu, a přesto potrvá dny, než se to dá do pořádku.
+
+Předejít se tomu dá před odjezdem. [Odvolání](/grand-finale/slovnik/#stand-down) podepsané dřív, než [cyklus](/grand-finale/slovnik/#cycle) začne, [plán nepočítá](/grand-finale/scenare/planovana-nepritomnost/). Když [výzva](/grand-finale/slovnik/#challenge) vychází ještě před odjezd, odpověz z domova. Když padne do dovolené, podepiš předem verzi s delším [oknem](/grand-finale/slovnik/#window). Pomůže i pomalejší pravidlo: Tomášovo se po prvním zmeškání nikoho neptá a [přátele osloví až po druhém](/grand-finale/scenare/opatrna-politika/).
+
+Druhý háček najdeš v seznamu členů. V týmových kanálech sedávají i hosté: zákazník, grafička na volné noze, dodavatel. Ti by se o potížích malé neziskovky dozvěděli ve stejnou vteřinu jako Eva. Škodu pak nenese jen Ondra, ale i organizace, které by kvůli jedné větě mohl někdo přestat věřit. Smazat zprávu jde, ale přečtenou už ne."""
+id = "article-trouble"
+title = "Všichni vědí o dovolené, jen plán ne"
+
+[[extra.article.sections]]
+body = """
+Plán dnes do žádného kanálu nenapíše, všechno je jen simulace. Nejlepší zkouška ho ale nepotřebuje. Vyberte klidné pondělí a Ondra si sedne s knihou do kuchyňky. Nikdo se ho nesmí na nic zeptat. Eva má za úkol obnovit zkušební certifikát a vytáhnout jeden soubor ze zálohy, jen podle toho, co je napsané. Každé „to ví jenom Ondra“ si poznamenejte. Do oběda budete mít poctivější seznam než z jakékoli porady.
+
+Z toho seznamu pak vznikne příspěvek, který v kanálu připněte hned: kdo co dělá, když někdo chybí, a kde je postup. K tomu žádný plán nepotřebujete a nikomu se tím nic neprozradí. Připište k němu datum, ať je vidět, kdy ho naposledy někdo prošel.
+
+Nakonec si s týmem pusťte [předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a podívejte se, kdo se na konci něco dozví: jediný člověk. Příspěvek v kanálu by prošel stejnou cestou [podpisů a čekání](/grand-finale/funkce/eskalace-a-ochranna-lhuta/), jen by to pak věděli všichni naráz. Rozhodněte se, jestli to tak chcete, nebo stačí říct to Evě. Pokud na jednom z vás stojí celý projekt, čtěte dál na stránce pro [správce a zakladatele](/grand-finale/pro-koho/spravci-a-zakladatele/)."""
+id = "article-today"
+title = "Pondělí nanečisto, s Ondrou v kuchyňce"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
@@ -180,6 +271,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
 [[extra.related]]
 description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
 family = "release"
@@ -281,14 +376,24 @@ kind = "typ účinku"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/predani/#upozornit-cloveka-nebo-tym"
@@ -297,7 +402,7 @@ title = "Upozornit člověka nebo tým"
 [extra.text]
 configure = ["Vyber kanál, který opravdu čtou ti, kdo mají převzít práci.", "Napiš zprávu: že nejsi k zastižení, kdo přebírá co a kde je postup. Bez tajemství.", "Vytvoř webhook jen pro tento kanál a ulož jeho adresu na hostitele plánu.", "Pošli zkušební zprávu a dej týmu vědět, co by jednou znamenala."]
 demo = "Simulace předání archivu ukáže řetězec, kterým musí projít každý účinek, i oznámení týmu: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu."
-failure = "Když Slack nebo Discord zprávu odmítne, třeba proto, že webhook někdo zrušil, hostitel to zapíše k účinku. Plán může poslat oznámení i e-mailem vedoucímu týmu."
+failure = "Když Slack nebo Discord zprávu odmítne, třeba proto, že webhook někdo zrušil, hostitel to zapíše k účinku. Jinou cestou to plán nezkusí, proto webhook občas ověř zkušební zprávou."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "předem napsaná zpráva a cílový kanál"]
 interacts = "Bývá prvním krokem provozního předání: oznámí, co se děje, a ukáže na postup. Přístupy předávají konektory pro delegaci a správu kódu, ne zpráva v kanálu."
 name = "Oznámení týmu"
@@ -307,11 +412,11 @@ payload = ["Oznámení, že nejsi k zastižení, a od kdy.", "Kdo přebírá jak
 permissions = ["Webhook nebo bot s právem psát do jednoho kanálu, ne do celého pracovního prostoru.", "Adresa webhooku uložená jen u hostitele plánu.", "Souhlas správce pracovního prostoru, pokud ho pravidla týmu vyžadují."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Zpráva do kanálu", "Záznam výsledku"]
 retention = "Deník účinků uchová identifikátor účinku, kanál, čas odeslání a výsledek. Historii kanálu si uchovává Slack nebo Discord podle nastavení pracovního prostoru."
-story = "Ondra sám drží v chodu servery malé neziskovky a tým ve Slacku by si jeho výpadku všiml až ve chvíli, kdy něco spadne. Připravil proto zprávu do kanálu #provoz: že je mimo, že certifikáty a zálohy přebírá Eva a kde leží postup. Když se Ondra dva týdny neozve na žádném zdravém kanálu a uplyne ochranná lhůta, zpráva se objeví v kanálu. Eva otevře postup a v pondělí ráno ví, co dělat."
+story = "Ondra sám drží v chodu servery malé neziskovky a tým ve Slacku by si jeho výpadku všiml až ve chvíli, kdy něco spadne. Připravil proto zprávu do kanálu #provoz: že je mimo, že certifikáty a zálohy přebírá Eva a kde leží postup. Kdyby Ondra zmeškal okno, přátelé podepsali, že ho nezastihli, servery se shodly a uplynula ochranná lhůta, objevila by se zpráva v kanálu. Eva by otevřela postup a věděla, co dělat."
 story_title = "Pondělí bez Ondry"
 threats = "Kanál čtou všichni jeho členové a správci pracovního prostoru, kteří mohou zprávy exportovat; do zprávy proto nepatří hesla, tokeny ani osobní věci. Adresa webhooku, přes který plán píše, je sama tajemství: kdo ji zná, může do kanálu psát. Přečtenou zprávu nejde vzít zpět."
 timing = "Zpráva zůstane v kanálu, dokud ji někdo nesmaže; přečtenou ji nikdo neodnese. Hostitel účinek zapíše a podruhé ho nespustí. Převzetí přístupů pak řeší jiné konektory, ne tahle zpráva."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku. Pro tým bývá podmínka mírnější než pro předání osobních věcí, ale pořád platí: ověřené mlčení na zdravých kanálech a ochranná lhůta. Tvoje neaktivita ve Slacku sama nic nespouští."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku. Podmínky jsou stejné jako pro předání: ověřené mlčení na zdravých kanálech, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Tvoje neaktivita ve Slacku sama nic nespouští."
 visibility_note = "Zprávu vidí všichni členové kanálu a správci pracovního prostoru. Není veřejná, ale není ani soukromá jednomu člověku."
 what = "Plán pošle do kanálu tvého týmu předem připravenou zprávu: že nejsi k zastižení, kdo teď co přebírá a kde je postup pro předání služeb. Tým tak neztratí dny hádáním, proč neodpovídáš."
 who = "Členové konkrétního kanálu ve Slacku nebo na Discordu, typicky malý tým, který spravuje servery nebo redakční systém s tebou. Vidí to každý, kdo v kanálu je, i ten, kdo do něj přibude později."

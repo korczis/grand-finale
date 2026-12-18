@@ -1,0 +1,105 @@
+# Authorized workflow: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš krok jednou větou, která začíná slovem „přestane“. Když to nejde, nejspíš patří člověku.",
+  "Vyškrtni všechno, co maže. Zamknout nebo zastavit skoro vždycky stačí.",
+  "Spusť krok na zkušební kopii a nech zapnutý i hlídač, který služby sám startuje.",
+  "Sepiš, komu krok uškodí, kdyby se spustil omylem, a čím to napravíš.",
+  "Připrav text, který zákazníci uvidí na místě vypnuté služby.",
+]
+en.checklist = [
+  "Write the step in one sentence that begins with \"it stops\". If you cannot, it probably belongs to a person.",
+  "Strike out everything that deletes. Locking or stopping is almost always enough.",
+  "Run the step on a test copy, and leave on the watchdog that starts services by itself.",
+  "List who would be harmed if the step ran by mistake, and how you would make up for it.",
+  "Prepare the text customers will see where the stopped service used to be.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Krok spí, systém kolem něj ne"
+en.title = "The step sleeps, the system around it does not"
+cs.body = """
+Řekněme, že provozuješ kurzy na internetu a jednou večer napíšeš krok: web přestane prodávat nové předplatné. Funguje, vyzkoušíš ho a uklidíš. Od té chvíle se ho nikdo nedotkne, protože přece není proč.
+
+Jenže ty dál pracuješ. Ve středu přejmenuješ server. Za měsíc vyměníš platební bránu. Na podzim rozdělíš web na dva. Pokaždé upravíš všechno, co se ozve chybou, a krok neřekne nic. Neběží, tak jak by se ozval. Až by ho plán jednou spustil, zavřel by prodej na adrese, na které už dávno nic není.
+
+Spící postup proto potřebuje budík, obyčejný záznam v kalendáři. Po každé větší změně ho pusť nanečisto a koukni, co by udělal. Kdyby se musel změnit i popis v plánu, [nestačí ho přepsat, musíš ho podepsat](rule:authorized-revision). V běžném týdnu o něm zákazníci nevědí. Ty bys ale měl vědět, kdy naposledy prošel zkouškou, a kdo jiný by to poznal, kdyby ne.
+"""
+en.body = """
+Say you run courses on the internet, and one evening you write a step: the site stops selling new subscriptions. It works, you try it and put it away. From then on nobody touches it, because why would they.
+
+But you go on working. On Wednesday you rename a server. A month later you change the payment gateway. In autumn you split the site in two. Each time you fix everything that complains, and the step says nothing. It is not running, so how could it complain. If the plan started it one day, it would close the sales at an address where there has been nothing for a long time.
+
+So a sleeping workflow needs an alarm clock, a plain entry in the calendar. After every bigger change run it as a rehearsal and see what it would do. If the description in the plan had to change as well, [rewriting it is not enough, you have to sign it](rule:authorized-revision). In an ordinary week your customers do not know about it. But you should know when it last passed a trial, and who else would notice if it had not.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Proč by to neměl udělat člověk?"
+en.title = "Why should a person not do it?"
+cs.body = """
+Když na tuhle otázku nemáš dobrou odpověď, nedávej to stroji. Člověk se zarazí, když uvidí na stole rozdělanou objednávku. Postup ne. Dobré důvody existují dva: nikdo jiný k systému nemá přístup, nebo by čekání na člověka každý den zvětšovalo škodu. Jinak je lepší [předat provoz kolegovi](connector:operational-handover) a nechat rozhodnutí na něm.
+
+Když má krok udělat cizí systém, třeba krizový protokol organizace, podívej se na [podepsanou zprávu ven](connector:external-workflow-webhook). Plán jen oznámí, co nastalo, a druhá strana se rozhodne podle svého. A když těch kroků potřebuješ celou řadu, hledáš [postup obnovy](connector:recovery-procedure).
+
+Teď k ceně. Spuštění zasáhne lidi, kteří o plánu nikdy neslyšeli. Zákazník zaplatil a služba neběží. Autor si na tvém serveru nechal texty a jiné kopie nemá. Vypnutí mu můžeš vysvětlit, smazání ne. Vybírej proto krok, který přestane přijímat nové závazky, a nesahej na to, co už lidem patří.
+"""
+en.body = """
+If you have no good answer to this, do not give it to a machine. A person hesitates when they see a half-finished order on the desk. A workflow does not. There are two good reasons: nobody else has access to the system, or waiting for a person would make the damage bigger every day. Otherwise it is better to [hand operations to a colleague](connector:operational-handover) and leave the decision to them.
+
+If the step should be taken by somebody else's system, such as an organisation's crisis protocol, look at [a signed message to the outside](connector:external-workflow-webhook). The plan only reports what has happened, and the other side decides by its own lights. And if you need a whole series of such steps, you are looking for [a recovery procedure](connector:recovery-procedure).
+
+Now for the price. A start affects people who have never heard of the plan. A customer has paid and the service is down. A writer kept texts on your server and has no other copy. You can explain a shutdown to them, but not a deletion. So choose a step that stops taking on new obligations, and leave alone what already belongs to people.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Vypnul službu a hlídač ji zase zapnul"
+en.title = "It stopped the service, and the watchdog started it again"
+cs.body = """
+Krok proběhl, služba se zastavila, výsledek zní „hotovo“. O chvíli později běží dál. Nikdo ji nezapnul: udělal to hlídač, kterého máš právě na to, aby spadlé služby zvedal. Splnil svou práci stejně poctivě jako krok tu svoji. V záznamu plánu by přitom stálo, že je vypnuto.
+
+Horší sourozenec téhož je vypnutí napůl. Web už nic neprodává, ale platební brána dál každý měsíc strhává předplatné za službu, která nejede. Tobě to nikdo neřekne, protože stížnosti chodí do schránky, kterou nikdo neotvírá. Takové peníze se vrátit dají, důvěra hůř.
+
+Obojí najdeš zkouškou na kopii, pokud v ní necháš zapnuté i všechno okolo. Nekoukej jen na to, jestli se krok povedl. Přijď se podívat druhý den a zeptej se, co běží a komu se strhly peníze. A počítej s tím, že [plán krok neopakuje](topic:handover) ani tehdy, když uvázne v půlce. Než skončí [ochranná lhůta](rule:hold-and-stand-down), zastavíš ho jedním podpisem nebo kódem z výzvy. Potom už pomůže jen člověk, který ví, co má dělat ručně.
+"""
+en.body = """
+The step ran, the service stopped, the result says "done". A little later it is running again. Nobody switched it on: the watchdog did, the one you keep precisely so that it picks up services that fall over. It did its job as faithfully as the step did its own. And the plan's record would say that the service is off.
+
+The worse sibling of this is stopping by halves. The site sells nothing any more, but the payment gateway goes on charging subscriptions every month for a service that is not there. Nobody tells you, because the complaints go to a mailbox nobody opens. Money like that can be given back, trust less easily.
+
+You will find both by a trial on a copy, provided you leave everything around it switched on. Do not look only at whether the step succeeded. Come back the next day and ask what is running and who has been charged. And bear in mind that [the plan does not repeat a step](topic:handover), not even when it gets stuck halfway. Until the [hold](rule:hold-and-stand-down) ends, one signature, or the code from the check-in, stops it. After that only a person helps, one who knows what to do by hand.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Nauč krok říkat, co by udělal"
+en.title = "Teach the step to say what it would do"
+cs.body = """
+Tenhle konektor je jen návrh. Dnešní verze plány jen simuluje a žádný postup v ní nespustíš ani nanečisto. Krok ale můžeš napsat a začít u jeho mírnější podoby: ať jen vypíše, co by udělal. Takový výpis ukaž někomu, kdo provoz nezná. Když mu nerozumí, nerozuměl by mu ani nástupce v záznamu.
+
+Druhá užitečná věc je vypínač pro člověka. Jedno tlačítko, kterým kolega zastaví prodej, a krátký návod vedle něj. Použiješ ho při výpadku brány, při útoku i na dovolené, a plán k tomu nepotřebuješ. Dost možná zjistíš, že ti tlačítko a dobrý kolega stačí.
+
+Pak si prohlédni běh, ve kterém [servery nenajdou shodu](simulation:no-node-agreement). Všechno ostatní je splněné a stejně se nic nestane. U nevratného kroku je to správný konec. Zkus si ale představit, že na něj někdo čeká, protože mu neběží výplaty. Kdo by mu zavolal? Plán to neudělá, [po zastavení mlčí](guide:plan-paused). A jestli chceš, aby pravidlo pro spuštění bylo přísnější než ve vzoru, podívej se, [co smí tvoje vlastní pravidlo](topic:own-rules).
+"""
+en.body = """
+This connector is only a proposal. Today's version only simulates plans, and no workflow can be started in it, not even as a rehearsal. But you can write the step and begin with its gentler form: let it only print what it would do. Show that printout to somebody who does not know your systems. If they do not understand it, neither would your successor when reading the record.
+
+The other useful thing is a switch for people. One button with which a colleague stops the sales, and a short note beside it. You will use it when the gateway fails, during an attack and on holiday, and need no plan for it. You may well find that the button and a good colleague are enough.
+
+Then look at the run in which [the servers find no agreement](simulation:no-node-agreement). Everything else has been met, and still nothing happens. For a step that cannot be undone this is the right ending. But try to imagine that somebody is waiting for it, because wages are not being paid. Who would ring them? The plan will not, [once stopped it keeps quiet](guide:plan-paused). And if you want the rule for starting to be stricter than in the sample, see [what a rule of your own may do](topic:own-rules).
+"""
+
+[[question]]
+cs.q = "Může postup smazat data, aby se k nim nikdo nedostal?"
+en.q = "Can the workflow delete data so that nobody gets to it?"
+cs.a = "Technicky by mohl, ale nedávej mu to. Jestli se bojíš cizích očí, data zašifruj už dnes a klíč si nech. Smazání po omylu nevrátíš a možná patří i lidem, kteří ti je jen svěřili, nebo je musíš podle zákona nějakou dobu uchovat."
+en.a = "Technically it could, but do not let it. If you fear other people's eyes, encrypt the data today and keep the key. A deletion by mistake cannot be undone, and the data may belong to people who only entrusted it to you, or the law may require you to keep it for a time."
+
+[[question]]
+cs.q = "Dá se naplánovat nejdřív zpráva a potom vypnutí?"
+en.q = "Can I plan a message first and the shutdown later?"
+cs.a = "V jednom plánu ne, cyklus dnes končí nejvýš jedním účinkem a po něm plán skončí. Zprávu pro uživatele proto napiš předem a dej ji přímo do kroku jako text na stránce, která zůstane místo služby."
+en.a = "Not in one plan, since a cycle ends in one effect at most today, and the plan ends after it. So write the message for your users beforehand and make it part of the step itself, as the text on the page that stays in place of the service."

@@ -1,0 +1,105 @@
+# Infrastructure runbook: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš na první stránku, co udělat hned, co počká a na co nesahat.",
+  "U každé služby rozhodni, jestli má běžet dál, nebo v klidu skončit.",
+  "Vypni server a nech druhého člověka, ať ho zapne jen podle příručky.",
+  "Dej mu tištěnou kopii první stránky, aby nebyla jen na tom serveru.",
+  "Zkus nouzový přístup k heslům z cizího počítače.",
+]
+en.checklist = [
+  "Put on the first page what to do at once, what can wait and what not to touch.",
+  "Decide for each service whether it should keep running or come to a quiet end.",
+  "Switch the server off and let the other person start it by the runbook alone.",
+  "Give them a printed copy of the first page, so that it is not only on that server.",
+  "Try the emergency access to your passwords from somebody else's computer.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Eva stojí ve sklepě a bliká na ni oranžové světlo"
+en.title = "Eva is in the basement and an orange light is blinking"
+cs.body = """
+Fotky z telefonu se přestaly zálohovat a někdo z oddílu píše, že web nejde otevřít. Eva sejde do sklepa. Na bedně bliká oranžová kontrolka. Tomáš by věděl, že je to starý disk a že se o víkendu vymění. Eva ví jen to, že se jí to nelíbí, a má chuť vytáhnout zástrčku.
+
+V takové chvíli nikdo nečte dvacet stran o uspořádání sítě. Pomůže jediný list s nadpisem „Když něco nejde“. Co znamená která kontrolka. Co se smí vypnout. Komu z oddílu dát vědět. A jedna věta tučně: na disk s nápisem Záloha nesahej.
+
+Všechno ostatní může být za ním a číst se doma u stolu. I tam ale piš pro Evu, ne pro sebe. Návod má sloužit [tomu, kdo ho dostane](guide:recipient), a ten se autora nejspíš nebude moct na nic doptat. Zkratky a přezdívky strojů jí nic neřeknou. A pomysli na ty, kdo za to zaplatí, když se splete: rodina přijde o fotky, které jinde nejsou.
+"""
+en.body = """
+Photos from the phone have stopped backing up, and somebody from the club writes that the website will not open. Eva goes down to the basement. An orange light is blinking on the box. Tomáš would know that it is an old disk and that he is going to replace it at the weekend. Eva only knows that she does not like it, and she feels like pulling the plug.
+
+At such a moment nobody reads twenty pages on how the network is laid out. What helps is a single sheet with the heading "When something does not work". What each light means. What may be switched off. Whom in the club to tell. And one sentence in bold: do not touch the disk marked Backup.
+
+Everything else can come after it and be read at home at a desk. But there too, write for Eva, not for yourself. A guide is there for [the one who receives it](guide:recipient), and that person will probably have no way to ask its author anything. Abbreviations and the pet names of machines tell her nothing. And think of those who pay if she gets it wrong: the family loses photos that exist nowhere else.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Má to běžet dál, nebo v klidu skončit?"
+en.title = "Should it keep running or come to a quiet end?"
+cs.body = """
+Na tuhle otázku odpověz u každé služby zvlášť, protože z odpovědi plyne, co má příručka vlastně učit. Zálohy rodinných fotek nikdo provozovat nemusí. Stačí je zkopírovat na disk a server vypnout. To Eva zvládne za odpoledne. Web oddílu naopak běžet má, jenže ne ve sklepě. Ať ho převezme někdo z oddílu a příručka popíše stěhování, ne údržbu.
+
+Když všechno označíš „musí běžet“, nepředáváš návod, ale druhé zaměstnání. Pro firmu může být správná cesta [provozní předání](connector:operational-handover), kde nástupce dostane i role u jednotlivých služeb. Je to ale zatím návrh. Má-li nástupce něco opravovat sám, potřebuje k příručce také [přístup do repozitářů](connector:collaborator-access).
+
+Hesla sem nepatří, ať zvolíš cokoli. Kde nouzový přístup nejde nastavit, je pro ně určený [balíček pro obnovu](connector:recovery-package). Příručka je pak jen jmenuje. I tak ji celou nenechávej ležet na stole, protože popisuje, kde co najít. Vytiskni z ní první stránku.
+"""
+en.body = """
+Answer this for each service separately, because the answer decides what the runbook should teach at all. Nobody has to operate the backups of family photos. It is enough to copy them to a disk and switch the server off. Eva can manage that in an afternoon. The club's website, on the other hand, should run, only not in a basement. Let somebody from the club take it over, and let the runbook describe the move, not the upkeep.
+
+If you mark everything "must run", you are not handing over a guide but a second job. For a company the right way may be an [operational handover](connector:operational-handover), where the successor also gets roles with the individual services. But that is still a proposal. If the successor is to repair things alone, they need [access to the repositories](connector:collaborator-access) as well as the runbook.
+
+Passwords do not belong here whatever you choose. Where emergency access cannot be set up, the [recovery package](connector:recovery-package) is meant for them. The runbook then merely names them. Even so, do not leave the whole of it lying on a desk, because it tells where to find what. Print its first page.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Restart, po kterém se server už neozval"
+en.title = "The restart after which the server stayed silent"
+cs.body = """
+Eva udělá to, co radí každý: vypne a zapne. Server nenaběhne. Tomáš má totiž disk zašifrovaný a po každém startu zadává heslo na klávesnici ve sklepě. Dělá to tak samozřejmě, že to do příručky nenapsal. Heslo je ve správci hesel, a ten běží na tomtéž serveru. Na něm leží i příručka v nejnovější verzi. Kruh se uzavřel jediným stiskem tlačítka.
+
+Přečtením se taková díra nenajde, autor ji při čtení nevidí. Najde ji jen skutečný studený start: stroj opravdu vypnout a nechat druhého, ať ho uvede do chodu. Všechno, co k tomu potřebuje, musí být dostupné, i když server neběží.
+
+S podobnou mezerou počítej i v čase. Než plán v ukázce cokoli předá, uplyne 7 dní na odpověď a 3 dny pro přátele. Pak se shodnou servery a začne [ochranná lhůta](rule:hold-and-stand-down). Na plný disk nebo nezaplacený účet je to dlouho. Co spěchá, musí Eva vědět už dnes.
+"""
+en.body = """
+Eva does what everyone advises: she turns it off and on again. The server does not come up. Tomáš has the disk encrypted, and after each start he types a password on the keyboard in the basement. He does it so naturally that he did not put it in the runbook. The password is in the password manager, and that runs on the same server. So does the latest version of the runbook. One press of a button closed the circle.
+
+Reading will not find such a hole, because the author does not see it. Only a real cold start does: switch the machine off for real and let the other person bring it up. Everything they need for that must be within reach while the server is not running.
+
+Expect a similar gap in time. Before the plan in the sample hands anything over, there are 7 days to answer, and after them the friends have 3 days. Once the servers have agreed too, the [hold](rule:hold-and-stand-down) begins. For a full disk or an unpaid bill that is long. Whatever is urgent, Eva has to know today.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Odpoledne, kdy smí Tomáš jen mlčet"
+en.title = "An afternoon when Tomáš may only keep quiet"
+cs.body = """
+Skutečnou příručku plán dnes nikomu nedoručí. Předání jen simuluje s vymyšleným dokumentem. Jak by proběhlo, uvidíš na [předání rodinného archivu](simulation:archive-handover), a verze s postupem pro nástupce je v příběhu o [Markově projektu](use_case:maintainer-handover).
+
+Příručku samotnou ale můžeš vyzkoušet o víkendu. Nejdřív zkontroluj, že máš zálohu i jinde. Pak server vypni, podej Evě papír a sedni si stranou. Nesmíš radit, jen zapisovat, na co se ptá. Každá otázka je chybějící řádek. Skončete, až server běží, nebo až je jasné, proč běžet nemůže.
+
+Potom jí nastav přístup k heslům. Hotové řešení má například [Bitwarden](out:bitwarden-emergency-access), v placené verzi. Vyzkoušejte ho od začátku do konce, i s čekáním. Provozuješ-li si správce hesel doma, platí to dvojnásob. Na co ještě myslí ten, kdo si všechno spravuje sám, popisuje [Vítův příběh](audience:self-hosters).
+"""
+en.body = """
+The plan delivers no real runbook to anyone today. It only simulates a handover with a made-up document. How it would go is shown by a [family archive on its way to one recipient](simulation:archive-handover), and a version with a procedure for a successor is in the story of [Marek's project](use_case:maintainer-handover).
+
+The runbook itself, though, you can try out at the weekend. First check that you have a backup somewhere else. Then switch the server off, hand Eva the paper and sit down to one side. You may not advise, only write down what she asks. Each question is a missing line. Stop when the server runs, or when it is clear why it cannot.
+
+Then set up her access to your passwords. [Bitwarden](out:bitwarden-emergency-access), for one, has a ready solution in its paid version. Try it from beginning to end, waiting included. If you run your password manager at home, this counts double. What else somebody who manages everything alone thinks of is described in [Vít's story](audience:self-hosters).
+"""
+
+[[question]]
+cs.q = "Nemám příručku dát Evě rovnou, bez plánu?"
+en.q = "Should I not give Eva the runbook straight away, without a plan?"
+cs.a = "Většinu ano. Co jí má pomoct první večer, musí mít v ruce dřív, než to bude potřeba. Plánu nech jen části, které teď nikdo znát nemá, třeba kde leží zálohy cizích lidí. Když žádnou takovou nenajdeš, plán na příručku nepotřebuješ."
+en.a = "Most of it, yes. What is to help her on the first evening she must have in hand before it is needed. Leave to the plan only the parts nobody should know now, such as where other people's backups are kept. If you find no such part, you do not need a plan for the runbook."
+
+[[question]]
+cs.q = "Jak poznám, že je příručka zastaralá?"
+en.q = "How can I tell that the runbook is out of date?"
+cs.a = "Zeptej se po každé změně, jestli by Eva podle ní ještě uspěla. Nový disk, jiný poskytovatel, zrušená služba: to všechno stačí. Změnu v souboru pak musíš dostat i do plánu a [novou verzi podepsat](rule:authorized-revision), jinak by se předala ta stará."
+en.a = "After every change ask whether Eva would still succeed by it. A new disk, another provider, a service you closed: any of these is enough. Then the change in the file has to get into the plan too, and you must [sign the new version](rule:authorized-revision), or the old one would be handed over."

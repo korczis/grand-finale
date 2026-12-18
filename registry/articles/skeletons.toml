@@ -1,0 +1,150 @@
+# The skeletons of long texts: which parts an article of each page family has, how long it is, and
+# what it must link. A family is a folder here, and its pages are named by their kind. Adding a
+# family is adding a skeleton and one article per page; xtask/src/articles.rs, the page template
+# (site/templates/gf/skeleton.html) and the browser tests follow from it.
+#
+#   pages      the kinds of page (front matter `kind`) the family holds
+#   cs, en     the heading of the text
+#   article    the fewest and the most characters of the article itself, in each language
+#   page       the fewest characters a reader gets on the page: `own` and the article together
+#   own        where the page's own running text is, as paths in its front matter
+#   links      different pages of this site an article links, and `kinds` of how many kinds
+#   cites      relations of the page that the article must link, each of them
+#   within     the connector groups it may link from (absent: any)
+#   runs       the use cases whose plans and runs its numbers must come from (absent: any)
+#   person     whose story it tells: named in at least three parts
+#   outside    whether it must name help or a tool outside this site
+
+[[skeleton]]
+id = "audience"
+pages = ["audience"]
+cs.title = "Podrobně: jak na to ve tvé situaci"
+en.title = "In detail: how to go about it in your situation"
+article = [7200, 16200]
+page = 7200
+own = ["story.perex", "story.paragraph", "helps", "decision", "limit", "steps", "consequences.text"]
+links = 12
+kinds = 6
+checklist = [5, 8]
+questions = [3, 6]
+cites = ["cta", "rules", "features"]
+within = ["connector_groups"]
+runs = ["use_case", "also"]
+person = "story.name"
+outside = true
+section = [
+  { id = "why", asks = "What is at stake for this reader, and why does the usual answer fall short?" },
+  { id = "setup", asks = "What do they decide before the plan runs, and what does each choice cost?" },
+  { id = "course", asks = "What happens in the run of this page, step by step, with the numbers of its plan?" },
+  { id = "trouble", asks = "What goes wrong, what does the plan not see, and what is the mistake people make?" },
+  { id = "people", asks = "Who has to know, and what exactly do you tell them?" },
+  { id = "elsewhere", asks = "What does the plan not solve today, and who or what really helps?" },
+]
+
+[[skeleton]]
+id = "hub"
+pages = ["list-audiences", "list-use_cases"]
+cs.title = "Jak najít tu svou stránku"
+en.title = "How to find your page"
+article = [7200, 16200]
+page = 7200
+links = 12
+kinds = 6
+checklist = [5, 8]
+questions = [3, 6]
+cites = ["items"]
+outside = true
+section = [
+  { id = "why", asks = "By what question does a reader find their page here?" },
+  { id = "choose", asks = "Which page answers which question, and how do the similar ones differ?" },
+  { id = "shared", asks = "What do all of them have in common?" },
+  { id = "elsewhere", asks = "When does none of them help, and what does?" },
+  { id = "start", asks = "What is the first step today?" },
+]
+
+[[skeleton]]
+id = "use_case"
+pages = ["use_case"]
+cs.title = "Rozbor: proč to dopadlo právě takhle"
+en.title = "A closer look: why it ended this way"
+article = [5000, 12600]
+page = 7200
+own = ["story.perex", "story.paragraph", "situation", "outcome", "recipients"]
+links = 10
+kinds = 5
+checklist = [4, 7]
+questions = [3, 5]
+cites = ["sim_path", "rules", "features"]
+runs = ["id"]
+person = "story.name"
+outside = false
+section = [
+  { id = "point", asks = "Which single moment decides this run, and why is it worth knowing?" },
+  { id = "reasons", asks = "What did the plan know at each step, and why did it do that and nothing else?" },
+  { id = "seen", asks = "What did each person see, and what did they not learn?" },
+  { id = "otherwise", asks = "Which one change would have ended it differently, and where is that run?" },
+  { id = "yours", asks = "What do you set or agree so that your own plan behaves like this, or does not?" },
+]
+
+[[skeleton]]
+id = "connector"
+pages = ["connector"]
+cs.title = "Podrobně: kdy se hodí a kdy ne"
+en.title = "In detail: when it fits and when it does not"
+article = [4000, 10800]
+page = 7200
+own = ["text.what", "text.who", "text.valid", "text.threats", "text.permissions", "text.configure", "text.failure", "text.timing", "text.retention", "text.interacts", "text.demo", "text.not_built", "text.story", "text.faq.a"]
+links = 8
+kinds = 4
+checklist = [4, 6]
+questions = [2, 4]
+cites = ["demo_sim"]
+runs = ["use_cases"]
+outside = false
+section = [
+  { id = "day", asks = "What does it look like in somebody's ordinary week, concretely?" },
+  { id = "choose", asks = "When is it the right choice, when is a related one better, and what does each cost?" },
+  { id = "trouble", asks = "Which hard case surprises people, and how do they notice it in time?" },
+  { id = "today", asks = "What can the reader do today, while this connector only simulates or is a proposal?" },
+]
+
+[[skeleton]]
+id = "connector-hub"
+pages = ["connectors", "connectors-detection", "connectors-release"]
+cs.title = "Jak si vybrat"
+en.title = "How to choose"
+article = [7200, 16200]
+page = 7200
+links = 14
+kinds = 5
+checklist = [5, 8]
+questions = [3, 6]
+outside = false
+section = [
+  { id = "why", asks = "By what question does a reader choose here?" },
+  { id = "choose", asks = "Which groups answer which need, and how do the similar ones differ?" },
+  { id = "together", asks = "Which combinations make sense, and which only look safer?" },
+  { id = "trouble", asks = "What is the usual mistake when choosing?" },
+  { id = "start", asks = "What is the first step today?" },
+]
+
+[[skeleton]]
+id = "glossary"
+pages = ["glossary"]
+cs.title = "Jak ta slova číst"
+en.title = "How to read these words"
+article = [5000, 12600]
+page = 7200
+own = ["groups.terms.definition"]
+links = 12
+kinds = 6
+checklist = [4, 7]
+questions = [3, 6]
+outside = false
+section = [
+  { id = "why", asks = "Why does this site insist on exact words, and which mistake do they prevent?" },
+  { id = "pairs", asks = "Which words do people take for one another, and what is the difference?" },
+  { id = "cycle", asks = "How does one cycle read in these words, from the question to its end?" },
+  { id = "avoid", asks = "Which words does this site refuse to use, and what does it say instead?" },
+  { id = "start", asks = "Which five words does a newcomer need first, and where do they see them at work?" },
+]

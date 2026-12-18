@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
-og_alt = "Releasing a prepared statement or document to the public – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan publishes a statement, open letter or report you…"
-og_image = "social/en/connector-public-document.png"
+og_alt = "Releasing a prepared statement or document to the public – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan publishes a statement, open letter or report you…"
+og_image = "social/en/connector-public-document.jpg"
 path = "en/connectors/release/public-document-release/"
 readers = ["journalists", "whistleblowers"]
 reversibility = "irreversible"
@@ -43,6 +43,93 @@ description = "Learn to distinguish private handover from publication and why a 
 id = "recipient-and-control"
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
+
+[extra.article]
+characters = 4920
+checklist = ["Mark each sentence: did you see it yourself, or hear it from someone?", "Count how many people could have written such a text. If there are only a few, it is not anonymous.", "Ask those who will recognise themselves in the text what publication would do to them.", "Give the text to an editor or a lawyer before any plan sees it.", "Go through the properties of the finished file on your own computer: author's name, place and earlier edits."]
+minutes = 5
+outside = ["https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
+[[extra.article.links]]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/simulate/cautious-policy/"
+title = "Simulation: The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.article.questions]]
+a = "You can publish a correction in the same place. But the original text keeps circulating, and the correction will not get to some of its readers. If you already sense a sentence that you would one day want to take back, cross it out now."
+q = "Can I withdraw the statement after it is out?"
+
+[[extra.article.questions]]
+a = "Because then nobody answers for it. Each newsroom may rely on another having checked the sources, and the quickest one wins. Choose one, talk to them, and ask how they treat people who can be recognised in a text."
+q = "Why not send it straight to every newsroom?"
+
+[[extra.article.sections]]
+body = """
+Jana has written down what she saw in a border camp. A calm tone, no names. Now try to read it as someone who is in command there. Does the text show which gate it was? Who was on duty? How many outsiders came through that day? An innocent page is suddenly a list with Jana on it, her colleague, and everyone who talked to her.
+
+Jana can go home, the people in the camp cannot. So the first reader should look not for typing errors but for places where somebody can be recognised. It takes a person who knows the camp, and also Ondra, who does not, and who will see only what is really on the page.
+
+Such a reading often yields two versions: an exact one for whoever is to investigate, and a more general one for the public. And many a time it turns out that the first does the job. What would have to [hold](/grand-finale/en/glossary/#hold) before the [plan](/grand-finale/en/glossary/#plan) lets go of anything is summed up by the topic of [a safe handover](/grand-finale/en/topics/safe-handover/)."""
+id = "article-day"
+title = "One page without names, and still a list"
+
+[[extra.article.sections]]
+body = """
+A signed statement carries weight. A particular person stands behind it and a journalist knows whom to ask. It is also a short step from there to your job, your visa and your relatives. An unsigned one protects more, but it will be believed less. The file's fingerprint does not settle this. It proves that everyone read the same text, not who wrote it, nor that it is true.
+
+If the name belongs there, and everybody it touches can bear it, a public statement is an honest way. If you cannot put it there, rather hand the text over [privately to chosen people](/grand-finale/en/connectors/release/private-document-handover/). An editor can vouch for knowing the author without naming them. Your price is that what happens to the text is now up to [the recipient](/grand-finale/en/people/recipient/), not you.
+
+And if you want to prove more than your word, do not attach papers to the statement. They are where most of the other people are. [The public evidence archive](/grand-finale/en/connectors/release/public-evidence-archive/) is made for those, with harder conditions of its own."""
+id = "article-choose"
+title = "Should your name stand under it?"
+
+[[extra.article.sections]]
+body = """
+Imagine that Jana chooses the way without a name. The file is clean, the style smoothed over, and the statement is to come out by itself once she stops answering. But her colleagues know who has just dropped out of sight. Put two dates side by side and the author is known. So is the circle of people she talked to.
+
+Cleaning the file better will not mend this. It follows from the whole idea of a plan: one person's silence sets it off. An anonymous text does not belong with such a trigger. Either sign it, or give it to somebody who will choose the day of publication themselves, without regard to you.
+
+Harder still is the time when you are silent because someone is holding you. A loud text may then do you more harm than quiet. You cannot stop it, and [friends who could not reach you](/grand-finale/en/rules/friend-attestation/) will sign the truth, and yet move the plan forward by it. The plan cannot tell why you are silent, and the [threat model](/grand-finale/en/architecture/threat-model/) says so too. Only a person who knows such situations can judge. [Front Line Defenders](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders), for one, help with this, and it is best to talk to them before you travel."""
+id = "article-trouble"
+title = "The day it comes out gives the author away"
+
+[[extra.article.sections]]
+body = """
+Today the plan publishes no document, and the simulation does not have this step. The editor's signature, without which Jana would not want to let anything go, is not built either, and nobody will clean the file for you. So do not count on any of it, not even in your thoughts.
+
+What you can try is the principle that without certainty nothing happens. In [Tomáš's cautious run](/grand-finale/en/simulate/cautious-policy/) a single signature is missing and the plan stands still. Do the same with paper in hand. Give the text to three people you trust: one who was there, one who understands the law, and one who knows nothing of the matter. Read it together and leave nobody a copy. You want one thing from each, the sentence that would make them hold it back. Whoever finds none has read too fast.
+
+Do not throw away the sentences you cut. Keep them apart for the editor, because they often contain what can be checked. And bear in mind that the plan does not protect the people in the text. Nor does it protect the clients and files of [a lawyer from another story](/grand-finale/en/for/human-rights-defenders/), it only recognises a forged answer in her case. When two readers point to the same sentence independently, cut it without debate."""
+id = "article-today"
+title = "Three readers and one forbidden sentence"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -319,41 +406,26 @@ id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
-
 [extra.task]
 path = "en/connectors/release/#publish-prepared-content"
 title = "Publish prepared content"
 
 [extra.text]
-configure = ["Write the document and have an editor or a lawyer read it.", "Strip file metadata and details that would identify sources or other people.", "Set up the private handover first and the publication after it.", "Give the publication stricter, independent conditions, such as an editor's confirmation.", "Try the cautious policy in the simulation, which picks the safer route when things are unclear."]
+configure = ["Write the document and have an editor or a lawyer read it.", "Strip file metadata and details that would identify sources or other people.", "Put the private handover in a plan of its own with a shorter window; one cycle carries out a single effect today.", "Give the publication stricter, independent conditions, such as an editor's confirmation.", "Try the cautious policy in the simulation, which picks the safer route when things are unclear."]
 demo = "The cautious policy simulation shows the plan's rule choosing the safer route when things are unclear, and publishing nothing. The simulator does not model the publication itself yet."
 failure = "When the publishing place refuses the upload or is down, nothing is published and the plan records the outcome with its reason. When the content does not match the fingerprint in the plan, the effect does not start. The plan does not look for another place on its own."
 inputs = ["an authorized plan with a rule for this effect", "the cleaned document with its content fingerprint"]
 interacts = "Comes after the private handover of documents to an editor or a lawyer. Larger material with attachments belongs in a public evidence archive; an article or a post can carry a short link."
 name = "Public document release"
-not_built = "This connector is only proposed: the simulator does not model a document publication and no real carrier exists, so nothing goes out. Automatic metadata stripping is not built either."
+not_built = "This connector is only proposed: the simulator does not model a document publication and no real carrier exists, so nothing goes out. An editor's signed agreement, keys split among several people and automatic metadata stripping are not built either."
 outputs = ["a public document with a fingerprint to check it", "an entry in the effect log with the publishing place's answer"]
 payload = ["a statement, open letter or report", "the content fingerprint readers use to check it is genuine"]
 permissions = ["Access to the publishing place allowed to upload this document only.", "The credential is encrypted for the plan's host and never sits on a public page.", "The document waits encrypted; it exists in readable form only at the moment of publication."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Independent authorization", "Document publication", "Outcome record"]
 retention = "The append-only effect log records the document's fingerprint, where it appeared, the time, the evidence and the publishing place's answer. Each effect is recorded once."
-story = "Jana works for a humanitarian organisation and has written a statement about what she saw in a border camp. She sets the plan so that her editor Ondra receives it privately first, and it goes public only with his signed agreement. Reading it, Ondra points out that the file's metadata carries the name of her colleague from the camp. Jana cleans the file and records only that version in the plan."
+story = "Jana works for a humanitarian organisation and has written a statement about what she saw in a border camp. She wants her editor Ondra to read it first and nothing to go public without his signed agreement; such an agreement exists only as a design so far, so she sends him the text herself. Reading it, Ondra points out that the file's metadata carries the name of her colleague from the camp. Jana cleans the file and records only that version in the plan."
 story_title = "A statement that waits for the editor"
-threats = "Publishing is irreversible: the document gets downloaded, quoted and mirrored, and deleting it later does not recall the copies. It can expose sources or other people: names, details, writing style, and also file metadata such as the author, the edit history or the location in photos; strip it before approving. Someone may force you to publish early, or to never publish; independent conditions and a signed stand-down during the hold protect against the first, keys split among several people against the second. A forged version cannot pass as yours, because the approved document's fingerprint is in the plan."
+threats = "Publishing is irreversible: the document gets downloaded, quoted and mirrored, and deleting it later does not recall the copies. It can expose sources or other people: names, details, writing style, and also file metadata such as the author, the edit history or the location in photos; strip it before approving. Someone may force you to publish early, or to never publish; independent conditions and a signed stand-down during the hold protect against the first; against the second, keys split among several people would help, and that is only a design so far. A forged version cannot pass as yours, because the approved document's fingerprint is in the plan."
 timing = "The document is public as soon as it is uploaded. The plan does nothing more; whether anyone picks it up or comments on it is beyond it."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Give publication stricter, independent conditions, such as a confirmation from an editor who already received the material privately."
 visibility_note = "Public to anyone. Downloaded and mirrored copies remain after a deletion."

@@ -14,8 +14,8 @@ editor = "simulace/"
 id = "trusted-person-reaches"
 kind = "simulation"
 lang = "cs"
-og_alt = "Ozve se ti člověk, kterému věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ozve se ti člověk, kterému věříš: počet kroků 7, výsledek „uzavřeno“. Stejný engine jako…"
-og_image = "social/cs/simulation-trusted-person-reaches.png"
+og_alt = "Ozve se ti člověk, kterému věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ozve se ti člověk, kterému věříš: počet kroků 7, výsledek „uzavřeno“. Stejný engine jako…"
+og_image = "social/cs/simulation-trusted-person-reaches.jpg"
 path = "simulace/ozve-se-ti-blizky-clovek/"
 readers = ["away-for-a-while"]
 timeline_alt = "Časová osa (odvozená ze simulace): Ozve se ti člověk, kterému věříš"
@@ -209,6 +209,18 @@ path = "simulace/vecerni-cesta-domu/"
 state = "effected"
 state_label = "Upozorněno"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

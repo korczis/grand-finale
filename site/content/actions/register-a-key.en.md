@@ -20,8 +20,8 @@ kind_singular = "Action"
 lang = "en"
 lead = "Everyone who signs anything in the plan needs their own key. Registering it decides whose signature the plan accepts, and for what."
 motives = ["You want the plan to accept signatures only from the people you chose, and nobody else.", "A friend wants to be sure that nobody can sign an attestation in their name."]
-og_alt = "Register a key: who may sign in the plan – A Grand Finale card illustrating the made-up people the page is for: You, your friends and the coordinators sign with your own keys. The plan knows only the…"
-og_image = "social/en/actions-register-key.png"
+og_alt = "Register a key: who may sign in the plan – A Grand Finale card picturing the made-up people the page is for: You, your friends and the coordinators sign with your own keys. The plan knows only the…"
+og_image = "social/en/actions-register-key.jpg"
 path = "en/actions/register-a-key/"
 position = [6, 10]
 readers = ["everyone"]
@@ -107,6 +107,46 @@ id = "stand-down"
 path = "en/actions/stand-down/"
 title = "Stand down: your signature stops the cycle until the hold ends"
 
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.read_in]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.read_in]]
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
+[[extra.read_in]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.read_in]]
+path = "en/connectors/release/ssh-key-handover/"
+title = "SSH access to your servers without sharing your key"
+
+[[extra.read_in]]
+path = "en/connectors/release/cryptographic-key-handover/"
+title = "Handing over PGP and cryptographic keys to a successor"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
@@ -179,7 +219,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

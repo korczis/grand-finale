@@ -17,8 +17,8 @@ id = "ride-without-a-return"
 inputs = ["[Výzva](/grand-finale/slovnik/#challenge) v sobotu v deset dopoledne, na odpověď 3 hodiny", "Důkaz, že cesta k Jonasovi celou dobu fungovala", "Podpisy aspoň dvou ze tří serverů do 1 hodiny"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Po jízdě na motorce se neozval – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci…"
-og_image = "social/cs/use-case-ride-without-a-return.png"
+og_alt = "Po jízdě na motorce se neozval – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci…"
+og_image = "social/cs/use-case-ride-without-a-return.jpg"
 outcome = "Dva ze tří serverů podepíšou, že viděly totéž. [Plán](/grand-finale/slovnik/#plan) pak zapíše simulované upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá."
 path = "scenare/po-jizde-se-neozval/"
 readers = ["motorcycle-riders"]
@@ -30,6 +30,139 @@ timeline_alt = "Časová osa (odvozená ze simulace): Po jízdě na motorce se n
 title_tag = "Po jízdě na motorce se neozval · Grand Finale"
 view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
+
+[extra.article]
+characters = 6290
+checklist = ["Řekni si, kdy nejpozději chceš, aby o tobě někdo věděl, a odečti od toho čas na domluvu serverů.", "Najdi v tabulce výjimek odpověď během domluvy serverů a řekni vlastními slovy, proč ještě platila.", "Zvykni si po pozdním návratu udělat dvě věci: opsat kód a zavolat oběma lidem.", "Přečti oběma větu z upozornění a zeptej se, co by z ní vyčetli.", "Napiš si, kdo potvrdí, že SMS po celé okno fungovaly. Bez toho plán nikomu nic neřekne."]
+minutes = 6
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "udalosti/okno-skoncilo/"
+title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.article.links]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.article.links]]
+path = "simulace/po-jizde-se-neozval/"
+title = "Simulace: Po jízdě na motorce se neozval"
+
+[[extra.article.links]]
+path = "funkce/simulator/"
+title = "Simulátor s virtuálním časem"
+
+[[extra.article.links]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.article.questions]]
+a = "Protože v poledne nebylo co říct. Okno běželo a Jonas měl pořád čas odpovědět. Tenhle plán neposílá ani připomínku. Kdo chce vědět něco dřív, potřebuje kratší okno nebo domluvený telefonát z oběda, ne zprávu o tom, že se zatím nic neví."
+q = "Proč se plán neozval už v poledne?"
+
+[[extra.article.questions]]
+a = "Vyvolat těžko: SOS podepsané cizím klíčem plán odmítne a zapíše. Umlčet snáz. Kdo drží Jonasův telefon a přečte si SMS, může kód opsat za něj a [cyklus](/grand-finale/slovnik/#cycle) se zavře. Proto má partnerka věřit hlasu v telefonu, ne tomu, že žádná zpráva nepřišla."
+q = "Může upozornění vyvolat nebo umlčet někdo cizí?"
+
+[[extra.article.questions]]
+a = "Záleží na tom, kdy. Dokud se servery domlouvají, taková zpráva plán zastaví a upozornění nevznikne. Když přijde až po 13:12, jen se zapíše. Ti dva už ale svou větu mají a je dobře, že Jonasovi zavolají i tak."
+q = "Co když se ukáže, že SMS přece jen nefungovaly?"
+
+[[extra.article.questions]]
+a = "Nezáleží, počítají se kterékoli dva různé. Musí ale mluvit o stejném záznamu. Kdyby se některý ozval dřív s jiným stavem, celé kolo propadne a plán to zkusí znovu v dalším."
+q = "Záleží na tom, které dva servery podepíšou?"
+
+[[extra.article.sections]]
+body = """
+Ve 13:05 podepsal první server, že vidí stejný záznam. A nestalo se nic. Jonasova partnerka nevěděla o ničem a kamarád také ne. Teprve ve 13:12 se přidal druhý a v tu chvíli bylo upozornění zapsané. Těch 7 minut mezi podpisy je nejdůležitější místo celého běhu.
+
+Až do druhého podpisu měl totiž poslední slovo Jonas. Stačilo opsat kód a všechno by se zrušilo, ačkoli jeho 3 hodiny už uběhly. O chvíli později by stejná odpověď nezměnila nic.
+
+Kdo si plán představuje jako budík nastavený na jednu, tohle přehlédne. [Konec okna](/grand-finale/udalosti/okno-skoncilo/) sám nikomu nic neohlašuje. Jen dovolí plánu, aby se začal ptát serverů. Rozhodnutí padá až tam, kde se sejde dost podpisů."""
+id = "article-point"
+title = "Sedm minut mezi dvěma podpisy"
+
+[[extra.article.sections]]
+body = """
+Od deseti do jedné plán nepodnikl nic a bylo to správně. Věděl, že odešla [výzva s jednorázovým kódem](/grand-finale/funkce/pravidelne-vyzvy/), že na ni nikdo neodpověděl a že čas ještě běží. Nevěděl, jestli Jonas jede, obědvá, nebo vůbec nevyjel. Z toho se nedá nikomu nic říct, ani opatrně.
+
+V jednu přišla první otázka: mohl Jonas odpovědět? Hlášení o SMS pokrylo celé [okno](/grand-finale/slovnik/#window) bez mezery, a tak šlo napsat „mlčí“ místo „nevíme“. Tenhle rozdíl hlídá pravidlo, podle kterého [neznámý stav není mlčení](/grand-finale/pravidla/neznamy-stav/). Jonasův plán má jedinou cestu, takže tu nebyla žádná rezerva. Kdyby hlášení chybělo, neměl by se plán čeho chytit.
+
+Druhá otázka patřila serverům: vidíte všichni totéž? Na [shodu](/grand-finale/pravidla/shoda-uzlu/) stačí dva ze tří serverů. Třetí se neozval vůbec a nevadilo to. Kdyby plán trval na všech, jediný vypnutý počítač by Jonasovu sobotu zastavil a nikdo by se nic nedozvěděl. Kdyby mu stačil jeden, mohl by rozhodnout zrovna ten, ke kterému Jonasova odpověď ještě nepronikla.
+
+Třetí otázka chybí. Plán nepožádal žádného [přítele](/grand-finale/slovnik/#friend) o podpis, protože na konci nestojí dokument, jen věta pro dva lidi. Takové rozdíly popisují [podmínky, které má mít každý účinek své](/grand-finale/funkce/samostatne-podminky-ucinku/)."""
+id = "article-reasons"
+title = "Tři hodiny nicnedělání a dvě otázky potom"
+
+[[extra.article.sections]]
+body = """
+V simulaci by partnerka i kamarád četli totéž: kontakt se nepodařilo navázat a příčina není známá. Ani jeden by se z toho nedozvěděl, že Jonas jel na motorce, kudy jel a kdy měl být zpátky. Není to opomenutí: trasu plán nezná a věta má říct jen to, co je jisté. Nepíše ani, že stejnou větu dostal ještě někdo. Pokud se ti dva neznají, bude každý z nich chvíli přesvědčený, že je na to sám.
+
+Jonas vidí ještě méně. Plán mu neohlásí, že čas uplynul, ani že se dva lidé začínají strachovat. Představ si, že přijede ve dvě, opíše kód a jde si dát sprchu v dobrém pocitu, že je to vyřízené. Jeho [vědomá odpověď](/grand-finale/pravidla/vedome-potvrzeni/) je pravá, plán ji zapíše, ale upozornění už zpátky nevezme. Partnerka mezitím možná mluví s tísňovou linkou. Pomůže jedině telefon.
+
+Nejvíc prozradí záznam. Jsou v něm oba podpisy i jejich časy a také to, že třetí chybí. Proč server mlčel, se v něm nedočteš. A proč mlčel Jonas, už vůbec ne.
+
+Jednu věc si musí Jonas pohlídat sám. Tímhle upozorněním jeho plán skončil. Příští sobotu v deset už žádná výzva nepřijde, dokud plán znovu nepodepíše, a nikdo mu to nepřipomene. Kdyby na to zapomněl, vyjel by s pocitem, že se po něm bude někdo ptát. Než zase nastartuje, ať se proto podívá, jestli plán běží."""
+id = "article-seen"
+title = "Věta, ve které není ani slovo o motorce"
+
+[[extra.article.sections]]
+body = """
+Nech všechno, jak bylo, a přidej jedinou věc. Jonas se ve 13:06 vrátí do garáže a opíše kód. První podpis už existuje, druhý ještě ne. Plán chystané upozornění zruší a nikdo se nic nedozví. Tenhle konec najdeš mezi výjimkami na téhle stránce, v řádku, kde se Jonas ozve během domluvy serverů.
+
+Zároveň je vidět, jak úzká ta škvíra je. Když Klára sešla z hor a odpověděla pozdě, plán se teprve ptal jejích přátel a času zbývalo dost. [Její pozdní odpověď](/grand-finale/scenare/pozdni-odpoved/) zastavila všechno v klidu. Jonas takový polštář nemá, protože upozornění má být rychlé.
+
+Jinak by to dopadlo i s podepsaným SOS. To by Jonas poslal sám, cestou, a plán by nečekal na konec okna ani na hlášení o SMS, jen na servery. Dva lidé by četli, že si o pomoc řekl. Zní to lákavě, jenže podpis potřebuje klíč, signál a ruku, která ho zvládne. A dostali by ho jen ti dva. V nouzi se proto volá nejdřív [112](https://digital-strategy.ec.europa.eu/en/policies/112), SOS v plánu tísňovou linku nenahrazuje.
+
+A kdyby se k prvnímu serveru nepřidal žádný další, zkusil by to plán ve druhém kole a pak by zůstal stát. Tak to dopadlo, když [Vít dva servery vypnul](/grand-finale/scenare/nedosazena-shoda-uzlu/)."""
+id = "article-otherwise"
+title = "Stejná sobota, jen s kódem ve 13:06"
+
+[[extra.article.sections]]
+body = """
+Konec okna není čas, kdy se to někdo dozví. Jonasovy servery se dohodly rychle. Mají na to ale 1 hodinu v každém ze dvou kol, takže by se upozornění mohlo protáhnout skoro do tří odpoledne. Vadilo by ti to? Pak zkrať okno, nebo se s lidmi domluv na čase, který na plánu vůbec nezávisí. Druhá možnost je lepší: funguje i ve dnech, kdy se plán zastaví a mlčí.
+
+Opačná chyba je okno tak těsné, že každé delší kafe skončí upozorněním. Jestli ti právě tohle vadí, přidej čas rovnou. Nespoléhej, že se vejdeš mezi dva podpisy. Ta mezera byla v simulaci náhoda, žádný slib. Do kdy jde co zrušit, shrnuje téma [kdy jde vše zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/).
+
+Zjisti také, [kdo bude hlídat, že SMS fungují](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/). U jediné cesty na tom stojí celý výsledek. Zatím je to jen simulované hlášení a ve skutečnosti se nic neposílá.
+
+Pak si obě soboty [přehraj v simulaci](/grand-finale/simulace/po-jizde-se-neozval/), s odpovědí ve 13:06 i bez ní. [Simulátor](/grand-finale/funkce/simulator/) ukáže každý podpis zvlášť. Co si máš domluvit mimo plán, s trasou a s lidmi doma, je na stránce [pro jezdce, kteří jezdí sami](/grand-finale/pro-koho/motorkari/)."""
+id = "article-yours"
+title = "Počítej pozpátku od chvíle, kdy to mají vědět"
 
 [[extra.audiences]]
 description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
@@ -263,6 +396,10 @@ waiting = "Simulovaný účinek proběhl, plán skončil"
 edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]
 nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6", "notice-contact.2", "notice-contact.3"]
 offsets = ["+0m", "+0m", "+3h", "+3h", "+3h5m", "+3h12m", "+3h12m", "+3h12m"]
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
@@ -580,12 +717,12 @@ path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
-[[extra.tags]]
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 +++

@@ -15,8 +15,8 @@ facet_text = "What the connector does in the plan: it carries, proves, attests, 
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "What it does: authentication · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Proves that a key that belongs to you signed the reply, and that it answers…"
-og_image = "social/en/facet-detection-role-authenticator.png"
+og_alt = "What it does: authentication · Detection connectors – A Grand Finale card picturing the made-up people the page is for: Proves that a key that belongs to you signed the reply, and that it answers…"
+og_image = "social/en/facet-detection-role-authenticator.jpg"
 path = "en/connectors/detection/role/authenticator/"
 readers = ["everyone"]
 title_tag = "What it does: authentication · Detection connectors"
@@ -233,11 +233,6 @@ title = "Evidence and signatures"
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
 
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."

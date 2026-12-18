@@ -8,14 +8,14 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 70
+count = 71
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
 lang = "cs"
 lead = "Každá odpověď nese podpis a patří k jednomu plánu, cyklu a výzvě. Podvržená, zopakovaná nebo cizí zpráva se zapíše, ale nic nerozhodne."
-og_alt = "Důkazy a podpisy – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak plán pozná pravou odpověď od podvržené, opožděné nebo zopakované a co z toho zapíše."
-og_image = "social/cs/topic-evidence.png"
+og_alt = "Důkazy a podpisy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak plán pozná pravou odpověď od podvržené, opožděné nebo zopakované a co z toho zapíše."
+og_image = "social/cs/topic-evidence.jpg"
 path = "temata/dukazy-a-podpisy/"
 readers = ["everyone"]
 title_tag = "Důkazy a podpisy · Grand Finale"
@@ -255,7 +255,7 @@ path = "scenare/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.groups.items]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Nejčastější průběh: plán pošle výzvu, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva odejde podle plánu."
 path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
@@ -293,7 +293,7 @@ at = "funkce/"
 title = "Funkce"
 
 [[extra.groups.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 path = "funkce/overeni-dukazu/"
 title = "Ověření důkazů"
 
@@ -403,6 +403,16 @@ path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 title = "Skupina: Kryptografické potvrzení · Konektory detekce"
 
 [[extra.groups.items]]
+description = "Co hlídá okna, kanály a servery, a co z toho nesmí vyvodit. Bez pozorování je ticho jen neznámý stav. Konektory detekce s touto hodnotou: 5."
+path = "konektory/detekce/skupina/technicke-pozorovani/"
+title = "Skupina: Technické pozorování · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory detekce."
+path = "konektory/detekce/co-dela/"
+title = "Co dělá · Konektory detekce"
+
+[[extra.groups.items]]
 description = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší. Konektory detekce s touto hodnotou: 7."
 path = "konektory/detekce/co-dela/prenos/"
 title = "Co dělá: přenos · Konektory detekce"
@@ -453,16 +463,6 @@ path = "konektory/detekce/citlivost/stredni-citlivost/"
 title = "Citlivost: střední citlivost · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Simulováno. Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
-path = "konektory/detekce/potvrzeni-e-mailem/"
-title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
-
-[[extra.groups.items]]
-description = "Simulováno. Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
-path = "konektory/detekce/potvrzeni-sms/"
-title = "Potvrzení přes SMS: odpověz kódem z výzvy"
-
-[[extra.groups.items]]
 description = "Navrženo. Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
 path = "konektory/detekce/oznameni-v-telefonu/"
 title = "Potvrzení přes oznámení v mobilu jedním dotykem"
@@ -471,16 +471,6 @@ title = "Potvrzení přes oznámení v mobilu jedním dotykem"
 description = "Navrženo. Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
 path = "konektory/detekce/telegram-bot/"
 title = "Potvrzení přes Telegram bota"
-
-[[extra.groups.items]]
-description = "Navrženo. Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
-path = "konektory/detekce/potvrzeni-pres-matrix/"
-title = "Potvrzení přes Matrix v šifrované místnosti"
-
-[[extra.groups.items]]
-description = "Navrženo. Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
-path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
-title = "Potvrzení přes Slack nebo Discord"
 
 [[extra.groups.items]]
 description = "Simulováno. Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
@@ -515,7 +505,22 @@ title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 [[extra.groups.items]]
 description = "Popsáno. Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 path = "konektory/detekce/pravidelny-heartbeat/"
-title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.groups.items]]
+description = "Popsáno. Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.groups.items]]
+description = "Navrženo. Plán zveřejní článek, který sis předem připravil a schválil, na tvém blogu nebo v redakčním systému. Čtečky a agregátory si ho stáhnou okamžitě."
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.groups.items]]
+description = "Navrženo. Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
 
 [[extra.groups]]
 at = "o-projektu/"
@@ -665,6 +670,22 @@ title = "Tvoje pravidla a meze"
 description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.read_in]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.read_in]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.read_in]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
 
 [[extra.tags]]
 id = "evidence"

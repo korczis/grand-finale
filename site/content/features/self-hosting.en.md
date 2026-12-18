@@ -30,8 +30,8 @@ id = "self-hosting"
 kind = "feature"
 lang = "en"
 limits = "No network traffic between nodes."
-og_alt = "Self-hosted independent nodes – A Grand Finale card illustrating the made-up people the page is for: The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated…"
-og_image = "social/en/feature-self-hosting.png"
+og_alt = "Self-hosted independent nodes – A Grand Finale card picturing the made-up people the page is for: The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated…"
+og_image = "social/en/feature-self-hosting.jpg"
 path = "en/features/self-hosting/"
 readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 status = "proposed"
@@ -324,6 +324,10 @@ title = "Can I use it today to protect someone at risk?"
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
+
+[[extra.read_in]]
+path = "en/connectors/release/domain-and-dns-handover/"
+title = "Handing a domain and its DNS to a successor, registrar's way"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

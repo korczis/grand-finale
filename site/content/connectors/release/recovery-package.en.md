@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
-og_alt = "An encrypted recovery package for your accounts – A Grand Finale card illustrating the made-up people the page is for: Documented. Everything your successor needs to take over your accounts, in one…"
-og_image = "social/en/connector-recovery-package.png"
+og_alt = "An encrypted recovery package for your accounts – A Grand Finale card picturing the made-up people the page is for: Documented. Everything your successor needs to take over your accounts, in one…"
+og_image = "social/en/connector-recovery-package.jpg"
 path = "en/connectors/release/recovery-package/"
 readers = ["digital-legacy", "family-friends", "self-hosters"]
 reversibility = "irreversible"
@@ -42,6 +42,97 @@ id = "action.encrypted_bundle"
 label = "planned"
 status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
+
+[extra.article]
+characters = 4954
+checklist = ["Write a first page with no secrets: what to keep running, what to pay and whom to ring.", "Next to each account, note which number or e-mail its code goes to.", "Cross out everything a second administrator or emergency access can solve.", "Ask the people whose data or passwords would be in the package whether they agree.", "Let the recipient read the instructions aloud and fill in the places where they hesitate.", "Arrange separately the things that must not wait for any plan."]
+minutes = 5
+outside = ["https://www.nkcr.cz/"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.article.links]]
+path = "en/connectors/release/multi-recipient-package/"
+title = "An encrypted package with a separate part for each recipient"
+
+[[extra.article.links]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.questions]]
+a = "Then she cannot open it, and whoever runs the plan cannot help her either. While you are there, the repair is easy: you encrypt the content for her new key and sign [a new version of the plan](/grand-finale/en/actions/revise-a-plan/). So send her a trial file now and then and ask whether it opened."
+q = "What if Lea loses her key before she gets the package?"
+
+[[extra.article.questions]]
+a = "Only if they know and agree with who will see them. They lent them to you, not to your wife or a friend. It is better to settle it with them and on their side: let them choose a contact of their own, and those lines drop off your list."
+q = "Can I add the passwords of my parents, whom I help with their accounts?"
+
+[[extra.article.sections]]
+body = """
+Lea can find the car insurance and the spare keys with her eyes shut. But she has no idea that the children's photos lie on a computer in the cupboard under the stairs, or that the family mail rests on a domain that has to be paid for now and then. Marek never made a secret of it. It simply seemed so obvious to him that it did not occur to him to mention it.
+
+If he were to write the package now, he would begin with the passwords. Lea would open a long list and not know which line comes first. So a good package begins with one page of plain sentences: keep this running, pay that, ring this person. The passwords come after it.
+
+Most of that page is not secret. You can read it together at the kitchen table, and half the questions are settled on the spot. The lesson on [what to decide before you make a plan](/grand-finale/en/academy/plan-ahead/) gives you good questions for it. What is left to encrypt is only what would really open something for a stranger."""
+id = "article-day"
+title = "What Marek knows and Lea does not"
+
+[[extra.article.sections]]
+body = """
+Marek put the family accounts and the home server together, because he looks after both. But Lea needs only the first half. Go line by line and ask whether that person could use it, and whether they would want it at all. When different names come out, the lines do not belong in one envelope. A [friend](/grand-finale/en/glossary/#friend) who understands the server can take care of it, and for that there is [a package divided by person](/grand-finale/en/connectors/release/multi-recipient-package/).
+
+A single package has its advantages. There is one key, one handover and only one place to maintain. You pay in that whoever opens it sees absolutely everything. Two packages reveal less to each person, but the people have to agree who begins. Write that down for them, or both will politely wait.
+
+The best package is a thin one. When a password manager with [emergency access](/grand-finale/en/connectors/release/password-manager-emergency-access/) holds the passwords, it shrinks from many pages to a few lines. The less there is in it, the less can leak and the less goes out of date."""
+id = "article-choose"
+title = "Should one person really get everything?"
+
+[[extra.article.sections]]
+body = """
+Lea has everything she needs and begins sensibly: she cancels the things that cost money. The first is Marek's mobile contract. The next day she wants to sign in to the mail, and the service sends a code to a number that no longer exists. It goes the same way with the insurance company and the shops. The passwords are right, and not one of them helps her.
+
+This is a mistake of order, and you can see it coming. Next to each account, write where its code goes. If one number repeats on many lines, put at the top in large letters that it is cancelled last of all. The same holds for the main e-mail.
+
+Besides, Marek is not the only one who lives on the home server. His brothers and sisters have backups there, and the children their photos. If Lea switches it off and wipes the disk, they all lose them, and no package brings them back. And mind the question of authority. [A recipient](/grand-finale/en/people/recipient/) gets only the content, not the right to act for you. At a bank, an office or a paid service their terms decide, and for property the law and [a notary](https://www.nkcr.cz/)."""
+id = "article-trouble"
+title = "First she cancelled the phone"
+
+[[extra.article.sections]]
+body = """
+Of the whole group of passwords and keys, only this connector has a foundation in the [plan](/grand-finale/en/glossary/#plan). But it too is only simulated: a made-up document is handed over, the encryption is missing, and real passwords do not belong here. Play two runs one after the other. In one [Petra stops the handover](/grand-finale/en/simulate/confidential-bundle-release/), in the other [the archive goes to Jana's brother](/grand-finale/en/use-cases/digital-archive-handover/). Up to the [hold](/grand-finale/en/glossary/#hold) they look the same. The difference is a single signature within 24 hours.
+
+Then put together a practice package. Write everything into it except the secrets, and give it to Lea. Let her say aloud what she would do first and what after that, and keep quiet yourself. Where she hesitates, a sentence is missing. Leave the passwords where they are for now.
+
+Finally, ask yourself an awkward question: what if the package never leaves? When in doubt the plan would rather stop, and nobody gets anything from [a stopped plan](/grand-finale/en/feedback/plan-paused/). So the payment for the domain, or heating controlled from afar, must not wait in it alone. Give someone a second way in now. Where to start with a family's accounts and archive is described on the page about [a digital legacy](/grand-finale/en/for/digital-legacy/)."""
+id = "article-today"
+title = "A package with nothing secret in it"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -200,6 +291,14 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
 [[extra.related]]
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
 family = "release"
@@ -330,9 +429,19 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#hand-over-access-or-recovery"
@@ -341,7 +450,7 @@ title = "Hand over access or recovery"
 [extra.text]
 configure = ["Go through your accounts and use emergency access or delegation wherever the service offers it.", "Write down the rest on your own device: passwords, recovery codes, keys and instructions.", "Encrypt the package for the named recipients and store only the result in the plan.", "Set a reminder to renew the package, and rehearse a stand-down during the hold in the simulation."]
 demo = "The confidential bundle simulation shows the whole path: silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down cancels the handover. The package is a synthetic document with no secret in it."
-failure = "Without enough evidence or the coordinators' agreement nothing is handed over. A failed delivery is retried with the same package, and the effect ledger records the handover once."
+failure = "Without enough evidence or the coordinators' agreement nothing is handed over. Today's version does not retry a failed delivery; a real carrier could send only the same package."
 inputs = ["an encrypted package for named recipients", "the plan's decision under this effect's rule"]
 interacts = "It gathers credential handover, recovery codes and cryptographic keys under one rule. Password-manager emergency access stays separate, because it hands nothing over."
 name = "Recovery package"

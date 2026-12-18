@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: pozorování · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav…"
-og_image = "social/cs/facet-detection-role-observer.png"
+og_alt = "Co dělá: pozorování · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav…"
+og_image = "social/cs/facet-detection-role-observer.jpg"
 path = "konektory/detekce/co-dela/pozorovani/"
 readers = ["everyone"]
 title_tag = "Co dělá: pozorování · Konektory detekce · Grand Finale"
@@ -170,19 +170,19 @@ path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
 [[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.use_cases]]
 description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."

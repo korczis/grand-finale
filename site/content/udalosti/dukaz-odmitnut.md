@@ -20,8 +20,8 @@ kind_singular = "Událost"
 lang = "cs"
 lead = "Odmítnutý důkaz nezmizí. Plán ho zapíše i s důvodem, aby bylo vidět, co se pokusilo vstoupit do rozhodování a proč neuspělo."
 motives = ["Kdo by chtěl plán zneužít, zkusí podstrčit starou, cizí nebo upravenou odpověď; každý takový pokus musí být vidět.", "Při zpětném čtení stopy chceš vědět nejen, co platilo, ale i co neplatilo a proč."]
-og_alt = "Důkaz odmítnut: záznam, který plán nepočítá – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným…"
-og_image = "social/cs/activity-evidence-rejected.png"
+og_alt = "Důkaz odmítnut: záznam, který plán nepočítá – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem…"
+og_image = "social/cs/activity-evidence-rejected.jpg"
 path = "udalosti/dukaz-odmitnut/"
 position = [12, 12]
 readers = ["everyone"]
@@ -112,6 +112,14 @@ id = "stand-down-received"
 path = "udalosti/odvolani-prijato/"
 title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 
+[[extra.read_in]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
@@ -193,7 +201,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

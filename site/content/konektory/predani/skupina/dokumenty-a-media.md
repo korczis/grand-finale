@@ -15,8 +15,8 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Skupina: Dokumenty a média · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co předá soubory, archivy, fotky nebo nahrávky jmenovaným lidem, nebo jim k nim…"
-og_image = "social/cs/facet-release-group-documents.png"
+og_alt = "Skupina: Dokumenty a média · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co předá soubory, archivy, fotky nebo nahrávky jmenovaným lidem, nebo jim k nim…"
+og_image = "social/cs/facet-release-group-documents.jpg"
 path = "konektory/predani/skupina/dokumenty-a-media/"
 readers = ["everyone"]
 title_tag = "Skupina: Dokumenty a média · Konektory předání · Grand Finale"
@@ -219,7 +219,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.items]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -332,6 +332,16 @@ value = "continuity"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.tags]]
 id = "own-rules"

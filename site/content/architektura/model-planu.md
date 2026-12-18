@@ -13,8 +13,8 @@ graph_src = "gen/graph/arch-plan-model.cs.json"
 id = "plan-model"
 kind = "architecture"
 lang = "cs"
-og_alt = "Co deklaruješ, co se odvodí a co vynucuje běh – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jeden verzovaný model plánu: deklarované záměry, odvozené schopnosti a cesty…"
-og_image = "social/cs/architecture-plan-model.png"
+og_alt = "Co deklaruješ, co se odvodí a co vynucuje běh – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jeden verzovaný model plánu: deklarované záměry, odvozené schopnosti a cesty…"
+og_image = "social/cs/architecture-plan-model.jpg"
 path = "architektura/model-planu/"
 question = "Kdo rozhoduje: formulář, graf, nebo runtime?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -95,6 +95,10 @@ path = ""
 [[extra.crumbs]]
 label = "Mechanismy a principy"
 path = "architektura/"
+
+[[extra.read_in]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.sources]]
 path = "crates/gf-model/src/plan.rs"

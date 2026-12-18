@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: zveřejnění · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Zpřístupní obsah komukoli. Zveřejnění nejde vzít zpět. Konektory předání s touto…"
-og_image = "social/cs/facet-release-role-public-disclosure.png"
+og_alt = "Co dělá: zveřejnění · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Zpřístupní obsah komukoli. Zveřejnění nejde vzít zpět. Konektory předání s touto…"
+og_image = "social/cs/facet-release-role-public-disclosure.jpg"
 path = "konektory/predani/co-dela/zverejneni/"
 readers = ["everyone"]
 title_tag = "Co dělá: zveřejnění · Konektory předání · Grand Finale"
@@ -347,6 +347,16 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

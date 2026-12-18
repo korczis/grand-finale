@@ -50,8 +50,8 @@ id = "separate-effect-conditions"
 kind = "feature"
 lang = "cs"
 limits = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
-og_alt = "Samostatné podmínky každého účinku – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce…"
-og_image = "social/cs/feature-separate-effect-conditions.png"
+og_alt = "Samostatné podmínky každého účinku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce…"
+og_image = "social/cs/feature-separate-effect-conditions.jpg"
 path = "funkce/samostatne-podminky-ucinku/"
 questions = []
 readers = ["motorcycle-riders", "digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
@@ -367,6 +367,34 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
 surface = "docs"
+
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-repozitare/"
+title = "Zveřejnění soukromého repozitáře, když se neozveš"
+
+[[extra.read_in]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.read_in]]
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.read_in]]
+path = "konektory/predani/osobni-nahravka/"
+title = "Zvukový nebo video vzkaz pro blízké na později"
+
+[[extra.read_in]]
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."

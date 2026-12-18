@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
-og_alt = "Zveřejnění soukromého repozitáře, když se neozveš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí a…"
-og_image = "social/cs/connector-repository-visibility.png"
+og_alt = "Zveřejnění soukromého repozitáře, když se neozveš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář…"
+og_image = "social/cs/connector-repository-visibility.jpg"
 path = "konektory/predani/zverejneni-repozitare/"
 readers = ["self-hosters"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "Zveřejnění soukromého repozitáře, když se neozveš · Grand 
 view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
+
+[extra.article]
+characters = 4086
+checklist = ["Vypiš jména a e-maily všech autorů, které historie repozitáře obsahuje.", "Změň každé heslo a klíč, které v ní kdy byly, i když už jsou smazané.", "Projdi hlášení chyb a výpisy ze sestavení, ne jen soubory s kódem.", "Zeptej se lidí, kteří v záznamech jsou, jestli jim zveřejnění nevadí.", "Zvaž nový veřejný repozitář bez historie, dokud ho můžeš založit a zkontrolovat osobně."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.article.links]]
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+
+[[extra.article.links]]
+path = "konektory/predani/zverejneni-github-pages/"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.questions]]
+a = "Zeptej se jich, než plán podepíšeš. Že směli do soukromého repozitáře, neznamená, že souhlasí se zveřejněním. Když kód vznikl v práci, může do toho mluvit i zaměstnavatel. Plán to za tebe neověří, a čí souhlas nemáš, toho část ve veřejné verzi být nemá."
+q = "Co když v repozitáři psali i jiní?"
+
+[[extra.article.questions]]
+a = "Dnes ne. [Cyklus](/grand-finale/slovnik/#cycle) má jediný [účinek](/grand-finale/slovnik/#action) a [samostatné podmínky pro další kroky](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím návrh. Začni tím, co nadělá méně škody, tedy soukromým předáním. Nástupce pak může repozitář projít a zveřejnit ho sám, až bude vědět, co v něm je."
+q = "Můžu jedním plánem kód nejdřív předat a později zveřejnit?"
+
+[[extra.article.sections]]
+body = """
+Soukromý repozitář svádí k upřímnosti. Marek si ke commitu poznamená, že obchází nesmysl, na kterém trvala kolegyně. Uživatel mu pošle výpis z programu, aby ukázal chybu, a ve výpisu je jméno jeho zákazníka. Marek chybu opraví, poděkuje a na výpis zapomene. Nic z toho nevypadá jako tajemství. Je to obyčejný pracovní týden.
+
+[Plán](/grand-finale/slovnik/#plan) by ty dveře jednou otevřel dokořán, i s roky, které si už nikdo nepamatuje. Nejvíc by to odnesli lidé, kteří o žádném plánu nevědí: kolegyně, uživatel a jeho zákazník. Marka by se zeptat nemohli a u stažených kopií by neměli ani koho prosit o smazání.
+
+Od chvíle, kdy repozitář do plánu přidáš, do něj proto piš, jako by ho četl kdokoli. Co patří všem a co jen jednomu člověku, pomůže rozhodnout lekce o [příjemci a hranicích předání](/grand-finale/akademie/prijemce-a-kontrola/)."""
+id = "article-day"
+title = "Co si píšeš za zavřenými dveřmi"
+
+[[extra.article.sections]]
+body = """
+Představ si den po zveřejnění a člověka, který s kódem začne něco dělat. Jestli ho umíš pojmenovat, veřejnost nepotřebuješ. Stačí mu [převod repozitáře](/grand-finale/konektory/predani/predani-repozitare-nastupci/) nebo [zašifrovaná kopie kódu](/grand-finale/konektory/predani/archiv-zdrojoveho-kodu/). Obojí jde k němu a nikomu dalšímu nic neotevírá. Zveřejnění má smysl, když takového člověka nemáš, nebo když si má knihovnu umět opravit každý, kdo na ní stojí.
+
+Za to platíš tím, že si čtenáře nevybíráš. Veřejný kód se také sám neudržuje. Když Marek nikde nenapíše, že za projektem už nikdo nestojí, lidé mu budou dál posílat chyby a čekat. Vzkaz na [stránce projektu](/grand-finale/konektory/predani/zverejneni-github-pages/) jim ušetří víc času než samotný kód.
+
+Na třetí možnost se zapomíná. Založ nový repozitář, vlož do něj jen dnešní podobu souborů a zveřejni ho hned, bez plánu. Přijdeš o záznam, proč je co napsané. Ten ale můžeš nechat nástupci soukromě."""
+id = "article-choose"
+title = "Musí to vidět všichni, nebo stačí, že to někdo má?"
+
+[[extra.article.sections]]
+body = """
+Marek našel v historii staré heslo a odstranil ho. Udělal dobře, jen to nemusí stačit. Přepsal svou kopii a tu na forge. Původní commit ale může dál ležet na disku kolegyně, v něčí odbočce nebo u staré žádosti o začlenění. Kdo zná jeho označení, může se k němu někdy dostat i potom. Jistotu dá jen změna hesla tam, kde platí. Pak je jedno, kdo to staré najde.
+
+Druhé překvapení neleží v souborech. Veřejné se můžou stát i diskuse a výpisy z automatického sestavení. V takovém výpisu bývá adresa vnitřního serveru nebo cesta, která nese jméno klienta. Kontrola samotného kódu to mine.
+
+Včas si toho všimne spíš cizí oko. Požádej někoho, kdo na projektu nedělal, aby v repozitáři hledal skutečné lidi. A po čase to zopakujte, protože zveřejnit se má i to, co přibylo po první kontrole. Zastavit to jde jen [do konce ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/)."""
+id = "article-trouble"
+title = "Smazané heslo, které pořád platí"
+
+[[extra.article.sections]]
+body = """
+Dnešní verze žádný repozitář nezveřejní a tenhle krok ani nesimuluje. Vyzkoušet si můžeš to podstatné okolo: [zastavení během ochranné lhůty](/grand-finale/simulace/predani-duverneho-balicku/). V ukázce na ni připadá 24 hodin. U kroku, který nejde vrátit, by ti to nejspíš bylo málo. A místo obvyklých dvou podpisů můžeš chtít [souhlas všech přátel](/grand-finale/scenare/opatrna-politika/).
+
+Pak si stáhni repozitář s celou historií do prázdné složky. Příkaz `git log --all --format='%an %ae %cn %ce'` vypíše jména a adresy autorů i těch, kdo jejich změny uložili. Další jména bývají přímo v popisech změn. Příkaz `git log --all -p -S 'heslo'` najde změny, které to slovo přidaly nebo ubraly. Zopakuj ho se jménem klienta, s adresou serveru a se vším, co by cizí člověk hledal první.
+
+Nálezy rozděl na tři hromádky: co změnit, koho se zeptat a co nechat být. Když prostřední hromádka roste, je to dobrý důvod pro nový repozitář bez historie."""
+id = "article-today"
+title = "Hledej v tom, co už v souborech není"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -262,14 +349,14 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#zverejnit-pripraveny-obsah"

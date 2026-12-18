@@ -11,12 +11,187 @@ family = "release"
 kind = "connectors-release"
 lang = "en"
 nav_name = "Output connectors"
-og_alt = "Release connectors – A Grand Finale card illustrating the made-up people the page is for: What may happen once your conditions hold: a letter, an archive, access, a repository handover. Each says…"
-og_image = "social/en/page-connectors_release.png"
+og_alt = "Release connectors – A Grand Finale card picturing the made-up people the page is for: What may happen once your conditions hold: a letter, an archive, access, a repository handover. Each says…"
+og_image = "social/en/page-connectors_release.jpg"
 path = "en/connectors/release/"
 readers = ["everyone"]
 title_tag = "Release connectors · Grand Finale"
 view = "overview"
+
+[extra.article]
+characters = 8590
+checklist = ["Pick one thing somebody would truly miss and put one name next to it.", "Add what that person should do the next day. If you do not know, the handover is not ready.", "Find out whether the service that holds the thing offers the same itself, and set it up there.", "Send the recipient a harmless file of the same kind and have them show you it opens.", "Read the content with a stranger's eyes: whose name, face or address should not be in it?", "Tell the recipient who the message will come from and what it will never contain.", "Put a date in your calendar for reading the content again."]
+minutes = 8
+outside = ["https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631", "https://bitwarden.com/help/emergency-access/", "https://www.nkcr.cz/"]
+title = "How to choose"
+
+[[extra.article.links]]
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.article.links]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.article.links]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.article.links]]
+path = "en/connectors/release/sms-retrieval-notice/"
+title = "An SMS that says where to collect a message securely"
+
+[[extra.article.links]]
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
+
+[[extra.article.links]]
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/connectors/release/personal-letters/"
+title = "Farewell letters that reach only the person they are for"
+
+[[extra.article.links]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.article.links]]
+path = "en/connectors/release/cloud-drive-delegation/"
+title = "Giving your people access to a cloud drive folder"
+
+[[extra.article.links]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.article.links]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
+
+[[extra.article.links]]
+path = "en/connectors/release/content-addressed-storage/"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
+
+[[extra.article.links]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.article.links]]
+path = "en/connectors/release/multi-recipient-package/"
+title = "An encrypted package with a separate part for each recipient"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/features/encrypted-bundle/"
+title = "Encrypted bundle handover"
+
+[[extra.article.links]]
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
+[[extra.article.links]]
+path = "en/simulate/project-handover-to-successor/"
+title = "Simulation: Handing a project to a named successor"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.article.questions]]
+a = "Not from the plan, as long as nothing is being handed over. But do tell them yourself. Somebody who knows nothing may take the message for a scam, or get a fright. You can read together what will come to them and what will not on the page about the [part of the recipient](/grand-finale/en/people/recipient/)."
+q = "Will the recipient find out that they are in my plan?"
+
+[[extra.article.questions]]
+a = "Nowhere today, because the plan takes in no real things. The simulation works with a made-up document. Leave the originals where they are, and in a trial use only labels that give nothing away. Beware, a short sentence can be guessed from its digest."
+q = "Where are my things kept until they are handed over?"
+
+[[extra.article.questions]]
+a = "Not in the simulation. Every effect has a fixed label, and even when the servers fall apart and join up again, [it is recorded exactly once](/grand-finale/en/use-cases/recovery-after-lost-connection/). With real services that promise will be harder: the plan cannot see a message the post delivers twice."
+q = "Could a handover run twice?"
+
+[[extra.article.questions]]
+a = "It is not. A plan passes on content, not property or rights to it. Nor does a copy of a will that was handed over replace the will. If you need to decide about an inheritance, see a notary. In Czechia you will find one in the [list of the Chamber of Notaries](https://www.nkcr.cz/)."
+q = "Is a handover through a plan the same as a will?"
+
+[[extra.article.sections]]
+body = """
+With a handover it is easy to think about yourself: what I want to say, what I keep where. It is more useful to skip a little further ahead. The handover has taken place, it is morning, and somebody is holding what you left them. **What will they do with it, and which part can nobody take back any more?**
+
+Three simpler questions grow out of that one. Who will see it: one person, a team, or everyone? Can it be withdrawn later? And does the recipient have enough to do something with it? They are a better guide here than asking whether the thing is a file or an account.
+
+Let us say the unpleasant part straight away. Nothing on the whole list can be undone completely. Some access can be cancelled later, but what somebody has read in the meantime, they know. That is why [a hold in which you can stop everything](/grand-finale/en/topics/when-you-can-stop-it/) runs before a handover. The last comfortable moment to change your mind is before it and during it, not after. A mere notice has no such safeguard, though. [The message that Mai has not checked in](/grand-finale/en/use-cases/evening-walk-home/) goes out in the simulation as soon as the servers agree, so it must [hold](/grand-finale/en/glossary/#hold) nothing you would want to take back.
+
+Today all of this is only a rehearsal. The simulation puts a made-up document into a drawer of its own and sends nothing to anyone."""
+id = "article-why"
+title = "Picture the day after"
+
+[[extra.article.sections]]
+body = """
+**Tell something.** A message only informs and opens no doors. [An e-mail to those close to you](/grand-finale/en/connectors/release/email-message/) can carry the background. [A text about collecting something](/grand-finale/en/connectors/release/sms-retrieval-notice/) should only say that a thing is waiting in a known place. Mind the two team versions: [a message to a shared channel](/grand-finale/en/connectors/release/team-notification/) goes to whoever happens to be in it, while [an alert to chosen colleagues](/grand-finale/en/connectors/release/team-escalation/) goes only to those you named. The simulation knows the basis of all messages, real sending does not exist.
+
+**Give something.** The recipient has a copy of their own, and it is theirs. [Private documents](/grand-finale/en/connectors/release/private-document-handover/) serve the household, [personal letters](/grand-finale/en/connectors/release/personal-letters/) belong to one reader, and [the encrypted archive](/grand-finale/en/connectors/release/encrypted-archive/) is meant for sensitive material. In the simulation you can play only the handover of a made-up document. Letters and the archive are documented, but no example uses them, and the encryption is not built. So nothing sensitive belongs here.
+
+**Let somebody in.** The thing stays with you and the recipient gets access to it. That is how [a shared folder on a drive](/grand-finale/en/connectors/release/cloud-drive-delegation/) or [an invitation to a repository](/grand-finale/en/connectors/release/collaborator-access-grant/) should work. Access will be possible to withdraw, downloaded files will not. Both are only proposals so far and you will not find them in the simulation.
+
+**Hand over keys.** The most delicate group. Passwords, codes and tokens are mere proposals, and the only item with a basis in the simulation is [the recovery package](/grand-finale/en/connectors/release/recovery-package/).
+
+**Publish or set going.** A website, an article, a post, an opened repository, a transferred domain and an automatic procedure: proposals, every one. Anybody can see a publication, and [storage in a network where nothing can be deleted](/grand-finale/en/connectors/release/content-addressed-storage/) is its hardest form."""
+id = "article-choose"
+title = "Tell, give, let in, publish"
+
+[[extra.article.sections]]
+body = """
+The best combination is a modest one: a message says that something is waiting, and the content lies elsewhere. Whoever intercepts the text learns that a letter exists, not what it says. [The handbook for running things](/grand-finale/en/connectors/release/infrastructure-runbook-handover/) and access belong together in the same way. The handbook describes what is running and merely points to the passwords. If one part leaks, the other does not fall with it.
+
+Three combinations, on the other hand, only look safe:
+
+- **Archive and key by the same way.** A lock with its key in the same envelope locks nothing.
+- **Two recipients to be sure.** You raise the chance that it gets to somebody, and just as much the chance that it leaks. If each should know something different, there is [a package divided by person](/grand-finale/en/connectors/release/multi-recipient-package/).
+- **Publication as a backup for a handover.** When a private handover fails, you need a second recipient, not the whole world.
+
+Bear in mind, too, that a [cycle](/grand-finale/en/glossary/#cycle) today ends in one [effect](/grand-finale/en/glossary/#action) at most. A message at once and a document later, each on its own terms, is only an intention so far.
+
+The length of the hold is part of the choice. For Jana's archive, meant for one brother, the hold is 24 hours. Marek has 72 hours, because the handover would touch many projects. The more people it affects, the more time you should leave. For a simple request to ring you, though, a long wait would only do harm."""
+id = "article-together"
+title = "Message, content and access kept apart"
+
+[[extra.article.sections]]
+body = """
+The most common failure is not a leak, it is confusion. A father receives a file his tablet will not open. A colleague receives a description of servers and has no idea what is urgent. A sister sees a message from an [unknown](/grand-finale/en/glossary/#unknown) sender and sensibly deletes it, because it looks like a scam. At that moment the [plan](/grand-finale/en/glossary/#plan) records that the effect took place. Whether it helped, it does not know.
+
+Age belongs here too. Instructions that were right when you signed the plan may, a year later, send a successor to a server that no longer runs. An old description is worse than none, because people trust it. Put a date in it, and the name of somebody who knows their way around and can be rung. Such a line often helps more than ten further pages.
+
+The second failure hides in the content. There are other people's children in the photographs, third parties' contracts in the archive, and in the old code a password everybody forgot. You agreed to the handover, they did not. In a private handover that hurts a few people, in a publication nobody can contain it any more. Go through it beforehand, while deleting is still enough.
+
+Then there is the word "revocable". It tempts you to give access generously and trust that it can be taken away again. But who will do that when you are the very person who cannot be found? Treat withdrawing access as tidying up, not as a brake. The brake is [your word before the hold ends](/grand-finale/en/rules/hold-and-stand-down/), and that can be a [stand-down](/grand-finale/en/glossary/#stand-down) or simply a late answer.
+
+One more thing for those who pass on sensitive material. Until [encrypting the bundle for its recipient](/grand-finale/en/features/encrypted-bundle/) is built, whoever ran the plan could read it as well. So do not put real material here yet."""
+id = "article-trouble"
+title = "Handed over does not mean usable"
+
+[[extra.article.sections]]
+body = """
+Begin with what need not wait for us. If it is a Google account, set up its [Inactive Account Manager](https://support.google.com/accounts/answer/3036546). On Apple devices there is the [Legacy Contact](https://support.apple.com/en-us/102631). Passwords are often settled by [emergency access in the password manager itself](https://bitwarden.com/help/emergency-access/). These ways work today, and you never have to read a password out to anyone. Your list is then left with only the things no service covers.
+
+From what remains take a single thing and write two sentences about it: what it is and what to do with it. If two sentences will not hold it, it is probably several handovers at once. The lesson on [the recipient and staying in control](/grand-finale/en/academy/recipient-and-control/) helps you decide what is private and what is already public.
+
+Then look at a handover in a run. [Passing the project to Marek's successor](/grand-finale/en/simulate/project-handover-to-successor/) shows it well, and what to notice there is mainly what the successor did not receive. Compare it with your own list: how much of it is content, and how much is rights that somebody else has to transfer?
+
+Finally, invite the recipient for coffee and show them what the message will look like. It may be an odd conversation, but it beats a surprise. And if they say no, you know in time and can choose somebody else."""
+id = "article-start"
+title = "One thing, one person, one trial"
 
 [[extra.crumbs]]
 label = "Home"
@@ -551,7 +726,7 @@ status_label = "documented"
 title = "Team escalation"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A friend's confirmation closes the cycle", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
-valid = "This effect's own rule, usually milder than for a handover: proven silence, the coordinators' agreement and a short hold. The team can hear before a successor does, because an alert releases nothing by itself."
+valid = "The same conditions as for a handover: proven silence, friends' signatures, the coordinators' agreement and a hold. If the team should hear before a successor does, it needs a plan of its own with a shorter window."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "A newsroom, a small company or a humanitarian team needs to know that a member has gone quiet, before it starts guessing. The plan sends the team a message you wrote in advance: what is known, what is not, and who the contact person is now. The message reveals nothing, hands nothing over and starts nothing."
@@ -632,10 +807,10 @@ status_label = "documented"
 title = "Multi-recipient package"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. Parts with more sensitive content can go under a stricter rule of their own."
+valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. The rule is the same for every part; more sensitive content belongs in a plan of its own."
 visibility = "recipients"
 visibility_label = "recipients only"
-what = "Instructions for different people often differ and should not mix. A multi-recipient package splits who gets what, and encrypts each part on your own device for its recipient alone. The plan decides once, but each person sees only their own part; nobody reads anyone else's."
+what = "Instructions for different people often differ and should not mix. A multi-recipient package splits who gets what, and encrypts each part on your own device for its recipient alone. The plan decides once and every recipient gets the whole package, but each can open only their own part in it."
 who = "Several named people, each with their own key: family, a business partner, a lawyer, an editor. Each gets only what is meant for them."
 words = "Balíček pro více příjemců Multi-recipient package Balíček pro více příjemců · Šifrovaný balíček s jinou částí pro každého příjemce · Multi-recipient package · An encrypted package with a separate part for each recipient Output connectors Deliver content privately"
 
@@ -662,7 +837,7 @@ use_cases = ["archive-handover", "recovery-after-outage", "no-node-agreement"]
 valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, agreement of independent nodes and a hold with no stand-down. If the nodes disagree, nothing happens."
 visibility = "recipients"
 visibility_label = "recipients only"
-what = "You choose the documents your people should have at hand: where the will is, insurance policies, contracts, practical instructions for the household or for newsroom material. For each one you name its recipients. The plan hands them over only after every condition and the hold, each person getting only what is meant for them."
+what = "You choose the documents your people should have at hand: where the will is, insurance policies, contracts, practical instructions for the household or for newsroom material. You name the recipients too. The plan hands them over only after every condition and the hold. One plan gives all its recipients the same thing today; whoever should get something else needs a plan of their own."
 who = "The people you name for specific documents: a partner, an adult child, a lawyer, an editor. They receive the files, or access to them, as you set it up, and nothing that belongs to someone else."
 words = "Předání soukromých dokumentů Private document handover Předání soukromých dokumentů · Předání závěti, smluv a pokynů jmenovaným lidem · Private document handover · Handing your will, contracts and instructions to named people Output connectors Deliver content privately"
 
@@ -694,7 +869,7 @@ who = "An editor, a lawyer or an independent custodian you name. Each needs thei
 words = "Šifrovaný archiv Encrypted archive Šifrovaný archiv · Šifrovaný archiv důkazů pro novináře nebo právníka · Encrypted archive · An encrypted evidence archive for an editor or a lawyer Output connectors Deliver content privately"
 
 [[extra.items]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -716,7 +891,7 @@ use_cases = ["archive-handover", "recovery-after-outage", "confidential-bundle"]
 valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
 visibility = "recipients"
 visibility_label = "recipients only"
-what = "You choose the albums and videos that should stay with the people you love: the children growing up, a wedding, trips. For each selection you name its recipients. The plan hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed."
+what = "You choose the albums and videos that should stay with the people you love: the children growing up, a wedding, trips. You name the recipients too; one plan gives all of them the same thing today, so another selection for somebody else means another plan. The plan hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed."
 who = "Family and friends you name for specific albums. They receive a copy of the chosen photos and videos, or time-limited access to them; they see nothing else in your storage."
 words = "Předání fotek a videí Photo and video delivery Předání fotek a videí · Rodinné fotky a videa pro blízké, až nebudeš moct · Photo and video delivery · Family photos and videos for your people, when you no longer can Output connectors Deliver content privately"
 
@@ -743,7 +918,7 @@ use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
 visibility = "recipients"
 visibility_label = "recipients only"
-what = "Sometimes a voice says more than a letter. You record a message for one person and the plan keeps it sealed. It hands it over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. The recipient first gets a notice that a message is waiting, and plays it when they choose."
+what = "Sometimes a voice says more than a letter. You record a message for one person and the plan keeps it sealed. It hands it over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. The recipient plays it when they choose; tell them yourself beforehand that one may be waiting some day."
 who = "The people you record for: children, a partner, parents, friends. Each gets only their own recording. It is better when they first get a notice about it, rather than playback straight away."
 words = "Osobní nahrávka Personal recording Osobní nahrávka · Zvukový nebo video vzkaz pro blízké na později · Personal recording · A voice or video message for your people, for later Output connectors Deliver content privately"
 
@@ -821,10 +996,10 @@ status_label = "documented"
 title = "Email message"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold that passed with no stand-down. Activity on your accounts, a clicked link or a read receipt starts nothing and confirms nothing."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold that passed with no stand-down. The safety notice in the evening walk is another effect: its conditions are milder, but its text is fixed. Activity on your accounts, a clicked link or a read receipt starts nothing and confirms nothing."
 visibility = "recipients"
 visibility_label = "recipients only"
-what = "You write the message now, calmly, and decide who it is for. The plan sends it only after it has verified your silence, your friends and independent nodes agree, and a hold has passed during which a signed stand-down stops everything. Each recipient gets their message once."
+what = "You write the message now, calmly, and decide who it is for. The plan sends it only after it has verified your silence, your friends and independent nodes agree, and a hold has passed during which a signed stand-down stops everything. The recipients of one plan get the same message and only once; a message for somebody else belongs in a plan of its own."
 who = "The people you name in the plan: a partner, a sister, an editor, a lawyer. Each gets only the text written for them. Anyone not in the plan gets nothing, not even a copy. Recipients see an ordinary email from the address the plan uses, not from your mailbox."
 words = "E-mailová zpráva Email message E-mailová zpráva · Automatický e-mail blízkým, když se přestaneš ozývat · Email message · An automatic email to your people if you stop checking in · e-mail · email · mail · pošta Output connectors Alert a person or a team"
 
@@ -848,7 +1023,7 @@ status_label = "documented"
 title = "SMS retrieval notice"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-valid = "Only the plan's decision under this effect's own rule, usually together with the handover it announces: verified silence, the friends' quorum, node agreement and a hold with no stand-down. A carrier's delivery report does not mean the recipient read it, and it confirms nothing."
+valid = "Only the plan's decision under this effect's own rule. One cycle carries out a single effect today, so the SMS announces something that already lies at the agreed place. It takes verified silence, the friends' quorum, node agreement and a hold with no stand-down. A carrier's delivery report does not mean the recipient read it, and it confirms nothing."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "The SMS is only a doorbell. It tells the recipient that something is waiting and reminds them where and how to collect it: at a place they know from an earlier agreement, with something only they hold. The message, letter or document itself is never in the SMS."
@@ -902,7 +1077,7 @@ status_label = "documented"
 title = "Team notification"
 use_case_titles = ["Passing a digital archive to a designated recipient", "Missing node agreement leads to a pause", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
-valid = "Only the plan's decision under this effect's own rule. For a team the condition is often milder than for handing over personal things, but it still requires verified silence on healthy channels and a hold. Your inactivity on Slack starts nothing on its own."
+valid = "Only the plan's decision under this effect's own rule. The conditions are the same as for a handover: verified silence on healthy channels, the friends' quorum, node agreement and a hold with no stand-down. Your inactivity on Slack starts nothing on its own."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "The plan posts a prepared message to your team's channel: that you cannot be reached, who now takes over what, and where the runbook for handing over services lives. The team does not lose days guessing why you are not answering."
@@ -937,7 +1112,7 @@ who = "One or two people who know you and can check on you quickly: a partner, a
 words = "Nouzová eskalace Emergency escalation Nouzová eskalace · Upozornění nouzovému kontaktu, že se neozýváš · Emergency escalation · Alerting your emergency contact when you stop answering Output connectors Alert a person or a team"
 
 [[extra.items]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -959,7 +1134,7 @@ use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold that passed with no stand-down. You can set stricter conditions for letters than for practical messages."
 visibility = "recipients"
 visibility_label = "recipients only"
-what = "You write letters to the people who matter to you, one each. The plan keeps them sealed and hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. Each letter reaches only its addressee, once."
+what = "You write letters to the people who matter to you, one each. The plan keeps them sealed and hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. For a letter to be read by its addressee alone, each belongs in a plan of its own: one plan gives all its recipients the same thing today."
 who = "Children, a partner, parents, friends: each addressee gets their own letter and nothing more. They do not learn about the others' letters unless you tell them yourself."
 words = "Osobní dopisy Personal letters Osobní dopisy · Dopisy na rozloučenou, které dostane jen ten, komu patří · Personal letters · Farewell letters that reach only the person they are for Output connectors Deliver content privately"
 
@@ -1346,19 +1521,14 @@ path = "en/connectors/detection/"
 title = "Detection connectors"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.tree]]
 alt = "upozornit-cloveka-nebo-tym"

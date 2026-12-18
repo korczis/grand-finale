@@ -14,8 +14,8 @@ editor = "en/simulate/"
 id = "archive-handover"
 kind = "simulation"
 lang = "en"
-og_alt = "Passing a digital archive to a designated recipient – A Grand Finale card illustrating the made-up people the page is for: Passing a digital archive to a designated recipient: 16 steps, outcome…"
-og_image = "social/en/simulation-archive-handover.png"
+og_alt = "Passing a digital archive to a designated recipient – A Grand Finale card picturing the made-up people the page is for: Passing a digital archive to a designated recipient: 16 steps, outcome…"
+og_image = "social/en/simulation-archive-handover.jpg"
 path = "en/simulate/digital-archive-handover/"
 readers = ["digital-legacy"]
 timeline_alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
@@ -444,6 +444,78 @@ path = "en/simulate/no-answer-after-a-ride/"
 state = "effected"
 state_label = "People told"
 title = "No answer after a motorcycle ride"
+
+[[extra.read_in]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.read_in]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.read_in]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.read_in]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
+[[extra.read_in]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.read_in]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
+
+[[extra.read_in]]
+path = "en/connectors/release/multi-recipient-package/"
+title = "An encrypted package with a separate part for each recipient"
+
+[[extra.read_in]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.read_in]]
+path = "en/connectors/release/photo-and-video-delivery/"
+title = "Family photos and videos for your people, when you no longer can"
+
+[[extra.read_in]]
+path = "en/connectors/release/personal-recording/"
+title = "A voice or video message for your people, for later"
+
+[[extra.read_in]]
+path = "en/connectors/release/cloud-drive-delegation/"
+title = "Giving your people access to a cloud drive folder"
+
+[[extra.read_in]]
+path = "en/connectors/release/object-storage-delivery/"
+title = "Time-limited links to files in S3-compatible storage"
+
+[[extra.read_in]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.read_in]]
+path = "en/connectors/release/sms-retrieval-notice/"
+title = "An SMS that says where to collect a message securely"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
+
+[[extra.read_in]]
+path = "en/connectors/release/personal-letters/"
+title = "Farewell letters that reach only the person they are for"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

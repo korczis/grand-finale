@@ -13,8 +13,8 @@ id = "unknown-is-a-state"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 5
-og_alt = "Ticho není důkaz: co když vypadne spojení? – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí…"
-og_image = "social/cs/lesson-unknown-is-a-state.png"
+og_alt = "Ticho není důkaz: co když vypadne spojení? – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí…"
+og_image = "social/cs/lesson-unknown-is-a-state.jpg"
 path = "akademie/ticho-a-nejistota/"
 prompt = "SMS brána byla mimo provoz a nikdo neodpověděl. Je důvod zahájit předání?"
 readers = ["journalists", "conflict-zones"]
@@ -189,7 +189,7 @@ status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -372,6 +372,18 @@ offset = "+7d1h"
 path = "simulace/vypadek-kontaktu/?step=3#s3"
 timeline = "gen/timeline-channel-outage.svg"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.read_in]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.read_in]]
+path = "konektory/predani/kody-pro-obnovu/"
+title = "Kódy pro obnovu a záložní klíče pro blízké"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

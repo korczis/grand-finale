@@ -15,8 +15,8 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Skupina: Zveřejnění · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Weby, příspěvky, dokumenty a archivy pro kohokoli. Zveřejnění nejde vzít zpět, proto…"
-og_image = "social/cs/facet-release-group-publication.png"
+og_alt = "Skupina: Zveřejnění · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Weby, příspěvky, dokumenty a archivy pro kohokoli. Zveřejnění nejde vzít zpět, proto má…"
+og_image = "social/cs/facet-release-group-publication.jpg"
 path = "konektory/predani/skupina/zverejneni/"
 readers = ["everyone"]
 title_tag = "Skupina: Zveřejnění · Konektory předání · Grand Finale"
@@ -328,6 +328,16 @@ value = "continuity"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.tags]]
 id = "own-rules"

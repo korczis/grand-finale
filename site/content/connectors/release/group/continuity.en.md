@@ -15,8 +15,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Group: Continuity and operations · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Who takes over operations, who is alerted, and what starts again without…"
-og_image = "social/en/facet-release-group-continuity.png"
+og_alt = "Group: Continuity and operations · Release connectors – A Grand Finale card picturing the made-up people the page is for: Who takes over operations, who is alerted, and what starts again without you…"
+og_image = "social/en/facet-release-group-continuity.jpg"
 path = "en/connectors/release/group/continuity/"
 readers = ["everyone"]
 title_tag = "Group: Continuity and operations · Release connectors"
@@ -315,19 +315,24 @@ path = "en/connectors/release/group/publication/"
 value = "publication"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

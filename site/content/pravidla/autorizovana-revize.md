@@ -17,8 +17,8 @@ graph_src = "gen/graph/rule-authorized-revision.cs.json"
 id = "authorized-revision"
 kind = "rule"
 lang = "cs"
-og_alt = "Běží jen autorizovaná revize plánu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru)…"
-og_image = "social/cs/rule-authorized-revision.png"
+og_alt = "Běží jen autorizovaná revize plánu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru)…"
+og_image = "social/cs/rule-authorized-revision.jpg"
 path = "pravidla/autorizovana-revize/"
 proposed = false
 readers = ["whistleblowers", "maintainers-founders"]
@@ -218,6 +218,54 @@ title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.read_in]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.read_in]]
+path = "konektory/predani/vydani-na-githubu/"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+
+[[extra.read_in]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.read_in]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
+[[extra.read_in]]
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.read_in]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.read_in]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-ssh-pristupu/"
+title = "SSH přístup k serverům pro nástupce bez sdílení klíče"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

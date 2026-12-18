@@ -18,8 +18,8 @@ id = "team-chat-check-in"
 kind = "connector"
 lang = "en"
 lead = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
-og_alt = "Check in from Slack or Discord – A Grand Finale card illustrating the made-up people the page is for: Proposed. A Slack or Discord bot sends you a challenge and you reply with its code. A green dot…"
-og_image = "social/en/connector-team-chat-check-in.png"
+og_alt = "Check in from Slack or Discord – A Grand Finale card picturing the made-up people the page is for: Proposed. A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a…"
+og_image = "social/en/connector-team-chat-check-in.jpg"
 path = "en/connectors/detection/slack-discord-check-in/"
 readers = ["self-hosters", "family-friends"]
 role = "transport"
@@ -32,6 +32,97 @@ status = "proposed"
 status_label = "proposed"
 title_tag = "Check in from Slack or Discord · Grand Finale"
 view = "reference"
+
+[extra.article]
+characters = 5300
+checklist = ["Beside each of your ways write whose it is: yours, your employer's or a community admin's.", "Keep at least two ways in the plan that will outlive your last day at work.", "Ask the admin who may read direct messages and what happens to an account when somebody leaves.", "Look where your signing key is kept. It should not be on the company laptop.", "Think over whether you want people at work to know that you have such a plan at all."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/matrix-check-in/"
+title = "Check in over Matrix in an encrypted room"
+
+[[extra.article.links]]
+path = "en/rules/authorized-revision/"
+title = "Only an authorized plan revision runs"
+
+[[extra.article.links]]
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
+
+[[extra.article.links]]
+path = "en/feedback/friends-asked/"
+title = "Friends asked: try to reach them and sign the result"
+
+[[extra.article.links]]
+path = "en/simulate/activity-is-not-proof/"
+title = "Simulation: Activity is not confirmation"
+
+[[extra.article.links]]
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
+[[extra.article.links]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.article.questions]]
+a = "Yes, and the plan cannot tell, because both the code and the account fit. Mostly it will be a silly joke, but the result is the same: the [cycle closes](/grand-finale/en/glossary/#complete) and says nothing about you. Lock your screen, and if you want more certainty, have a way with a signature in your plan."
+q = "Could a colleague answer from my unlocked computer?"
+
+[[extra.article.questions]]
+a = "Decide by which one you will leave later. People leave a job once and all at once, and a community slowly and often without a goodbye. So with Slack watch for the last day, and with Discord for whether you still go there at all."
+q = "Is Slack or Discord better?"
+
+[[extra.article.sections]]
+body = """
+The sample [plan](/grand-finale/en/glossary/#plan) asks on a Monday morning, and for a work chat that is a good hour. Marek opens Slack anyway, to find out what broke over the weekend. He finds the check-in between a question about an invoice and an invitation to a meeting, sends the bot the code, and soon forgets about it. One can answer like this for years.
+
+Now imagine a different week. Marek is on holiday, he turns notifications off, and Slack on his phone is obediently quiet. He is right to do it, that is what holidays are for. But he has put the check-in aside as well. The [window](/grand-finale/en/glossary/#window) is 7 days long, and while he misses it, the green dot on his work computer stays lit. The plan does not care: a computer that [reports in by itself](/grand-finale/en/connectors/detection/scheduled-heartbeat/) is not Marek.
+
+On Discord it tends to be the other way round. People go there in the evening and at weekends, and during exams perhaps not at all. So before you send a check-in to a chat, look at your year and not at your day. A way that you switch off with relief each time you want to rest cannot be the main one."""
+id = "article-day"
+title = "A check-in between a meeting and lunch"
+
+[[extra.article.sections]]
+body = """
+With most ways you ask how reliable they are. Here, ask whose it is. Slack belongs to the company, a Discord server to whoever founded it. Both can take your access away without warning, and both have to allow the bot first. With a community it is also enough for the founder to tire of it, and the server is gone, bot and all. Asking for the bot has a social price too: the admin learns that some plan regularly asks whether you are around. In one place that stirs interest, in another gossip.
+
+With a private [e-mail](/grand-finale/en/connectors/detection/email-check-in/) there is none of this. You ask nobody's leave, and it stays with you after you resign. [Matrix](/grand-finale/en/connectors/detection/matrix-check-in/) feels much like Slack to use, except that the server can be yours. Either is a better foundation.
+
+So when does a work chat make sense? As a third way, once you have two of your own. It raises the chance that you notice the check-in. But the plan counts how many ways work, not whose they are: a running Slack can make up for one of your own that is down, and then the silence counts. And adding it means changing the plan and [signing it again](/grand-finale/en/rules/authorized-revision/). And if what you mainly want is for the team to learn that something was left undone, you are probably after the opposite direction: an [alert to the team](/grand-finale/en/connectors/release/team-escalation/)."""
+id = "article-choose"
+title = "Whose channel it is"
+
+[[extra.article.sections]]
+body = """
+Say that Marek hands in his notice. On his last afternoon he returns the laptop and the phone, signs a form and goes home. By evening they have closed his Slack, his company mail and his number. He had three ways in his plan, and all of them belonged to one employer. On paper they looked independent.
+
+What does the plan make of it? That depends on what is being watched. If the test is whether a message can get to Marek himself, it shows a way that is out of reach. If it only looks at whether Slack is running, it shows a healthy service, because Slack runs on, just without Marek. Then the silence starts to count and the plan [asks his friends](/grand-finale/en/feedback/friends-asked/). Nothing terrible, one of them will probably ring him. It is only a pity to alarm people over a returned laptop.
+
+A forgotten key is worse. If it was on the computer you have just handed in, you have nothing with which to change the plan or stand it down, and whoever took the computer can sign as you. So before you hand anything in, register a new key, adjust the ways and sign the new version. The warning is clear and comes in good time. It is the day you start thinking about leaving."""
+id = "article-trouble"
+title = "Your last day at work closes everything at once"
+
+[[extra.article.sections]]
+body = """
+There is no bot for Slack or Discord, and today's version does not even simulate this way. But it does show you how little a lively account means. In the [simulation of automatic activity](/grand-finale/en/simulate/activity-is-not-proof/) Tomáš gains commits and a scheduled post, and still the window ends without an answer. A green dot would fare no better. What the plan does with such [traces](/grand-finale/en/glossary/#trace) is described on the page about [recorded activity](/grand-finale/en/activity/activity-ignored/).
+
+Draw three columns on paper: the way, whose it is, what ends it. Fill in your e-mail, phone, chat and the place where you keep your key. If a name that is not yours repeats in the middle column, count all those rows as one way. They will disappear together.
+
+Within a team a plain agreement will do for now. If somebody who is not on holiday is not heard from by the next day, someone rings them, and everybody knows beforehand who that is. It needs neither a bot nor an admin. And if a whole project hangs on you, not just your presence at a meeting, go on to the page for [maintainers and founders](/grand-finale/en/for/maintainers-and-founders/)."""
+id = "article-today"
+title = "A table with three columns"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -232,16 +323,6 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
-
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
@@ -253,7 +334,7 @@ title = "Answer the challenge"
 [extra.text]
 configure = ["Ask the admin to allow the plan's bot.", "Pair your account with the plan using the code from setup.", "Choose how often a challenge comes and how long you have to answer.", "Add a channel that stays with you after you leave the workspace, such as email."]
 demo = "No simulation covers this channel yet. That routine activity does not confirm the cycle is shown by the automated activity simulation with commits, scheduled posts and a link scanner."
-failure = "When the platform is down, the bot was removed or your account closed, and the observer records it, the window ends as unknown and the plan waits. What you post in the workspace after the window closes is recorded as late. A reply from another account is refused."
+failure = "When the platform is down, the bot was removed or your account closed, and the observer records it, the window ends as unknown and the plan waits. What you post in the workspace after the window closes does not confirm the cycle, but a valid answer still stops it until the hold ends. A reply from another account is refused."
 inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your reply to the bot carrying that code"]
 interacts = "Works as one of several channels. Team notifications and escalations in the same workspace are separate release connectors and have nothing to do with confirmation."
 name = "Slack or Discord check-in"
@@ -277,7 +358,7 @@ id = "q1"
 q = "Does being online count?"
 
 [[extra.text.faq]]
-a = "Then this channel ends with your account. The plan sees it as an unreachable channel, not as your silence, so set up a channel that stays with you as well."
+a = "Then this channel ends with your account. Until somebody reports it as unreachable, the service looks healthy and the silence may count. So set up a channel that stays with you as well, and change the plan once you have left."
 id = "q2"
 q = "What if I leave the company?"
 

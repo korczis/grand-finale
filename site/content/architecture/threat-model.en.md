@@ -15,8 +15,8 @@ graph_src = "gen/graph/arch-threat-model.en.json"
 id = "threat-model"
 kind = "architecture"
 lang = "en"
-og_alt = "Threat model and privacy – A Grand Finale card illustrating the made-up people the page is for: What the system protects against and what it does not: forged and replayed evidence, outages, coercion…"
-og_image = "social/en/architecture-threat-model.png"
+og_alt = "Threat model and privacy – A Grand Finale card picturing the made-up people the page is for: What the system protects against and what it does not: forged and replayed evidence, outages, coercion…"
+og_image = "social/en/architecture-threat-model.jpg"
 path = "en/architecture/threat-model/"
 question = "What does Grand Finale protect against, and what not?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -62,6 +62,58 @@ path = "en/"
 [[extra.crumbs]]
 label = "Mechanisms and principles"
 path = "en/architecture/"
+
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/blockchain-signed-message/"
+title = "Checking in with a message signed by your wallet key"
+
+[[extra.read_in]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.read_in]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
+
+[[extra.read_in]]
+path = "en/connectors/release/ssh-key-handover/"
+title = "SSH access to your servers without sharing your key"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.sources]]
 path = ".ai/repo/adrs/0009-threshold-custody.md"

@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
-og_alt = "Provozní předání: kdo převezme servery a služby – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a…"
-og_image = "social/cs/connector-operational-handover.png"
+og_alt = "Provozní předání: kdo převezme servery a služby – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a…"
+og_image = "social/cs/connector-operational-handover.jpg"
 path = "konektory/predani/provozni-predani/"
 readers = ["self-hosters", "maintainers-founders", "family-business"]
 reversibility = "revocable"
@@ -37,6 +37,93 @@ title_tag = "Provozní předání: kdo převezme servery a služby · Grand Fina
 view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[extra.article]
+characters = 4527
+checklist = ["Týden si zapisuj každý zásah do provozu, i ten na dvě kliknutí.", "U každé služby si poznamenej, na čí e-mail chodí obnova hesla a z čí karty se platí.", "Rozděl seznam na to, co má nástupce vědět, a na to, co má smět.", "Domluv se s ním, kdo zavolá komu, kdyby ses vrátil uprostřed předání.", "Nech ho obnovit jednu zálohu podle tvých poznámek a nepomáhej mu.", "Dej jeho jméno na seznam věcí, které se kontrolují, když někdo odchází z firmy."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-ssh-pristupu/"
+title = "SSH přístup k serverům pro nástupce bez sdílení klíče"
+
+[[extra.article.links]]
+path = "udalosti/odvolani-prijato/"
+title = "Odvolání přijato: tvůj podpis cyklus zastaví"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.article.links]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.questions]]
+a = "Urči jednoho, kdo začíná, a druhého jako náhradníka, a oběma napiš, kdo je kdo. Dva lidé se stejnou rolí a bez pořadí budou buď opravovat tutéž věc proti sobě, nebo každý počká, až se do toho pustí ten druhý."
+q = "Mám určit dva nástupce, aby se aspoň jeden ozval?"
+
+[[extra.article.questions]]
+a = "Ukaž jim místo serverů účet: co přestane fungovat první den, kdo si toho všimne a kolik lidí bude volat. Když ani potom nikdo nechce být nástupcem, je poctivější najmout firmu zvenčí než zapsat do plánu někoho, kdo neví, že tam je."
+q = "Co když o mém provozu nikdo ve firmě nic nechce slyšet?"
+
+[[extra.article.sections]]
+body = """
+Zeptej se správce, co tenhle týden udělal pro provoz, a řekne: nic, všechno běží. Pak si to zkus zapisovat. V pondělí potvrdíš platbu za doménu, protože jinak by neprošla. Ve středu restartuješ tiskový server, jako každou středu. Ve čtvrtek přijde do tvé soukromé schránky zpráva, že poskytovatel mění adresu. Přečteš ji, opravíš jeden řádek a zapomeneš na ni.
+
+Právě z takových drobností se skládá provoz, který „běží sám“. Žádnou z nich nenajdeš v přehledu serverů, a přitom bez nich se to za pár týdnů začne sypat. Ne s rachotem, ale postupně, a nástupce nebude vědět proč.
+
+Pro přehled, který by [plán](/grand-finale/slovnik/#plan) jednou předal, je proto týden zápisků lepší než nákres sítě. Ukáže i to, co držíš jen ty osobně: kartu, schránku, telefon pro potvrzovací kód. Kdo se o servery stará úplně sám, najde podobné otázky na stránce pro [lidi, kteří si plán provozují sami](/grand-finale/pro-koho/integratori/)."""
+id = "article-day"
+title = "Týden, ve kterém prý nic neděláš"
+
+[[extra.article.sections]]
+body = """
+Tohle jsou dvě různá předání a dost často ti stačí to první. Když má kolega vlastní přístupy a chybí mu jen znalosti, pošli mu [popis provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/). Je to text, nikomu nedává moc a jeho předání umí aspoň zkusit i simulace s vymyšleným dokumentem. Když naopak všechno zná, ale nemá kam se přihlásit, potřebuje [přístup vlastním klíčem](/grand-finale/konektory/predani/predani-ssh-pristupu/).
+
+Provozní předání spojuje obojí, a proto je na něm potřeba víc opatrnosti. S rolí u hostingu dostane nástupce i cizí data: objednávky, adresy, vzkazy zákazníků. Ti lidé o něm nikdy neslyšeli. Roli mu jde vzít, ale co viděl nebo si stáhl, to mu z hlavy ani z disku nikdo nevymaže.
+
+Mysli i na nástupce samotného. Dostává odpovědnost dřív než smlouvu, a možná v týdnu, kdy má vlastní starosti. Začni proto nejmenší rolí, se kterou se dá provoz udržet při životě. Právo mazat, měnit majitele nebo platit za víc služeb může počkat, až se spolu domluví lidé."""
+id = "article-choose"
+title = "Má nástupce vědět, nebo smět?"
+
+[[extra.article.sections]]
+body = """
+Předání proběhlo, nástupce pracuje. O pár dní později otevřeš notebook v hotelu a vidíš, že se někdo přihlásil na tvůj server. Vypadá to jako útok. Změníš hesla a zablokuješ ho. On v tu chvíli přesouvá databázi a spojení mu spadne v polovině. Oba jste jednali rozumně a škodu odnesou zákazníci.
+
+Plán do toho nevstoupí. Pro něj už je konec a tvoje pozdní [odvolání](/grand-finale/slovnik/#stand-down) [jen zapíše](/grand-finale/udalosti/odvolani-prijato/). Role sama nezmizí, musí ji odebrat člověk. A tvoje vlastní přístupy mezitím mohl nástupce podle domluvy zrušit.
+
+Pomůže jediná věta na prvním řádku přehledu: „Když se vrátím, na nic nesáhnu, dokud spolu nepromluvíme. Do té doby rozhoduješ ty.“ Druhá taková past je pošta. Nástupce má roli, ale obnova hesla pořád chodí tobě, takže ho první zapomenuté heslo zastaví. Totéž platí o doméně, která má [vlastní pravidla registrátora](/grand-finale/konektory/predani/predani-domeny-a-dns/). Projdi s ním služby jednu po druhé a u každé se zeptej, kdo by dostal dopis. U vzorového projektu trvá [lhůta před předáním](/grand-finale/scenare/predani-projektu-nastupci/) 72 hodin. I takový čas navíc může rozhodnout, jestli se stihneš ozvat dřív, než budete správci dva."""
+id = "article-trouble"
+title = "Vrátíš se a správci jsou dva"
+
+[[extra.article.sections]]
+body = """
+Žádnou roli dnes plán nezapne, ani ve zkoušce. Simulace umí předat jen vymyšlený dokument, jak ukazuje [Janin archiv pro bratra](/grand-finale/simulace/predani-digitalniho-archivu/). Podívej se v ní na dobu před předáním a zkus si říct, co by se s tvým provozem stalo, než se k němu vůbec někdo dostane.
+
+Mnohem víc ti řekne odpoledne s kolegou. Dej mu své poznámky, posaď ho k počítači a popros ho, aby na zkušební stroj obnovil včerejší zálohu. Ty seď vedle a mlč. Každé místo, kde se na tebe otočí, je díra v přehledu. Zapiš ji, neodpovídej hned. Napoprvé jich bývá překvapivě hodně.
+
+Pak vyřeš, co nemusí čekat na žádný plán: druhého člověka u registrátora domény, společnou schránku pro faktury, jeho vlastní účet u hostingu. Jakmile tohle existuje, zbude na plán jen okamžik, kdy má nástupce převzít řízení. A kdykoli se něco z toho změní, musí se [schválit nová verze plánu](/grand-finale/pravidla/autorizovana-revize/), jinak by ukazoval na člověka, který už ve firmě nepracuje."""
+id = "article-today"
+title = "Hodina, ve které budeš mlčet"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -339,6 +426,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
 [[extra.related]]
 description = "Na tvé servery se dostane nástupce vlastním klíčem: plán přidá jeho veřejný klíč, tvůj soukromý klíč nikam neputuje. Po převzetí se tvůj klíč odebere."
 family = "release"
@@ -440,24 +531,9 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#predat-spravu-nebo-spustit-postup"
@@ -466,7 +542,7 @@ title = "Předat správu nebo spustit postup"
 [extra.text]
 configure = ["Sepiš, co provozuješ, kde to běží a na čem to závisí.", "Domluv se s nástupcem a připrav mu u služeb role s co nejmenšími právy.", "Přístupy k serverům a API řeš zvlášť, jeho vlastními klíči.", "Přehled pravidelně obnovuj; každá změna je nová schválená revize plánu."]
 demo = "Simulace předání archivu ukáže cestu od ticha přes potvrzení přátel a shodu koordinátorů až k ochranné lhůtě. Provozní předání by stálo na téže cestě, ale simulace ho zatím nemodeluje."
-failure = "Bez dostatečných důkazů se nic nepředá. Když se některou roli nepodaří aktivovat, zapíše se to a zkusí znovu; aktivace téže role podruhé nic nezmění."
+failure = "Bez dostatečných důkazů se nic nepředá. Když se některou roli nepodaří aktivovat, zapíše se to. Opakovat ji dnešní verze neumí; pozdější pokus by neškodil, protože aktivace téže role podruhé nic nezmění."
 inputs = ["přehled provozu", "seznam rolí pro nástupce", "rozhodnutí plánu"]
 interacts = "Bývá prvním krokem, za kterým následují předání SSH přístupu a API tokenů. Upozornění týmu může jít dřív, aby lidé věděli, co se děje."
 name = "Provozní předání"

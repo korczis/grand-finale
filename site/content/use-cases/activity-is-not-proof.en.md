@@ -16,8 +16,8 @@ id = "activity-not-proof"
 inputs = ["A Git commit", "A scheduled post", "A chain transaction", "A link fetch by a scanner"]
 kind = "use_case"
 lang = "en"
-og_alt = "Activity is not confirmation – A Grand Finale card illustrating the made-up people the page is for: Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms…"
-og_image = "social/en/use-case-activity-not-proof.png"
+og_alt = "Activity is not confirmation – A Grand Finale card picturing the made-up people the page is for: Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the…"
+og_image = "social/en/use-case-activity-not-proof.jpg"
 outcome = "Activity is recorded and ignored, the scanner's link fetch is rejected; without a [friends' quorum](/grand-finale/en/glossary/#quorum) the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/activity-is-not-proof/"
 readers = ["journalists", "researchers"]
@@ -35,6 +35,143 @@ description = "Learn why a valid response must answer a fresh challenge and why 
 id = "confirmation-is-evidence"
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
+
+[extra.article]
+characters = 7659
+checklist = ["List everything that runs for you by itself: backups, posts, payments, out-of-office replies.", "For each item ask whether it would keep running if you did not sit down at a computer for a month.", "Remember that clicking a link is not an answer. You are done only when the plan has accepted a code or a signature.", "Tell your friends that a fresh post is no reason to sign that they reached you.", "Before you set a rule that stops on activity, work out how often it would stop for you."]
+minutes = 8
+outside = []
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.links]]
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
+[[extra.article.links]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.article.links]]
+path = "en/simulate/activity-is-not-proof/"
+title = "Simulation: Activity is not confirmation"
+
+[[extra.article.links]]
+path = "en/features/evidence-verification/"
+title = "Evidence verification"
+
+[[extra.article.links]]
+path = "en/actions/stand-down/"
+title = "Stand down: your signature stops the cycle until the hold ends"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.article.links]]
+path = "en/features/rhai-policies/"
+title = "Your own plan rules"
+
+[[extra.article.questions]]
+a = "No. Only an answer to the check-in or a [stand-down signed with your key](/grand-finale/en/actions/stand-down/) stops it, until the hold ends. If you are online and know that the plan is running, do not count on being noticed somewhere. Answer it."
+q = "Will my activity at least stop a handover?"
+
+[[extra.article.questions]]
+a = "Because nothing in it shows that you know of the check-in. It may have been written a month ago and gone out only today. Add a signed answer to the repository and you are done. How to do that is shown under [answering with a signed commit](/grand-finale/en/connectors/detection/signed-git-commit/)."
+q = "But I really did write that commit. Why does it not count?"
+
+[[extra.article.questions]]
+a = "No. The plan does not conclude that you are ignoring it, nor that something has happened. The request to your friends does not change because of it, and your late answer counts as it always would. The activity stays as no more than a line in the record."
+q = "Does it count against me that I was active and did not answer?"
+
+[[extra.article.questions]]
+a = "So that nobody has to argue later about whether it knew. A line in the record shows that it saw the commit and why it did not build on it. The number of such traces can also be read by [a rule of your own](/grand-finale/en/features/rhai-policies/), if you want the plan to be more careful when they appear."
+q = "Why does the plan write activity down if it does not count it?"
+
+[[extra.article.sections]]
+body = """
+The most important [trace](/grand-finale/en/glossary/#trace) came first and is the least striking of them all. Only 3 hours after the [cycle](/grand-finale/en/glossary/#cycle) began, something visited the link from the e-mail. No person was involved, only a scanner that checks mail before anybody sees it.
+
+Now imagine a plan that would be content with an opened link. The cycle would have closed that morning without Tomáš lifting a finger. After 14 days, again. And then once more. Such a plan would be happy for ever and would never ask about anything, because a scanner is more dependable than any human being. Nor would the fault show, since every light would be green.
+
+This is the moment that decides whether the plan looks after Tomáš or after his mail server. The rule that [activity is not a confirmation](/grand-finale/en/rules/activity-is-not-confirmation/) is not extra strictness. Without it the rest of the plan would have nothing to do."""
+id = "article-point"
+title = "Three hours, and the machine is done"
+
+[[extra.article.sections]]
+body = """
+The plan wrote down the commit, the post and the payment and let them be. The opened link it refused. The difference makes sense: the first three have nothing to do with the check-in, whereas the scanner touched it and could therefore pass for an answer. The page about [recorded activity](/grand-finale/en/activity/activity-ignored/) goes into detail.
+
+Nor does an opened link even say that Tomáš knows of the message. It says only that the mail server looked it over. The message could have ended up in spam or been buried under fifty others, and the scanner would have visited the link just the same. Anyone concluding that Tomáš read it and let it lie would do him an injustice. The plan draws no such conclusion, and neither should you when you read a record like this.
+
+Notice that the plan does not claim Tomáš was not behind it all. He may have been. It simply cannot be told, so the choice is between two errors. If activity is counted wrongly, nobody ever learns anything. If it is wrongly left out, three [friends](/grand-finale/en/glossary/#friend) get a needless question. A single phone call puts the second error right.
+
+An objection suggests itself: one trace is not much, but what about three together? Yet traces add up only if they do not depend on one another. The commit, the post and the payment may all come from a single computer that someone once set up and has not switched off since. Then there are not three witnesses but one who speaks three times. From outside the plan cannot tell the difference, so it will not start believing the tenth trace either.
+
+So after 7 days both were true at once: there was plenty going on around Tomáš, and Tomáš was silent. The ways to him had worked, so the silence counted. The sample plan's rule knew about the three traces and asked the friends all the same. A more careful rule would have stopped at the same contradiction and not asked the friends at all. How such reasoning works in another case, you will find in the [scenario](/grand-finale/en/glossary/#scenario) with the [cautious version of the plan](/grand-finale/en/use-cases/cautious-policy/)."""
+id = "article-reasons"
+title = "Two mistakes, one of them far more costly"
+
+[[extra.article.sections]]
+body = """
+From outside, Tomáš was in plain view all week. Anyone following his repository saw work. Anyone following his profile on social media saw a post. The plan added no sign that something did not fit, because only its own record knows.
+
+Ana, Ben and Cyril got a request that seemed to contradict all this. None of them signed anything. Why, the plan does not know. Perhaps a new commit put them at ease, perhaps they were away, perhaps they left it for tomorrow. In the record all three reasons look the same: an empty space. The plan wrote neither "they reached him" nor "they did not" into it, and so it stopped.
+
+The trickiest view is that of Tomáš himself. Say he had opened the message, clicked the link and been interrupted at that very moment. The plan would have refused it just as it refused the scanner, because it cannot tell the two apart. But Tomáš would have felt that he had answered. He would have heard of the mistake only from his friends. So it pays to know [what an answer has to fulfil](/grand-finale/en/rules/deliberate-confirmation/)."""
+id = "article-seen"
+title = "If Tomáš had clicked the link himself"
+
+[[extra.article.sections]]
+body = """
+The commit in this story was good for nothing. Yet a step to the side it would have been decisive. Had Tomáš put a signed answer to the check-in into that same repository, the cycle would have closed and the other traces would have been mere noise around it. That is exactly what Klára does in the scenario of a [regular check-in](/grand-finale/en/use-cases/regular-check-in/). Neither the place nor the tool matters. What matters is whether the message speaks to the question that was asked.
+
+In the other direction it may come as a surprise. Had two friends signed that they could not get [hold](/grand-finale/en/glossary/#hold) of Tomáš, the plan would have gone on to the nodes and the hold. Commits could have kept piling up merrily in the meantime and would have stopped nothing at all. The road it would have taken is the one you see in the [handover of a family archive](/grand-finale/en/use-cases/digital-archive-handover/).
+
+Nor did the noise around Tomáš help with something you might expect. A fresh commit does not show that the way through the repository worked for the whole [window](/grand-finale/en/glossary/#window). Somebody else reports that to the plan. Had such reports been missing for two ways, the window would have ended as [unknown](/grand-finale/en/glossary/#unknown) and nobody would have asked the friends, just as in a [contact outage](/grand-finale/en/use-cases/contact-outage/).
+
+And the most ordinary ending? Cyril picks up the phone, Tomáš laughs that he forgot, and Cyril signs it. [One signature like that](/grand-finale/en/use-cases/friend-confirmation/) would have been enough."""
+id = "article-otherwise"
+title = "The same repository, with an answer inside"
+
+[[extra.article.sections]]
+body = """
+Try for a moment to think of yourself as a stranger. Of all the traces you have left in the last few days, which did you really make yourself? Not the nightly backup. Not the scheduled post either. Perhaps surprisingly little remains. And the more you have automated, the harder it is for others to read from it how you really are.
+
+The choice of a rule follows from that too. Stopping at every contradiction sounds sensible. But if you have a nightly backup, there is a contradiction in every window. After the first miss such a plan would always stop and would never ask your friends. So for someone with noisy automation the sample rule is better than the cautious one.
+
+Nor may a machine borrow your signature. How to keep your own key apart from the key of your instruments is described on the page for [researchers](/grand-finale/en/for/field-researchers/), who face this with a measuring station.
+
+This version only simulates. It does not look at your accounts, and all the traces in the run are made up. Go through them [in the simulation](/grand-finale/en/simulate/activity-is-not-proof/) and put something of your own in place of each. [Evidence verification](/grand-finale/en/features/evidence-verification/) then explains why that would not pass either."""
+id = "article-yours"
+title = "How much noise you leave behind"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -185,7 +322,7 @@ label = "Use cases"
 path = "en/use-cases/"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -583,6 +720,30 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 edges = ["", "", "step-3:window", "step-4:window", "step-5:window", "step-6:window", "challenge:window", "window:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
 nodes = ["challenge", "challenge", "step-3", "step-4", "step-5", "step-6", "window", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
+
+[[extra.read_in]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.read_in]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-pages-publication/"
+title = "A project page on GitHub Pages, published by your plan"
 
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."

@@ -15,8 +15,8 @@ facet_text = "How much harm it would do if the signal or content reached the wro
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Sensitivity: critical sensitivity · Release connectors – A Grand Finale card illustrating the made-up people the page is for: A leak would be irreversible and could endanger people or whole systems…"
-og_image = "social/en/facet-release-sensitivity-critical.png"
+og_alt = "Sensitivity: critical sensitivity · Release connectors – A Grand Finale card picturing the made-up people the page is for: A leak would be irreversible and could endanger people or whole systems. So…"
+og_image = "social/en/facet-release-sensitivity-critical.jpg"
 path = "en/connectors/release/sensitivity/critical/"
 readers = ["everyone"]
 title_tag = "Sensitivity: critical sensitivity · Release connectors"
@@ -494,6 +494,11 @@ title = "People you trust"
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
 id = "silence"

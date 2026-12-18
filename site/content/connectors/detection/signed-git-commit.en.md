@@ -18,8 +18,8 @@ id = "git-signed-commit"
 kind = "connector"
 lang = "en"
 lead = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
-og_alt = "Checking in with a signed Git commit – A Grand Finale card illustrating the made-up people the page is for: Simulated. Check in the way you already work: a signed commit that answers one specific…"
-og_image = "social/en/connector-git-signed-commit.png"
+og_alt = "Checking in with a signed Git commit – A Grand Finale card picturing the made-up people the page is for: Simulated. Check in the way you already work: a signed commit that answers one specific…"
+og_image = "social/en/connector-git-signed-commit.jpg"
 path = "en/connectors/detection/signed-git-commit/"
 readers = ["self-hosters", "journalists", "maintainers-founders"]
 role = "authenticator"
@@ -43,6 +43,97 @@ id = "channel.git.signed"
 label = "registered, inert"
 status = "inert"
 summary = "Signed responses on a Git host. Inert: key custody and host attestation pending."
+
+[extra.article]
+characters = 4805
+checklist = ["Try whether your signing key will sign a commit without you touching anything.", "Print the signature of the latest commit on the main branch and read whose key is really on it.", "Choose a small separate repository for the answers, one nobody else writes to.", "Keep a way with a code in the plan too, one you can manage without your own computer.", "Play the forged answers and say for each what it lacked."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/passkey-check-in/"
+title = "Checking in with a passkey, no password"
+
+[[extra.article.links]]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.article.links]]
+path = "en/simulate/forged-replies/"
+title = "Simulation: Forged and replayed replies"
+
+[[extra.article.links]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.article.questions]]
+a = "Assume that you cannot. A commit made in the browser is signed by the site at best, because your key is not there. The plan would see a foreign signature and would not count the answer. Keep a way with a code in the plan for such moments."
+q = "Can I answer from the web editor when I have no computer?"
+
+[[extra.article.questions]]
+a = "No. The site will show your commits as verified, but the plan goes by the key written in the plan itself. A new key means a new version of the plan with your signature under it. Settle that before you throw the old key away."
+q = "Is it enough to add a new key to the account where my repository is?"
+
+[[extra.article.sections]]
+body = """
+If you have signing switched on in Git, you sign everything: a fixed typo, a new version of a library, and the commit labelled "this time for sure". The signature is no longer a decision, it is a setting of your computer. So with a commit the [plan](/grand-finale/en/glossary/#plan) looks not only for the key but also for the check-in in its message. Only that makes it a [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/).
+
+In an [ordinary cycle](/grand-finale/en/use-cases/regular-check-in/) Klára answered after 2 days. It took no new app and no extra password. You need not even change a file. Git can make an empty commit, so there is no need to invent an edit just to have something to sign.
+
+Mind the last step. A commit that stayed on your laptop was seen by nobody. If you work on the train and push your changes at home, the history shows Friday's date, but the plan counts the moment it receives the commit. In everyday work that makes no difference. Here, a [branch](/grand-finale/en/glossary/#branch) you never pushed can look exactly like silence."""
+id = "article-day"
+title = "A hundred signatures and one that counts"
+
+[[extra.article.sections]]
+body = """
+For some people that is a silly question, for others sadly not. But the answer matters. A commit suits people who have the computer with their key at hand even in a week when they are not working. For everyone else this way disappears exactly when the holiday starts and comes back with the first meeting.
+
+An [e-mail check-in](/grand-finale/en/connectors/detection/email-check-in/) can be dealt with from a borrowed computer, because copying a code is enough. A commit cannot. Without your key you are only a guest on somebody else's machine. So you give up freedom on the road, and gain an answer that nobody who merely reads your mail can write for you. A [passkey](/grand-finale/en/connectors/detection/passkey-check-in/) would sign from your phone and ask for no terminal. But it is still a proposal, while a signed answer through Git can already be checked in the simulation.
+
+Often it works best to have the commit for ordinary weeks and a code for the rest. Just do not tell yourself that the plan is then locked by a signature. As long as the code stays in it, the code is enough to answer too."""
+id = "article-choose"
+title = "Do you open a repository on holiday?"
+
+[[extra.article.sections]]
+body = """
+Ondra's main branch has a rule that nobody writes to it directly. So he sends his answer as a pull request. A colleague approves it, and the site that hosts the repository squashes it into one new commit. The message is right and the author is still Ondra. But the signature now belongs to the site, or is missing altogether. The original commit with Ondra's key never entered the branch. By the design such an answer would not count, and yet it may carry a green "verified" mark.
+
+The strictness is in order. Anyone can set the author's name in Git to whatever they like. That is why [evidence rests on the key](/grand-finale/en/rules/evidence-binding/) and not on the name. A branch that somebody rebases ends the same way: new commits are made, and your old signature is not on them.
+
+You notice at once if you look at the signature on the watched branch itself after the merge. Better still, answer in a repository where nothing is ever merged. And if you find out only after the deadline, send the right commit all the same. A [valid late answer](/grand-finale/en/use-cases/late-reply/) stops the [cycle](/grand-finale/en/glossary/#cycle) until the [hold](/grand-finale/en/glossary/#hold) ends."""
+id = "article-trouble"
+title = "Right text, right name, somebody else's signature"
+
+[[extra.article.sections]]
+body = """
+Nobody watches a real repository yet, today's version only simulates an answer through Git. But you can try the signing with ordinary Git. Create a private repository, put an empty signed commit in it and push it. Then fetch it on another computer and have the signature checked. You may find that the other computer does not know your key and can tell you nothing.
+
+Watch your own hands while you do it. If the signature makes itself, a script that gets into your account can make it too. For fixed typos that is fine, for an answer to the plan it is not. So it is worth [registering another key for the plan](/grand-finale/en/actions/register-a-key/) than the one for daily work, best of all on a token that waits for a touch.
+
+Then play the [forgeries sent in Petra's name](/grand-finale/en/simulate/forged-replies/). One of them carries a foreign key, just like Ondra's merged commit. The plan cannot tell whether an attacker was behind it or a helpful colleague. And if it is not only an answer that depends on you but the whole repository, read on at [maintainers and founders](/grand-finale/en/for/maintainers-and-founders/)."""
+id = "article-today"
+title = "A rehearsal with an empty commit"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -116,6 +207,22 @@ title = "Cryptographic key handover"
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/matrix-check-in/"
+title = "Check in over Matrix in an encrypted room"
 
 [[extra.related]]
 description = "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
@@ -238,7 +345,7 @@ title = "Confirm with a signature"
 [extra.text]
 configure = ["Pick the repository and branch you will answer in.", "Register the public half of the key you sign commits with.", "Choose how often a challenge comes and how long the window for an answer stays open.", "Try one timely, one late and one forged answer in the simulation."]
 demo = "The forged and replayed replies simulation shows the host refusing a reply with someone else's signature and an old reply to a past challenge, and why the cycle stays open."
-failure = "When the forge is down or the plan's host cannot see the repository, the silence is not counted as yours: the window ends as unknown and the plan waits. A commit that arrives after the window closes is recorded as late and no longer confirms the cycle."
+failure = "When the forge is down or the plan's host cannot see the repository, the silence is not counted as yours: the window ends as unknown and the plan waits. A commit that arrives after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends."
 inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "a signed commit on the watched branch"]
 interacts = "Usually one of several channels in the same window: a valid answer on any of them is enough. A channel observer watches the channel's health; without one, silence on Git is only unknown."
 name = "Signed Git commit"

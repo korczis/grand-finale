@@ -13,8 +13,8 @@ id = "recipient-and-control"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 6
-og_alt = "Urči příjemce, hranice a možnost odvolání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta…"
-og_image = "social/cs/lesson-recipient-and-control.png"
+og_alt = "Urči příjemce, hranice a možnost odvolání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná…"
+og_image = "social/cs/lesson-recipient-and-control.jpg"
 path = "akademie/prijemce-a-kontrola/"
 prompt = "Ověření proběhla, ale v ochranné lhůtě dorazí platné odvolání. Má předání pokračovat?"
 readers = ["digital-legacy", "whistleblowers"]
@@ -321,6 +321,38 @@ offset = "+10d12h"
 path = "simulace/predani-duverneho-balicku/?step=16#s16"
 timeline = "gen/timeline-cancel-during-hold.svg"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-repozitare/"
+title = "Zveřejnění soukromého repozitáře, když se neozveš"
+
+[[extra.read_in]]
+path = "konektory/predani/osobni-nahravka/"
+title = "Zvukový nebo video vzkaz pro blízké na později"
+
+[[extra.read_in]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-prihlasovacich-udaju/"
+title = "Předání hesla a přihlášení důvěryhodné osobě"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

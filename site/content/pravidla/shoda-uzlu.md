@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-a
 id = "node-agreement"
 kind = "rule"
 lang = "cs"
-og_alt = "Shoda serverů na stejném stavu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín…"
-og_image = "social/cs/rule-node-agreement.png"
+og_alt = "Shoda serverů na stejném stavu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín…"
+og_image = "social/cs/rule-node-agreement.jpg"
 path = "pravidla/shoda-uzlu/"
 proposed = false
 readers = ["motorcycle-riders", "conflict-zones", "self-hosters", "walking-home"]
@@ -558,6 +558,18 @@ title = "Kolo shody koordinátorů: všichni musí vidět totéž"
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
+
+[[extra.read_in]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.read_in]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

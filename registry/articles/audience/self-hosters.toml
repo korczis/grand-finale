@@ -1,0 +1,175 @@
+# Self-hosters: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Pusť si simulaci s vypnutými servery a u každého kroku si řekni, jestli bys rozhodl stejně.",
+  "Sepiš, co mají tvoje servery společné: proud, poskytovatele, účet, zálohu klíčů i noc, kdy se aktualizují.",
+  "Zeptej se jednoho správce mimo firmu, jestli by u sebe jednou nechal běžet třetí server.",
+  "Zkus vlastní pravidlo hlavně na případech, kdy má všechno zůstat stát.",
+  "Poznamenej si, co na tvých strojích skončí samo, když se o ně delší dobu nikdo nepostará.",
+  "Nastav nouzový přístup k heslům. Na žádný plán kvůli tomu čekat nemusíš.",
+]
+en.checklist = [
+  "Run the simulation with the nodes switched off, and at each step ask yourself whether you would have decided the same.",
+  "List what your servers have in common: power, provider, account, the backup of their keys and the night they update.",
+  "Ask one administrator outside the company whether they would host the third node one day.",
+  "Try your own rule mainly on the cases where everything should stay put.",
+  "Note what on your machines ends by itself when nobody looks after them for a longer time.",
+  "Set up emergency access to your passwords. You need not wait for any plan to do that.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Nejdřív zjisti, kam plán spadne"
+en.title = "First find out which way the plan falls"
+cs.body = """
+Vít spravuje servery malé firmy a slovům v dokumentaci moc nevěří. „Odolné proti výpadku“ často znamená, že to ještě nikdo nezkusil vypnout. U webu se taková mezera pozná snadno: stránka neběží a někdo zavolá. U plánu, který má jednou něco předat, hrozí horší věc. Všechno běží, jen padne špatné rozhodnutí a nejde vzít zpátky.
+
+Proto se Vít neptá jen na to, jestli plán poruchu přežije. Ptá se, co při ní udělá. Web má po pádu jednoho stroje obsloužit co nejvíc lidí. Tady platí opak: když chybí důvod pokračovat, má se všechno zastavit, i kdyby se kvůli tomu nepředalo nic. Kdo celý život ladí dostupnost, musí tenhle reflex otočit.
+
+Základem je [shoda serverů na stejném stavu](rule:node-agreement). Každý podepíše, jakou verzi plánu vidí, který cyklus a kolo běží a kolik důkazů zatím přišlo. O tom, co je s tebou, nepodepisuje nic. To je věc přátel. Co přesně takový stroj dělá a co mu nepřísluší, popisuje stránka o [koordinátorovi](guide:coordinator).
+"""
+en.body = """
+Vít looks after the servers of a small company and puts little faith in the words of a manual. "Fault tolerant" often means that nobody has tried to switch it off yet. With a website such a gap is easy to spot: the page is down and somebody calls. A plan that is to hand something over one day can do worse. Everything runs, only the decision is wrong and cannot be taken back.
+
+So Vít does not only ask whether the plan survives a fault. He asks what it does in one. When a machine fails, a website should keep serving as many people as it can. Here the opposite holds: when there is no reason to go on, everything should stop, even if that means nothing is handed over. If you have spent years tuning for uptime, you have to turn that reflex around.
+
+The base of it is [node agreement on the same state](rule:node-agreement). Each node signs which version of the plan it sees, which cycle and round is running, and how much evidence has come in so far. It signs nothing about how you are. That is up to your friends. The page about the [coordinator](guide:coordinator) describes what such a machine does and what is none of its business.
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Tři servery, které nespadnou spolu"
+en.title = "Three nodes that do not fail together"
+cs.body = """
+Vzorový plán má tři servery a chce souhlas dvou. Ztrátu jednoho tedy snese, ale jen když ostatní nespadnou ze stejného důvodu. Tři kontejnery na jednom stroji jsou jeden server. Tři virtuální stroje pod jedním účtem zmizí, jakmile neprojde jedna platba. Než začneš cokoli stavět, projdi čtyři věci:
+
+- **Místo.** Každý stroj na jiném proudu a u jiného poskytovatele.
+- **Správce.** Kdo má práva správce na dvou serverech ze tří, má v ruce celou shodu.
+- **Klíče.** Každý server podepisuje svým. Když všechny leží v jedné záloze, stačí ukrást tu zálohu.
+- **Aktualizace.** Nikdy všechny tutéž noc. Společná chyba by je položila najednou.
+
+Druhá půlka nastavení jsou [vlastní pravidla](feature:rhai-policies). Můžeš jimi měnit, kdy se plán zeptá přátel a jak dlouho na ně počká. Platí ale, že [pravidlo navrhuje a plán hlídá meze](rule:policy-proposes-host-enforces). Ve vzoru smí čekání trvat od 1 dne do 7 dnů. Počet podpisů jde jen zvýšit. Pravidlo nevidí hodiny, síť ani soubory, a když selže, plán se zastaví.
+
+Text plánu si přečteš celý a upravíš ho i v [editoru](feature:visual-editor). Je to formulář, nic v něm nenakreslíš. Každá změna obsahu zruší podpis, takže upravený plán čeká, až ho znovu schválíš.
+"""
+en.body = """
+The sample plan has three nodes and wants two of them to agree. It can lose one, then, but only if the others do not fail for the same reason. Three containers on one machine are one node. Three virtual machines under one account vanish when a single payment does not go through. Before you build anything, go through four things:
+
+- **Place.** Each machine on different power and with a different provider.
+- **Administrator.** Whoever has admin rights on two of the nodes holds the whole agreement.
+- **Keys.** Each node signs with its own. If they all sit in one backup, stealing that backup is enough.
+- **Updates.** Never all on the same night. A shared bug would bring them down at once.
+
+The other half of the setup is [your own rules](feature:rhai-policies). With them you can change when the plan asks your friends and how long it waits for them. Still, [the rule proposes and the plan keeps the bounds](rule:policy-proposes-host-enforces). In the sample the wait may take from 1 day to 7 days. The number of signatures can only go up. A rule sees no clock, no network and no files, and when it fails, the plan stops.
+
+You can read the whole text of the plan and change it in the [editor](feature:visual-editor) too. It is a form, so you cannot draw in it. Any change of content voids the signature, and the edited plan waits until you approve it again.
+"""
+
+[[section]]
+id = "course"
+cs.title = "Jak vypadá den, kdy zbyl jediný server"
+en.title = "What a day with a single node left looks like"
+cs.body = """
+Vít mění při zkoušce vždy jen jednu věc. Všechny ostatní podmínky proto nechal splnit: cesty k němu po celých 7 dní fungovaly, on neodpověděl a dva přátelé podepsali, že ho nezastihli. Kdyby plán měl někde slabinu, tady by se ukázala. Do předání chybí už jen shoda a [jeden server na ni zůstal sám](simulation:no-node-agreement).
+
+První kolo trvá 1 den. Server A podepíše, B a C mlčí. Když kolo skončí, otevře se druhé a A musí podepsat znovu, protože souhlas patří vždy jen k jednomu kolu a mezi koly se nesčítá. Dopadne to stejně. Další kolo plán nemá, a tak se zastaví. Ochranná lhůta ani nezačne, takže není co odvolávat.
+
+Totéž se vyplatí projít s drobnou změnou. V jiném běhu se [síť po prvním kole vrátí](use_case:recovery-after-outage) a plán pokračuje. Všimni si tam serveru, který odpověděl včas, ale se starším stavem důkazů. Jeho hlas se nejen nepočítal, celé kolo na něm skončilo. Stačí, aby jeden server ukázal jiný stav dřív, než se dva shodnou, a kolo propadne.
+
+A nakonec to, kvůli čemu Vít přišel. [Simulátor](feature:simulator) přehraje stejný scénář v prohlížeči i v příkazové řádce. Na konci obou běhů stojí otisk celého rozhodnutí. Porovnej je. Když se shodují, oba programy došly ke stejnému výsledku stejnou cestou.
+"""
+en.body = """
+Vít changes only one thing at a time when he tests. So he let every other condition be met: the ways to him worked for all 7 days, he did not answer, and two friends signed that they had not reached him. If the plan had a weak spot, it would show here. Only the agreement is missing, and [one node is left alone with it](simulation:no-node-agreement).
+
+The first round takes 1 day. Node A signs, B and C stay silent. When the round ends a second one opens, and A has to sign again, because an approval belongs to one round only and does not carry over. It ends the same way. The plan has no further round, so it stops. The hold never starts, which leaves nothing to stand down from.
+
+It pays to walk through the same thing with a small change. In another run the [network comes back after the first round](use_case:recovery-after-outage) and the plan goes on. Watch the node there that answered in time but with an older state of the evidence. Its vote not only did not count, it ended the whole round. One node showing a different state before two have agreed is enough for the round to fail.
+
+And finally, what Vít came for. The [simulator](feature:simulator) plays the same scenario in the browser and on the command line. Both runs end with a fingerprint of the whole decision. Compare them. If they match, both programs came to the same result by the same path.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Proti čemu tři servery nepomohou"
+en.title = "What three nodes do not help against"
+cs.body = """
+První slabina jsi ty. Když všechny servery spravuje Vít, chrání ho shoda před poruchou, ne před ztrátou vlastního notebooku s přístupy. Kdo se dostane k němu, dostane se všude. A kdo drží čitelný obsah i možnost ho odeslat, ten se plánu ptát nemusí. [Model hrozeb](architecture:threat-model) to říká otevřeně a lék, tedy obsah šifrovaný pro příjemce a rozdělený klíč, je zatím jen návrh.
+
+Druhá slabina se snadno přehlédne. Plán má fungovat, když se neozýváš, ale běží na strojích, které potřebují právě tebe. Disk se zaplní, certifikát vyprší, karta u poskytovatele přestane platit. Servery pak můžou skončit dřív než čekání. Nic se tím nepokazí, jen se také nic nepředá. Projdi proto výpisy z účtu a zapiš si, co se platí ručně a co sahá na tvoji osobní kartu.
+
+Třetí past je dohled. Vít má na všechno skript, a tak ho napadne nechat skript i odpovídat. Jenže [pravidelný signál ze skriptu](connector:scheduled-heartbeat) dokládá jen to, že běží skript. Kdyby dostal tvůj klíč, plán by to nepoznal a kontrola by ztratila smysl.
+
+Naopak o zkratku kolem přátel se bát nemusíš. Plán, ve kterém k předání vede i jiná než [bezpečná cesta](rule:safe-path-to-action), se vůbec nepřijme, a za běhu se totéž ověří znovu.
+"""
+en.body = """
+The first weak spot is you. If Vít runs all the nodes, agreement protects him from a fault, not from losing his own laptop with all the logins on it. Whoever gets into that gets in everywhere. And whoever holds readable content and the means to send it need not ask the plan at all. The [threat model](architecture:threat-model) says so openly. The cure, content encrypted for the recipient and a split key, is only a proposal so far.
+
+The second weak spot is easy to miss. The plan should work when you are silent, but it runs on machines that need you of all people. A disk fills up, a certificate runs out, the card at the provider stops working. The nodes may be gone before the waiting is over. That breaks nothing, it only means that nothing is handed over either. So go through your bank statements and note what is paid by hand and what is charged to your own card.
+
+The third trap is monitoring. Vít has a script for everything, so it occurs to him to let a script answer as well. But a [regular signal from a script](connector:scheduled-heartbeat) shows only that the script runs. If you gave it your key, the plan could not tell, and the check would lose its point.
+
+You need not worry about a shortcut around your friends, though. A plan with any way to the handover other than a [safe path](rule:safe-path-to-action) is refused outright, and the same is checked again while it runs.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Koho požádat o třetí server"
+en.title = "Whom to ask for the third node"
+cs.body = """
+Nezávislý server znamená jiného člověka. Dobrý kandidát je správce, se kterým si občas vypomůžete a který má vlastní stroje, vlastní zálohy a vlastní hlavu. Řekni mu předem, do čeho by šel. Z provozu se dá vyčíst, kdy výzvy odcházejí a kdy chodí odpovědi, a to je citlivé. Co všechno vidí a nevidí [provozovatel plánu](guide:operator), si přečtěte spolu. Pak se domluvte, jak dá vědět, až bude chtít stroj vypnout. Nabídni mu totéž na oplátku. A nesjednocujte si nastavení. Že má jiný systém a jiné zvyky, je pro tebe výhoda.
+
+S přáteli, kteří mají podepisovat, mluv jinak. Ana a Ben nemusí vědět, co je server. Jejich otázka zní, jestli tě zastihli, a odpověď „web mu jede“ na ni neodpovídá. Když jsou oba správci, řekni jim to dvakrát, protože právě oni se podívají do dohledu místo do telefonu.
+
+Zbývá domluvit, kdo se podívá, když se plán zastaví. [Pozastavený plán](guide:plan-paused) sám nikoho nezburcuje a rozběhne ho až nová verze s tvým podpisem. To má tvrdý důsledek: když podepsat nemůžeš, zůstane stát. Co firma potřebuje k provozu, proto nesmí záviset jen na něm.
+"""
+en.body = """
+An independent node means another person. A good candidate is an administrator you swap favours with, who has their own machines, their own backups and their own mind. Tell them beforehand what they would be taking on. Running a node shows when check-ins go out and when answers come, and that is sensitive. Read together what the [operator of a plan](guide:operator) sees and does not see. Then agree how they let you know when they want to switch the machine off. Offer them the same in return. And do not align your setups. Their different system and habits are an advantage to you.
+
+Talk differently to the friends who are to sign. Ana and Ben need not know what a node is. They are asked whether they reached you, and "his website is up" does not answer that. If both are administrators, tell them twice, because they are the very people who would look at the monitoring and not pick up the phone.
+
+That leaves the question of who takes a look when the plan stops. A [paused plan](guide:plan-paused) does not rouse anybody, and it takes a new version signed by you to start it again. This has a hard consequence: if you cannot sign, it stays where it is. So nothing the company needs to keep running may depend on it alone.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Co dnes opravdu běží a co si zařiď jinak"
+en.title = "What really runs today, and what to arrange elsewhere"
+cs.body = """
+Dnes si můžeš plán na vlastním počítači zkontrolovat, podepsat a přehrát. [Místní spuštění](architecture:self-hosted-workflows) ukládá záznam do složky, při dalším startu na něj naváže a hotový krok podruhé neprovede. Simulované jsou servery, cesty k tobě, hlášení o jejich stavu i samotné předání. Pouhý návrh je síť mezi servery, trvalý provoz bez obsluhy a správa skutečných klíčů. Cílem je [vlastní provoz bez centrálního serveru](feature:self-hosting), ale ještě tu není. Kde přesně vede hranice, rozepisuje stránka o [domluvě více serverů](architecture:distributed-coordination).
+
+Firma na to čekat nemá. Sepiš už teď [provozní příručku](connector:infrastructure-runbook): co kde běží, kdo to platí a jak to bezpečně vypnout. Hesla do ní nepatří. Kolega ať má na serverech svůj účet a [vlastní přístupový klíč](connector:ssh-key-handover), ne kopii tvého.
+
+Na hesla se hodí [nouzový přístup v Bitwardenu](out:bitwarden-emergency-access), který je v placené verzi. Vybraný člověk o něj požádá, běží čekání, které jsi nastavil, a ty můžeš žádost odmítnout. Musí ale mít účet na stejném serveru jako ty. Provozuješ-li ho sám, ověř, co z něj zbude, až stroj spadne. Pro repozitáře na osobním účtu pak [určíš nástupce přímo na GitHubu](out:github-successor).
+"""
+en.body = """
+Today you can check, sign and replay a plan on your own computer. [Running it locally](architecture:self-hosted-workflows) keeps the log in a folder, picks up from it at the next start and does not repeat a step already done. The nodes, the ways to you, the reports on their state and the handover itself are simulated. A network between the nodes, running unattended and the care of real keys are only proposed. The goal is [running it yourself with no central server](feature:self-hosting), but it is not here yet. The page about [agreement among several nodes](architecture:distributed-coordination) says exactly where the line is.
+
+The company should not wait for that. Write an [operations runbook](connector:infrastructure-runbook) now: what runs where, who pays for it and how to shut it down safely. Passwords do not belong in it. Your colleague should have their own account on the servers and [their own access key](connector:ssh-key-handover), not a copy of yours.
+
+For passwords, [emergency access in Bitwarden](out:bitwarden-emergency-access) fits well; it is part of the paid plans. The person you chose asks for it, a wait you have set begins, and you can refuse the request. But they need an account on the same server as you. If you host that server yourself, check what is left of it once the machine is down. For repositories on a personal account you can [name a successor on GitHub itself](out:github-successor).
+"""
+
+[[question]]
+cs.q = "Můžu plán dnes nasadit na vlastní servery?"
+en.q = "Can I deploy the plan on my own servers today?"
+cs.a = "Nasadit ne, jen vyzkoušet. Na svém počítači ho zkontroluješ, podepíšeš a přehraješ, ale servery spolu po síti nemluví a nic se nikam neposílá. Klíče v ukázkách jsou schválně veřejné, takže je nepoužívej nikde jinde."
+en.a = "Not deploy it, only try it out. You can check, sign and replay it on your computer, but the nodes do not talk over a network and nothing is sent anywhere. The keys in the samples are public on purpose, so do not use them for anything else."
+
+[[question]]
+cs.q = "Nestačily by servery jen dva?"
+en.q = "Would two nodes not be enough?"
+cs.a = "Se dvěma máš na výběr ze dvou špatných možností. Buď musí souhlasit oba, a pak plán zastaví každý výpadek. Nebo stačí jeden, a pak rozhoduje sám. Tři jsou nejmenší počet, který jednu poruchu unese a přitom nikomu nedá samostatné slovo."
+en.a = "With two you choose between two bad options. Either both must agree, and then every outage stops the plan. Or one is enough, and then it decides alone. Three is the smallest number that can bear one fault and still gives no single machine the final say."
+
+[[question]]
+cs.q = "Je přísnější pravidlo vždycky lepší?"
+en.q = "Is a stricter rule always better?"
+cs.a = "Ne. V ukázce, kde [opatrnější pravidlo chce podpis všech přátel](use_case:cautious-policy), zastavil plán jediný chybějící podpis. Méně omylů znamená víc pauz a u každé musí být člověk, který ji přečte. Vyber si, co ti v praxi vadí méně."
+en.a = "No. In the sample where a [more careful rule wants every friend to sign](use_case:cautious-policy), one missing signature stopped the plan. Fewer mistakes mean more pauses, and each pause needs a person to read it. Choose which of the two troubles you less in practice."
+
+[[question]]
+cs.q = "Co mám zkoušet kromě výpadku serverů?"
+en.q = "What should I test besides nodes going down?"
+cs.a = "Hlavně běhy, ve kterých se nic stát nemá: podvrženou odpověď, pozdní odpověď a cestu, o které nepřišlo žádné hlášení. Pořadí, které dává smysl, nabízí lekce o tom, jak si [plán procvičit předem](lesson:rehearse-then-review). U každého běhu čti důvod, nejen výsledek."
+en.a = "Above all the runs in which nothing should happen: a forged answer, a late answer, and a way that nobody sent a report on. The lesson on [practising a plan beforehand](lesson:rehearse-then-review) offers an order that makes sense. In each run read the reason, not only the result."

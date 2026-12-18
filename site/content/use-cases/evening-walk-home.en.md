@@ -15,8 +15,8 @@ id = "evening-walk"
 inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) by SMS and 90 minutes to answer", "Proof that SMS worked the whole time"]
 kind = "use_case"
 lang = "en"
-og_alt = "An evening walk home: one notice and nothing more – A Grand Finale card illustrating the made-up people the page is for: The check-in after a walk home is missing. Two people chosen in advance get a…"
-og_image = "social/en/use-case-evening-walk.png"
+og_alt = "An evening walk home: one notice and nothing more – A Grand Finale card picturing the made-up people the page is for: The check-in after a walk home is missing. Two people chosen in advance get a…"
+og_image = "social/en/use-case-evening-walk.jpg"
 outcome = "Her sister and her flatmate get one simulated notice that contact is lost. The [plan](/grand-finale/en/glossary/#plan) asks no [friends](/grand-finale/en/glossary/#friend), because it hands nothing over."
 path = "en/use-cases/evening-walk-home/"
 readers = ["walking-home"]
@@ -28,6 +28,129 @@ timeline_alt = "Timeline (derived from the simulation): An evening walk home: on
 title_tag = "An evening walk home: one notice and nothing more · Grand Finale"
 view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
+
+[extra.article]
+characters = 7589
+checklist = ["Write the sentence that two people should get. If it only has to say that an answer is missing, a notice will do.", "If you want to add a document, make a different plan for it, with friends and a hold.", "Add a second way besides SMS, one that does not run through the same phone.", "Tell both people that a quiet plan is not news that you are home.", "Work out what the first of them does right after reading it, and whom they write to next."]
+minutes = 8
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.article.links]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/simulate/evening-walk-home/"
+title = "Simulation: An evening walk home: one notice and nothing more"
+
+[[extra.article.links]]
+path = "en/features/simulator/"
+title = "Simulator with virtual time"
+
+[[extra.article.questions]]
+a = "Because a second question would only push the notice back and say nothing new about Mai. Whoever did not see the first SMS will most likely not see the second. Instead the plan has one window, which Mai chose so that the walk fits into it with time to spare."
+q = "Why does the plan not ask Mai once more before it tells the others?"
+
+[[extra.article.questions]]
+a = "Not in this plan. The notice has a fixed wording, and the plan knows nothing about position. Tell each other the route and the address of the workplace beforehand. When it is about safety and not about a missing answer, do not wait for the plan and call [the emergency number 112](https://digital-strategy.ec.europa.eu/en/policies/112)."
+q = "Can a position or a message be added to the notice?"
+
+[[extra.article.questions]]
+a = "If Mai answers, yes, again the next Friday. But once a notice has gone out, the sample plan is over, and only a new signature of Mai's sets it going again. That is worth knowing: otherwise, a week after a false alarm, everybody would trust in a watch that is no longer running. Write the new signature into your agreement, right beside who rings whom."
+q = "Does another check-in follow after a Friday like this?"
+
+[[extra.article.sections]]
+body = """
+The [window](/grand-finale/en/glossary/#window) ended, and 2 minutes later there was a notice. In plans that hand something over, that is the moment when a long wait only begins. Friends look for you, a [hold](/grand-finale/en/glossary/#hold) runs, you have time to stop everything. Mai's short cut looks like a careless version of that. It is not, it simply deals with a different thing.
+
+The difference lies in what can be taken back. If an archive leaves by mistake, it is gone. If the sentence "unable to establish contact" leaves by mistake, a sleepy Mai picks up the phone and her sister calms down. Every extra safeguard here would only eat into the time the plan exists for.
+
+So the decision was not made at midnight. It was made long before, when Mai put a notice into her plan and not a handover. From then on milder conditions applied. And anyone who wanted to tuck a document in with the notice would hit a wall: [a path to a handover without friends](/grand-finale/en/rules/safe-path-to-an-effect/) is not accepted as a plan at all."""
+id = "article-point"
+title = "Two minutes where other plans wait for days"
+
+[[extra.article.sections]]
+body = """
+The question to friends is missing for a plain reason: the notice itself is that question. The sister and the flatmate do exactly what a plan would otherwise ask of friends, they pick up the phone and try to find Mai. To ask somebody else whether those two may be told would be one step too many. And the wait before the end protects whatever is handed over. Here there is nothing.
+
+But the plan kept two brakes, even at the price of some delay.
+
+The first is proof that SMS worked for all 90 minutes. Without it the [state is unknown](/grand-finale/en/rules/unknown-is-not-silence/), and the plan stops even at night, although somebody might say "better send it anyway". But then, with every fault at the gateway, the families of everyone who has such a plan would be out of bed. After the second such night they would leave the message until morning. If the proof about SMS is late, the plan waits for it a while after the window ends, an hour at most. Then it would rather admit that it does not know.
+
+The second is [agreement by two of three nodes](/grand-finale/en/rules/node-agreement/). The first confirmed the state within 1 minute, the second right after it, and nobody waited for the third. That small price rules out a single computer that has fallen behind and does not have Mai's answer yet. Notice what the nodes do not do: they do not judge whether a Friday night is dangerous. They only confirm that they are talking about the same record. Nobody in this plan looks for the reason behind the silence."""
+id = "article-reasons"
+title = "Which two brakes stayed, and why"
+
+[[extra.article.sections]]
+body = """
+In the simulation the sister and the flatmate got the same thing: unable to establish contact, the cause is [unknown](/grand-finale/en/glossary/#unknown). This is not careful dodging. It is literally everything the plan knows. It cannot tell whether Mai did not see the message, or saw it and let it be. It does not know when she left work, or whether she left at all.
+
+There is a second sentence that nobody read in this run. Had Mai herself sent a signed call for help during the window, the notice would have said so. Her sister would then have seen at a glance whether an answer was missing or whether Mai had asked for help. Anyone who may get such a notice should know both versions, because each calls for a different response.
+
+Nor does the notice lead anywhere back. A moment later the sister finds Mai and has nowhere to sign it, because the plan does not see her as a friend who confirms something, only as a recipient of a message. She has to write to the other woman herself. If she does not, the flatmate will go on ringing friends and the plan will not stop her.
+
+And what did Mai see? Nothing. The plan did not write to her that the window had ended, nor that her people had been told something. If she had fallen asleep on the sofa, only the phone would have woken her. So the first call should sound friendly: the person at the other end may have no idea why you are ringing at midnight. Who gets such a notice and what is expected of them is described by the [connector for an emergency contact](/grand-finale/en/connectors/release/emergency-escalation/)."""
+id = "article-seen"
+title = "One sentence and everything it leaves out"
+
+[[extra.article.sections]]
+body = """
+The most common other ending is the dull one. Mai copies the code on the way or at home, the [cycle closes](/grand-finale/en/glossary/#complete) and two women sleep on. That is how [an ordinary check-in](/grand-finale/en/use-cases/regular-check-in/) runs. Less well known is that she could have been a touch later still: until the nodes agree, a late answer stops the notice. But in this run that is only two minutes, and then nothing. The hold you can count on elsewhere does not exist here.
+
+The change that surprises people more lies entirely outside Mai. The same night, the same silence, only nobody can show that SMS worked the whole time. Her sister hears nothing. She does not even get word that the plan does not know. You can see why in [the outage after which the plan stopped](/grand-finale/en/use-cases/contact-outage/).
+
+It would end just as quietly if the nodes did not agree. They have 1 hour for each round and there are two rounds, so the plan would go on trying for a good while and might still come to a standstill at the end. The course of that is shown in the [scenario](/grand-finale/en/glossary/#scenario) where [only one node responds](/grand-finale/en/use-cases/no-node-agreement/)."""
+id = "article-otherwise"
+title = "A fault that has nothing to do with Mai would be enough"
+
+[[extra.article.sections]]
+body = """
+Before you copy such a plan, ask yourself what you would mind more: a needless call in the night, or a night when nobody gets in touch. A notice fits when the right answer is "rather twice for nothing". If nobody has to look for you at once and you would hate to wake people over nothing, take a slower plan with friends, like the one [Klára has in the mountains](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/).
+
+Your biggest weakness is having one way only. If Mai added a second and one verified way were still enough for the plan, a fault with SMS would not stop it. Another app on the same phone, though, helps only against a broken gateway, not against a flat battery. A possible second way is [an answer by e-mail](/grand-finale/en/connectors/detection/email-check-in/) from the computer at home.
+
+Besides, a [regular check-in](/grand-finale/en/features/regular-check-ins/) does not watch over Mai, only over a date on Fridays. And for now everything happens only as a simulation, so it will wake nobody at midnight today. [Play Mai's Friday](/grand-finale/en/simulate/evening-walk-home/) together with the person you would want to be told. Stop at the point where the [simulator](/grand-finale/en/features/simulator/) writes down the notice, and let them say aloud what they would do at that moment. If the answer is "I'd probably wait until morning", you have found out in time.
+
+Try it the other way round too, with a false alarm. Mai is asleep, her sister wakes her and both are cross. If you feel even in the rehearsal that you would be apologising for it, choose a longer window or a later hour. A notice that embarrasses people gets switched off after the third Friday."""
+id = "article-yours"
+title = "You pay for speed with certainty"
 
 [[extra.audiences]]
 description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
@@ -294,6 +417,18 @@ waiting = "The simulated effect ran; the plan has ended"
 edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]
 nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6", "notice-contact.2", "notice-contact.3"]
 offsets = ["+0m", "+0m", "+1h30m", "+1h30m", "+1h31m", "+1h32m", "+1h32m", "+1h32m"]
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

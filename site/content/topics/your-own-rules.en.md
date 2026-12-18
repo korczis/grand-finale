@@ -8,14 +8,14 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 150
+count = 98
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
 lang = "en"
 lead = "You build the plan and write your own rule for it. A rule only proposes, and the engine keeps the limits. Any change voids the signature, so only what you authorized applies."
-og_alt = "Your rules and their limits – A Grand Finale card illustrating the made-up people the page is for: How you adapt the plan, what your own rule may propose, and what no change can ever get past."
-og_image = "social/en/topic-own-rules.png"
+og_alt = "Your rules and their limits – A Grand Finale card picturing the made-up people the page is for: How you adapt the plan, what your own rule may propose, and what no change can ever get past."
+og_image = "social/en/topic-own-rules.jpg"
 path = "en/topics/your-own-rules/"
 readers = ["everyone"]
 title_tag = "Your rules and their limits · Grand Finale"
@@ -239,64 +239,10 @@ description = "Self-hosted check-in and escalation workflows: run it yourself, r
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
-[[extra.groups]]
-at = "en/use-cases/"
-title = "Use cases"
-
 [[extra.groups.items]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
-path = "en/use-cases/digital-archive-handover/"
-title = "Passing a digital archive to a designated recipient"
-
-[[extra.groups.items]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
-path = "en/use-cases/friend-confirmation/"
-title = "A friend's confirmation closes the cycle"
-
-[[extra.groups.items]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
-path = "en/use-cases/confidential-bundle-release/"
-title = "A confidential bundle and a stand-down in the hold"
-
-[[extra.groups.items]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
-path = "en/use-cases/recovery-after-lost-connection/"
-title = "Recovery after a lost connection"
-
-[[extra.groups.items]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
-path = "en/use-cases/no-node-agreement/"
-title = "Missing node agreement leads to a pause"
-
-[[extra.groups.items]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
-path = "en/use-cases/late-reply/"
-title = "A late reply stops the cycle"
-
-[[extra.groups.items]]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
-path = "en/use-cases/activity-is-not-proof/"
-title = "Activity is not confirmation"
-
-[[extra.groups.items]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
-path = "en/use-cases/cautious-policy/"
-title = "The same silence, a more cautious rule"
-
-[[extra.groups.items]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
-path = "en/use-cases/project-handover-to-successor/"
-title = "Handing a project to a named successor"
-
-[[extra.groups.items]]
-description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
-path = "en/use-cases/planned-absence/"
-title = "A planned absence: a stand-down ahead is not enough"
-
-[[extra.groups.items]]
-description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
-path = "en/use-cases/"
-title = "Use cases"
+description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.groups]]
 at = "en/simulate/"
@@ -363,6 +309,50 @@ path = "en/simulate/own-keys/"
 title = "Walk a handover with your own keys"
 
 [[extra.groups]]
+at = "en/use-cases/"
+title = "Use cases"
+
+[[extra.groups.items]]
+description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.groups.items]]
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.groups.items]]
+description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.groups.items]]
+description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.groups.items]]
+description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.groups.items]]
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.groups.items]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.groups.items]]
+description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups]]
 at = "en/features/"
 title = "Features"
 
@@ -418,34 +408,9 @@ at = "en/connectors/"
 title = "Connectors"
 
 [[extra.groups.items]]
-description = "How Grand Finale learns you are still there, and how it then delivers what you prepared. Each connector with its story and status."
-path = "en/connectors/"
-title = "Connectors"
-
-[[extra.groups.items]]
-description = "How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What counts as proof and what never does."
-path = "en/connectors/detection/"
-title = "Detection connectors"
-
-[[extra.groups.items]]
-description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover. Each says whether it is simulated or only described."
-path = "en/connectors/release/"
-title = "Release connectors"
-
-[[extra.groups.items]]
-description = "A group says where a signal comes from or what is handed over. Connectors in one group meet the same need in different ways. Overview: detection connectors."
-path = "en/connectors/detection/group/"
-title = "Group · Detection connectors"
-
-[[extra.groups.items]]
 description = "The ways a challenge reaches you and your answer comes back: email, SMS, phone, chat. They prove nothing; they only carry. Detection connectors with this value: 6."
 path = "en/connectors/detection/group/channels/"
 title = "Group: Communication channels · Detection connectors"
-
-[[extra.groups.items]]
-description = "A reply signed with a key only you hold. It shows that it really is you, answering this very challenge. Detection connectors with this value: 5."
-path = "en/connectors/detection/group/crypto/"
-title = "Group: Cryptographic proof · Detection connectors"
 
 [[extra.groups.items]]
 description = "What the people you chose, and documents from outside, can say about you. They tighten the conditions but start nothing alone. Detection connectors with this value: 5."
@@ -453,39 +418,14 @@ path = "en/connectors/detection/group/people/"
 title = "Group: People and evidence · Detection connectors"
 
 [[extra.groups.items]]
-description = "What watches the windows, the channels and the servers, and what it may not conclude. Without it, silence is only unknown. Detection connectors with this value: 5."
-path = "en/connectors/detection/group/observation/"
-title = "Group: Technical observation · Detection connectors"
-
-[[extra.groups.items]]
-description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: detection connectors."
-path = "en/connectors/detection/role/"
-title = "What it does · Detection connectors"
-
-[[extra.groups.items]]
 description = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries. Detection connectors with this value: 7."
 path = "en/connectors/detection/role/transport/"
 title = "What it does: transport · Detection connectors"
 
 [[extra.groups.items]]
-description = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge. Detection connectors with this value: 5."
-path = "en/connectors/detection/role/authenticator/"
-title = "What it does: authentication · Detection connectors"
-
-[[extra.groups.items]]
 description = "Someone you trust signs what they know: that they reached you, or that they did not. It is testimony, not a decision. Detection connectors with this value: 3."
 path = "en/connectors/detection/role/attestation/"
 title = "What it does: a person's attestation · Detection connectors"
-
-[[extra.groups.items]]
-description = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own. Detection connectors with this value: 3."
-path = "en/connectors/detection/role/evidence/"
-title = "What it does: external evidence · Detection connectors"
-
-[[extra.groups.items]]
-description = "Watches whether the channels and the watching itself worked. Without it, silence is only unknown. Detection connectors with this value: 2."
-path = "en/connectors/detection/role/observer/"
-title = "What it does: observation · Detection connectors"
 
 [[extra.groups.items]]
 description = "Several independent nodes must reach the same conclusion. Machines agreeing is not people attesting. Detection connectors with this value: 1."
@@ -508,34 +448,9 @@ path = "en/connectors/detection/status/documented/"
 title = "Status: documented · Detection connectors"
 
 [[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 7."
-path = "en/connectors/detection/status/simulated/"
-title = "Status: simulated · Detection connectors"
-
-[[extra.groups.items]]
-description = "How much harm it would do if the signal or content reached the wrong hands. The higher it is, the stricter the conditions. Overview: detection connectors."
-path = "en/connectors/detection/sensitivity/"
-title = "Sensitivity · Detection connectors"
-
-[[extra.groups.items]]
-description = "If the signal reached the wrong hands, little harm would follow: it reveals no content and no secret of yours. Detection connectors with this value: 9."
-path = "en/connectors/detection/sensitivity/low/"
-title = "Sensitivity: low sensitivity · Detection connectors"
-
-[[extra.groups.items]]
-description = "A leak would reveal something about your habits or contacts, but not the content you protect. Detection connectors with this value: 6."
-path = "en/connectors/detection/sensitivity/medium/"
-title = "Sensitivity: medium sensitivity · Detection connectors"
-
-[[extra.groups.items]]
 description = "A leak would hurt you or the people around you. So: encryption, the smallest possible circle and strict conditions. Detection connectors with this value: 4."
 path = "en/connectors/detection/sensitivity/high/"
 title = "Sensitivity: high sensitivity · Detection connectors"
-
-[[extra.groups.items]]
-description = "A leak would be irreversible and could endanger people or whole systems. So: the strictest conditions, the narrowest circle. Detection connectors with this value: 2."
-path = "en/connectors/detection/sensitivity/critical/"
-title = "Sensitivity: critical sensitivity · Detection connectors"
 
 [[extra.groups.items]]
 description = "A group says where a signal comes from or what is handed over. Connectors in one group meet the same need in different ways. Overview: release connectors."
@@ -578,11 +493,6 @@ path = "en/connectors/release/role/"
 title = "What it does · Release connectors"
 
 [[extra.groups.items]]
-description = "Lets someone know that something is happening. It carries nothing sensitive. Release connectors with this value: 7."
-path = "en/connectors/release/role/notification/"
-title = "What it does: notification · Release connectors"
-
-[[extra.groups.items]]
 description = "Delivers content only to named recipients. Encrypting it for them is still a design. Release connectors with this value: 12."
 path = "en/connectors/release/role/private-delivery/"
 title = "What it does: private delivery · Release connectors"
@@ -616,11 +526,6 @@ title = "Status · Release connectors"
 description = "Designed in words, nothing built yet. It describes what the connector would do, not what it can already do. Release connectors with this value: 24."
 path = "en/connectors/release/status/proposed/"
 title = "Status: proposed · Release connectors"
-
-[[extra.groups.items]]
-description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 12."
-path = "en/connectors/release/status/documented/"
-title = "Status: documented · Release connectors"
 
 [[extra.groups.items]]
 description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 3."
@@ -683,49 +588,14 @@ path = "en/connectors/release/reversibility/irreversible/"
 title = "Reversibility: irreversible · Release connectors"
 
 [[extra.groups.items]]
-description = "Proposed. The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
-path = "en/connectors/detection/matrix-check-in/"
-title = "Check in over Matrix in an encrypted room"
+description = "Proposed. The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
 
 [[extra.groups.items]]
 description = "Proposed. A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
 path = "en/connectors/detection/slack-discord-check-in/"
 title = "Check in from Slack or Discord"
-
-[[extra.groups.items]]
-description = "Documented. Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
-path = "en/connectors/detection/blockchain-signed-message/"
-title = "Checking in with a message signed by your wallet key"
-
-[[extra.groups.items]]
-description = "Proposed. Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
-path = "en/connectors/detection/generic-event-webhook/"
-title = "An event webhook: what happens around you, not proof it is you"
-
-[[extra.groups.items]]
-description = "Documented. A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
-path = "en/connectors/detection/scheduled-heartbeat/"
-title = "A scheduled heartbeat, and why automation cannot confirm you"
-
-[[extra.groups.items]]
-description = "Simulated. It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
-path = "en/connectors/detection/check-in-window-observer/"
-title = "A window observer: when silence is a miss, and when it is unknown"
-
-[[extra.groups.items]]
-description = "Simulated. It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
-path = "en/connectors/detection/provider-health-observer/"
-title = "When mail or the SMS gateway is down, silence does not count"
-
-[[extra.groups.items]]
-description = "Simulated. Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
-path = "en/connectors/detection/distributed-node-agreement/"
-title = "Independent node agreement: one failed server decides nothing"
-
-[[extra.groups.items]]
-description = "Simulated. Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
-path = "en/connectors/detection/trusted-friend-attestation/"
-title = "Friends you trust confirm whether they reached you"
 
 [[extra.groups.items]]
 description = "Documented. A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
@@ -736,21 +606,6 @@ title = "An emergency contact in your family reports what they know"
 description = "Documented. A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
 path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
-
-[[extra.groups.items]]
-description = "Proposed. A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
-path = "en/connectors/detection/legal-document-verification/"
-title = "A legal document as a plan condition, never authorization"
-
-[[extra.groups.items]]
-description = "Proposed. A death certificate can be a condition for effects that cannot be undone. It is evidence, not authorization, and a missing person is not a dead person."
-path = "en/connectors/detection/death-record-evidence/"
-title = "Death record evidence: a careful condition for final effects"
-
-[[extra.groups.items]]
-description = "Proposed. A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
-path = "en/connectors/release/repository-visibility-change/"
-title = "Making a private repository public if you go silent"
 
 [[extra.groups.items]]
 description = "Proposed. The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
@@ -768,19 +623,9 @@ path = "en/connectors/release/github-release-publication/"
 title = "A final GitHub release of your project, prepared in advance"
 
 [[extra.groups.items]]
-description = "Documented. A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
-path = "en/connectors/release/source-code-archive/"
-title = "An encrypted source code archive for named successors"
-
-[[extra.groups.items]]
 description = "Proposed. The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
 path = "en/connectors/release/github-pages-publication/"
 title = "A project page on GitHub Pages, published by your plan"
-
-[[extra.groups.items]]
-description = "Proposed. The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
-path = "en/connectors/release/domain-and-dns-handover/"
-title = "Handing a domain and its DNS to a successor, registrar's way"
 
 [[extra.groups.items]]
 description = "Simulated. A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
@@ -793,44 +638,9 @@ path = "en/connectors/release/operational-handover/"
 title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
-description = "Documented. When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
-path = "en/connectors/release/team-escalation/"
-title = "Alerting your team when a member stops checking in"
-
-[[extra.groups.items]]
 description = "Proposed. The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
 path = "en/connectors/release/authorized-workflow-execution/"
 title = "Running one pre-authorized automated workflow"
-
-[[extra.groups.items]]
-description = "Proposed. The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
-path = "en/connectors/release/recovery-procedure-activation/"
-title = "Starting a recovery procedure when the administrator is gone"
-
-[[extra.groups.items]]
-description = "Documented. Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
-path = "en/connectors/release/multi-recipient-package/"
-title = "An encrypted package with a separate part for each recipient"
-
-[[extra.groups.items]]
-description = "Simulated. The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
-path = "en/connectors/release/private-document-handover/"
-title = "Handing your will, contracts and instructions to named people"
-
-[[extra.groups.items]]
-description = "Documented. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
-path = "en/connectors/release/encrypted-archive/"
-title = "An encrypted evidence archive for an editor or a lawyer"
-
-[[extra.groups.items]]
-description = "Simulated. Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
-path = "en/connectors/release/photo-and-video-delivery/"
-title = "Family photos and videos for your people, when you no longer can"
-
-[[extra.groups.items]]
-description = "Documented. Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
-path = "en/connectors/release/personal-recording/"
-title = "A voice or video message for your people, for later"
 
 [[extra.groups.items]]
 description = "Proposed. Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
@@ -843,74 +653,14 @@ path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
-description = "Documented. A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
-path = "en/connectors/release/email-message/"
-title = "An automatic email to your people if you stop checking in"
-
-[[extra.groups.items]]
-description = "Documented. A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
-path = "en/connectors/release/sms-retrieval-notice/"
-title = "An SMS that says where to collect a message securely"
-
-[[extra.groups.items]]
-description = "Documented. A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
-path = "en/connectors/release/secure-messenger-notice/"
-title = "A Matrix or Telegram message if you go silent"
-
-[[extra.groups.items]]
-description = "Documented. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
-path = "en/connectors/release/team-notification/"
-title = "A Slack or Discord notice to your team when you drop out"
-
-[[extra.groups.items]]
-description = "Documented. When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
-path = "en/connectors/release/emergency-escalation/"
-title = "Alerting your emergency contact when you stop answering"
-
-[[extra.groups.items]]
-description = "Documented. Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Documented. Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 path = "en/connectors/release/personal-letters/"
 title = "Farewell letters that reach only the person they are for"
-
-[[extra.groups.items]]
-description = "Proposed. A prepared page or small site, such as a memorial or a statement, goes live only after the plan's strict conditions. Once out, you cannot take it back."
-path = "en/connectors/release/static-website-publication/"
-title = "A web page that goes live only when your plan allows it"
 
 [[extra.groups.items]]
 description = "Proposed. The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
 path = "en/connectors/release/blog-post-publication/"
 title = "A prepared blog or CMS post, published by your plan"
-
-[[extra.groups.items]]
-description = "Proposed. The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
-path = "en/connectors/release/social-media-post/"
-title = "A prepared social media post, published by your plan"
-
-[[extra.groups.items]]
-description = "Proposed. The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
-path = "en/connectors/release/public-document-release/"
-title = "Releasing a prepared statement or document to the public"
-
-[[extra.groups.items]]
-description = "Proposed. A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
-path = "en/connectors/release/public-evidence-archive/"
-title = "A public evidence archive with fingerprints, under strict rules"
-
-[[extra.groups.items]]
-description = "Proposed. The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
-path = "en/connectors/release/content-addressed-storage/"
-title = "Publishing to IPFS-like storage, where nothing can be deleted"
-
-[[extra.groups.items]]
-description = "Proposed. The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
-path = "en/connectors/release/external-workflow-webhook/"
-title = "A signed event that triggers someone else's system or workflow"
-
-[[extra.groups.items]]
-description = "Proposed. The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
-path = "en/connectors/release/credential-handover/"
-title = "Handing over a password to someone you trust"
 
 [[extra.groups.items]]
 description = "Proposed. Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
@@ -921,16 +671,6 @@ title = "API access for your successor: a new token, not yours"
 description = "Proposed. Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
 path = "en/connectors/release/ssh-key-handover/"
 title = "SSH access to your servers without sharing your key"
-
-[[extra.groups.items]]
-description = "Proposed. A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
-path = "en/connectors/release/cryptographic-key-handover/"
-title = "Handing over PGP and cryptographic keys to a successor"
-
-[[extra.groups.items]]
-description = "Proposed. Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
-path = "en/connectors/release/recovery-codes/"
-title = "Recovery codes and backup keys for the people close to you"
 
 [[extra.groups.items]]
 description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
@@ -1070,6 +810,14 @@ title = "Safe handover"
 description = "How to walk through the plan step by step before you trust it, including an outage or a forgery."
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/release/authorized-workflow-execution/"
+title = "Running one pre-authorized automated workflow"
 
 [[extra.tags]]
 id = "own-rules"

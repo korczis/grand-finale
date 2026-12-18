@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-forged-and-replayed.cs.json"]
 id = "evidence-binding"
 kind = "rule"
 lang = "cs"
-og_alt = "Důkaz je vázaný na plán, cyklus, účel a výzvu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho…"
-og_image = "social/cs/rule-evidence-binding.png"
+og_alt = "Důkaz je vázaný na plán, cyklus, účel a výzvu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho…"
+og_image = "social/cs/rule-evidence-binding.jpg"
 path = "pravidla/vazba-dukazu/"
 proposed = false
 questions = []
@@ -327,7 +327,7 @@ status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -410,6 +410,30 @@ description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam neb
 id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.read_in]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.read_in]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.read_in]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
+
+[[extra.read_in]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
 
 [extra.source]
 path = "crates/gf-model/src/evidence.rs"

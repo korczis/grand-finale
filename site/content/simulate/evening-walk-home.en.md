@@ -14,8 +14,8 @@ editor = "en/simulate/"
 id = "evening-walk"
 kind = "simulation"
 lang = "en"
-og_alt = "An evening walk home: one notice and nothing more – A Grand Finale card illustrating the made-up people the page is for: An evening walk home: one notice and nothing more: 8 steps, outcome “people…"
-og_image = "social/en/simulation-evening-walk.png"
+og_alt = "An evening walk home: one notice and nothing more – A Grand Finale card picturing the made-up people the page is for: An evening walk home: one notice and nothing more: 8 steps, outcome “people…"
+og_image = "social/en/simulation-evening-walk.jpg"
 path = "en/simulate/evening-walk-home/"
 readers = ["walking-home"]
 timeline_alt = "Timeline (derived from the simulation): An evening walk home: one notice and nothing more"
@@ -238,6 +238,14 @@ path = "en/simulate/planned-absence/"
 state = "awaiting"
 state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.read_in]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

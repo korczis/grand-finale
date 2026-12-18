@@ -14,8 +14,8 @@ facet_text = "Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezen
 family = "release"
 kind = "connector-facet"
 lang = "cs"
-og_alt = "Kdo uvidí · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezený okruh lidí, nebo kdokoli. Přehled…"
-og_image = "social/cs/facet-release-visibility.png"
+og_alt = "Kdo uvidí · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezený okruh lidí, nebo kdokoli. Přehled pro…"
+og_image = "social/cs/facet-release-visibility.jpg"
 path = "konektory/predani/kdo-uvidi/"
 readers = ["everyone"]
 title_tag = "Kdo uvidí · Konektory předání · Grand Finale"
@@ -87,14 +87,19 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.values]]
 count = 16

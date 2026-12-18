@@ -21,8 +21,8 @@ kind_singular = "Událost"
 lang = "cs"
 lead = "Plán rozlišuje mezi tím, že se na tvých účtech něco děje, a tím, že jsi vědomě odpověděl. Počítá jen to druhé."
 motives = ["Nechceš, aby automatická synchronizace nebo cizí přístup k tvému účtu vypadaly jako tvoje odpověď.", "Nechceš ani opak: aby plán přehlížel, že se na účtu něco děje, a opatrné pravidlo o tom nevědělo."]
-og_alt = "Aktivita zaznamenána, ale nic nepotvrzuje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to…"
-og_image = "social/cs/activity-activity-ignored.png"
+og_alt = "Aktivita zaznamenána, ale nic nepotvrzuje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to…"
+og_image = "social/cs/activity-activity-ignored.jpg"
 path = "udalosti/aktivita-nepotvrzuje/"
 position = [4, 12]
 readers = ["everyone"]
@@ -109,6 +109,22 @@ id = "response-received"
 path = "udalosti/odpoved-prijata/"
 title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
 
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.read_in]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
@@ -187,7 +203,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

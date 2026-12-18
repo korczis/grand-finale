@@ -20,8 +20,8 @@ kind_singular = "Action"
 lang = "en"
 lead = "Life changes and so does the plan. Only you may revise it, and you must sign every new version."
 motives = ["You moved or have new friends, and want the plan to match reality.", "After living through one cycle, you want a longer window or a more cautious rule."]
-og_alt = "Revise a plan: every change needs your new signature – A Grand Finale card illustrating the made-up people the page is for: You can change your plan at any time, but every change of content…"
-og_image = "social/en/actions-revise-plan.png"
+og_alt = "Revise a plan: every change needs your new signature – A Grand Finale card picturing the made-up people the page is for: You can change your plan at any time, but every change of content invalidates…"
+og_image = "social/en/actions-revise-plan.jpg"
 path = "en/actions/revise-a-plan/"
 position = [8, 10]
 readers = ["everyone"]
@@ -106,6 +106,126 @@ description = "You decide how often a challenge comes, how long to wait, whom to
 id = "set-up-plan"
 path = "en/actions/set-up-a-plan/"
 title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.read_in]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.read_in]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.read_in]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.read_in]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.read_in]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.read_in]]
+path = "en/connectors/detection/matrix-check-in/"
+title = "Check in over Matrix in an encrypted room"
+
+[[extra.read_in]]
+path = "en/connectors/detection/passkey-check-in/"
+title = "Checking in with a passkey, no password"
+
+[[extra.read_in]]
+path = "en/connectors/detection/blockchain-signed-message/"
+title = "Checking in with a message signed by your wallet key"
+
+[[extra.read_in]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
+
+[[extra.read_in]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.read_in]]
+path = "en/connectors/detection/legal-document-verification/"
+title = "A legal document as a plan condition, never authorization"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-pages-publication/"
+title = "A project page on GitHub Pages, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/multi-recipient-package/"
+title = "An encrypted package with a separate part for each recipient"
+
+[[extra.read_in]]
+path = "en/connectors/release/photo-and-video-delivery/"
+title = "Family photos and videos for your people, when you no longer can"
+
+[[extra.read_in]]
+path = "en/connectors/release/sms-retrieval-notice/"
+title = "An SMS that says where to collect a message securely"
+
+[[extra.read_in]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.read_in]]
+path = "en/connectors/release/static-website-publication/"
+title = "A web page that goes live only when your plan allows it"
+
+[[extra.read_in]]
+path = "en/connectors/release/ssh-key-handover/"
+title = "SSH access to your servers without sharing your key"
+
+[[extra.read_in]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
 
 [[extra.related]]
 key = "people"

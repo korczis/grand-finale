@@ -9,12 +9,180 @@ alt = "konektory/"
 alt_lang = "cs"
 kind = "connectors"
 lang = "en"
-og_alt = "Connectors – A Grand Finale card illustrating the made-up people the page is for: How Grand Finale learns you are still there, and how it then delivers what you prepared. Each connector with its…"
-og_image = "social/en/page-connectors.png"
+og_alt = "Connectors – A Grand Finale card picturing the made-up people the page is for: How Grand Finale learns you are still there, and how it then delivers what you prepared. Each connector with its story…"
+og_image = "social/en/page-connectors.jpg"
 path = "en/connectors/"
 readers = ["everyone"]
 title_tag = "Connectors · Grand Finale"
 view = "overview"
+
+[extra.article]
+characters = 8560
+checklist = ["Split a sheet of paper in two: how I answer on the left, who should get what on the right.", "Begin on the left. Without one reliable way to you, the right half is no use.", "Put one name next to each thing on the right. Where there is no name, cross the thing out.", "Underline anyone who is in both halves and consider whether they should be there twice.", "Read the status on the card of every connector you have picked.", "Whatever you can settle with the service itself today, settle there and rub it out here."]
+minutes = 8
+outside = []
+title = "How to choose"
+
+[[extra.article.links]]
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.article.links]]
+path = "en/connectors/detection/emergency-contact/"
+title = "An emergency contact in your family reports what they know"
+
+[[extra.article.links]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.article.links]]
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
+
+[[extra.article.links]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
+
+[[extra.article.links]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.article.links]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.article.links]]
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Simulation: Someone you trust gets in touch"
+
+[[extra.article.links]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.article.links]]
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
+[[extra.article.links]]
+path = "en/connectors/detection/passkey-check-in/"
+title = "Checking in with a passkey, no password"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.questions]]
+a = "No. The same service may, the same connector may not. Even if you use one mailbox for answers and for messages, they are two different things to the plan, with different rights. The first may carry your voice, the second may only bring a finished text."
+q = "Can one connector belong to both families?"
+
+[[extra.article.questions]]
+a = "On the left, two or three ways to answer and a few people. On the right one, or none. A [cycle](/grand-finale/en/glossary/#cycle) ends in one [effect](/grand-finale/en/glossary/#action) at most today anyway, and several with [conditions of their own](/grand-finale/en/features/separate-effect-conditions/) are only a proposal so far."
+q = "How many connectors do I need to begin with?"
+
+[[extra.article.questions]]
+a = "Search by role, not by brand. A new service nearly always does something already described here: it carries an answer, signs, notifies or opens access. The rules of that role apply to it too, above all what does not count as an answer and what cannot be taken back after a handover."
+q = "What if the service I want is not on the list?"
+
+[[extra.article.sections]]
+body = """
+A connector is a socket between the [plan](/grand-finale/en/glossary/#plan) and the world. There are dozens of them on this site, and many carry a familiar name: e-mail, SMS, Matrix, Git. But you cannot choose by brand. Another question helps: **at that moment, is somebody speaking to the plan, or is the plan speaking to somebody?**
+
+When somebody speaks to the plan, you are with detection. You answer its question, a [friend](/grand-finale/en/glossary/#friend) signs that they reached you, a monitor reports that the mail is running. The plan listens and collects. When the plan speaks, you are with release. It tells, gives or opens something to a chosen person.
+
+The line between them is more than a tidy menu. Nothing on the left can start anything on the right by itself. A plan with its own conditions always stands between the two families, and there is [a single permitted path to a handover](/grand-finale/en/topics/safe-handover/). If a connector could decide alone, one broken device would be enough to let an archive out.
+
+The two sides also differ in the price of a mistake. Choose badly on the left, and the plan will most likely stop or disturb someone for nothing. Choose badly on the right, and something goes to a person who should not have it, which is hard to put right. So feel free to try and change things on the left. On the right begin with little and add slowly.
+
+The same limit applies to both sides today. Everything is only a simulation on made-up data, and no real connection will start."""
+id = "article-why"
+title = "Who is speaking and who is listening"
+
+[[extra.article.sections]]
+body = """
+You can tell the difference best by the things that appear in both families. Their names are alike and they do the opposite.
+
+- **E-mail.** Once it is [your answer from your own mailbox](/grand-finale/en/connectors/detection/email-check-in/), and once [a message to your sister written in advance](/grand-finale/en/connectors/release/email-message/). You open the first mailbox, she opens the second.
+- **Emergency contact.** In detection this person [signs that they were in touch with you](/grand-finale/en/connectors/detection/emergency-contact/). In release the plan only [writes to them to try and find you](/grand-finale/en/connectors/release/emergency-escalation/). You probably want both, and each calls for a different talk with them.
+- **Git.** A signed commit is [a developer's answer to a check-in](/grand-finale/en/connectors/detection/signed-git-commit/). [A copy of the source code for a successor](/grand-finale/en/connectors/release/source-code-archive/) is something meant to stay after the developer.
+- **Webhook.** One is [a button you answer with](/grand-finale/en/connectors/detection/signed-webhook/), the other [a message to somebody else's system](/grand-finale/en/connectors/release/external-workflow-webhook/). Neither exists yet, not even in the simulation.
+
+Inside each family the groups follow needs. Detection has four: everyday [channels](/grand-finale/en/glossary/#channel), signatures with your own key, people with documents, and technical watching. The first two are about you, the third about those close to you, and the fourth about the machines around. The [overview of detection](/grand-finale/en/connectors/detection/) compares them in detail.
+
+Release has six groups: messages, documents and media, keys and access, code and infrastructure, publication, and operations. They differ less in technology than in how much they leave to the recipient. A message only has to be read, a firm has to be run. The [overview of release](/grand-finale/en/connectors/release/) describes where those paths part."""
+id = "article-choose"
+title = "Lookalikes that people mix up"
+
+[[extra.article.sections]]
+body = """
+A good combination starts by asking how serious the right half is, and sets the strictness of the left half to match. Three examples from this site:
+
+- **Just let somebody get in touch.** Klára has two ways to answer and three people close to her. There is nothing on the right, and the plan does not mind. See [how a plan without a handover runs](/grand-finale/en/simulate/a-trusted-person-gets-in-touch/).
+- **One archive for one person.** Jana has three ways, three friends and a single recipient. When something on the right cannot be taken back, more witnesses on the left are worth having.
+- **Instructions for a successor.** Marek can also answer with a signature in Git, and hands over [a description of his systems without any passwords](/grand-finale/en/connectors/release/infrastructure-runbook-handover/). Access is settled elsewhere.
+
+Some combinations only look safer. The most common is the same account on both sides. Do you answer with a signature at the very service that holds the project you want to pass on? Then a blocked account takes your voice and the thing itself at once. Nor do you gain anything by making a friend who signs the only one to receive the bundle. The plan will not forbid it. You just can no longer tell whether they speak as a witness or as someone who is waiting for something. [A witness with nothing to gain from the plan](/grand-finale/en/people/independent-witness/) helps here.
+
+One thing to avoid completely: do not hand over the key you answer the plan with. Whoever holds it can speak for you, and that breaks both halves together. A successor needs a key of their own."""
+id = "article-together"
+title = "The two halves have to fit each other"
+
+[[extra.article.sections]]
+body = """
+The most common mistake comes from quick browsing. A card looks finished, it has a story and a picture, and the reader takes away that the thing works. That is why every card carries a status label. Read it first.
+
+**Simulated** means that the connector really plays a part in some run on this site, with made-up data. That covers answering by e-mail, SMS and signed commit, friends' [confirmations](/grand-finale/en/glossary/#confirmation), watching the ways, the servers' agreement and handing over a made-up document. **Documented** means the simulation knows its basis, but either no example uses all of it or it lacks a real carrier. Messages to recipients and the encrypted archive are examples. **Proposed** is text only. There is nothing behind it, not even in the simulation. Today that goes for all of publication, for [passkeys instead of passwords](/grand-finale/en/connectors/detection/passkey-check-in/), for Telegram, Matrix and Slack as a way to answer, and for nearly everything about passwords and access.
+
+Nobody fills these labels in by feel. They are derived from what the simulator can really do, so they change by themselves with a new version. For a full picture of what is missing at both ends, read [what the plan can withstand and what it cannot](/grand-finale/en/architecture/threat-model/).
+
+The second mistake is quieter. People begin on the right, with letters and passwords, because that is the part that keeps them awake. Then they settle the left half with one address they read now and then. Yet it is the left half that decides whether the plan turns to your friends because of you or because of a forgotten mailbox.
+
+The third mistake shows only with time. Both halves grow old, each in its own way. On the left numbers and addresses change, on the right the content does: a cancelled insurance [policy](/grand-finale/en/glossary/#policy), a new tenant, last summer's password. After each such change you have to [revise the plan and sign it again](/grand-finale/en/actions/revise-a-plan/). So pick only as many connectors as you will really keep up to date."""
+id = "article-trouble"
+title = "A wish list is not a feature list"
+
+[[extra.article.sections]]
+body = """
+Do not choose connectors yet, choose people and habits. In the left column write where somebody can really find you today: messages, mail, work. In the right one write what somebody would miss, and their name right beside it. The list is usually shorter than you expect. Often two things remain, and one of them is an ordinary message.
+
+Then play one complete run and watch where the two sides meet. [The handover of Jana's archive](/grand-finale/en/use-cases/digital-archive-handover/) shows it well: for a long time all the work is on the left, and the right side gets its turn once, at the very end. How an answer finds its way back to a question is explained in the short description of [regular check-ins](/grand-finale/en/features/regular-check-ins/).
+
+Only after that open the cards of the connectors your sheet points to. Compare them right in the overview, where you can tick several at once. Ask three things about each: who will have to be able to use it, what happens when it fails, and which label it carries. Make a note of a proposal if you like, but do not build a plan on it yet.
+
+If nothing is left on the right, that is no failure. It means you only need somebody to notice when you go quiet. Such a plan is smaller, takes less attention, and you can explain it to your family over dinner."""
+id = "article-start"
+title = "Two columns on one sheet"
 
 [[extra.crumbs]]
 label = "Home"
@@ -95,17 +263,22 @@ label = "Continuity and operations"
 path = "en/connectors/release/group/continuity/"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 +++

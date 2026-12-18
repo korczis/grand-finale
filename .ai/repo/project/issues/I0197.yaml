@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T19:18:56Z
+started_at: 2026-12-18T19:18:44Z
+started_event: sha256:994028fd0a09a3a090f8f4fa71dd69f3ff97ebefa5d74c9cf67c9a2024680b07
+verified_at: 2026-12-18T19:18:49Z
+verified_event: sha256:578e1242c60ac8813e25645b0686136a53f1d6211347acc32862e1e61f662056
+completed_at: 2026-12-18T19:18:56Z
+completed_event: sha256:1c9d7f196c64bd460bf308c6fae43bf22c07f8f14fa405cc5fef2319d70b65f1
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50361509990) on a6a5814e: editor.spec.mjs:548 findings are marked in the drawing at the step, the outcome and the connection; editor.spec.mjs:792 the findings are readable on their background (light) (and 1 more)"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50361509990"
+    commit: a6a5814e603cd6d4640a952fce1fe5c249460a71
+    recorded_at: 2026-12-18T19:18:54Z

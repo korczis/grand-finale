@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "en"
 lead = "The operator may be you on your own computer, a friend with a home server, or a service. They hold the machine, not the decision."
 motives = ["They want the plan under their own roof, with no central server they must trust.", "They want to verify for themselves that the command line and the browser read the same plan the same way."]
-og_alt = "Operator: hosts the plan but does not decide – A Grand Finale card illustrating the made-up people the page is for: The operator runs the computer hosting the plan and reads its log, but cannot set…"
-og_image = "social/en/people-operator.png"
+og_alt = "Operator: hosts the plan but does not decide – A Grand Finale card picturing the made-up people the page is for: The operator runs the computer hosting the plan and reads its log, but cannot set off…"
+og_image = "social/en/people-operator.jpg"
 path = "en/people/operator/"
 portrait = "gen/person-operator.svg"
 position = [6, 7]
@@ -245,6 +245,30 @@ id = "independent-witness"
 image = "gen/person-independent-witness.svg"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/api-token-handover/"
+title = "API access for your successor: a new token, not yours"
 
 [[extra.related]]
 key = "actions"

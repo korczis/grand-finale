@@ -27,8 +27,8 @@ id = "encrypted-bundle"
 kind = "feature"
 lang = "en"
 limits = "Not implemented; the simulation releases a synthetic document."
-og_alt = "Encrypted bundle handover – A Grand Finale card illustrating the made-up people the page is for: A bundle encrypted to one recipient and a key released only by threshold agreement: a design that…"
-og_image = "social/en/feature-encrypted-bundle.png"
+og_alt = "Encrypted bundle handover – A Grand Finale card picturing the made-up people the page is for: A bundle encrypted to one recipient and a key released only by threshold agreement: a design that…"
+og_image = "social/en/feature-encrypted-bundle.jpg"
 path = "en/features/encrypted-bundle/"
 questions = []
 readers = ["digital-legacy", "whistleblowers"]
@@ -291,6 +291,30 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
 surface = "docs"
+
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
+[[extra.read_in]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/content-addressed-storage/"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
+
+[[extra.read_in]]
+path = "en/connectors/release/cryptographic-key-handover/"
+title = "Handing over PGP and cryptographic keys to a successor"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

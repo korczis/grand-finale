@@ -9,6 +9,7 @@ weight = 1
 alt = "en/for/away-for-a-while/"
 alt_lang = "en"
 at_risk = false
+connector_groups = ["channels", "people", "messages"]
 connectors_detection = []
 connectors_release = []
 decision = "Rozhoduje, jestli ji někdo zastihne: jediný podpis „zastihla jsem ji“ cyklus zavře. Když se to za 3 dny nikomu nepodaří, plán se zastaví a další krok je na lidech."
@@ -19,8 +20,8 @@ image_alt = "Ilustrace: hory, telefon bez signálu a blízký člověk, který s
 kind = "audience"
 lang = "cs"
 limit = "Grand Finale nevolá záchranku, nehledá tě a nezná tvou polohu. Do hor potřebuješ vlastní domluvu pro případ nouze."
-og_alt = "Na čas mimo kontakt: ozve se ti někdo, komu věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Odjíždíš a nebudeš pořád na příjmu? Když neodpovíš na výzvu, plán požádá…"
-og_image = "social/cs/audience-away-for-a-while.png"
+og_alt = "Na čas mimo kontakt: ozve se ti někdo, komu věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Odjíždíš a nebudeš pořád na příjmu? Když neodpovíš na výzvu, plán požádá…"
+og_image = "social/cs/audience-away-for-a-while.jpg"
 path = "pro-koho/na-cas-mimo-kontakt/"
 portrait = "img/persona-away-for-a-while.webp"
 readers = ["away-for-a-while"]
@@ -35,6 +36,169 @@ id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[extra.article]
+characters = 7667
+checklist = ["Vyznač si do trasy dny, kdy odejde výzva, a u každého okna aspoň jednu noc v místě se signálem.", "Když se to nepodaří, nastav delší okno a novou verzi plánu podepiš ještě doma.", "Popros tři lidi, kteří tě umějí shánět každý jinak, a řekni jim, co mají podepsat a co ne.", "Urči jednoho člověka, který převezme věc, když tě nikdo nezastihne a plán se zastaví.", "Nech doma itinerář: noclehy, telefony na chaty a datum, po kterém má někdo jednat.", "Nainstaluj si aplikaci na přivolání pomoci a vyzkoušej si, jak se ovládá."]
+minutes = 7
+outside = ["https://www.zachrankaapp.cz/", "https://drozd.mzv.gov.cz/"]
+title = "Podrobně: jak na to ve tvé situaci"
+
+[[extra.article.links]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.article.links]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Simulace: Ozve se ti člověk, kterému věříš"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "funkce/duveryhodne-kontakty/"
+title = "Důvěryhodné kontakty"
+
+[[extra.article.links]]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.article.links]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.article.links]]
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
+[[extra.article.links]]
+path = "temata/zkouska-nanecisto/"
+title = "Zkouška nanečisto"
+
+[[extra.article.questions]]
+a = "Plán tvoje zprávy nevidí, rozhoduje jen to, co Lenka podepíše. Palec ale může poslat kdokoli, kdo má tvůj telefon v ruce. Domluvte se proto předem, co se počítá: krátký hovor, nebo odpověď na otázku, kterou znáš jen ty."
+q = "Stačí, když Lence pošlu jen palec nahoru?"
+
+[[extra.article.questions]]
+a = "Nemusíš dělat nic. Plán neví, že cesta skončila, a další výzva odejde podle rozvrhu. Když na ni odpovíš, je to běžný cyklus. Jestli chceš doma kratší okno než na horách, podepiš po návratu novou verzi plánu."
+q = "Co když se vrátím dřív, než čekám?"
+
+[[extra.article.questions]]
+a = "Jeden člověk je slabé místo: může být zrovna na dovolené nebo mít vypnutý telefon. Ve vzorovém plánu stačí, když tě zastihne kterýkoli z nich, a ostatní pak už nemusí nic. Víc lidí tu znamená větší naději, ne víc práce."
+q = "Není zbytečné obtěžovat tři lidi najednou?"
+
+[[extra.article.questions]]
+a = "Ne. Plán jeho podpis zapíše a dál čeká na Lenku a Hanu, dokud jejich čas neuplyne. Ani tři takové podpisy nic neodešlou, protože tu není co předat. Skončí to zastavením plánu a tím, že se věci ujme člověk, kterého jste si určili."
+q = "Spustí něco Ondra, když podepíše, že mě nezastihl?"
+
+[[extra.article.questions]]
+a = "Ne. Plán tvou polohu nezná, takže ji nemá komu ukázat. Blízcí dostanou jen žádost s termínem, a i tu zatím jen v simulaci. Trasu jim dej sám na papíře a rozmysli si, komu z nich. Stačí ten, kdo bude v případě potřeby jednat."
+q = "Uvidí ti tři, kudy jdu?"
+
+[[extra.article.sections]]
+body = """
+Klára odchází na měsíc do hor a má jasno: v údolí signál bude, nahoře ne. Pro ni je to dovolená. Pro sestru Lenku je to měsíc dohadů. Kolik tichých večerů je ještě v pořádku? A po kterém má začít volat?
+
+Nejčastější dohoda zní „budu psát každý večer“. Vydrží do první chaty bez signálu. Pak přijde tichý večer, po něm druhý, a slib, který měl uklidnit, najednou děsí. Klára by navíc každý den hledala místo, kde telefon něco chytí, místo aby se dívala kolem sebe. Opačná dohoda, „ozvu se, až se vrátím“, je poctivá. Jenže doma po ní zůstane celý měsíc prázdno.
+
+Mezi nimi je třetí cesta. Domluvíte se předem, jaké ticho je normální a co se stane potom. Klářin [plán](/grand-finale/slovnik/#plan) dělá právě tohle. Nemá žádný dokument ani příjemce. Jednou za čas položí otázku, a když zůstane bez odpovědi, poprosí tři lidi, ať Kláru zkusí sehnat.
+
+Na webu potkáš ještě jednu Kláru, a ta řeší něco jiného: její plán na konci něco předává a ona ho [odvolala ještě před túrou](/grand-finale/pro-koho/na-cestach-bez-doprovodu/). Jestli ti jde jen o to, aby tě po čase někdo sháněl, jsi na správné stránce."""
+id = "article-why"
+title = "Proč je měsíc bez signálu těžší pro ty doma"
+
+[[extra.article.sections]]
+body = """
+V ukázkovém plánu odchází [výzva každých 14 dní](/grand-finale/funkce/pravidelne-vyzvy/) a na odpověď je 7 dní. Ta data znáš dopředu, takže si je můžeš napsat přímo do mapy. Do měsíce se vejdou dvě, někdy tři [výzvy](/grand-finale/slovnik/#challenge). U každé se podívej, jestli během jejího [okna](/grand-finale/slovnik/#window) sejdeš aspoň na jednu noc do údolí. Když ano, odpovíš u večeře a máš hotovo. Když ne, uprav okno, ne túru.
+
+Ještě než vyrazíš, odpověz na výzvu, která zrovna běží. Na cestu pak odcházíš s vyřízenou výzvou a první starost přijde až s tou další.
+
+Klára trasu s termíny neporovnala a jedno okno jí celé padlo na týden na hřebeni. Delší okno by tři lidi ušetřilo shánění. Má to ale svou cenu: čím déle plán čeká, tím později se po tobě někdo začne ptát. Kolik času dostanou blízcí, [určuješ také ty](/grand-finale/funkce/eskalace-a-ochranna-lhuta/). Klára jim dala tři dny. Každou změnu pak musíš [znovu podepsat](/grand-finale/akce/upravit-plan/), a to se dělá líp u stolu než na sedle ve větru.
+
+Cesty ke Kláře vedou dvě. [SMS s kódem](/grand-finale/konektory/detekce/potvrzeni-sms/) se hodí tam, kde je signál slabý. [Odpověď e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) zachrání den, kdy telefon skončí v potoce a na chatě ti půjčí počítač. Počítej s tím a neměj heslo k poště jenom v tom telefonu."""
+id = "article-setup"
+title = "Jak sladit trasu s termíny výzev"
+
+[[extra.article.sections]]
+body = """
+Výzva odešla a Klára šla dál po hřebeni. Sedm dní neodpověděla. E-mail i SMS podle hlášení celou dobu fungovaly, a tak plán její ticho uznal. Nevyvodil z něj ale nic o tom, jak jí je. Jen se obrátil na Lenku, Ondru a Hanu.
+
+Lenka zavolala druhý den a dovolala se. Pak udělala ještě jednu drobnost: [podepsala, že sestru zastihla](/grand-finale/akce/atestovat-kontakt/). Na tom záleží. Plán hovory neslyší, a kdyby si sestry jen popovídaly, čekal by dál. Po Lenčině podpisu se [cyklus](/grand-finale/slovnik/#cycle) zavřel a Ondra s Hanou už nic řešit nemuseli. Další výzva odejde v obvyklém termínu, jako by se nic nestalo.
+
+Kdyby Klára mezitím sešla do vsi a odpověděla sama, stačilo by to také. Opožděná odpověď platí a podobný večer popisuje [příběh o odpovědi po termínu](/grand-finale/scenare/pozdni-odpoved/).
+
+Zkus si [Klářin měsíc projít v simulaci](/grand-finale/simulace/ozve-se-ti-blizky-clovek/) a zastav se tam, kde okno skončí. Ticho v té chvíli nic nespustilo. Jen se změnilo, kdo je na řadě: předtím Klára, teď její lidé."""
+id = "article-course"
+title = "Co se stalo, když Klára zůstala nahoře"
+
+[[extra.article.sections]]
+body = """
+První je tichá. Kdyby nešlo ověřit e-mail ani SMS, platí, že [neznámý stav není mlčení](/grand-finale/pravidla/neznamy-stav/). Plán se zastaví a neosloví vůbec nikoho. Je to správně, protože neví, jestli mlčí Klára, nebo síť. Jenže Lenka se to od něj nedozví a nová výzva neodejde, dokud plán znovu nepodepíšeš. Řekni proto svým lidem rovnou: když se plán neozve, neznamená to, že je všechno v pořádku. Jak takové zastavení vypadá, ukazuje [výpadek brány uprostřed týdne](/grand-finale/scenare/vypadek-kontaktu/).
+
+Druhá věc je opačná. Plán umí zjistit, že brána zprávy odesílala. Nezjistí, že telefon ležel vypnutý na dně batohu. Takové ticho se počítá, a tak tě občas někdo bude shánět kvůli úplně obyčejnému hřebeni. Ber to jako cenu za klid, ne jako poplach.
+
+Třetí je čas. Než uplyne okno a po něm dny pro blízké, je to víc než týden. Na vyvrtnutý kotník je to pozdě. Plán hlídá, aby se na tebe nezapomnělo. Nehlídá, aby tě někdo našel ještě dnes."""
+id = "article-trouble"
+title = "Tři věci, které tě na cestě zaskočí"
+
+[[extra.article.sections]]
+body = """
+Když Klára nemá signál, nedovolá se jí sestra ani kamarád. Tři lidé se stejným telefonním číslem v ruce jsou proto skoro jako jeden. Vybírej [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) tak, aby každý uměl něco jiného:
+
+- **Někdo nejbližší**, komu zavoláš jako prvnímu, když zase chytíš signál. Jako sestra Lenka.
+- **Někdo, kdo zná trasu** a ví, na které chatě se zeptat. To může být kamarád, jako je Ondra.
+- **Někdo od vedle**, kdo si všimne, že už se u tebe svítí. Třeba sousedka, jako je Hana.
+
+Nejdůležitější věta, kterou jim máš říct, zní: jediné „zastihla jsem ji“ zavře cyklus za všechny. Podepsat ho smí jen ten, kdo s tebou opravdu mluvil. „Ona bude v pohodě“ nestačí a nestačí ani chatař, který tě viděl včera. [Každý podepisuje jen to, co sám ví](/grand-finale/pravidla/atestace-pritele/). Jak taková žádost vypadá z druhé strany, si můžou přečíst u [Any, které se plán zeptal na kamarádku](/grand-finale/pro-koho/rodina-a-pratele/), nebo projít [lekci o tom, co blízcí potvrzují](/grand-finale/akademie/duveryhodni-lide/).
+
+Zkuste si to spolu jednou nanečisto, dokud jste všichni u jednoho stolu. Každý z té trojice podepisuje vlastním klíčem a podpis cizím klíčem plán odmítne. Půjčit si ho tedy navzájem nejde. Hana by neměla zjišťovat, kde ten svůj má, zrovna ve chvíli, kdy tě někdo shání.
+
+Domluvte se i na horší variantě. Když tě za tři dny nezastihne nikdo, plán se zastaví a dál mlčí. Určete předem jednoho člověka, který obvolá chaty a rozhodne, jestli volat o pomoc. A kdo má vážnou obavu dřív, ať na plán vůbec nečeká."""
+id = "article-people"
+title = "Koho poprosit a co mu přesně říct"
+
+[[extra.article.sections]]
+body = """
+Celý Klářin příběh je simulace. Žádná SMS jí neodešla a Lenka žádnou žádost nedostala. Na skutečnou cestu si proto dnes zařiď všechno bez něj. I hotový plán by byl až druhá pojistka, protože neví, kde jsi, a do hor nikoho nepošle.
+
+První pojistka je docela obyčejná. Nech jednomu člověku papír s tím, kde který den spíš, s telefony na chaty a s datem, po kterém má jednat. Do mobilu si dej [aplikaci Záchranka](https://www.zachrankaapp.cz/), která při volání o pomoc předá záchranářům tvou polohu. Ověř si předem, jestli funguje i v zemi, kam jedeš. Za hranice se vyplatí i registrace do [systému DROZD](https://drozd.mzv.gov.cz/) ministerstva zahraničí: úřad pak ví, že tam jsi, a může se ti v krizi ozvat.
+
+Plán se hodí na to, co papír neumí: po domluvené době se sám zeptá a nikdo doma nemusí hlídat kalendář. Jestli tě to láká, začni tím, že si [plán vyzkoušíš nanečisto](/grand-finale/temata/zkouska-nanecisto/), klidně společně s těmi, které do něj chceš zapsat."""
+id = "article-elsewhere"
+title = "Co si zařídit bez plánu, než zamkneš byt"
 
 [[extra.consequences]]
 key = "confirm"
@@ -104,6 +268,26 @@ label = "Příběh"
 path = "scenare/ozve-se-ti-blizky-clovek/?view=story"
 title = "Ozve se ti člověk, kterému věříš"
 view = "story"
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
 
 [[extra.related_audiences]]
 description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"

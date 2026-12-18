@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "cs"
 lead = "Svědek podepisuje stejně jako každý jiný přítel. Liší se tím, že z výsledku nic nemá."
 motives = ["Chce pomoct, ale nechce, aby ho někdo podezíral, že na výsledku vydělá.", "Ty chceš, aby shoda přátel obstála i před lidmi, kteří tvé přátele neznají."]
-og_alt = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám…"
-og_image = "social/cs/people-independent-witness.png"
+og_alt = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám…"
+og_image = "social/cs/people-independent-witness.jpg"
 path = "lide/nezavisly-svedek/"
 portrait = "gen/person-independent-witness.svg"
 position = [5, 7]
@@ -293,6 +293,26 @@ id = "recipient"
 image = "gen/person-recipient.svg"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.read_in]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.read_in]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
 
 [[extra.related]]
 key = "people"

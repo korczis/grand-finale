@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
-og_alt = "Šifrovaný archiv důkazů pro novináře nebo právníka – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se…"
-og_image = "social/cs/connector-encrypted-archive.png"
+og_alt = "Šifrovaný archiv důkazů pro novináře nebo právníka – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se…"
+og_image = "social/cs/connector-encrypted-archive.jpg"
 path = "konektory/predani/sifrovany-archiv/"
 readers = ["journalists", "whistleblowers", "conflict-zones", "human-rights-defenders"]
 reversibility = "irreversible"
@@ -54,6 +54,99 @@ id = "action.encrypted_bundle"
 label = "plánovaný"
 status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
+
+[extra.article]
+characters = 4944
+checklist = ["Napiš jednou větou, před kým obsah zamykáš. Když to nejde, zámek možná nepotřebuješ.", "Zeptej se obou příjemců, jestli u sebe takový soubor chtějí mít a kudy s počítačem cestují.", "Pošli jim zamčený soubor, na kterém nezáleží, a nech si potvrdit, že ho otevřeli.", "Otisky klíčů si přečtěte tváří v tvář nebo po telefonu.", "Nahraď jména zdrojů značkami a na první stránku napiš pravidla pro zveřejnění, nikdy seznam lidí."]
+minutes = 5
+outside = ["https://securedrop.org/", "https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "funkce/sifrovany-balik/"
+title = "Předání šifrovaného balíku"
+
+[[extra.article.links]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
+[[extra.article.links]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.article.links]]
+path = "architektura/model-hrozeb/"
+title = "Model hrozeb a soukromí"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.article.questions]]
+a = "Znal by ho hned, a tak by na žádné podmínky čekat nemusel. Heslo si navíc lidé opakují na víc místech a pod tlakem ho řeknou. Pokud ti ale nevadí, že příjemce obsah uvidí už dnes, je poctivější dát mu ho rovnou a vysvětlit."
+q = "Nestačilo by heslo, které si příjemce pamatuje?"
+
+[[extra.article.questions]]
+a = "Ne. Vidí platný podpis a [cyklus](/grand-finale/slovnik/#cycle) zavře. Stejně poslouží i kód z [výzvy](/grand-finale/slovnik/#challenge), takže [dokud jde předání zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/), může to udělat také ten, kdo čte tvoji poštu. Kdo s nátlakem opravdu počítá, ať to probere s [lidmi, kteří se tím zabývají](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders), dřív než sestaví plán."
+q = "Pozná plán, že mě někdo k odvolání donutil?"
+
+[[extra.article.questions]]
+a = "Předem je to jistější, protože na konci stačí klíč a nic se nestahuje. Cenou je, že soubor u něj celou dobu může někdo najít a starou verzi už zpátky nedostaneš. Kde je nebezpečné ho mít, nech ho ležet jinde."
+q = "Má příjemce dostat zamčený archiv předem, nebo až nakonec?"
+
+[[extra.article.sections]]
+body = """
+Redaktor, kterému Lea svěřila archiv, má na disku soubor, který neumí otevřít. Leží mezi fakturami a rozepsanými texty a on na něj většinu roku nemyslí. Tak je to správně. Jenže na jaře dostane nový notebook. Přetáhne si dokumenty, poštu i fotky. Na soukromý klíč si nevzpomene, protože ho od té doby, co ho vytvořil, nepotřeboval. Starý počítač jde do sběru.
+
+Od té chvíle zůstane archiv pro redaktora zavřený napořád a nikdo to neví. Redaktor má pocit, že je připravený. Lea taky.
+
+Na její straně mezitím přibývá materiál. Každá nová verze znamená nový soubor a redaktor jich má brzy několik, skoro se stejným názvem. Starý z jeho disku Lea nesmaže. Musí mu říct, který platí, a doufat, že si to zapíše. U zámku, který drží několik lidí, je nejvíc práce s obyčejným pořádkem. Proto se vyplatí, aby si příjemci [svůj klíč](/grand-finale/akce/zaregistrovat-klic/) čas od času vyzkoušeli, i když zrovna není co otevírat."""
+id = "article-day"
+title = "Soubor, na který redaktor zapomněl"
+
+[[extra.article.sections]]
+body = """
+Odpověď na tuhle otázku rozhodne skoro všechno. „Před nikým určitým“ znamená, že ti stačí [předat soukromé dokumenty](/grand-finale/konektory/predani/predani-soukromych-dokumentu/). Zámek na návodu ke kotli jen přidá další věc, která se může ztratit, a rodina bude stát před zavřeným souborem.
+
+„Před tím, kdo [plán](/grand-finale/slovnik/#plan) provozuje, nebo před tím, kdo najde disk“ je dobrý důvod. Dokud je obsah čitelný, může ho správce počítače otevřít a žádná [shoda přátel](/grand-finale/slovnik/#quorum) mu v tom nezabrání. Na to míří návrh [šifrovaného balíku](/grand-finale/funkce/sifrovany-balik/). Zaplatíš tím, že ti nikdo nepomůže ze ztráty klíče.
+
+„Před samotným redaktorem, dokud nenastane čas“ je nejpřísnější odpověď. Hlavně kvůli ní se má klíč zadržovat a dělit mezi servery. Zvaž, jestli ji opravdu myslíš vážně. Komu nevěříš, že počká, tomu nejspíš nevěříš ani v tom, co s materiálem udělá potom.
+
+A je tu odpověď, na kterou zámek nestačí: „Nikdo nesmí vědět, že to existuje.“ Šifra skryje obsah, ne soubor. Velký archiv navíc nemusí ležet u příjemců, může být [na tvém úložišti](/grand-finale/konektory/predani/pristup-k-objektovemu-ulozisti/), kde je zase vidět provozovateli."""
+id = "article-choose"
+title = "Před kým to vlastně zamykáš?"
+
+[[extra.article.sections]]
+body = """
+Právník jede na konferenci a na hranici po něm někdo chce, ať otevře zašifrovaný soubor v notebooku. Právník říká pravdu: nemůže, klíč ještě nikdo neuvolnil. Zní to ale přesně jako výmluva. Zámek, který ochránil Lein materiál, v tu chvíli přitížil člověku, který ho nese.
+
+U přepážky už s tím nic neuděláš. Předem ano. Zeptej se příjemců, kam cestují a jestli smí soubor ležet v jejich počítači, nebo má zůstat doma. A nech jim možnost odmítnout. Kdo drží cizí tajemství a neví o tom, ten se nemohl rozhodnout.
+
+Druhá potíž přijde až po otevření. Uvnitř jsou jména lidí, kteří Lee něco svěřili. O archivu nevědí a uvolněný klíč se jich na nic nezeptá. Právě jim může předání ublížit nejvíc a vzít ho zpět nepůjde. Zámek redaktorovi neřekne, co smí otisknout, a po otevření už jména neskrývá. Nahraď je proto značkami dřív, než materiál zamkneš. Na první stránku napiš jen pravidla, nikdy seznam lidí. Jak o zdrojích uvažuje člověk, který s nimi pracuje denně, ukazuje stránka pro [obránce lidských práv](/grand-finale/pro-koho/obhajci-lidskych-prav/). Co plán sám neochrání, sepisuje [model hrozeb](/grand-finale/architektura/model-hrozeb/)."""
+id = "article-trouble"
+title = "Heslo, které opravdu nemáš"
+
+[[extra.article.sections]]
+body = """
+Zamknout soubor pro jednoho člověka jde už dnes. Nástroje jako GnuPG nebo age ho zašifrují veřejným klíčem příjemce a otevře ho jen ten, kdo má soukromou část. Jenže ho otevře hned. Běžná šifra ví, kdo smí, ale neví kdy. To „kdy“ má doplnit plán a právě to hotové není. Tahle verze jen simuluje předání vymyšleného dokumentu, bez jakéhokoli šifrování.
+
+Vyzkoušej tedy tu polovinu, která funguje. Až si redaktor vytvoří klíč, pošli mu zamčený recept na polévku. Po čase mu pošli další. Když druhý neotevře, klíč někde zmizel a tys na to přišel u polévky, ne u důkazů. Otisk klíče si přečtěte nahlas, jinak nevíš, komu vlastně zamykáš.
+
+Skutečný materiál patří redakci jen cestou, kterou sama nabízí, některé přijímají podklady přes [SecureDrop](https://securedrop.org/). Tady si můžeš nacvičit něco jiného: jak předání zastavit. [Petra to v simulaci stihne](/grand-finale/simulace/predani-duverneho-balicku/) uprostřed [ochranné lhůty](/grand-finale/slovnik/#hold) 24 hodin, i když už byly všechny podmínky splněné. Zkus při tom říct, kde máš svůj klíč ty."""
+id = "article-today"
+title = "Zámek zná člověka, nezná čas"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
@@ -203,6 +296,18 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
+
 [[extra.related]]
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 family = "release"
@@ -308,24 +413,9 @@ kind = "typ účinku"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
-
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/predani/#soukrome-dorucit-obsah"

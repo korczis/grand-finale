@@ -1,0 +1,105 @@
+# Phone notification: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Jeden den si dělej čárku za každé oznámení, které odsuneš, aniž sis ho přečetl, a večer je spočítej.",
+  "Zjisti, které aplikace smějí prorazit režim Nerušit, a rozmysli si, jestli by plán měl být mezi nimi.",
+  "Zapiš si, kdo kromě tebe zná kód k odemčení telefonu.",
+  "Vyber druhou cestu, ke které nepotřebuješ tentýž přístroj.",
+  "Do poznámek k příštímu telefonu si dej na první místo klíče, a teprve potom fotky.",
+]
+en.checklist = [
+  "For one day make a mark for every notification you swipe away without reading it, and count them in the evening.",
+  "Find out which apps may break through Do Not Disturb, and consider whether the plan should be one of them.",
+  "Write down who besides you knows the passcode to your phone.",
+  "Choose a second way that does not need the same device.",
+  "In your notes for the next phone, put the keys first and the photographs after them.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Jedno ťuknutí mezi spoustou jiných"
+en.title = "One tap among many others"
+cs.body = """
+Lea na zastávce potvrdí výzvu dřív, než přijede tramvaj. Představ si ale i zbytek jejího týdne. V úterý se oznámení ukáže uprostřed porady a ona ho odsune prstem stranou spolu s pozvánkou do kalendáře a slevou na boty. Večer o něm neví. E-mail by zůstal nepřečtený ve schránce, esemeska v seznamu zpráv. Odsunuté oznámení nezůstane na očích nikde.
+
+Pomáhá, když má výzva stálé místo i v samotné aplikaci. Lea ji pak otevře ve čtvrtek při snídani a podepíše v klidu. Ve vzorovém plánu je na odpověď 7 dní, takže o vteřiny tu vůbec nejde. Rychlost je příjemná, ale to, co rozhoduje, je, jestli si na výzvu vzpomeneš podruhé.
+
+Druhá věc je zvyk. Za den odklepneš spoustu oken a většinu z nich nečteš. Odpověď plánu má být [vědomý krok](rule:deliberate-confirmation), a proto by aplikace měla říct, co podepisuješ, a chvilku počkat. Ta půlvteřina navíc není chyba návrhu. Je to rozdíl mezi „jsem tu“ a „nech mě být“.
+"""
+en.body = """
+At the tram stop Lea confirms the check-in before the tram pulls in. But imagine the rest of her week too. On Tuesday the notification shows up in the middle of a meeting, and she swipes it away together with a calendar invitation and an offer on shoes. By evening she has forgotten it. An e-mail would stay unread in her inbox, a text message in its list. A notification that was swiped away stays in sight nowhere.
+
+It helps if the check-in has a fixed place in the app itself. Then Lea opens it over breakfast on Thursday and signs in peace. The sample plan gives 7 days to answer, so seconds do not matter here at all. Speed is pleasant, but what decides is whether you think of the check-in a second time.
+
+The other thing is habit. In a day you tap away a great many pop-ups and read few of them. An answer to the plan is meant to be a [deliberate step](rule:deliberate-confirmation), so the app should say what you are signing, and wait a moment. That extra half a breath is not a flaw in the design. It is the difference between "I am here" and "leave me alone".
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Klíč v kapse, nebo klíč na webu"
+en.title = "A key in your pocket or a key on the web"
+cs.body = """
+Nejblíž má k oznámení [přístupový klíč](connector:passkey-webauthn). Oba podepisují, oba chtějí odemknout zařízení. Rozdíl je v tom, kdo přijde za kým. Oznámení se ozve samo, kdežto na stránku s přístupovým klíčem musíš zajít. Zato se tam můžeš dostat z počítače i z tabletu, a pokud se klíč synchronizuje, přežije i nový mobil. Oznámení je pohodlnější, přístupový klíč odolnější.
+
+Proti [kódu z SMS](connector:sms-check-in) má podpis jasnou výhodu: nejde opsat ze zamčené obrazovky ani vylákat po telefonu. Cenou je aplikace, kterou musí někdo udržovat, a doručování přes Apple nebo Google. Na telefonu bez jejich služeb by tahle cesta nevedla nikam.
+
+Zkus si odpovědět, co ti hrozí víc. Když zapomínáš, pomůže oznámení. Když měníš telefony nebo je ztrácíš, je rozumnější začít [e-mailem](connector:email-check-in) a oznámení si přidat k němu. Jako jediná cesta se nehodí ani tomu, kdo má mobil pořád v ruce. Právě ten totiž v jednu chvíli přijde o všechno.
+"""
+en.body = """
+The closest relative of a notification is a [passkey](connector:passkey-webauthn). Both sign, and both want the device unlocked. The difference is who comes to whom. A notification speaks up by itself, while you have to go to the page that asks for a passkey. In return you can get there from a computer or a tablet too, and if the key is synchronised, it survives a new phone. A notification is more comfortable, a passkey more resilient.
+
+Against a [code from a text message](connector:sms-check-in) a signature has a clear advantage: it cannot be copied off a locked screen or coaxed out of you over the phone. The price is an app that someone has to maintain, and delivery through Apple or Google. On a phone without their services this way would lead nowhere.
+
+Ask yourself which is more likely. If you forget, a notification helps. If you change phones or lose them, it is wiser to start with [e-mail](connector:email-check-in) and add notifications to it. As the only way it does not suit even someone whose phone never leaves their hand. They are the very person who loses everything at one moment.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Nový telefon vypadá stejně, ale není"
+en.title = "The new phone looks the same, but is not"
+cs.body = """
+Koupíš si nový mobil a během večera do něj přeneseš zálohu. Fotky jsou na místě, aplikace plánu taky, dokonce pozdraví tvým jménem. Starý přístroj vymažeš a prodáš. Teprve u příští výzvy vyjde najevo, že něco chybí. Klíč zůstal v čipu starého telefonu, protože ho odtamtud přenést nejde. Podpis novým klíčem by plán odmítl jako cizí.
+
+Horší je druhá půlka. Nový klíč je změna plánu a [změnu musíš podepsat](rule:authorized-revision). Kdyby tvůj jediný klíč bydlel ve vymazaném telefonu, nemáš čím. Nepodepsal bys novou verzi ani odvolání. Dnešní plán navíc zná jen jeden klíč autora, takže záložní telefon by bylo potřeba do návrhu teprve přidat.
+
+Všimneš si toho včas, když otočíš pořadí: nejdřív [zaregistrovat nový klíč](guide:register-key), podepsat novou verzi, jednou zkusmo odpovědět, a až potom mazat. Podobně nenápadný je kód k odemčení. Na řadě telefonů nahradí otisk prstu, a kdyby to aplikace dovolila, mohl by odpovědět každý, kdo ho zná. Třeba partner, který ti jen chtěl pustit hudbu.
+"""
+en.body = """
+You buy a new phone and in one evening you move your backup to it. The photographs are there, the plan's app is there, it even greets you by name. You wipe the old device and sell it. Only at the next check-in does it turn out that something is missing. The key stayed in the chip of the old phone, because it cannot be moved out of there. The plan would refuse a signature by the new key as a stranger's.
+
+The second half is worse. A new key is a change of the plan, and [you have to sign a change](rule:authorized-revision). If your only key lived in the phone you wiped, you have nothing to sign with. You could sign neither a new version nor a stand-down. Today's plan also knows just one key of its author, so a spare phone would first have to be added to the design.
+
+You notice in time if you turn the order round: first [register the new key](guide:register-key), sign the new version, answer once as a trial, and only then wipe. The passcode is a quiet trap of the same kind. On many phones it can stand in for a fingerprint, and if the app allowed that, anyone who knows it could answer. Your partner, for instance, who only wanted to put some music on.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Co si vyzkoušíš bez aplikace"
+en.title = "What you can try without the app"
+cs.body = """
+Tenhle konektor zatím neexistuje ani nanečisto. Celá dnešní verze jen simuluje, a to e-mail, SMS a Git, oznámení ne. Nejbližší ukázka je [běžné potvrzení](simulation:regular-check-in). Klára v něm po 2 dnech odpoví podpisem a cyklus se zavře. Místo commitu si představ ťuknutí a máš celý princip. Proč se podepisuje právě tahle jedna výzva, rozebírá téma [důkazy a podpisy](topic:evidence).
+
+Jestli by ti oznámení vyhovovala, zjistíš i bez plánu. Dej si do kalendáře opakované upozornění na pondělní ráno a po čase se podívej, kolikrát jsi po něm opravdu něco udělal. Když ho pokaždé odsuneš, odsuneš i výzvu. To je cennější zjištění než jakákoli recenze aplikace.
+
+Pak vyzkoušej zámek. Polož zamčený telefon na stůl a popros někoho blízkého, ať zkusí, kolik tvých oznámení přečte nebo vyřídí bez tvého obličeje a prstu. Co zvládne on, zvládne i cizí. A pokud by se plán jednou mohl ptát právě jeho, ukaž mu, [co by jako přítel podepisoval](guide:trusted-friend).
+"""
+en.body = """
+This connector does not exist yet, not even as a rehearsal. All of today's version only simulates, and what it simulates is e-mail, SMS and Git, not notifications. The closest example is an [ordinary check-in](simulation:regular-check-in). In it Klára answers with a signature after 2 days and the cycle closes. Picture a tap in place of the commit and you have the whole principle. Why she signs this one check-in and no other is covered by the topic of [evidence and signatures](topic:evidence).
+
+You can find out whether notifications would suit you even without a plan. Put a repeating reminder for Monday morning in your calendar, and after a while see how often you really did something about it. If you swipe it away every time, you will swipe a check-in away too. That is worth more than any review of an app.
+
+Then test the lock. Put your locked phone on the table and ask someone close to see how many of your notifications they can read or deal with without your face or finger. What they manage, a stranger manages too. And if that person knows you well and a plan might one day ask them, show them [what they would sign as a friend](guide:trusted-friend).
+"""
+
+[[question]]
+cs.q = "Je režim Nerušit pro plán výpadek?"
+en.q = "Is Do Not Disturb an outage to the plan?"
+cs.a = "Ne. Je to tvoje nastavení a doručovací služba při něm běží dál. Cesta by platila za funkční a ticho by se počítalo. Okno proto musí přečkat noc, víkend i dovolenou s vypnutým zvukem, jinak budeš zbytečně plašit přátele."
+en.a = "No. It is your own setting, and the notification service keeps running behind it. The way would count as working and so would the silence. That is why the window has to outlast a night, a weekend and a holiday with the sound off, or you will alarm your friends for nothing."
+
+[[question]]
+cs.q = "Pomůže mít aplikaci v telefonu i v hodinkách?"
+en.q = "Would it help to have the app on my phone and my watch?"
+cs.a = "Jako připomínka ano, protože si výzvy spíš všimneš. Druhá cesta to ale není. Hodinky obvykle jen opakují, co přišlo do telefonu, a když se telefon ztratí nebo vybije, ztichnou s ním. Za druhou cestu počítej až něco, co funguje samo."
+en.a = "As a reminder yes, because you are more likely to notice. But it is not a second way. A watch usually just repeats what came to the phone, and when the phone is lost or flat, it goes quiet too. Count as a second way only something that works by itself."

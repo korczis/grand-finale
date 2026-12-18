@@ -20,8 +20,8 @@ kind_singular = "Action"
 lang = "en"
 lead = "The most common action in a plan: a challenge arrives, you answer it, and the cycle closes quietly."
 motives = ["You want the plan to know that all is well, so it worries nobody for nothing.", "A regular answer is the cheapest insurance there is: a few seconds and the cycle is closed."]
-og_alt = "Confirm a check-in: say deliberately that you are fine – A Grand Finale card illustrating the made-up people the page is for: You answer a challenge with your signature or code while the window is…"
-og_image = "social/en/actions-confirm-check-in.png"
+og_alt = "Confirm a check-in: say deliberately that you are fine – A Grand Finale card picturing the made-up people the page is for: You answer a challenge with your signature or code while the window is open…"
+og_image = "social/en/actions-confirm-check-in.jpg"
 path = "en/actions/confirm-a-check-in/"
 position = [1, 10]
 readers = ["everyone"]
@@ -230,7 +230,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

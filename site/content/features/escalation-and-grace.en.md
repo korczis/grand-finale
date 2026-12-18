@@ -40,8 +40,8 @@ id = "escalation-grace"
 kind = "feature"
 lang = "en"
 limits = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
-og_alt = "Escalation and grace periods – A Grand Finale card illustrating the made-up people the page is for: You decide when your friends are asked and how long to wait. Before any effect a hold runs, and…"
-og_image = "social/en/feature-escalation-grace.png"
+og_alt = "Escalation and grace periods – A Grand Finale card picturing the made-up people the page is for: You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during…"
+og_image = "social/en/feature-escalation-grace.jpg"
 path = "en/features/escalation-and-grace/"
 readers = ["away-for-a-while", "digital-legacy", "family-friends", "family-business", "solo-travellers"]
 status = "implemented"
@@ -386,6 +386,14 @@ title = "Does Grand Finale decide that someone died?"
 [[extra.questions]]
 path = "en/faq/#late"
 title = "What if I answer late?"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
+
+[[extra.read_in]]
+path = "en/connectors/release/cryptographic-key-handover/"
+title = "Handing over PGP and cryptographic keys to a successor"
 
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."

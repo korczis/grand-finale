@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "en"
 lead = "The plan assumes someone may want to abuse it. For each attempt it says what stops it, and openly what does not."
 motives = ["Someone may want the content before you mean them to have it: out of greed, curiosity, or to silence you.", "Someone else may want your archive never to come out, perhaps because it incriminates them.", "And sometimes the adversary is no person at all: it is a network outage that looks exactly like silence."]
-og_alt = "Adversary: who would set the plan off early, or block it – A Grand Finale card illustrating the made-up people the page is for: A stolen friend's key, a forged or replayed reply, a jammed channel…"
-og_image = "social/en/people-adversary.png"
+og_alt = "Adversary: who would set the plan off early, or block it – A Grand Finale card picturing the made-up people the page is for: A stolen friend's key, a forged or replayed reply, a jammed channel: what…"
+og_image = "social/en/people-adversary.jpg"
 path = "en/people/adversary/"
 portrait = "gen/person-adversary.svg"
 position = [7, 7]
@@ -168,6 +168,26 @@ image = "gen/person-operator.svg"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/connectors/detection/telegram-bot-check-in/"
+title = "Check in through a Telegram bot"
+
+[[extra.read_in]]
+path = "en/connectors/release/secure-messenger-notice/"
+title = "A Matrix or Telegram message if you go silent"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
 [[extra.related]]
 key = "actions"
 title = "Actions"
@@ -289,7 +309,7 @@ status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

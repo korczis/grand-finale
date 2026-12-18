@@ -1,0 +1,105 @@
+# Recovery procedure: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Obnov jednu zálohu na jiný stroj a změř, jak dlouho to trvalo.",
+  "Vypiš všechno, co běží pod tvým osobním účtem, a převeď to na účet služby.",
+  "Odhlas stará zařízení a zruš klíče, které už nepoužíváš.",
+  "Nech si od kolegy předvést návrat tvého účtu. Teprve potom si na jedno odpoledne vypni přístup a sledujte, co se zastaví.",
+  "Nastav dohled, který pípne při výpadku. Plán je na to příliš pomalý.",
+]
+en.checklist = [
+  "Restore one backup to another machine and measure how long it takes.",
+  "List everything that runs under your personal account and move it to a service account.",
+  "Sign out old devices and cancel the keys you no longer use.",
+  "Check that a colleague can let you back in. Then block your own access for one afternoon and watch together what stops working.",
+  "Set up monitoring that raises an alarm in an outage. The plan is too slow for that.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Zelený e-mail, který nikdo nečte"
+en.title = "The green e-mail that nobody reads"
+cs.body = """
+Každé ráno přijde zpráva: záloha proběhla v pořádku. Časem ji přesměruješ do složky a přestaneš se na ni dívat. Je zelená, tak co. Že se z té zálohy už celé roky nikdo nepokusil nic obnovit, v ní nestojí.
+
+S přístupy je to podobné. Minulý týden ses přihlásil z tabletu, předtím z počítače u rodičů a loni z notebooku, který jsi pak prodal. Některá z těch přihlášení možná ještě platí. Nic se neděje, dokud se neděje nic. Seznam všech dveří, které jsi otevřel a nezavřel, ti nikdo sám neukáže.
+
+Postup obnovy na těchhle dvou věcech stojí. Zavřel by dveře a přepnul provoz na zálohu. Když nevíš, které dveře to jsou a jestli záloha drží, automat jen rychleji zjistí, že to nefunguje. V běžném týdnu proto neudržuješ žádný plán, nýbrž dva seznamy: co se má zavřít a z čeho se má obnovovat. Kdo je má v pořádku, je na tom dobře, i kdyby si [plán nikdy nepostavil](guide:set-up-plan).
+"""
+en.body = """
+Every morning a message comes: the backup went fine. In time you send it to a folder and stop looking. It is green, so why bother. It does not say that nobody has tried to restore anything from that backup for years.
+
+Access is a similar story. Last week you signed in from your tablet, before that from your parents' computer, and last year from a laptop you have since sold. Some of those sign-ins may still be valid. All is well as long as all is well. Nobody will show you unasked the list of doors you opened and never closed.
+
+A recovery procedure rests on these two things. It would close the doors and switch operations to the standby. If you do not know which doors those are, or whether the standby will hold, the automation only finds out faster that it does not work. So in an ordinary week you look after no plan but two lists: what should be closed, and what to restore from. Anyone who has them in order is well off, even if they never [set up a plan](guide:set-up-plan).
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Vydrží to tak dlouho čekat?"
+en.title = "Can it wait that long?"
+cs.body = """
+Spočítej si to na vzorovém plánu. Okno na odpověď má 7 dní, přátelé pak 3 dny. Potom se shodují servery a nakonec běží ochranná lhůta. Teprve po ní by se něco spustilo. Když ti spadne server v úterý ráno, do té doby odejde většina zákazníků. Na výpadek patří dohled a kolega s telefonem, ne plán pro případ tvého ticha.
+
+Co tedy na plán zbývá? Věci, kterým pár týdnů neuškodí: zavřít přístupy, o které se už nikdo nestará, a předat správu tomu, kdo zůstal. Často stačí [jediný krok](connector:authorized-workflow), který se snáz zkouší. A když máš kolegu, kterému věříš, je nejlepší obnovou on sám a k tomu [přehled provozu](connector:operational-handover).
+
+Pozor na to, komu by omyl ublížil. Přepnutím na zálohu může zmizet všechno, co přibylo po ní: objednávka, lékařský záznam, zpráva od člověka v nouzi. Ti lidé to zjistí až ve chvíli, kdy to budou potřebovat. Zpátky se to nedá složit, protože nikdo neví, co chybí.
+"""
+en.body = """
+Do the sum on the sample plan. The window for an answer is 7 days, then the friends have 3 days. After that the servers come to an agreement, and finally the hold runs. Only after it would anything start. If your server goes down on a Tuesday morning, most customers will have left by then. An outage calls for monitoring and a colleague with a phone, not for a plan about your silence.
+
+So what is left for the plan? Things that a few weeks will not hurt: closing access nobody looks after any more, and passing the administration to whoever has stayed. Often [a single step](connector:authorized-workflow) is enough, and easier to try out. And if you have a colleague you trust, the best recovery is that person, together with [a map of what runs](connector:operational-handover).
+
+Mind whom a mistake would hurt. Switching to the standby can wipe out everything added since the backup: an order, a medical record, a message from somebody in need. Those people find out only when they need it. It cannot be pieced together again, because nobody knows what is missing.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Zamkl tvoje dveře a vypnul zálohy"
+en.title = "It locked your doors and switched off the backups"
+cs.body = """
+Postup odvolá tvoje přístupy, přesně jak jsi chtěl. Druhý den neproběhne záloha. Nikdo na ni nesáhl, jen se celé roky spouštěla pod tvým jménem, protože jsi ji kdysi nastavil ze svého účtu. Se stejným účtem možná zhasne i odesílání faktur a obnova certifikátu. Ochrana před jedním rizikem nadělala tři nová.
+
+Na papíře to nepoznáš, protože správce takové vazby sám nevidí. Pomůže zkouška. Ať ti kolega nejdřív ukáže, že tě umí pustit zpátky. Pak si na jedno odpoledne zakaž vlastní účet a sledujte, co přestane fungovat. Co se ozve, převeď na účet, který nepatří žádnému člověku. Teprve pak má smysl nějaké odvolání plánovat.
+
+Druhá překvapivá chvíle přijde při velkém výpadku. Právě tehdy bys obnovu čekal, jenže když nejde ověřit, že cesty k tobě fungovaly, plán nic nespustí. Řídí se pravidlem, že [neznámý stav není ticho](rule:unknown-is-not-silence). Tebe to chrání před zamčenými dveřmi. Servery tím ale nikdo nezachrání, a proto v krajích, [kde vypadává spojení](audience:conflict-zones), potřebuješ člověka na místě. Dej mu jen nejmenší nutný přístup a nejdřív se zeptej, jestli ho chce: kdo tam drží klíč k serverům, může být sám terčem.
+"""
+en.body = """
+The procedure revokes your access, just as you wanted. The next day there is no backup. Nobody touched it, only for years it had been running under your name, because you once set it up from your own account. With the same account the sending of invoices may go dark too, and the renewal of a certificate. Guarding against one risk has created three new ones.
+
+You will not see this on paper, because an administrator does not notice such ties. A trial helps. First let a colleague show you that they can let you back in. Then block your own account for one afternoon and watch together what stops working. Whatever complains, move to an account that belongs to no person. Only then does it make sense to plan any revoking.
+
+The other surprise comes in a large outage. That is just when you would expect the recovery, but if it cannot be shown that the ways to you worked, the plan starts nothing. It follows the rule that [unknown is not silence](rule:unknown-is-not-silence). This protects you from locked doors. But it saves no servers, and so in regions [where connections break down](audience:conflict-zones) you need a person on the spot. Give them only the smallest access they need, and first ask whether they want it: whoever holds the key to the servers there may become a target.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Obnov něco dřív, než to bude potřeba"
+en.title = "Restore something before you have to"
+cs.body = """
+Plán dnes žádnou obnovu nespustí. Je to návrh a simulace ho nezná. Nejlepší zkouška je stejně ta skutečná: vezmi včerejší zálohu, nahraj ji na starý počítač a otevři v ní jeden konkrétní soubor. Zapiš si, kolik to zabralo času a na čem ses zasekl. Ten papír je začátek tvého postupu.
+
+Potom projdi nastavení hlavních služeb a najdi seznam přihlášených zařízení. Odhlas, co nepoznáváš. Zabere to chvíli a uděláš tím dnes přesně to, co by plán jednou dělal za tebe.
+
+V simulaci si pusť [obnovu po výpadku sítě](simulation:recovery-after-outage), jen ať tě nezmate název. Neobnovuje se v ní žádný server. Vidíš plán, který po návratu spojení teprve zjišťuje, jestli jeho servery mluví o tomtéž. Jeden [měl po výpadku sítě starší pohled](use_case:recovery-after-outage), a celé první kolo proto propadlo. Vezmi si z toho otázku pro sebe: jak poznáš, že záloha není jen starší pohled na to, co lidé zapsali dnes ráno? Co je na takové shodě skutečné a co jen návrh, vysvětluje stránka o [spolupráci více serverů](architecture:distributed-coordination).
+"""
+en.body = """
+Today the plan starts no recovery. It is a proposal, and the simulation does not know it. The best rehearsal is the real one anyway: take yesterday's backup, load it onto an old computer and open one particular file in it. Write down how long it took and where you got stuck. That sheet is the beginning of your procedure.
+
+Then go through the settings of your main services and find the list of signed-in devices. Sign out whatever you do not recognise. It takes a moment, and with it you do today exactly what the plan would one day do for you.
+
+In the simulation, play [recovery after a network outage](simulation:recovery-after-outage), but do not let the name mislead you. No server is restored in it. You see a plan that, once the connection is back, first has to find out whether its servers speak of the same thing. One [had an older view after the network split](use_case:recovery-after-outage), and so the whole first round failed. Take a question away from it: how will you know that your backup is not just an older view of what people wrote down this morning? What is real about such agreement and what is only a proposal is explained on the page about [several servers working together](architecture:distributed-coordination).
+"""
+
+[[question]]
+cs.q = "Mám do postupu dát i obnovu ze zálohy?"
+en.q = "Should restoring from a backup be part of the procedure?"
+cs.a = "Raději ne jako automatický krok. Zavřít přístupy jde bez pohledu do dat, kdežto u obnovy musí někdo porovnat, co je novější. Nech ji kolegovi a v postupu uveď jen to, kde záloha leží a jak poznat, že je celá."
+en.a = "Better not as an automatic step. Access can be closed without looking at the data, while for a restore somebody has to compare which is newer. Leave it to a colleague, and in the procedure state only where the backup is and how to tell that it is complete."
+
+[[question]]
+cs.q = "Ukradli mi notebook. Pomůže mi postup obnovy?"
+en.q = "My laptop was stolen. Will a recovery procedure help?"
+cs.a = "Ne, na plán teď nečekej. Z jiného zařízení hned změň heslo k poště, odhlas všechna ostatní přihlášení a zruš klíče, které na notebooku byly. Jestli v něm byl i tvůj klíč k plánu, podepiš novou verzi s jiným klíčem, jinak může zloděj odpovídat za tebe. Plán se probouzí až po dlouhém tichu, a ty přece mluvíš a můžeš jednat sám."
+en.a = "No, do not wait for the plan now. From another device change your e-mail password at once, sign out every other session and cancel the keys that were on the laptop. If your key to the plan was on it too, sign a new version with a different key, or the thief can answer for you. The plan wakes only after a long silence, whereas you are talking and can act for yourself."

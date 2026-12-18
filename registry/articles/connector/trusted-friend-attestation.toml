@@ -1,0 +1,105 @@
+# Trusted friend attestation: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zeptej se tří lidí zvlášť, co by udělali jako první, kdybys měl vypnutý telefon.",
+  "Vyměň toho, kdo by jen zavolal někomu z ostatních dvou.",
+  "Domluv se, že kdo mění telefon, ozve se ti dřív, než ten starý vymaže.",
+  "Než někam pojedete společně, prodluž si okno, nebo měj v trojici někoho, kdo zůstává doma.",
+  "Dej všem třem čísla na sebe navzájem.",
+]
+en.checklist = [
+  "Ask three people separately what they would do first if your phone was switched off.",
+  "Replace anyone who would only ring one of the other two.",
+  "Agree that whoever changes their phone tells you before wiping the old one.",
+  "Before you all go somewhere together, lengthen your window, or have somebody in the three who stays at home.",
+  "Give all three of them each other's numbers.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Role, na kterou se dá zapomenout"
+en.title = "A part that is easy to forget"
+cs.body = """
+Ben kdysi Janě slíbil, že bude v jejím plánu. Dal jí veřejnou půlku svého klíče a vrátil se ke svým starostem. Jana odpovídá sama, a tak se Bena nikdo na nic neptá. Nepřijde mu ani zpráva, že je všechno v pořádku. Za nějakou dobu si na ten slib vzpomene asi tak často jako na náhradní klíče od souseda.
+
+Teď si představ, že si koupí nový telefon. Fotky se přenesou samy, podpisový klíč ne. Nikomu to nevadí až do dne, kdy Jana zmešká okno. Od té chvíle mají přátelé 3 dny. Ben Janu hned potká v obchodě, chvíli si povídají, a on nemá čím to podepsat.
+
+Nový klíč si vyrobí za chvilku, jenže v plánu pořád stojí ten starý. Vyměnit ho smí jen Jana a pak musí [plán znovu podepsat](guide:revise-plan). Tady to ještě zachrání: stojí přímo před ní, tak ať odpoví sama. Příště nemusí mít takové štěstí.
+"""
+en.body = """
+Ben once promised Jana that he would be in her plan. He gave her the public half of his key and went back to his own affairs. Jana answers for herself, so nobody asks Ben anything. He does not even get a message that all is well. After a while he thinks of that promise about as often as of the spare keys he keeps for a neighbour.
+
+Now imagine that he buys a new phone. The photographs move over by themselves, the signing key does not. It bothers nobody until the day Jana misses her window. From then on her friends have 3 days. Ben runs into Jana at the shop straight away, they chat for a while, and he has nothing to sign it with.
+
+He can make a new key in a moment, but the plan still holds the old one. Only Jana may replace it, and then she has to [sign the plan again](guide:revise-plan). This time it can still be saved: he is standing right in front of her, so she can answer for herself. Next time he may not be so lucky.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Kudy by se to dozvěděl každý z nich?"
+en.title = "How would each of them find out?"
+cs.body = """
+Dva podpisy ze tří znějí jako pojistka. Jsou jí ale jen tehdy, když za nimi stojí dvě různé zkušenosti. Vezmi si trojici sestra, švagr a teta. Všichni by jako první vytočili mámu. Plán uvidí tři lidi, ve skutečnosti mluví jedna máma. Splete se ona a spletou se všichni.
+
+U každého jména si proto polož jedinou otázku: jak by mě hledal, kdybych nebral telefon? Dobrá trojice odpoví třikrát jinak. Jeden zajde ke dveřím, druhý se zeptá v práci, třetí zná partu z lezecké stěny. Nemusí to být tři nejbližší lidé, které máš.
+
+Různost něco stojí. Musíš trojici říct o svém životě víc a smířit se s tím, že se mezi sebou neznají. Koho by jako prvního volali z nemocnice, to je [jiná otázka a jiný člověk](connector:emergency-contact). Když se bojíš, že by někdo z nich na tvém tichu vydělal, hledej [svědka, který z plánu nic nemá](connector:independent-witness). A [servery plánu](connector:distributed-node-observation) přátele nezastoupí. Porovnají si záznamy, ale zazvonit k tobě nepůjdou.
+"""
+en.body = """
+Two signatures out of three sound like insurance. They are, but only if two different experiences stand behind them. Take a sister, a brother-in-law and an aunt. All of them would ring your mum first. The plan sees three people, while in truth one mum is speaking. If she is wrong, they are all wrong.
+
+So ask one question about every name: how would they look for me if I did not pick up? A good three gives three different answers. One walks over to your door, another asks at work, the third knows the crowd at the climbing wall. They need not be the three closest people you have.
+
+Such variety has a price. You must tell the three more about your life, and accept that they do not know one another. Whom a hospital would ring first is [another question and another person](connector:emergency-contact). If you fear that one of them might profit from your silence, look for [a witness who gets nothing from the plan](connector:independent-witness). And [the plan's servers](connector:distributed-node-observation) cannot stand in for friends. They compare their records, but they will not come and ring your bell.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Všichni tři seděli u stejného stolu"
+en.title = "All three were sitting at the same table"
+cs.body = """
+Nejlepší přátelé mívají společné plány. Dejme tomu, že Jana, Ana, Ben i Cyril odjedou na chatu, kde není signál. Jana výzvu nevidí a zmešká ji. Cesty k ní přitom fungovaly, a tak plán požádá o pomoc tři lidi. Všichni sedí s Janou u večeře a o žádosti nevědí.
+
+Nepodepíše nikdo, okno přátel skončí a plán se zastaví. Nic se nepředá, což je správně. Jana se ale vrátí domů s plánem, který stojí. Dokud nepodepíše novou verzi, další výzva nepřijde, a [o pauze jí nikdo nenapíše](guide:plan-paused). Může si měsíce myslet, že ji plán hlídá.
+
+Poznáš to předem, stačí se podívat na seznam hostů. Jsou na něm všichni tři? Pak prodluž okno ještě před cestou. Co dalšího si promyslet, shrnuje lekce o [rozhodování před delší cestou](lesson:plan-before-an-absence). Druhá možnost je mít v trojici někoho, kdo s vámi nejezdí a zná číslo na chatu. Jeden takový hovor a [jeden podpis cyklus zavře](rule:friend-attestation), i když zbylí dva zrovna myjí nádobí.
+"""
+en.body = """
+Best friends tend to make plans together. Say Jana, Ana, Ben and Cyril all leave for a cottage with no signal. Jana does not see the check-in and misses it. The ways to her worked, though, so the plan turns to three people for help. They are all having dinner with Jana and know nothing of the request.
+
+Nobody signs, the friends' window ends and the plan stops. Nothing is handed over, and that is right. But Jana comes home to a plan that stands still. Until she signs a new version there will be no further check-in, and [nobody writes to tell her about the pause](guide:plan-paused). For months she may believe that the plan is looking out for her.
+
+You can spot this beforehand, a glance at the guest list will do. Are all three on it? Then lengthen the window before you set off. What else to think through is in the lesson on [deciding before a longer absence](lesson:plan-before-an-absence). The other option is to have somebody in the three who does not travel with you and knows the number at the cottage. One such call and [one signature close the cycle](rule:friend-attestation), even while the other two are washing up.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Tři stejné zprávy za jeden večer"
+en.title = "Three identical messages in one evening"
+cs.body = """
+Žádnému skutečnému příteli dnes plán nenapíše, všechno se jen simuluje. Trojici si ale můžeš vybrat a vyzkoušet bez něj. Pošli každému zvlášť stejnou zprávu: „Kdybys mě potřeboval najít a já měl vypnutý telefon, co uděláš jako první?“ Neprozrazuj, že se ptáš i dalších.
+
+Odpovědi si dej vedle sebe. Když dvě vyjdou stejně, máš mezi třemi lidmi dvojníka. Když někdo napíše „to vážně nevím“, chybí mu adresa, číslo do práce nebo jméno sousedky. Doplň mu je hned. To pomůže i tehdy, když žádný plán nikdy mít nebudeš.
+
+Pak si všichni pusťte [den, kdy se plán zeptá Any](simulation:friend-confirmation). Zastavte ho těsně před jejím podpisem a ať každý řekne, co by podepsal on a proč. Většinou se ukáže, že si pod slovem „zastihl“ někdo představuje přečtenou zprávu a jiný rozhovor. To je přesně věc, kterou je lepší vyjasnit u piva než s termínem za zády. Kdo si to chce projít sám, začne u [lidí, kterým věříš](topic:trusted-people).
+"""
+en.body = """
+Today the plan writes to no real friend, everything is only simulated. But you can choose your three and test them without it. Send each of them the same message separately: "If you had to find me and my phone was off, what would you do first?" Do not let on that you are asking others too.
+
+Put the answers side by side. If two come out the same, one of your three people is a double. If somebody writes "I honestly don't know", they lack an address, a work number or the name of the woman next door. Fill that in at once. It helps even if you never have a plan at all.
+
+Then all watch [the day the plan asks Ana](simulation:friend-confirmation). Stop it just before she signs, and let each person say what they would sign and why. It usually turns out that for one of them "I reached her" means a message marked as read, and for another a conversation. That is just the sort of thing to clear up over a beer rather than with a deadline behind you. Anyone who prefers to go through it alone can start with [the people you trust](topic:trusted-people).
+"""
+
+[[question]]
+cs.q = "Je lepší mít přátel v plánu víc než tři?"
+en.q = "Is it better to have more than three friends in the plan?"
+cs.a = "Jen když s počtem lidí zvedneš i počet potřebných podpisů. U pěti přátel a dvou podpisů stačí, aby se spletli dva, a ostatní si toho nemusí všimnout. Víc lidí naopak pomáhá při hledání: roste šance, že tě někdo z nich opravdu sežene a cyklus zavře."
+en.a = "Only if you raise the number of signatures along with the number of people. With five friends and two signatures it is enough for two to be wrong, and the others may never notice. For finding you, on the other hand, more people help: the chance grows that one of them really gets through and closes the cycle."
+
+[[question]]
+cs.q = "Dozvědí se přátelé, koho dalšího se plán ptá?"
+en.q = "Do friends learn who else the plan is asking?"
+cs.a = "Ano, v žádosti přátelům stojí i to, kdo další ji dostal. Jestli v trojici máš dva lidi, kteří spolu nemluví, řekni jim to předem. Je to mnohem menší trapas než první rozhovor po letech, a ještě kvůli tobě."
+en.a = "Yes, the request to friends also says who else was asked. If two of your three are not on speaking terms, tell them beforehand. That is far less awkward than their first conversation in years, held on your account."

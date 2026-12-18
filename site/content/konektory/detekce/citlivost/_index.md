@@ -14,8 +14,8 @@ facet_text = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal d
 family = "detection"
 kind = "connector-facet"
 lang = "cs"
-og_alt = "Citlivost · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší…"
-og_image = "social/cs/facet-detection-sensitivity.png"
+og_alt = "Citlivost · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší…"
+og_image = "social/cs/facet-detection-sensitivity.jpg"
 path = "konektory/detekce/citlivost/"
 readers = ["everyone"]
 title_tag = "Citlivost · Konektory detekce · Grand Finale"
@@ -74,14 +74,9 @@ label = "kritická citlivost"
 path = "konektory/detekce/citlivost/kriticka-citlivost/"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
 id = "trusted-people"
@@ -92,6 +87,11 @@ title = "Lidé, kterým věříš"
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.values]]
 count = 9

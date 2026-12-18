@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "no-node-agreement"
 kind = "simulation"
 lang = "cs"
-og_alt = "Nedosažená shoda serverů vede na pauzu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nedosažená shoda serverů vede na pauzu: počet kroků 18, výsledek „pauza“. Stejný engine…"
-og_image = "social/cs/simulation-no-node-agreement.png"
+og_alt = "Nedosažená shoda serverů vede na pauzu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nedosažená shoda serverů vede na pauzu: počet kroků 18, výsledek „pauza“. Stejný engine…"
+og_image = "social/cs/simulation-no-node-agreement.jpg"
 path = "simulace/nedosazena-shoda-uzlu/"
 readers = ["conflict-zones"]
 timeline_alt = "Časová osa (odvozená ze simulace): Nedosažená shoda serverů vede na pauzu"
@@ -541,6 +541,42 @@ path = "simulace/obnova-po-ztrate-spojeni/"
 state = "effected"
 state_label = "Předáno"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.read_in]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.read_in]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.read_in]]
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.read_in]]
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
+[[extra.read_in]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
+[[extra.read_in]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

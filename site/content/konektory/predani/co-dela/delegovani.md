@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: delegování · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Předá oprávnění jednat: přístup do účtu, role v týmu, správu domény. Konektory předání…"
-og_image = "social/cs/facet-release-role-delegation.png"
+og_alt = "Co dělá: delegování · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Předá oprávnění jednat: přístup do účtu, role v týmu, správu domény. Konektory předání…"
+og_image = "social/cs/facet-release-role-delegation.jpg"
 path = "konektory/predani/co-dela/delegovani/"
 readers = ["everyone"]
 title_tag = "Co dělá: delegování · Konektory předání · Grand Finale"
@@ -297,14 +297,14 @@ path = "konektory/predani/co-dela/zverejneni/"
 value = "public-disclosure"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 
 [[extra.tags]]
 id = "silence"

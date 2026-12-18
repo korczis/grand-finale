@@ -20,8 +20,8 @@ kind_singular = "Událost"
 lang = "cs"
 lead = "Okno je čas, který máš na odpověď. Jeho konec je jedno z nejdůležitějších rozhodnutí cyklu a v běžném plánu má tři možné výsledky. Plán, který počítá s tvým podepsaným SOS, má navíc čtvrtý; ten smí vést jen k bezpečnostnímu upozornění, nikdy k předání dokumentu."
 motives = ["Chceš, aby rozhodnutí na konci okna bylo předvídatelné a dalo se zpětně ověřit.", "Chceš, aby technický výpadek nikdy nevypadal jako tvoje mlčení."]
-og_alt = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Na konci okna plán rozhodne jen podle toho, co do té doby přijal…"
-og_image = "social/cs/activity-window-closed.png"
+og_alt = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na konci okna plán rozhodne jen podle toho, co do té doby přijal…"
+og_image = "social/cs/activity-window-closed.jpg"
 path = "udalosti/okno-skoncilo/"
 position = [6, 12]
 readers = ["everyone"]
@@ -185,6 +185,22 @@ description = "Záznam o tom, jestli kanál fungoval a doručoval úplně. Jen s
 id = "channel-health-recorded"
 path = "udalosti/stav-kanalu/"
 title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.read_in]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
 
 [[extra.related]]
 key = "actions"

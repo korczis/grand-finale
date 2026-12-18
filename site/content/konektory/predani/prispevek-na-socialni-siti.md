@@ -19,8 +19,8 @@ idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
-og_alt = "Připravený příspěvek na sociální síti, zveřejněný plánem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní krátký příspěvek, který sis připravil, na…"
-og_image = "social/cs/connector-social-post.png"
+og_alt = "Připravený příspěvek na sociální síti, zveřejněný plánem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní krátký příspěvek, který sis připravil, na…"
+og_image = "social/cs/connector-social-post.jpg"
 path = "konektory/predani/prispevek-na-socialni-siti/"
 readers = ["journalists"]
 reversibility = "irreversible"
@@ -37,6 +37,97 @@ title_tag = "Připravený příspěvek na sociální síti, zveřejněný pláne
 view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
+
+[extra.article]
+characters = 4044
+checklist = ["Vyber člověka, který by zprávu napsal vlastním jménem, a zeptej se ho, jestli by to udělal.", "Zjisti, co s účtem umí udělat samotná síť, a nastav to ještě dnes.", "Přečti svůj text jako někdo, kdo z něj uvidí jen snímek jedné věty.", "Vyškrtni všechno, z čeho je poznat, že je byt prázdný nebo že je někdo doma sám.", "Projdi naplánované příspěvky, na které jsi zapomněl, a smaž je."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.article.links]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.article.links]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.article.links]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.article.questions]]
+a = "Může. Do plánu se má zapsat jen otisk textu, jenže u krátké věty jde zkoušet různé tipy a otisky porovnávat. Kdo plán vidí, mohl by si tak potvrdit, co chystáš. Nepiš proto do příspěvku nic, co má být do té doby tajné."
+q = "Může někdo můj příspěvek uhodnout ještě před vydáním?"
+
+[[extra.article.questions]]
+a = "Když prozrazuje něco o druhých lidech, smaž ho hned. Jinak ho raději nech a navrch napiš, že jsi v pořádku. Kdo dostal snímek obrazovky, bude hledat původní příspěvek, a místo prázdna tam najde opravu."
+q = "Příspěvek vyšel zbytečně. Mám ho smazat, nebo opravit?"
+
+[[extra.article.sections]]
+body = """
+Na Markově účtu jsou nejlepší komentáře. Někdo se zeptá na starou základní desku, jiný poradí a za chvíli je z toho debata. Teď si představ jeho připravených pár řádků a odkaz na [stránku o sbírce](/grand-finale/konektory/predani/zverejneni-webove-stranky/). Vyjdou s Markovou fotkou a jménem. Hned pod nimi bude první otázka: co se stalo? A komu se má psát? Nikdo neodpoví.
+
+Prázdno pod příspěvkem si lidé vyplní sami. Jeden něco slyšel, druhý si domýšlí z poslední fotky, třetí označí Markovu sestru Evu. Té začnou psát cizí lidé možná dřív, než stačí zavolat příbuzným. Marek nic takového nechtěl. Chtěl poděkovat.
+
+Nejdůležitější věta příspěvku proto bývá ta, která v něm chybí: kdo odpovídá na dotazy a koho mají všichni nechat na pokoji. Když ji neumíš napsat, příspěvek ještě není hotový. A možná ho vůbec nepotřebuješ."""
+id = "article-day"
+title = "Účet, který vždycky odpovídal, mlčí"
+
+[[extra.article.sections]]
+body = """
+Když napíše tvůj účet, čtenář neví, jestli mluvíš ty, program, nebo zloděj hesla. Když napíše člověk „jsem Eva, Markova sestra, a o sbírku se starám já“, je jasno. Dá se jí odpovědět. Může text upravit podle toho, co se opravdu stalo. A může také usoudit, že se nemá psát nic, což žádný připravený příspěvek nedokáže.
+
+Tvým jménem má smysl vydat jen to, co zůstane pravda za všech okolností. Poděkování, prosbu o klid, odkaz na [hotový článek](/grand-finale/konektory/predani/clanek-na-blogu/). Nikdy vysvětlení, proč mlčíš. To při psaní neznáš a [plán](/grand-finale/slovnik/#plan) také ne: [ověřené ticho](/grand-finale/pravidla/neznamy-stav/) říká jen tolik, že jsi neodpověděl.
+
+Cesta přes Evu něco stojí. Musí na ni mít sílu zrovna ve dnech, kdy jí bude nejmíň. Zeptej se jí tedy předem a nabídni, že to za ni vezme kamarád z komunity. Blízkým ale nic neoznamuj přes síť v žádné podobě. Na to je telefon, nebo aspoň [e-mail jen pro ně](/grand-finale/konektory/predani/e-mailova-zprava/)."""
+id = "article-choose"
+title = "Čím jménem má ta zpráva přijít?"
+
+[[extra.article.sections]]
+body = """
+Petra z jiného příběhu [skončila v nemocnici bez telefonu](/grand-finale/scenare/predani-duverneho-balicku/). Její plán měl předat balík dvěma lidem. Co kdyby místo toho napsal všem? Kdo by příspěvek viděl, věděl by také, že byt je nejspíš prázdný, že o Petřiny účty se nikdo nestará a že její blízcí mají strach. Pro slušného čtenáře jsou to podrobnosti. Kdo chce z vystrašené rodiny vylákat peníze, má v ruce všechno potřebné.
+
+Petra se vrátila včas a stačil jí jeden podpis. O chvíli později by mohla příspěvek už jen smazat. Kolegové i zaměstnavatel by si dál pamatovali, co četli, a zpráva „jsem v pořádku“ se nikdy nešíří tak rychle jako ta první.
+
+Přečti svůj text očima někoho, kdo ti nepřeje. Co z něj pozná o tvém domově a o tom, kdo je teď sám? Když to nejde vyškrtnout, aniž by se příspěvek rozpadl, máš odpověď: veřejně ne. Mysli i na to, že vydání do konce [ochranné lhůty](/grand-finale/slovnik/#hold) zastaví [pozdní odpověď s kódem](/grand-finale/scenare/pozdni-odpoved/). Umí to tedy i ten, kdo ti čte poštu."""
+id = "article-trouble"
+title = "Oznámení, že nikdo není doma"
+
+[[extra.article.sections]]
+body = """
+Plán dnes na žádnou síť nic nenapíše a nemá to ani v simulaci. Podívej se v ní aspoň na [okamžik, kdy odvolání vyhraje](/grand-finale/simulace/predani-duverneho-balicku/), a místo balíku si dosaď svůj text. Byl bys klidný, kdyby všechno záviselo na tomhle kroku?
+
+Pak zkus něco, co má cenu i bez plánu. Až budeš příště mimo síť, domluv se s jedním člověkem, že na dotazy odpoví on a pod svým jménem. Po návratu si projděte, na co se lidé ptali a co nevěděl. Z toho vznikne lepší text než z konceptu psaného potmě.
+
+Ještě jeden úklid. Příspěvky, které síť vydá sama v nastavený den, nejsou pojistka pro případ ticha. Vyjdou, i když sedíš vedle a všechno je jinak, a plán je [nebere jako důkaz, že jsi tady](/grand-finale/pravidla/aktivita-neni-potvrzeni/). Komu jde hlavně o klid během delší cesty, ten nepotřebuje psát světu. Stačí mu [pár lidí, kteří se ozvou](/grand-finale/pro-koho/na-cas-mimo-kontakt/)."""
+id = "article-today"
+title = "Generálka při příští dovolené"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
@@ -242,14 +333,19 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [extra.task]
 path = "konektory/predani/#zverejnit-pripraveny-obsah"
@@ -268,7 +364,7 @@ payload = ["krátký text příspěvku", "volitelně obrázek a odkaz, které js
 permissions = ["Přístup k účtu s právem jen publikovat, pokud ho síť takto omezit dovolí.", "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.", "Síť musí publikování přes takový přístup povolovat; její pravidla mají přednost."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola otisku", "Publikování příspěvku", "Záznam výsledku"]
 retention = "Do neměnného deníku efektů se zapíše otisk příspěvku, síť, čas, důkazy a odpověď sítě. Každý efekt se zapíše jen jednou."
-story = "Marek má na sociální síti pár tisíc sledujících, kteří s ním léta řešili staré počítače. Napíše pro ně pár řádků a odkaz na stránku, kam věnuje svou sbírku. Při nastavování zjistí, že síť má vlastní kontakt pro pozůstalost, a určí tam sestru Evu. Plánu nastaví, aby příspěvek vyšel až po soukromé zprávě rodině a po týdnu zadržení."
+story = "Marek má na sociální síti pár tisíc sledujících, kteří s ním léta řešili staré počítače. Napíše pro ně pár řádků a odkaz na stránku, kam věnuje svou sbírku. Při nastavování zjistí, že síť má vlastní kontakt pro pozůstalost, a určí tam sestru Evu. Zprávu rodině má v jiném plánu s kratším oknem a příspěvku nastaví týden zadržení."
 story_title = "Pár řádků pro sledující"
 threats = "Zveřejnění je nevratné: sdílení, citace a snímky obrazovky se rozšíří rychleji, než příspěvek smažeš, a smazání je nevrátí. Příspěvek o tvém zmizení může ohrozit tebe i ostatní, pokud jsi jen bez signálu nebo v nebezpečí; proto ho chrání nezávislé podmínky a podepsané odvolání během zadržení. Někdo tě může nutit, aby vyšel dřív. Přístup k účtu je cenný: kdo ho ukradne, může psát tvým jménem, proto má mít co nejužší rozsah. Pravidla sítě se mohou změnit a příspěvek může síť zablokovat. Opakované spuštění by vytvořilo duplicitní příspěvek, proto ho deník efektů provede jen jednou."
 timing = "Příspěvek je veřejný hned a sdílení začne během minut. Plán už nic dalšího nedělá; na reakce neodpovídá."

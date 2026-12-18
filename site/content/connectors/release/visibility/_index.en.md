@@ -14,8 +14,8 @@ facet_text = "Who can see what a release produces: only the named recipients, a 
 family = "release"
 kind = "connector-facet"
 lang = "en"
-og_alt = "Who can see it · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Who can see what a release produces: only the named recipients, a restricted circle, or…"
-og_image = "social/en/facet-release-visibility.png"
+og_alt = "Who can see it · Release connectors – A Grand Finale card picturing the made-up people the page is for: Who can see what a release produces: only the named recipients, a restricted circle, or anyone…"
+og_image = "social/en/facet-release-visibility.jpg"
 path = "en/connectors/release/visibility/"
 readers = ["everyone"]
 title_tag = "Who can see it · Release connectors · Grand Finale"
@@ -87,14 +87,19 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.values]]
 count = 16

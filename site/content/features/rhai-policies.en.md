@@ -26,8 +26,8 @@ id = "rhai-policies"
 kind = "feature"
 lang = "en"
 limits = "A rule has no way out, by design."
-og_alt = "Your own plan rules – A Grand Finale card illustrating the made-up people the page is for: When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out…"
-og_image = "social/en/feature-rhai-policies.png"
+og_alt = "Your own plan rules – A Grand Finale card picturing the made-up people the page is for: When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of…"
+og_image = "social/en/feature-rhai-policies.jpg"
 path = "en/features/rhai-policies/"
 readers = ["self-hosters"]
 status = "implemented"
@@ -310,6 +310,22 @@ surface = "docs"
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.read_in]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
 
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."

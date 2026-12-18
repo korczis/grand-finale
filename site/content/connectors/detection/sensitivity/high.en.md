@@ -15,8 +15,8 @@ facet_text = "How much harm it would do if the signal or content reached the wro
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Sensitivity: high sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: A leak would hurt you or the people around you. So: encryption, the…"
-og_image = "social/en/facet-detection-sensitivity-high.png"
+og_alt = "Sensitivity: high sensitivity · Detection connectors – A Grand Finale card picturing the made-up people the page is for: A leak would hurt you or the people around you. So: encryption, the smallest…"
+og_image = "social/en/facet-detection-sensitivity-high.jpg"
 path = "en/connectors/detection/sensitivity/high/"
 readers = ["everyone"]
 title_tag = "Sensitivity: high sensitivity · Detection connectors"
@@ -216,11 +216,6 @@ title = "People you trust"
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
 
 [[extra.use_cases]]
 description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."

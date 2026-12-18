@@ -15,8 +15,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Group: Messages and notices · Release connectors – A Grand Finale card illustrating the made-up people the page is for: What tells a named person that something happened: an email, an SMS, a…"
-og_image = "social/en/facet-release-group-messages.png"
+og_alt = "Group: Messages and notices · Release connectors – A Grand Finale card picturing the made-up people the page is for: What tells a named person that something happened: an email, an SMS, a messenger…"
+og_image = "social/en/facet-release-group-messages.jpg"
 path = "en/connectors/release/group/messages/"
 readers = ["everyone"]
 title_tag = "Group: Messages and notices · Release connectors · Grand Finale"
@@ -255,7 +255,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.items]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -310,19 +310,19 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

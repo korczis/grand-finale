@@ -1,0 +1,148 @@
+# A friend's confirmation: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Řekni přátelům, že telefonát nestačí. Platí až podpis, a to jen do konce jejich okna.",
+  "Nauč je počkat s „nezastihla“ až na konec. Kdo ho podepíše moc brzy, svoje pozdější „zastihla“ zahodí.",
+  "Dej jim cestu, jak ti rychle vzkázat „odpověz sám“. Po konci jejich okna můžeš plán zastavit už jen ty.",
+  "Rozmysli si, jestli má opravdu stačit jediné „zastihla“, nebo chceš dvě.",
+  "Pokaždé, když plán změníš, dej přátelům vědět, že starý podpis na novou verzi neplatí.",
+]
+en.checklist = [
+  "Tell your friends that a phone call is not enough. Only a signature counts, and only until their window ends.",
+  "Teach them to leave \"I could not reach her\" until the end. Whoever signs it too soon throws away a later \"I reached her\".",
+  "Give them a way to pass you a quick \"answer it yourself\". Once their window has ended, only you can stop the plan.",
+  "Think about whether a single \"I reached her\" should really be enough, or whether you want two.",
+  "Whenever you change the plan, let your friends know that an old signature does not fit the new version.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Jedno ano přebije dvě ne"
+en.title = "One yes outweighs two noes"
+cs.body = """
+Zkus si ten samý den přehrát s horším začátkem. Ben se Janě nedovolá a podepíše to. Cyril také. Dva podpisy „nezastihl“ jsou přesně tolik, kolik plán potřebuje, aby směl pokračovat. A teprve potom se ozve Ana: mluvila jsem s ní.
+
+Co vyhraje? Ana, a to okamžitě. Pravidlo říká, že jediné platné „zastihla“ [cyklus zavře, i když ostatní napsali opak](guide:attest-contact). Nehlasuje se tu. Ben ani Cyril nelhali, Janu opravdu nesehnali. Jenže neúspěšný pokus říká něco o pokusu, kdežto rozhovor říká něco o Janě.
+
+V ukázkovém běhu byla Ana první a o dramatické předjíždění nešlo. Stejně je dobré vědět, že na pořadí mezi lidmi nezáleží, dokud jejich okno běží. U jednoho a téhož člověka naopak pořadí rozhoduje o všem. Kdo podepsal „zastihla“, ten cyklus zavřel a nic pozdějšího to nezmění. Kdo začal opačně, zahodil oba svoje hlasy.
+
+Je v tom i kus zdvořilosti. Kdyby Anin podpis jen ubral jeden bod Benovi a Cyrilovi, museli by se ti tři dohadovat, komu věřit. Takhle není o čem. Stačí, aby jeden člověk z celé trojice Janu opravdu slyšel, a ostatní nemusejí nic odvolávat ani opravovat. Jejich podpisy zůstanou v záznamu tak, jak byly, pravdivé a k ničemu nepotřebné.
+"""
+en.body = """
+Try playing the same day with a worse beginning. Ben cannot get through to Jana and signs that. So does Cyril. Two signatures saying "I could not reach her" are exactly what the plan needs to be allowed to go on. And only then does Ana speak up: I have talked to her.
+
+Who wins? Ana, and at once. The rule is that a single valid "I reached her" [closes the cycle even if the others wrote the opposite](guide:attest-contact). This is not a vote. Neither Ben nor Cyril lied, they really did not find Jana. But a failed attempt tells you about the attempt, while a conversation tells you about Jana.
+
+In the sample run Ana came first, so nobody had to overtake anyone. It is still good to know that the order between people does not matter as long as their window is running. For one and the same person, though, the order decides everything. Whoever signed "I reached her" has closed the cycle, and nothing later changes that. Whoever began the other way round has thrown away both of their votes.
+
+There is some courtesy in that too. If Ana's signature merely took a point away from Ben and Cyril, the three would have to argue about whom to believe. As it is, there is nothing to argue about. It is enough that one person among them really heard Jana, and the others need not withdraw or correct anything. Their signatures stay in the record as they were, true and no longer needed.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Proč jedno „zastihla“ stačí a jedno „nezastihla“ ne"
+en.title = "Why one \"I reached her\" is enough and one \"I could not\" is not"
+cs.body = """
+Představ si obě chyby vedle sebe. Ana podepíše „zastihla“, a není to pravda. Plán přijde o jeden cyklus a příští výzva se Jany zeptá znovu. Teď to otoč: někdo podepíše „nezastihla“, protože se mu nechtělo volat. Kdyby to stačilo jednou, posunul by plán k předání jediný lenoch. Levná chyba smí projít na jeden podpis, drahá ne.
+
+Ještě než se plán kohokoli zeptal, musel mít doložené, že aspoň dvě ze tří cest k Janě fungovaly. [Bez toho jde o neznámý stav](rule:unknown-is-not-silence) a přátelé by žádnou žádost nedostali. Po konci okna dostali 3 dny, protože [čekání na ně patří k plánu](feature:escalation-grace), ne k jeho zdržení.
+
+U Anina podpisu pak plán prošel čtyři věci: jestli ji Jana zapsala, jestli podpis sedí na tuhle verzi plánu, na tenhle cyklus a na tuhle žádost. Neptal se, jak dlouho mluvily. Kdyby Jana plán mezitím upravila a Ana podepsala starou verzi, odmítl by ji, i kdyby měla pravdu. Říká to pravidlo, podle kterého [přítel odpovídá pod vlastním klíčem](rule:friend-attestation) a na jednu určitou otázku.
+"""
+en.body = """
+Set the two mistakes side by side. Ana signs "I reached her" and it is not true. The plan loses one cycle, and the next check-in asks Jana again. Now turn it round: somebody signs "I could not reach her" because they did not feel like calling. If once were enough, a single lazy friend would push the plan towards a handover. A cheap mistake may pass on one signature, a costly one may not.
+
+Before the plan asked anybody, it had to have proof that at least two of the three ways to Jana had worked. [Without it the state is unknown](rule:unknown-is-not-silence), and the friends would have got no request. After the window they were given 3 days, because [waiting for them is part of the plan](feature:escalation-grace), not a delay in it.
+
+Then the plan checked four things about Ana's signature: whether Jana had entered her, and whether it fitted this version of the plan, this cycle and this request. It did not ask how long they had talked. Had Jana changed the plan meanwhile and Ana signed the old version, it would have refused her even though she was right. That is the rule by which [a friend answers under their own key](rule:friend-attestation), and to one particular question.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Ana nevěděla, co drží v ruce"
+en.title = "Ana did not know what she was holding"
+cs.body = """
+Z [žádosti, kterou přátelé dostanou](guide:friends-asked), se Ana dozvěděla málo: Jana neodpověděla, cesty k ní fungovaly, tady je termín. Chyběla v ní jedna důležitá věc, totiž co přijde, když se nikdo neozve. Ukázkový plán za přáteli pokračuje k předání dokumentu. Jiné plány se v tom místě prostě zastaví. Ze žádosti se to nepozná.
+
+Pro Anu z toho plyne jednoduchá rada: chovej se, jako by na tom záleželo. Nemusí se Jany vyptávat, co v plánu má, ani hádat, komu by co připadlo. Stačí, že podpis neodloží na víkend.
+
+Jana jí to mohla ulehčit předem. Věta „za vámi třemi je v mém plánu ještě něco důležitého, tak mě prosím začněte shánět hned a podpis, že jste se mnou mluvili, neodkládejte“ neprozradí, o co jde, a přesto Aně řekne přesně to, co v žádosti nestojí. Kdo svým lidem nic neřekne, spoléhá na to, že budou spěchat bez důvodu.
+
+Jana na druhé straně zjistí, že cyklus zavřela Ana a kdy. Důvod, proč si byla Ana jistá, v záznamu nestojí, je tam jen jeho otisk. Jenže otisk krátké věty jde uhodnout zkoušením, takže „mluvily jsme v nemocnici“ do poznámky nepatří. Ben s Cyrilem nevědí ani to, že je konec. V dnešní verzi jim to nikdo nenapíše, leda Ana.
+"""
+en.body = """
+The [request the friends get](guide:friends-asked) told Ana little: Jana has not answered, the ways to her worked, here is the deadline. It left out one important thing, namely what comes if nobody responds. The sample plan goes on from the friends towards handing over a document. Other plans simply stop at that point. You cannot tell from the request.
+
+For Ana this means simple advice: act as if it mattered. She need not question Jana about what is in the plan, nor guess who would get what. It is enough that she does not put off the signature until the weekend.
+
+Jana could have made this easier beforehand. "There is something that matters behind the three of you in my plan, so please start looking at once, and sign straight away if you reach me" gives nothing away, and yet it tells Ana exactly what the request leaves out. Anyone who says nothing to their friends is counting on them to hurry for no reason.
+
+Jana, for her part, finds out that Ana closed the cycle, and when. Why Ana was so sure is not in the record, only a digest of it. But the digest of a short sentence can be guessed by trying, so "we talked at the hospital" does not belong in the note. Ben and Cyril do not even know that it is over. In today's version nobody writes to tell them, unless Ana does.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Stejný telefonát, jen bez podpisu"
+en.title = "The same phone call, only without a signature"
+cs.body = """
+Nejhorší verze toho dne začíná úplně stejně dobře. Ana Janu zastihne, zasmějí se tomu a Ana má pocit, že je vyřízeno. Nepodepíše nic. Ben s Cyrilem mezitím poctivě napíší, že Janu nesehnali. Plán vidí dva podpisy jedním směrem a žádný opačný. Po okně přátel jde dál a nic v něm nenapoví, že jedna z přítelkyň celou dobu zná odpověď. Kam taková cesta vede, uvidíš u [předání rodinného archivu](use_case:archive-handover).
+
+A teď to, co čeká málokdo. Když si Ana po konci okna vzpomene, už nepomůže. Její „zastihla“ by přišlo pozdě a plán by ho nezapočítal. Od té chvíle může z těch čtyř lidí předání zastavit jen Jana sama: odvoláním, nebo opožděnou odpovědí, třeba kódem z SMS. Ana tedy nemá hledat tlačítko, ale znovu vytočit Janino číslo a říct jí to naplno: teď už to musíš zastavit ty.
+
+Opačný případ, kdy se není čeho bát, ukazuje [Klára v horách](use_case:trusted-person-reaches). Její plán nic nepředává, takže zapomenutý podpis ho jen zastaví.
+"""
+en.body = """
+The worst version of that day starts just as well. Ana reaches Jana, they laugh about it, and Ana feels the matter is settled. She signs nothing. Meanwhile Ben and Cyril honestly write that they did not find Jana. The plan sees two signatures pointing one way and none the other. After the friends' window it goes on, and nothing in it hints that one of the friends has known the answer all along. Where that road leads you can see in [the handover of a family archive](use_case:archive-handover).
+
+Now for something few people expect. If Ana remembers after the window has ended, it no longer helps. Her "I reached her" would be late and the plan would not count it. From then on, of these four people only Jana can stop the handover: with a stand-down, or with a late answer, such as the code from an SMS. So Ana should not look for a button but dial Jana's number again and tell her plainly: now you have to stop it yourself.
+
+The opposite case, with nothing to fear, is [Klára in the mountains](use_case:trusted-person-reaches). Her plan hands nothing over, so a forgotten signature merely stops it.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Kolik moci dát jedné kamarádce"
+en.title = "How much power to give one friend"
+cs.body = """
+Ana má v Janině plánu zvláštní postavení. Sama nic nespustí, ale když se plán přátel zeptá, může sama cyklus ukončit. Mezi lidmi, kterým věříš, je to dobré nastavení. Jestli se ale bojíš, že by někdo mohl na jednoho z nich tlačit, dá se v plánu chtít i dvojí „zastihla“. Zaplatíš za to: upřímný podpis jediné kamarádky, která s tebou opravdu mluvila, už nebude stačit. Když dva ostatní podepíší „nezastihl“, půjde plán dál k předání i přes ni.
+
+Dvojí potvrzení má ještě jeden háček. Dva lidé by tě museli sehnat během stejných tří dnů, a když jsi opravdu z dosahu, bývá těžké mluvit i s jedním. Vyplatí se jen tam, kde je nátlak pravděpodobnější než obyčejná smůla. Pro rodinu a kamarády to většinou neplatí.
+
+Při výběru [důvěryhodných kontaktů](feature:trusted-contacts) se proto neptej jen „kdo mě zná“. Ptej se, kdo věci dotahuje. Člověk, který ti zavolá a podpis odbude slovy „to udělám potom“, je v tomhle místě slabší než ten, kdo volá později, ale dodělá to.
+
+Celé to zatím existuje jen jako simulace: Ana je vymyšlená a podpisy jsou cvičné. [Její den si projdi i s přáteli](simulation:friend-confirmation) a zastav se tam, kde plán přečte podpis. Jak by takový podpis jednou vypadal ve skutečnosti, popisuje návrh [potvrzení od přátel](connector:trusted-friend-attestation).
+"""
+en.body = """
+Ana has an unusual position in Jana's plan. Alone she can set nothing off, yet once the plan asks the friends, she alone can end the cycle. Among people you trust that is a good arrangement. But if you fear that somebody might lean on one of them, a plan can ask for two confirmations of contact. You pay for it: the honest signature of one friend who really did talk to you will no longer be enough. If the two others sign that they could not reach you, the plan goes on towards a handover in spite of hers.
+
+Asking for two has another catch. Two people would have to find you within the same three days, and when you really are out of range, talking to even one is hard. It pays only where pressure is more likely than plain bad luck. For family and friends that is seldom so.
+
+So when you choose your [trusted contacts](feature:trusted-contacts), do not ask only "who knows me". Ask who finishes things. Somebody who rings you and waves the signature off with "I'll do that later" is weaker here than somebody who rings later but sees it through.
+
+For now all of this exists only as a simulation: Ana is made up and the signatures are for practice. [Walk through her day with your friends](simulation:friend-confirmation) and pause where the plan reads the signature. What such a signature might look like for real one day is described in the proposal for [confirmation by friends](connector:trusted-friend-attestation).
+"""
+
+[[question]]
+cs.q = "Co když Ana napsala „nezastihla“ a Jana jí zavolá o hodinu později?"
+en.q = "What if Ana wrote that she could not reach her and Jana rings an hour later?"
+cs.a = "Druhý, opačný podpis už Aně nepomůže: plán oba vezme jako rozpor a na konci okna se zastaví. Cyklus může ještě zavřít Ben nebo Cyril, pokud s Janou mluvili. Nejjednodušší je, aby na výzvu [odpověděla Jana sama, i když je po termínu](use_case:late-reply)."
+en.a = "A second, opposite signature will not help Ana: the plan takes the two as a conflict and stops when the window ends. Ben or Cyril can still close the cycle if they have talked to Jana. The simplest thing is for [Jana to answer herself, even past the deadline](use_case:late-reply)."
+
+[[question]]
+cs.q = "Může Ana podepsat předem, že bude s Janou celý týden?"
+en.q = "Can Ana sign in advance that she will be with Jana all week?"
+cs.a = "Ne. Podpis odpovídá na žádost, a ta vzniká až po konci Janina okna. Do té doby Ana nemá na co odpovědět. Jestli jsou spolu na dovolené, ať jí radši připomene telefon. Janina vlastní odpověď všechno vyřídí dřív, než se plán zeptá kohokoli dalšího."
+en.a = "No. A signature answers a request, and the request only comes into being once Jana's window has ended. Until then Ana has nothing to answer. If they are on holiday together, she had better remind Jana of her phone: Jana's own answer settles everything before the plan asks anybody else."
+
+[[question]]
+cs.q = "Jak plán pozná, že podepsala Ana, a ne někdo s jejím telefonem?"
+en.q = "How does the plan know that it was Ana who signed, and not someone with her phone?"
+cs.a = "Nepozná. Ověří klíč, ne ruku, která ho drží. Podpis jiným klíčem odmítne, ale odemčený telefon s jejím klíčem ho zmate. Co se z podpisu dá vyčíst a co už ne, shrnuje téma [důkazy a podpisy](topic:evidence)."
+en.a = "It does not. It checks the key, not the hand that holds it. It refuses a signature made with another key, but an unlocked phone with her key on it would fool it. What can be read from a signature and what cannot is summed up in the topic of [evidence and signatures](topic:evidence)."
+
+[[question]]
+cs.q = "Smí Ana podepsat „zastihla“, když s Janou mluvila ještě před žádostí?"
+en.q = "May Ana sign \"I reached her\" if they talked before the request came?"
+cs.a = "Plán by takový podpis přijal, protože na den rozhovoru se neptá. Poctivější je ale zavolat znovu. Žádost chce vědět, jestli Janu umíš sehnat teď, ne jestli jste spolu byly minulý týden na kávě. Nový hovor trvá chvilku a Ana pak nemusí přemýšlet, co vlastně podepsala."
+en.a = "The plan would accept such a signature, because it does not ask on which day they talked. But it is more honest to ring again. The request wants to know whether you can find Jana now, not whether you had coffee together last week. A new call takes a moment, and Ana need not wonder afterwards what she has actually signed."

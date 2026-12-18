@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "en"
 lead = "A friend is someone the plan asks when you stay silent. They never answer for you: they sign only what they found out themselves."
 motives = ["They want to help make sure a dead phone or a holiday sets nothing off just because nobody asked.", "They know their word carries weight: without the friends' quorum the plan goes no further.", "They do not have to guess or decide for you; they confirm only what they found out themselves."]
-og_alt = "Trusted friend: signs whether they reached you – A Grand Finale card illustrating the made-up people the page is for: A friend signs with their own key whether they reached you. They see no plan…"
-og_image = "social/en/people-trusted-friend.png"
+og_alt = "Trusted friend: signs whether they reached you – A Grand Finale card picturing the made-up people the page is for: A friend signs with their own key whether they reached you. They see no plan content…"
+og_image = "social/en/people-trusted-friend.jpg"
 path = "en/people/trusted-friend/"
 portrait = "gen/person-trusted-friend.svg"
 position = [2, 7]
@@ -109,6 +109,18 @@ id = "principal"
 image = "gen/person-principal.svg"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.read_in]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.read_in]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
 
 [[extra.related]]
 key = "people"

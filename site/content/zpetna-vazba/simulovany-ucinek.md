@@ -20,8 +20,8 @@ kind_singular = "Zpětná vazba"
 lang = "cs"
 lead = "Zpráva o účinku popisuje záměr: co, komu a na základě čeho. V tomto vydání nikomu nic neodchází."
 motives = ["Chceš vidět přesně, co by plán udělal, dřív než by na tom cokoli záviselo.", "Příjemce má dostat i důvod, ne jen soubor, aby věděl, co z předání plyne a co ne."]
-og_alt = "Simulovaný účinek: co by se stalo, ale nestalo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když projdou všechny podmínky, plán zapíše, co by komu předal a proč. V tomto…"
-og_image = "social/cs/feedback-effect-simulated.png"
+og_alt = "Simulovaný účinek: co by se stalo, ale nestalo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když projdou všechny podmínky, plán zapíše, co by komu předal a proč. V tomto…"
+og_image = "social/cs/feedback-effect-simulated.jpg"
 path = "zpetna-vazba/simulovany-ucinek/"
 position = [8, 10]
 readers = ["everyone"]
@@ -115,6 +115,10 @@ description = "Když se koordinátoři shodnou, začne ochranná lhůta. Plán t
 id = "hold-started"
 path = "zpetna-vazba/ochranna-lhuta-bezi/"
 title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
+
+[[extra.read_in]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
 
 [[extra.related]]
 key = "people"

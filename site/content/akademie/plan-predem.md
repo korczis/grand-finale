@@ -13,8 +13,8 @@ id = "plan-before-an-absence"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 4
-og_alt = "Nejdřív rozhodni, potom nastav plán – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné…"
-og_image = "social/cs/lesson-plan-before-an-absence.png"
+og_alt = "Nejdřív rozhodni, potom nastav plán – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné…"
+og_image = "social/cs/lesson-plan-before-an-absence.jpg"
 path = "akademie/plan-predem/"
 prompt = "Chceš, aby dopis dostala dcera a rodinný archiv bratr. Stačí pro obojí jedna podmínka?"
 readers = ["digital-legacy", "family-friends"]
@@ -108,13 +108,13 @@ text = "Na podmínkách nezáleží, rozhodnou přátelé."
 why = "Přátelé dosvědčují jen to, jestli jsou s tebou v kontaktu. Co se předá, komu a kdy, určuješ ty předem v plánu."
 
 [[extra.connectors]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 id = "personal-letters"
 path = "konektory/predani/osobni-dopisy/"
 title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
 
 [[extra.connectors]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 id = "photo-video-delivery"
 path = "konektory/predani/predani-fotek-a-videi/"
 title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
@@ -229,6 +229,26 @@ offset = "+11d1h"
 path = "simulace/predani-digitalniho-archivu/?step=16#s16"
 timeline = "gen/timeline-family-archive-handover.svg"
 title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.read_in]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."

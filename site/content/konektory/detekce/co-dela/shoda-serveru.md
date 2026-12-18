@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: shoda serverů · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Několik nezávislých serverů musí dojít ke stejnému závěru. Shoda strojů není…"
-og_image = "social/cs/facet-detection-role-agreement.png"
+og_alt = "Co dělá: shoda serverů · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Několik nezávislých serverů musí dojít ke stejnému závěru. Shoda strojů není…"
+og_image = "social/cs/facet-detection-role-agreement.jpg"
 path = "konektory/detekce/co-dela/shoda-serveru/"
 readers = ["everyone"]
 title_tag = "Co dělá: shoda serverů · Konektory detekce · Grand Finale"
@@ -154,14 +154,14 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
 id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.use_cases]]
 description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."

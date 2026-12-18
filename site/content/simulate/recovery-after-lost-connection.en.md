@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "recovery-after-outage"
 kind = "simulation"
 lang = "en"
-og_alt = "Recovery after a lost connection – A Grand Finale card illustrating the made-up people the page is for: Recovery after a lost connection: 20 steps, outcome “simulated effect”. The command line's…"
-og_image = "social/en/simulation-recovery-after-outage.png"
+og_alt = "Recovery after a lost connection – A Grand Finale card picturing the made-up people the page is for: Recovery after a lost connection: 20 steps, outcome “simulated effect”. The command line's engine…"
+og_image = "social/en/simulation-recovery-after-outage.jpg"
 path = "en/simulate/recovery-after-lost-connection/"
 readers = ["conflict-zones"]
 timeline_alt = "Timeline (derived from the simulation): Recovery after a lost connection"
@@ -597,6 +597,26 @@ path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
 state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.read_in]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/connectors/detection/matrix-check-in/"
+title = "Check in over Matrix in an encrypted room"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-procedure-activation/"
+title = "Starting a recovery procedure when the administrator is gone"
+
+[[extra.read_in]]
+path = "en/connectors/release/object-storage-delivery/"
+title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

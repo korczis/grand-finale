@@ -14,8 +14,8 @@ editor = "simulace/"
 id = "cautious-policy"
 kind = "simulation"
 lang = "cs"
-og_alt = "Stejné mlčení, opatrnější pravidlo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Stejné mlčení, opatrnější pravidlo: počet kroků 17, výsledek „pauza“. Stejný engine jako…"
-og_image = "social/cs/simulation-cautious-policy.png"
+og_alt = "Stejné mlčení, opatrnější pravidlo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Stejné mlčení, opatrnější pravidlo: počet kroků 17, výsledek „pauza“. Stejný engine jako…"
+og_image = "social/cs/simulation-cautious-policy.jpg"
 path = "simulace/opatrna-politika/"
 readers = ["self-hosters"]
 timeline_alt = "Časová osa (odvozená ze simulace): Stejné mlčení, opatrnější pravidlo"
@@ -461,6 +461,34 @@ path = "simulace/aktivita-neni-potvrzeni/"
 state = "paused"
 state_label = "Pozastaveno"
 title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.read_in]]
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+
+[[extra.read_in]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
+[[extra.read_in]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.read_in]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+
+[[extra.read_in]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
 
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."

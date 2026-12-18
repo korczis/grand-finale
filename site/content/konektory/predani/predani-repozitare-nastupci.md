@@ -19,8 +19,8 @@ idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
-og_alt = "Převod repozitáře na nástupce podle pravidel forge – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán požádá forge o převod vybraných repozitářů na nástupce…"
-og_image = "social/cs/connector-repository-succession.png"
+og_alt = "Převod repozitáře na nástupce podle pravidel forge – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán požádá forge o převod vybraných repozitářů na nástupce…"
+og_image = "social/cs/connector-repository-succession.jpg"
 path = "konektory/predani/predani-repozitare-nastupci/"
 readers = ["self-hosters", "maintainers-founders"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "Převod repozitáře na nástupce podle pravidel forge · Grand Fin
 view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[extra.article]
+characters = 4027
+checklist = ["Zeptej se nástupce, kolik času na projekt má, ne jen jestli mu rozumí.", "Domluv se s ním, že ti ohlásí každou změnu jména svého účtu.", "Převeď na něj zkušební repozitář a nech si ho vrátit.", "Sepiš, jaké klíče a propojení na repozitáři visí, a nepotřebné zruš.", "Nastav nástupce přímo u služby, kde projekt leží, pokud to umí."]
+minutes = 4
+outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+
+[[extra.article.links]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.article.links]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.questions]]
+a = "Počítej s tím, že mohou. Na GitHubu zůstávají u převedeného repozitáře propojení, uložená tajemství i klíče pro nasazení. Nástupce tak může získat cestu na server nebo k vydávání balíčků, o které jste vůbec nemluvili. Co přejít nemá, zruš předem."
+q = "Přejdou s repozitářem i klíče k nasazení?"
+
+[[extra.article.questions]]
+a = "Plán zastavíš do konce [ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), [odvoláním](/grand-finale/slovnik/#stand-down) nebo platnou pozdní odpovědí. Markova lhůta má 72 hodin. Stejný kód z tvé pošty ale může poslat i ten, kdo ji čte. Po lhůtě už rozhoduje jen to, jestli nástupce žádost přijal."
+q = "Dokdy můžu převod zastavit?"
+
+[[extra.article.sections]]
+body = """
+Někdo ze spolku napíše, že nástroj hlásí chybu. Tomáš ji večer opraví a nikdo další se o ní nedozví. Takhle to chodí, dokud je na to sám. Po převodu by stejné hlášení přišlo Janě. K němu žádost o přístup od člověka, kterého nezná, a upozornění, že jedna z použitých knihoven má díru.
+
+Vlastnit repozitář tedy hlavně znamená odpovídat. Tomáš by se měl Jany zeptat, jestli na to má čas, a co udělá, až ho mít nebude. Slušně projekt zavřít je také přijatelná odpověď, jen ji musí znát předem. V [plánu](/grand-finale/slovnik/#plan) má roli [příjemce](/grand-finale/lide/prijemce/), takže v něm nic nepodepisuje a o chvíli převodu nerozhoduje.
+
+A ještě někoho se to týká. Členové spolku psali do hlášení Tomášovi. Převodem se jejich zprávy ocitnou u Jany, aniž by se jich kdo ptal. Jestli v nich jsou jména nebo adresy, ukliď je dřív."""
+id = "article-day"
+title = "Jana nezdědí kód, ale frontu otázek"
+
+[[extra.article.sections]]
+body = """
+Kdyby Jana dostala jen kopii a založila si vlastní repozitář, co by se rozbilo? Jestli nic, stačí jí [archiv zdrojového kódu](/grand-finale/konektory/predani/archiv-zdrojoveho-kodu/). Převod se vyplatí tehdy, když na starou adresu míří instalační návody, odkazy a programy cizích lidí. Kód se dá zkopírovat. Adresa ne, a právě kvůli ní se převádí.
+
+Cena je vysoká. Po přijetí patří projekt Janě a Tomáš by ji o něj po návratu musel prosit. Zbude mu jen takový přístup, jaký mu Jana sama nechá, a to i k chybám, které by opravil nejrychleji. [Pozvaný spolupracovník](/grand-finale/konektory/predani/pristup-spolupracovnika/) opraví chybu stejně dobře a přístup mu jde zase vzít. Na převod sáhni až tam, kde oprava nestačí: někdo musí měnit nastavení, přibírat lidi a rozhodovat, co bude dál.
+
+Nástroje navíc patří spíš spolku než Tomášovi. Může je přesunout pod organizaci hned a přidat do ní druhého správce. Pak není co převádět ani na co čekat. Jak o podobné volbě uvažuje člověk, na kterém stojí cizí projekty, popisuje stránka pro [správce a zakladatele](/grand-finale/pro-koho/spravci-a-zakladatele/)."""
+id = "article-choose"
+title = "Záleží na adrese, nebo na kódu?"
+
+[[extra.article.sections]]
+body = """
+Tomáš si Janin účet poctivě ověřil a jeho jméno zapsal do plánu. Jana si ho později změnila. Na řadě služeb se staré jméno uvolní a může si ho vzít kdokoli. Plán o tom neví. Požádal by o převod na jméno, které zná, a cizímu člověku by stačilo žádost přijmout. Nikdo by přitom nic neprolomil.
+
+Pomůže obyčejná domluva: Jana ví, že je v plánu zapsaná, a změnu ohlásí. Tomáš se na její profil podívá před každým podpisem a zavolá jí, jestli je pořád její. Opravené jméno platí, až když [podepíše novou verzi plánu](/grand-finale/pravidla/autorizovana-revize/).
+
+Druhá past čeká na toho, kdo se vrátí. Stará adresa po převodu obvykle přesměruje na novou. Jakmile si ale Tomáš ze zvyku založí repozitář stejného jména, přesměrování může skončit a všechny odkazy povedou do jeho prázdné složky. Dřív než cokoli založí, ať zavolá Janě."""
+id = "article-trouble"
+title = "Jana si přejmenovala účet"
+
+[[extra.article.sections]]
+body = """
+Žádný repozitář dnes plán nepřevede. Jen simuluje, a to předání dokumentu. Celou cestu uvidíš u [vymyšleného rodinného archivu](/grand-finale/simulace/predani-digitalniho-archivu/). Nejblíž tvé situaci je [Markova knihovna](/grand-finale/scenare/predani-projektu-nastupci/), kde nástupce dostane sepsaný postup a práva zůstanou, kde byla.
+
+Skutečný převod si ale můžeš s nástupcem vyzkoušet ručně. Založ repozitář, na kterém nezáleží, dej do něj jedno hlášení a převeď ho. Uvidíte, kam mu přijde žádost, jak dlouho platí, co se stane se starou adresou a co mu najednou chybí. Potom ať ti ho převede zpátky. I to je dobré vědět: vrátit projekt umí jen on.
+
+Nakonec se podívej, co nabízí sama služba. GitHub má pro osobní účty [vlastní nastavení nástupce](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories). Přečti si, kterých repozitářů se týká a co bude po nástupci chtít. Na žádný plán to nečeká."""
+id = "article-today"
+title = "Převeďte si jeden repozitář nanečisto"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -293,19 +380,14 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#predat-spravu-nebo-spustit-postup"
@@ -314,7 +396,7 @@ title = "Předat správu nebo spustit postup"
 [extra.text]
 configure = ["Vyber repozitáře a pro každý jednoho nástupce.", "Ověř účet nástupce přímo s ním, ne podle jména na profilu.", "Pokud forge nabízí vlastní nastavení nástupce účtu, použij ho; plán ho jen doplní.", "Domluv se s nástupcem, že převod přijme, a jak dlouho na to podle forge má.", "Vyzkoušej v simulaci, co se stane, když se koordinátoři neshodnou."]
 demo = "Simulace předání archivu ukazuje celou cestu: ticho, potvrzení přátel, kvorum, zadržení a teprve potom efekt. Samotný převod repozitáře simulace zatím nemodeluje."
-failure = "Když forge převod odmítne (jméno je obsazené, nástupce nemá právo, organizace převod zakazuje), repozitář zůstane u tebe a plán zapíše odmítnutí s důvodem. Když nástupce převod v lhůtě forge nepřijme, žádost vyprší; plán ji sám neopakuje a upozorní lidi, které jsi pro tento případ určil."
+failure = "Když forge převod odmítne (jméno je obsazené, nástupce nemá právo, organizace převod zakazuje), repozitář zůstane u tebe a plán zapíše odmítnutí s důvodem. Když nástupce převod v lhůtě forge nepřijme, žádost vyprší; plán ji neopakuje a nikomu o tom sám nenapíše, proto se s nástupcem domluv, že bude žádost čekat."
 inputs = ["schválený plán s pravidlem pro tento efekt", "seznam repozitářů a ověřený účet nástupce"]
 interacts = "Dobře se doplňuje s předáním archivu zdrojového kódu, které nástupci dá kopii i tehdy, když převod selže, a s přístupem spolupracovníka jako mírnějším prvním krokem. Zveřejnění repozitáře je samostatný efekt s vlastním pravidlem."
 name = "Předání repozitáře nástupci"
@@ -324,7 +406,7 @@ payload = ["vlastnictví vybraných repozitářů včetně issues a nastavení",
 permissions = ["Právo vlastníka nebo správce u vybraných repozitářů, protože převod smí zahájit jen on.", "Nástupce má na forge vlastní účet a právo převod přijmout, případně vytvářet repozitáře v organizaci.", "Token je zašifrovaný pro hostitele plánu a má rozsah jen na tyto repozitáře."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace převodu", "Žádost u forge a přijetí", "Záznam výsledku"]
 retention = "Do neměnného deníku efektů se zapíše, který repozitář, komu, kdy, na základě kterých důkazů a co forge odpověděla. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
-story = "Tomáš píše nástroje pro malý spolek a všechny repozitáře má na svém osobním účtu. Do plánu zapíše Janu jako nástupkyni a nejdřív si s ní účet ověří přes videohovor. Jana mu řekne, že převod musí přijmout sama a že na to forge dává jen omezený čas. Tomáš proto nastaví, aby ji plán den před převodem upozornil zprávou."
+story = "Tomáš píše nástroje pro malý spolek a všechny repozitáře má na svém osobním účtu. Do plánu zapíše Janu jako nástupkyni a nejdřív si s ní účet ověří přes videohovor. Jana mu řekne, že převod musí přijmout sama a že na to forge dává jen omezený čas. Upozornění předem by potřebovalo druhý plán, a tak jí Tomáš rovnou ukáže, jak žádost o převod vypadá a kam přijde."
 story_title = "Server, který převezme Jana"
 threats = "Převod je v důsledku nevratný: zpátky ho může vrátit jen nový vlastník. Když se jako nástupce zaregistruje podvržený účet, dostane projekt cizí člověk; proto účet nástupce ověř předem přímo s ním a plán ho drží jako pevný údaj. Kdo tě donutí ke schválení nové verze plánu, může nástupce změnit; každá revize se proto podepisuje a zapisuje. Token s právem převodu je citlivý a patří jen hostiteli plánu, zašifrovaný. Převod nic nezveřejní, ale nástupce pak může repozitář zveřejnit sám: vyber proto někoho, komu to svěříš."
 timing = "Po přijetí patří repozitář nástupci. Forge obvykle přesměruje staré adresy, ale jak dlouho, rozhoduje ona. Plán už s repozitářem nic nedělá: další kroky jsou na nástupci."

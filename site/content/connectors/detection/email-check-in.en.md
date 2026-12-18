@@ -18,8 +18,8 @@ id = "email-check-in"
 kind = "connector"
 lang = "en"
 lead = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
-og_alt = "Email check-in: answer the challenge, not just open it – A Grand Finale card illustrating the made-up people the page is for: Simulated. The plan emails you a challenge and you answer it. Opening the…"
-og_image = "social/en/connector-email-check-in.png"
+og_alt = "Email check-in: answer the challenge, not just open it – A Grand Finale card picturing the made-up people the page is for: Simulated. The plan emails you a challenge and you answer it. Opening the…"
+og_image = "social/en/connector-email-check-in.jpg"
 path = "en/connectors/detection/email-check-in/"
 readers = ["family-friends", "digital-legacy", "living-alone", "family-business", "researchers"]
 role = "transport"
@@ -43,6 +43,97 @@ id = "channel.email.smtp"
 label = "registered, inert"
 status = "inert"
 summary = "Real e-mail challenges and replies. Inert: needs carrier health attestation design."
+
+[extra.article]
+characters = 5307
+checklist = ["Go through your sent mail and find the longest gap in which you wrote to nobody. The window has to be longer.", "Ask a friend to write to you from an address your mailbox does not know, and see where the message landed.", "Find out whether you can get into your mail without your phone, and keep the backup sign-in codes on paper.", "Check where your mail is forwarded and who else may read it.", "Put the day a check-in is due in your calendar, so that you notice when you cannot see it."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.article.links]]
+path = "en/connectors/detection/pgp-signed-challenge/"
+title = "Signing the challenge with your PGP key"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/simulate/activity-is-not-proof/"
+title = "Simulation: Activity is not confirmation"
+
+[[extra.article.links]]
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
+[[extra.article.links]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.article.questions]]
+a = "You cannot tell by its looks, nor by the fact that it asks for a code. Compare the day with your plan, do not click links and never send a password or a code from another service. If in doubt, answer by another way that your plan has."
+q = "How do I know that a check-in is not from a fraudster?"
+
+[[extra.article.questions]]
+a = "It does not. The first valid answer [closes the cycle](/grand-finale/en/glossary/#complete) and another one changes nothing about it. The next check-in goes out on its own date, counted from the start of the plan and not from the moment you answered. So a quick answer does not shift the rhythm."
+q = "Does it matter if I answer twice?"
+
+[[extra.article.sections]]
+body = """
+In the sample [plan](/grand-finale/en/glossary/#plan) the check-in goes out on a Monday morning, once every 14 days. In your inbox it takes its place between an invoice, an invitation to a parents' evening and a newsletter you meant to leave long ago. Nothing rings and nobody chases you. That is the pleasant thing about e-mail, and also what makes it easy to forget.
+
+You need not deal with it at once. There are 7 days to answer, so tie it to something you do at the computer anyway: paying the bills on Sunday, or your morning coffee. You open the message, copy the code and send it. If you mistype it, no harm is done. The plan refuses the wrong code, the [window](/grand-finale/en/glossary/#window) keeps running and you try again.
+
+E-mail can also sit in a plan just in case. Klára has it there, and yet she answers once with a signed commit and once with the code from a text message. She leaves the messages in her inbox alone, and [the cycle closes all the same](/grand-finale/en/use-cases/regular-check-in/). Mind one small thing: each way has a code of its own. The one from the text message does not work in an e-mail, even though it belongs to the same check-in."""
+id = "article-day"
+title = "A message that may wait until Sunday"
+
+[[extra.article.sections]]
+body = """
+A mailbox is not tied to one device. If your phone falls into a lake, you can answer from a borrowed laptop or from the library. A [text message](/grand-finale/en/connectors/detection/sms-check-in/) cannot do that, but you notice it sooner. If you spend your days at a computer, start with e-mail. If you open your mail only for receipts, keep it as the second way.
+
+That advantage quietly disappears when you sign in to your mailbox with your phone. A second step at sign-in is the right protection, but it has a price: losing the phone then takes your texts and your mail at once. If your provider can give you backup codes, print them and keep them with your passport.
+
+Two mailboxes with the same company help little, because they go down together. And against other people's eyes not even ten mailboxes help. That takes a signature. In the simulation today a [commit signed with a key](/grand-finale/en/connectors/detection/signed-git-commit/) stands for it, while a [PGP signature](/grand-finale/en/connectors/detection/pgp-signed-challenge/) is still only a proposal. The price of a signature is plain: you have to look after the key, and nobody will reset it for you like a forgotten password."""
+id = "article-choose"
+title = "A mailbox, a number or a key"
+
+[[extra.article.sections]]
+body = """
+You are going on holiday and set up what everyone does: forwarding to a colleague and an automatic reply. Your colleague now reads the check-ins too, and each one holds a code. They need not mean any harm. It is enough that they want to help and deal with it for you. The plan gets a valid answer and knows nothing about you. This works even past the deadline, because a [late answer with the code](/grand-finale/en/rules/hold-and-stand-down/) stops the [cycle](/grand-finale/en/glossary/#cycle) until the [hold](/grand-finale/en/glossary/#hold) ends. Whoever reads your mail cannot set the plan off, but they can silence it.
+
+The automatic reply is trickier still. Some programs put the whole original message into it, code and all. How a real mail connection would tell such an echo from you has not been settled yet. So choose a mailbox for the plan in which no machine answers.
+
+The opposite trouble is a filter that tidies the check-in away into a folder you never open. The mail works, so to the plan this is no outage. The silence counts. A calendar and the record show you both in time. You know when the check-in was due, so if you cannot see it that day, look for it. And if you find an answer in the record that you know nothing about, change your password and [sign a new version of the plan](/grand-finale/en/actions/revise-a-plan/)."""
+id = "article-trouble"
+title = "An answer you did not write"
+
+[[extra.article.sections]]
+body = """
+Today's version only simulates e-mail and sends no message. But you can get your mailbox ready now. Start with your sent mail and find a stretch in which you wrote to nobody. Perhaps it was the flu, perhaps a cottage without internet. That is how long you can be quiet with nothing wrong, and it shows you when a window is too short.
+
+Then play the [simulation in which only machines keep running for Tomáš](/grand-finale/en/simulate/activity-is-not-proof/). After 3 hours a scanner opens the link in the mail, and later come a commit and a scheduled post. Watch the end above all: none of it counts, the window runs out after 7 days and the plan turns to his [friends](/grand-finale/en/glossary/#friend). A short lesson explains why a [deliberate answer](/grand-finale/en/academy/deliberate-check-ins/) is something other than a [trace](/grand-finale/en/glossary/#trace) on an account.
+
+Until there is something to switch on, a plain agreement will do. You write to a friend once a week, and they know that if no message comes, they should ring you first. It cannot tell when the mail is down, which is exactly why it begins with a phone call and not with an alarm. The page for [the people you ask for such help](/grand-finale/en/for/family-and-friends/) shows their side of it."""
+id = "article-today"
+title = "What you can check without a single check-in"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -211,6 +302,50 @@ use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/telegram-bot-check-in/"
+title = "Check in through a Telegram bot"
+
+[[extra.read_in]]
+path = "en/connectors/detection/matrix-check-in/"
+title = "Check in over Matrix in an encrypted room"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
+
+[[extra.read_in]]
+path = "en/connectors/detection/blockchain-signed-message/"
+title = "Checking in with a message signed by your wallet key"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
+
 [[extra.related]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 family = "detection"
@@ -336,24 +471,9 @@ kind = "evidence type"
 ref = "evidence.response"
 
 [[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
-
-[[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/detection/#answer-the-challenge"
@@ -362,7 +482,7 @@ title = "Answer the challenge"
 [extra.text]
 configure = ["Enter your address and have a test challenge sent.", "Add the challenge sender to your trusted contacts so it does not land in spam.", "Choose how often a challenge comes and how long you have to answer.", "Decide whether the plan also wants a signature or a second channel, such as SMS."]
 demo = "The automated activity simulation shows a scanner opening the challenge link during the window. The host records it and refuses it as confirmation; the cycle stays open until a real reply arrives."
-failure = "When the mail server refuses or the channel observer reports an outage, the silence is not counted against you: the window ends as unknown and the plan waits. A reply that arrives after the window closes is recorded as late and no longer confirms the cycle. A reply without the code or with garbled content is refused with its reason."
+failure = "When the mail server refuses or the channel observer reports an outage, the silence is not counted against you: the window ends as unknown and the plan waits. A reply that comes after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A reply without the code or with garbled content is refused with its reason."
 inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "your reply carrying the challenge code"]
 interacts = "Often one of several channels in the same window, for example beside SMS: a valid answer on any of them is enough. Without a channel health observer, silence on email is only an unknown state, never proof that something happened to you."
 name = "Email check-in"

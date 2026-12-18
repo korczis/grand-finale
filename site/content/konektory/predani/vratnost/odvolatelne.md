@@ -15,8 +15,8 @@ facet_text = "Jestli jde účinek vzít zpět. Co vrátit nejde, potřebuje siln
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Vratnost: odvolatelné · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přístup nebo oprávnění jde později odebrat. Co už si někdo stihl prohlédnout nebo…"
-og_image = "social/cs/facet-release-reversibility-revocable.png"
+og_alt = "Vratnost: odvolatelné · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Přístup nebo oprávnění jde později odebrat. Co už si někdo stihl prohlédnout nebo…"
+og_image = "social/cs/facet-release-reversibility-revocable.jpg"
 path = "konektory/predani/vratnost/odvolatelne/"
 readers = ["everyone"]
 title_tag = "Vratnost: odvolatelné · Konektory předání · Grand Finale"
@@ -365,14 +365,14 @@ path = "konektory/predani/vratnost/nevratne/"
 value = "irreversible"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 
 [[extra.tags]]
 id = "silence"

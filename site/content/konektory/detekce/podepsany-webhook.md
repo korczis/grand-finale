@@ -18,8 +18,8 @@ id = "signed-webhook"
 kind = "connector"
 lang = "cs"
 lead = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
-og_alt = "Potvrzení podepsaným webhookem z vlastního nástroje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný…"
-og_image = "social/cs/connector-signed-webhook.png"
+og_alt = "Potvrzení podepsaným webhookem z vlastního nástroje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný…"
+og_image = "social/cs/connector-signed-webhook.jpg"
 path = "konektory/detekce/podepsany-webhook/"
 readers = ["self-hosters"]
 role = "authenticator"
@@ -32,6 +32,97 @@ status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení podepsaným webhookem z vlastního nástroje"
 view = "reference"
+
+[extra.article]
+characters = 4492
+checklist = ["Napiš si, co má nástroj udělat, když se nedovolá: jednou to zkusit znovu, nebo to vzdát.", "Přidej mu světlo nebo zprávu, která rozliší „odesláno“ od „přijato“.", "Projdi vlastní automatizace a najdi ty, které by ho mohly spustit bez tebe.", "Ulož klíč nástroje mimo zálohu a mimo repozitář s kódem.", "Najdi někoho, kdo by nástroj uměl vypnout, kdyby se zbláznil."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "zpetna-vazba/potvrzeni-prijeti/"
+title = "Potvrzení přijetí: tvoje odpověď platí"
+
+[[extra.article.links]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.article.links]]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.article.links]]
+path = "udalosti/dukaz-odmitnut/"
+title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.article.links]]
+path = "simulace/podvrzene-odpovedi/"
+title = "Simulace: Podvržená a znovu použitá odpověď"
+
+[[extra.article.links]]
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.article.links]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.article.questions]]
+a = "Nevadí, ale ani nepomůže. Na zásobu odpovědět nejde a už potvrzený cyklus se podruhé nepotvrdí. Nástroj by ti to měl říct, místo aby cvaknutím předstíral úspěch. Jinak si zvykneš, že jsi odpověděl, a příští výzvu klidně přehlédneš."
+q = "Vadí, když tlačítko zmáčknu mezi dvěma výzvami?"
+
+[[extra.article.questions]]
+a = "Taková zkratka reaguje na polohu telefonu, ne na tvoje rozhodnutí. Spustí se, i když ho domů přinese někdo jiný. Nech ji nanejvýš připomenout, že výzva čeká. Odeslat odpověď ať smí až po tvém ťuknutí."
+q = "Může zkratka v telefonu odpovědět, když přijdu domů?"
+
+[[extra.article.sections]]
+body = """
+Ondra svoje tlačítko mačká ráno, když se vaří voda na kávu. Po pár týdnech to dělá poslepu. Právě proto je důležité, co tlačítko udělá potom. Když jen cvakne, neví Ondra nic: odpověď mohla odejít, ale taky uvíznout u routeru. Cvaknutí uklidňuje stejně v obou případech.
+
+Dobrý nástroj proto svítí podle toho, co se dozvěděl zpátky. Zeleně až tehdy, když má [potvrzení, že se odpověď počítá](/grand-finale/zpetna-vazba/potvrzeni-prijeti/). Červeně, když ji [plán](/grand-finale/slovnik/#plan) odmítl. A zhasnuté zůstane, když zrovna není na co odpovídat, protože mezi dvěma výzvami je to nejčastější stav. Teprve takové tlačítko říká pravdu o plánu, a ne jen o svém kontaktu.
+
+Stejná úvaha platí pro zkratku v telefonu i pro příkaz v terminálu. Samotné odeslání zabere minutu programování. Zbytek práce je v tom, aby nástroj poctivě přiznal, že něco nevyšlo. Na tuhle část se při nadšeném víkendovém stavění obvykle nedostane."""
+id = "article-day"
+title = "Tlačítko, které musí umět i zčervenat"
+
+[[extra.article.sections]]
+body = """
+Vlastní nástroj má jediného technika a tím jsi ty. Dokud se něco porouchá v klidném týdnu, je to zábava. Horší je, když vyprší certifikát nebo se po aktualizaci změní adresa zrovna ve dnech, kdy nemáš sílu sednout k počítači. Plán uvidí funkční cestu a žádnou odpověď. Dnešní plán navíc zná jediný tvůj klíč. Kdyby ho nesl nástroj, zloděj nástroje by za tebe mohl nejen odpovědět, ale i plán odvolat nebo podepsat jeho novou verzi.
+
+[Přístupový klíč](/grand-finale/konektory/detekce/pristupovy-klic/) nabízí podobné pohodlí, tedy jeden dotyk, a o jeho opravy se stará výrobce telefonu. [Potvrzení e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) je méně elegantní, ale odpovíš jím z čehokoli, co má obrazovku. Webhook vyhrává v jediném případě: když ti běžné cesty nevyhovují rukám, očím nebo zvykům. Velké tlačítko na stole může být pro někoho jediný způsob, jak odpovědět bez cizí pomoci. To je mnohem lepší důvod než radost z pájení.
+
+A pokud tě láká hlavně to, že by se odpovídalo samo, hledáš jinou věc. [Pravidelný signál ze zařízení](/grand-finale/konektory/detekce/pravidelny-heartbeat/) řekne, že běží stroj, a nepředstírá nic víc."""
+id = "article-choose"
+title = "Kdo ho opraví, až budeš v posteli s horečkou?"
+
+[[extra.article.sections]]
+body = """
+Slušný program se po neúspěchu pokusí znovu. Ondra to tak naprogramoval taky. Jednou ráno zmáčkne tlačítko, jenže domácí síť nejede. Odpoví tedy kódem z telefonu a na tlačítko zapomene. To se ale nevzdalo. Zkouší to dál, den za dnem, až mu síť konečně odpoví. Mezitím odešla další [výzva](/grand-finale/slovnik/#challenge), a tak si nástroj stáhne tu novou, poctivě ji podepíše a odešle.
+
+Plán dostal bezvadnou odpověď. Nese správný klíč, správný [cyklus](/grand-finale/slovnik/#cycle) i správnou výzvu. [Vazba na výzvu](/grand-finale/pravidla/vazba-dukazu/) tu nepomůže, protože ji nástroj splnil do puntíku. Jen u toho nebyl Ondra. Nikdo ho nenapadl a nic neselhalo, stačilo jedno slušně míněné „zkus to znovu“.
+
+Poznáš to ze záznamu: je v něm přijatá odpověď z hodiny, kdy jsi spal. Lék je v návrhu nástroje. Stisk má platit pro jedinou výzvu, tu, která byla na řadě v okamžiku stisku, a má se podepsat hned. Když si ji nástroj nemůže stáhnout, ať zčervená a na stisk zapomene. Opakovat se smí už jen odeslání hotové odpovědi. Když pak dorazí pozdě nebo podruhé, plán si s ní poradí a v nejhorším ji [odmítne s uvedením důvodu](/grand-finale/udalosti/dukaz-odmitnut/)."""
+id = "article-trouble"
+title = "Jeden stisk, dvě odpovědi"
+
+[[extra.article.sections]]
+body = """
+Adresa, na kterou by se webhook dal poslat, zatím neexistuje a dnešní verze tuhle cestu ani nesimuluje. Nástroj si přesto můžeš vyzkoušet celý. Ať po stisku zapíše do souboru datum a hodinu. Nic jiného nepotřebuješ.
+
+Pak mu začni škodit. Vytáhni kabel a zmáčkni ho. Restartuj ho uprostřed odesílání. Půjč ho dítěti nebo kočce. Po čase si sedni nad soubor a ke každému řádku se pokus vybavit, kde jsi stál. Řádky, které si nevybavíš, jsou ty, na kterých by plán jednou postavil závěr, že ses ozval.
+
+Co hostitel pustí a co ne, ukazují [podvrhy poslané za Petru](/grand-finale/simulace/podvrzene-odpovedi/). Zkus si u každého říct, jestli by ho tvůj nástroj dokázal vyrobit omylem. U opakované staré odpovědi bude odpověď nejspíš ano. Rozdíl mezi stopou a odpovědí najdeš celý v tématu [potvrzení](/grand-finale/temata/potvrzeni/), a jestli stavíš víc takových věcí, podívej se, na co narážejí [správci vlastních systémů](/grand-finale/pro-koho/integratori/)."""
+id = "article-today"
+title = "Postav ho, ale nech ho mluvit jen k sobě"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -91,6 +182,14 @@ title = "Předání kryptografických klíčů"
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
+
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.read_in]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
 
 [[extra.related]]
 description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
@@ -161,11 +260,6 @@ id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
-[[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
-
 [extra.task]
 path = "konektory/detekce/#potvrdit-podepsanou-odpovedi"
 title = "Potvrdit podepsanou odpovědí"
@@ -173,7 +267,7 @@ title = "Potvrdit podepsanou odpovědí"
 [extra.text]
 configure = ["Vytvoř nástroji vlastní klíč a zaregistruj jeho veřejnou část.", "Nastav nástroj tak, aby výzvu stáhl a odpověď poslal jen po tvém ručním spuštění.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Vyzkoušej jednu platnou, jednu zopakovanou a jednu nepodepsanou odpověď."]
 demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne podvržené a zopakované odpovědi, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
-failure = "Když hostitel plánu nepřijímá požadavky nebo pozorovatel zaznamená výpadek, okno skončí stavem neznámo a plán počká. Požadavek přijatý po zavření okna se zapíše jako pozdní. Nepodepsaný, poškozený nebo zopakovaný požadavek se odmítne s důvodem."
+failure = "Když hostitel plánu nepřijímá požadavky nebo pozorovatel zaznamená výpadek, okno skončí stavem neznámo a plán počká. Požadavek přijatý po zavření okna cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta. Nepodepsaný, poškozený nebo zopakovaný požadavek se odmítne s důvodem."
 inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "podepsaný požadavek z tvého nástroje"]
 interacts = "Obecný webhook událostí a plánovaný signál ze stroje jsou pozorování a nikdy nic nepotvrzují; podepsaný webhook je potvrzení jen proto, že ho spouštíš ty a odpovídá na výzvu."
 name = "Podepsaný webhook"

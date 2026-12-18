@@ -18,8 +18,8 @@ id = "scheduled-heartbeat"
 kind = "connector"
 lang = "en"
 lead = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
-og_alt = "A scheduled heartbeat, and why automation cannot confirm you – A Grand Finale card illustrating the made-up people the page is for: Documented. A script that pings every hour proves only that the…"
-og_image = "social/en/connector-scheduled-heartbeat.png"
+og_alt = "A scheduled heartbeat, and why automation cannot confirm you – A Grand Finale card picturing the made-up people the page is for: Documented. A script that pings every hour proves only that the script…"
+og_image = "social/en/connector-scheduled-heartbeat.jpg"
 other_family = []
 path = "en/connectors/detection/scheduled-heartbeat/"
 readers = ["self-hosters", "researchers"]
@@ -38,6 +38,107 @@ description = "Test normal confirmation, forgery, outages, late replies and your
 id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
+
+[extra.article]
+characters = 5661
+checklist = ["Pick one thing whose quiet failure would upset you, such as the backup of your photos.", "Send the signal only at the end of the job, and only if it really went well.", "Have yourself alerted when the signal does not come, not every time it does.", "Switch the job off on purpose and make sure that somebody hears about it.", "Check that no script can get at the key you answer with yourself."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.links]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.article.links]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.article.links]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
+[[extra.article.links]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
+
+[[extra.article.links]]
+path = "en/actions/report-channel-health/"
+title = "Report channel health: no proof of health, no silence"
+
+[[extra.article.links]]
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.article.links]]
+path = "en/simulate/activity-is-not-proof/"
+title = "Simulation: Activity is not confirmation"
+
+[[extra.article.links]]
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.article.links]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.article.questions]]
+a = "As often as you would really react to its silence. For a backup you will deal with in the morning, a signal every minute makes no sense. A more frequent signal brings more false alarms when the network drops, and people soon learn not to believe those."
+q = "How often should a device ping?"
+
+[[extra.article.questions]]
+a = "The old device in the drawer may go on reporting under the same name and hide the fact that the new one is quiet. So give each device its own label, and take the old one off the overview when you stop carrying it, not when its battery runs out."
+q = "What if two phones ping after I replace mine?"
+
+[[extra.article.questions]]
+a = "It is a little closer to a person, but still not to you. A child, a partner or a repair shop can unlock the phone too, and none of them is answering any question by it. Besides, such a signal would reveal when you get up and when you cannot sleep. To the plan it would again be mere activity."
+q = "What about a signal that is sent only when I unlock my phone?"
+
+[[extra.article.sections]]
+body = """
+A phone that pings every hour makes more than three hundred entries between two check-ins of the sample [plan](/grand-finale/en/glossary/#plan). Exactly 336, if it never misses. In the same time Lea makes one: she answers. Anyone skimming the log would say that the main character is the phone.
+
+But that one line rests on something other than all the rest. Lea had to stop and decide. The phone never decided anything, somebody once set it up that way. So the plan makes no answer out of the 336 lines, even though it counts them. That is what the rule says: [activity is not a confirmation](/grand-finale/en/rules/activity-is-not-confirmation/).
+
+In an ordinary week you do not notice the signal at all, and that is as it should be. A good heartbeat is as dull as a clock ticking in the kitchen. You prick up your ears only when it stops. But notice what exactly you know at that moment: something is wrong with the clock. About who was sitting in the kitchen, the quiet told you nothing."""
+id = "article-day"
+title = "Three hundred lines about a phone, one about Lea"
+
+[[extra.article.sections]]
+body = """
+If it is a thing, a heartbeat is the best tool there is. A backup, a thermometer in the greenhouse, a pump in the cellar: with all of them you want to know that they have stopped, and nobody needs to ask their opinion. It costs a few lines and one person who gets a message when the signal is missing.
+
+If it is a person, stop configuring and start talking. If you worry about a mother who [lives alone](/grand-finale/en/for/living-alone/), a watch with a regular signal tells you that it is charging on the shelf. A short call on Sunday says more and tracks nobody. For a fall or a sudden illness neither is enough: that calls for an emergency button. For a deliberate answer there is an ordinary check-in, by [text message](/grand-finale/en/connectors/detection/sms-check-in/) for instance.
+
+A heartbeat is often confused with its neighbours in the same group. An [event webhook](/grand-finale/en/connectors/detection/generic-event-webhook/) comes because something happened, a heartbeat precisely because nothing did. And the [window observer](/grand-finale/en/connectors/detection/check-in-window-observer/) does not examine whether your device is running, but whether you could have answered. Your phone may be charged and online while the check-in had no way to get to you."""
+id = "article-choose"
+title = "Are you watching a thing or a person?"
+
+[[extra.article.sections]]
+body = """
+Lea backs up her photos and wants to know that it works. So at the top of the script she writes: ping. Every night the script starts, pings, and then crashes because the disk is full. The signal comes without a single gap. The overview is all green, and there is no [trace](/grand-finale/en/glossary/#trace) of any photo since spring.
+
+The mistake is in one line. A signal at the start reports that somebody tried. Only a signal at the end, after a check that the file can be opened, reports that it worked. A signal in the wrong place does more than spoil the overview. It also takes away the doubt that would have made you go and look for yourself.
+
+You find it by experiment, not by reading. Fill the disk, unplug the network, rename the folder, and see whether the light turns red. And now and then really restore one photo from that backup, because even an honest signal does not know whether the picture shows what it should.
+
+The same goes for reports on the ways a check-in takes to you. There too it is not enough that the watcher is running. It must have [evidence that the way worked](/grand-finale/en/actions/report-channel-health/), or it would tell the plan more than it knows. And from such a claim the plan would conclude that your [silence counts](/grand-finale/en/topics/silence-and-doubt/)."""
+id = "article-trouble"
+title = "A green light over an empty backup"
+
+[[extra.article.sections]]
+body = """
+No phone can ping the plan today, this version only simulates such traces. Play the [run in which nothing but machines is at work](/grand-finale/en/simulate/activity-is-not-proof/), and in place of the scheduled post imagine Lea's phone. It ends the same way: an entry, zero [confirmations](/grand-finale/en/glossary/#confirmation), the end of the [window](/grand-finale/en/glossary/#window). Under a cautious rule it would end worse. That rule stops at any activity in a missed window, so a phone in a drawer would see to it that nobody asks the [friends](/grand-finale/en/glossary/#friend).
+
+But you can get some good out of a heartbeat this very evening. Take a job that runs by itself and add a message about success at its end. Then set up the more important part: let something write to you when the message does not come. This second half is easily left out, and within a month you are deleting the messages about success unread. But the watching has to be done by something other than the machine the job runs on. When the whole computer goes dark, neither the job nor its watcher writes to you, and the quiet will look like peace.
+
+Finally check who holds which key. A device may have its own, with which it signs its measurements, but that key has no place in the plan. The key you answer the plan with should not lie on it, or it might one day answer for you. How keys are divided by role is described under [registering a key](/grand-finale/en/actions/register-a-key/). [Researchers](/grand-finale/en/for/field-researchers/) have a practical example with a measuring station on their page."""
+id = "article-today"
+title = "Lend the heartbeat to a backup, not to yourself"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -84,6 +185,18 @@ path = "en/connectors/detection/sensitivity/low/"
 [extra.facet_links.status]
 label = "Status"
 path = "en/connectors/detection/status/documented/"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
 
 [[extra.related]]
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
@@ -163,11 +276,6 @@ id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
 [extra.task]
 path = "en/connectors/detection/#watch-systems-and-availability"
 title = "Watch systems and availability"
@@ -187,7 +295,7 @@ pipeline = ["Device or job", "Signal delivery", "Source check", "Recorded as act
 retention = "The host writes the source and time of receipt to an append-only log. A heartbeat carries nothing else."
 story = "Lea sets her phone to ping the plan every hour. Then she leaves it in a drawer and goes away for three weeks without it. The phone keeps pinging and the plan records every ping. The challenges, though, go unanswered, and the plan asks Lea's friends. Had the heartbeat counted, the plan would have claimed for three weeks that Lea was fine, while knowing nothing."
 story_title = "A phone in a drawer"
-threats = "Automation keeps running when you are ill, detained or dead; at that moment a heartbeat would lie. Someone who takes your phone does not stop its heartbeat. Someone who knows the format can imitate it. A plan that took a heartbeat as confirmation would stay silent at the worst moment, or could be kept alive without you."
+threats = "Automation keeps running when you are ill, detained or unable to answer; at that moment a heartbeat would lie. Someone who takes your phone does not stop its heartbeat. Someone who knows the format can imitate it. A plan that took a heartbeat as confirmation would stay silent at the worst moment, or could be kept running without you."
 timing = "A heartbeat keeps its own rhythm, independent of challenge windows. The plan orders it by the time of receipt."
 valid = "A heartbeat is recorded as activity when it comes from a registered source. The host's time of receipt counts. It never confirms a cycle, not even when it arrives right inside the window."
 what = "A heartbeat is a regular signal from a device or script: a phone, a server or a scheduled job pings every hour. It is tempting because it takes no effort. That is exactly why it is not confirmation. The plan records a heartbeat as automated activity, shows it on the timeline, and only your signed answer confirms the cycle."

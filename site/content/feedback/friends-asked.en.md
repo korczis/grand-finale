@@ -21,8 +21,8 @@ kind_singular = "Feedback"
 lang = "en"
 lead = "The message to a friend is a request for contact, not an alarm. It says what is known, what is not, and the deadline. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["Silence after a challenge can have a hundred ordinary reasons; a friend is the quickest way to find out.", "A friend needs to know exactly what is asked and by when, so they neither panic nor shrug it off."]
-og_alt = "Friends asked: try to reach them and sign the result – A Grand Finale card illustrating the made-up people the page is for: When you stay silent and your channels provably worked, the plan asks the…"
-og_image = "social/en/feedback-friends-asked.png"
+og_alt = "Friends asked: try to reach them and sign the result – A Grand Finale card picturing the made-up people the page is for: When you stay silent and your channels provably worked, the plan asks the…"
+og_image = "social/en/feedback-friends-asked.jpg"
 path = "en/feedback/friends-asked/"
 position = [5, 10]
 readers = ["everyone"]
@@ -109,6 +109,18 @@ description = "When the plan cannot verify that your channels worked for the who
 id = "unknown-state"
 path = "en/feedback/unknown-state/"
 title = "Unknown state: the plan does not know, so it stops"
+
+[[extra.read_in]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.related]]
 key = "people"

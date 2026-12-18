@@ -10,13 +10,13 @@
 {%- set code = "mt-2 max-h-96 overflow-auto rounded-base bg-neutral-secondary-medium p-3 text-sm text-heading" %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebAPI","name":{{ ctx.title | json_encode() | safe }},"description":{{ ctx.description | json_encode() | safe }},"inLanguage":"{{ lang }}","url":{{ here | json_encode() | safe }},"documentation":"{{ base }}{{ ex.files.openapi }}","license":"https://opensource.org/license/mit"}</script>
 <header class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.lead }}</p>
-  <div role="note" class="mt-5 max-w-3xl rounded-base border border-brand bg-brand-softer p-4"><p class="font-semibold text-heading">{{ w.promise }}</p><p class="mt-1 text-base text-body">{{ ex.limit }}</p></div>
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body">{{ ex.lead }}</p>
+  <div role="note" class="gf-card mt-5 border-brand bg-brand-softer"><p class="font-semibold text-heading">{{ w.promise }}</p><p class="mt-1 text-base text-body">{{ ex.limit }}</p></div>
 </header>
 
 <section aria-labelledby="ways">
-  <h2 id="ways" class="mb-4 text-2xl font-bold text-heading">{{ w.ways }}</h2>
+  <h2 id="ways" class="gf-h2 mb-4">{{ w.ways }}</h2>
   <ol class="grid gap-4 lg:grid-cols-3">
     <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_files }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_files_text }}</p>
       <p class="mt-4 flex flex-wrap gap-2"><a href="{{ base }}{{ ex.files.openapi }}" class="{{ button }}" data-file="openapi">{{ w.openapi }}</a><a href="{{ base }}{{ ex.files.index }}" class="{{ button }}" data-file="index">{{ w.index }}</a></p></li>
@@ -27,9 +27,9 @@
   </ol>
 </section>
 
-<section class="mt-12" aria-labelledby="endpoints">
-  <h2 id="endpoints" class="text-2xl font-bold text-heading">{{ w.endpoints }}</h2>
-  <p class="mb-4 mt-2 max-w-3xl text-base text-body">{{ w.endpoints_text }}</p>
+<section class="gf-section" aria-labelledby="endpoints">
+  <h2 id="endpoints" class="gf-h2">{{ w.endpoints }}</h2>
+  <p class="mb-4 mt-2 text-base text-body">{{ w.endpoints_text }}</p>
   <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-kinds>
     {%- for k in ex.kinds %}
     <li class="{{ card }} flex flex-col" data-kind="{{ k.id }}">
@@ -41,11 +41,11 @@
   </ul>
 </section>
 
-<section class="mt-12" aria-labelledby="console">
-  <h2 id="console" class="scroll-mt-20 text-2xl font-bold text-heading">{{ w.console }}</h2>
-  <p class="mt-2 max-w-3xl text-base text-body">{{ w.console_text }}</p>
+<section class="gf-section" aria-labelledby="console">
+  <h2 id="console" class="gf-h2">{{ w.console }}</h2>
+  <p class="mt-2 text-base text-body">{{ w.console_text }}</p>
   <noscript><p class="mt-3 text-base text-body">{{ w.no_script }}</p></noscript>
-  <p class="mt-4 rounded-base border border-default bg-neutral-primary-soft p-4 text-base text-heading" role="status" x-data="gfOffer" :data-webmcp="state" data-webmcp="webmcp_off">
+  <p class="gf-card mt-4 bg-neutral-primary-soft text-base text-heading" role="status" x-data="gfOffer" :data-webmcp="state" data-webmcp="webmcp_off">
     <span x-show="state === 'webmcp_off'">{{ w.webmcp_off }}</span>
     <span x-cloak x-show="state === 'webmcp_on'">{{ w.webmcp_on }}</span>
     <span x-cloak x-show="state === 'webmcp_failed'">{{ w.webmcp_failed }}</span>
@@ -53,9 +53,9 @@
   </p>
   <div class="mt-6 grid gap-6">
     {%- for t in ex.tools %}
-    <article id="tool-{{ t.name }}" class="{{ card }} scroll-mt-20" aria-labelledby="tool-{{ t.name }}-h" data-tool="{{ t.name }}" x-data="gfTool('{{ t.name }}', {{ t.types | json_encode() }}, {{ t.example | json_encode() }})">
+    <article id="tool-{{ t.name }}" class="{{ card }}" aria-labelledby="tool-{{ t.name }}-h" data-tool="{{ t.name }}" x-data="gfTool('{{ t.name }}', {{ t.types | json_encode() }}, {{ t.example | json_encode() }})">
       <h3 id="tool-{{ t.name }}-h" class="flex flex-wrap items-baseline gap-x-3 text-xl font-semibold text-heading">{{ t.title }} <code class="text-sm font-normal text-body-subtle">{{ t.name }}</code></h3>
-      <p class="mt-2 max-w-3xl text-base text-body">{{ t.description }}</p>
+      <p class="mt-2 text-base text-body">{{ t.description }}</p>
       <form class="mt-4 grid gap-4 md:grid-cols-2" @submit.prevent="run()">
         {%- for p in t.params %}
         {%- set fid = t.name ~ "-" ~ p.name %}
@@ -80,21 +80,21 @@
       </form>
       <details class="mt-4"><summary class="inline-flex min-h-11 cursor-pointer items-center text-base font-medium text-fg-brand">{{ w.call }}</summary><pre tabindex="0" aria-label="{{ w.call }}: {{ t.title }}" class="{{ code }}"><code x-text="call" data-call></code></pre></details>
       <div aria-live="polite">
-        <p x-cloak x-show="error" class="mt-4 rounded-base border border-danger-subtle bg-danger-soft p-4 text-base text-heading" data-error><span class="font-semibold">{{ w.failed }}</span> <span x-text="error"></span></p>
+        <p x-cloak x-show="error" class="gf-card mt-4 border-danger-subtle bg-danger-soft text-base text-heading" data-error><span class="font-semibold">{{ w.failed }}</span> <span x-text="error"></span></p>
         <div x-cloak x-show="result" class="mt-4 border-t border-default pt-4" data-result>
           <h4 class="text-lg font-semibold text-heading">{{ w.result }}</h4>
           {%- if t.name == "validate_plan" %}
           <p class="mt-2 text-base text-heading" data-verdict x-text="result?.ok ? '✓ {{ w.valid }}' : '✕ {{ w.invalid }}'"></p>
-          <ul class="mt-2 space-y-2"><template x-for="(i, n) in issues" :key="n"><li class="rounded-base border border-default p-3 text-base text-body" data-issue><code class="font-semibold text-heading" x-text="i.code"></code> <span x-text="i.path"></span>: <span x-text="i.message"></span></li></template></ul>
+          <ul class="mt-2 space-y-2"><template x-for="(i, n) in issues" :key="n"><li class="gf-card text-base text-body" data-issue><code class="font-semibold text-heading" x-text="i.code"></code> <span x-text="i.path"></span>: <span x-text="i.message"></span></li></template></ul>
           {%- elif t.name == "simulate_scenario" %}
           <p class="mt-2 text-base text-heading"><span class="font-semibold" x-text="{{ ex.states | json_encode() }}[result?.state]" data-state></span></p>
           <p class="mt-2 text-base text-body" :data-digest="digest"><span x-show="digest === 'same'">✓ {{ w.same }}</span><span x-show="digest === 'partial'">{{ w.partial }}</span><span x-show="digest === 'differs'">✕ {{ w.differs }}</span> <code class="break-all" x-text="result?.trace_digest" data-trace-digest></code></p>
           {%- elif t.name == "explain_run" %}
           <p class="mt-2 text-base font-semibold text-heading"><a :href="result?.url" class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline"><span x-text="result?.title"></span></a>: <span x-text="result?.end"></span></p>
-          <ol class="mt-2 space-y-2"><template x-for="s in result?.steps ?? []" :key="s.n"><li class="rounded-base border p-3 text-base" :class="s.n === result.decided.n ? 'border-brand bg-brand-softer' : 'border-default'" data-step><span class="font-mono text-body" x-text="s.offset"></span> <span class="font-medium text-heading" x-text="s.what"></span><template x-if="s.rule"><a :href="s.rule.url" class="flex min-h-11 items-center text-fg-brand underline hover:no-underline" x-text="s.rule.title"></a></template></li></template></ol>
+          <ol class="mt-2 space-y-2"><template x-for="s in result?.steps ?? []" :key="s.n"><li class="gf-card text-base" :class="s.n === result.decided.n ? 'border-brand bg-brand-softer' : 'border-default'" data-step><span class="font-mono text-body" x-text="s.offset"></span> <span class="font-medium text-heading" x-text="s.what"></span><template x-if="s.rule"><a :href="s.rule.url" class="flex min-h-11 items-center text-fg-brand underline hover:no-underline" x-text="s.rule.title"></a></template></li></template></ol>
           {%- else %}
           <p x-show="!items.length" class="mt-2 text-base text-body" data-none>{{ w.none }}</p>
-          <ul class="mt-2 grid max-h-[32rem] gap-2 overflow-auto md:grid-cols-2" tabindex="0" aria-label="{{ w.result }}: {{ t.title }}"><template x-for="i in items" :key="i.key"><li class="rounded-base border border-default p-3"><a :href="i.url" class="flex min-h-11 items-center font-medium text-fg-brand hover:underline" x-text="i.title"></a><span class="block text-base text-body" x-text="i.text"></span></li></template></ul>
+          <ul class="mt-2 grid max-h-[32rem] gap-2 overflow-auto md:grid-cols-2" tabindex="0" aria-label="{{ w.result }}: {{ t.title }}"><template x-for="i in items" :key="i.key"><li class="gf-card"><a :href="i.url" class="flex min-h-11 items-center font-medium text-fg-brand hover:underline" x-text="i.title"></a><span class="block text-base text-body" x-text="i.text"></span></li></template></ul>
           {%- endif %}
           <details class="mt-3"><summary class="inline-flex min-h-11 cursor-pointer items-center text-base font-medium text-fg-brand">{{ w.raw }}</summary><pre tabindex="0" aria-label="{{ w.raw }}: {{ t.title }}" class="{{ code }}"><code x-text="JSON.stringify(result, null, 2)" data-raw></code></pre></details>
         </div>
@@ -104,9 +104,9 @@
   </div>
 </section>
 
-<section class="mt-12" aria-labelledby="server">
-  <h2 id="server" class="scroll-mt-20 text-2xl font-bold text-heading">{{ w.server_how }}</h2>
-  <p class="mt-2 max-w-3xl text-base text-body">{{ w.server_how_text }}</p>
+<section class="gf-section" aria-labelledby="server">
+  <h2 id="server" class="gf-h2">{{ w.server_how }}</h2>
+  <p class="mt-2 text-base text-body">{{ w.server_how_text }}</p>
   <pre tabindex="0" aria-label="{{ w.server_how }}" class="{{ code }} mt-4"><code data-config>{{ ex.config }}</code></pre>
   <p class="mt-3"><a href="{{ config.extra.repo_url }}/blob/main/scripts/mcp-server.mjs" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand underline hover:no-underline"><code>scripts/mcp-server.mjs</code></a></p>
 </section>

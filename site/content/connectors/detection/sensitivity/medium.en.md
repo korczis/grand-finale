@@ -15,8 +15,8 @@ facet_text = "How much harm it would do if the signal or content reached the wro
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Sensitivity: medium sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: A leak would reveal something about your habits or contacts, but not the…"
-og_image = "social/en/facet-detection-sensitivity-medium.png"
+og_alt = "Sensitivity: medium sensitivity · Detection connectors – A Grand Finale card picturing the made-up people the page is for: A leak would reveal something about your habits or contacts, but not the…"
+og_image = "social/en/facet-detection-sensitivity-medium.jpg"
 path = "en/connectors/detection/sensitivity/medium/"
 readers = ["everyone"]
 title_tag = "Sensitivity: medium sensitivity · Detection connectors"
@@ -254,16 +254,6 @@ title = "Evidence and signatures"
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
 
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."

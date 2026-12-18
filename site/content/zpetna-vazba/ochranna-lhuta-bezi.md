@@ -21,8 +21,8 @@ kind_singular = "Zpětná vazba"
 lang = "cs"
 lead = "Ochranná lhůta je čas mezi shodou a účinkem. Patří tobě: tvůj podpis v ní vyhrává nad vším ostatním. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["I když se všichni shodli, můžeš být jen na cestě, v nemocnici nebo bez signálu; potřebuješ čas to uvést na pravou míru.", "Potřebuješ znát přesný konec lhůty, ne odhad."]
-og_alt = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když se koordinátoři shodnou, začne ochranná lhůta. Plán ti řekne, do…"
-og_image = "social/cs/feedback-hold-started.png"
+og_alt = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když se koordinátoři shodnou, začne ochranná lhůta. Plán ti řekne, do…"
+og_image = "social/cs/feedback-hold-started.jpg"
 path = "zpetna-vazba/ochranna-lhuta-bezi/"
 position = [7, 10]
 readers = ["everyone"]
@@ -103,6 +103,10 @@ description = "Když potřebný počet různých přátel podepíše, že tě ne
 id = "quorum-reached"
 path = "zpetna-vazba/shoda-pratel/"
 title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
+
+[[extra.read_in]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.related]]
 key = "people"

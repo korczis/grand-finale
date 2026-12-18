@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "activity-not-proof"
 kind = "simulation"
 lang = "en"
-og_alt = "Activity is not confirmation – A Grand Finale card illustrating the made-up people the page is for: Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your…"
-og_image = "social/en/simulation-activity-not-proof.png"
+og_alt = "Activity is not confirmation – A Grand Finale card picturing the made-up people the page is for: Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your browser."
+og_image = "social/en/simulation-activity-not-proof.jpg"
 path = "en/simulate/activity-is-not-proof/"
 readers = ["journalists"]
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
@@ -445,6 +445,34 @@ path = "en/simulate/forged-replies/"
 state = "paused"
 state_label = "Paused"
 title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
+
+[[extra.read_in]]
+path = "en/connectors/detection/blockchain-signed-message/"
+title = "Checking in with a message signed by your wallet key"
+
+[[extra.read_in]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
+[[extra.read_in]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
 
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."

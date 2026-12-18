@@ -15,8 +15,8 @@ facet_text = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Stav: popsáno · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne…"
-og_image = "social/cs/facet-release-status-documented.png"
+og_alt = "Stav: popsáno · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne…"
+og_image = "social/cs/facet-release-status-documented.jpg"
 path = "konektory/predani/stav/popsano/"
 readers = ["everyone"]
 title_tag = "Stav: popsáno · Konektory předání · Grand Finale"
@@ -385,7 +385,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.items]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -442,14 +442,19 @@ path = "konektory/predani/stav/simulovano/"
 value = "simulated"
 
 [[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.tags]]
 id = "silence"

@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: ověření identity · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto…"
-og_image = "social/cs/facet-detection-role-authenticator.png"
+og_alt = "Co dělá: ověření identity · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto…"
+og_image = "social/cs/facet-detection-role-authenticator.jpg"
 path = "konektory/detekce/co-dela/overeni-identity/"
 readers = ["everyone"]
 title_tag = "Co dělá: ověření identity · Konektory detekce · Grand Finale"
@@ -233,11 +233,6 @@ title = "Důkazy a podpisy"
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
 
 [[extra.use_cases]]
 description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."

@@ -50,8 +50,8 @@ id = "separate-effect-conditions"
 kind = "feature"
 lang = "en"
 limits = "One action per path; public publication is not modeled."
-og_alt = "Separate conditions per effect – A Grand Finale card illustrating the made-up people the page is for: A private message, a bundle handover and a public release each need their own conditions. Today…"
-og_image = "social/en/feature-separate-effect-conditions.png"
+og_alt = "Separate conditions per effect – A Grand Finale card picturing the made-up people the page is for: A private message, a bundle handover and a public release each need their own conditions. Today one…"
+og_image = "social/en/feature-separate-effect-conditions.jpg"
 path = "en/features/separate-effect-conditions/"
 questions = []
 readers = ["motorcycle-riders", "digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
@@ -367,6 +367,34 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
 surface = "docs"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/repository-visibility-change/"
+title = "Making a private repository public if you go silent"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
+
+[[extra.read_in]]
+path = "en/connectors/release/multi-recipient-package/"
+title = "An encrypted package with a separate part for each recipient"
+
+[[extra.read_in]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.read_in]]
+path = "en/connectors/release/personal-recording/"
+title = "A voice or video message for your people, for later"
+
+[[extra.read_in]]
+path = "en/connectors/release/sms-retrieval-notice/"
+title = "An SMS that says where to collect a message securely"
 
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."

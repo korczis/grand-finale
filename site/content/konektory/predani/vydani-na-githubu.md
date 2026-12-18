@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Plán zveřejní vydání, které sis připravil a zkontroloval: poslední verzi, poznámky a informaci, kdo projekt převzal. Jakmile je venku, kopie zůstanou."
-og_alt = "Poslední vydání projektu na GitHubu, připravené předem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní vydání, které sis připravil a zkontroloval…"
-og_image = "social/cs/connector-github-release.png"
+og_alt = "Poslední vydání projektu na GitHubu, připravené předem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní vydání, které sis připravil a zkontroloval…"
+og_image = "social/cs/connector-github-release.jpg"
 path = "konektory/predani/vydani-na-githubu/"
 readers = ["self-hosters"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "Poslední vydání projektu na GitHubu, připravené předem"
 view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
+
+[extra.article]
+characters = 4099
+checklist = ["Rozhodni, jestli chceš vydat program, nebo jen napsat lidem vzkaz.", "Nech připravené soubory nainstalovat někoho, kdo projekt nikdy neviděl.", "Po každém vlastním vydání se podívej, co starého ještě leží v plánu.", "Ověř použité knihovny na známé chyby těsně před podpisem.", "Zjisti, odkud lidé tvůj program doopravdy stahují."]
+minutes = 4
+outside = ["https://doc.rust-lang.org/cargo/reference/publishing.html"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
+
+[[extra.article.links]]
+path = "konektory/predani/zverejneni-github-pages/"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+
+[[extra.article.links]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.article.links]]
+path = "zpetna-vazba/shoda-pratel/"
+title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
+
+[[extra.article.questions]]
+a = "Samo od sebe nemusí. Registr je jiné místo s vlastními právy a vydání na GitHubu do něj balíček nahraje, jen když to máš zautomatizované. Kdo další smí vydávat tam, nastav zvlášť. Na crates.io třeba [přidáním dalšího vlastníka](https://doc.rust-lang.org/cargo/reference/publishing.html)."
+q = "Dostane se vydání i k lidem, kteří instalují z registru balíčků?"
+
+[[extra.article.questions]]
+a = "Ne. Až to budeš psát, důvod znát nebudeš, a čtenáři by tvůj odhad vzali jako zprávu. Ani plán důvod nezná, ví jen, že [tě dost lidí nezastihlo](/grand-finale/zpetna-vazba/shoda-pratel/). Napiš to, co bude platit v každém případě: co od projektu čekat a co už ne."
+q = "Mám v poznámkách vysvětlit, proč se neozývám?"
+
+[[extra.article.sections]]
+body = """
+Když Eva vydá novou verzi, nikam ten večer nejde. Ví, že první hlášení chodí brzy. Jednou se převod map zasekne na starém systému, jindy v balíčku chybí soubor. Opraví to, nebo vydání stáhne, a většina lidí si ničeho nevšimne. Tahle hlídka k vydání patří, i když ji nikdo nikde nepopisuje.
+
+Vydání z [plánu](/grand-finale/slovnik/#plan) by vyšlo bez ní. Program by se dostal ke stovkám lidí přesně ve chvíli, kdy na hlášení nemá kdo odpovědět. Někomu přepíše pracovní soubory a on napíše do prázdna. Kdo má instalaci zautomatizovanou, pozná novou verzi až podle toho, že něco přestalo fungovat. Smazat vydání nepomůže, u něj už nainstalované je.
+
+Do plánu proto patří jen to, co už hlídku přežilo. Nejlepší kandidát je verze, kterou lidé nějakou dobu používají, s novým vzkazem. Nejhorší je ta, do které Eva na poslední chvíli přidala všechno, co nestihla. Jak vypadá zkouška, kterou má smysl opakovat, popisuje lekce o [procvičení plánu předem](/grand-finale/akademie/zkouska-a-revize/)."""
+id = "article-day"
+title = "Večer, kdy Eva zůstává u počítače"
+
+[[extra.article.sections]]
+body = """
+Vydání umí dvě věci najednou a často je potřeba jen jedna. Chceš-li uživatelům říct, že projekt převzal Marek, nepotřebuješ k tomu nové soubory ke stažení. Postačí [stránka projektu](/grand-finale/konektory/predani/zverejneni-github-pages/) nebo věta v popisu repozitáře. Tu si přečte i člověk, který o vydáních nic neví, a nikomu se kvůli ní nic nespustí.
+
+Program vydávej, jen když je v něm oprava, bez které se lidé neobejdou. I pak si polož otázku, proč by to měl dělat plán. Marek může dostat [přístup k repozitáři](/grand-finale/konektory/predani/pristup-spolupracovnika/), opravy vydat sám a zůstat u toho, když se něco pokazí. Má oči, plán ne.
+
+Pro plán mluví jediný případ: nikdo další není a hotová verze by jinak nikdy nevyšla. Jenže pak je nejlevnější vydat ji hned. Oprava, která leží v plánu, zatím nikomu nepomáhá. A dokud je Eva na příjmu, může ještě sama opravit to, co se při vydání pokazí."""
+id = "article-choose"
+title = "Vydáváš program, nebo vzkaz?"
+
+[[extra.article.sections]]
+body = """
+Eva uloží verzi 3.0 do plánu. Ozývá se dál, projekt žije a na jaře vydá 3.1, která opravuje vážnou chybu. Na plán si nevzpomene. Kdyby se pak odmlčela, vyšla by jako poslední stará trojka, i s tou chybou. Kdo stahuje to nejnovější podle data, vrátí se o krok zpátky a bude přesvědčený, že si polepšil.
+
+Kontrola otisku tomu nezabrání. Ta hlídá, že se soubory od podpisu nezměnily, ne že jsou pořád dobré. Stejně potichu zestárne i použitá knihovna, ve které se mezitím našla díra. Připravené vydání je přesně tak bezpečné jako v den, kdy vzniklo.
+
+Pomůže jediný zvyk: plán otevři vždy ve stejný den jako nové vydání. Starou verzi z něj buď vyhoď, nebo ji vyměň a [plán znovu podepiš](/grand-finale/pravidla/autorizovana-revize/). Když na to zapomeneš, zbývá už jen [odvolání v ochranné lhůtě](/grand-finale/akce/odvolat/)."""
+id = "article-trouble"
+title = "Verze 3.0 vyjde až po verzi 3.1"
+
+[[extra.article.sections]]
+body = """
+Tahle verze žádné vydání nezveřejní a ani ho nesimuluje. V ukázce [Petra zastaví předání během lhůty](/grand-finale/simulace/predani-duverneho-balicku/), a to je pohyb, který by se Evě hodil: zastavit něco, co už je připravené odejít ven.
+
+Samotné vydání si připrav už dnes. GitHub umí uložit vydání jako koncept. Veřejnost ho nevidí, lidé s právem zápisu do repozitáře ano. Nahraj tam soubory. Pak je i s poznámkami pošli někomu, kdo projekt nezná, ať je nainstaluje jen podle nich. Koncept sám neuvidí a právo zápisu mu kvůli zkoušce nedávej. Nic mu neříkej. Místo, kde se poprvé zeptá, je věta, která v poznámkách chybí.
+
+Pak poznámky přečti očima člověka, který na tom nástroji stojí. Potřebuje vědět, co funguje, co už opravovat nikdo neslíbil a kde se ptát. O Markovi napiš jen to, na co kývl. Převzetí projektu, o kterém se Marek dozví z vydání, není předání. Co všechno s ním probrat, rozebírá stránka pro [správce projektů](/grand-finale/pro-koho/spravci-a-zakladatele/)."""
+id = "article-today"
+title = "Koncept, který si nainstaluje někdo cizí"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -265,11 +352,6 @@ visibility_label = "omezený okruh"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
 
 [extra.task]
 path = "konektory/predani/#zverejnit-pripraveny-obsah"

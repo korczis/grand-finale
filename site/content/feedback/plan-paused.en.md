@@ -20,8 +20,8 @@ kind_singular = "Feedback"
 lang = "en"
 lead = "A pause is the safest state a plan has. Nothing is released during it and nobody receives anything. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["When the plan does not know, it should stop, not guess.", "You need the reason, so you know what to fix in the new version."]
-og_alt = "Plan paused: a safe stop with a stated reason – A Grand Finale card illustrating the made-up people the page is for: When the plan cannot go on safely, it stops and says why: an unknown state…"
-og_image = "social/en/feedback-plan-paused.png"
+og_alt = "Plan paused: a safe stop with a stated reason – A Grand Finale card picturing the made-up people the page is for: When the plan cannot go on safely, it stops and says why: an unknown state…"
+og_image = "social/en/feedback-plan-paused.jpg"
 path = "en/feedback/plan-paused/"
 position = [10, 10]
 readers = ["everyone"]
@@ -160,6 +160,74 @@ description = "When the plan refuses an answer, attestation or acknowledgment, i
 id = "refusal-explained"
 path = "en/feedback/refusal-explained/"
 title = "Refusal explained: why a piece of evidence does not count"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.read_in]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.read_in]]
+path = "en/connectors/detection/death-record-evidence/"
+title = "Death record evidence: a careful condition for final effects"
+
+[[extra.read_in]]
+path = "en/connectors/release/domain-and-dns-handover/"
+title = "Handing a domain and its DNS to a successor, registrar's way"
+
+[[extra.read_in]]
+path = "en/connectors/release/authorized-workflow-execution/"
+title = "Running one pre-authorized automated workflow"
+
+[[extra.read_in]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.read_in]]
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
+
+[[extra.read_in]]
+path = "en/connectors/release/api-token-handover/"
+title = "API access for your successor: a new token, not yours"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.related]]
 key = "people"

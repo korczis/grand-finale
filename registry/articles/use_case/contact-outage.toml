@@ -1,0 +1,148 @@
+# Contact outage: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "U každé cesty si napiš, kdo nebo co potvrdí, že po celé okno fungovala. Kde nenapíšeš nic, tam cestu nemáš.",
+  "Rozhodni, kolik ověřených cest chceš, a nech si aspoň jednu navíc.",
+  "Domluv se s jedním člověkem, že se po konci okna podívá do záznamu.",
+  "Přehraj si běh s výpadkem a najdi řádek, na kterém plán píše, o které cestě nic neví.",
+  "Najdi v tabulce výjimek řádek s odpovědí e-mailem a řekni si vlastními slovy, proč na výpadku najednou nesejde.",
+]
+en.checklist = [
+  "For each way, write down who or what will confirm that it worked for the whole window. Where you write nothing, you do not have that way.",
+  "Decide how many verified ways you want, and keep at least one to spare.",
+  "Agree with one person that they will look at the record after the window ends.",
+  "Play the run with the outage and find the line where the plan says which way it knows nothing about.",
+  "Find the row with an answer by e-mail in the table of exceptions, and say in your own words why the outage suddenly does not matter.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Bránu by plán oželel, chybějící zprávu ne"
+en.title = "The plan could spare the gateway, not the missing report"
+cs.body = """
+Kdo si tenhle běh přehraje poprvé, ukáže na SMS bránu. Ta se přece rozbila. Jenže sama o ničem nerozhodla. Plán chce ověřené dvě cesty ze tří, takže jednu může ztratit a nic se neděje. Kdyby vedle e-mailu prokazatelně fungoval i Git, Tomášovo ticho by se počítalo a přátelé by dostali žádost, i s bránou mimo provoz.
+
+Rozhodla třetí cesta, na které se zdánlivě nestalo nic. Do repozitáře možná šlo zapisovat celou dobu. Nikdo to ale nedoložil. Plán na tu zprávu počkal ještě hodinu po konci okna, a když nepřišla, rozhodl bez ní.
+
+Proto se vyplatí tenhle běh znát. O poruše se dozvíš, protože ji někdo ohlásí. O chybějícím hlášení ti neřekne nikdo, musíš si ho všimnout sám. A právě na něm tu stál rozdíl mezi „Tomáš neodpověděl“ a [„nevíme, jestli měl jak“](rule:unknown-is-not-silence).
+"""
+en.body = """
+Anyone who plays this run for the first time will point at the SMS gateway. That is what broke, after all. But on its own it decided nothing. The plan wants two verified ways of three, so it can lose one and carry on. Had Git verifiably worked alongside e-mail, Tomáš's silence would have counted and his friends would have been asked, gateway or no gateway.
+
+What decided was the third way, the one where nothing seemed to happen. Perhaps the repository could be written to all along. But nobody showed that it could. The plan waited for that report for another hour after the window ended, and when none came, it decided without it.
+
+That is why this run is worth knowing. You hear about a fault because somebody reports it. Nobody tells you about a report that is missing; you have to notice it yourself. And here it made the whole difference between "Tomáš did not answer" and ["we do not know whether he could"](rule:unknown-is-not-silence).
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl a proč se zastavil až na konci"
+en.title = "What the plan knew, and why it stopped only at the end"
+cs.body = """
+Na začátku vydal plán [výzvu vázanou na tento cyklus](feature:regular-challenges) třemi cestami najednou a začalo běžet 7 dní. Jestli cesty fungují, ho v tu chvíli nezajímalo. Stačila by jediná platná odpověď, třeba e-mailem, a cyklus by se zavřel bez ohledu na SMS i Git. Hlášení o cestách začnou mít váhu teprve tehdy, když odpověď chybí.
+
+Po 2 dnech vypadla brána. Plán si hlášení o výpadku zapsal a nic neudělal, protože odpověď pořád mohla přijít jinudy. SMS tím ale pro celé okno vypadla ze hry. Ani rychlá oprava by jí to místo nevrátila: počítá se jen cesta doložená od první chvíle do poslední. Jinak by nikdo neuměl říct, jestli výzva nepropadla zrovna do té mezery.
+
+Na konci zbyla jedna ověřená cesta místo dvou. Plán tedy nesměl říct „mlčí“. Zapsal neznámý stav, a z něj nevede k přátelům žádná cesta, jen k zastavení. Nebyla to opatrnost na poslední chvíli. Tak vypadá [plán, který Tomáš podepsal](architecture:plan-model).
+
+Dá se namítnout, že je to přehnané: e-mail přece běžel a Tomáš mohl odpovědět. Mohl. Jenže obě možné chyby nestojí stejně. Když plán zbytečně stojí, ztratí se čas a někdo musí zasáhnout. Když omylem prohlásí ticho, rozběhnou se lidé, kteří Tomáše začnou shánět, a další kroky už míří k předání. Druhá chyba se bere zpátky mnohem hůř, a proto má Tomáš laťku na dvou cestách.
+"""
+en.body = """
+At the start the plan issued a [check-in tied to this cycle](feature:regular-challenges) by three ways at once, and 7 days began to run. Whether the ways worked was of no interest to it just then. A single valid answer, by e-mail say, would have closed the cycle whatever SMS and Git were doing. Reports on the ways start to carry weight only once an answer is missing.
+
+After 2 days the gateway went down. The plan noted the report of the outage and did nothing, because an answer could still come another way. But SMS was now out of the game for the whole window. Even a quick repair would not have won its place back: only a way that is vouched for from the first moment to the last counts. Otherwise nobody could say whether the check-in had fallen into that very gap.
+
+At the end one verified way was left where two were needed. So the plan was not allowed to say "silent". It wrote down an unknown state, and from there no path leads to the friends, only to a stop. This was not a sudden attack of caution. It is the shape of [the plan Tomáš signed](architecture:plan-model).
+
+You may object that this goes too far: e-mail was running, so Tomáš could have answered. He could. But the two possible mistakes do not cost the same. When the plan stops for nothing, time is lost and somebody has to step in. When it declares silence by mistake, people start looking for Tomáš and the steps that follow already lead towards a handover. The second mistake is much harder to take back, which is why Tomáš has set the bar at two ways.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Kdo z nich se o pauze dozvěděl"
+en.title = "Which of them learned about the pause"
+cs.body = """
+Tomáš nejspíš ani netuší, že se něco stalo. Nikdo mu neřekl, že brána vypadla, že okno skončilo, ani že plán stojí. [Zastavení plánu](guide:plan-paused) se samo nikomu neohlásí. Jestli si myslí, že za něj plán dál hlídá, mýlí se.
+
+Ana, Ben a Cyril nedostali nic, a tak nevědí ani to, že se jich plán málem zeptal. Pro ně je to obyčejný týden. Redaktor a právník možná vědí, že jsou v plánu zapsaní, protože jim to Tomáš řekl. Že tenhle cyklus skončil v půlce, se k nim nedostane.
+
+Nejvíc ví ten, kdo otevře záznam. Stojí v něm, kolik cest se ověřilo, kolik jich bylo potřeba, o které chybí hlášení a od kdy. Právě podle [zápisů o stavu cest](guide:channel-health-recorded) pozná, že hledat se má u Gitu. Důvod v nich nenajde. Mohl nefungovat repozitář, nebo jen ten, kdo ho hlídá, a každé se opravuje jinde.
+"""
+en.body = """
+Tomáš probably has no idea that anything happened. Nobody told him that the gateway was down, that the window had ended, or that nothing is running any more. [A pause](guide:plan-paused) is not announced to anyone. If he believes that it is still keeping watch, he is wrong.
+
+Ana, Ben and Cyril received nothing, so they do not even know how close the plan came to asking them. To them it is an ordinary week. The editor and the lawyer may know that they are named in the plan, because Tomáš told them. That this cycle ended halfway never gets to them.
+
+The one who knows most is whoever opens the record. It says how many ways were verified, how many were needed, which one has no report and since when. These [notes on the state of the ways](guide:channel-health-recorded) show that Git is the place to look. They do not show the reason. The repository may have failed, or only the monitor that watches it, and the two are repaired in different places.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Stačilo by jediné hlášení navíc"
+en.title = "One more report would have been enough"
+cs.body = """
+Nech všechno, jak bylo, i s rozbitou bránou. Přidej jen jedno hlášení: Git fungoval celých 7 dní. Ověřené cesty jsou najednou dvě, ticho se počítá a přátelé dostanou žádost. Tomáš přitom neudělal nic jinak. Změnilo se jen to, co se o jeho cestách dalo doložit.
+
+Dál už záleží na lidech a oba konce si můžeš prohlédnout. V jednom běhu přátelé podepíšou, že člověka nezastihli, a po dalších krocích dostane příjemce [Janin rodinný archiv](use_case:archive-handover). Ve druhém stačí, že se někdo dovolá, a [jeden podpis cyklus zavře](use_case:friend-confirmation).
+
+Právě proto chybějící hlášení není drobnost pro techniky. Kdyby si ho plán domyslel, rozběhl by všechno tohle jen na základě domněnky. [Přehraj si výpadek](simulation:contact-outage) a pak ho porovnej s Janiným během: liší se už v prvním rozhodnutí.
+
+Představ si i opačný směr. Hlídání tvrdí, že všechno běželo, přátelé podepíšou, a teprve potom se ukáže, že dvě cesty v okně nefungovaly. Plán v tu chvíli couvne: ticho přestane platit a před předáním se zastaví. Špatná zpráva tedy může přijít i později a pořád pomůže. Jen ne po předání, to už se oprava pouze zapíše.
+"""
+en.body = """
+Leave everything as it was, broken gateway included. Add just one report: Git worked for all 7 days. Now two ways are verified, the silence counts and the friends are asked. Tomáš has done nothing differently. All that changed is what could be shown about the ways to him.
+
+From there it is up to people, and you can look at both endings. In one run the friends sign that they could not get hold of the person, and after further steps the recipient is given [Jana's family archive](use_case:archive-handover). In the other somebody simply gets through on the phone, and [one signature closes the cycle](use_case:friend-confirmation).
+
+This is why a missing report is not a detail for technicians. If the plan had filled it in by guessing, it would have set all of that going on an assumption. [Play the outage](simulation:contact-outage) and then compare it with Jana's run: they part ways at the very first decision.
+
+Imagine the opposite direction too. The monitors say that all was well, the friends sign, and only then does it turn out that two ways were down during the window. The plan backs out at that point: the silence stops counting, and it halts before the handover. So bad news can come later and still help. Only not after the handover; by then a correction is merely written down.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Hlídej i toho, kdo hlídá"
+en.title = "Keep an eye on the one who keeps an eye"
+cs.body = """
+Tomáš měl tři cesty a spolehlivé zprávy jen o dvou. Na papíře mu jedna zbývala navíc, ve skutečnosti žádná. Stačila první porucha a plán stál. Než tedy přidáš další cestu, zeptej se, [kdo bude sledovat, že opravdu funguje](connector:provider-health-observer). V této verzi je to jen simulované hlášení: nic se neposílá a skutečné cesty nikdo nehlídá. Otázka je ale dobrá už dnes.
+
+Druhé rozhodnutí je počet. Když ti stačí jedna ověřená cesta, plán se zastaví zřídka, ale jediné chybné „funguje“ může vyplašit přátele. Když chceš všechny tři, zastaví ho každá maličkost. Vzorové dvě jsou střed. Dává smysl jen tehdy, když se hlídají všechny tři cesty, jinak sis rezervu pouze napsal do plánu a ve skutečnosti ji nemáš.
+
+Třetí je člověk. Pauza bez čtenáře je jen tichý konec plánu. Urči někoho, kdo do záznamu nahlédne v den, kdy okno končí, a řekni mu, co má udělat: najít cestu bez hlášení, zavolat tomu, kdo ji spravuje, a Tomášovi dát vědět, že plán stojí. Přátele kvůli tomu plašit nemusí.
+
+A nakonec úklid. Po pauze nestačí opravit hlídání, protože stojící plán se sám znovu nerozjede. Musíš [vydat novou verzi a podepsat ji](guide:revise-plan). Než to uděláš, projdi i ostatní cesty, ať podepisuješ jednou. U Tomáše by to znamenalo zjistit také, jestli brána SMS zase běží.
+"""
+en.body = """
+Tomáš had three ways and reliable news of only two. On paper he had one to spare; in fact he had none. The first fault was enough to stop the plan. So before you add another way, ask [who will watch that it really works](connector:provider-health-observer). In this version that is only a simulated report: nothing is sent and nobody watches real channels. But it is a good question even today.
+
+The second decision is the number. If one verified way is enough for you, the plan will rarely stop, but a single mistaken "it works" can alarm your friends. If you want all three, every trifle will stop it. The two of the sample plan are a middle course, and it makes sense only when all three ways are watched. Otherwise the reserve exists in the plan and nowhere else.
+
+The third is a person. A pause that nobody reads is simply a quiet end of the plan. Choose someone who will look at the record on the day the window ends, and tell them what to do: find the way with no report, ring whoever looks after it, and let Tomáš know that the plan has stopped. There is no need to alarm the friends over it.
+
+And finally the clearing up. After a pause it is not enough to repair the monitoring, because a plan that stands still does not start again by itself. You have to [make a new version and sign it](guide:revise-plan). Before you do, check the other ways as well, so that you sign only once. For Tomáš that would also mean finding out whether the SMS gateway is back.
+"""
+
+[[question]]
+cs.q = "Kdyby Tomáš během okna poslal do Gitu commit, nebylo by jasné, že ta cesta funguje?"
+en.q = "If Tomáš had pushed a commit during the window, would that not show that Git works?"
+cs.a = "Pro plán ne. Commit je aktivita: nic nepotvrzuje a za hlášení o stavu cesty se také nepočítá. Mohl ho poslat robot. Co plán uzná a co odmítne, popisuje [ověření důkazů](feature:evidence-verification). Podepsaná odpověď na výzvu by naopak cyklus rovnou zavřela."
+en.a = "Not to the plan. A commit is activity: it confirms nothing, and it is no report on the state of the way either. A bot could have pushed it. What the plan accepts and what it turns down is described under [evidence verification](feature:evidence-verification). A signed answer to the check-in, on the other hand, would have closed the cycle at once."
+
+[[question]]
+cs.q = "Proč plán přátelům aspoň neřekl, že má potíže?"
+en.q = "Why did the plan not at least tell the friends that it was in trouble?"
+cs.a = "Protože umí přátelům poslat jedinou věc: žádost, aby člověka zkusili zastihnout. Zpráva o rozbité bráně by se četla stejně jako zpráva o Tomášovi. Takové upozornění ve vzorovém plánu není, proto je potřeba člověk, který se do záznamu dívá."
+en.a = "Because it has only one thing to say to friends: a request to try to get hold of someone. News of a broken gateway would be read the same way, as news about Tomáš. The sample plan has no such notice, which is why it needs a person who looks at the record."
+
+[[question]]
+cs.q = "Co když Tomáš odpoví, až když plán stojí?"
+en.q = "What if Tomáš answers once the plan has stopped?"
+cs.a = "Plán to už nevzbudí. Odpověď po termínu pomáhá jen tam, kde rozhodování ještě běží, jako v případě [Klářiny pozdní odpovědi](use_case:late-reply). Tady je potřeba podepsat novou verzi. Dobrá zpráva je, že mezitím nikdo nic nedostal, takže není co napravovat."
+en.a = "That no longer wakes the plan. An answer after the deadline helps only where the decision is still running, as with [Klára's late reply](use_case:late-reply). Here a new version has to be signed. The good news is that nobody received anything in the meantime, so there is nothing to put right."
+
+[[question]]
+cs.q = "Je pauza pro Tomáše dobrý, nebo špatný konec?"
+en.q = "Is the pause a good or a bad ending for Tomáš?"
+cs.a = "Pro tenhle cyklus dobrý: nikdo kvůli rozbité bráně nikoho nehledal a podklady zůstaly jeho. Pro další týdny špatný, pokud si jí nikdo nevšimne. Stojící plán už nevydá ani další výzvu. Tomáš by tak mohl dlouho cestovat v domnění, že má plán, a přitom by žádný neběžel. Proto má pauza cenu jen s člověkem, který ji přečte."
+en.a = "For this cycle a good one: nobody went looking for anyone because of a broken gateway, and the material stayed his. For the weeks ahead a bad one, if nobody notices it. A stopped plan does not issue the next check-in either. Tomáš could travel for a long time believing he has a plan when none is running. That is why a pause is worth something only with a person who reads it."

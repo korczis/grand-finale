@@ -1,0 +1,150 @@
+# The glossary: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Přečti si nejdřív pět slov z konce téhle stránky, ostatní nech být.",
+  "Najdi v jednom scénáři místo, kde plán řekl „nevím“, a ne „mlčí“.",
+  "Vysvětli příteli rozdíl mezi jeho podpisem a tvou odpovědí.",
+  "Projdi vlastní poznámky k plánu a škrtni slova, která tvrdí víc, než kdo ví.",
+  "Když narazíš na neznámé slovo jinde na webu, vrať se sem a hledej ho ve své skupině.",
+]
+en.checklist = [
+  "Read the five words at the end of this page first and leave the others alone.",
+  "In one scenario find the place where the plan said \"I do not know\", not \"silent\".",
+  "Explain to a friend how their signature differs from your answer.",
+  "Go through your own notes on the plan and cross out words that claim more than anyone knows.",
+  "When you meet an unknown word elsewhere on the site, come back and look for it in its group.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Jedno slovo navíc a přátelé jedou naprázdno"
+en.title = "One word too many and friends set out for nothing"
+cs.body = """
+Tomášův plán jednou skončil větou „cesty k němu nejde ověřit“. Kdyby v ní stálo „Tomáš neodpovídá“, znělo by to skoro stejně. Jenže přátelé by začali obvolávat známé, i když se jen porouchala brána pro SMS. [Celý ten běh](use_case:contact-outage) stojí na rozdílu mezi dvěma slovy.
+
+Proto slovník nepopisuje synonyma. Každé slovo tu má jednu práci a určuje, co plán udělá dál. Řekneš-li [neznámý stav](lesson:unknown-is-a-state), plán se zastaví. Řekneš-li mlčení, může se zeptat přátel. V běžné řeči si takovou nepřesnost odpustíme. U něčeho, co má jednou předávat tvoje dokumenty jiným lidem, se vyplatí být pedant.
+
+Definice čti ve skupinách a ne podle abecedy. Lidé, plán, cyklus, stavy a běh na sebe navazují. Kdo potřebuje slovníček jen pro svého přítele, vystačí s první a třetí skupinou. Slova z té poslední, třeba stopa nebo adaptér, jsou hlavně pro zvědavé. A jedno upozornění ke všem: co se tu nazývá účinkem, je dnes pouze simulovaný zápis. Opravdu se nikam nic neposílá.
+"""
+en.body = """
+Tomáš's plan once ended with the sentence "the ways to him cannot be verified". Had it said "Tomáš is not answering", it would have sounded much the same. But his friends would have started ringing round, although only an SMS gateway had broken. [That whole run](use_case:contact-outage) rests on the difference between two words.
+
+That is why the glossary does not list synonyms. Every word here has one job and settles what the plan does next. Say [unknown state](lesson:unknown-is-a-state) and the plan stops. Say silence and it may ask your friends. In everyday talk we forgive such looseness. With something that may one day hand your documents to others, it pays to be a pedant.
+
+Read the definitions in their groups, not from A to Z. People, plan, cycle, states and running follow on from one another. If you only need a word list for a friend, the first and the third group will do. The words in the last one, such as trace or adapter, are mostly for the curious. And one note on them all: what is called an effect here is today only a simulated record. Nothing is really sent anywhere.
+"""
+
+[[section]]
+id = "pairs"
+cs.title = "Sedm dvojic, které se pletou"
+en.title = "Seven pairs that get mixed up"
+cs.body = """
+Každá z těchhle dvojic svádí k jinému omylu. Přečti si aspoň tu poslední, než někoho do plánu zapíšeš.
+
+- **Potvrzení a atestace.** Potvrzuješ ty, a to jen sám za sebe. [Přítel atestuje](guide:attest-contact), tedy podepisuje, co sám zažil. Přítel za tebe potvrdit nemůže, ale jeho podpis, že tě zastihl, cyklus také zavře.
+- **Potvrzení a autorizace.** Autorizuješ plán jednou, při podpisu jeho znění. Potvrzuješ pořád dokola. Když potvrdíš cyklus, neschvaluješ tím žádnou změnu v plánu.
+- **Ověřené mlčení a neznámý stav.** V obou případech odpověď chybí. Liší se jen tím, zda má plán doklad, že cesty fungovaly.
+- **Shoda přátel a shoda serverů.** Přátelé mluví o člověku, servery o záznamech. Kdyby se servery shodly stokrát, o tom, jak ti je, neřeknou nic. Proč plán chce obojí, rozebírá téma [shoda serverů](topic:server-agreement).
+- **Pauza a ochranná lhůta.** Obě vypadají jako čekání. Lhůta ale sama doběhne a předání po ní přijde. Z [pauzy](guide:plan-paused) se plán sám nerozjede, dokud nepodepíšeš novou verzi. A nikomu ji neohlásí.
+- **Odvolání a pozdní odpověď.** Odvolání je podepsaný příkaz k zastavení. [Pozdní odpověď](use_case:late-reply) je jen obyčejná odpověď po termínu. Do konce lhůty zastaví plán obojí, i kód z e-mailu. Platí to bohužel i pro toho, kdo ti čte poštu.
+- **Přítel a příjemce.** Přítel podepisuje, příjemce dostává. Jeden člověk může být obojím, ale pak se hůř pozná, proč podepsal.
+"""
+en.body = """
+Each of these pairs invites a different mistake. Read at least the last one before you write anybody into a plan.
+
+- **Confirmation and attestation.** You confirm, and only for yourself. [A friend attests](guide:attest-contact), that is, signs what they saw for themselves. A friend cannot confirm for you, but their signature that they reached you closes the cycle too.
+- **Confirmation and authorization.** You authorize a plan once, when you sign its wording. You confirm again and again. Confirming a cycle does not approve any change to the plan.
+- **Verified silence and unknown state.** An answer is missing in both. They differ only in whether the plan has proof that the ways were working.
+- **Friends' agreement and servers' agreement.** Friends speak about a person, servers about records. Should the servers agree a hundred times, they still say nothing about how you are. Why the plan wants both is explained in the topic of [servers agreeing](topic:server-agreement).
+- **Pause and hold.** Both look like waiting. But a hold runs out by itself and the handover follows. From a [pause](guide:plan-paused) the plan will not move until you sign a new version. And it announces the pause to nobody.
+- **Stand-down and late answer.** A stand-down is a signed order to stop. A [late answer](use_case:late-reply) is just an ordinary answer after the deadline. Until the hold ends either will stop the plan, even a code from an e-mail. Sadly that is also true for anyone who reads your mail.
+- **Friend and recipient.** A friend signs, a recipient receives. One person can be both, but then it is harder to tell why they signed.
+"""
+
+[[section]]
+id = "cycle"
+cs.title = "Janin cyklus, slovo po slově"
+en.title = "Jana's cycle, word by word"
+cs.body = """
+Vezmi si [Janin archiv](use_case:archive-handover) a čti ho se slovníkem v ruce. Plánovač otevře **cyklus** a Janě odejde **výzva** třemi cestami. Tím začíná **okno**. Kdyby Jana opsala kód nebo odpověď podepsala, bylo by to **potvrzení** a cyklus by skončil **uzavřením**. Běžný cyklus dál než sem nedojde.
+
+Jana mlčí. Plán se podívá na **zdraví kanálu**. Protože cesty prokazatelně fungovaly, může mluvit o **ověřeném mlčení** a začíná **eskalace**: zeptá se přátel. Ana i Ben podepíší každý svou **atestaci**, že se s Janou nespojili. Tím je **shoda přátel** hotová. Potom dostanou slovo **koordinátoři**, tedy nezávislé servery, a když se shodnou dva ze tří serverů, rozběhne se **ochranná lhůta**.
+
+Teprve po ní nastane **simulovaný účinek** a plán tím končí. Všimni si, kolikrát mohl příběh skončit jinak. Na každém z těch míst stojí jiné slovo: potvrzení, neznámý stav, podpis přítele, který tě zastihl, pauza, [odvolání](guide:stand-down). Jestli si z celého slovníku odneseš jen tohle pořadí, porozumíš všem ostatním příběhům na webu.
+"""
+en.body = """
+Take [Jana's archive](use_case:archive-handover) and read it with the glossary in hand. The schedule opens a **cycle** and a **challenge** goes out to Jana in three ways. That starts the **window**. If Jana copied the code or signed an answer, it would be a **confirmation** and the cycle would end as **complete**. An ordinary cycle never gets any further than this.
+
+Jana is silent. The plan looks at **channel health**. Since the ways verifiably worked, it may speak of **verified silence**, and **escalation** begins: it asks her friends. Ana and Ben each sign their own **attestation** that they could not make contact. With that the **friends' quorum** is met. Then the **coordinators**, the independent servers, have their say, and once two of three servers agree, the **hold** starts running.
+
+Only after it does the **simulated effect** take place, and with that the plan ends. Notice how often the story could have ended differently. A different word stands at each of those places: confirmation, unknown, a friend's word that they reached her, pause, [stand-down](guide:stand-down). If this order is all you take from the glossary, you will understand every other story on the site.
+"""
+
+[[section]]
+id = "avoid"
+cs.title = "Co tu nenajdeš a proč"
+en.title = "What you will not find here, and why"
+cs.body = """
+Některá slova chybějí schválně. Nenajdeš tu žádné, které by z ticha dělalo zprávu o zdraví nebo o životě. Píšeme „nepřišla platná odpověď“, protože přesně tohle plán ví. Zní to suše. Ale představ si, že si takovou větu přečte tvoje máma. Suchá věta ji vede k telefonu, dramatická k panice.
+
+Nepíšeme ani „online“ nebo „aktivní“, jako by to něco znamenalo. Počítač umí být aktivní celý týden sám. Pravidlo [vědomé odpovědi](rule:deliberate-confirmation) tohle slovo nahrazuje jediným: odpověděl.
+
+Neslibujeme ochranu, bezpečí ani anonymitu. U takových slov si čtenář domyslí, že už nic nehrozí, a přestane dávat pozor. Místo nich popisujeme, [co plán ustojí a co ne](architecture:threat-model). Stejně opatrní jsme se slovy z práva. Podpis v plánu není souhlas pro úřad a příjemce není dědic.
+
+A ještě jedno tiché pravidlo: o otázce plánu neříkáme, že ji máš v ruce. Víme jen, že odešla a že cesta fungovala. Jestli jsi ji četl, nebo skončila ve spamu, nepozná nikdo než ty. Kdybychom psali víc, vymýšleli bychom si.
+"""
+en.body = """
+Some words are missing on purpose. You will find none that would turn silence into news about somebody's health or life. We write "no valid answer came", because that is exactly what the plan knows. It sounds dry. But imagine your mother reading the sentence. A dry one leads her to the telephone, a dramatic one to panic.
+
+Nor do we write "online" or "active" as if that meant something. A computer can be active all week by itself. The rule of [a deliberate answer](rule:deliberate-confirmation) puts a single word in its place: answered.
+
+We do not promise protection, safety or anonymity. Such words let a reader suppose that nothing can go wrong any more, and they stop paying attention. Instead we describe [what the plan withstands and what it does not](architecture:threat-model). We are just as careful with words from the law. A signature in a plan is not consent for an authority, and a recipient is not an heir.
+
+And one more quiet rule: we never say that you are holding the plan's question in your hand. We only know that it went out and that the way was working. Whether you read it or it ended up in spam, nobody can tell but you. If we wrote more, we would be making it up.
+"""
+
+[[section]]
+id = "start"
+cs.title = "Pět slov pro první večer"
+en.title = "Five words for the first evening"
+cs.body = """
+Se čtyřiceti pojmy nezačínej. Pro první večer stačí pět a ke každému místo, kde ho uvidíš při práci:
+
+1. **Cyklus.** Jedno kolo od otázky ke konci. Nejklidnější najdeš v [běžném potvrzení](simulation:regular-check-in).
+2. **Okno.** Čas, který máš na odpověď. Co se stane, když uplyne, ukazuje [žádost přátelům](guide:friends-asked).
+3. **Neznámý stav.** Poctivé „nevím“. Pochopíš ho nejlíp, když si přečteš o [dohledu nad cestami](guide:channel-health-recorded).
+4. **Atestace.** Podpis přítele o tom, co zažil. Vidět je v [příběhu Lenky a Kláry](use_case:trusted-person-reaches).
+5. **Ochranná lhůta.** Poslední chvíle, kdy se dá všechno zastavit. Běží v [simulaci Petřina balíku](simulation:confidential-bundle).
+
+Slova se nejlíp učí mluvením. Zkus někomu blízkému převyprávět jeden scénář a použít všech pět. Kde se zadrhneš nebo začneš říkat „no prostě se to nějak ověří“, tam se vrať k definici. Zbytek slovníku nech na dobu, kdy na ta slova narazíš jinde. Každé z nich má na stránce vlastní místo, takže na něj můžeš poslat odkaz i příteli, který se zeptá, co po něm vlastně chceš.
+"""
+en.body = """
+Do not begin with forty terms. Five will do for the first evening, each with a place where you can see it at work:
+
+1. **Cycle.** One round from a question to an ending. The calmest is in [the regular check-in](simulation:regular-check-in).
+2. **Window.** The time you have to answer. What happens once it is over is shown by [the request to friends](guide:friends-asked).
+3. **Unknown state.** An honest "I do not know". You will grasp it best by reading about [watching the ways](guide:channel-health-recorded).
+4. **Attestation.** A friend's signature about what they saw for themselves. You can see one in [the story of Lenka and Klára](use_case:trusted-person-reaches).
+5. **Hold.** The last moment when everything can be stopped. It runs in [the simulation of Petra's bundle](simulation:confidential-bundle).
+
+Words are best learned by speaking. Try retelling one scenario to somebody close to you, using all five. Where you stumble or begin to say "well, it somehow gets checked", go back to the definition. Leave the rest of the glossary until you meet those words elsewhere. Each has a spot of its own on the page, so you can also send a link to a friend who asks what exactly you want from them.
+"""
+
+[[question]]
+cs.q = "Proč se jednou píše server a jindy koordinátor?"
+en.q = "Why is it sometimes a node, sometimes a server and sometimes a coordinator?"
+cs.a = "Je to totéž z různé blízkosti. Příběhy říkají server, protože si ho každý umí představit. Koordinátor je jeho role v plánu: potvrzuje, že vidí stejný stav jako ostatní. Víc o ní najdeš v [návodu pro koordinátora](guide:coordinator)."
+en.a = "It is the same thing seen from different distances. Stories say node or server, because everybody can picture a machine. Coordinator is its part in the plan: it confirms that it sees the same state as the others. There is more in the [guide for a coordinator](guide:coordinator)."
+
+[[question]]
+cs.q = "Musím ta slova používat před rodinou?"
+en.q = "Do I have to use these words with my family?"
+cs.a = "Nemusíš. Mluv o otázce, odpovědi a podpisu. Jediné, na čem trvej, je rozdíl mezi „neodpověděl“ a „nevíme, protože cesta k němu nefungovala“. Bez něj by se mohli bát úplně zbytečně."
+en.a = "No. Talk about a question, an answer and a signature. The one thing to insist on is the difference between \"they did not answer\" and \"we cannot tell, because the way to them was not working\". Without it they might worry for nothing."
+
+[[question]]
+cs.q = "Co když slovník a jiná stránka říkají něco jiného?"
+en.q = "What if the glossary and another page disagree?"
+cs.a = "Pak je to chyba a budeme rádi, když ji nahlásíš. Definice je krátká a drží jádro, stránka přidává souvislosti. Pokud jde o to, co plán opravdu udělá, rozhoduje [spuštěná simulace](feature:simulator), ne věta v textu."
+en.a = "Then it is a mistake, and we will be glad if you report it. A definition is short and keeps to the core, a page adds the background. As for what a plan really does, [a simulation you run](feature:simulator) decides, not a sentence in a text."

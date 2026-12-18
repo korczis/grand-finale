@@ -33,8 +33,8 @@ id = "regular-challenges"
 kind = "feature"
 lang = "cs"
 limits = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
-og_alt = "Pravidelné výzvy – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git…"
-og_image = "social/cs/feature-regular-challenges.png"
+og_alt = "Pravidelné výzvy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git…"
+og_image = "social/cs/feature-regular-challenges.jpg"
 path = "funkce/pravidelne-vyzvy/"
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "living-alone", "researchers", "solo-travellers", "walking-home"]
 status = "simulated"
@@ -383,6 +383,14 @@ surface = "docs"
 [[extra.questions]]
 path = "otazky/#activity"
 title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
+
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.read_in]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."

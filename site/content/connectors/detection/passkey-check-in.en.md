@@ -18,8 +18,8 @@ id = "passkey-webauthn"
 kind = "connector"
 lang = "en"
 lead = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
-og_alt = "Checking in with a passkey, no password – A Grand Finale card illustrating the made-up people the page is for: Proposed. Check in on the plan's page with a passkey: your fingerprint, face or a…"
-og_image = "social/en/connector-passkey-webauthn.png"
+og_alt = "Checking in with a passkey, no password – A Grand Finale card picturing the made-up people the page is for: Proposed. Check in on the plan's page with a passkey: your fingerprint, face or a security…"
+og_image = "social/en/connector-passkey-webauthn.jpg"
 path = "en/connectors/detection/passkey-check-in/"
 readers = ["journalists", "human-rights-defenders"]
 role = "authenticator"
@@ -38,6 +38,97 @@ description = "Learn why a valid response must answer a fresh challenge and why 
 id = "confirmation-is-evidence"
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
+
+[extra.article]
+characters = 5122
+checklist = ["Open the list of stored fingerprints on your phone and delete those that are not yours.", "Find out whether your passkeys are synced, and into which account.", "Go through the shared vaults in your password manager and see who can still look in.", "Sign in with a passkey on somebody else's computer while nothing depends on it.", "Bookmark the pages you trust, so that you do not go to them from an e-mail."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.article.links]]
+path = "en/connectors/detection/pgp-signed-challenge/"
+title = "Signing the challenge with your PGP key"
+
+[[extra.article.links]]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/simulate/forged-replies/"
+title = "Simulation: Forged and replayed replies"
+
+[[extra.article.links]]
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
+[[extra.article.links]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.article.questions]]
+a = "To the plan it is the same, because it sees only that the device verified somebody. The difference is at home. A PIN can be watched over your shoulder, and whoever knows the PIN can add a fingerprint. So guard the PIN above all and check the list of fingerprints now and then."
+q = "Is a fingerprint safer than a PIN?"
+
+[[extra.article.questions]]
+a = "Treat it as a warning, not as a fault to be worked around. First check the address and open the page from your bookmark. Only if that does not help, look for the cause in the device, such as syncing that is switched off. Do not type a password or a code into such a page."
+q = "What if the browser does not offer my passkey?"
+
+[[extra.article.sections]]
+body = """
+Eva has a bookmark on her phone, and on Monday it beeps with a short message: the [plan](/grand-finale/en/glossary/#plan) is asking. No link, no code. In the evening she opens the bookmark, puts her finger on the sensor and can go and make tea. There is nothing to copy, so there is nothing to get wrong.
+
+That empty reminder is the best part of it. A message with a code is valuable in itself, because whoever reads it can answer. Here a stranger would learn only that Eva is due to answer. And once she is used to going only through the bookmark, she can ignore every link in her mail, real or fake.
+
+A weekend at her parents' is harder, with nothing but an old computer. It may work there too: a QR code appears on the screen, Eva points her phone at it and signs on the phone. But both devices need Bluetooth for that, and if the computer has none, she answers straight from the phone. That she must have with her. A key is a thing, even when it looks like a feature. So the [answer to an ordinary check-in](/grand-finale/en/use-cases/regular-check-in/) takes a moment, as long as you do not leave at home the only object that can sign it."""
+id = "article-day"
+title = "A reminder with nothing to click"
+
+[[extra.article.sections]]
+body = """
+The word "passkey" covers two rather different things. A synced key moves with you to a new phone, and losing the device does not destroy it. The price is that the real key is now the account it is copied through. A key in a hardware token cannot be copied by anybody. Not by you either, once you have dropped it in a lake.
+
+With other services the answer is a second token in a drawer. Here that is not possible yet, because the plan knows a single key of yours. If you want a token, you need a way with a code beside it, such as [e-mail](/grand-finale/en/connectors/detection/email-check-in/). But that opens the very door the token was meant to close. So for a family a synced key and a well locked account make more sense. Keep the token for the case that you fear somebody who knows how to take accounts over.
+
+Are you really looking for something that reminds you by itself? Then a [notification in an app](/grand-finale/en/connectors/detection/mobile-push-check-in/) is closer. And if you do not want to depend on any page, because somebody could block it for you, a [PGP signature](/grand-finale/en/connectors/detection/pgp-signed-challenge/) travels by any route. All three are only proposals so far, so you can decide at leisure."""
+id = "article-choose"
+title = "May your key be copied?"
+
+[[extra.article.sections]]
+body = """
+There is a tablet at home on which you once stored your fingerprint. Then a child added theirs to watch cartoons, and in the end so did Grandma. Since then the device knows only that somebody it recognises has unlocked it. It does not care who. If it held the passkey to your plan, any of them could answer for you, and in the honest belief that they were closing an annoying [window](/grand-finale/en/glossary/#window).
+
+A shared password vault is less conspicuous. A couple sets it up for streaming and the electricity bill and puts everything into it. When they part they divide the books, but the vault stays. A former partner may thus [hold](/grand-finale/en/glossary/#hold) a copy of the key you no longer know about. The plan [recognises a valid signature](/grand-finale/en/rules/evidence-binding/), not the hand that made it. And a valid signature can silence it even past the deadline, until the hold ends.
+
+How would you notice? No error appears, because there was none. All you find is an answer you do not remember. When that happens, changing a password is not enough. You need a [new version of the plan](/grand-finale/en/actions/revise-a-plan/) with a key that has never been shared."""
+id = "article-trouble"
+title = "Somebody else's finger on your tablet"
+
+[[extra.article.sections]]
+body = """
+There is no page that asks for a passkey to a plan. This version only simulates other ways, and this one not even as a rehearsal. If somebody writing in the plan's name asks you to create a passkey, close it.
+
+Passkeys themselves work today, though, and many a mail service offers them. Create one there and put it to the test at once. Sign in with it on a [friend's](/grand-finale/en/glossary/#friend) computer. See which account it lives in and how that account is recovered. You may find that the most modern sign-in hangs in the end on an old e-mail address with a weak password. Mending that one spot helps you more than a new token.
+
+Why not just any signature will do, you can see in the [attempts to answer for Petra](/grand-finale/en/simulate/forged-replies/). A genuine key over an old check-in fails there, and so does a foreign key. A short lesson on [what is a confirmation and what is only a trace](/grand-finale/en/academy/deliberate-check-ins/) adds the rest without technology. And if you want to explain something like this to your parents, start with the page for [family and friends](/grand-finale/en/for/family-and-friends/) rather than with the word cryptography."""
+id = "article-today"
+title = "A dry run with your own mailbox"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -104,6 +195,18 @@ title = "Cryptographic key handover"
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
 
 [[extra.related]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
@@ -174,19 +277,14 @@ id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
-[[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
-
 [extra.task]
 path = "en/connectors/detection/#confirm-with-a-signature"
 title = "Confirm with a signature"
 
 [extra.text]
-configure = ["Create a passkey on the plan's page and name it.", "Add a second key on another device or a security key as a backup.", "Choose how often a challenge comes and how long you have to answer.", "Set the channel that reminds you of a challenge, such as email."]
+configure = ["Create a passkey on the plan's page and name it.", "Add a second channel where you answer with a code, in case you lose the key.", "Choose how often a challenge comes and how long you have to answer.", "Set the channel that reminds you of a challenge, such as email."]
 demo = "No simulation covers this connector yet. How the host refuses a signature by someone else's key and an old signature for a past challenge is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
-failure = "When the plan's page or host is unreachable and the observer records it, the window ends as unknown and the plan waits. A signature received after the window closes is recorded as late. A signature by an unknown key, without user verification or for another address is refused."
+failure = "When the plan's page or host is unreachable and the observer records it, the window ends as unknown and the plan waits. A signature received after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A signature by an unknown key, without user verification or for another address is refused."
 inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "a passkey signature with user verification"]
 interacts = "Another channel, such as email or a phone notification, reminds you of the challenge; the confirmation is the passkey signature. The phone notification uses the same kind of key."
 name = "Passkey"
@@ -198,14 +296,14 @@ pipeline = ["You and your passkey", "The plan's page", "Signature and address ch
 retention = "The append-only log keeps the key's identifier, the signature check result and the time of receipt. Biometric data never leaves your device and the plan never sees it."
 story = "Eva receives an email that looks like a reminder from the plan, but its link leads to a fake page. Her browser does not even offer the passkey there, because the address does not match. Eva grows wary, opens the plan's page from her bookmark and confirms the challenge with her fingerprint. The cycle closes and the scammer gets nothing."
 story_title = "A link that led elsewhere"
-threats = "A fake page cannot obtain the signature, because it is bound to the real page's address. A synced passkey also lives in your Apple, Google or password manager account: whoever takes over that account can answer for you, so protect it and consider a hardware security key. A replayed old signature fails, because it belongs to another challenge. A lost device with no second key means you cannot check in this way."
+threats = "A fake page cannot obtain the signature, because it is bound to the real page's address. A synced passkey also lives in your Apple, Google or password manager account: whoever takes over that account can answer for you, so protect it and consider a hardware security key. A replayed old signature fails, because it belongs to another challenge. The plan knows only one key of yours: if you lose it and have no second channel, you cannot check in."
 timing = "The signature takes a few seconds. The window counts the time the host received it."
 valid = "Only a signature by a key you registered in the plan beforehand, over a challenge with the plan's fingerprint, the cycle number and a nonce, with user verification (fingerprint, face or PIN) and for the plan page's address. The time the host received the signature decides. Merely opening the page or signing in without the challenge confirms nothing."
 what = "You open the plan's page and confirm the challenge with a passkey, the same way you sign in to your bank or email. Your device signs the fresh challenge and the page's address with a key that never leaves it. From the signature the plan learns it was you, now, and on the right page."
-who = "Anyone who already uses passkeys or wants no passwords: families, people without a technical background, and journalists who want protection against phishing. Anyone who does not want to rely on one device registers two keys."
+who = "Anyone who already uses passkeys or wants no passwords: families, people without a technical background, and journalists who want protection against phishing. Anyone who does not want to rely on one device adds a second channel and answers there with a code."
 
 [[extra.text.faq]]
-a = "That is why you register at least two keys, for example on your phone and on a security key. Without a backup you check in on another channel in your plan."
+a = "You check in with a code on another channel in your plan. The plan knows only one key of yours, so a new one gets in only with a signed new version."
 id = "q1"
 q = "What if I lose my phone?"
 

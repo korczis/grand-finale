@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partit
 id = "safe-path-to-action"
 kind = "rule"
 lang = "cs"
-og_alt = "Bezpečná cesta k účinku – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří…"
-og_image = "social/cs/rule-safe-path-to-action.png"
+og_alt = "Bezpečná cesta k účinku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří…"
+og_image = "social/cs/rule-safe-path-to-action.jpg"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 proposed = false
 questions = []
@@ -500,6 +500,22 @@ description = "Po shodě koordinátorů běží předem daná lhůta. Až do jej
 id = "hold-running"
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.read_in]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.read_in]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

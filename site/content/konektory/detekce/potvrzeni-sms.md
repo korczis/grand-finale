@@ -18,8 +18,8 @@ id = "sms-check-in"
 kind = "connector"
 lang = "cs"
 lead = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
-og_alt = "Potvrzení přes SMS: odpověz kódem z výzvy – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš…"
-og_image = "social/cs/connector-sms-check-in.png"
+og_alt = "Potvrzení přes SMS: odpověz kódem z výzvy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka…"
+og_image = "social/cs/connector-sms-check-in.jpg"
 path = "konektory/detekce/potvrzeni-sms/"
 readers = ["family-friends", "digital-legacy", "conflict-zones", "living-alone", "solo-travellers", "walking-home"]
 role = "transport"
@@ -43,6 +43,97 @@ id = "channel.sms.gateway"
 label = "zaregistrovaný, nečinný"
 status = "inert"
 summary = "Real SMS. Inert: delivery receipts are not yet a verified observation."
+
+[extra.article]
+characters = 4324
+checklist = ["Vypni náhledy zpráv na zamčené obrazovce, aby kód nepřečetl každý, kdo projde kolem.", "Zeptej se operátora, čím je chráněný převod tvého čísla na jinou SIM, a ochranu si nastav.", "Vzpomeň si na místa, kde pravidelně nemáš signál, a porovnej je s délkou okna.", "Přidej cestu, která nezmizí spolu s telefonem.", "Přehraj si výpadek brány a všimni si, že se přátel nikdo na nic nezeptal."]
+minutes = 4
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.article.links]]
+path = "zpetna-vazba/neznamy-stav/"
+title = "Neznámý stav: plán neví, a proto se zastaví"
+
+[[extra.article.links]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/vypadek-kontaktu/"
+title = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
+[[extra.article.links]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.article.questions]]
+a = "Telefon najednou ztratí síť i tam, kde ji vždycky má, a po restartu se to nespraví. Zavolej operátorovi z jiného přístroje. Do té doby počítej s tím, že kódy ze zpráv může číst někdo cizí a může jimi i odpovídat."
+q = "Jak poznám, že mi někdo převedl číslo na svou SIM?"
+
+[[extra.article.questions]]
+a = "Plán to nepozná, protože u SMS ověřuje jen kód. Jestli sis to sám přál, je to pořád tvoje rozhodnutí. Nedělej z toho ale zvyk. Kdo za tebe odpovídá pravidelně, bude odpovídat i v den, kdy o tobě sám nic neví."
+q = "Můžu kód nadiktovat někomu, kdo ho pošle za mě?"
+
+[[extra.article.sections]]
+body = """
+Mai chodí v pátek z práce pěšky. [Výzva](/grand-finale/slovnik/#challenge) odejde ve 22:30 a na odpověď má 90 minut, tedy přesně do půlnoci. Kód může opsat na rohu ulice, v tramvaji nebo až doma v předsíni. Když to stihne, sestra ani spolubydlící se nedozvědí, že se jí někdo ptal. V příběhu na tomhle webu to nestihne a obě dostanou [jedno simulované upozornění](/grand-finale/scenare/vecerni-cesta-domu/).
+
+Klára používá tutéž cestu úplně jinak. Ptají se jí jednou za 14 dní a času má 7 dní. Esemeska u ní může ležet přes víkend mezi vzkazem od zubaře a kódem k balíku. Nic tím nepokazí.
+
+Rozdíl není v technice, ale v tom, co si můžeš dovolit. S [oknem](/grand-finale/slovnik/#window) na jeden večer nejde mít vypnutý telefon v kině. S oknem na celý týden to jde, jen se na zprávu snáz zapomene. Nejdřív si proto ujasni, na co se tě má [plán](/grand-finale/slovnik/#plan) ptát: jestli jsi došel domů, nebo jestli ses za poslední dny vůbec ozval. Míchat obojí do jednoho plánu se nevyplatí."""
+id = "article-day"
+title = "Stejná esemeska, dva různé životy"
+
+[[extra.article.sections]]
+body = """
+SMS vyhrává tam, kde selhávají chytřejší věci: na chalupě bez dat nebo ve starém telefonu s tlačítky. Platíš za to tím, že číslo patří operátorovi a někdy i zaměstnavateli. Až ho vrátíš spolu se služebním mobilem, přijdeš o cestu a kódy může číst další majitel.
+
+[Potvrzení e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) funguje z kteréhokoli počítače, jen si ho nemusíš všimnout. [Oznámení v aplikaci](/grand-finale/konektory/detekce/oznameni-v-telefonu/) by podepisovalo klíčem, takže by k odpovědi nestačilo přečíst displej přes rameno. Je to ale zatím návrh, kdežto SMS si aspoň vyzkoušíš v simulaci.
+
+Snadno se stane, že máš SMS i e-mail v jednom telefonu a považuješ to za dvě cesty. Plán je opravdu počítá jako dvě, protože se dívá na bránu a na poštovní server. Když ale mobil zapomeneš ve vlaku, nemáš ani jednu. Plán přitom uvidí dvě zdravé cesty a ticho začne počítat. Druhá cesta má smysl teprve tehdy, když se k ní dostaneš odjinud."""
+id = "article-choose"
+title = "Číslo, které není tak úplně tvoje"
+
+[[extra.article.sections]]
+body = """
+Čekal bys, že když jsi bez signálu, plán to pochopí jako výpadek. Nepochopí. Vidí, že brána zprávy odbavuje, a o tvém telefonu pod skálou neví nic. Pro něj je to stejné, jako kdybys mobil držel v ruce a mlčel. Takové ticho se počítá.
+
+Opačný případ ukazuje Tomáš. Jemu po 2 dnech spadla sama brána a o cestě přes Git nepřišlo žádné hlášení. Ověřený zůstal jen e-mail, plán chtěl dvě cesty ze tří, a tak [skončil v neznámém stavu](/grand-finale/zpetna-vazba/neznamy-stav/). Nikoho neoslovil a sám se znovu nerozběhne. Mai má v plánu cestu jedinou. Kdyby nešlo ověřit SMS, nedozví se sestra ani spolubydlící vůbec nic, ani to, že plán stojí.
+
+Včas si toho všimneš jen předem, nad mapou. Víš-li o místě bez signálu, prodluž okno a novou verzi podepiš ještě doma. [Odvolání poslané před začátkem cyklu](/grand-finale/scenare/planovana-nepritomnost/) se totiž nepočítá. A když se vrátíš pozdě, pošli kód i tak. U plánu, který něco předává, [platí až do konce ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Upozornění pro Mainu sestru žádnou takovou lhůtu nemá a vzít zpátky nejde."""
+id = "article-trouble"
+title = "Brána běží, signál nemáš ty"
+
+[[extra.article.sections]]
+body = """
+Tahle verze žádnou esemesku nepošle ani nepřijme, všechno je jen simulace. Pusť si v ní [výpadek SMS brány](/grand-finale/simulace/vypadek-kontaktu/) a po něm krátkou [lekci o tichu a výpadku](/grand-finale/akademie/ticho-a-nejistota/). Společně ti ukážou, proč se plán raději zastaví, než aby hádal.
+
+Na telefonu ale můžeš udělat kus práce hned. Podívej se na zamčenou obrazovku, až ti přijde příští zpráva. Jestli je vidět celý text, uvidí ho i kolega u vedlejšího stolu a jednou by tam stál i kód. Pak zavolej operátorovi a zjisti, co by musel říct někdo, kdo by si chtěl tvoje číslo převést na sebe.
+
+Pro cestu domů stačí dnes dohoda se sestrou nebo spolubydlícím. Řekněte si, do kdy se ozveš, a hlavně co udělá ten druhý, když to nepřijde: nejdřív ti zavolá, potom zavolá tomu, s kým jsi byl. Bez téhle druhé půlky je to jen slib. A když jde o vážnou věc, volá se [linka 112](https://digital-strategy.ec.europa.eu/en/policies/112), ne plán. Jak vypadá celý takový večer, popisuje stránka o [noční cestě domů](/grand-finale/pro-koho/cesta-domu-v-noci/)."""
+id = "article-today"
+title = "Než bude existovat brána"
 
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
@@ -218,6 +309,34 @@ use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.read_in]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.read_in]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
 [[extra.related]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 family = "detection"
@@ -295,21 +414,6 @@ kind = "typ důkazu"
 ref = "evidence.response"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
-
-[[extra.tags]]
 id = "stopping"
 path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
@@ -321,7 +425,7 @@ title = "Odpovědět na výzvu"
 [extra.text]
 configure = ["Zadej číslo a potvrď zkušební kód.", "Ulož si číslo, ze kterého výzvy chodí, abys je poznal.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Přidej druhý kanál, třeba e-mail, pro případ výpadku sítě."]
 demo = "Simulace výpadku kontaktu ukáže SMS bránu, která po dvou dnech přestane fungovat. Okno pak nevyprší jako mlčení, ale jako neznámý stav, plán se zastaví a nikdo nic nedostane."
-failure = "Když brána nebo operátor nefunguje a pozorovatel kanálu to zaznamená, ticho se ti nepřičte: okno skončí stavem neznámo a plán se pozastaví. Odpověď po zavření okna se zapíše jako pozdní a cyklus nepotvrdí. Zpráva s cizím nebo neúplným kódem se odmítne."
+failure = "Když brána nebo operátor nefunguje a pozorovatel kanálu to zaznamená, ticho se ti nepřičte: okno skončí stavem neznámo a plán se pozastaví. Odpověď po zavření okna cyklus nepotvrdí, ale platná ho ještě zastaví, dokud neskončí ochranná lhůta. Zpráva s cizím nebo neúplným kódem se odmítne."
 inputs = ["výzva s jednorázovým kódem vázaným na plán, cyklus a nonce", "tvoje odpověď s tímto kódem"]
 interacts = "Obvykle stojí vedle e-mailu nebo oznámení v telefonu ve stejném okně: stačí platná odpověď kterýmkoli kanálem. Zdraví kanálu sleduje pozorovatel; bez něj je ticho v SMS jen neznámý stav."
 name = "Potvrzení přes SMS"
@@ -345,7 +449,7 @@ id = "q1"
 q = "Počítá se, že mi SMS byla doručena?"
 
 [[extra.text.faq]]
-a = "Pokud pozorovatel kanálu ukáže, že síť nefungovala, okno skončí stavem neznámo a plán počká. Odpovědět můžeš i jiným kanálem, který máš v plánu."
+a = "Když nefungovala celá síť a pozorovatel kanálu to ukáže, okno skončí stavem neznámo a plán počká. Když jsi byl bez signálu jen ty, plán to nepozná a ticho se počítá. Odpovědět můžeš i jiným kanálem, který máš v plánu."
 id = "q2"
 q = "Co když nebudu mít signál?"
 

@@ -18,7 +18,7 @@ for (const url of urls) {
     await expect(page.locator('h1')).toHaveCount(1);
     expect(await page.locator('link[rel=canonical]').getAttribute('href')).toBe(url);
     const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-    expect(og).toMatch(/^https?:\/\/.+\.png$/);
+    expect(og).toMatch(/^https?:\/\/.+\.jpg$/);
     expect(await page.locator('meta[property="og:image:alt"]').getAttribute('content')).toBeTruthy();
     expect(await page.locator('script[type="application/ld+json"]').count()).toBeGreaterThan(0);
     expect(page.consoleErrors).toEqual([]);

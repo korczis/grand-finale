@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "planned-absence"
 kind = "simulation"
 lang = "en"
-og_alt = "A planned absence: a stand-down ahead is not enough – A Grand Finale card illustrating the made-up people the page is for: A planned absence: a stand-down ahead is not enough: 23 steps, outcome…"
-og_image = "social/en/simulation-planned-absence.png"
+og_alt = "A planned absence: a stand-down ahead is not enough – A Grand Finale card picturing the made-up people the page is for: A planned absence: a stand-down ahead is not enough: 23 steps, outcome “stopped…"
+og_image = "social/en/simulation-planned-absence.jpg"
 path = "en/simulate/planned-absence/"
 readers = ["solo-travellers"]
 timeline_alt = "Timeline (derived from the simulation): A planned absence: a stand-down ahead is not enough"
@@ -634,6 +634,14 @@ path = "en/simulate/project-handover-to-successor/"
 state = "effected"
 state_label = "Handed over"
 title = "Handing a project to a named successor"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

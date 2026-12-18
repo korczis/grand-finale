@@ -15,8 +15,8 @@ facet_text = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal d
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Citlivost: střední citlivost · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který…"
-og_image = "social/cs/facet-detection-sensitivity-medium.png"
+og_alt = "Citlivost: střední citlivost · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který…"
+og_image = "social/cs/facet-detection-sensitivity-medium.jpg"
 path = "konektory/detekce/citlivost/stredni-citlivost/"
 readers = ["everyone"]
 title_tag = "Citlivost: střední citlivost · Konektory detekce · Grand Finale"
@@ -254,16 +254,6 @@ title = "Důkazy a podpisy"
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
 
 [[extra.use_cases]]
 description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."

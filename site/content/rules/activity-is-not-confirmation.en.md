@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-automated-activity.en.json"]
 id = "activity-is-not-confirmation"
 kind = "rule"
 lang = "en"
-og_alt = "Neither activity nor a link fetch is a confirmation – A Grand Finale card illustrating the made-up people the page is for: A commit, a scheduled post, a hashtag, a transaction or a mail scanner never…"
-og_image = "social/en/rule-activity-is-not-confirmation.png"
+og_alt = "Neither activity nor a link fetch is a confirmation – A Grand Finale card picturing the made-up people the page is for: A commit, a scheduled post, a hashtag, a transaction or a mail scanner never…"
+og_image = "social/en/rule-activity-is-not-confirmation.jpg"
 path = "en/rules/activity-is-not-confirmation/"
 proposed = false
 readers = ["journalists", "researchers"]
@@ -258,7 +258,7 @@ sim = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -303,6 +303,38 @@ title = "Evidence rejected: an entry the plan does not count"
 [[extra.questions]]
 path = "en/faq/#activity"
 title = "Why doesn't my commit today count?"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/telegram-bot-check-in/"
+title = "Check in through a Telegram bot"
+
+[[extra.read_in]]
+path = "en/connectors/detection/blockchain-signed-message/"
+title = "Checking in with a message signed by your wallet key"
+
+[[extra.read_in]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
+[[extra.read_in]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.read_in]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.read_in]]
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/social-media-post/"
+title = "A prepared social media post, published by your plan"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

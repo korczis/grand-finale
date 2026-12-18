@@ -55,6 +55,7 @@ Every effect is simulated. Product story:
 - [formal](formal)
   - [GrandFinale](formal-GrandFinale)
 - [registry](registry)
+  - [articles](registry-articles)
   - [catalog](registry-catalog)
   - [connectors](registry-connectors)
 - [scripts](scripts)

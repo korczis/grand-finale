@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
-og_alt = "Recovery codes and backup keys for the people close to you – A Grand Finale card illustrating the made-up people the page is for: Proposed. Two-factor backup codes go only to a named person…"
-og_image = "social/en/connector-recovery-codes.png"
+og_alt = "Recovery codes and backup keys for the people close to you – A Grand Finale card picturing the made-up people the page is for: Proposed. Two-factor backup codes go only to a named person, encrypted…"
+og_image = "social/en/connector-recovery-codes.jpg"
 path = "en/connectors/release/recovery-codes/"
 readers = ["digital-legacy", "family-friends"]
 reversibility = "revocable"
@@ -37,6 +37,97 @@ title_tag = "Recovery codes and backup keys for the people close to you"
 view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[extra.article]
+characters = 5409
+checklist = ["Generate new codes for your main e-mail and delete the old file from your downloads.", "Print them for yourself, do not photograph them, and keep the password in another place.", "Cross out a used code at once and see how many are left.", "Check that the backup phone and e-mail of the account still belong to you.", "Walk through the way into the account without your phone and without your own computer."]
+minutes = 6
+outside = ["https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
+[[extra.article.links]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
+
+[[extra.article.links]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
+
+[[extra.article.links]]
+path = "en/simulate/friend-confirmation/"
+title = "Simulation: A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/actions/attest-contact/"
+title = "Attest contact: a friend's signature closes the cycle"
+
+[[extra.article.links]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.questions]]
+a = "In a locked drawer, or with a person you would also give the keys to your flat. At many accounts a code without the password is not enough, but do not count on it, and keep the password elsewhere. If somebody opens the envelope, generate new codes and the matter is settled."
+q = "Where do I keep the paper if I live alone?"
+
+[[extra.article.questions]]
+a = "For you, often yes. It is not used up, nobody can photograph it, and you can simply remove a lost one from the account. But you have to add it beforehand at each service. And whoever holds it holds a piece of your account, so give it to nobody for safekeeping together with the password."
+q = "Isn't a second security key better?"
+
+[[extra.article.questions]]
+a = "In the design, nobody alone. [Verified silence](/grand-finale/en/glossary/#verified-silence), signatures from friends, agreement among the nodes and [a wait that you can interrupt](/grand-finale/en/rules/hold-and-stand-down/) must all come together. Tomáš is [the recipient](/grand-finale/en/people/recipient/), and a recipient has no vote. If he were also to be a friend who signs, choose somebody else instead."
+q = "Who decides that the codes really leave?"
+
+[[extra.article.sections]]
+body = """
+When Eva turned on the second factor for her main e-mail, the service showed her a list of short codes. She clicked save, and the file sank among train tickets and the manual for the washing machine. She does not know about it to this day. Now imagine that her phone falls into water. Suddenly it is not her husband Tomáš who needs the codes, but Eva herself.
+
+That shows whom the codes are really for. For you, first of all. A broken or lost phone is an ordinary mishap. Anyone who keeps the codes in order for their own sake has done half the work for the family too. And anyone who would have to search for them has nothing to hand over.
+
+Tomáš, meanwhile, should not sign in anywhere just because Eva is without a phone for a while. Being quiet has plenty of dull reasons, and [silence alone is no proof](/grand-finale/en/academy/silence-and-uncertainty/). A good start is an agreement that he first rings her at the children's grandmother's. The codes belong at the very end of the line, not at its beginning."""
+id = "article-day"
+title = "A file among the downloads"
+
+[[extra.article.sections]]
+body = """
+Decide by that, not by how old the account is. Your main e-mail is not one account. Links to new passwords for all the others come to it, so whoever gets in can work their way to almost everything. Here, first try what the service itself offers: with Google the [sharing of selected data](https://support.google.com/accounts/answer/3036546), with Apple a [legacy contact](https://support.apple.com/en-us/102631). Read the limits too. Apple, for example, says that such a contact does not get the passwords in your keychain. It also wants an official document from them, so silence alone does not open anything.
+
+An account that opens only itself is easy. A newspaper subscription just needs cancelling, and nobody needs codes for that.
+
+That leaves the ones in between, where both a password and a code are needed. In the design the two would travel in one [recovery package](/grand-finale/en/connectors/release/recovery-package/). It is convenient and it has a price: two locks become one. The second factor was meant to stop exactly the person who got [hold](/grand-finale/en/glossary/#hold) of the password. In the package, password and code lie side by side."""
+id = "article-choose"
+title = "What else does this account open?"
+
+[[extra.article.sections]]
+body = """
+Eva keeps the codes for her password manager in the password manager. The codes for her e-mail she sent to herself by e-mail. It looks tidy as long as she signs in from her own computer. But once she really needs them, they lie right behind the door they are meant to open. Tomáš would receive instructions that begin with signing in to Eva's mail, and there he would end. Anyone with a password manager solves this better with its [emergency access](/grand-finale/en/connectors/release/password-manager-emergency-access/).
+
+The second trap is counting. Each code works once. If Eva uses up a few and does not cross them out, Tomáš tries them one after another and the account may lock. Many services show how many are left, so look there now and then.
+
+And do not forget the people at the other end. [Friends](/grand-finale/en/glossary/#friend), a doctor and a school wrote to Eva's mailbox. They did not expect anyone else to read it. New codes shut the entrance, but they do not unread a letter. Whether a husband may sign in to somebody else's mailbox is set by the terms of the service and, in a dispute, by a lawyer. Good intentions change nothing about that."""
+id = "article-trouble"
+title = "Keys locked inside the car"
+
+[[extra.article.sections]]
+body = """
+Generate new codes for your main e-mail, print them and keep them where you keep your passport. With most services the old ones stop working at that moment. Do not take a photo, it gets copied to the cloud. Write on the paper only as much as you need to remember, and never the password. Tomáš need not see the paper. It is enough that he knows who decides and whom to ring first.
+
+Then check the backup number of the account. It is easy to leave a number there that you gave up long ago and that now belongs to a stranger. That is a way in even without codes. And after changing your phone, look at the paper too. When the second factor is set up again, some services issue different codes, and the printed ones stop working without your noticing.
+
+Today's version only simulates, and nobody may ask you for codes, not even this page. But you can play the decision. When Jana did not answer, her friends had 3 days to reply, and [Ana got in touch with her](/grand-finale/en/simulate/friend-confirmation/) the very next day. [Her single signature](/grand-finale/en/actions/attest-contact/) closed the [cycle](/grand-finale/en/glossary/#cycle). If Eva's codes had been waiting at the end, they would have stayed locked. What is asked of such a friend is explained on the page for [family and friends](/grand-finale/en/for/family-and-friends/)."""
+id = "article-today"
+title = "Print, cross out, put away"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -269,19 +360,9 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/release/#hand-over-access-or-recovery"
@@ -290,7 +371,7 @@ title = "Hand over access or recovery"
 [extra.text]
 configure = ["Check whether the service has a legacy or recovery contact; if it does, set it up there.", "For other accounts, generate fresh codes and encrypt them on your own device for the recipient.", "Store only the encrypted bundle in the plan, and note when to renew the codes.", "In the simulation, see a friend's attestation close the cycle with nothing handed over."]
 demo = "The friend confirmation simulation shows the cycle closing with no codes handed over."
-failure = "Without enough evidence nothing is handed over and the plan waits. A failed delivery is retried with the same bundle, and the ledger records the handover once."
+failure = "Without enough evidence nothing is handed over and the plan waits. Today's version does not retry a failed delivery; a real carrier could send only the same encrypted codes."
 inputs = ["an encrypted bundle of recovery codes, for a named recipient", "the plan's decision"]
 interacts = "Usually bound together with a credential handover into one recovery package. Where password-manager emergency access or a service's legacy contact exists, it comes first."
 name = "Recovery codes"

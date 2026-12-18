@@ -21,8 +21,8 @@ kind_singular = "Event"
 lang = "en"
 lead = "The plan tells apart something happening on your accounts and you answering deliberately. Only the second counts."
 motives = ["You do not want an automatic sync or someone else using your account to look like your answer.", "Nor do you want the opposite: a plan blind to activity on your accounts, with a cautious rule that never hears of it."]
-og_alt = "Activity is recorded but confirms nothing – A Grand Finale card illustrating the made-up people the page is for: Being online, reading mail or pushing a commit is recorded, but the plan never takes…"
-og_image = "social/en/activity-activity-ignored.png"
+og_alt = "Activity is recorded but confirms nothing – A Grand Finale card picturing the made-up people the page is for: Being online, reading mail or pushing a commit is recorded, but the plan never takes it…"
+og_image = "social/en/activity-activity-ignored.jpg"
 path = "en/activity/activity-ignored/"
 position = [4, 12]
 readers = ["everyone"]
@@ -109,6 +109,22 @@ id = "response-received"
 path = "en/activity/response-received/"
 title = "Response received: your deliberate answer to the challenge"
 
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
+
+[[extra.read_in]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
@@ -187,7 +203,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

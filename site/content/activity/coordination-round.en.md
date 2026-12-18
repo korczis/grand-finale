@@ -20,8 +20,8 @@ kind_singular = "Event"
 lang = "en"
 lead = "The friends' quorum says nobody reached you. The coordinators' agreement says each of them reads the same log. They are two separate safeguards."
 motives = ["One coordinator can hold a delayed or damaged log; agreement among several independent coordinators catches that.", "Any coordinator can say let us wait, and until agreement is reached that stops progress in the round."]
-og_alt = "A coordinators' round: each confirms the same state – A Grand Finale card illustrating the made-up people the page is for: Before an effect comes anywhere near, independent coordinators must confirm…"
-og_image = "social/en/activity-coordination-round.png"
+og_alt = "A coordinators' round: each confirms the same state – A Grand Finale card picturing the made-up people the page is for: Before an effect comes anywhere near, independent coordinators must confirm in…"
+og_image = "social/en/activity-coordination-round.jpg"
 path = "en/activity/coordination-round/"
 position = [9, 12]
 readers = ["everyone"]
@@ -209,6 +209,18 @@ description = "After the friends' window the plan counts how many distinct frien
 id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
+
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.read_in]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
 
 [[extra.related]]
 key = "people"

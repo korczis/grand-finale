@@ -15,8 +15,8 @@ facet_text = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Stav: simulováno · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory…"
-og_image = "social/cs/facet-release-status-simulated.png"
+og_alt = "Stav: simulováno · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory…"
+og_image = "social/cs/facet-release-status-simulated.jpg"
 path = "konektory/predani/stav/simulovano/"
 readers = ["everyone"]
 title_tag = "Stav: simulováno · Konektory předání · Grand Finale"
@@ -183,7 +183,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.items]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -223,6 +223,11 @@ value = "documented"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "own-rules"

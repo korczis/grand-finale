@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
-og_alt = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Očištěný soubor důkazů s otisky ke každému souboru…"
-og_image = "social/cs/connector-public-evidence-archive.png"
+og_alt = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Očištěný soubor důkazů s otisky ke každému souboru…"
+og_image = "social/cs/connector-public-evidence-archive.jpg"
 path = "konektory/predani/verejny-archiv-dukazu/"
 readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmíne
 view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
+
+[extra.article]
+characters = 4088
+checklist = ["Ke každému souboru napiš, kolik lidí k němu mělo přístup. Kde je jich pár, tam se zastav.", "Zkus z vyčerněného dokumentu zkopírovat text. Když to jde, jména v něm pořád jsou.", "Vyřaď všechno, co jen dokresluje a nic nedokazuje.", "Originály nech u právníka a do výběru dávej jen kopie.", "Zeptej se právníka, co se stane tobě i ostatním, když veřejně nevyjde nic."]
+minutes = 4
+outside = ["https://oznamovatel.justice.cz/", "https://www.transparency.cz/"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "funkce/sifrovany-balik/"
+title = "Předání šifrovaného balíku"
+
+[[extra.article.links]]
+path = "simulace/nedosazena-shoda-uzlu/"
+title = "Simulace: Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "lide/provozovatel/"
+title = "Provozovatel: plán hostuje, ale nerozhoduje"
+
+[[extra.article.links]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.article.links]]
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.article.questions]]
+a = "Ano, ale ne na ploše domácího počítače. Otisk začerněné kopie na originál nesedí, takže u soudu nebo úřadu bude potřeba obojí. Ulož originál u právníka a sepište spolu, co je zakryté a proč."
+q = "Mám si nechat originály, když jsou jména začerněná?"
+
+[[extra.article.questions]]
+a = "Neřeš to plánem. Řekni to hned právničce a zvaž i policii, a nikomu nepotvrzuj, kolik kopií máš a kde. Plán jde zablokovat a před vyhrožováním tě neochrání. Otevřeně to přiznává stránka o [roli protivníka](/grand-finale/lide/protivnik/)."
+q = "Co když mi někdo vyhrožuje, že archiv nesmí vyjít?"
+
+[[extra.article.sections]]
+body = """
+Ondra má složku s kopiemi faktur a láká ho vystavit ji celou, ať si každý udělá obrázek sám. Vypadá to poctivě. Jenže cizí člověk v hromadě souborů příběh nenajde. Zato v ní snadno najde účetní, která jen přepisovala čísla.
+
+Zkus to obráceně. Polož na stůl jediný list a řekni nahlas, co dokazuje. Další přidej, jen když bez něj ta věta nestojí. Obvykle skončíš u tenkého svazku, ve kterém dokážeš odpovědět za každé jméno. Zbytek nemusí zmizet. Jen nemá co dělat na internetu.
+
+S tenkým svazkem se i s právničkou Leou mluví jinak. Může říct: tenhle list chce úřad, tenhle soud a tenhle veřejnosti nic nepoví. Možná z toho vyjde, že k nápravě není potřeba zveřejnit vůbec nic. Pro lidi, jejichž jména ve fakturách stojí, je to ta nejmírnější cesta, a proto má dostat přednost. Jak takové [soukromé předání dokumentů](/grand-finale/konektory/predani/predani-soukromych-dokumentu/) má fungovat, je popsané zvlášť."""
+id = "article-day"
+title = "Nejdřív jeden list, potom možná druhý"
+
+[[extra.article.sections]]
+body = """
+Na tuhle otázku má odpovědět Lea a záleží na ní skoro vše. Když ano, stačí [krátké prohlášení](/grand-finale/konektory/predani/zverejneni-dokumentu/) a věta, že podklady leží u právničky. Veřejnost ví dost, vyšetřovatel ví, kde se ptát, a žádná kolegyně nehledá svoje jméno ve vyhledávači.
+
+O penězích z dotací má navíc někdo rozhodovat z úřední povinnosti a listiny patří nejdřív jemu. V Česku přijímá podněty [ministerstvo spravedlnosti na webu pro oznamovatele](https://oznamovatel.justice.cz/). S úvahou, kam se obrátit, můžeš začít i u [Transparency International](https://www.transparency.cz/). Bude to trvat a výsledek ti nikdo neslíbí, ale nevystavíš tím nikoho davu.
+
+Veřejný archiv přichází na řadu, až když úřad i redakce mlčí nebo jsou samy součástí potíží. A i tehdy jen tehdy, když každý soubor obstojí sám. Budou ho číst obě strany. Kdo chce tvůj případ shodit, začne u nejslabšího listu, ne u nejsilnějšího."""
+id = "article-choose"
+title = "Obstojí věc i bez veřejných příloh?"
+
+[[extra.article.sections]]
+body = """
+Dvě jména jsou začerněná a archiv vypadá čistě. Zbývá něco, co na žádné stránce nestojí. Fakturu měla v ruce účtárna, smlouvu vedení, výpis z banky jen pár lidí. Kdo viděl všechno troje? Firma nemusí číst ani řádek. Porovná přístupy a zbude jí jméno nebo dvě. Ondra s tím možná počítá. Kolega od vedlejšího stolu, který měl stejná práva a o ničem neví, ne.
+
+Posuzuj proto celek, ne jen jednotlivé listy: kdo mohl mít právě tuhle sbírku? Někdy stačí jeden soubor vynechat. Když nepomůže ani to, archiv vyjít nemá.
+
+Zrádné je i samo černění. Obdélník nakreslený přes jméno ho v mnoha souborech jen zakryje a text pod ním jde dál zkopírovat. Otisky takovou chybu věrně potvrdí: každý má zaručeně tu verzi, ve které jméno zůstalo. A [odvolání, které přijde až po účinku](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), už nikomu nepomůže."""
+id = "article-trouble"
+title = "Seznam souborů je seznam podezřelých"
+
+[[extra.article.sections]]
+body = """
+Veřejný archiv je pouhý návrh a nezná ho ani simulace. Podpis právničky jako poslední podmínka neexistuje a na stavbu čeká i [předání šifrovaného balíku](/grand-finale/funkce/sifrovany-balik/). Skutečné důkazy sem proto nedávej. Přehrát si můžeš, co následuje, když [se servery neshodnou](/grand-finale/simulace/nedosazena-shoda-uzlu/): ticho sedí, [přátelé](/grand-finale/slovnik/#friend) podepsali, a přesto neodejde nic. Všimni si i druhé strany. Kdyby na těch listinách závisel něčí osud, zastavený [plán](/grand-finale/slovnik/#plan) ho nezachrání. Potřebuješ k nim tedy i cestu, která vede přes člověka.
+
+Na čištění se dá cvičit bez rizika. Vezmi starý účet za elektřinu, začerni adresu a pošli ho kamarádovi s úkolem zjistit ji. Ať zkusí kopírování, vlastnosti souboru i starší verze. Budete o tom vědět víc než po přečtení návodu.
+
+S opravdovou složkou pak zajdi za právníkem osobně. Ujasni si také, [kdo by obsah mohl číst po cestě](/grand-finale/lide/provozovatel/), a srovnej svou situaci s [Petřiným důvěrným balíkem](/grand-finale/pro-koho/whistlebloweri/). Ten měl jmenované příjemce a veřejnost mezi nimi nebyla."""
+id = "article-today"
+title = "Cvič na starém účtu za elektřinu"
 
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
@@ -233,21 +320,21 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#zverejnit-pripraveny-obsah"
 title = "Zveřejnit připravený obsah"
 
 [extra.text]
-configure = ["Vyber jen to, co je pro věc nutné, a ke každému souboru spočítej otisk.", "Odstraň metadata, začerni tváře, jména a podrobnosti, podle kterých by šlo poznat zdroje.", "Nastav nejdřív soukromé předání právníkovi nebo redakci.", "Vyžaduj pro zveřejnění nezávislé potvrzení od příjemce soukromé kopie.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane."]
+configure = ["Vyber jen to, co je pro věc nutné, a ke každému souboru spočítej otisk.", "Odstraň metadata, začerni tváře, jména a podrobnosti, podle kterých by šlo poznat zdroje.", "Předání právníkovi nebo redakci dej do vlastního plánu s kratším oknem; jeden cyklus dnes provede jediný účinek.", "Vyžaduj pro zveřejnění nezávislé potvrzení od příjemce soukromé kopie.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tady záleží nejvíc: bez shody se nic nezveřejní. Samotné zveřejnění archivu simulace zatím nemodeluje."
 failure = "Když archiv soubory odmítne nebo je nedostupný, důkazy zůstanou nezveřejněné a plán zapíše proč. Když přestane odpovídat během nahrávání, část důkazů už může být veřejná a plán zapíše, že výsledek nezná. Když se obsah neshoduje s otisky v plánu nebo chybí nezávislé potvrzení, efekt se nespustí."
 inputs = ["schválený plán s pravidlem pro tento efekt", "očištěný archiv s otisky souborů", "nezávislé potvrzení příjemce soukromé kopie"]
@@ -259,9 +346,9 @@ payload = ["očištěné dokumenty, fotky a záznamy", "seznam otisků ke každ�
 permissions = ["Přístup k místu zveřejnění s právem nahrát jen tento archiv.", "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.", "Archiv čeká zašifrovaný a klíč k němu může být rozdělený mezi víc nezávislých lidí."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Nezávislé potvrzení", "Zveřejnění archivu", "Záznam výsledku"]
 retention = "Do neměnného deníku efektů se zapíší otisky souborů, kde archiv vyšel, čas, důkazy, nezávislé potvrzení a odpověď místa zveřejnění. Každý efekt se zapíše jen jednou."
-story = "Ondra pracoval v účtárně firmy a má kopie faktur, které ukazují, kam mizely peníze z dotací. Plán nastaví tak, aby archiv nejdřív soukromě dostala jeho právnička Lea, a veřejně vyšel až s jejím podepsaným souhlasem. Lea při čtení najde v jedné tabulce jména dvou kolegyň, které s ničím neměly nic společného. Ondra je začerní, přepočítá otisky a teprve tu verzi zapíše do plánu."
+story = "Ondra pracoval v účtárně firmy a má kopie faktur, které ukazují, kam mizely peníze z dotací. Chce, aby ho nejdřív prošla jeho právnička Lea a aby bez jejího podepsaného souhlasu nic nevyšlo; takový souhlas zatím existuje jen jako návrh, a tak jí archiv předá sám. Lea při čtení najde v jedné tabulce jména dvou kolegyň, které s ničím neměly nic společného. Ondra je začerní, přepočítá otisky a teprve tu verzi zapíše do plánu."
 story_title = "Důkazy, které nejdřív uvidí právnička"
-threats = "Zveřejnění je nevratné: archiv se stáhne a zrcadlí a pozdější smazání kopie nevrátí. Nejvážnější riziko je ohrožení zdrojů a třetích lidí: jména, tváře, hlasy, poznávací značky, metadata souborů, poloha ve fotkách i jedinečné podrobnosti, které zná jen pár lidí. Někdo tě může nutit, aby archiv vyšel dřív, nebo naopak hrozit tobě či zdrojům, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním, rozdělení klíčů mezi víc nezávislých lidí před druhým. Otisky chrání před podvržením, ale ne před tím, co v souborech je."
+threats = "Zveřejnění je nevratné: archiv se stáhne a zrcadlí a pozdější smazání kopie nevrátí. Nejvážnější riziko je ohrožení zdrojů a třetích lidí: jména, tváře, hlasy, poznávací značky, metadata souborů, poloha ve fotkách i jedinečné podrobnosti, které zná jen pár lidí. Někdo tě může nutit, aby archiv vyšel dřív, nebo naopak hrozit tobě či zdrojům, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním; před druhým by chránilo rozdělení klíčů mezi víc nezávislých lidí, které je zatím jen návrh. Otisky chrání před podvržením, ale ne před tím, co v souborech je."
 timing = "Archiv je veřejný hned po nahrání a jeho kopie se začnou šířit. Plán už nic dalšího nedělá."
 valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů, uplynulé zadržení a navíc nezávislé potvrzení od někoho, kdo archiv dostal soukromě. Když se koordinátoři neshodnou, nic se nestane."
 visibility_note = "Veřejné pro kohokoli. Stažené a zrcadlené kopie zůstanou navždy a smazání je nevrátí."

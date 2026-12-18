@@ -18,8 +18,8 @@ id = "sms-check-in"
 kind = "connector"
 lang = "en"
 lead = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
-og_alt = "SMS check-in: reply with the code from the challenge – A Grand Finale card illustrating the made-up people the page is for: Simulated. The challenge comes as a text message and you reply with the…"
-og_image = "social/en/connector-sms-check-in.png"
+og_alt = "SMS check-in: reply with the code from the challenge – A Grand Finale card picturing the made-up people the page is for: Simulated. The challenge comes as a text message and you reply with the code…"
+og_image = "social/en/connector-sms-check-in.jpg"
 path = "en/connectors/detection/sms-check-in/"
 readers = ["family-friends", "digital-legacy", "conflict-zones", "living-alone", "solo-travellers", "walking-home"]
 role = "transport"
@@ -43,6 +43,97 @@ id = "channel.sms.gateway"
 label = "registered, inert"
 status = "inert"
 summary = "Real SMS. Inert: delivery receipts are not yet a verified observation."
+
+[extra.article]
+characters = 5092
+checklist = ["Turn off message previews on the locked screen, so that the code is not there for anyone walking past.", "Ask your operator what protects your number from being moved to another SIM, and set that protection up.", "Think of the places where you regularly have no signal and compare them with the length of the window.", "Add a way that does not disappear together with the phone.", "Play the gateway outage and notice that nobody asked the friends anything."]
+minutes = 5
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.article.links]]
+path = "en/feedback/unknown-state/"
+title = "Unknown state: the plan does not know, so it stops"
+
+[[extra.article.links]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/simulate/contact-outage/"
+title = "Simulation: Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
+[[extra.article.links]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.article.questions]]
+a = "Your phone suddenly loses the network in a place where it always has one, and restarting does not help. Ring your operator from another phone. Until then, assume that a stranger can read the codes in your messages and can answer with them."
+q = "How would I notice that someone moved my number to their SIM?"
+
+[[extra.article.questions]]
+a = "The plan cannot tell, because with SMS it checks only the code. If you asked for it yourself, it is still your decision. But do not make it a habit. Someone who answers for you regularly will also answer on the day when they know nothing about you."
+q = "Can I read the code out to someone who sends it for me?"
+
+[[extra.article.sections]]
+body = """
+On Fridays Mai walks home from work. The check-in goes out at 22:30 and she has 90 minutes to answer, which takes her exactly to midnight. She can copy the code at a street corner, on the tram or once she is in her own hall. If she manages it, neither her sister nor her flatmate learns that anyone asked. In the story on this site she does not, and both of them get [one simulated notice](/grand-finale/en/use-cases/evening-walk-home/).
+
+Klára uses the same way quite differently. She is asked once every 14 days and has 7 days for it. Her text message can lie there over a weekend, between a note from the dentist and the code for a parcel. It does no harm.
+
+The difference is not in the technology but in what you can afford. With a [window](/grand-finale/en/glossary/#window) for one evening you cannot have your phone off at the cinema. With a window for a whole week you can, though the message is easier to forget. So first settle what the [plan](/grand-finale/en/glossary/#plan) should ask you: whether you got home, or whether you have been in touch at all lately. Mixing the two in one plan does not pay."""
+id = "article-day"
+title = "The same text message, two different lives"
+
+[[extra.article.sections]]
+body = """
+SMS wins where cleverer things fail: at a cottage without data, or on an old phone with buttons. You pay for it in that the number belongs to the operator, and sometimes to your employer. Once you hand it back with the work phone, you lose the way, and the codes may be read by its next owner.
+
+An [e-mail check-in](/grand-finale/en/connectors/detection/email-check-in/) works from any computer, but you may not notice it. A [notification in an app](/grand-finale/en/connectors/detection/mobile-push-check-in/) would sign with a key, so reading the screen over your shoulder would not be enough to answer. But that is still a proposal, while SMS can at least be tried in the simulation.
+
+It is easy to have SMS and e-mail on one phone and take them for two ways. The plan really does count them as two, because it looks at the gateway and at the mail server. But if you leave the phone on a train, you have neither. The plan meanwhile sees two healthy ways and the silence starts to count. A second way makes sense only if you can get to it from somewhere else."""
+id = "article-choose"
+title = "A number that is not quite yours"
+
+[[extra.article.sections]]
+body = """
+You might expect that when you have no signal, the plan takes it for an outage. It does not. It sees that the gateway is passing messages on, and knows nothing of your phone under a rock face. To the plan this is the same as if you held the phone in your hand and kept quiet. Such silence counts.
+
+Tomáš shows the opposite case. For him the gateway itself went down after 2 days, and no report came about the way through Git. Only e-mail stayed verified, the plan wanted two ways of the three, and so it [ended in the unknown state](/grand-finale/en/feedback/unknown-state/). It wrote to nobody, and it does not start again by itself. Mai has a single way in her plan. If SMS could not be verified, her sister and her flatmate would learn nothing at all, not even that the plan has stopped.
+
+The only time to notice is beforehand, over a map. If you know of a place without signal, lengthen the window and sign the new version while you are still at home. A [stand-down sent before the cycle begins](/grand-finale/en/use-cases/planned-absence/) is not counted. And if you come back late, send the code all the same. In a plan that hands something over it [counts right up to the end of the hold](/grand-finale/en/rules/hold-and-stand-down/). The notice to Mai's sister has no such [hold](/grand-finale/en/glossary/#hold), and cannot be taken back."""
+id = "article-trouble"
+title = "The gateway runs, the signal is missing"
+
+[[extra.article.sections]]
+body = """
+This version neither sends nor receives a text message, all of it is only a simulation. Play the [SMS gateway outage](/grand-finale/en/simulate/contact-outage/) in it, and after that a short [lesson on silence and outages](/grand-finale/en/academy/silence-and-uncertainty/). Together they show why the plan would rather stop than guess.
+
+On your phone, though, you can do part of the work now. Look at your locked screen when the next message comes. If the whole text is visible, the colleague at the next desk can see it too, and one day the code would be there as well. Then ring your operator and find out what someone would have to say to move your number to themselves.
+
+For a walk home, an agreement with your sister or flatmate is enough today. Settle by when you will write, and above all what the other person does if nothing comes: first they ring you, then they ring whoever you were with. Without that second half it is only a promise. And in danger you ring the emergency services, [112 across the European Union](https://digital-strategy.ec.europa.eu/en/policies/112), not the plan. What a whole evening like that looks like is described on the page about [walking home at night](/grand-finale/en/for/walking-home-at-night/)."""
+id = "article-today"
+title = "Until there is a gateway"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -218,6 +309,34 @@ use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/telegram-bot-check-in/"
+title = "Check in through a Telegram bot"
+
+[[extra.read_in]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
 [[extra.related]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 family = "detection"
@@ -295,21 +414,6 @@ kind = "evidence type"
 ref = "evidence.response"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
-
-[[extra.tags]]
 id = "stopping"
 path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
@@ -321,7 +425,7 @@ title = "Answer the challenge"
 [extra.text]
 configure = ["Enter your number and confirm the test code.", "Save the number the challenges come from, so you recognise them.", "Choose how often a challenge comes and how long you have to answer.", "Add a second channel, such as email, in case the network goes down."]
 demo = "The contact outage simulation shows the SMS gateway failing after two days. The window then ends not as silence but as unknown, the plan stops and nobody receives anything."
-failure = "When the gateway or the operator fails and the channel observer records it, the silence is not counted against you: the window ends as unknown and the plan pauses. A reply after the window closes is recorded as late and does not confirm the cycle. A message with someone else's or an incomplete code is refused."
+failure = "When the gateway or the operator fails and the channel observer records it, the silence is not counted against you: the window ends as unknown and the plan pauses. A reply after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A message with someone else's or an incomplete code is refused."
 inputs = ["a challenge with a one-time code bound to the plan, cycle and nonce", "your reply carrying that code"]
 interacts = "Usually sits beside email or a phone notification in the same window: a valid answer on any channel is enough. An observer watches the channel's health; without one, silence on SMS is only unknown."
 name = "SMS check-in"
@@ -345,7 +449,7 @@ id = "q1"
 q = "Does it count that the text was delivered?"
 
 [[extra.text.faq]]
-a = "If the channel observer shows the network was down, the window ends as unknown and the plan waits. You can also answer on another channel in your plan."
+a = "If the whole network was down and the channel observer shows it, the window ends as unknown and the plan waits. If only you had no signal, the plan cannot tell and the silence counts. You can also answer on another channel in your plan."
 id = "q2"
 q = "What if I have no signal?"
 

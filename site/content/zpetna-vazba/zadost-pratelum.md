@@ -21,8 +21,8 @@ kind_singular = "Zpětná vazba"
 lang = "cs"
 lead = "Zpráva pro přítele je prosba o kontakt, ne poplach. Říká, co se ví, co se neví a do kdy je potřeba odpovědět. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Mlčení na výzvu může mít sto obyčejných důvodů; přítel je nejrychlejší cesta, jak to zjistit.", "Přítel potřebuje vědět přesně, o co ho plán žádá a do kdy, aby nepanikařil ani nic nepodcenil."]
-og_alt = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když se neozveš a kanály prokazatelně fungovaly, plán požádá přátele…"
-og_image = "social/cs/feedback-friends-asked.png"
+og_alt = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když se neozveš a kanály prokazatelně fungovaly, plán požádá přátele…"
+og_image = "social/cs/feedback-friends-asked.jpg"
 path = "zpetna-vazba/zadost-pratelum/"
 position = [5, 10]
 readers = ["everyone"]
@@ -109,6 +109,18 @@ description = "Když plán nemůže ověřit, že tvé kanály fungovaly po cel�
 id = "unknown-state"
 path = "zpetna-vazba/neznamy-stav/"
 title = "Neznámý stav: plán neví, a proto se zastaví"
+
+[[extra.read_in]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.related]]
 key = "people"

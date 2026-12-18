@@ -15,8 +15,8 @@ facet_text = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal d
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Citlivost: vysoká citlivost · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Únik by ublížil tobě nebo lidem kolem tebe. Proto šifrování, co nejmenší okruh…"
-og_image = "social/cs/facet-detection-sensitivity-high.png"
+og_alt = "Citlivost: vysoká citlivost · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Únik by ublížil tobě nebo lidem kolem tebe. Proto šifrování, co nejmenší okruh…"
+og_image = "social/cs/facet-detection-sensitivity-high.jpg"
 path = "konektory/detekce/citlivost/vysoka-citlivost/"
 readers = ["everyone"]
 title_tag = "Citlivost: vysoká citlivost · Konektory detekce · Grand Finale"
@@ -216,11 +216,6 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
 
 [[extra.use_cases]]
 description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."

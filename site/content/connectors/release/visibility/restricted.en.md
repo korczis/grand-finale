@@ -15,8 +15,8 @@ facet_text = "Who can see what a release produces: only the named recipients, a 
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Who can see it: restricted · Release connectors – A Grand Finale card illustrating the made-up people the page is for: A restricted circle sees the result: a team, administrators or a service with…"
-og_image = "social/en/facet-release-visibility-restricted.png"
+og_alt = "Who can see it: restricted · Release connectors – A Grand Finale card picturing the made-up people the page is for: A restricted circle sees the result: a team, administrators or a service with…"
+og_image = "social/en/facet-release-visibility-restricted.jpg"
 path = "en/connectors/release/visibility/restricted/"
 readers = ["everyone"]
 title_tag = "Who can see it: restricted · Release connectors · Grand Finale"
@@ -501,19 +501,24 @@ path = "en/connectors/release/visibility/public/"
 value = "public"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

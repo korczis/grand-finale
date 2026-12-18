@@ -20,8 +20,8 @@ kind_singular = "Action"
 lang = "en"
 lead = """A friend's strongest voice: "I spoke to them." One such signature is enough to close the cycle quietly."""
 motives = ["You know the plan's author is fine, maybe they just lost their phone, and you do not want the plan to go on for nothing.", "One signature spares the other friends and the plan's author a lot of worry."]
-og_alt = "Attest contact: a friend's signature closes the cycle – A Grand Finale card illustrating the made-up people the page is for: A friend who really reached the plan's author signs it. One valid contact…"
-og_image = "social/en/actions-attest-contact.png"
+og_alt = "Attest contact: a friend's signature closes the cycle – A Grand Finale card picturing the made-up people the page is for: A friend who really reached the plan's author signs it. One valid contact…"
+og_image = "social/en/actions-attest-contact.jpg"
 path = "en/actions/attest-contact/"
 position = [3, 10]
 readers = ["everyone"]
@@ -107,6 +107,42 @@ description = "A friend the plan asked signs that they did not reach the plan's 
 id = "attest-no-contact"
 path = "en/actions/attest-no-contact/"
 title = "Attest no contact: a friend signs that they could not reach"
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.read_in]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
+[[extra.read_in]]
+path = "en/connectors/detection/emergency-contact/"
+title = "An emergency contact in your family reports what they know"
+
+[[extra.read_in]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-codes/"
+title = "Recovery codes and backup keys for the people close to you"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.related]]
 key = "people"

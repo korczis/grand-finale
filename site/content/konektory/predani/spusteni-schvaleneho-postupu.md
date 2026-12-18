@@ -19,8 +19,8 @@ idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání."
-og_alt = "Spuštění předem schváleného automatického postupu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí…"
-og_image = "social/cs/connector-authorized-workflow.png"
+og_alt = "Spuštění předem schváleného automatického postupu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí…"
+og_image = "social/cs/connector-authorized-workflow.jpg"
 path = "konektory/predani/spusteni-schvaleneho-postupu/"
 readers = ["self-hosters", "whistleblowers"]
 reversibility = "irreversible"
@@ -37,6 +37,97 @@ title_tag = "Spuštění předem schváleného automatického postupu · Grand F
 view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[extra.article]
+characters = 4367
+checklist = ["Napiš krok jednou větou, která začíná slovem „přestane“. Když to nejde, nejspíš patří člověku.", "Vyškrtni všechno, co maže. Zamknout nebo zastavit skoro vždycky stačí.", "Spusť krok na zkušební kopii a nech zapnutý i hlídač, který služby sám startuje.", "Sepiš, komu krok uškodí, kdyby se spustil omylem, a čím to napravíš.", "Připrav text, který zákazníci uvidí na místě vypnuté služby."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
+[[extra.article.links]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.article.links]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
+
+[[extra.article.links]]
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/nedosazena-shoda-uzlu/"
+title = "Simulace: Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.article.questions]]
+a = "Technicky by mohl, ale nedávej mu to. Jestli se bojíš cizích očí, data zašifruj už dnes a klíč si nech. Smazání po omylu nevrátíš a možná patří i lidem, kteří ti je jen svěřili, nebo je musíš podle zákona nějakou dobu uchovat."
+q = "Může postup smazat data, aby se k nim nikdo nedostal?"
+
+[[extra.article.questions]]
+a = "V jednom plánu ne, [cyklus](/grand-finale/slovnik/#cycle) dnes končí nejvýš jedním [účinkem](/grand-finale/slovnik/#action) a po něm plán skončí. Zprávu pro uživatele proto napiš předem a dej ji přímo do kroku jako text na stránce, která zůstane místo služby."
+q = "Dá se naplánovat nejdřív zpráva a potom vypnutí?"
+
+[[extra.article.sections]]
+body = """
+Řekněme, že provozuješ kurzy na internetu a jednou večer napíšeš krok: web přestane prodávat nové předplatné. Funguje, vyzkoušíš ho a uklidíš. Od té chvíle se ho nikdo nedotkne, protože přece není proč.
+
+Jenže ty dál pracuješ. Ve středu přejmenuješ server. Za měsíc vyměníš platební bránu. Na podzim rozdělíš web na dva. Pokaždé upravíš všechno, co se ozve chybou, a krok neřekne nic. Neběží, tak jak by se ozval. Až by ho [plán](/grand-finale/slovnik/#plan) jednou spustil, zavřel by prodej na adrese, na které už dávno nic není.
+
+Spící postup proto potřebuje budík, obyčejný záznam v kalendáři. Po každé větší změně ho pusť nanečisto a koukni, co by udělal. Kdyby se musel změnit i popis v plánu, [nestačí ho přepsat, musíš ho podepsat](/grand-finale/pravidla/autorizovana-revize/). V běžném týdnu o něm zákazníci nevědí. Ty bys ale měl vědět, kdy naposledy prošel zkouškou, a kdo jiný by to poznal, kdyby ne."""
+id = "article-day"
+title = "Krok spí, systém kolem něj ne"
+
+[[extra.article.sections]]
+body = """
+Když na tuhle otázku nemáš dobrou odpověď, nedávej to stroji. Člověk se zarazí, když uvidí na stole rozdělanou objednávku. Postup ne. Dobré důvody existují dva: nikdo jiný k systému nemá přístup, nebo by čekání na člověka každý den zvětšovalo škodu. Jinak je lepší [předat provoz kolegovi](/grand-finale/konektory/predani/provozni-predani/) a nechat rozhodnutí na něm.
+
+Když má krok udělat cizí systém, třeba krizový protokol organizace, podívej se na [podepsanou zprávu ven](/grand-finale/konektory/predani/webhook-externiho-workflow/). Plán jen oznámí, co nastalo, a druhá strana se rozhodne podle svého. A když těch kroků potřebuješ celou řadu, hledáš [postup obnovy](/grand-finale/konektory/predani/spusteni-postupu-obnovy/).
+
+Teď k ceně. Spuštění zasáhne lidi, kteří o plánu nikdy neslyšeli. Zákazník zaplatil a služba neběží. Autor si na tvém serveru nechal texty a jiné kopie nemá. Vypnutí mu můžeš vysvětlit, smazání ne. Vybírej proto krok, který přestane přijímat nové závazky, a nesahej na to, co už lidem patří."""
+id = "article-choose"
+title = "Proč by to neměl udělat člověk?"
+
+[[extra.article.sections]]
+body = """
+Krok proběhl, služba se zastavila, výsledek zní „hotovo“. O chvíli později běží dál. Nikdo ji nezapnul: udělal to hlídač, kterého máš právě na to, aby spadlé služby zvedal. Splnil svou práci stejně poctivě jako krok tu svoji. V záznamu plánu by přitom stálo, že je vypnuto.
+
+Horší sourozenec téhož je vypnutí napůl. Web už nic neprodává, ale platební brána dál každý měsíc strhává předplatné za službu, která nejede. Tobě to nikdo neřekne, protože stížnosti chodí do schránky, kterou nikdo neotvírá. Takové peníze se vrátit dají, důvěra hůř.
+
+Obojí najdeš zkouškou na kopii, pokud v ní necháš zapnuté i všechno okolo. Nekoukej jen na to, jestli se krok povedl. Přijď se podívat druhý den a zeptej se, co běží a komu se strhly peníze. A počítej s tím, že [plán krok neopakuje](/grand-finale/temata/bezpecne-predani/) ani tehdy, když uvázne v půlce. Než skončí [ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), zastavíš ho jedním podpisem nebo kódem z [výzvy](/grand-finale/slovnik/#challenge). Potom už pomůže jen člověk, který ví, co má dělat ručně."""
+id = "article-trouble"
+title = "Vypnul službu a hlídač ji zase zapnul"
+
+[[extra.article.sections]]
+body = """
+Tenhle konektor je jen návrh. Dnešní verze plány jen simuluje a žádný postup v ní nespustíš ani nanečisto. Krok ale můžeš napsat a začít u jeho mírnější podoby: ať jen vypíše, co by udělal. Takový výpis ukaž někomu, kdo provoz nezná. Když mu nerozumí, nerozuměl by mu ani nástupce v záznamu.
+
+Druhá užitečná věc je vypínač pro člověka. Jedno tlačítko, kterým kolega zastaví prodej, a krátký návod vedle něj. Použiješ ho při výpadku brány, při útoku i na dovolené, a plán k tomu nepotřebuješ. Dost možná zjistíš, že ti tlačítko a dobrý kolega stačí.
+
+Pak si prohlédni běh, ve kterém [servery nenajdou shodu](/grand-finale/simulace/nedosazena-shoda-uzlu/). Všechno ostatní je splněné a stejně se nic nestane. U nevratného kroku je to správný konec. Zkus si ale představit, že na něj někdo čeká, protože mu neběží výplaty. Kdo by mu zavolal? Plán to neudělá, [po zastavení mlčí](/grand-finale/zpetna-vazba/plan-pozastaven/). A jestli chceš, aby pravidlo pro spuštění bylo přísnější než ve vzoru, podívej se, [co smí tvoje vlastní pravidlo](/grand-finale/temata/vlastni-pravidla/)."""
+id = "article-today"
+title = "Nauč krok říkat, co by udělal"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -233,19 +324,14 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
 
 [extra.task]
 path = "konektory/predani/#predat-spravu-nebo-spustit-postup"

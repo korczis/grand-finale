@@ -13,8 +13,8 @@ graph_src = "gen/graph/arch-distributed-coordination.en.json"
 id = "distributed-coordination"
 kind = "architecture"
 lang = "en"
-og_alt = "Distributed coordination: what is simulated and what is a design – A Grand Finale card illustrating the made-up people the page is for: Independent nodes acknowledge the same state; a divided…"
-og_image = "social/en/architecture-distributed-coordination.png"
+og_alt = "Distributed coordination: what is simulated and what is a design – A Grand Finale card picturing the made-up people the page is for: Independent nodes acknowledge the same state; a divided network, a…"
+og_image = "social/en/architecture-distributed-coordination.jpg"
 path = "en/architecture/distributed-coordination/"
 question = "What if the nodes disagree?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -50,7 +50,7 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [[extra.arch_features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -165,6 +165,26 @@ path = "en/"
 [[extra.crumbs]]
 label = "Mechanisms and principles"
 path = "en/architecture/"
+
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.read_in]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-procedure-activation/"
+title = "Starting a recovery procedure when the administrator is gone"
 
 [[extra.sources]]
 path = "crates/gf-engine/src/sim.rs"

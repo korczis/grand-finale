@@ -20,8 +20,8 @@ kind_singular = "Akce"
 lang = "cs"
 lead = "Mlčení něco znamená, jen když víš, že výzva mohla dojít a odpověď se mohla vrátit. Přesně to dokládá záznam o stavu kanálu."
 motives = ["Provozovatel chce, aby výpadek jeho kanálu nikdy nevypadal jako mlčení autora plánu.", "Autor plánu chce mít jistotu, že rozbitý telefon nebo spadlý server nic nespustí."]
-og_alt = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Záznam o stavu kanálu říká, zda doručování fungovalo celé okno. Jen pak…"
-og_image = "social/cs/actions-report-channel-health.png"
+og_alt = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Záznam o stavu kanálu říká, zda doručování fungovalo celé okno. Jen pak…"
+og_image = "social/cs/actions-report-channel-health.jpg"
 path = "akce/nahlasit-stav-kanalu/"
 position = [10, 10]
 readers = ["everyone"]
@@ -170,6 +170,10 @@ id = "simulate-plan"
 path = "akce/vyzkouset-plan/"
 title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
 
+[[extra.read_in]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
@@ -247,7 +251,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

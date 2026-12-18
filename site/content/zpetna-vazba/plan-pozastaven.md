@@ -20,8 +20,8 @@ kind_singular = "Zpětná vazba"
 lang = "cs"
 lead = "Pauza je nejbezpečnější stav, jaký plán má. Nic se v ní nepředá a nikdo nic nedostane. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Když plán neví, má se zastavit, ne hádat.", "Potřebuješ znát důvod, abys věděl, co v nové verzi opravit."]
-og_alt = "Plán pozastaven: bezpečné zastavení s důvodem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav…"
-og_image = "social/cs/feedback-plan-paused.png"
+og_alt = "Plán pozastaven: bezpečné zastavení s důvodem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav…"
+og_image = "social/cs/feedback-plan-paused.jpg"
 path = "zpetna-vazba/plan-pozastaven/"
 position = [10, 10]
 readers = ["everyone"]
@@ -160,6 +160,74 @@ description = "Když plán odpověď, svědectví nebo potvrzení odmítne, řek
 id = "refusal-explained"
 path = "zpetna-vazba/vysvetlene-odmitnuti/"
 title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
+
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.read_in]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.read_in]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.read_in]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.read_in]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.read_in]]
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.read_in]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
+
+[[extra.read_in]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.related]]
 key = "people"

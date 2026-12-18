@@ -1,0 +1,105 @@
+# Distributed node agreement: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš si, kterého omylu se bojíš víc: předčasného předání, nebo žádného.",
+  "U každého serveru zapiš člověka, který ho smí vypnout, a jak ti to dá vědět.",
+  "Domluv postup pro výměnu stroje: nejdřív starý vypnout, potom nový zapnout.",
+  "Řekni správcům, že z deníku uvidí, kdy odpovídáš, a zeptej se, jestli s tím počítají.",
+  "Zahraj si s přáteli kolo shody na papíře, než začneš cokoli instalovat.",
+]
+en.checklist = [
+  "Write down which mistake you fear more: a handover too early, or none at all.",
+  "Beside each server note the person who may switch it off, and how they let you know.",
+  "Agree how a machine is replaced: first switch the old one off, then the new one on.",
+  "Tell the administrators that the log shows them when you answer, and ask if they are ready for that.",
+  "Play a round of agreement with friends on paper before you install anything.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Krabička pod Janinými schody"
+en.title = "The little box under Jana's stairs"
+cs.body = """
+Jana kývla, že u ní může stát jeden z Markových serverů. Dostala krabičku velikosti knihy a strčila ji pod schody vedle vysavače. Od té doby na ni většinou nemyslí. Jen když vypadne proud, vzpomene si, že by ji měla zkontrolovat, a někdy to i udělá.
+
+Přesto na ní něco visí. Server pod schody si vede stejný deník jako ty ostatní, takže by v něm Jana viděla, kdy výzvy odcházejí a kdy na ně Marek odpovídá. Obsah, který se má jednou předat, v něm nenajde. O rytmu jeho života ale ví víc než většina společných známých. To má vědět dřív, než řekne ano, a on taky.
+
+[Koordinátor](guide:coordinator) je tedy víc domluva než stroj. Jana potřebuje vědět, že ho nesmí jen tak odpojit kvůli vysavači, komu zavolat, když začne blikat, a že za jeho podpis neručí svým úsudkem. Server potvrzuje, co je v deníku. Na to, jestli je Marek v pořádku, se Jany takhle nikdo neptá.
+"""
+en.body = """
+Jana agreed that one of Marek's servers could stand at her place. She got a little box the size of a book and pushed it under the stairs next to the vacuum cleaner. Since then she hardly thinks about it. Only when the power fails does she remember that she ought to check it, and sometimes she even does.
+
+Still, something hangs on it. The server under the stairs keeps the same log as the others, so Jana could see in it when check-ins go out and when Marek answers them. The content that is to be handed over one day is not there. But about the rhythm of his life she knows more than most of their friends. She should know that before she says yes, and so should he.
+
+So a [coordinator](guide:coordinator) is more an agreement than a machine. Jana needs to know that she must not just unplug it for the vacuum cleaner, whom to ring when it starts blinking, and that she does not vouch for its signature with her own judgement. The server confirms what is in the log. Nobody is asking Jana in this way whether Marek is all right.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Který omyl by tě mrzel víc?"
+en.title = "Which mistake would you regret more?"
+cs.body = """
+Předat příliš brzy, nebo nepředat vůbec. Počet serverů a potřebných hlasů není technický detail, je to odpověď na tuhle otázku. Když budeš chtít shodu všech, předčasné předání ztížíš, ale stačí jedna vytažená zástrčka a nestane se nic. Když ti bude stačit jediný hlas, zástrčka nevadí, zato za všechny servery rozhodne kterýkoli stroj sám. Podpisy přátel ani ochrannou lhůtu tím neobejde, ale tahle pojistka je pryč.
+
+Vzorové plány volí dva ze tří serverů. Jeden se smí rozbít a jeden sám nic neprosadí. Pro rodinné fotografie, jaké předává [Jana v jiném příběhu](use_case:archive-handover), je to rozumný střed. U věcí, jejichž předání nejde vzít zpátky a mohlo by někomu ublížit, přidej radši přísnost než pohodlí.
+
+Dřív než přidáš čtvrtý stroj, zeptej se ale, jestli ti nechybí spíš člověk. Servery se shodnou na deníku, o tobě nevědí nic. To umí jen [svědectví přítele](connector:trusted-friend-attestation). A když tě trápí, že se plán zastavuje kvůli poště, na servery vůbec nedošlo: řeš [hlídání cest](connector:provider-health-observer).
+"""
+en.body = """
+Handing over too early, or not at all. The number of servers and of votes needed is no technical detail, it is the answer to that question. If you ask for all of them to agree, you make an early handover harder, but one pulled plug is enough and nothing happens. If a single vote is enough for you, the plug does not matter, but any one machine decides for all the servers. It does not get round the friends' signatures or the hold, but this safeguard is gone.
+
+The sample plans choose two of three servers. One may break, and one alone gets nothing through. For family photographs of the kind that [Jana hands over in another story](use_case:archive-handover) that is a sensible middle. For things whose handover cannot be undone and could hurt somebody, add strictness rather than comfort.
+
+But before you add a fourth machine, ask whether what you lack is not a person. Servers agree on the log, about you they know nothing. Only a [friend's attestation](connector:trusted-friend-attestation) can do that. And if your worry is that the plan keeps stopping because of the mail, it never got as far as the servers: deal with [watching the ways](connector:provider-health-observer).
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Dvojník, který zůstal zapnutý"
+en.title = "The double that was left switched on"
+cs.body = """
+Krabička pod schody zestárne a Marek pošle Janě novou. Obnoví do ní zálohu i s podpisovým klíčem, nový stroj naběhne a všechno vypadá dobře. Starý ale Jana nevypne, protože ji o to nikdo nepožádal. Teď běží dva servery s jedním klíčem. Ten starý se zasekl na dávném stavu deníku.
+
+Hlas navíc tím Marek nezískal, protože plán počítá různé koordinátory, ne krabičky. Získal něco horšího. Když jednou dojde na kolo shody a starý stroj podepíše svůj zastaralý pohled dřív, než se shodnou dva, [rozpor ukončí celé kolo](rule:node-agreement). V dalším kole to může udělat znovu. Podpis je pravý, takže nikdo nepodezírá útok, a Jana přísahá, že její server běží. Běží, dokonce dvakrát.
+
+Poznávací znamení je jedno jméno se dvěma různými odpověďmi v deníku. Pořadí při výměně je proto důležitější než rychlost: starý vypnout, teprve potom zapnout nový. Nebo dát novému stroji vlastní klíč a podepsat novou verzi plánu. Jak vypadá kolo, které pokazí opožděný pohled, ukazuje [obnova po ztrátě spojení](use_case:recovery-after-outage).
+"""
+en.body = """
+The little box under the stairs grows old and Marek sends Jana a new one. He restores the backup to it, signing key included, the new machine starts and everything looks fine. But Jana does not switch the old one off, because nobody asked her to. Now two servers are running with one key. The old one is stuck at a state of the log from long ago.
+
+Marek has not gained an extra vote, because the plan counts different coordinators, not boxes. He has gained something worse. When it one day comes to a round of agreement and the old machine signs its outdated view before two have agreed, the [contradiction ends the whole round](rule:node-agreement). In the next round it may do so again. The signature is genuine, so nobody suspects an attack, and Jana swears that her server is running. It is, twice over.
+
+The telltale sign is one name with two different answers in the log. So when you replace a machine, order matters more than speed: switch the old one off, and only then the new one on. Or give the new machine a key of its own and sign a new version of the plan. What a round spoilt by an outdated view looks like is shown by the [recovery after a lost connection](use_case:recovery-after-outage).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Kolo shody s tužkou a papírem"
+en.title = "A round of agreement with pencil and paper"
+cs.body = """
+Skutečné servery, které by se mezi sebou domlouvaly, zatím nejsou. Dnešní verze jejich hlasy jen simuluje, všechny v jednom programu. Princip si ale zahrajete za chvíli.
+
+Tři lidé ze společného chatu si v domluvenou minutu napíšou na papírek poslední zprávu, kterou vidí, a podepíšou se. Pak papírky ukažte. Většinou se shodnete. Zopakujte to, když jeden sedí ve vlaku a druhému se chat ještě nenačetl. Najednou máte před sebou poctivého člověka, který podepsal včerejšek, a hádku, kdo má pravdu. Přesně tohle řeší [kolo koordinátorů](guide:coordination-round), jen bez hádky: neshoda znamená nepokračovat.
+
+Pak si pusťte [běh, ve kterém dva servery mlčí](simulation:no-node-agreement), a tipujte, kdy se plán vzdá. Komu jde o to, aby mu stroj nemohl nikdo zabavit, ať si přečte i stránku pro [oznamovatele](audience:whistleblowers). Co přesně je hotové a co zůstává návrhem, vymezuje [popis shody mezi servery](architecture:distributed-coordination). Dokud je to návrh, nenech na třech krabičkách stát nic, co musí být předáno včas.
+"""
+en.body = """
+There are no real servers yet that would settle things among themselves. Today's version only simulates their votes, all in one program. But you can play out the principle in a few moments.
+
+Three people from a shared chat each write down, at an agreed minute, the latest message they can see, and sign it. Then show the slips. Mostly you will agree. Do it again when one of you is on a train and another's chat has not loaded yet. Suddenly you have an honest person who signed yesterday's state, and an argument over who is right. This is just what a [round of coordinators](guide:coordination-round) settles, only without the argument: disagreement means do not go on.
+
+Then play the [run in which two servers stay silent](simulation:no-node-agreement) and guess when the plan gives up. If your concern is that nobody should be able to seize the machine, read the page for [whistleblowers](audience:whistleblowers) too. What exactly is finished and what remains a design is set out in the [description of agreement among servers](architecture:distributed-coordination). As long as it is a design, let nothing that has to be handed over on time depend on three little boxes.
+"""
+
+[[question]]
+cs.q = "Může správce serveru předání schválně zdržet?"
+en.q = "Can a server's administrator delay a handover on purpose?"
+cs.a = "Může. Stačí, aby jeho stroj podepsal jiný stav dřív, než se ostatní shodnou, a kolo propadne. Sám předání nevynutí, ale zablokovat ho umí. Proto vybírej lidi, kteří by ti řekli do očí, že s plánem nesouhlasí."
+en.a = "They can. It is enough for their machine to sign a different state before the others agree, and the round fails. They cannot force a handover alone, but they can block one. So choose people who would tell you to your face that they disagree with the plan."
+
+[[question]]
+cs.q = "Může být správce serveru zároveň přítel, který podepisuje?"
+en.q = "Can a server's administrator also be a friend who signs?"
+cs.a = "Plán na to chce dva různé klíče, protože každý klíč má jedinou roli. Zakázané to není, jen tím jednomu člověku svěříš dva kusy rozhodnutí. Navíc vidí do deníku a může podepsat, co v něm vyčetl, místo aby ti zavolal."
+en.a = "The plan wants two different keys for that, because each key has a single role. It is not forbidden, but you put two pieces of the decision in one person's hands. Besides, they can see the log and may sign what they read there instead of ringing you."

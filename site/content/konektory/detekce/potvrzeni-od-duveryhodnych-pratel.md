@@ -18,8 +18,8 @@ id = "trusted-friend-attestation"
 kind = "connector"
 lang = "cs"
 lead = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
-og_alt = "Když se neozveš: potvrzení od přátel, kterým věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Přátelé, které sis vybral předem, podepíšou, co o tobě vědí…"
-og_image = "social/cs/connector-trusted-friend-attestation.png"
+og_alt = "Když se neozveš: potvrzení od přátel, kterým věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Přátelé, které sis vybral předem, podepíšou, co o tobě vědí…"
+og_image = "social/cs/connector-trusted-friend-attestation.jpg"
 path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
 readers = ["family-friends", "digital-legacy", "journalists", "conflict-zones", "maintainers-founders", "living-alone", "family-business", "solo-travellers", "human-rights-defenders"]
 role = "attestation"
@@ -37,6 +37,97 @@ description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectv�
 id = "trusted-people"
 path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
+
+[extra.article]
+characters = 4200
+checklist = ["Zeptej se tří lidí zvlášť, co by udělali jako první, kdybys měl vypnutý telefon.", "Vyměň toho, kdo by jen zavolal někomu z ostatních dvou.", "Domluv se, že kdo mění telefon, ozve se ti dřív, než ten starý vymaže.", "Než někam pojedete společně, prodluž si okno, nebo měj v trojici někoho, kdo zůstává doma.", "Dej všem třem čísla na sebe navzájem."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.article.links]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.article.links]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.article.links]]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.article.links]]
+path = "simulace/potvrzeni-pritelem/"
+title = "Simulace: Potvrzení přítelem uzavře cyklus"
+
+[[extra.article.links]]
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.article.questions]]
+a = "Jen když s počtem lidí zvedneš i počet potřebných podpisů. U pěti přátel a dvou podpisů stačí, aby se spletli dva, a ostatní si toho nemusí všimnout. Víc lidí naopak pomáhá při hledání: roste šance, že tě někdo z nich opravdu sežene a [cyklus](/grand-finale/slovnik/#cycle) zavře."
+q = "Je lepší mít přátel v plánu víc než tři?"
+
+[[extra.article.questions]]
+a = "Ano, v žádosti přátelům stojí i to, kdo další ji dostal. Jestli v trojici máš dva lidi, kteří spolu nemluví, řekni jim to předem. Je to mnohem menší trapas než první rozhovor po letech, a ještě kvůli tobě."
+q = "Dozvědí se přátelé, koho dalšího se plán ptá?"
+
+[[extra.article.sections]]
+body = """
+Ben kdysi Janě slíbil, že bude v jejím [plánu](/grand-finale/slovnik/#plan). Dal jí veřejnou půlku svého klíče a vrátil se ke svým starostem. Jana odpovídá sama, a tak se Bena nikdo na nic neptá. Nepřijde mu ani zpráva, že je všechno v pořádku. Za nějakou dobu si na ten slib vzpomene asi tak často jako na náhradní klíče od souseda.
+
+Teď si představ, že si koupí nový telefon. Fotky se přenesou samy, podpisový klíč ne. Nikomu to nevadí až do dne, kdy Jana zmešká [okno](/grand-finale/slovnik/#window). Od té chvíle mají [přátelé](/grand-finale/slovnik/#friend) 3 dny. Ben Janu hned potká v obchodě, chvíli si povídají, a on nemá čím to podepsat.
+
+Nový klíč si vyrobí za chvilku, jenže v plánu pořád stojí ten starý. Vyměnit ho smí jen Jana a pak musí [plán znovu podepsat](/grand-finale/akce/upravit-plan/). Tady to ještě zachrání: stojí přímo před ní, tak ať odpoví sama. Příště nemusí mít takové štěstí."""
+id = "article-day"
+title = "Role, na kterou se dá zapomenout"
+
+[[extra.article.sections]]
+body = """
+Dva podpisy ze tří znějí jako pojistka. Jsou jí ale jen tehdy, když za nimi stojí dvě různé zkušenosti. Vezmi si trojici sestra, švagr a teta. Všichni by jako první vytočili mámu. Plán uvidí tři lidi, ve skutečnosti mluví jedna máma. Splete se ona a spletou se všichni.
+
+U každého jména si proto polož jedinou otázku: jak by mě hledal, kdybych nebral telefon? Dobrá trojice odpoví třikrát jinak. Jeden zajde ke dveřím, druhý se zeptá v práci, třetí zná partu z lezecké stěny. Nemusí to být tři nejbližší lidé, které máš.
+
+Různost něco stojí. Musíš trojici říct o svém životě víc a smířit se s tím, že se mezi sebou neznají. Koho by jako prvního volali z nemocnice, to je [jiná otázka a jiný člověk](/grand-finale/konektory/detekce/nouzovy-kontakt/). Když se bojíš, že by někdo z nich na tvém tichu vydělal, hledej [svědka, který z plánu nic nemá](/grand-finale/konektory/detekce/nezavisly-svedek/). A [servery plánu](/grand-finale/konektory/detekce/shoda-nezavislych-uzlu/) přátele nezastoupí. Porovnají si záznamy, ale zazvonit k tobě nepůjdou."""
+id = "article-choose"
+title = "Kudy by se to dozvěděl každý z nich?"
+
+[[extra.article.sections]]
+body = """
+Nejlepší přátelé mívají společné plány. Dejme tomu, že Jana, Ana, Ben i Cyril odjedou na chatu, kde není signál. Jana [výzvu](/grand-finale/slovnik/#challenge) nevidí a zmešká ji. Cesty k ní přitom fungovaly, a tak plán požádá o pomoc tři lidi. Všichni sedí s Janou u večeře a o žádosti nevědí.
+
+Nepodepíše nikdo, okno přátel skončí a plán se zastaví. Nic se nepředá, což je správně. Jana se ale vrátí domů s plánem, který stojí. Dokud nepodepíše novou verzi, další výzva nepřijde, a [o pauze jí nikdo nenapíše](/grand-finale/zpetna-vazba/plan-pozastaven/). Může si měsíce myslet, že ji plán hlídá.
+
+Poznáš to předem, stačí se podívat na seznam hostů. Jsou na něm všichni tři? Pak prodluž okno ještě před cestou. Co dalšího si promyslet, shrnuje lekce o [rozhodování před delší cestou](/grand-finale/akademie/plan-predem/). Druhá možnost je mít v trojici někoho, kdo s vámi nejezdí a zná číslo na chatu. Jeden takový hovor a [jeden podpis cyklus zavře](/grand-finale/pravidla/atestace-pritele/), i když zbylí dva zrovna myjí nádobí."""
+id = "article-trouble"
+title = "Všichni tři seděli u stejného stolu"
+
+[[extra.article.sections]]
+body = """
+Žádnému skutečnému příteli dnes plán nenapíše, všechno se jen simuluje. Trojici si ale můžeš vybrat a vyzkoušet bez něj. Pošli každému zvlášť stejnou zprávu: „Kdybys mě potřeboval najít a já měl vypnutý telefon, co uděláš jako první?“ Neprozrazuj, že se ptáš i dalších.
+
+Odpovědi si dej vedle sebe. Když dvě vyjdou stejně, máš mezi třemi lidmi dvojníka. Když někdo napíše „to vážně nevím“, chybí mu adresa, číslo do práce nebo jméno sousedky. Doplň mu je hned. To pomůže i tehdy, když žádný plán nikdy mít nebudeš.
+
+Pak si všichni pusťte [den, kdy se plán zeptá Any](/grand-finale/simulace/potvrzeni-pritelem/). Zastavte ho těsně před jejím podpisem a ať každý řekne, co by podepsal on a proč. Většinou se ukáže, že si pod slovem „zastihl“ někdo představuje přečtenou zprávu a jiný rozhovor. To je přesně věc, kterou je lepší vyjasnit u piva než s termínem za zády. Kdo si to chce projít sám, začne u [lidí, kterým věříš](/grand-finale/temata/lide-kterym-veris/)."""
+id = "article-today"
+title = "Tři stejné zprávy za jeden večer"
 
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
@@ -394,7 +485,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -574,7 +665,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -873,6 +964,14 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.read_in]]
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+
 [[extra.related]]
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
 family = "detection"
@@ -954,16 +1053,6 @@ id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
 [extra.task]
 path = "konektory/detekce/#dolozit-stav-clovekem-nebo-dokumentem"
 title = "Doložit stav člověkem nebo dokumentem"
@@ -971,7 +1060,7 @@ title = "Doložit stav člověkem nebo dokumentem"
 [extra.text]
 configure = ["Vyber přátele a domluv se s nimi, co od nich čekáš.", "Zaregistruj jejich veřejné klíče.", "Stanov, kolik z nich se musí shodnout, než plán pokročí.", "Vyzkoušej v simulaci, jak přítel potvrdí, že tě zastihl."]
 demo = "Simulace potvrzení od přítele ukáže, jak Jana podepíše, že s tebou mluvila, a cyklus se uzavře, i když jsi sám na výzvu nestihl odpovědět."
-failure = "Když se přátelé neozvou nebo se jejich odpovědi rozcházejí, shoda nevznikne a plán čeká. Ticho přátel nikdy neznamená, že se ti něco stalo; znamená jen, že nevíme."
+failure = "Když se přátelé neozvou, shoda nevznikne a plán nepokročí. Když se odpovědi rozcházejí, rozhoduje „zastihl jsem“: tolik takových podpisů, kolik plán žádá, cyklus uzavře. Ticho přátel nikdy neznamená, že se ti něco stalo; znamená jen, že nevíme."
 inputs = ["výzva pro přítele s otiskem plánu, číslem cyklu a nonce", "podepsaná odpověď přítele: zastihl, nebo nezastihl"]
 interacts = "Navazuje na okno, které zůstalo bez odpovědi. Výsledek je jeden z důkazů, které plán vyhodnocuje; účinky spouští až plán podle vlastních pravidel. Doplňuje ho nezávislý svědek, jehož hlas nepatří nikomu z obdarovaných."
 name = "Potvrzení od důvěryhodných přátel"
@@ -985,7 +1074,7 @@ story = "Marek je tři týdny na horách bez signálu a na dvě výzvy neodpoví
 story_title = "Jana to ví první"
 threats = "Jeden přítel se může mýlit, nechat se oklamat nebo jednat ve vlastním zájmu, proto rozhoduje shoda několika z nich. Kdo ukradne příteli klíč, může podepsat za něj; ani tehdy nezíská víc než jeden hlas. Potvrzení přátel není povolení: neříká, že jsi mrtvý, jen že tě nezastihli. Co se stane potom, rozhoduje plán podle pravidla každého účinku, s ochrannou lhůtou, během níž tvé podepsané odvolání vyhrává."
 timing = "Přátelé dostanou výzvu až po zavřeném okně bez tvé odpovědi a mají na ni vlastní lhůtu. Počítají se jen odpovědi, které hostitel přijal v této lhůtě."
-valid = "Platí jen odpověď podepsaná klíčem přítele, kterého jsi zaregistroval předem, a vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas, kdy ji přijal hostitel plánu. Na tom, že tě nezastihli, se musí shodnout aspoň tolik přátel, kolik plán vyžaduje; jedno potvrzení, že jsi v pořádku, stačí k uzavření cyklu."
+valid = "Platí jen odpověď podepsaná klíčem přítele, kterého jsi zaregistroval předem, a vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas, kdy ji přijal hostitel plánu. Na tom, že tě nezastihli, se musí shodnout aspoň tolik přátel, kolik plán vyžaduje; k uzavření cyklu ve vzorových plánech stačí jeden podpis, že tě někdo zastihl."
 what = "Když se v okně neozveš, plán se zeptá přátel, které sis do něj sám zapsal. Každý z nich podepíše jednoduchou odpověď: zastihl jsem ho, nebo jsem ho nezastihl. Jedno potvrzení, že jsi v pořádku, cyklus uzavře. Aby plán pokračoval dál, musí se na tom, že tě nikdo nezastihl, shodnout předem stanovený počet přátel."
 who = "Pro každého, kdo má pár lidí, kteří by si všimli, že zmizel: rodinu, blízké kamarády, kolegy z redakce. Hodí se i tam, kde ti technika může vypadnout, ale lidé kolem tebe zůstávají."
 

@@ -15,8 +15,8 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Skupina: Klíče a přístupy · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přístupy, které tě přežijí: hesla, klíče, tokeny a kódy pro obnovu. Tajemství…"
-og_image = "social/cs/facet-release-group-secrets.png"
+og_alt = "Skupina: Klíče a přístupy · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Přístupy, které tě přežijí: hesla, klíče, tokeny a kódy pro obnovu. Tajemství…"
+og_image = "social/cs/facet-release-group-secrets.jpg"
 path = "konektory/predani/skupina/klice-a-pristupy/"
 readers = ["everyone"]
 title_tag = "Skupina: Klíče a přístupy · Konektory předání · Grand Finale"
@@ -350,6 +350,11 @@ title = "Tvoje pravidla a meze"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
