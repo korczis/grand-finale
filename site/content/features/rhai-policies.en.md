@@ -61,4 +61,4 @@ path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 +++
-Your rule only proposes what comes next; the plan decides what may happen. A rule cannot send anything, read from the internet or look at a clock, and when it fails the plan treats that as unknown and waits. The rule is part of the signed plan, so nobody can swap it quietly.
+Your rule only proposes what comes next; the [plan](/grand-finale/en/glossary/#plan) decides what may happen. A rule cannot send anything, read from the internet or look at a clock, and when it fails the plan treats that as [unknown](/grand-finale/en/glossary/#unknown) and waits. The rule is part of the signed plan, so nobody can swap it quietly.

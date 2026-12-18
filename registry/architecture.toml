@@ -137,14 +137,14 @@ en.question = "What from the ecosystem does Grand Finale actually use?"
 cs.body = """
 **AlgoGlyph** (MIT, github.com/korczis/algoglyph, revize `bc0e3f06`): crate `algoglyph-kernels` s funkcí `workflow` je připnutá závislost; validátor jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
 
-**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): repozitář je pod jeho dohledem: vrstva `.ai/` (manifest `ai-repository/v1`, politika, pravidla), projekce `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, životní cyklus úkolů a záznamy rozhodnutí. Běhová integrace (Grand Finale jako zdroj důkazů pro Majordomus) je návrh v ADR 0010.
+**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): repozitář je pod jeho dohledem: vrstva `.ai/` (manifest `ai-repository/v1`, `policy.yaml`, pravidla), projekce `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, životní cyklus úkolů a záznamy rozhodnutí. Běhová integrace (Grand Finale jako zdroj důkazů pro Majordomus) je návrh v ADR 0010.
 
 **Prismatic**: veřejný znovupoužitelný kontrakt pro tuto doménu se nenašel (jediný veřejný balík je Elixir SDK pro jiné API). Žádné tvrzení „powered by Prismatic“; hranice adaptéru a issue zůstávají otevřené.
 """
 en.body = """
 **AlgoGlyph** (MIT, github.com/korczis/algoglyph, revision `bc0e3f06`): the `algoglyph-kernels` crate with its `workflow` feature is a pinned dependency; the validator uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
 
-**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): the repository is supervised by it: the `.ai/` layer (manifest `ai-repository/v1`, policy, rules), the `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` projections, the task lifecycle and decision records. A runtime integration (Grand Finale as an evidence source for Majordomus) is a design in ADR 0010.
+**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): the repository is supervised by it: the `.ai/` layer (manifest `ai-repository/v1`, `policy.yaml`, rules), the `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` projections, the task lifecycle and decision records. A runtime integration (Grand Finale as an evidence source for Majordomus) is a design in ADR 0010.
 
 **Prismatic**: no public reusable contract for this domain was found (the only public package is an Elixir SDK for another API). No "powered by Prismatic" claim; the adapter boundary and the issue stay open.
 """

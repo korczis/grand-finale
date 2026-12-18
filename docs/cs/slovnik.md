@@ -10,15 +10,18 @@ web, a definici jednou větou. Názvy v `kódu` jsou identifikátory a nepřekl�
 
 ## Lidé a role
 
+<!-- glossary:begin people (generated from registry/glossary.toml) -->
 | Česky | Anglicky | Definice |
 |---|---|---|
 | principál | principal | Člověk, kterému plán patří: předem rozhodl, co se má stát, a jen on smí plán autorizovat, potvrzovat výzvy a odvolat účinek. |
 | přítel, důvěryhodný kontakt | friend, trusted contact | Registrovaná osoba s vlastním klíčem, kterou se plán zeptá, zda principála zastihla, když se principál neozve. |
 | ověřovatel | verifier | Kdokoli, jehož podepsaná prohlášení plán přijímá (principál, přítel, koordinátor), vždy s registrovaným veřejným klíčem a rolí. |
 | koordinátor | coordinator | Nezávislý uzel, který potvrzuje, že vidí stejný stav plánu, než smí účinek pokračovat; v této verzi je simulovaný. |
+<!-- glossary:end people -->
 
 ## Plán
 
+<!-- glossary:begin plan (generated from registry/glossary.toml) -->
 | Česky | Anglicky | Definice |
 |---|---|---|
 | plán | plan | Typovaný acyklický graf jednoho cyklu (`grand-finale.plan/v1`), který říká, kdy se ověřuje, koho se systém ptá, jak se důkazy ověřují a co se za jakých podmínek smí stát. |
@@ -29,9 +32,11 @@ web, a definici jednou větou. Názvy v `kódu` jsou identifikátory a nepřekl�
 | kanonický JSON GF-CJ1 | GF-CJ1 canonical JSON | Jednoznačný zápis JSON, nad kterým se počítají otisky a podpisy, aby stejný obsah dal vždy stejné bajty. |
 | politika | policy | Skript v jazyce Rhai, který navrhuje cestu nebo hodnotu v mezích uzlu; rozhoduje a vynucuje vždy Rust hostitel. |
 | validátor | validator | Statická kontrola plánu před spuštěním, která mimo jiné odmítne plán porušující invariant S1. |
+<!-- glossary:end plan -->
 
 ## Cyklus a jeho uzly
 
+<!-- glossary:begin cycle (generated from registry/glossary.toml) -->
 | Česky | Anglicky | Definice |
 |---|---|---|
 | cyklus | cycle | Jedno opakování plánu od výzvy po uzavření; opakování nese uzel `schedule`, nikdy hrana grafu. |
@@ -44,9 +49,11 @@ web, a definici jednou větou. Názvy v `kódu` jsou identifikátory a nepřekl�
 | akce, účinek | action, effect | Předem autorizovaný krok plánu (zpráva, předání, zveřejnění), který má vlastní podmínky a v této verzi je vždy simulovaný. |
 | pauza | pause | Bezpečné zastavení plánu, dokud principál neautorizuje novou revizi. |
 | uzavření cyklu | complete | Konec cyklu: `confirmed` vynuluje počítadlo zmeškání, `missed` ho zvýší. |
+<!-- glossary:end cycle -->
 
 ## Stavy a výsledky
 
+<!-- glossary:begin states (generated from registry/glossary.toml) -->
 | Česky | Anglicky | Definice |
 |---|---|---|
 | ztráta kontaktu | loss of contact | Stav scénáře, kdy plán nedostal platné potvrzení; vede k eskalaci nebo k pauze a nikdy není prohlášením o smrti. |
@@ -59,9 +66,11 @@ web, a definici jednou větou. Názvy v `kódu` jsou identifikátory a nepřekl�
 | ochranná lhůta | hold (grace period) | Čas mezi shodou a účinkem, během kterého může principál účinek ještě zrušit. |
 | odvolání | stand-down | Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená. |
 | invarianty S1 a R1 | safety invariants S1 and R1 | Každá cesta k akci projde ověřeným mlčením a splněnou shodou přátel a nikdy neznámým stavem: S1 to kontroluje validátor staticky, R1 runtime na skutečné cestě (v rozhodovací stopě jako `invariant.r1`). |
+<!-- glossary:end states -->
 
 ## Důkazy a běh
 
+<!-- glossary:begin running (generated from registry/glossary.toml) -->
 | Česky | Anglicky | Definice |
 |---|---|---|
 | log důkazů | evidence log | Jen připisovaný záznam podepsaných důkazů, ve kterém pozici a čas přijetí přiděluje hostitel, nikdy odesílatel. |
@@ -72,6 +81,7 @@ web, a definici jednou větou. Názvy v `kódu` jsou identifikátory a nepřekl�
 | neaktivní adaptér | inert adapter | Skutečný adaptér registrovaný jen jako popis toho, co by potřeboval; odmítne se vytvořit, takže skutečný účinek nevznikne. |
 | simulovaný účinek | simulated effect | Účinek zapsaný do lokální schránky (`effect.simulated_release`, `effect.simulated_notify`), který neopustí proces. |
 | testovací klíč | test key | Veřejně odvoditelný klíč, kterým podepisují fixtures a simulátor; neplatí pro žádnou službu a skutečný plán ho nesmí použít. |
+<!-- glossary:end running -->
 
 ## Stav schopností
 

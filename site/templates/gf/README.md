@@ -24,8 +24,9 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [connector.html](connector.html) | One connector, customer first: what it does for you, who it is for, what counts (or what triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next, a way into the simulation, and its derived status. |
 | [connectors-family.html](connectors-family.html) | One connector family: every connector as a card grouped by its group (complete without JavaScript), plus the explorer (search, facet filters, comparison) from js/gf-atlas.js, whose state lives in the URL. |
 | [connectors.html](connectors.html) | The connector atlas: the two families (detection, release), each with its groups and counts, derived from registry/connectors/*.toml by cargo xtask gen. |
-| [faq.html](faq.html) | FAQ: every question has its own anchor. |
+| [faq.html](faq.html) | FAQ: every question has its own anchor, and every answer names the rule, feature or demonstration it rests on (the generator refuses one that names none). |
 | [feature.html](feature.html) | A feature: its real status, what it does, the plan graph with its node highlighted, its limits and where it is used; the configuration fragment read from the reference plan sits behind the "For engineers" disclosure. |
+| [glossary.html](glossary.html) | The glossary: each term at its own address, with its name in the other language, one definition and the pages that use it (collected by the generator while it links them). |
 | [home.html](home.html) | Customer-first landing. |
 | [how.html](how.html) | How it works: one cycle from the node kinds, the reference plan's graph and its full simulation, all derived. |
 | [list.html](list.html) | A section's index: its items with status or simulated state, from the generated front matter. |

@@ -191,12 +191,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "The end of a window without confirmation."
+text = "The end of a [window](/grand-finale/en/glossary/#window) without [confirmation](/grand-finale/en/glossary/#confirmation)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "At least `min_healthy_channels` channels have continuous healthy-and-complete reports over the whole window and no outage report."
+text = "At least `min_healthy_channels` [channels](/grand-finale/en/glossary/#channel) have continuous healthy-and-complete reports over the whole window and no outage report."
 
 [[extra.table]]
 key = "authority"
@@ -211,12 +211,12 @@ text = "The end of the window."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`elapsed` (verified silence) or `unknown` (pause)."
+text = "`elapsed` ([verified silence](/grand-finale/en/glossary/#verified-silence)) or `unknown` ([pause](/grand-finale/en/glossary/#pause))."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "A provider outage alone never authorizes an effect."
+text = "A provider outage alone never authorizes an [effect](/grand-finale/en/glossary/#action)."
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

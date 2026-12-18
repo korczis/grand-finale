@@ -21,6 +21,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [architecture.toml](architecture.toml) | Technical detail pages (cs /architektura/<slug_cs>/, en /en/architecture/<slug_en>/). |
 | [audiences.toml](audiences.toml) | Audiences ("cílovky"): who a page speaks to. |
 | [features.toml](features.toml) | Features: one page pair each (cs /funkce/<slug_cs>/, en /en/features/<slug_en>/). |
+| [glossary.toml](glossary.toml) | The glossary: each term once, in both languages. |
 | [rules.toml](rules.toml) | Rules: what the runtime enforces. |
 | [site.toml](site.toml) | Site-wide text: the home page, section pages, FAQ and UI strings. |
 | [trace.toml](trace.toml) | Labels for the rule ids the engine writes into a decision trace. |

@@ -95,4 +95,4 @@ path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 +++
-Simulátor odpovídá jen na to, co runtime skutečně zveřejnil (výzvy, eskalace, kola), podepisuje veřejnými testovacími klíči a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.
+Simulátor odpovídá jen na to, co runtime skutečně zveřejnil ([výzvy](/grand-finale/slovnik/#challenge), [eskalace](/grand-finale/slovnik/#escalation), kola), podepisuje veřejnými [testovacími klíči](/grand-finale/slovnik/#test-key) a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`.

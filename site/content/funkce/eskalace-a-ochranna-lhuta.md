@@ -115,4 +115,4 @@ path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 +++
-Když se neozveš, plán se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží ochranná lhůta: tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.
+Když se neozveš, [plán](/grand-finale/slovnik/#plan) se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží [ochranná lhůta](/grand-finale/slovnik/#hold): tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.

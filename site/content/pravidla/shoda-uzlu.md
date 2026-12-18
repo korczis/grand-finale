@@ -154,27 +154,27 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Splněná shoda přátel na bezpečné cestě k akci."
+text = "Splněná [shoda přátel](/grand-finale/slovnik/#quorum) na bezpečné cestě k akci."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Aspoň `threshold` shodných podepsaných potvrzení `proceed` před termínem kola; žádné neshodné ani `hold` dříve."
+text = "Aspoň `threshold` shodných podepsaných [potvrzení](/grand-finale/slovnik/#confirmation) `proceed` před termínem kola; žádné neshodné ani `hold` dříve."
 
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Registrovaní koordinátoři (v této verzi simulované uzly)."
+text = "Registrovaní [koordinátoři](/grand-finale/slovnik/#coordinator) (v této verzi simulované uzly)."
 
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Termín každého kola; počet kol určuje plán."
+text = "Termín každého kola; počet kol určuje [plán](/grand-finale/slovnik/#plan)."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`agreed` pokračuje do ochranné lhůty; jinak další kolo nebo pauza."
+text = "`agreed` pokračuje do [ochranné lhůty](/grand-finale/slovnik/#hold); jinak další kolo nebo [pauza](/grand-finale/slovnik/#pause)."
 
 [[extra.table]]
 key = "exceptions"

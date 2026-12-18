@@ -20,42 +20,147 @@ label = "Home"
 path = "en/"
 
 [[extra.faq]]
-a = "No. A missed reply is a workflow state. The system evaluates only evidence and the rules you set, and pauses when uncertain."
+a = "No. [Loss of contact](/grand-finale/en/glossary/#loss-of-contact) only means that no valid reply arrived. The system evaluates only evidence and the rules you set, and [pauses](/grand-finale/en/glossary/#pause) when uncertain."
 id = "death"
 q = "Does Grand Finale decide that someone died?"
 
+[[extra.faq.sources]]
+description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
+id = "unknown-is-not-silence"
+path = "en/rules/unknown-is-not-silence/"
+status = "implemented"
+title = "Unknown is not silence"
+
+[[extra.faq.sources]]
+description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
+id = "friend-attestation"
+path = "en/rules/friend-attestation/"
+status = "implemented"
+title = "A friend attests under their own identity"
+
 [[extra.faq]]
-a = "No. It is a simulation foundation: every channel and effect is simulated and all data is synthetic. Production key custody, channels and a distributed protocol are designs."
+a = "No. It is a simulation foundation: every [channel](/grand-finale/en/glossary/#channel) and [effect](/grand-finale/en/glossary/#action) is simulated and all data is synthetic. Production key custody, channels and a distributed protocol are designs."
 id = "ready"
 q = "Can I use it today to protect someone at risk?"
 
+[[extra.faq.sources]]
+description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
+id = "safe-path-to-action"
+path = "en/rules/safe-path-to-an-effect/"
+status = "implemented"
+title = "A safe path to an effect"
+
+[[extra.faq.sources]]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
+
 [[extra.faq]]
-a = "Activity can be automated. Only a deliberate reply bound to a fresh challenge counts: the code from the challenge or a signature with your key."
+a = "Activity can be automated. Only a deliberate reply bound to a fresh [challenge](/grand-finale/en/glossary/#challenge) counts: the code from the challenge or a signature with your key."
 id = "activity"
 q = "Why doesn't my commit today count?"
 
+[[extra.faq.sources]]
+description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
+id = "activity-is-not-confirmation"
+path = "en/rules/activity-is-not-confirmation/"
+status = "implemented"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.faq.sources]]
+description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+id = "activity-not-proof"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
 [[extra.faq]]
-a = "A valid reply to this cycle's challenge stands the cycle down any time until the hold ends. After the effect it is only recorded."
+a = "A valid reply to this [cycle's](/grand-finale/en/glossary/#cycle) challenge [stands the cycle down](/grand-finale/en/glossary/#stand-down) any time until the [hold](/grand-finale/en/glossary/#hold) ends. After the effect it is only recorded."
 id = "late"
 q = "What if I answer late?"
 
+[[extra.faq.sources]]
+description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
+id = "hold-and-stand-down"
+path = "en/rules/hold-and-stand-down/"
+status = "implemented"
+title = "The hold and the stand-down"
+
+[[extra.faq.sources]]
+description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+id = "late-reply"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+title = "A late reply stops the cycle"
+
 [[extra.faq]]
-a = "Then silence does not count: if the channels cannot be shown to have worked for the whole window, the state is unknown and the plan pauses."
+a = "Then silence does not count: if the channels cannot be shown to have worked for the whole [window](/grand-finale/en/glossary/#window), the state is [unknown](/grand-finale/en/glossary/#unknown) and the [plan](/grand-finale/en/glossary/#plan) pauses."
 id = "outage"
 q = "What if the SMS gateway or e-mail goes down?"
+
+[[extra.faq.sources]]
+description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
+id = "unknown-is-not-silence"
+path = "en/rules/unknown-is-not-silence/"
+status = "implemented"
+title = "Unknown is not silence"
+
+[[extra.faq.sources]]
+description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+id = "contact-outage"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+title = "Contact outage: unknown, not escalation"
 
 [[extra.faq]]
 a = "A request with its validity, whom they confirm for and what their answer does. They sign under their own identity; their basis stays with them, only a digest is stored."
 id = "friends"
 q = "What do friends see and confirm?"
 
+[[extra.faq.sources]]
+description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
+id = "friend-attestation"
+path = "en/rules/friend-attestation/"
+status = "implemented"
+title = "A friend attests under their own identity"
+
+[[extra.faq.sources]]
+description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+id = "quorum-of-friends"
+path = "en/rules/friends-quorum/"
+status = "implemented"
+title = "Friends' quorum: k distinct friends with distinct keys"
+
 [[extra.faq]]
 a = "An operator holding plaintext and a publishing credential can, which is why per-recipient encryption and threshold key release are the design (ADR 0009)."
 id = "operator"
 q = "Can the operator bypass the rules?"
 
+[[extra.faq.sources]]
+description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
+id = "policy-proposes-host-enforces"
+path = "en/rules/policy-proposes-host-enforces/"
+status = "implemented"
+title = "The policy proposes, the host enforces"
+
+[[extra.faq.sources]]
+description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."
+id = "authorized-revision"
+path = "en/rules/authorized-revision/"
+status = "implemented"
+title = "Only an authorized plan revision runs"
+
 [[extra.faq]]
-a = "Yes. Your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."
+a = "Yes. For the same [scenario](/grand-finale/en/glossary/#scenario) your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."
 id = "same"
 q = "Does the browser give the same result as the command line?"
+
+[[extra.faq.sources]]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
 +++

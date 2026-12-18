@@ -51,4 +51,4 @@ The evaluator `evaluate(plan, log, now)` is a pure function: no clock, randomnes
 
 Rhai (`=1.27.0`, features `no_time`, `no_float`, `only_i64`) has no registered host function, no `eval` and no imports, and has limits on operations, depth and sizes. Any failure is an indeterminate outcome.
 
-No native dynamic library is loaded (ADR 0005): extensions are Rhai modules pinned by the plan digest, later a versioned WASM or subprocess boundary.
+No native dynamic library is loaded (ADR 0005): extensions are Rhai modules pinned by the [plan digest](/grand-finale/en/glossary/#plan-digest), later a versioned WASM or subprocess boundary.

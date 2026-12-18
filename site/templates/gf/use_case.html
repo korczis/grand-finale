@@ -12,9 +12,9 @@
 
 <div class="grid gap-6 md:grid-cols-2">
   <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="sit"><h2 id="sit" class="font-semibold text-heading">{{ trans(key="situation", lang=lang) }}</h2><p class="mt-2 text-body">{{ ex.situation }}</p></section>
-  <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="out"><h2 id="out" class="font-semibold text-heading">{{ trans(key="outcome", lang=lang) }}</h2><p class="mt-2 text-body">{{ ex.outcome }}</p></section>
+  <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="out"><h2 id="out" class="font-semibold text-heading">{{ trans(key="outcome", lang=lang) }}</h2><p class="mt-2 text-body">{{ ex.outcome | markdown(inline=true) | safe }}</p></section>
   <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="act"><h2 id="act" class="font-semibold text-heading">{{ trans(key="actors", lang=lang) }}</h2><ul class="mt-2 list-disc ps-5 text-body">{% for a in ex.actors %}<li>{{ a }}</li>{% endfor %}</ul></section>
-  <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="inp"><h2 id="inp" class="font-semibold text-heading">{{ trans(key="inputs", lang=lang) }}</h2><ul class="mt-2 list-disc ps-5 text-body">{% for a in ex.inputs %}<li>{{ a }}</li>{% endfor %}</ul></section>
+  <section class="rounded-base border border-default bg-neutral-primary p-5" aria-labelledby="inp"><h2 id="inp" class="font-semibold text-heading">{{ trans(key="inputs", lang=lang) }}</h2><ul class="mt-2 list-disc ps-5 text-body">{% for a in ex.inputs %}<li>{{ a | markdown(inline=true) | safe }}</li>{% endfor %}</ul></section>
 </div>
 
 <section class="mt-10" aria-labelledby="tl">

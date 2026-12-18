@@ -12,7 +12,7 @@
   <table class="w-full text-left text-base sm:text-sm text-body">
     <tbody>
       {%- for row in ex.table %}
-      <tr id="{{ row.key }}" class="border-t border-default bg-neutral-primary first:border-t-0"><th scope="row" class="w-48 bg-neutral-secondary-soft px-4 py-3 align-top font-medium text-heading">{{ row.label }}</th><td class="px-4 py-3">{{ row.text }}</td></tr>
+      <tr id="{{ row.key }}" class="border-t border-default bg-neutral-primary first:border-t-0"><th scope="row" class="w-48 bg-neutral-secondary-soft px-4 py-3 align-top font-medium text-heading">{{ row.label }}</th><td class="px-4 py-3">{{ row.text | markdown(inline=true) | safe }}</td></tr>
       {%- endfor %}
     </tbody>
   </table>

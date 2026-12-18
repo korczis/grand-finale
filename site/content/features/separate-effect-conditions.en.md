@@ -118,4 +118,4 @@ path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 +++
-An `action` node carries the effect, its own node-agreement threshold, rounds and hold. A cycle's graph ends in one action today; fanning out into several effects with different conditions is on the roadmap.
+An `action` node carries the [effect](/grand-finale/en/glossary/#action), its own node-agreement threshold, rounds and [hold](/grand-finale/en/glossary/#hold). A [cycle's](/grand-finale/en/glossary/#cycle) graph ends in one action today; fanning out into several effects with different conditions is on the roadmap.

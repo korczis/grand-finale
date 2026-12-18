@@ -156,4 +156,4 @@ path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 +++
-Editor ti ukáže, co z plánu plyne: v jakém pořadí se věci stanou, co je k tomu potřeba a kde se plán sám zastaví. Nic ale nevynucuje; to dělá plán při běhu. Každá změna obsahu zruší původní podpis, takže změněný plán platí, až ho znovu schválíš.
+Editor ti ukáže, co z [plánu](/grand-finale/slovnik/#plan) plyne: v jakém pořadí se věci stanou, co je k tomu potřeba a kde se plán sám zastaví. Nic ale nevynucuje; to dělá plán při běhu. Každá změna obsahu zruší původní podpis, takže změněný plán platí, až ho znovu schválíš.

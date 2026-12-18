@@ -41,7 +41,7 @@ graph_src = "gen/graph/journalist.en.json"
 id = "evidence-verification"
 kind = "feature"
 lang = "en"
-limits = "Watching the health of real channels is still only proposed."
+limits = "Watching the health of real [channels](/grand-finale/en/glossary/#channel) is still only proposed."
 og_alt = "Evidence verification"
 og_image = "social/en/feature-evidence-verification.png"
 path = "en/features/evidence-verification/"
@@ -132,4 +132,4 @@ path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 +++
-Every reply is signed and points at one specific challenge, so nobody can copy it into another cycle or someone else's plan. By email or SMS you answer with a code derived from the challenge. A reply's time is the moment the plan received it; a date the sender writes is never used.
+Every reply is signed and points at one specific [challenge](/grand-finale/en/glossary/#challenge), so nobody can copy it into another [cycle](/grand-finale/en/glossary/#cycle) or someone else's [plan](/grand-finale/en/glossary/#plan). By email or SMS you answer with a code derived from the challenge. A reply's time is the moment the plan received it; a date the sender writes is never used.

@@ -10,6 +10,8 @@
 
 #[path = "connectors.rs"]
 mod connectors;
+#[path = "glossary.rs"]
+mod glossary;
 
 use crate::svg;
 use crate::util::{json_pretty, Out};
@@ -94,6 +96,13 @@ struct HowText {
 #[serde(deny_unknown_fields)]
 struct Faq {
     id: String,
+    /// What the answer rests on: at least one rule, feature or demonstration (a use case).
+    #[serde(default)]
+    rules: Vec<String>,
+    #[serde(default)]
+    features: Vec<String>,
+    #[serde(default)]
+    use_cases: Vec<String>,
     cs: Qa,
     en: Qa,
 }
@@ -325,6 +334,7 @@ struct Registry {
     rules: Vec<Rule>,
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
+    terms: Vec<glossary::Term>,
     connectors: Vec<connectors::Connector>,
 }
 
@@ -344,6 +354,7 @@ impl Registry {
             rules: load::<RuleFile>(root, "registry/rules.toml")?.rule,
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
+            terms: load::<glossary::GlossaryFile>(root, "registry/glossary.toml")?.term,
             connectors: connectors::load(root)?,
         })
     }
@@ -415,6 +426,7 @@ pub enum Kind {
     Architecture,
     ArchPage,
     Faq,
+    Glossary,
     Connectors,
     DetectionConnectors,
     DetectionConnector,
@@ -493,6 +505,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "otazky/"
             } else {
                 "en/faq/"
+            }
+        }
+        Kind::Glossary => {
+            if cs {
+                "slovnik/"
+            } else {
+                "en/glossary/"
             }
         }
         Kind::Connectors => {
@@ -1847,7 +1866,16 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             .site
             .faq
             .iter()
-            .map(|f| json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a}))
+            .map(|f| {
+                let sources: Vec<Value> = f
+                    .rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .chain(f.features.iter().map(|x| ctx.link_feature(x, lang)))
+                    .chain(f.use_cases.iter().map(|u| ctx.link_use_case(u, lang)))
+                    .collect();
+                json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a, "sources": sources})
+            })
             .collect();
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("faq"));
@@ -1868,6 +1896,92 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         });
     }
     pages
+}
+
+/// Links each term at its first use on every technical page, then adds the glossary, where each
+/// term names the pages that use it.
+fn link_terms(ctx: &mut Ctx, pages: &mut Vec<Page>) {
+    let reg = ctx.reg;
+    for lang in LANGS {
+        let home = route(Kind::Glossary, lang, None);
+        let mut uses: BTreeMap<String, Vec<Value>> = BTreeMap::new();
+        for page in pages.iter_mut().filter(|p| p.lang == lang) {
+            // The fields each template prints as Markdown, in the order a reader meets them.
+            let (fields, body): (&[&str], bool) = match page.kind {
+                Kind::How => (&["/intro"], false),
+                Kind::Rule => (&["/table/*/text"], false),
+                Kind::Feature => (&["/limits"], true),
+                Kind::ArchPage => (&[], true),
+                Kind::UseCase => (&["/inputs/*", "/outcome"], false),
+                Kind::Faq => (&["/faq/*/a"], false),
+                _ => continue,
+            };
+            let mut linker = glossary::Linker::new(&reg.terms, lang, &reg.site.base_url, &home);
+            if body {
+                page.body = linker.link(&page.body);
+            }
+            for field in fields {
+                let mut parts = field.trim_start_matches('/').split('/');
+                let Some(value) = parts.next().and_then(|k| page.extra.get_mut(k)) else {
+                    continue;
+                };
+                linker.link_value(value, &parts.collect::<Vec<_>>());
+            }
+            for id in linker.used {
+                uses.entry(id.to_string())
+                    .or_default()
+                    .push(json!({"title": page.title, "path": page.path}));
+            }
+        }
+        let used = uses.keys().cloned().collect();
+        for p in glossary::unused(&reg.terms, lang, &used) {
+            ctx.problem(p);
+        }
+        let mut groups: Vec<&str> = Vec::new();
+        for t in &reg.terms {
+            if !groups.contains(&t.group.as_str()) {
+                groups.push(&t.group);
+            }
+        }
+        let groups: Vec<Value> = groups
+            .iter()
+            .map(|g| {
+                let terms: Vec<Value> = reg
+                    .terms
+                    .iter()
+                    .filter(|t| t.group == *g)
+                    .map(|t| {
+                        json!({"id": t.id, "name": t.get(lang).name, "other": t.get(other(lang)).name,
+                               "definition": t.get(lang).definition,
+                               "uses": uses.get(&t.id).cloned().unwrap_or_default()})
+                    })
+                    .collect();
+                json!({"id": g, "title": reg.ui(lang, &format!("glossary_{g}")), "terms": terms})
+            })
+            .collect();
+        let sections = reg.site.sections.get(lang);
+        let section = |key: &str| sections.get(key).cloned().unwrap_or_default();
+        let mut extra = Map::new();
+        extra.insert("kind".into(), json!("glossary"));
+        extra.insert("groups".into(), json!(groups));
+        pages.push(Page {
+            kind: Kind::Glossary,
+            lang: lang.into(),
+            path: home,
+            alt: route(Kind::Glossary, other(lang), None),
+            title: section("glossary"),
+            description: section("glossary_desc"),
+            template: "gf/glossary.html",
+            weight: Some(10),
+            crumbs: vec![
+                crumb_home(reg, lang),
+                crumb_section(reg, lang, Kind::Faq, "faq"),
+            ],
+            social: social("page", "glossary", lang, section("glossary")),
+            extra,
+            body: String::new(),
+        });
+    }
 }
 
 fn list_page(
@@ -2154,6 +2268,43 @@ fn check_registry(ctx: &mut Ctx) {
             ));
         }
     }
+    // Every answer names what it rests on, and no question is asked twice.
+    let mut asked = BTreeSet::new();
+    for f in &reg.site.faq {
+        if f.rules.is_empty() && f.features.is_empty() && f.use_cases.is_empty() {
+            probs.push(format!(
+                "faq '{}': the answer names no rule, feature or use case it rests on",
+                f.id
+            ));
+        }
+        for (what, ids, known) in [
+            (
+                "rule",
+                &f.rules,
+                reg.rules.iter().map(|x| &x.id).collect::<Vec<_>>(),
+            ),
+            (
+                "feature",
+                &f.features,
+                reg.features.iter().map(|x| &x.id).collect(),
+            ),
+            (
+                "use case",
+                &f.use_cases,
+                reg.use_cases.iter().map(|x| &x.id).collect(),
+            ),
+        ] {
+            for id in ids.iter().filter(|id| !known.contains(id)) {
+                probs.push(format!("faq '{}': unknown {what} '{id}'", f.id));
+            }
+        }
+        for key in [&f.id, &f.cs.q, &f.en.q] {
+            if !asked.insert(key.as_str()) {
+                probs.push(format!("faq '{}': '{key}' is used twice", f.id));
+            }
+        }
+    }
+    probs.extend(glossary::problems(&reg.terms));
     // Translations: the same keys in both languages.
     for (what, m) in [("ui", &reg.site.ui), ("sections", &reg.site.sections)] {
         let cs: BTreeSet<_> = m.cs.keys().collect();
@@ -2307,6 +2458,7 @@ fn config(reg: &Registry) -> String {
             ("simulate", Kind::Simulate),
             ("architecture", Kind::Architecture),
             ("faq", Kind::Faq),
+            ("glossary", Kind::Glossary),
         ]
         .iter()
         .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
@@ -2415,6 +2567,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             page.extra.insert("academy_links".into(), json!(lessons));
         }
     }
+    link_terms(&mut ctx, &mut pages);
     let mut rendered = BTreeMap::new();
     for p in &pages {
         let file = content_file(p.kind, &p.path, &p.lang);
@@ -2435,6 +2588,9 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         expected.insert(file.clone());
     }
     out.write(root, "site/config.toml", &config(&reg))?;
+    let doc = "docs/cs/slovnik.md";
+    let text = std::fs::read_to_string(root.join(doc)).map_err(|e| format!("{doc}: {e}"))?;
+    out.write(root, doc, &glossary::document(&text, &reg.terms)?)?;
     let reference = &ctx.sims["silent-release"];
     out.write(
         root,
@@ -2580,6 +2736,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             "simulate",
             "architecture",
             "faq",
+            "glossary",
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();

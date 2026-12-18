@@ -89,6 +89,10 @@ cs.faq = "Otázky"
 en.faq = "FAQ"
 cs.faq_desc = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé a provozovatel."
 en.faq_desc = "Short answers to common questions about Grand Finale: death, late replies, outages, friends and the operator."
+cs.glossary = "Slovník pojmů"
+en.glossary = "Glossary"
+cs.glossary_desc = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
+en.glossary_desc = "What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the term."
 
 [ui]
 cs.academy_count = "lekcí"
@@ -105,6 +109,24 @@ cs.academy_show_answer = "Zobrazit vysvětlení"
 en.academy_show_answer = "Reveal explanation"
 cs.academy_practice = "Procvič si to v simulaci"
 en.academy_practice = "Rehearse it in the simulator"
+cs.glossary_people = "Lidé a role"
+en.glossary_people = "People and roles"
+cs.glossary_plan = "Plán"
+en.glossary_plan = "The plan"
+cs.glossary_cycle = "Cyklus a jeho uzly"
+en.glossary_cycle = "The cycle and its nodes"
+cs.glossary_states = "Stavy a výsledky"
+en.glossary_states = "States and outcomes"
+cs.glossary_running = "Důkazy a běh"
+en.glossary_running = "Evidence and running"
+cs.glossary_other = "Anglicky"
+en.glossary_other = "In Czech"
+cs.glossary_uses = "Kde se pojem používá"
+en.glossary_uses = "Where the term is used"
+cs.glossary_open = "Význam pojmů vysvětluje slovník"
+en.glossary_open = "The glossary explains the terms"
+cs.faq_sources = "Z čeho odpověď vychází"
+en.faq_sources = "What the answer rests on"
 cs.academy_related = "Související lekce"
 en.academy_related = "Related lessons"
 cs.academy_index = "Všechny lekce"
@@ -738,13 +760,16 @@ en.ev_late = "late"
 
 [[faq]]
 id = "death"
+rules = ["unknown-is-not-silence", "friend-attestation"]
 cs.q = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
 en.q = "Does Grand Finale decide that someone died?"
-cs.a = "Ne. Zmeškaná odpověď je stav pracovního postupu. Systém vyhodnocuje jen důkazy a pravidla, která sis nastavil, a při nejistotě se pozastaví."
-en.a = "No. A missed reply is a workflow state. The system evaluates only evidence and the rules you set, and pauses when uncertain."
+cs.a = "Ne. Ztráta kontaktu znamená jen to, že nepřišla platná odpověď. Systém vyhodnocuje jen důkazy a pravidla, která sis nastavil, a při nejistotě se pozastaví."
+en.a = "No. Loss of contact only means that no valid reply arrived. The system evaluates only evidence and the rules you set, and pauses when uncertain."
 
 [[faq]]
 id = "ready"
+rules = ["safe-path-to-action"]
+features = ["simulator"]
 cs.q = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
 en.q = "Can I use it today to protect someone at risk?"
 cs.a = "Ne. Je to simulační základ: všechny kanály a účinky jsou simulované a data syntetická. Produkční správa klíčů, kanály a distribuovaný protokol jsou návrh."
@@ -752,6 +777,8 @@ en.a = "No. It is a simulation foundation: every channel and effect is simulated
 
 [[faq]]
 id = "activity"
+rules = ["activity-is-not-confirmation"]
+use_cases = ["activity-not-proof"]
 cs.q = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
 en.q = "Why doesn't my commit today count?"
 cs.a = "Aktivita může být automatická. Počítá se jen vědomá odpověď vázaná na čerstvou výzvu: kód z výzvy nebo podpis tvým klíčem."
@@ -759,6 +786,8 @@ en.a = "Activity can be automated. Only a deliberate reply bound to a fresh chal
 
 [[faq]]
 id = "late"
+rules = ["hold-and-stand-down"]
+use_cases = ["late-reply"]
 cs.q = "Co když odpovím pozdě?"
 en.q = "What if I answer late?"
 cs.a = "Platná odpověď na výzvu tohoto cyklu cyklus odvolá kdykoli do konce ochranné lhůty. Po proběhlém účinku se jen zaznamená."
@@ -766,6 +795,8 @@ en.a = "A valid reply to this cycle's challenge stands the cycle down any time u
 
 [[faq]]
 id = "outage"
+rules = ["unknown-is-not-silence"]
+use_cases = ["contact-outage"]
 cs.q = "Co když vypadne SMS brána nebo e-mail?"
 en.q = "What if the SMS gateway or e-mail goes down?"
 cs.a = "Pak se mlčení nepočítá: když nejde doložit, že kanály fungovaly po celé okno, stav je neznámý a plán se pozastaví."
@@ -773,6 +804,7 @@ en.a = "Then silence does not count: if the channels cannot be shown to have wor
 
 [[faq]]
 id = "friends"
+rules = ["friend-attestation", "quorum-of-friends"]
 cs.q = "Co přátelé vidí a co potvrzují?"
 en.q = "What do friends see and confirm?"
 cs.a = "Žádost s platností, za koho potvrzují a co jejich odpověď udělá. Podepisují pod vlastní identitou; jejich důvod zůstává u nich, ukládá se jen otisk."
@@ -780,6 +812,7 @@ en.a = "A request with its validity, whom they confirm for and what their answer
 
 [[faq]]
 id = "operator"
+rules = ["policy-proposes-host-enforces", "authorized-revision"]
 cs.q = "Může provozovatel obejít pravidla?"
 en.q = "Can the operator bypass the rules?"
 cs.a = "Provozovatel s čitelným obsahem a publikačním oprávněním ano, proto je návrhem šifrování pro příjemce a prahové uvolnění klíče (ADR 0009)."
@@ -787,7 +820,8 @@ en.a = "An operator holding plaintext and a publishing credential can, which is 
 
 [[faq]]
 id = "same"
+features = ["simulator"]
 cs.q = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 en.q = "Does the browser give the same result as the command line?"
-cs.a = "Ano. V prohlížeči běží přesně totéž rozhodovací jádro jako při skutečném provozu a výsledek se porovná s výsledkem spočteným předem: musí se shodovat do posledního bitu."
-en.a = "Yes. Your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."
+cs.a = "Ano. Stejný scénář vyhodnocuje v prohlížeči přesně totéž rozhodovací jádro jako při skutečném provozu a výsledek se porovná s výsledkem spočteným předem: musí se shodovat do posledního bitu."
+en.a = "Yes. For the same scenario your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."

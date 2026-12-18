@@ -154,7 +154,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "A met friends' quorum on a safe path to an action."
+text = "A met [friends' quorum](/grand-finale/en/glossary/#quorum) on a safe path to an [action](/grand-finale/en/glossary/#action)."
 
 [[extra.table]]
 key = "conditions"
@@ -164,17 +164,17 @@ text = "At least `threshold` matching signed `proceed` acknowledgments before th
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "Registered coordinators (simulated nodes in this release)."
+text = "Registered [coordinators](/grand-finale/en/glossary/#coordinator) (simulated nodes in this release)."
 
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "Each round's deadline; the plan sets the number of rounds."
+text = "Each round's deadline; the [plan](/grand-finale/en/glossary/#plan) sets the number of rounds."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`agreed` continues into the hold; otherwise another round or a pause."
+text = "`agreed` continues into the [hold](/grand-finale/en/glossary/#hold); otherwise another round or a [pause](/grand-finale/en/glossary/#pause)."
 
 [[extra.table]]
 key = "exceptions"

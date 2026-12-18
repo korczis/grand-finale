@@ -41,7 +41,7 @@ graph_src = "gen/graph/journalist.cs.json"
 id = "evidence-verification"
 kind = "feature"
 lang = "cs"
-limits = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
+limits = "Hlídání zdraví skutečných [kanálů](/grand-finale/slovnik/#channel) je zatím jen návrh."
 og_alt = "Ověření důkazů"
 og_image = "social/cs/feature-evidence-verification.png"
 path = "funkce/overeni-dukazu/"
@@ -132,4 +132,4 @@ path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 +++
-Každá odpověď je podepsaná a odkazuje na jednu konkrétní výzvu, takže ji nikdo nezkopíruje do jiného cyklu ani do cizího plánu. U e-mailu a SMS odpovídáš kódem odvozeným z výzvy. Čas odpovědi určuje okamžik, kdy ji plán přijal; datum, které si odesílatel napíše sám, se nepočítá.
+Každá odpověď je podepsaná a odkazuje na jednu konkrétní [výzvu](/grand-finale/slovnik/#challenge), takže ji nikdo nezkopíruje do jiného [cyklu](/grand-finale/slovnik/#cycle) ani do cizího [plánu](/grand-finale/slovnik/#plan). U e-mailu a SMS odpovídáš kódem odvozeným z výzvy. Čas odpovědi určuje okamžik, kdy ji plán přijal; datum, které si odesílatel napíše sám, se nepočítá.

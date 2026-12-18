@@ -168,12 +168,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Potvrzení přítele během okna přátel."
+text = "[Potvrzení](/grand-finale/slovnik/#confirmation) [přítele](/grand-finale/slovnik/#friend) během [okna](/grand-finale/slovnik/#window) přátel."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Přítel je registrovaný v uzlu; podpis jeho klíčem; správný cyklus, výzva a platnost."
+text = "Přítel je registrovaný v uzlu; podpis jeho klíčem; správný [cyklus](/grand-finale/slovnik/#cycle), [výzva](/grand-finale/slovnik/#challenge) a platnost."
 
 [[extra.table]]
 key = "authority"
@@ -188,7 +188,7 @@ text = "Konec okna pro přátele."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`contact` uzavře cyklus (podle `contact_threshold`); `no_contact` se počítá do shody přátel."
+text = "`contact` uzavře cyklus (podle `contact_threshold`); `no_contact` se počítá do [shody přátel](/grand-finale/slovnik/#quorum)."
 
 [[extra.table]]
 key = "exceptions"

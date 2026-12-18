@@ -106,7 +106,7 @@ text = "Any time."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "Activity `ignored`, link fetch `rejected`; the count is a policy input (the cautious policy sends the contradiction to human review)."
+text = "Activity `ignored`, link fetch `rejected`; the count is a [policy](/grand-finale/en/glossary/#policy) input (the cautious policy sends the contradiction to human review)."
 
 [[extra.table]]
 key = "exceptions"

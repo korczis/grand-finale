@@ -259,7 +259,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/po
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "A branch, escalation or quorum node with a policy call."
+text = "A [branch](/grand-finale/en/glossary/#branch), [escalation](/grand-finale/en/glossary/#escalation) or [quorum](/grand-finale/en/glossary/#quorum) node with a [policy](/grand-finale/en/glossary/#policy) call."
 
 [[extra.table]]
 key = "conditions"
@@ -269,7 +269,7 @@ text = "The answer is a declared route, a value within the node's bounds or a hi
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "The policy source is pinned by the plan digest; a change needs a new authorized revision."
+text = "The policy source is pinned by the [plan digest](/grand-finale/en/glossary/#plan-digest); a change needs a new [authorized revision](/grand-finale/en/glossary/#authorization)."
 
 [[extra.table]]
 key = "deadline"
@@ -279,7 +279,7 @@ text = "When the node is evaluated."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "A valid proposal is used; otherwise `unknown` and a pause."
+text = "A valid proposal is used; otherwise `unknown` and a [pause](/grand-finale/en/glossary/#pause)."
 
 [[extra.table]]
 key = "exceptions"

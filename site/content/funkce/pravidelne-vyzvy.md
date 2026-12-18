@@ -102,4 +102,4 @@ path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 +++
-Periodicitu nese uzel `schedule`, ne hrana grafu: jeden graf popisuje jeden cyklus a plánovač ho opakuje. Každá výzva má vlastní nonce, takže odpověď z minulého cyklu neplatí. Kanály jsou v této verzi simulované; skutečné doručování je registrované jako neaktivní adaptér.
+Periodicitu nese uzel `schedule`, ne hrana grafu: jeden graf popisuje jeden [cyklus](/grand-finale/slovnik/#cycle) a [plánovač](/grand-finale/slovnik/#schedule) ho opakuje. Každá [výzva](/grand-finale/slovnik/#challenge) má vlastní nonce, takže odpověď z minulého cyklu neplatí. [Kanály](/grand-finale/slovnik/#channel) jsou v této verzi simulované; skutečné doručování je registrované jako [neaktivní adaptér](/grand-finale/slovnik/#inert-adapter).
