@@ -457,10 +457,10 @@ paused = "The system stops and waits for a person"
 scheduled = "The first challenge has not come yet"
 
 [extra.enforced.function]
-line = 685
+line = 686
 name = "settled"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L685"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L686"
 
 [extra.enforced.test]
 line = 112

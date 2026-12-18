@@ -175,7 +175,9 @@ for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
       await expect(right.locator('[data-academy-proof] img')).toHaveJSProperty('complete', true);
       expect(await right.locator('[data-academy-proof] img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
       await right.locator('[data-academy-proof-link]').click();
-      const n = new URL(page.url()).searchParams.get('step');
+      await expect(page).toHaveURL(/[?&]step=\d+/);
+      // Read in the page: page.url() may still name the page before, until Playwright hears of the move.
+      const n = await page.evaluate(() => new URLSearchParams(location.search).get('step'));
       const step = page.locator(`[data-step="${n}"]`);
       await expect(step).toHaveAttribute('aria-current', 'step');
       await expect(step.locator('[data-step-label]')).toHaveText(label);
