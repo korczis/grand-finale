@@ -1,0 +1,111 @@
+# Recovery codes: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vygeneruj si u hlavního e-mailu nové kódy a starý soubor ze stažených smaž.",
+  "Vytiskni je pro sebe, nefoť je a heslo drž na jiném místě.",
+  "Použitý kód hned škrtni a podívej se, kolik jich ještě zbývá.",
+  "Zkontroluj záložní telefon a e-mail u účtu, jestli pořád patří tobě.",
+  "Projdi si nanečisto cestu k účtu bez telefonu a bez svého počítače.",
+]
+en.checklist = [
+  "Generate new codes for your main e-mail and delete the old file from your downloads.",
+  "Print them for yourself, do not photograph them, and keep the password in another place.",
+  "Cross out a used code at once and see how many are left.",
+  "Check that the backup phone and e-mail of the account still belong to you.",
+  "Walk through the way into the account without your phone and without your own computer.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Soubor mezi staženými"
+en.title = "A file among the downloads"
+cs.body = """
+Když Eva zapínala u hlavního e-mailu druhý faktor, služba jí ukázala seznam krátkých kódů. Klikla na uložit a soubor zapadl mezi jízdenky a návody k pračce. Dodnes o něm neví. Představ si teď, že jí telefon spadne do vody. Kódy najednou nepotřebuje manžel Tomáš, ale ona.
+
+Na tom je vidět, pro koho ty kódy vlastně jsou. V první řadě pro tebe. Rozbitý nebo ztracený telefon je obyčejná nehoda. Kdo má kódy v pořádku kvůli sobě, má hotovou i půlku práce pro blízké. A kdo by je sám musel hledat, nemá co předat.
+
+Tomáš se přitom nemá nikam přihlašovat jen proto, že je Eva chvíli bez telefonu. Mlčení má spoustu nudných důvodů a [ticho samo není důkaz](lesson:unknown-is-a-state). Dobrý začátek je domluva, že jí nejdřív zavolá k babičce. Kódy patří až na úplný konec řady, ne na její začátek.
+"""
+en.body = """
+When Eva turned on the second factor for her main e-mail, the service showed her a list of short codes. She clicked save, and the file sank among train tickets and the manual for the washing machine. She does not know about it to this day. Now imagine that her phone falls into water. Suddenly it is not her husband Tomáš who needs the codes, but Eva herself.
+
+That shows whom the codes are really for. For you, first of all. A broken or lost phone is an ordinary mishap. Anyone who keeps the codes in order for their own sake has done half the work for the family too. And anyone who would have to search for them has nothing to hand over.
+
+Tomáš, meanwhile, should not sign in anywhere just because Eva is without a phone for a while. Being quiet has plenty of dull reasons, and [silence alone is no proof](lesson:unknown-is-a-state). A good start is an agreement that he first rings her at the children's grandmother's. The codes belong at the very end of the line, not at its beginning.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Co všechno se tím účtem otevře?"
+en.title = "What else does this account open?"
+cs.body = """
+Podle toho se rozhoduj, ne podle toho, jak je účet starý. Hlavní e-mail není jeden účet. Chodí do něj odkazy na nová hesla ke všem ostatním, takže kdo se do něj dostane, projde postupně skoro všude. Tady zkus napřed, co nabízí služba sama: u Googlu [předání vybraných dat](out:google-inactive-account), u Applu [kontakt pro odkaz účtu](out:apple-legacy-contact). Přečti si i meze. Apple třeba píše, že hesla z klíčenky takový kontakt nedostane. Chce po něm také úřední doklad, takže pouhé ticho k přístupu nestačí.
+
+Účet, který otevírá jen sám sebe, je snadný. Předplatné novin stačí zrušit a k tomu kódy nikdo nepotřebuje.
+
+Zbývají ty uprostřed, kde je nutné heslo i kód. Obojí by podle návrhu putovalo v jednom [balíčku pro obnovu](connector:recovery-package). Je to pohodlné a má to cenu: ze dvou zámků se stane jeden. Druhý faktor měl zastavit právě toho, kdo získal heslo. V balíčku leží heslo i kód vedle sebe.
+"""
+en.body = """
+Decide by that, not by how old the account is. Your main e-mail is not one account. Links to new passwords for all the others come to it, so whoever gets in can work their way to almost everything. Here, first try what the service itself offers: with Google the [sharing of selected data](out:google-inactive-account), with Apple a [legacy contact](out:apple-legacy-contact). Read the limits too. Apple, for example, says that such a contact does not get the passwords in your keychain. It also wants an official document from them, so silence alone does not open anything.
+
+An account that opens only itself is easy. A newspaper subscription just needs cancelling, and nobody needs codes for that.
+
+That leaves the ones in between, where both a password and a code are needed. In the design the two would travel in one [recovery package](connector:recovery-package). It is convenient and it has a price: two locks become one. The second factor was meant to stop exactly the person who got hold of the password. In the package, password and code lie side by side.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Klíčky zamčené v autě"
+en.title = "Keys locked inside the car"
+cs.body = """
+Kódy ke správci hesel má Eva uložené ve správci hesel. Kódy k e-mailu poslala sama sobě e-mailem. Vypadá to pořádně, dokud se přihlašuje ze svého počítače. Jakmile je ale opravdu potřebuje, leží přesně za dveřmi, které mají otevřít. Tomáš by dostal návod, který začíná přihlášením do Eviny pošty, a tím by skončil. Kdo má správce hesel, vyřeší to lépe jeho [nouzovým přístupem](connector:password-manager-emergency-access).
+
+Druhá past je počítání. Každý kód platí jednou. Když jich Eva pár spotřebuje a neškrtne, zkouší je Tomáš jeden po druhém a účet se může zamknout. Řada služeb ukazuje, kolik jich zbývá, tak se tam občas podívej.
+
+A nezapomeň na ty na druhém konci. Do Eviny schránky psaly kamarádky, lékařka i škola. S tím, že to bude číst někdo jiný, nepočítaly. Nové kódy zavřou vchod, ale přečtený dopis neodečtou. Jestli se manžel do cizí schránky smí přihlásit, určují podmínky služby a při sporu právník. Dobrý úmysl na tom nic nemění.
+"""
+en.body = """
+Eva keeps the codes for her password manager in the password manager. The codes for her e-mail she sent to herself by e-mail. It looks tidy as long as she signs in from her own computer. But once she really needs them, they lie right behind the door they are meant to open. Tomáš would receive instructions that begin with signing in to Eva's mail, and there he would end. Anyone with a password manager solves this better with its [emergency access](connector:password-manager-emergency-access).
+
+The second trap is counting. Each code works once. If Eva uses up a few and does not cross them out, Tomáš tries them one after another and the account may lock. Many services show how many are left, so look there now and then.
+
+And do not forget the people at the other end. Friends, a doctor and a school wrote to Eva's mailbox. They did not expect anyone else to read it. New codes shut the entrance, but they do not unread a letter. Whether a husband may sign in to somebody else's mailbox is set by the terms of the service and, in a dispute, by a lawyer. Good intentions change nothing about that.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Vytiskni, škrtni, schovej"
+en.title = "Print, cross out, put away"
+cs.body = """
+Vygeneruj si nové kódy k hlavnímu e-mailu, vytiskni je a ulož je tam, kde máš pas. Staré tím u většiny služeb přestanou platit. Fotku nedělej, rozkopíruje se do cloudu. Na papír napiš jen tolik, aby sis vzpomněl ty, a nikdy ne heslo. Tomáš papír vidět nemusí. Stačí, když ví, kdo rozhoduje a komu má nejdřív zavolat.
+
+Potom zkontroluj záložní číslo u účtu. Snadno tam zůstane číslo, které jsi dávno zrušil a dnes ho má někdo cizí. Tudy se dá dovnitř i bez kódů. A po výměně telefonu se podívej i na papír. Některé služby při novém nastavení druhého faktoru vydají jiné kódy a ty vytištěné přestanou platit, aniž by sis toho všiml.
+
+Dnešní verze jen simuluje a kódy po tobě nesmí chtít nikdo, ani tahle stránka. Rozhodování si ale přehraješ. Když se Jana neozvala, měli přátelé 3 dny na odpověď a [Ana se s ní spojila](simulation:friend-confirmation) hned druhý den. [Její jediný podpis](guide:attest-contact) cyklus zavřel. Kdyby na konci čekaly Eviny kódy, zůstaly by zamčené. Co se od takové kamarádky chce, vysvětluje stránka pro [rodinu a přátele](audience:family-friends).
+"""
+en.body = """
+Generate new codes for your main e-mail, print them and keep them where you keep your passport. With most services the old ones stop working at that moment. Do not take a photo, it gets copied to the cloud. Write on the paper only as much as you need to remember, and never the password. Tomáš need not see the paper. It is enough that he knows who decides and whom to ring first.
+
+Then check the backup number of the account. It is easy to leave a number there that you gave up long ago and that now belongs to a stranger. That is a way in even without codes. And after changing your phone, look at the paper too. When the second factor is set up again, some services issue different codes, and the printed ones stop working without your noticing.
+
+Today's version only simulates, and nobody may ask you for codes, not even this page. But you can play the decision. When Jana did not answer, her friends had 3 days to reply, and [Ana got in touch with her](simulation:friend-confirmation) the very next day. [Her single signature](guide:attest-contact) closed the cycle. If Eva's codes had been waiting at the end, they would have stayed locked. What is asked of such a friend is explained on the page for [family and friends](audience:family-friends).
+"""
+
+[[question]]
+cs.q = "Kam s papírem, když bydlím sám?"
+en.q = "Where do I keep the paper if I live alone?"
+cs.a = "Do zamčené skříňky, nebo k člověku, kterému bys dal i klíče od bytu. Kód bez hesla na řadě účtů nestačí, ale nespoléhej na to a heslo nech jinde. Když obálku někdo otevře, vygeneruj si nové kódy a máš klid."
+en.a = "In a locked drawer, or with a person you would also give the keys to your flat. At many accounts a code without the password is not enough, but do not count on it, and keep the password elsewhere. If somebody opens the envelope, generate new codes and the matter is settled."
+
+[[question]]
+cs.q = "Není lepší mít druhý bezpečnostní klíč?"
+en.q = "Isn't a second security key better?"
+cs.a = "Pro tebe často ano. Nespotřebuje se, nejde vyfotit a ztracený kus u účtu jednoduše odebereš. Musíš ho ale přidat předem u každé služby zvlášť. A kdo ho drží, drží kus tvého účtu, takže ho nikomu nedávej do úschovy společně s heslem."
+en.a = "For you, often yes. It is not used up, nobody can photograph it, and you can simply remove a lost one from the account. But you have to add it beforehand at each service. And whoever holds it holds a piece of your account, so give it to nobody for safekeeping together with the password."
+
+[[question]]
+cs.q = "Kdo rozhoduje o tom, že kódy opravdu odejdou?"
+en.q = "Who decides that the codes really leave?"
+cs.a = "Podle návrhu nikdo sám. Musí se sejít ověřené ticho, podpisy přátel, shoda serverů a [čekání, které můžeš přerušit](rule:hold-and-stand-down). Tomáš je [příjemce](guide:recipient) a ten o ničem nehlasuje. Kdyby měl být zároveň i přítelem, který podepisuje, vyber radši někoho jiného."
+en.a = "In the design, nobody alone. Verified silence, signatures from friends, agreement among the nodes and [a wait that you can interrupt](rule:hold-and-stand-down) must all come together. Tomáš is [the recipient](guide:recipient), and a recipient has no vote. If he were also to be a friend who signs, choose somebody else instead."

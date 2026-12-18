@@ -38,6 +38,97 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 
+[extra.article]
+characters = 5298
+checklist = ["Go through the folder and split it into what your partner may see now and the rest.", "Share the first part today, read-only and with their own account.", "Find out which apps save into the folder by themselves, and point them somewhere else.", "Look up which card pays for the drive and what happens when a payment fails.", "Have your partner open one file on their phone while you sit next to them."]
+minutes = 5
+outside = ["https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/connectors/release/object-storage-delivery/"
+title = "Time-limited links to files in S3-compatible storage"
+
+[[extra.article.links]]
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.article.questions]]
+a = "She does not need it for reading contracts. Whoever may write can delete or overwrite something by mistake, and Marek would be piecing it together after his return. If you run the household together, set up a joint folder today and both write in it."
+q = "Should Lea be allowed to write as well?"
+
+[[extra.article.questions]]
+a = "Do not count on it. Services differ in how closely they show who opened what, and a photographed screen leaves no [trace](/grand-finale/en/glossary/#trace) anywhere. Assume that what the other person saw, they have. So decide about the contents of the folder, not about watching the person."
+q = "Will I see what Lea downloaded from the folder?"
+
+[[extra.article.sections]]
+body = """
+Marek is in the mountains, Lea is at home and the boiler has stopped heating. The manual and the plumber's number are in the Household folder. If she had to wait for the [plan](/grand-finale/en/glossary/#plan), she would be sitting in her coat for a long time: first the [window](/grand-finale/en/glossary/#window) to answer must pass, 7 days in the sample plan, then the plan asks [the people Marek trusts](/grand-finale/en/topics/people-you-trust/) and then the servers. For a cold flat that makes no sense. Lea should have been able to see the boiler manual long ago.
+
+Delegation suits slower things. A bill comes, the gas contract is ending, a warranty has to be found. All of that can wait a few weeks, and one day Lea will want the exact wording and not Marek's account of it.
+
+From her side the whole thing would hardly be noticeable. In her inbox she finds an invitation to a folder, of the kind that scammers send too. If she has never heard of it, she throws it away. If she knows whom it is from and what it is for, she can sign in to her own account and find the folder there, without clicking the link in the message. Tell [whoever is to be given access](/grand-finale/en/people/recipient/) beforehand."""
+id = "article-day"
+title = "The boiler goes out on a Friday evening"
+
+[[extra.article.sections]]
+body = """
+**On yours.** That is delegation. Nothing is copied, and the recipient sees the state of today and not of last year. But everything hangs on the account of a person who is not answering right now. If the account ends, so does the folder.
+
+**On theirs.** That is a copy, the kind a [document handover](/grand-finale/en/connectors/release/private-document-handover/) gives. Nobody can cancel it, and it does not matter whether anyone pays for your storage. But you cannot take it back either, and whoever leaves it in a drawer for a year is holding an old version.
+
+**On a shared one.** This option gets forgotten. A folder that both of you look into every day needs no handing over. It costs you privacy: whatever you put there, the other person sees today. With manuals and contracts nobody minds, and you save yourself the whole plan.
+
+Keep delegation for what the other person should not see now but will one day need in its current form. If you do not want it opened after the first silence, a [more cautious rule](/grand-finale/en/use-cases/cautious-policy/) waits for a second missed [cycle](/grand-finale/en/glossary/#cycle). For somebody without an account at the same service, a [link into storage](/grand-finale/en/connectors/release/object-storage-delivery/) fits better, except that it opens for anyone who gets [hold](/grand-finale/en/glossary/#hold) of it."""
+id = "article-choose"
+title = "Whose account should it stand on?"
+
+[[extra.article.sections]]
+body = """
+Marek once set things up so that scanned papers were saved straight into Household. They were receipts. One day he scans a medical report that way and does not notice where it landed. Access is given to a place, not to its contents. So Lea will see everything that is in the folder, including what was added after she was invited. It can also hurt people who know nothing about it, such as a [friend](/grand-finale/en/glossary/#friend) whose tenancy agreement Marek once put there.
+
+You can catch it by looking twice. Open the folder from an account other than your own. And after a month, see what is new in it and who put it there.
+
+The second surprise comes from the bank. The drive is paid for by card, the card expires, and the service starts limiting the account. It sends the warnings to Marek, the only person who is not reading them. Whatever Lea needs for long, she should download straight away.
+
+And who cancels the access once Marek is back in touch? It should not be Lea alone. Somebody who uses a folder easily forgets to tidy it away. The downloaded files stay with her anyway, so revoking is tidying up and not a rescue. Stopping everything without consequences is possible only earlier, [during the hold at the latest](/grand-finale/en/topics/when-you-can-stop-it/)."""
+id = "article-trouble"
+title = "The folder that keeps filling up"
+
+[[extra.article.sections]]
+body = """
+This connector does not exist even in the simulation. All that can do is hand over a made-up document, so the [archive handover](/grand-finale/en/simulate/digital-archive-handover/) shows you the conditions that access would have to pass, not the access itself. It sets up nothing real.
+
+Most of the benefit, though, you can have without a plan. Take the folder and ask of each file: why should the other person not see it today? Where nothing comes to mind, share it now, read-only. You may find that almost nothing is left. Write the plumber's number on the boiler itself, where even a neighbour can find it.
+
+For the rest, use what the service itself offers. With Google you can set [who gets to your data after a long inactivity](https://support.google.com/accounts/answer/3036546), and Apple has a [Legacy Contact](https://support.apple.com/en-us/102631). That one, however, needs an access key and an official document, and silence alone opens nothing. Both deal with whole kinds of data and not with one folder, so first look at everything that would go out that way. How to separate what should wait from what should not is covered on the page about a [digital legacy](/grand-finale/en/for/digital-legacy/)."""
+id = "article-today"
+title = "Share one half and sort the other"
+
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
@@ -188,6 +279,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
 [[extra.related]]
 description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
 family = "release"
@@ -209,7 +304,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.related]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -274,6 +369,16 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
@@ -285,7 +390,7 @@ title = "Hand over access or recovery"
 [extra.text]
 configure = ["Check whether your drive offers its own inactive-account or emergency access feature, and if so, set that up first.", "Create a folder holding only what the recipients should see.", "Record the recipients' accounts, read-only rights and the access lifetime in the plan.", "Decide who may revoke the access if it turns out you are fine."]
 demo = "The archive handover simulation shows the chain of conditions this effect would also have to pass. It does not simulate granting folder access itself: it simulates handing over a synthetic document."
-failure = "When the service refuses to share, for instance because a recipient has no account, the host records it and the plan can use a fallback handover. If the nodes disagree, nothing is shared."
+failure = "When the service refuses to share, for instance because a recipient has no account, the host records it. The plan has no fallback handover, so check the recipient's account beforehand. If the nodes disagree, nothing is shared."
 inputs = ["the plan's decision that the effect may run", "the folder, the recipients' accounts, the rights and the lifetime"]
 interacts = "Suits large collections of photos and documents, where copying is pointless. The notice of access goes by email or SMS. For storage without user accounts there is object storage with time-limited links."
 name = "Cloud drive delegation"
@@ -295,7 +400,7 @@ payload = ["Read-only access to one chosen folder.", "A lifetime after which the
 permissions = ["A credential allowed to share the chosen folder only, not to manage the whole account.", "The recipients' accounts with the same service, listed in the plan.", "None of your passwords and no access to your whole account."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Access grant", "Outcome record"]
 retention = "The effect log keeps the effect's id, the recipients, the folder, the lifetime and any revocation. The folder's content is not in the log."
-story = "Marek keeps a Household folder on his cloud drive: energy contracts, boiler manuals and the plumber's number. His partner Lea has her own account with the same service but cannot see the folder yet. If needed, the plan grants her read-only access for three months. When it turns out Marek is only without signal in the mountains, Lea revokes the access, and back home Marek has nothing to tidy up."
+story = "Marek keeps a Household folder on his cloud drive: energy contracts, boiler manuals and the plumber's number. His partner Lea has her own account with the same service but cannot see the folder yet. If needed, the plan grants her read-only access for three months. If it turned out that Marek had only been without signal in the mountains, he would remove her access in the folder's sharing settings once back home. What Lea downloaded in the meantime stays with her."
 story_title = "The Household folder"
 threats = "Whoever gets access can download the files; revoking stops further access but does not recall downloaded copies. A link anyone can open does not belong here; only an invitation to a named account does. Access to your whole account, or your password, is never handed over. The credential the plan uses to share must have the narrowest rights possible."
 timing = "Access lasts as long as you set and then ends by itself. Before that, you or a person the plan entrusts can revoke it at any time; whatever the recipient downloaded meanwhile stays with them."

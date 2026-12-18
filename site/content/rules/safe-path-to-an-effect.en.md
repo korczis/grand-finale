@@ -490,6 +490,22 @@ id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
 
+[[extra.read_in]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
+
 [extra.source]
 path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"

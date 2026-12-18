@@ -36,7 +36,7 @@ status = "implemented"
 title = "Důvěryhodné kontakty"
 
 [[extra.arch_features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -120,6 +120,10 @@ path = "architektura/"
 [[extra.read_in]]
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.read_in]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
 
 [[extra.sources]]
 path = "crates/gf-cli/src/main.rs"

@@ -41,6 +41,7 @@ characters = 7838
 checklist = ["Vyber cestu, kterou už dnes používáš. Když jsou to esemesky, nepouštěj se kvůli plánu do ničeho nového.", "Spoj odpověď s něčím, co děláš rád, třeba se zaléváním nebo s ranním čajem.", "Najdi tři lidi, kterých se plán smí zeptat, a ať aspoň jeden bydlí tak blízko, že u tebe může zazvonit.", "Dej někomu z nich klíče od bytu, nebo mu řekni, kdo je má.", "Domluv se s rodinou, že za tebe nikdo neodpovídá, ani v dobrém.", "Ujasni si, co použiješ při pádu nebo nevolnosti. Plán to není.", "Pusť si běžný cyklus v simulaci a ukaž ho dětem, než jim cokoli vysvětlíš."]
 minutes = 8
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.zivot90.cz/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/vedome-potvrzeni/"
@@ -339,6 +340,10 @@ view = "timeline"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
 
 [[extra.related_audiences]]
 description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy · Důvěryhodné kontakty"

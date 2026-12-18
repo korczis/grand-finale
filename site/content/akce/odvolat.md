@@ -115,6 +115,26 @@ title = "Důvěrný balík s vlastními podmínkami předání"
 path = "pro-koho/na-cestach-bez-doprovodu/"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
 
+[[extra.read_in]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "konektory/predani/vydani-na-githubu/"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+
+[[extra.read_in]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

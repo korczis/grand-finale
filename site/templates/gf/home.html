@@ -79,7 +79,7 @@
       <ol class="gf-timeline grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {% for s in ex.timeline %}
         <li class="relative flex min-w-0" data-step="{{ s.engine_rule }}">
-          <a href="{{ base }}{% if s.rule %}{{ s.rule.path }}{% else %}{{ ex.timeline_sim }}#s{{ s.n }}{% endif %}" class="group flex w-full min-w-0 flex-col rounded-base border border-default bg-neutral-primary p-5 hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium"{% if s.rule %} title="{{ s.rule.title }}"{% endif %}>
+          <a href="{{ base }}{% if s.rule %}{{ s.rule.path }}{% else %}{{ ex.timeline_sim }}#s{{ s.n }}{% endif %}" class="gf-panel group flex w-full min-w-0 flex-col hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium"{% if s.rule %} title="{{ s.rule.title }}"{% endif %}>
             <span class="gf-step mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full font-bold" aria-hidden="true">{{ loop.index }}</span>
             <span class="font-mono font-semibold text-fg-brand">{{ s.offset }}</span>
             <span class="mt-2 font-medium leading-snug text-heading group-hover:text-fg-brand">{{ s.label }}</span>
@@ -102,7 +102,7 @@
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-promises>
         {% for p in ex.promises %}
         <li class="flex" data-promise="{{ p.id }}">
-          <a href="{{ base }}{{ p.link.path }}" class="group flex w-full flex-col rounded-base border border-default bg-neutral-primary-soft p-6 hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium">
+          <a href="{{ base }}{{ p.link.path }}" class="gf-panel group flex w-full flex-col bg-neutral-primary-soft hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium">
             <span class="gf-check mb-4" aria-hidden="true">✓</span>
             <h3 class="text-lg font-bold text-heading group-hover:text-fg-brand">{{ p.title }}</h3>
             <span class="mt-3 text-base leading-relaxed text-body">{{ p.text }}</span>
@@ -125,7 +125,7 @@
       </div>
       <div class="grid gap-5 md:grid-cols-2">
         {% for f in ex.connector_families %}
-        <a href="{{ base }}{{ f.path }}" class="group flex flex-col rounded-base border border-default bg-neutral-primary p-6 sm:p-8 hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium" data-home-family="{{ f.family }}">
+        <a href="{{ base }}{{ f.path }}" class="gf-panel group flex flex-col hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium" data-home-family="{{ f.family }}">
           <span class="gf-kicker">{{ f.count }} {{ trans(key="c_count", lang=lang) }}</span>
           <span class="mt-4 text-2xl font-bold tracking-tight text-heading group-hover:text-fg-brand">{{ f.title }}</span>
           <span class="mt-3 text-base leading-relaxed text-body">{{ f.description }}</span>
@@ -141,7 +141,7 @@
       <div>
         <p class="gf-academy-kicker">{{ copy.academy_kicker }}</p>
         <h2 id="academy-h" class="gf-heading mt-3"><a href="{{ base }}{{ trans(key='path_academy', lang=lang) }}" class="gf-heading-link">{{ copy.academy_title }}</a></h2>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-200">{{ copy.academy_intro }}</p>
+        <p class="mt-5 text-lg leading-relaxed text-slate-200">{{ copy.academy_intro }}</p>
         <a href="{{ base }}{{ trans(key='path_academy', lang=lang) }}" class="gf-academy-cta mt-7 inline-flex min-h-12 items-center justify-center rounded-base px-6 py-3 font-semibold focus:ring-4 focus:ring-brand-medium" data-home-academy>{{ copy.academy_cta }} <span class="ms-2" aria-hidden="true">→</span></a>
       </div>
       <ul class="gf-academy-list overflow-hidden rounded-base border border-slate-600">
@@ -152,7 +152,7 @@
   <section class="gf-band bg-neutral-primary" aria-labelledby="feedback-h">
     <div class="gf-container grid gap-7 md:grid-cols-2 md:items-start">
       <div><h2 id="feedback-h" class="gf-heading text-heading"><a href="{{ config.extra.repo_url }}/issues" class="gf-heading-link">{{ copy.feedback_title }}</a></h2><p class="gf-section-lead text-body">{{ copy.feedback_text }}</p><a href="{{ config.extra.repo_url }}/issues" class="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.feedback_cta }} <span aria-hidden="true">→</span></a></div>
-      <aside class="rounded-base border border-warning-subtle bg-warning-soft p-6" aria-labelledby="note-h">
+      <aside class="gf-panel border-warning-subtle bg-warning-soft" aria-labelledby="note-h">
         <h3 id="note-h" class="text-xl font-bold text-heading"><a href="{{ base }}{{ trans(key='path_faq', lang=lang) }}" class="gf-heading-link">{{ trans(key="status", lang=lang) }}</a></h3>
         <p class="mt-3 text-base leading-relaxed text-body">{{ ex.status_note }}</p>
         <a href="{{ base }}{{ trans(key='path_faq', lang=lang) }}" class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline dark:text-blue-300">{{ trans(key='nav_faq', lang=lang) }} <span aria-hidden="true">→</span></a>
@@ -162,8 +162,8 @@
   <section class="gf-band border-y border-default bg-neutral-primary-soft" aria-labelledby="closing-h">
     <div class="gf-container">
       <div class="rounded-base border border-default bg-neutral-primary p-7 text-center sm:p-12">
-        <h2 id="closing-h" class="gf-heading mx-auto text-heading"><a href="{{ base }}{{ ex.cta_secondary.path }}" class="gf-heading-link">{{ copy.closing_title }}</a></h2>
-        <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-body">{{ copy.closing_text }}</p>
+        <h2 id="closing-h" class="gf-heading text-heading"><a href="{{ base }}{{ ex.cta_secondary.path }}" class="gf-heading-link">{{ copy.closing_title }}</a></h2>
+        <p class="mt-5 text-lg leading-relaxed text-body">{{ copy.closing_text }}</p>
         <a href="{{ base }}{{ ex.cta_secondary.path }}" class="mt-7 inline-flex min-h-12 items-center justify-center rounded-base bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium">{{ ex.cta_secondary.label }} <span class="ms-2" aria-hidden="true">→</span></a>
       </div>
     </div>

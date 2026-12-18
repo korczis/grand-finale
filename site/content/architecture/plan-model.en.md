@@ -96,6 +96,10 @@ path = "en/"
 label = "Mechanisms and principles"
 path = "en/architecture/"
 
+[[extra.read_in]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
 [[extra.sources]]
 path = "crates/gf-model/src/plan.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/plan.rs"

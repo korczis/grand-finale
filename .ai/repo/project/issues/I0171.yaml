@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the merged commit, the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T21:14:05Z
+started_at: 2026-12-18T21:13:53Z
+started_event: sha256:1323d76fb5537da28dd6064943726e034f54cf237e3fffc0b03e975cd3ce6740
+verified_at: 2026-12-18T21:13:57Z
+verified_event: sha256:9a78a107beb98f8ad49e3fe25153b7641a63c6b218f7468385f6f87eb2af8385
+completed_at: 2026-12-18T21:14:05Z
+completed_event: sha256:d096af06a19984533d60c8cf02aa3d97ada04ed4ab69ee63a43a613dc3afe35c
+evidence:
+  - covers: "the merged commit, the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50369666665) on 81ed578e: journeys.spec.mjs:7 journey 2: home → release → password handover → security → recipients → story → simulation; journeys.spec.mjs:28 journey 3: home → journalists → evidence transfer → detection → release rule → workflow st. site job: broken: relations, links, fragments, cards and pages that lead nowhere; disconnected: under the floor, and unreachable from the home page; a journey holds when every step is a link, and names the step where it stops; page-inventory: 258 entities, 516 pages, 254 sufficient, 28/28 journeys, 0 refusal(s). Each of the three refusals has a fixture test in scripts/page-inventory.test.mjs, and the site build runs the same check; the journeys are read from each audience, its use case, rules and simulation (scripts/page-inventory.mjs, journeys)"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50369666665"
+    commit: 81ed578e8df46516c01d52dcfbc3bd5f62a99211
+    recorded_at: 2026-12-18T21:14:02Z

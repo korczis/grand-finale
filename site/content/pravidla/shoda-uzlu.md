@@ -548,6 +548,18 @@ title = "Kolo shody koordinátorů: všichni musí vidět totéž"
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
 
+[[extra.read_in]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.read_in]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

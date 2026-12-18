@@ -116,6 +116,34 @@ title = "Away for a while: someone you trust gets in touch"
 path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
 
+[[extra.read_in]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
+[[extra.read_in]]
+path = "en/connectors/detection/emergency-contact/"
+title = "An emergency contact in your family reports what they know"
+
+[[extra.read_in]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-codes/"
+title = "Recovery codes and backup keys for the people close to you"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

@@ -41,6 +41,7 @@ characters = 8454
 checklist = ["Go through who can read your mail and messages today, shared office devices included.", "Decide whether a code is enough for an answer, or whether you want only a signature with your key.", "Agree with your friends that they confirm contact with you only after talking to you, never after a text message.", "Name the person who reads the record when the plan stops, and a stand-in for when they cannot.", "Cross out of the plan the names of clients, file numbers and anything that would give them away.", "Play all six forgeries in the simulation and read the reason for each refusal."]
 minutes = 8
 outside = ["https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders", "https://www.accessnow.org/help/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/deliberate-confirmation/"
@@ -294,7 +295,7 @@ label = "Walk through the forged replies"
 path = "en/simulate/forged-replies/"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -341,6 +342,14 @@ title = "A journalist in the field: a gateway outage is not silence"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
 
 [[extra.related_audiences]]
 description = "Shares: A confidential bundle and a stand-down in the hold · Forged and replayed replies · Evidence is bound to plan, cycle, purpose and challenge · Evidence verification"

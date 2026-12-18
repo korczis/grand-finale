@@ -1,0 +1,1518 @@
+{
+ "plan, phone, light": {
+  "dir": "DOWN",
+  "ground": [255, 255, 255],
+  "kinds": {
+   "schedule": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "challenge": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "window": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "branch": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [152, 16, 250],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "attestation": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [126, 42, 12],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "quorum": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [126, 42, 12],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "action, simulated": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [199, 0, 54],
+    "border": ["dashed", "1.5px", 106, 114, 130]
+   },
+   "pause": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [106, 114, 130],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "complete": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [0, 122, 85],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [106, 114, 130],
+    "ink": [74, 85, 101],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "1"
+   },
+   "fallback": {
+    "line": "dashed",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "0.8"
+   }
+  },
+  "states": {
+   "now": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [20, 71, 230],
+     "underlay-opacity": "0.16"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "4px",
+     "line-color": [20, 71, 230],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "on": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "2.5px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [20, 71, 230],
+     "border-width": "2.5px",
+     "border-color": [20, 71, 230],
+     "color": [20, 71, 230],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [20, 71, 230],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "dim": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "1.5px",
+     "border-color": [229, 231, 235],
+     "opacity": "0.65",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [106, 114, 130],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [74, 85, 101],
+     "opacity": "0.85"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "1.5px",
+     "line-color": [106, 114, 130],
+     "target-arrow-shape": "triangle",
+     "opacity": "0.4"
+    }
+   },
+   "warn": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [126, 42, 12],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [126, 42, 12],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [126, 42, 12],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [126, 42, 12],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "bad": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [199, 0, 54],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [199, 0, 54],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [199, 0, 54],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [199, 0, 54],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "open": {
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [255, 255, 255],
+     "border-width": "1.5px",
+     "border-color": [106, 114, 130],
+     "color": [74, 85, 101],
+     "opacity": "1"
+    }
+   },
+   "selected": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    }
+   }
+  }
+ },
+ "plan, phone, dark": {
+  "dir": "DOWN",
+  "ground": [16, 24, 40],
+  "kinds": {
+   "schedule": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "challenge": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "window": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "branch": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [173, 70, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "attestation": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 184, 106],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "quorum": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 184, 106],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "action, simulated": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 32, 86],
+    "border": ["dashed", "1.5px", 153, 161, 175]
+   },
+   "pause": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [153, 161, 175],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "complete": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [0, 153, 102],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [153, 161, 175],
+    "ink": [153, 161, 175],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "1"
+   },
+   "fallback": {
+    "line": "dashed",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "0.8"
+   }
+  },
+  "states": {
+   "now": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [43, 127, 255],
+     "underlay-opacity": "0.16"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "4px",
+     "line-color": [43, 127, 255],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "on": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "2.5px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [43, 127, 255],
+     "border-width": "2.5px",
+     "border-color": [43, 127, 255],
+     "color": [43, 127, 255],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [43, 127, 255],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "dim": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "1.5px",
+     "border-color": [54, 65, 83],
+     "opacity": "0.65",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [153, 161, 175],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [153, 161, 175],
+     "opacity": "0.85"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "1.5px",
+     "line-color": [153, 161, 175],
+     "target-arrow-shape": "triangle",
+     "opacity": "0.4"
+    }
+   },
+   "warn": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [255, 184, 106],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [255, 184, 106],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [255, 184, 106],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [255, 184, 106],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "bad": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [255, 32, 86],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [255, 32, 86],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [255, 32, 86],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [255, 32, 86],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "open": {
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [3, 7, 18],
+     "border-width": "1.5px",
+     "border-color": [153, 161, 175],
+     "color": [153, 161, 175],
+     "opacity": "1"
+    }
+   },
+   "selected": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    }
+   }
+  }
+ },
+ "plan, desktop, light": {
+  "dir": "DOWN",
+  "ground": [255, 255, 255],
+  "kinds": {
+   "schedule": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "challenge": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "window": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "branch": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [152, 16, 250],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "attestation": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [126, 42, 12],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "quorum": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [126, 42, 12],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "action, simulated": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [199, 0, 54],
+    "border": ["dashed", "1.5px", 106, 114, 130]
+   },
+   "pause": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [106, 114, 130],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "complete": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [0, 122, 85],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [106, 114, 130],
+    "ink": [74, 85, 101],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "1"
+   },
+   "fallback": {
+    "line": "dashed",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "0.8"
+   }
+  },
+  "states": {
+   "now": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [20, 71, 230],
+     "underlay-opacity": "0.16"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "4px",
+     "line-color": [20, 71, 230],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "on": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "2.5px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [20, 71, 230],
+     "border-width": "2.5px",
+     "border-color": [20, 71, 230],
+     "color": [20, 71, 230],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [20, 71, 230],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "dim": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "1.5px",
+     "border-color": [229, 231, 235],
+     "opacity": "0.65",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [106, 114, 130],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [74, 85, 101],
+     "opacity": "0.85"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "1.5px",
+     "line-color": [106, 114, 130],
+     "target-arrow-shape": "triangle",
+     "opacity": "0.4"
+    }
+   },
+   "warn": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [126, 42, 12],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [126, 42, 12],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [126, 42, 12],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [126, 42, 12],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "bad": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [199, 0, 54],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [199, 0, 54],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [199, 0, 54],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [199, 0, 54],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "open": {
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [255, 255, 255],
+     "border-width": "1.5px",
+     "border-color": [106, 114, 130],
+     "color": [74, 85, 101],
+     "opacity": "1"
+    }
+   },
+   "selected": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [20, 71, 230],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    }
+   }
+  }
+ },
+ "plan, desktop, dark": {
+  "dir": "DOWN",
+  "ground": [16, 24, 40],
+  "kinds": {
+   "schedule": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "challenge": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "window": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "branch": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [173, 70, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "attestation": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 184, 106],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "quorum": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 184, 106],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "action, simulated": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 32, 86],
+    "border": ["dashed", "1.5px", 153, 161, 175]
+   },
+   "pause": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [153, 161, 175],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "complete": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [0, 153, 102],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [153, 161, 175],
+    "ink": [153, 161, 175],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "1"
+   },
+   "fallback": {
+    "line": "dashed",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "0.8"
+   }
+  },
+  "states": {
+   "now": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [43, 127, 255],
+     "underlay-opacity": "0.16"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "4px",
+     "line-color": [43, 127, 255],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "on": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "2.5px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [43, 127, 255],
+     "border-width": "2.5px",
+     "border-color": [43, 127, 255],
+     "color": [43, 127, 255],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [43, 127, 255],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "dim": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "1.5px",
+     "border-color": [54, 65, 83],
+     "opacity": "0.65",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [153, 161, 175],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [153, 161, 175],
+     "opacity": "0.85"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "1.5px",
+     "line-color": [153, 161, 175],
+     "target-arrow-shape": "triangle",
+     "opacity": "0.4"
+    }
+   },
+   "warn": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [255, 184, 106],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [255, 184, 106],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [255, 184, 106],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [255, 184, 106],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "bad": {
+    "step": {
+     "border-style": "double",
+     "border-width": "5px",
+     "border-color": [255, 32, 86],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    },
+    "outcome": {
+     "shape": "diamond",
+     "width": "11px",
+     "background-color": [255, 32, 86],
+     "border-width": "0px",
+     "border-color": [0, 0, 0],
+     "color": [255, 32, 86],
+     "opacity": "1"
+    },
+    "connection": {
+     "line-style": "solid",
+     "width": "3px",
+     "line-color": [255, 32, 86],
+     "target-arrow-shape": "triangle",
+     "opacity": "1"
+    }
+   },
+   "open": {
+    "outcome": {
+     "shape": "ellipse",
+     "width": "7px",
+     "background-color": [3, 7, 18],
+     "border-width": "1.5px",
+     "border-color": [153, 161, 175],
+     "color": [153, 161, 175],
+     "opacity": "1"
+    }
+   },
+   "selected": {
+    "step": {
+     "border-style": "solid",
+     "border-width": "3px",
+     "border-color": [43, 127, 255],
+     "opacity": "1",
+     "underlay-color": [0, 0, 0],
+     "underlay-opacity": "0"
+    }
+   }
+  }
+ },
+ "threats, phone, light": {
+  "dir": "RIGHT",
+  "ground": [255, 255, 255],
+  "kinds": {
+   "threat": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [199, 0, 54],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "control": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [0, 122, 85],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [106, 114, 130],
+    "ink": [74, 85, 101],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "threats, phone, dark": {
+  "dir": "RIGHT",
+  "ground": [16, 24, 40],
+  "kinds": {
+   "threat": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 32, 86],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "control": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [0, 153, 102],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [153, 161, 175],
+    "ink": [153, 161, 175],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "threats, desktop, light": {
+  "dir": "RIGHT",
+  "ground": [255, 255, 255],
+  "kinds": {
+   "threat": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [199, 0, 54],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "control": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [0, 122, 85],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [106, 114, 130],
+    "ink": [74, 85, 101],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "threats, desktop, dark": {
+  "dir": "RIGHT",
+  "ground": [16, 24, 40],
+  "kinds": {
+   "threat": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 32, 86],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "control": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [0, 153, 102],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [153, 161, 175],
+    "ink": [153, 161, 175],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "servers, phone, light": {
+  "dir": "DOWN",
+  "ground": [255, 255, 255],
+  "kinds": {
+   "contract, simulated": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [152, 16, 250],
+    "border": ["dashed", "1.5px", 106, 114, 130]
+   },
+   "contract": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [152, 16, 250],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "component": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "component, simulated": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["dashed", "1.5px", 106, 114, 130]
+   },
+   "effect, simulated": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [199, 0, 54],
+    "border": ["dashed", "1.5px", 106, 114, 130]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [106, 114, 130],
+    "ink": [74, 85, 101],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "servers, phone, dark": {
+  "dir": "DOWN",
+  "ground": [16, 24, 40],
+  "kinds": {
+   "contract, simulated": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [173, 70, 255],
+    "border": ["dashed", "1.5px", 153, 161, 175]
+   },
+   "contract": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [173, 70, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "component": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "component, simulated": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["dashed", "1.5px", 153, 161, 175]
+   },
+   "effect, simulated": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 32, 86],
+    "border": ["dashed", "1.5px", 153, 161, 175]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [153, 161, 175],
+    "ink": [153, 161, 175],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "servers, desktop, light": {
+  "dir": "DOWN",
+  "ground": [255, 255, 255],
+  "kinds": {
+   "contract, simulated": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [152, 16, 250],
+    "border": ["dashed", "1.5px", 106, 114, 130]
+   },
+   "contract": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [152, 16, 250],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "component": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "component, simulated": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["dashed", "1.5px", 106, 114, 130]
+   },
+   "effect, simulated": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [199, 0, 54],
+    "border": ["dashed", "1.5px", 106, 114, 130]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [106, 114, 130],
+    "ink": [74, 85, 101],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "servers, desktop, dark": {
+  "dir": "DOWN",
+  "ground": [16, 24, 40],
+  "kinds": {
+   "contract, simulated": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [173, 70, 255],
+    "border": ["dashed", "1.5px", 153, 161, 175]
+   },
+   "contract": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [173, 70, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "component": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "component, simulated": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["dashed", "1.5px", 153, 161, 175]
+   },
+   "effect, simulated": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 32, 86],
+    "border": ["dashed", "1.5px", 153, 161, 175]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [153, 161, 175],
+    "ink": [153, 161, 175],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "engine, phone, light": {
+  "dir": "DOWN",
+  "ground": [255, 255, 255],
+  "kinds": {
+   "surface": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [126, 42, 12],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "component": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "contract": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [152, 16, 250],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [106, 114, 130],
+    "ink": [74, 85, 101],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "engine, phone, dark": {
+  "dir": "DOWN",
+  "ground": [16, 24, 40],
+  "kinds": {
+   "surface": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 184, 106],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "component": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "contract": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [173, 70, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [153, 161, 175],
+    "ink": [153, 161, 175],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "engine, desktop, light": {
+  "dir": "DOWN",
+  "ground": [255, 255, 255],
+  "kinds": {
+   "surface": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [126, 42, 12],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "component": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [20, 71, 230],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   },
+   "contract": {
+    "shape": "round-rectangle",
+    "card": [255, 255, 255],
+    "ink": [16, 24, 40],
+    "accent": [152, 16, 250],
+    "border": ["solid", "1.5px", 229, 231, 235]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [106, 114, 130],
+    "ink": [74, 85, 101],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [106, 114, 130],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ },
+ "engine, desktop, dark": {
+  "dir": "DOWN",
+  "ground": [16, 24, 40],
+  "kinds": {
+   "surface": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [255, 184, 106],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "component": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [43, 127, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   },
+   "contract": {
+    "shape": "round-rectangle",
+    "card": [3, 7, 18],
+    "ink": [255, 255, 255],
+    "accent": [173, 70, 255],
+    "border": ["solid", "1.5px", 54, 65, 83]
+   }
+  },
+  "outcomes": {
+   "wired": {
+    "shape": "ellipse",
+    "dot": [153, 161, 175],
+    "ink": [153, 161, 175],
+    "opacity": "1"
+   }
+  },
+  "connections": {
+   "usual": {
+    "line": "solid",
+    "width": "1.5px",
+    "colour": [153, 161, 175],
+    "arrow": "triangle",
+    "opacity": "1"
+   }
+  },
+  "states": {}
+ }
+}

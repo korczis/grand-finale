@@ -167,6 +167,14 @@ id = "register-key"
 path = "en/actions/register-a-key/"
 title = "Register a key: who may sign in the plan"
 
+[[extra.read_in]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-procedure-activation/"
+title = "Starting a recovery procedure when the administrator is gone"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

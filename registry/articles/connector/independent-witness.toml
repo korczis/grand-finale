@@ -1,0 +1,105 @@
+# Independent witness: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš vedle sebe dva seznamy: kdo podepisuje a kdo něco dostane. Jedno jméno nesmí být v obou.",
+  "U každého, kdo podepisuje, si poznamenej, co by tvým tichem získal a co ztratil.",
+  "Domluv si se svědkem pravidelný hovor, ať má podle čeho poznat, že je něco jinak.",
+  "Řekni mu, že smí odmítnout, a to i později.",
+  "Projdi oba seznamy znovu pokaždé, když podepisuješ novou verzi plánu.",
+]
+en.checklist = [
+  "Write two lists side by side: who signs and who receives something. No name may be on both.",
+  "Next to everyone who signs, note what your silence would bring them and what it would cost them.",
+  "Agree on a regular call with your witness, so that they can tell when something is different.",
+  "Tell them that they may say no, now or later.",
+  "Go through both lists again every time you sign a new version of the plan.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Kdo stojí stranou, vidí méně"
+en.title = "Whoever stands apart sees less"
+cs.body = """
+Ondra a Lea spolu chodili do školy. Dnes žijí každý v jiném městě a nemají společné známé, peníze ani práci. Proto je Lea dobrá svědkyně. A ze stejného důvodu o Ondrovi skoro nic neví. Nepozná, že je na dovolené, že má nové číslo nebo že se přestěhoval.
+
+Kdyby přišla žádost plánu, začínala by od nuly. Vytočila by číslo, nikdo by to nevzal, a tím by její možnosti skončily. Podpis „nezastihla jsem ho“ by byl pravdivý, a přitom by neříkal skoro nic. Nezávislost bez kontaktu je jen razítko.
+
+Pomůže obyčejný zvyk. Ti dva si můžou volat třeba každou první neděli v měsíci a mluvit o čemkoli kromě plánu. Lea pak ví, kdy je pro Ondru ticho normální, zná jeho hlas a má v ruce víc než jedno číslo. V běžném týdnu ji to nestojí nic. Plán se jí nezeptá, dokud Ondra odpovídá, a co přesně po ní jednou bude chtít, popisuje [role nezávislého svědka](guide:independent-witness).
+"""
+en.body = """
+Ondra and Lea went to school together. Today each lives in a different city, and they share no friends, no money and no job. That is why Lea makes a good witness. It is also why she knows next to nothing about Ondra. She cannot tell that he is on holiday, that he has a new number or that he has moved.
+
+If the plan's request came, she would start from zero. She would dial his number, nobody would pick up, and there her options would end. The signature "I could not reach him" would be true and would still say hardly anything. Independence without contact is only a rubber stamp.
+
+An ordinary habit helps. The two can ring each other, say, every first Sunday of the month, and talk about anything but the plan. Then Lea knows when silence is normal for Ondra, knows his voice and has more than one number to try. In an ordinary week it costs her nothing. The plan does not ask her as long as Ondra answers, and what exactly it may want one day is described in the [role of an independent witness](guide:independent-witness).
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Komu by tvoje ticho něco přineslo?"
+en.title = "Who would gain from your silence?"
+cs.body = """
+Téhle otázce se lidé vyhýbají, protože zní ošklivě. Nejde ale o to, že by tvůj bratr lhal. Jde o to, že mu jednou někdo může nevěřit. Podepíše, že tě nezastihl, dostane archiv a zbytek rodiny si spojí dvě a dvě. Svědek chrání i jeho, protože pak nestojí všechno na slově člověka, který z toho něco má.
+
+Ptej se na obě strany. Někdo získá, když se věci předají. Jiný získá, když se nepředají: bývalý šéf, konkurent, příbuzný, o kterém se v dopisech nepíše hezky. Dobrý svědek nemá důvod pospíchat ani zdržovat. [Blízký přítel](connector:trusted-friend-attestation) tě pozná líp, [listina od úřadu](connector:legal-document-verification) zase nezávisí na ničí náladě, ale neřekne nic o dnešku. Svědek je mezi nimi.
+
+A teď důležitý háček. V dnešní simulaci je svědek jeden z přátel. Když stačí dva podpisy ze tří, můžou dva ostatní rozhodnout bez něj a jeho hlas nikdo nepostrádá. Nutný je jen tehdy, když [pravidlo plánu chce podpisy všech](use_case:cautious-policy). Zaplatíš za to tím, že jediné opomenutí kohokoli z nich všechno zastaví.
+"""
+en.body = """
+People avoid this question because it sounds ugly. But the point is not that your brother would lie. The point is that one day somebody may not believe him. He signs that he could not reach you, he receives the archive, and the rest of the family puts two and two together. A witness protects him too, because then it does not all rest on the word of someone who benefits.
+
+Ask about both sides. Some gain when things are handed over. Others gain when they are not: a former boss, a rival, a relative your letters do not speak of kindly. A good witness has no reason to hurry or to delay. A [close friend](connector:trusted-friend-attestation) knows you better, while [a paper from an authority](connector:legal-document-verification) depends on nobody's mood but says nothing about today. The witness stands between them.
+
+Now for an important catch. In today's simulation the witness is one of the friends. Where two signatures of three will do, the other two can decide without them, and nobody misses their vote. They are needed only if [the plan's rule wants everyone to sign](use_case:cautious-policy). You pay for that: a single oversight by any one of them stops everything.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Právník na dvou seznamech"
+en.title = "One lawyer on two lists"
+cs.body = """
+V jednom vzorovém plánu na tomhle webu dostane podklady redaktor a právník. Komu by sis při skládání takového plánu řekl o svědectví? Nejspíš tomu právníkovi. Je pečlivý, mlčí a věříš mu. Jenže pak svým podpisem pomáhá k předání něčeho, co sám dostane. Nikdo mu nemusí nic vyčítat, a stejně už nezávislý není.
+
+Plán na to neupozorní. Přátele a [příjemce](guide:recipient) vede zvlášť a nepozná, že je to tentýž člověk. Nezeptá se ani za rok, když se věci změní samy. Bývalá kolegyně nastoupí do redakce, která má balík dostat. Svědek si začne něco s tvým bratrem. V den podpisu bylo všechno v pořádku, dnes není, a v plánu se přitom nezměnilo ani písmeno.
+
+Všimneš si toho jedině porovnáním jmen. Dělej to ve chvíli, kdy plán stejně otevíráš, a [novou verzi podepiš](rule:authorized-revision) až po něm. Svědka popros, ať ti podobnou změnu ohlásí sám. Když to udělá, je to nejlepší důkaz, že jsi vybral dobře. A kdyby se to ukázalo uprostřed běhu, nic neopravuj potají: odpověz na výzvu sám a jména vyměň v klidu potom.
+"""
+en.body = """
+In one sample plan on this site, an editor and a lawyer receive the material. When putting such a plan together, whom would you ask to be a witness? Probably that lawyer. He is careful, he keeps quiet and you trust him. But then his signature helps to hand over something he receives himself. Nobody need blame him for anything, and still he is not independent any more.
+
+The plan does not warn you. It keeps friends and [recipients](guide:recipient) apart and cannot tell that they are the same person. Nor does it ask a year later, when things change by themselves. A former colleague takes a job in the newsroom that is to get the bundle. The witness starts going out with your brother. On the day you signed all was well, today it is not, and not a letter in the plan has changed.
+
+Only comparing the names will show you. Do it whenever you open the plan anyway, and [sign the new version](rule:authorized-revision) only afterwards. Ask the witness to report such a change themselves. If they do, that is the best proof that you chose well. And should it come up in the middle of a run, do not patch anything on the quiet: answer the check-in yourself and change the names calmly afterwards.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Dva sloupce na jednom papíře"
+en.title = "Two columns on one sheet of paper"
+cs.body = """
+Skutečný svědek dnes nic nepodepíše, celý plán je simulace. Papír a tužka ale stačí. Vlevo napiš lidi, kteří mají rozhodovat, vpravo ty, kteří mají něco dostat. Potom spoj čarou každého, kdo s někým naproti bydlí, pracuje nebo se soudí. Svědek by měl zůstat bez jediné čáry. Když takového člověka na listu nemáš, hledej mezi spolužáky, bývalými sousedy a lidmi z koníčku, o kterém rodina nic neví.
+
+Pak ho pozvi na oběd. Neříkej mu, co v plánu je, ale řekni mu, že je to citlivé a že se ho jednou někdo může vyptávat. Má právo vědět, do čeho jde, a má právo odmítnout.
+
+Nakonec si pusť [předání Janina archivu](simulation:archive-handover) a všímej si jen jmen. Ana, Ben a Cyril podepisují, bratr dostává. Nikdo není na obou stranách. Zkus do toho děje dosadit svoje lidi. U které scény by se ostatní začali dívat divně? Tam chybí svědek. O věcech, které potřebují opatrnost i potom, mluví stránka pro [lidi s důvěrnými materiály](audience:whistleblowers).
+"""
+en.body = """
+Today a real witness signs nothing, the whole plan is a simulation. But paper and a pencil will do. On the left write the people who are to decide, on the right those who are to receive something. Then draw a line between any two who live together, work together or are in a legal dispute. Your witness should be left without a single line. If there is no such person on the sheet, look among old classmates, former neighbours and people from a hobby your family knows nothing about.
+
+Then invite them to lunch. Do not tell them what is in the plan, but do tell them that it is sensitive and that one day somebody may ask them questions. They have a right to know what they are getting into, and a right to decline.
+
+Finally play [the handover of Jana's archive](simulation:archive-handover) and look only at the names. Ana, Ben and Cyril sign, the brother receives. Nobody stands on both sides. Try putting your own people into that story. At which scene would the others start to look askance? That is where a witness is missing. Things that call for care afterwards as well are the subject of the page for [people with confidential material](audience:whistleblowers).
+"""
+
+[[question]]
+cs.q = "Může být svědkem advokát, kterému za to platím?"
+en.q = "Can a lawyer I pay be the witness?"
+cs.a = "Může, pokud dostane zaplaceno stejně, ať to dopadne jakkoli. Zeptej se ho ale předem, jestli něco takového podepisovat smí a kdo to převezme, až z kanceláře odejde. Jeho podpis nemá v plánu žádnou úřední váhu navíc, počítá se jako každý jiný."
+en.a = "Yes, as long as they are paid the same however it turns out. But ask beforehand whether they may sign such a thing, and who takes it over when they leave the firm. Their signature has no extra official weight in the plan, it counts like any other."
+
+[[question]]
+cs.q = "Mám svědkovi říct, kdo jsou ostatní?"
+en.q = "Should I tell the witness who the others are?"
+cs.a = "Jména přátel uvidí v žádosti tak jako tak. Komu je co určeno, se z ní nedozví, a to je dobře. Střet zájmů zjisti obráceně: ať ti sám řekne, pro koho pracuje a s kým je ve sporu. Firmu nebo úřad, kterých se věc týká, nejmenuj, pokud by to mohlo prozradit tebe nebo tvůj zdroj."
+en.a = "They will see the friends' names in the request anyway. It does not tell them what is meant for whom, and that is a good thing. Find a conflict of interest the other way round: let them tell you whom they work for and whom they are in dispute with. Do not name the company or office the matter touches if that could give away you or your source."

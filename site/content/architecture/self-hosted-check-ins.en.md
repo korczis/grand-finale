@@ -36,7 +36,7 @@ status = "implemented"
 title = "Trusted contacts"
 
 [[extra.arch_features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -120,6 +120,10 @@ path = "en/architecture/"
 [[extra.read_in]]
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
 
 [[extra.sources]]
 path = "crates/gf-cli/src/main.rs"

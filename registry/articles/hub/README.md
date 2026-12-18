@@ -15,5 +15,6 @@ One text per list, named by the kind of its page. The skeleton `hub` in
 | File | What it is |
 |---|---|
 | [list-audiences.toml](list-audiences.toml) | The list of all audiences: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [list-use_cases.toml](list-use_cases.toml) | The list of all use cases: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 
 <!-- readme-index:end -->

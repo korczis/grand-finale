@@ -35,6 +35,129 @@ id = "unknown-is-a-state"
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
+[extra.article]
+characters = 7520
+checklist = ["Estimate how long a network outage usually lasts where you are, and compare it with the length of one round.", "For each node write down how it learns after an outage what it has missed, and who checks that.", "Play the run and find two different things in the record: a node that is silent and a node that sees an older state.", "Decide what troubles you more when nodes disagree, a delay or a pause, and choose the number of rounds by that.", "Tell your friends to keep looking after they sign, and, if they find you, to remind you that only you can stop the plan now."]
+minutes = 8
+outside = []
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.article.links]]
+path = "en/activity/coordination-round/"
+title = "A coordinators' round: each confirms the same state"
+
+[[extra.article.links]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/simulate/recovery-after-lost-connection/"
+title = "Simulation: Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/features/self-hosting/"
+title = "Self-hosted independent nodes"
+
+[[extra.article.links]]
+path = "en/features/simulator/"
+title = "Simulator with virtual time"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.article.links]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.article.questions]]
+a = "Yes. Whoever controls one node can fail a round with a differing signature, provided it gets in before the two others agree. That brings a delay and in the end a [pause](/grand-finale/en/glossary/#pause), but it cannot force a handover. What is reckoned with and what is not is set out in the [threat model](/grand-finale/en/architecture/threat-model/)."
+q = "Could somebody send an older state on purpose?"
+
+[[extra.article.questions]]
+a = "Because longer does not mean right. If one more entry were enough, the decision would belong to whoever adds it. Two that agree say something better: two machines came to the same state on their own. That is why [no node decides alone](/grand-finale/en/topics/server-agreement/), not even the one that happens to be right."
+q = "Why not simply take the newest record?"
+
+[[extra.article.questions]]
+a = "The cycle would have ended, with nothing left for the nodes to agree on. Her signature or a valid answer to the original check-in is enough. [Petra stepped in during the hold](/grand-finale/en/use-cases/confidential-bundle-release/) in much the same way. The plan would then issue the next check-in on [schedule](/grand-finale/en/glossary/#schedule), with no new version needed."
+q = "What if Amira had got in touch in the middle of the second round?"
+
+[[extra.article.questions]]
+a = "You cannot tell from it. The plan stops asking as soon as it has two matching votes, and the third no longer matters. The node may be back, or it may not. Until somebody takes a look, assume that you have two machines left and nothing in reserve. Next time a single fault would be enough to fail the round, even if the remaining node behaved perfectly."
+q = "Does agreement in the second round mean that node C is fine again?"
+
+[[extra.article.sections]]
+body = """
+Two nodes failed in the first round, each in its own way. Node C said nothing. Node B answered in time, with its own key and to the right question. It merely described a record that lacked the latest entry. You might think B helped at least a little. In fact it was B that ended the round.
+
+A silent node costs a round one vote. A differing signature takes away its point. The [plan](/grand-finale/en/glossary/#plan) asks whether [everyone sees the same thing](/grand-finale/en/rules/node-agreement/), and it was given proof that they do not. From where it stands it cannot tell whether B failed to read something or A has an entry too many. So it does not guess and does not count.
+
+For Amira this is good news, because the same rule holds the other way round. Had B seen one entry more than the others, it might have been her own [stand-down](/grand-finale/en/glossary/#stand-down), which had passed them by. The plan does not look into who has more and who has less. As soon as the views part, the round is void."""
+id = "article-point"
+title = "Yesterday's truth is worse than silence"
+
+[[extra.article.sections]]
+body = """
+The plan came to the nodes only after two other conditions: 7 days of proven silence and the signatures of Ana and Ben. Without them no round would have opened. The [path to the effect](/grand-finale/en/rules/safe-path-to-an-effect/) is checked again at that moment, although it already passed when the plan was signed.
+
+The first round was lost after 1 hour, as soon as the signature from B came in. Still it ran for its full 1 day. The deadline of a round is fixed. Nobody can shorten it by sending a wrong signature, and all that time Amira could have stopped everything, because a stand-down is read even in a round that has no hope left.
+
+Nor was the second round a repeat of the first. The record had meanwhile grown by the signatures of the first round, the refused one included, and the nodes confirmed this longer state. An old signature would not have fitted. Within 1 hour A and B agreed. So it was the very node that had spoilt the agreement that completed it. The plan did not wait for C.
+
+Two rounds did not mean two handovers either. The effect takes its label from the plan and the [cycle](/grand-finale/en/glossary/#cycle), not from the round, so even after a second try it happens only once."""
+id = "article-reasons"
+title = "Why the plan sat out a round it had already lost"
+
+[[extra.article.sections]]
+body = """
+The view from node B is the most interesting one. It was running, it was signing, and nothing showed it an error. Being behind cannot be felt from within. Any monitoring notices a machine that has crashed. A machine that lives in yesterday looks healthy until someone asks about the latest entry. That is exactly what a [round of agreement](/grand-finale/en/activity/coordination-round/) does.
+
+Ana and Ben had finished their part long before. They may have expected something to happen now, and nothing did. Nobody told them that the nodes had disagreed and that another round was to come. To them it was the same quiet as when all is well.
+
+Something follows from this that they should know beforehand. If Ana gets hold of Amira only during the rounds, the plan will no longer read a new signature from her, because the [friends](/grand-finale/en/glossary/#friend)' [window](/grand-finale/en/glossary/#window) has ended. But she can help: by telling Amira to speak up herself. Amira can stop everything until the hold ends. Ana no longer can.
+
+In this run Amira received nothing either that would tell her a decision was under way. And the editor and the lawyer got only the made-up document at the very end. It did not tell them about the delay, and nobody had asked them anything. The whole story is in the record alone: who signed, which signature did not pass and why."""
+id = "article-seen"
+title = "None of them saw the whole picture"
+
+[[extra.article.sections]]
+body = """
+A single change is enough: the link does not come back before the second round. B signs the older state again, C stays silent and the rounds run out. Amira's plan stops and nobody receives anything. You can see what such an ending looks like with Vít, who [turned two nodes off for the whole time](/grand-finale/en/use-cases/no-node-agreement/). Only the reason differs: in his run votes were missing, here they would contradict each other.
+
+The opposite change is easier to overlook. Had C been working in the first round and signed before B, the plan would have had two matching votes and the older signature would have changed nothing. So the order matters too. It may sound like chance, but both paths are sound: in one, two nodes showed the same state; in the other, a contradiction turned up before any agreement did.
+
+A run in which the nodes agreed at the first attempt is the one with [Jana's archive](/grand-finale/en/use-cases/digital-archive-handover/). Compare the two records. Up to the opening of the first round they take the same path. [Amira's run in the simulation](/grand-finale/en/simulate/recovery-after-lost-connection/) is then held up by one round, and at the end it is the same again: a hold, no stand-down and a simulated effect, exactly once."""
+id = "article-otherwise"
+title = "What if B had stayed behind"
+
+[[extra.article.sections]]
+body = """
+The second round helped only because the fault ended before the rounds did. That is the whole secret of recovery. If outages where you are last longer than both rounds together, the plan will stop every time. Then a longer round is called for, not one more node on the same network. The price is plain in advance: every failed round puts the handover off, and so it also lengthens the time in which you can stop it.
+
+But do not count on the nodes catching up by themselves. In the simulation the view of B is mended because the [scenario](/grand-finale/en/glossary/#scenario) says so. Real [nodes that you run yourself](/grand-finale/en/features/self-hosting/) are still a design, and in this version there is no network traffic between them. Ask two things now: where a node gets the entries it missed after an outage, and who notices when it did not.
+
+What you can practise without any risk is reading the record. The [simulator](/grand-finale/en/features/simulator/) plays the runs of Amira and Vít in the same form, so you can lay them side by side. Watch for the difference between "missing" and "disagrees". In real operation each of those words leads to another repair: once you look for a machine that is off, the other time for one that is running and wrong.
+
+One more thing for Amira to settle. Every extra round costs time, and meanwhile the friends' signatures grow older. The plan does not ask them again. So long rounds make sense only with people who do not stop looking once they have signed."""
+id = "article-yours"
+title = "How much time to give the nodes to catch up"
+
 [[extra.audiences]]
 description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
@@ -143,7 +266,7 @@ visibility_label = "restricted"
 [[extra.connectors_release]]
 coverage = "explains"
 coverage_label = "The run shows the same rule"
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -209,7 +332,7 @@ visibility_label = "restricted"
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -792,6 +915,26 @@ offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+1
 [[extra.read_in]]
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.read_in]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

@@ -190,6 +190,18 @@ title = "Channel health recorded: could you be reached at all?"
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
 
+[[extra.read_in]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
+
 [[extra.related]]
 key = "actions"
 title = "Actions"

@@ -1,0 +1,105 @@
+# Email check-in: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Projdi si odeslanou poštu a najdi nejdelší mezeru, kdy jsi nikomu nenapsal. Okno musí být delší.",
+  "Popros kamaráda, ať ti napíše z adresy, kterou tvoje schránka nezná, a podívej se, kam zpráva spadla.",
+  "Zjisti, jestli se do pošty dostaneš i bez mobilu, a záložní přihlašovací kódy si ulož na papír.",
+  "Zkontroluj, komu se tvoje pošta přeposílá a kdo další ji smí číst.",
+  "Zapiš si do kalendáře den, kdy má výzva odejít, abys poznal, že ji nevidíš.",
+]
+en.checklist = [
+  "Go through your sent mail and find the longest gap in which you wrote to nobody. The window has to be longer.",
+  "Ask a friend to write to you from an address your mailbox does not know, and see where the message landed.",
+  "Find out whether you can get into your mail without your phone, and keep the backup sign-in codes on paper.",
+  "Check where your mail is forwarded and who else may read it.",
+  "Put the day a check-in is due in your calendar, so that you notice when you cannot see it.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Zpráva, která smí počkat do neděle"
+en.title = "A message that may wait until Sunday"
+cs.body = """
+V ukázkovém plánu odchází výzva v pondělí ráno, jednou za 14 dní. Ve schránce se zařadí mezi fakturu, pozvánku na třídní schůzku a newsletter, ze kterého ses chtěl dávno odhlásit. Nic nezazvoní a nikdo tě nehoní. To je na e-mailu příjemné, a zároveň se na to dá snadno zapomenout.
+
+Vyřídit ji hned nemusíš. Na odpověď je 7 dní, a tak ji klidně přilep k něčemu, co u počítače děláš stejně: k nedělnímu placení složenek nebo k ranní kávě. Otevřeš zprávu, opíšeš kód a odešleš. Když se překlepneš, nic se neděje. Plán špatný kód odmítne, okno běží dál a ty to zkusíš znovu.
+
+E-mail může být v plánu i jen pro jistotu. Klára ho tam má, a přesto jednou odpoví podepsaným commitem a podruhé kódem z SMS. Zprávy ve schránce nechá být a [cyklus se zavře i tak](use_case:regular-check-in). Pozor jen na jednu drobnost: každá cesta má vlastní kód. Ten z esemesky v e-mailu neplatí, i když patří ke stejné výzvě.
+"""
+en.body = """
+In the sample plan the check-in goes out on a Monday morning, once every 14 days. In your inbox it takes its place between an invoice, an invitation to a parents' evening and a newsletter you meant to leave long ago. Nothing rings and nobody chases you. That is the pleasant thing about e-mail, and also what makes it easy to forget.
+
+You need not deal with it at once. There are 7 days to answer, so tie it to something you do at the computer anyway: paying the bills on Sunday, or your morning coffee. You open the message, copy the code and send it. If you mistype it, no harm is done. The plan refuses the wrong code, the window keeps running and you try again.
+
+E-mail can also sit in a plan just in case. Klára has it there, and yet she answers once with a signed commit and once with the code from a text message. She leaves the messages in her inbox alone, and [the cycle closes all the same](use_case:regular-check-in). Mind one small thing: each way has a code of its own. The one from the text message does not work in an e-mail, even though it belongs to the same check-in.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Schránka, číslo, nebo klíč"
+en.title = "A mailbox, a number or a key"
+cs.body = """
+Schránka není přivázaná k jednomu přístroji. Když ti telefon spadne do jezera, odpovíš z půjčeného notebooku nebo z knihovny. [SMS](connector:sms-check-in) tohle neumí, zato si jí dřív všimneš. Kdo tráví dny u počítače, ať začne e-mailem. Kdo poštu otevírá jen kvůli účtenkám, ať ji má až jako druhou cestu.
+
+Ta výhoda ale potichu zmizí, když se do schránky přihlašuješ přes mobil. Druhý krok při přihlášení je správná ochrana, jen má svou cenu: s telefonem pak přijdeš o SMS i o poštu naráz. Pokud ti poskytovatel umí vydat záložní kódy, vytiskni si je a dej je k pasu.
+
+Dvě schránky u téže firmy ti moc nepomůžou, protože vypadnou spolu. A proti cizím očím nepomůže ani deset schránek. Na to je potřeba podpis. V simulaci ho dnes zastupuje [commit podepsaný klíčem](connector:git-signed-commit), [podpis přes PGP](connector:pgp-signed-challenge) je zatím jen návrh. Cena podpisu je jasná: o klíč se musíš starat a nikdo ti ho neobnoví jako zapomenuté heslo.
+"""
+en.body = """
+A mailbox is not tied to one device. If your phone falls into a lake, you can answer from a borrowed laptop or from the library. A [text message](connector:sms-check-in) cannot do that, but you notice it sooner. If you spend your days at a computer, start with e-mail. If you open your mail only for receipts, keep it as the second way.
+
+That advantage quietly disappears when you sign in to your mailbox with your phone. A second step at sign-in is the right protection, but it has a price: losing the phone then takes your texts and your mail at once. If your provider can give you backup codes, print them and keep them with your passport.
+
+Two mailboxes with the same company help little, because they go down together. And against other people's eyes not even ten mailboxes help. That takes a signature. In the simulation today a [commit signed with a key](connector:git-signed-commit) stands for it, while a [PGP signature](connector:pgp-signed-challenge) is still only a proposal. The price of a signature is plain: you have to look after the key, and nobody will reset it for you like a forgotten password.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Odpověď, kterou jsi nenapsal"
+en.title = "An answer you did not write"
+cs.body = """
+Odjíždíš na dovolenou a nastavíš, co nastavuje každý: přeposílání kolegovi a automatickou odpověď. Kolega teď čte i výzvy, a v každé je kód. Nemusí mít zlý úmysl. Stačí, že chce pomoct a vyřídí to za tebe. Plán dostane platnou odpověď a o tobě přitom neví nic. Platí to i po termínu, protože [pozdní odpověď s kódem](rule:hold-and-stand-down) cyklus zastaví, dokud neskončí ochranná lhůta. Kdo čte tvoji poštu, plán nespustí, ale umlčet ho umí.
+
+S automatickou odpovědí je to ještě zapeklitější. Některé programy do ní vloží celou původní zprávu, tedy i kód. Jak by skutečné napojení na poštu poznalo takovou ozvěnu od tebe, zatím vyřešené není. Pro plán si proto vyber schránku, kde žádný automat neodpovídá.
+
+Opačná potíž je filtr, který výzvu uklidí do složky, kam nechodíš. Pošta funguje, a tak to pro plán není výpadek. Ticho se počítá. Obojí poznáš včas z kalendáře a ze záznamu. Víš, kdy měla výzva odejít, a když ji ten den nevidíš, hledej ji. A když v záznamu najdeš odpověď, o které nevíš, změň heslo a [podepiš novou verzi plánu](guide:revise-plan).
+"""
+en.body = """
+You are going on holiday and set up what everyone does: forwarding to a colleague and an automatic reply. Your colleague now reads the check-ins too, and each one holds a code. They need not mean any harm. It is enough that they want to help and deal with it for you. The plan gets a valid answer and knows nothing about you. This works even past the deadline, because a [late answer with the code](rule:hold-and-stand-down) stops the cycle until the hold ends. Whoever reads your mail cannot set the plan off, but they can silence it.
+
+The automatic reply is trickier still. Some programs put the whole original message into it, code and all. How a real mail connection would tell such an echo from you has not been settled yet. So choose a mailbox for the plan in which no machine answers.
+
+The opposite trouble is a filter that tidies the check-in away into a folder you never open. The mail works, so to the plan this is no outage. The silence counts. A calendar and the record show you both in time. You know when the check-in was due, so if you cannot see it that day, look for it. And if you find an answer in the record that you know nothing about, change your password and [sign a new version of the plan](guide:revise-plan).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Co prověříš bez jediné výzvy"
+en.title = "What you can check without a single check-in"
+cs.body = """
+Dnešní verze e-mail jen simuluje a žádnou zprávu nepošle. Schránku si ale můžeš připravit hned. Začni u odeslané pošty a najdi období, kdy jsi nikomu nenapsal. Možná to byla chřipka, možná chata bez internetu. Tak dlouho umíš mlčet, aniž se cokoli stalo, a podle toho se pozná příliš krátké okno.
+
+Potom si pusť [simulaci, ve které za Tomáše běží jen automaty](simulation:activity-not-proof). Po 3 hodinách otevře odkaz v poště skener, později přibude commit a naplánovaný příspěvek. Sleduj hlavně konec: nic z toho se nepočítá, okno po 7 dnech vyprší a plán se obrátí na přátele. Proč je [vědomá odpověď](lesson:confirmation-is-evidence) něco jiného než stopa na účtu, vysvětluje krátká lekce.
+
+Než bude co zapnout, poslouží i obyčejná dohoda. Jednou týdně napíšeš kamarádovi a on ví, že když zpráva nepřijde, má ti nejdřív zavolat. Taková dohoda nepozná výpadek pošty, a právě proto začíná telefonátem, ne poplachem. Podobně to vidí i ti, [které o takovou pomoc požádáš](audience:family-friends).
+"""
+en.body = """
+Today's version only simulates e-mail and sends no message. But you can get your mailbox ready now. Start with your sent mail and find a stretch in which you wrote to nobody. Perhaps it was the flu, perhaps a cottage without internet. That is how long you can be quiet with nothing wrong, and it shows you when a window is too short.
+
+Then play the [simulation in which only machines keep running for Tomáš](simulation:activity-not-proof). After 3 hours a scanner opens the link in the mail, and later come a commit and a scheduled post. Watch the end above all: none of it counts, the window runs out after 7 days and the plan turns to his friends. A short lesson explains why a [deliberate answer](lesson:confirmation-is-evidence) is something other than a trace on an account.
+
+Until there is something to switch on, a plain agreement will do. You write to a friend once a week, and they know that if no message comes, they should ring you first. It cannot tell when the mail is down, which is exactly why it begins with a phone call and not with an alarm. The page for [the people you ask for such help](audience:family-friends) shows their side of it.
+"""
+
+[[question]]
+cs.q = "Jak poznám, že výzvu neposlal podvodník?"
+en.q = "How do I know that a check-in is not from a fraudster?"
+cs.a = "Podle vzhledu ani podle toho, že chce kód, to nepoznáš. Porovnej den se svým plánem, neklikej na odkazy a nikdy neposílej heslo ani kód z jiné služby. Když váháš, odpověz jinou cestou, kterou v plánu máš."
+en.a = "You cannot tell by its looks, nor by the fact that it asks for a code. Compare the day with your plan, do not click links and never send a password or a code from another service. If in doubt, answer by another way that your plan has."
+
+[[question]]
+cs.q = "Vadí, když odpovím dvakrát?"
+en.q = "Does it matter if I answer twice?"
+cs.a = "Nevadí. Cyklus zavře první platná odpověď a další už na něm nic nezmění. Další výzva odejde ve svém termínu, počítá se od začátku plánu, ne od chvíle, kdy ses ozval. Rychlou odpovědí si tedy rytmus neposuneš."
+en.a = "It does not. The first valid answer closes the cycle and another one changes nothing about it. The next check-in goes out on its own date, counted from the start of the plan and not from the moment you answered. So a quick answer does not shift the rhythm."

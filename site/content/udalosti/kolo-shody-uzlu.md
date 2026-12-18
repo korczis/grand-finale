@@ -214,6 +214,14 @@ title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
+[[extra.read_in]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.read_in]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

@@ -243,6 +243,10 @@ title = "Ozve se ti člověk, kterému věříš"
 path = "pro-koho/motorkari/"
 title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
+[[extra.read_in]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"

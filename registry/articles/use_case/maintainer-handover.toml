@@ -1,0 +1,150 @@
+# Maintainer handover: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Změř, jak dlouho ti trvá dostat se na cestách ke klíči nebo aspoň k poště. Ochranná lhůta má být delší.",
+  "Polož si otázku, jestli bys unesl, kdyby nástupce postup dostal a ty ses druhý den vrátil.",
+  "Přečti si plán a u každého dokumentu ověř, jestli ho opravdu některý krok předává.",
+  "Dohodni s nástupcem, že se ti před prvním krokem ještě jednou pokusí dovolat.",
+  "Přehraj si běh až do konce a pojmenuj, kdo všechno ho mohl zastavit.",
+  "Zapiš si, že po předání plán končí a další je potřeba teprve podepsat.",
+]
+en.checklist = [
+  "Measure how long it takes you when travelling to get to your key, or at least to your mail. The hold should be longer.",
+  "Ask yourself whether you could live with it if the successor got the runbook and you came back the next day.",
+  "Read the plan and check for each document whether some step really hands it over.",
+  "Agree with the successor that they will try to ring you once more before they take the first step.",
+  "Play the run to its end and name everyone who could have stopped it.",
+  "Make a note that the plan ends after a handover and that the next one has yet to be signed.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Předání, které nikdo nespustil"
+en.title = "A handover that nobody set off"
+cs.body = """
+Zkus v tomhle běhu najít člověka, který předání spustil. Eva a Filip jen podepsali, že Marka nezastihli. Servery potvrdily, že vidí stejný záznam. Nástupce o nic nežádal. A poslední krok neudělal vůbec nikdo: 72 hodin se nestalo nic, a právě proto se postup předal.
+
+Rozhodující okamžik je tedy konec [ochranné lhůty](rule:hold-and-stand-down). Do té chvíle včetně měl Marek poslední slovo a jeho podpis by přebil všechno, co se do té doby nasbíralo. O vteřinu později už by se jen zapsal.
+
+Stojí za to si to uvědomit, protože u plánu pro případ ticha si lidé představují spínač: nikdo se neozve, cvak, a je to venku. Tady bylo ticho jen první z podmínek. O dalších rozhodovali strážci a servery a nakonec dostal slovo ještě jednou sám Marek. K předání tedy vedlo několik souhlasů a jedno nevyužité právo říct ne. Jiné běhy narazí na poruchu nebo na nedostatek podpisů. Tenhle se liší tím, že nikde důvod k zastavení nenašel.
+"""
+en.body = """
+Try to find the person in this run who set the handover off. Eva and Filip merely signed that they had not got hold of Marek. The nodes confirmed that they saw the same record. The successor asked for nothing. And the last step was taken by nobody at all: for 72 hours nothing happened, and that is precisely why the runbook was handed over.
+
+So the decisive moment is the end of the [hold](rule:hold-and-stand-down). Up to and including that instant Marek had the last word, and his signature would have outweighed everything gathered until then. A second later it would only have been written down.
+
+This is worth taking in, because people picture a plan for silence as a switch: nobody answers, click, and it is out. Here silence was only the first condition. The contacts and the nodes decided on the next ones, and in the end Marek himself was given the floor once more. So what led to the handover was several consents and one right to say no that was not used. Other runs meet a fault or run short of signatures. This one differs in that it found no reason to stop anywhere.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Každý krok odpověděl na jinou otázku"
+en.title = "Each step answered a different question"
+cs.body = """
+Plán si postupně musel odpovědět na pět věcí a ke každé potřeboval někoho jiného:
+
+- **Měl Marek jak odpovědět?** Ano, všechny tři cesty celých 7 dní prokazatelně fungovaly. Bez toho by [neznámý stav](rule:unknown-is-not-silence) běh ukončil.
+- **Neví o něm někdo víc?** Nevěděl. Dva ze tří strážců podepsali, že ho nezastihli, a Gita nic nenamítla. [Dost podpisů](rule:quorum-of-friends) ale neznamená, že ho mají přestat hledat.
+- **Vidí to stroje stejně?** Ano, [dva servery potvrdily stejný stav](rule:node-agreement) do 1 hodiny.
+- **Nevrátil se Marek mezitím?** Nevrátil, lhůta uplynula bez odvolání.
+- **Nevynechal plán něco?** Ne. [Bezpečná cesta](rule:safe-path-to-action) se kontroluje při podpisu i za běhu.
+
+Nejdřív se tedy ptá na to, co se dá změřit, potom lidí, pak strojů a nakonec znovu Marka. Dokud nejsou cesty k Markovi ověřené, strážci žádnou žádost nedostanou, a lhůta nezačne dřív, než má smysl.
+
+Proč 72 hodin, když [Janin rodinný archiv](use_case:archive-handover) měl 24? Delší lhůta nic navíc neověří. Je to jen víc místa pro návrat, protože na Markově knihovně závisejí cizí lidé, kteří si o změně správce nic předem nedomluvili.
+"""
+en.body = """
+Step by step the plan had to answer five things, and for each it needed someone else:
+
+- **Did Marek have a way to answer?** Yes, all three ways verifiably worked for the full 7 days. Without that, an [unknown state](rule:unknown-is-not-silence) would have ended the run.
+- **Does anyone know more about him?** Nobody did. Two of three contacts signed that they had not got hold of him, and Gita raised no objection. But [enough signatures](rule:quorum-of-friends) do not mean that people should stop looking.
+- **Do the machines see it the same way?** Yes, [two nodes confirmed the same state](rule:node-agreement) within 1 hour.
+- **Has Marek come back in the meantime?** He had not; the hold went by without a stand-down.
+- **Did the plan leave anything out?** No. The [safe path](rule:safe-path-to-action) is checked when the plan is signed and again while it runs.
+
+So it asks first about what can be measured, then people, then machines, and in the end Marek again. Until the ways to Marek are verified the contacts get no request, and the hold does not begin before it makes sense.
+
+Why 72 hours, when [Jana's family archive](use_case:archive-handover) had 24? A longer hold verifies nothing more. It is only more room to come back, because strangers depend on Marek's library and they had no say in a change of maintainer.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Nástupce zná výsledek, strážci jen svou část"
+en.title = "The successor knows the result, the contacts only their part"
+cs.body = """
+Nástupce dostal vymyšlený postup a nic jiného. Text napsal Marek předem, takže z něj nejde poznat, kdo se podepsal, jak dlouho se čekalo, ani že Gita neodpověděla. [Příjemce](guide:recipient) tedy drží návod, ne vysvětlení. Na otázku „co se stalo Markovi“ mu plán neodpoví a nikdo by to neměl chtít ani po nástupci.
+
+Eva a Filip vědí, co podepsali. Jestli podepsal i ten druhý, jestli se shodly servery a jestli došlo k předání, jim plán neoznámil. Gita možná žádost přehlédla, možná Marka ještě sháněla. Plán zná jen výsledek: do konce okna nepřišlo nic. Kdyby ho našla až během lhůty, její podpis už by nepomohl, ale mohla by mu připomenout, ať předání zastaví sám.
+
+Lidé, kteří knihovnu používají, nepoznali vůbec žádnou změnu. Repozitář, registr i nasazení zůstaly, jak byly. Tohle je totiž jen simulace. I při skutečném předání by ale první viditelný krok, třeba zprávu uživatelům, musel udělat člověk. Zbytek příběhu si kdokoli oprávněný přečte v [záznamu o simulovaném účinku](guide:effect-simulated).
+"""
+en.body = """
+The successor received a made-up runbook and nothing else. Marek wrote the text in advance, so it cannot show who signed, how long the wait was, or that Gita did not reply. The [recipient](guide:recipient) therefore holds instructions, not an explanation. The plan does not answer the question "what happened to Marek", and nobody should expect the successor to.
+
+Eva and Filip know what they signed. Whether the other one signed too, whether the nodes agreed and whether a handover took place, the plan did not tell them. Gita may have overlooked the request, or she may still have been trying to find Marek. The plan knows only the outcome: nothing came in before the window ended. Had she found him only during the hold, her signature would no longer have helped, but she could have reminded him to stop the handover himself.
+
+The people who use the library noticed no change at all. The repository, the registry and the deployment stayed as they were. This is only a simulation, after all. But even in a real handover the first visible step, a message to the users for instance, would have to be taken by a person. The rest of the story can be read in the [record of the simulated effect](guide:effect-simulated).
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Jediný kód z e-mailu by to zastavil"
+en.title = "A single code from an e-mail would have stopped it"
+cs.body = """
+Změň jednu věc: Marek se poslední večer lhůty dostane ke své poště a opíše kód z původní výzvy. Přišel pozdě, ale platí, a cyklus se zavře. Nástupce nedostane nic a nikdo se nedozví, jak málo scházelo. Totéž dokáže podepsané odvolání. Zblízka to uvidíš u Petry, která svůj [balík zastavila během lhůty](use_case:confidential-bundle).
+
+Stejný kód ale poslouží i cizímu. Kdo se dostane do Markovy pošty, může předání zastavit také, a to pokaždé znovu. Způsobit ho tím nemůže. Je to nepříjemnost, se kterou se počítá raději než s opakem.
+
+Ostatní odbočky leží dřív. Kdyby nepodepsal Filip, zůstal by jeden podpis a plán by se zastavil. Co udělá chybějící podpis, ukazuje [Tomášův plán s přísnějším pravidlem](use_case:cautious-policy). Kdyby Gita Marka zastihla, skončilo by všechno jejím podpisem. Všimni si, jak je to nevyvážené: zastavit běh mohl Marek i kterýkoli strážce, který by ho zastihl. Rozběhnout ho sám nemohl nikdo. Projdi si [celé předání v simulaci](simulation:maintainer-handover) a u každého kroku si řekni, kdo tam tu možnost měl.
+"""
+en.body = """
+Change one thing: on the last evening of the hold Marek gets to his mail and copies the code from the original check-in. It is late, but it counts, and the cycle closes. The successor receives nothing and nobody learns how close it was. A signed stand-down does the same. You can see it close up with Petra, who [stopped her bundle during the hold](use_case:confidential-bundle).
+
+The same code serves a stranger just as well. Whoever gets into Marek's mail can stop the handover as well, and do so every time. They cannot bring one about that way. It is a nuisance the plan would rather live with than the opposite.
+
+The other turnings come earlier. Had Filip not signed, one signature would have been left and the plan would have stopped. What a missing signature does is shown by [Tomáš's plan with a stricter rule](use_case:cautious-policy). Had Gita got hold of Marek, her signature would have ended it all. Notice how uneven this is: Marek could stop the run, and so could any contact who got hold of him. Nobody could set it going alone. Go through [the whole handover in the simulation](simulation:maintainer-handover) and at each step say who had that chance.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Nastav si lhůtu podle návratu, ne podle strachu"
+en.title = "Set the hold by your way back, not by your worries"
+cs.body = """
+Délku lhůty urči podle jediné otázky: jak dlouho ti trvá dostat se ke svému klíči nebo k poště, když jsi daleko. Marek má 3 dny. Pro někoho, kdo bývá na delší dobu úplně mimo dosah, je to málo a sebelepší postup na tom nic nezmění. A nespoléhej na to, že tě někdo na začátek lhůty upozorní. Tato verze nic neposílá a v simulaci takové upozornění není.
+
+Pak se vrať k tomu, co předáváš. Po předání plán skončí. Další výzvu už nevydá, pozdní odvolání jen zapíše a nástupci postup nevezme. Zeptej se proto, jestli bys unesl, kdyby to přišlo o týden dřív, než mělo. Postup ano, přístupová práva asi ne. Jejich [převod na nástupce](connector:repository-succession) je samostatný krok, který tu nikdo neprovádí.
+
+A nakonec zkontroluj, že předáváš, co si myslíš. V Markově plánu leží i archiv zdrojového kódu, ale žádný krok ho nikomu nedává. Není to chyba, jen to musí vědět on i nástupce. Dva dokumenty s různými podmínkami v jednom cyklu dnes nejdou, [samostatné podmínky účinků](feature:separate-effect-conditions) jsou teprve návrh.
+"""
+en.body = """
+Settle the length of the hold by one question: how long does it take you to get to your key or your mail when you are far away? Marek has 3 days. For someone who is often completely out of reach for longer that is too little, and no runbook, however good, will make up for it. And do not count on anyone telling you that the hold has begun. This version sends nothing, and the simulation contains no such notice.
+
+Then go back to what you are handing over. After the handover the plan is finished. It issues no further check-in, it merely writes down a late stand-down, and it does not take the runbook back from the successor. So ask whether you could live with it coming a week sooner than it should. A runbook, yes; access rights, probably not. Their [transfer to a successor](connector:repository-succession) is a separate step that nobody performs here.
+
+Finally, check that you are handing over what you think you are. Marek's plan also holds an archive of the source code, but no step gives it to anyone. That is not a mistake, only he and the successor have to know it. Two documents with different conditions in one cycle are not possible today; [separate conditions for effects](feature:separate-effect-conditions) are still a design.
+"""
+
+[[question]]
+cs.q = "Co když se Marek vrátí druhý den po předání?"
+en.q = "What if Marek comes back the day after the handover?"
+cs.a = "Projekt mu patří dál, žádná práva se nezměnila. Nástupce ale postup má a plán už neběží. Marek by si měl s nástupcem promluvit, vyměnit v postupu to, co nemá zůstat známé, a [podepsat novou verzi plánu](guide:revise-plan), pokud ho chce mít i dál."
+en.a = "The project is still his; no rights have changed. But the successor has the runbook and the plan is no longer running. Marek should talk to the successor, replace whatever in the runbook should not stay known, and [sign a new version of the plan](guide:revise-plan) if he wants to go on having one."
+
+[[question]]
+cs.q = "Mohl by nástupce předání uspíšit?"
+en.q = "Could the successor speed the handover up?"
+cs.a = "Ne. V plánu nemá žádný klíč, takže nemůže nic podepsat ani potvrdit. Kdyby přemluvil jednoho strážce, chyběl by druhý podpis. Kdyby přemluvil oba, pořád zbývá lhůta pro Marka. Proto má jako strážce smysl vybrat [lidi, kteří na předání nic nezískají](topic:trusted-people)."
+en.a = "No. They have no key in the plan, so there is nothing they can sign or confirm. If they talked one contact round, the second signature would be missing. If they talked both round, there is still the hold for Marek. That is why it makes sense to choose as contacts [people who gain nothing from a handover](topic:trusted-people)."
+
+[[question]]
+cs.q = "Proč plán po dvou podpisech nepřeskočil zbytek okna?"
+en.q = "Why did the plan not skip the rest of the window after two signatures?"
+cs.a = "Protože dva podpisy „nezastihl jsem ho“ může do konce okna vyvrátit třetí člověk. [Důvěryhodné kontakty](feature:trusted-contacts) mají každý svůj čas a Gita ho měla také. Ušetřené hodiny by plán zaplatil tím, že by nevyslechl toho, kdo možná ví nejvíc."
+en.a = "Because a third person can refute two signatures of \"I could not get hold of him\" until the window ends. [Trusted contacts](feature:trusted-contacts) each have their time, and Gita had hers too. The plan would have paid for the hours saved by not hearing the one who may know most."
+
+[[question]]
+cs.q = "Dá se takové předání vyzkoušet s vlastními lidmi?"
+en.q = "Can such a handover be rehearsed with my own people?"
+cs.a = "Nanečisto ano. [Simulátor](feature:simulator) přehraje vzorový běh a ty k němu posaď nástupce i strážce. U každé [výzvy v rozvrhu](feature:regular-challenges) a každého podpisu ať řeknou, co by v tu chvíli udělali. Nejvíc se dozvíš z míst, kde každý čekal něco jiného."
+en.a = "As a dry run, yes. The [simulator](feature:simulator) plays the sample run, and you sit down in front of it with the successor and the contacts. At each [check-in on the schedule](feature:regular-challenges) and each signature let them say what they would do at that moment. You learn most from the places where everyone expected something different."

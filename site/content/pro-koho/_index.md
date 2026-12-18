@@ -23,6 +23,7 @@ characters = 7861
 checklist = ["Řekni jednou větou, čeho se bojíš, že se stane, až se odmlčíš.", "Otevři stránku, jejíž otázka se té větě podobá nejvíc, a přečti nejdřív, co plán neudělá.", "Pusť si její příběh v simulaci až do konce.", "Napiš na papír jména lidí, kterých by se plán směl ptát, a zavolej prvnímu z nich.", "Vyřiď bokem to, co plán nahradit neumí: tísňovou pomoc, závěť, přístup k účtům."]
 minutes = 7
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546", "https://bitwarden.com/help/emergency-access/"]
+title = "Jak najít tu svou stránku"
 
 [[extra.article.links]]
 path = "temata/ticho-a-nejistota/"

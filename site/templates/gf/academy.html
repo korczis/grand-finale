@@ -4,17 +4,17 @@
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
-<header class="mb-8 rounded-2xl border border-default bg-neutral-primary p-6 sm:p-10">
+<header class="mb-8">
   <p class="mb-3 text-base font-semibold text-fg-brand">{{ trans(key="nav_academy", lang=lang) }} · {{ ex.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</p>
-  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
-  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-body">{{ ctx.description }}</p>
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-4 text-lg leading-relaxed text-body">{{ ctx.description }}</p>
   <a href="#practice" class="mt-5 inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft">{{ trans(key="academy_practice", lang=lang) }} ↓</a>
 </header>
 <div class="grid items-start gap-8 xl:grid-cols-12">
   <div class="min-w-0 xl:col-span-8">
-    <article class="format format-blue dark:format-invert max-w-none" data-academy-article>{{ ctx.content | safe }}</article>
-    <section class="mt-8 rounded-xl border border-default bg-neutral-primary p-6" aria-labelledby="self-check-h" data-academy-self-check>
-      <h2 id="self-check-h" class="text-xl font-bold text-heading">{{ trans(key="academy_question", lang=lang) }}</h2>
+    <article class="format format-blue dark:format-invert" data-academy-article>{{ ctx.content | safe }}</article>
+    <section class="gf-panel gf-section" aria-labelledby="self-check-h" data-academy-self-check>
+      <h2 id="self-check-h" class="gf-h2-box">{{ trans(key="academy_question", lang=lang) }}</h2>
       <p class="mt-3 text-lg text-heading">{{ ex.prompt }}</p>
       <p class="mt-2 text-base text-body">{{ trans(key="academy_pick", lang=lang) }}</p>
       <ul class="mt-4 grid gap-3">
@@ -42,12 +42,12 @@
     {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "lesson-rules" %}{% include "gf/parts/links.html" %}
   </aside>
 </div>
-<section id="practice" class="mt-12 scroll-mt-20" aria-labelledby="practice-h" x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.cases[0].id }}')" @keydown.window="key($event)" data-cases>
-  <h2 id="practice-h" class="text-2xl font-bold text-heading">{{ trans(key="academy_practice", lang=lang) }}</h2>
-  <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="academy_practice_lead", lang=lang) }}</p>
+<section id="practice" class="gf-section" aria-labelledby="practice-h" x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.cases[0].id }}')" @keydown.window="key($event)" data-cases>
+  <h2 id="practice-h" class="gf-h2">{{ trans(key="academy_practice", lang=lang) }}</h2>
+  <p class="mt-2 text-base text-body">{{ trans(key="academy_practice_lead", lang=lang) }}</p>
   <ul class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3" data-academy-practice>
     {%- for c in ex.cases %}
-    <li class="flex flex-col rounded-base border border-default bg-neutral-primary p-4" :class="id === '{{ c.id }}' && 'border-brand ring-1 ring-brand'" data-practice="{{ c.id }}">
+    <li class="gf-card flex flex-col" :class="id === '{{ c.id }}' && 'border-brand ring-1 ring-brand'" data-practice="{{ c.id }}">
       <p>{% set sv = c.end %}{% set svl = c.end_label %}{% include "gf/parts/state.html" %}</p>
       <h3 class="mt-2 text-lg font-semibold text-heading">{{ c.title }}</h3>
       <p class="mt-1 flex-1 text-base text-body">{{ trans(key="how_col_decided", lang=lang) }}: {{ c.decided.label }} <span class="font-mono text-sm">({{ c.decided.offset }})</span></p>
@@ -65,16 +65,16 @@
 {% set ltitle = trans(key="c_related", lang=lang) %}{% set litems = ex.connectors %}{% set lid = "lesson-connectors" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = ex.features %}{% set lid = "lesson-features" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="related_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "lesson-audiences" %}{% include "gf/parts/links.html" %}
-<nav class="mt-10 grid gap-3 sm:grid-cols-2" aria-label="{{ trans(key='academy_related', lang=lang) }}">
+<nav class="gf-section grid gap-3 sm:grid-cols-2" aria-label="{{ trans(key='academy_related', lang=lang) }}">
   {%- if ex.previous is defined %}
-  <a href="{{ base }}{{ ex.previous.path }}" class="flex min-h-14 flex-col rounded-base border border-default bg-neutral-primary p-4 hover:border-brand">
+  <a href="{{ base }}{{ ex.previous.path }}" class="gf-card flex min-h-14 flex-col hover:border-brand">
     <span class="text-base text-body">{{ trans(key="academy_previous", lang=lang) }}</span><span class="font-semibold text-heading">{{ ex.previous.title }}</span>
   </a>
   {%- else %}
-  <a href="{{ base }}{{ trans(key='path_academy', lang=lang) }}" class="flex min-h-14 items-center rounded-base border border-default bg-neutral-primary p-4 font-medium text-fg-brand hover:underline">{{ trans(key="academy_index", lang=lang) }}</a>
+  <a href="{{ base }}{{ trans(key='path_academy', lang=lang) }}" class="gf-card flex min-h-14 items-center font-medium text-fg-brand hover:underline">{{ trans(key="academy_index", lang=lang) }}</a>
   {%- endif %}
   {%- if ex.next is defined %}
-  <a href="{{ base }}{{ ex.next.path }}" class="flex min-h-14 flex-col rounded-base border border-default bg-neutral-primary p-4 hover:border-brand" data-academy-next>
+  <a href="{{ base }}{{ ex.next.path }}" class="gf-card flex min-h-14 flex-col hover:border-brand" data-academy-next>
     <span class="text-base text-body">{{ trans(key="academy_next", lang=lang) }}</span><span class="font-semibold text-heading">{{ ex.next.title }}</span>
   </a>
   {%- else %}

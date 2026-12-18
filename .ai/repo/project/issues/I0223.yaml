@@ -1,0 +1,30 @@
+id: I0223
+milestone: M008
+title: "Every page has one container, and width belongs to the layout"
+slug: one-container
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every page of the site has one left and one right edge: one container, no nested one, no width typed on an element, and long texts stand in columns."
+why: "The owner, 2026-12-18, with two screenshots of /pro-koho/novinari/: 'zarovnani mi prijde zvlastni, neni pres celou sirku, obecny problem, celkove by containers zaslouzili inspekci, prijde mi, ze se pouzivaji ruzne, nekde dokonce vnorene a je v tom bordel'. Measured: 29 of 32 kinds of page ended their blocks at two to five different edges."
+scope:
+  - "site/templates/"
+  - "site/styles/app.css"
+  - "registry/containers.toml"
+  - "scripts/containers.mjs"
+  - "tests/e2e/layout.spec.mjs"
+  - ".ai/repo/rules/project/one-container.v1.md"
+depends_on: [I0220]
+acceptance_criteria:
+  - "The shell, the landing and the footer use the one .gf-container, and none stands inside another"
+  - "No template or stylesheet types a width that registry/containers.toml does not name with its reason"
+  - "On one page of every folder, in both languages, at 1920 and 390 px, every block in the flow fills its column"
+  - "A box, a title and the distance between two sections each have one definition in site/styles/app.css; a template that builds its own is refused, and no box stands in a box"
+validation:
+  - "node --test scripts/containers.test.mjs"
+  - "node scripts/containers.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and the browser suite on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

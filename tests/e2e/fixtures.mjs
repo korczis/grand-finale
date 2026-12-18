@@ -45,7 +45,8 @@ export async function serveBuild(context) {
 // A 429 may name a wait longer than a test lives: after a minute it fails with its own words.
 // Over HTTP/2 curl ends a 503 as a broken transfer (exit 56) and does not ask again; over 1.1 it does.
 const CURL = ['-fsSL', '--http1.1', '--retry', '3', '--retry-delay', '2', '--retry-connrefused', '--retry-max-time', '60', '--max-time', '30'];
-const curled = (rel) => execFileSync('curl', [...CURL, BASE + rel], { encoding: 'utf8' });
+// Node's own limit for a program's answer is 1 MiB, and the layout worker of the graphs is larger.
+const curled = (rel) => execFileSync('curl', [...CURL, BASE + rel], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
 /** What this run has read of the live site, shared by all its workers; coverage-setup.mjs empties it
  * and reads every page once. Each test used to ask the host for the pages again, one by one. */

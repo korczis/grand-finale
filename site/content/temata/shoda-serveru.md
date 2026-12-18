@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "en/topics/server-agreement/"
 alt_lang = "en"
-count = 31
+count = 28
 graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "server-agreement"
 kind = "topic"
@@ -234,6 +234,11 @@ path = "scenare/po-jizde-se-neozval/"
 title = "Po jízdě na motorce se neozval"
 
 [[extra.groups.items]]
+description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.items]]
 description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 path = "scenare/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
@@ -318,19 +323,14 @@ path = "konektory/detekce/co-dela/shoda-serveru/"
 title = "Co dělá: shoda serverů · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Co dá jmenovanému člověku vědět, že se něco stalo: e-mail, SMS, zpráva v messengeru nebo upozornění týmu. Konektory předání s touto hodnotou: 6."
-path = "konektory/predani/skupina/zpravy-a-upozorneni/"
-title = "Skupina: Zprávy a upozornění · Konektory předání"
+description = "Nic neposílá: zpřístupní obsah, který příjemce otevře sám, s omezením a záznamem. Konektory předání s touto hodnotou: 3."
+path = "konektory/predani/co-dela/rizeny-pristup/"
+title = "Co dělá: řízený přístup · Konektory předání"
 
 [[extra.groups.items]]
-description = "Navrženo. Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
-path = "konektory/detekce/potvrzeni-pres-matrix/"
-title = "Potvrzení přes Matrix v šifrované místnosti"
-
-[[extra.groups.items]]
-description = "Simulováno. Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
-path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
-title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+description = "Zpřístupní obsah komukoli. Zveřejnění nejde vzít zpět. Konektory předání s touto hodnotou: 8."
+path = "konektory/predani/co-dela/zverejneni/"
+title = "Co dělá: zveřejnění · Konektory předání"
 
 [[extra.groups.items]]
 description = "Simulováno. Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
@@ -343,29 +343,14 @@ path = "konektory/predani/predani-domeny-a-dns/"
 title = "Předání domény a správy DNS nástupci podle registrátora"
 
 [[extra.groups.items]]
-description = "Popsáno. Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
-path = "konektory/predani/upozorneni-tymu/"
-title = "Upozornění týmu, když se člen přestane ozývat"
-
-[[extra.groups.items]]
-description = "Navrženo. Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání."
-path = "konektory/predani/spusteni-schvaleneho-postupu/"
-title = "Spuštění předem schváleného automatického postupu"
-
-[[extra.groups.items]]
-description = "Navrženo. Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo."
-path = "konektory/predani/spusteni-postupu-obnovy/"
-title = "Spuštění postupu obnovy, když správce chybí"
-
-[[extra.groups.items]]
 description = "Navrženo. Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
 path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
 title = "Časově omezené odkazy k souborům v úložišti typu S3"
 
 [[extra.groups.items]]
-description = "Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
-path = "konektory/predani/predani-api-tokenu/"
-title = "Přístup k API pro nástupce: nový token místo tvého"
+description = "Navrženo. Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
 
 [[extra.groups]]
 at = "lide/"
@@ -455,6 +440,18 @@ title = "Když vypadne infrastruktura a pak se obnoví"
 [[extra.read_in]]
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.read_in]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.tags]]
 id = "server-agreement"

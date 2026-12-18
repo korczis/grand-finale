@@ -3,7 +3,8 @@
 // the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag,
 // buttons and keys; nodes never overlap; the text version and the inspector say what the drawing
 // says; the engine's trace marks the path it took; a failure is said, never hidden.
-import { BASE, expect, siteText, test, wideInter } from './fixtures.mjs';
+import { gzipSync } from 'node:zlib';
+import { BASE, expect, siteText, sitemapUrls, test, wideInter } from './fixtures.mjs';
 
 const ready = async (page) => {
   await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
@@ -203,6 +204,80 @@ test('full screen frees every gesture, lays out for the screen and closes on Esc
   expect((await view(page)).full).toBe(false);
 });
 
+// A reader without a mouse works on the drawing itself, not only in the text version under it.
+for (const [lang, url, about] of [['cs', 'jak-to-funguje/', 'N a P'], ['en', 'en/how-it-works/', 'N and P'], ['en', 'en/architecture/plan-model/', 'N and P']]) {
+  test(`the keyboard alone chooses every step and opens what is said about it: ${url}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(BASE + url);
+    await ready(page);
+    const fig = page.locator('[data-graph]').first();
+    const canvas = fig.locator('[data-graph-canvas]');
+    const inspector = fig.locator('[data-graph-inspector]');
+    await expect(canvas, lang).toHaveAccessibleDescription(new RegExp(about));
+    // The last control above the drawing, then Tab: the drawing takes the focus.
+    await fig.locator('[data-graph-full]').focus();
+    const keys = fig.locator('[data-graph-keys]');
+    await expect(keys).toHaveClass(/(^| )sr-only/);
+    await page.keyboard.press('Tab');
+    await expect(canvas).toBeFocused();
+    // Who sees the page but uses no mouse reads the keys too, and the drawing stays in its place.
+    await expect(keys).not.toHaveClass(/sr-only/);
+    expect((await keys.boundingBox()).height).toBeGreaterThan(15);
+    const at = () => canvas.evaluate((el) => ({ id: el.__gf.selected && el.__gf.selected.id, drawn: el.__gf.cy.$('.node:selected').map((n) => n.id()) }));
+    const ids = await canvas.evaluate((el) => { el.__gf.select(null, false); return el.__gf.graph.nodes.map((n) => n.id); });
+    expect(ids.length).toBeGreaterThan(2);
+    await page.keyboard.press('Enter');
+    await expect(canvas, 'nothing is chosen yet, so Enter leads nowhere').toBeFocused();
+    for (const id of ids) {
+      await page.keyboard.press('n');
+      expect(await at()).toEqual({ id, drawn: [id] });
+      await page.keyboard.press('Enter');
+      await expect(inspector).toBeFocused();
+      await expect(inspector).toHaveAccessibleName(lang === 'cs' ? 'O vybraném kroku' : 'About the chosen step');
+      await expect(keys).toHaveClass(/(^| )sr-only/);
+      const said = await canvas.evaluate((el) => el.__gf.selected.sub);
+      await expect(inspector.locator('h3')).toHaveText(said);
+      await canvas.focus();
+    }
+    await page.keyboard.press('n');
+    expect((await at()).id, 'after the last step comes the first').toBe(ids[0]);
+    await page.keyboard.press('Shift+P');
+    expect((await at()).id, 'and before the first the last').toBe(ids.at(-1));
+    // With a modifier the key is the browser's: Ctrl and + enlarges the page, not the drawing.
+    const left = await canvas.evaluate((el) => {
+      const zoom = el.__gf.cy.zoom();
+      const taken = ['ctrlKey', 'metaKey', 'altKey'].flatMap((m) => ['+', '-', '0', 'n', 'ArrowLeft'].filter((key) => !el.dispatchEvent(new KeyboardEvent('keydown', { key, [m]: true, cancelable: true }))));
+      return { taken, same: el.__gf.cy.zoom() === zoom, id: el.__gf.selected.id };
+    });
+    expect(left).toEqual({ taken: [], same: true, id: ids.at(-1) });
+  });
+}
+
+test('in full screen the line with the keys leaves the size the reader chose', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}en/how-it-works/`);
+  await ready(page);
+  const full = page.locator('[data-graph-full]').first();
+  await full.click();
+  await expect.poll(async () => (await view(page)).full).toBe(true);
+  // A change of the canvas's size starts a new layout within a frame, and each has a number.
+  const frames = () => page.evaluate(() => new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(() => done(document.querySelector('[data-graph-canvas]').__gf.seq))); }));
+  // The drawing is laid out for the screen first; the reader's own size comes after that.
+  await frames();
+  await page.evaluate(async () => { await document.querySelector('[data-graph-canvas]').__gf.draw(); });
+  await page.locator('[data-graph-in]').first().click();
+  await page.locator('[data-graph-in]').first().click();
+  const chosen = await view(page);
+  const height = (await page.locator('[data-graph-canvas]').first().boundingBox()).height;
+  const layouts = await frames();
+  await full.focus();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('[data-graph-keys]').first()).not.toHaveClass(/sr-only/);
+  expect(await frames(), 'no new layout').toBe(layouts);
+  expect((await page.locator('[data-graph-canvas]').first().boundingBox()).height).toBe(height);
+  expect((await view(page)).zoom).toBeCloseTo(chosen.zoom, 5);
+});
+
 test('the text version and the inspector select nodes and follow outcomes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${BASE}en/how-it-works/`);
@@ -361,4 +436,23 @@ test.describe('one finger', () => {
     await page.touchscreen.tap(to.x, to.y);
     await expect.poll(chosen).toBe(to.id);
   });
+});
+
+// The libraries are the heaviest files of the site, so only a page with a drawing pays for them
+// (I0068). The budget is their size as sent, compressed; 607 KiB on 2026-12-18.
+const BUDGET_KIB = 640;
+test('the graph libraries load only for a drawing, and within their budget', async ({ page }) => {
+  const asked = new Set();
+  page.on('request', (r) => { if (/\/vendor\/(cytoscape|elk)/.test(r.url())) asked.add(r.url().split('?')[0].slice(BASE.length)); });
+  const plain = sitemapUrls().find((url) => !siteText(`${url.slice(BASE.length)}index.html`).includes('data-graph'));
+  expect(plain, 'a page without a drawing').toBeTruthy();
+  await page.goto(plain);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForLoadState('networkidle');
+  expect([...asked], plain).toEqual([]);
+  await page.goto(`${BASE}jak-to-funguje/`);
+  await ready(page);
+  expect([...asked].sort()).toEqual(['vendor/cytoscape.min.js', 'vendor/elk-api.js', 'vendor/elk-worker.min.js']);
+  const sent = [...asked].reduce((sum, rel) => sum + gzipSync(siteText(rel)).length, 0) / 1024;
+  expect(sent).toBeLessThan(BUDGET_KIB);
 });

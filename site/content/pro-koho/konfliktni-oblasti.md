@@ -54,6 +54,7 @@ characters = 7410
 checklist = ["Zeptej se své organizace, kdo hlídá pravidelná hlášení konvoje a co udělá po prvním zmeškaném.", "Vyber přátele, kteří s tebou nejezdí a mají spojení i tehdy, když ho tvůj kraj nemá.", "Nakresli si, na čem servery plánu stojí: proud, síť, budova, poskytovatel. Co mají společné, to je slabé místo.", "Domluv s rodinou, od koho dostane zprávu a že zastavený plán sám žádnou zprávou není.", "Projdi s kolegy, co je ve zprávách z terénu o místních lidech, a vyřaď, co je může prozradit.", "Přehraj si v simulaci obnovu spojení a pak si řekni, co uděláte, když se servery neshodnou ani podruhé."]
 minutes = 7
 outside = ["https://gisf.ngo/", "https://drozd.mzv.gov.cz/", "https://www.icrc.org/en/what-we-do/reconnecting-families"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/neznamy-stav/"
@@ -470,6 +471,10 @@ view = "story"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
 
 [[extra.related_audiences]]
 description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda serverů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"

@@ -2,10 +2,8 @@
     triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next,
     a way into the simulation, and its derived status. The engine references sit last, behind
     one "For engineers" disclosure. Every fact comes from registry/connectors/*.toml. -#}
-{% extends "base.html" %}
-{% block content %}
-{% set t = ex.text %}{% set fam = ex.family %}
-{% include "gf/parts/crumbs.html" %}
+{% extends "gf/skeleton.html" %}
+{% block hero %}
 <header class="mb-8">
   {#- Each badge leads to the page of its value: the other connectors that share it. -#}
   {%- set fl = ex.facet_links %}{% set chip = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-base focus:outline-none focus:ring-4 focus:ring-brand-medium" %}{% set tag = "rounded-base border border-default px-2 py-0.5 text-xs text-body hover:border-brand hover:text-fg-brand" %}
@@ -18,8 +16,8 @@
     {%- if ex.reversibility_label is defined %}<a href="{{ base }}{{ fl.reversibility.path }}" class="{{ chip }}" aria-label="{{ fl.reversibility.label }}: {{ ex.reversibility_label }}" data-facet-badge="reversibility"><span class="{{ tag }}" data-reversibility="{{ ex.reversibility }}">{{ ex.reversibility_label }}</span></a>{% endif %}
   </p>
 {%- if ex.task is defined %}<p class="gf-kicker"><a href="{{ base }}{{ ex.task.path }}" class="inline-flex min-h-11 items-center hover:underline" data-task>{{ ex.task.title }}</a></p>{% endif %}
-  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.lead }}</p>
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body">{{ ex.lead }}</p>
   <div class="mt-5 flex flex-wrap gap-3">
     {%- set go = ex.walks | first %}
     <a href="{{ base }}{{ go.step }}" class="inline-flex min-h-11 items-center justify-center rounded-base bg-brand px-5 py-2.5 text-center text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-demo="{{ go.coverage }}">{% if go.coverage == "direct" %}{{ trans(key="walk_try_direct", lang=lang) }}{% else %}{{ trans(key="walk_try_other", lang=lang) }}{% endif %}: {{ go.title }}</a>
@@ -28,12 +26,16 @@
     {%- endif %}
   </div>
 </header>
+{% endblock hero %}
+
+{% block body %}
+{% set t = ex.text %}{% set fam = ex.family %}
 
 {#- I0084: a release connector answers "who gets what, when, and who sees it" at a glance; each
     cell is the same registry text the sections below carry, and links to its section. -#}
 {%- if fam == "release" %}
-<section aria-labelledby="summary" class="mb-8 rounded-base border border-default bg-neutral-primary-soft p-5" data-handover-summary>
-  <h2 id="summary" class="mb-3 text-lg font-bold text-heading">{{ trans(key="c_summary", lang=lang) }}</h2>
+<section aria-labelledby="summary" class="gf-panel gf-section bg-neutral-primary-soft" data-handover-summary>
+  <h2 id="summary" class="gf-h2-box mb-3">{{ trans(key="c_summary", lang=lang) }}</h2>
   <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <div><dt><a class="inline-flex min-h-11 items-center font-semibold text-fg-brand underline hover:no-underline" href="#who">{{ trans(key="c_who_release", lang=lang) }}</a></dt><dd class="text-base sm:text-sm text-body">{{ t.who }}</dd></div>
     <div><dt><a class="inline-flex min-h-11 items-center font-semibold text-fg-brand underline hover:no-underline" href="#payload">{{ trans(key="c_payload", lang=lang) }}</a></dt><dd class="text-base sm:text-sm text-body"><ul class="list-disc ps-5">{% for p in t.payload %}<li>{{ p }}</li>{% endfor %}</ul></dd></div>
@@ -42,69 +44,69 @@
   </dl>
 </section>
 {%- endif %}
-<div class="grid gap-8 lg:grid-cols-3">
-<div class="space-y-8 lg:col-span-2">
+<div class="gf-section grid gap-x-8 gap-y-12 lg:grid-cols-3">
+<div class="space-y-12 lg:col-span-2">
   <section aria-labelledby="what">
-    <h2 id="what" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_what", lang=lang) }}</h2>
+    <h2 id="what" class="gf-h2 mb-2">{{ trans(key="c_what", lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.what }}</p>
-    <p class="mt-3 rounded-base border-s-4 border-brand bg-neutral-primary p-4 text-base text-body"><a href="{{ base }}{{ ex.facet_links.role.path }}" class="font-bold text-heading underline decoration-dotted underline-offset-4 hover:text-fg-brand">{{ ex.role_label }}.</a> {{ ex.role_text }}</p>
+    <p class="gf-panel border-s-4 border-s-brand mt-3 text-base text-body"><a href="{{ base }}{{ ex.facet_links.role.path }}" class="font-bold text-heading underline decoration-dotted underline-offset-4 hover:text-fg-brand">{{ ex.role_label }}.</a> {{ ex.role_text }}</p>
   </section>
   <section aria-labelledby="who">
-    <h2 id="who" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_who_" ~ fam, lang=lang) }}</h2>
+    <h2 id="who" class="gf-h2 mb-2">{{ trans(key="c_who_" ~ fam, lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.who }}</p>
   </section>
   {%- if fam == "release" %}
   <section aria-labelledby="payload">
-    <h2 id="payload" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_payload", lang=lang) }}</h2>
+    <h2 id="payload" class="gf-h2 mb-2">{{ trans(key="c_payload", lang=lang) }}</h2>
     <ul class="list-disc space-y-1 ps-6 text-base text-body">{% for p in t.payload %}<li>{{ p }}</li>{% endfor %}</ul>
-    <h3 id="visibility" class="mt-4 mb-1 scroll-mt-24 text-lg font-semibold text-heading">{{ trans(key="c_visibility", lang=lang) }}</h3>
+    <h3 id="visibility" class="mt-4 mb-1 text-lg font-semibold text-heading">{{ trans(key="c_visibility", lang=lang) }}</h3>
     <p class="text-base text-body">{{ t.visibility_note }}</p>
   </section>
   {%- endif %}
   <section aria-labelledby="valid">
-    <h2 id="valid" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_valid_" ~ fam, lang=lang) }}</h2>
+    <h2 id="valid" class="gf-h2 mb-2">{{ trans(key="c_valid_" ~ fam, lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.valid }}</p>
   </section>
-  <section aria-labelledby="story" class="rounded-base border border-default bg-neutral-primary p-6">
+  <section aria-labelledby="story" class="gf-panel">
     <p class="mb-1 text-base sm:text-sm font-medium uppercase tracking-wide text-body-subtle">{{ trans(key="c_story", lang=lang) }}</p>
-    <h2 id="story" class="mb-2 text-xl font-bold text-heading">{{ t.story_title }}</h2>
+    <h2 id="story" class="gf-h2 mb-2">{{ t.story_title }}</h2>
     <p class="text-base text-body">{{ t.story }}</p>
   </section>
   <section aria-labelledby="path">
-    <h2 id="path" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="cpipeline", lang=lang) }}</h2>
+    <h2 id="path" class="gf-h2 mb-3">{{ trans(key="cpipeline", lang=lang) }}</h2>
     {% set g_src = ex.graph_src %}{% set g_max = 0 %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
   </section>
   <section aria-labelledby="threats">
-    <h2 id="threats" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_threats_" ~ fam, lang=lang) }}</h2>
+    <h2 id="threats" class="gf-h2 mb-2">{{ trans(key="c_threats_" ~ fam, lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.threats }}</p>
   </section>
   <section aria-labelledby="prepare">
-    <h2 id="prepare" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_configure_" ~ fam, lang=lang) }}</h2>
+    <h2 id="prepare" class="gf-h2 mb-2">{{ trans(key="c_configure_" ~ fam, lang=lang) }}</h2>
     <ol class="list-decimal space-y-1 ps-6 text-base text-body">{% for s in t.configure %}<li>{{ s }}</li>{% endfor %}</ol>
     <h3 class="mt-4 mb-1 text-lg font-semibold text-heading">{{ trans(key="c_permissions", lang=lang) }}</h3>
     <ul class="list-disc space-y-1 ps-6 text-base text-body">{% for s in t.permissions %}<li>{{ s }}</li>{% endfor %}</ul>
   </section>
   <section aria-labelledby="timing">
-    <h2 id="timing" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_timing_" ~ fam, lang=lang) }}</h2>
+    <h2 id="timing" class="gf-h2 mb-2">{{ trans(key="c_timing_" ~ fam, lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.timing }}</p>
     {%- if ex.idempotent is defined %}<p class="mt-2 text-base text-body">{% if ex.idempotent %}{{ trans(key="c_idempotent_yes", lang=lang) }}{% else %}{{ trans(key="c_idempotent_no", lang=lang) }}{% endif %}</p>{% endif %}
   </section>
   <section aria-labelledby="failure">
-    <h2 id="failure" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_failure", lang=lang) }}</h2>
+    <h2 id="failure" class="gf-h2 mb-2">{{ trans(key="c_failure", lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.failure }}</p>
   </section>
   <section aria-labelledby="retention">
-    <h2 id="retention" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_retention", lang=lang) }}</h2>
+    <h2 id="retention" class="gf-h2 mb-2">{{ trans(key="c_retention", lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.retention }}</p>
     <h3 class="mt-4 mb-1 text-lg font-semibold text-heading">{{ trans(key="c_interacts", lang=lang) }}</h3>
     <p class="text-base text-body">{{ t.interacts }}</p>
   </section>
-  <section aria-labelledby="demo" class="rounded-base border border-default bg-neutral-primary p-6">
-    <h2 id="demo" class="mb-2 text-xl font-bold text-heading">{{ trans(key="c_demo", lang=lang) }}</h2>
+  <section aria-labelledby="demo" class="gf-panel">
+    <h2 id="demo" class="gf-h2 mb-2">{{ trans(key="c_demo", lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.demo }}</p>
   </section>
   <section aria-labelledby="faq">
-    <h2 id="faq" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="section_faq", lang=lang) }}</h2>
+    <h2 id="faq" class="gf-h2 mb-3">{{ trans(key="section_faq", lang=lang) }}</h2>
     <dl class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
       {%- for q in t.faq %}
       <div class="p-4" id="{{ q.id }}"><dt class="font-semibold text-heading">{{ q.q }}</dt><dd class="mt-1 text-base text-body">{{ q.a }}</dd></div>
@@ -114,18 +116,18 @@
 </div>
 
 <aside class="space-y-6" aria-label="{{ trans(key='c_status', lang=lang) }}">
-  <section aria-labelledby="status" class="rounded-base border border-default bg-neutral-primary p-5">
-    <h2 id="status" class="mb-2 text-lg font-bold text-heading">{{ trans(key="c_status", lang=lang) }}</h2>
+  <section aria-labelledby="status" class="gf-panel">
+    <h2 id="status" class="gf-h2-box mb-2">{{ trans(key="c_status", lang=lang) }}</h2>
     <p class="mb-2">{% set st = ex.status %}{% set stl = ex.status_label %}{% include "gf/parts/status.html" %}</p>
     <p class="text-base text-body">{{ t.not_built }}</p>
   </section>
-  <section aria-labelledby="io" class="rounded-base border border-default bg-neutral-primary p-5">
-    <h2 id="io" class="mb-2 text-lg font-bold text-heading">{{ trans(key="c_inputs", lang=lang) }}</h2>
+  <section aria-labelledby="io" class="gf-panel">
+    <h2 id="io" class="gf-h2-box mb-2">{{ trans(key="c_inputs", lang=lang) }}</h2>
     <ul class="list-disc space-y-1 ps-5 text-base text-body">{% for s in t.inputs %}<li>{{ s }}</li>{% endfor %}</ul>
     <h3 class="mt-3 mb-2 text-lg font-bold text-heading">{{ trans(key="c_outputs", lang=lang) }}</h3>
     <ul class="list-disc space-y-1 ps-5 text-base text-body">{% for s in t.outputs %}<li>{{ s }}</li>{% endfor %}</ul>
   </section>
-  <details class="rounded-base border border-default bg-neutral-primary p-5" data-engineers>
+  <details class="gf-panel" data-engineers>
     <summary class="flex min-h-11 cursor-pointer items-center text-lg font-bold text-heading">{{ trans(key="c_engineers", lang=lang) }}</summary>
     <p class="mt-2 text-base text-body">{{ trans(key="c_engineers_lead", lang=lang) }}</p>
     {%- if ex.simulated_by | length > 0 %}
@@ -143,9 +145,13 @@
 </aside>
 </div>
 
+{% endblock body %}
+
+{% block links %}
+{% set fam = ex.family %}
 {% include "gf/parts/walks.html" %}
 {% set ltitle = trans(key="scenario_features", lang=lang) %}{% set litems = config.extra.atlas.connector_features[ex.id] %}{% set lkey = lang ~ "_features" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-features" %}{% include "gf/parts/links.html" %}{% set lindex = false %}
 {% set ltitle = trans(key="c_other_family_" ~ fam, lang=lang) %}{% set litems = ex.other_family %}{% set lid = "other-family" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="c_related", lang=lang) %}{% set litems = ex.related %}{% set lid = "related" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="c_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "audiences" %}{% include "gf/parts/links.html" %}
-{% endblock content %}
+{% endblock links %}

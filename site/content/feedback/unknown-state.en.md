@@ -116,6 +116,14 @@ title = "Cycle closed: how it ended and what comes next"
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
 
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
