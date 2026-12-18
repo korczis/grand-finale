@@ -4,7 +4,7 @@ id: visual-graph-mission-2026-12-18
 kind: knowledge
 class: fact
 title: "The owner's Visual Graph Engine mission for Grand Finale (2026-12-18)"
-description: "The owner pasted an implementation mission on 2026-12-18: every workflow, decision, topology and trace as a derived, automatically laid out, interactive graph; Svelte Flow plus ELK in one static island; the Rust plan as the one source; a visual editor, a simulation player and Ghost Mesh scenes; seven milestones."
+description: "The owner pasted an implementation mission on 2026-12-18: every workflow, decision, topology and trace as a derived, automatically laid out, interactive graph; Cytoscape.js plus ELK in one static island; the Rust plan as the one source; a visual editor, a simulation player and Ghost Mesh scenes; seven milestones."
 status: verified
 epistemics: observed
 date: 2026-12-18
@@ -30,7 +30,7 @@ truth."
   compiled into a self-contained island inside the Zola site; no migration to Svelte, no
   production Node server, pinned versions; Cytoscape.js + ELK or Rete.js + ELK only on a
   documented blocker (ADR 0012).
-- **One graph, many projections:** Semantic Graph → Visual Projection → ELK Layout → Svelte Flow.
+- **One graph, many projections:** Semantic Graph → Visual Projection → ELK Layout → Cytoscape.js.
   Visual-only state never changes authorization; dragging keeps the plan digest; a semantic edit
   re-validates in Rust/WASM and invalidates a stale authorization.
 - **Renderer:** custom node cards per kind (schedule, challenge, window, branch, attestation,
@@ -58,4 +58,4 @@ truth."
 - **Milestones M1-M7** (spike, projection and layout, renderer, editor, player, architecture and
   documentation projections, WebMCP and finishing), recorded as M011 with I0068-I0074.
 - **First deliverable:** a working vertical slice: existing plan JSON → projection → ELK →
-  Svelte Flow → gf-wasm simulation → highlighted trace.
+  Cytoscape.js → gf-wasm simulation → highlighted trace.

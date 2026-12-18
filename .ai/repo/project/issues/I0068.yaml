@@ -5,7 +5,7 @@ slug: graph-vertical-slice
 priority: p0
 profile: implementation
 parallel_safe: false
-objective: "Compile a Svelte Flow island in the site build, project the reference plan, lay it out with ELK in a worker, render it on the simulation page, run gf-wasm and highlight the trace's path."
+objective: "Compile a Cytoscape.js graph in the site build, project the reference plan, lay it out with ELK in a worker, render it on the simulation page, run gf-wasm and highlight the trace's path."
 why: "The owner's Visual Graph Engine mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012), its milestone M1."
 scope:
   - "site/"
