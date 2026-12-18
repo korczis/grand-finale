@@ -69,6 +69,7 @@ title = "A safe path to an effect"
 [extra.sim]
 cycles = 1
 data = "sim/family-archive-handover.json"
+graph = "gen/graph/family-legacy.en.json"
 now = "2027-01-16T09:00:00Z"
 plan = "family-legacy"
 plan_digest = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"

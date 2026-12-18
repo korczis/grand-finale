@@ -88,6 +88,7 @@
           this.match = this.digest === fixture.expect.trace_digest && r.trace.status.state === fixture.expect.state;
           document.body.dataset.simDigest = this.digest;
           document.body.dataset.simMatch = String(this.match);
+          window.dispatchEvent(new CustomEvent('gf:trace', { detail: r.trace }));
         } catch (e) {
           this.error = String(e.message || e);
         } finally {

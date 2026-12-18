@@ -16,6 +16,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state). |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
+| [graph.html](graph.html) | The one node graph (rule project.graphs-are-responsive, component gfGraph in js/gf-graph.js). |
 | [links.html](links.html) | A titled list of links: `ltitle`, `litems`, `lid`. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |

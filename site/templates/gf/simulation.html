@@ -28,9 +28,7 @@
   </span>
 </div>
 
-<figure class="mb-6">
-  <img src="{{ base }}{{ ex.sim.timeline }}" alt="{{ ex.timeline_alt }}" width="960" height="200" class="w-full rounded-base border border-default">
-</figure>
+<div class="mb-6">{% set g_src = ex.sim.graph %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}</div>
 
 <ol class="space-y-3" aria-label="{{ trans(key='timeline', lang=lang) }}">
   {%- for s in ex.steps %}{% include "gf/parts/step.html" %}{% endfor %}

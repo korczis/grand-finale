@@ -157,7 +157,7 @@ main code {
 }
 .gf-svg svg {
   display: block;
-  max-width: none;
+  max-width: 100%;
   height: auto;
   margin-inline: auto;
 }
