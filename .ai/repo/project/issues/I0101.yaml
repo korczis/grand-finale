@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check of / and /jak-to-funguje/ at desktop and phone width"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T16:09:25Z
+started_at: 2026-12-18T16:09:18Z
+started_event: sha256:6eb1eda4b8510241eac3b4718567e6d298a6ebd59d8b519e631db4ea3f953a50
+verified_at: 2026-12-18T16:09:21Z
+verified_event: sha256:821278bf76befe9fbdf137e28d940939c952b7551eb1999ba09172c279f552ca
+completed_at: 2026-12-18T16:09:25Z
+completed_event: sha256:37a3e4b054aff07cfd8ed49586a28643fdd819cfafe63ec962e102df927b9dea
+evidence:
+  - covers: "the served commit and a real-browser check of / and /jak-to-funguje/ at desktop and phone width"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: reader.spec.mjs:339 one shell at 1024px: every page has the same navbar, sidebar and content edge (and 1 more); reader.spec.mjs:354 one shell on a phone: every page opens the same drawer from the same button. Looked at in a real browser on production of 72376465, screenshots taken at 390 and 1440 px in light and dark, no console error, no sideways scroll (the pictures are not in the repository): /en/ and jak-to-funguje/ carry the same bar and sidebar; on the phone the menu button opens the drawer"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T16:09:24Z

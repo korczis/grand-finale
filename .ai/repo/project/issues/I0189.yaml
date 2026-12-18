@@ -28,4 +28,18 @@ validation:
 evidence_required:
   - "the merged commit and the production walk with GF_LIVE=1"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:54:48Z
+started_at: 2026-12-18T15:54:40Z
+started_event: sha256:5145fdab84a6bbb30f2e26e39e7644f72afadcbf44063c07a004b5146d0e1a2a
+verified_at: 2026-12-18T15:54:43Z
+verified_event: sha256:e4b1e731fde3152c23841cba3356a324b21f7795517c5adca0eaae16736b9400
+completed_at: 2026-12-18T15:54:48Z
+completed_event: sha256:a6281aa602d414034893898a94d65892d5292cc758ba5edfaffefc3f311138c7
+evidence:
+  - covers: "the merged commit and the production walk with GF_LIVE=1"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: home-navigable.spec.mjs:122 every heading and card on the en home page leads to its page (and 1 more). ci run 50322062583: site::tests::a_promise_that_names_no_page_is_refused, site::tests::a_promise_that_names_two_pages_is_refused, site::tests::a_promise_that_names_a_missing_rule_or_feature_is_refused, site::tests::a_promise_missing_a_translation_is_refused_in_its_language"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:54:46Z

@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the served commit and real-browser screenshots at phone and desktop width"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T16:10:18Z
+started_at: 2026-12-18T16:10:08Z
+started_event: sha256:72bc6421774c09a11dc108a1dbef2b7b90206921f208848fb097d5f238a09b64
+verified_at: 2026-12-18T16:10:12Z
+verified_event: sha256:cbf4e1e6233750fce2a5ac5c57a92b87627c90f3f3822c17f06e4255a340c880
+completed_at: 2026-12-18T16:10:18Z
+completed_event: sha256:eee2ef67d40dbced326f505ebfe38134ff9391a2dfd904ae812e8a84a9a6c088
+evidence:
+  - covers: "the served commit and real-browser screenshots at phone and desktop width"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: guide.spec.mjs:32 the guide has kinds in both languages and each has entries; guide.spec.mjs:56 guide entry lide/duveryhodny-pritel/: explains itself and opens on its own moment (and 77 more); guide.spec.mjs:78 every link between guide entries is shown on both ends; guide.spec.mjs:107 every moment still leads to its step of the simulation. ci run 50322062583: site::catalog::tests::links_are_shown_on_both_ends. Looked at in a real browser on production of 72376465, screenshots taken at 390 and 1440 px in light and dark, no console error, no sideways scroll (the pictures are not in the repository): akce/odvolat/; its moment opened the player on step 8 of the late answer"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T16:10:16Z

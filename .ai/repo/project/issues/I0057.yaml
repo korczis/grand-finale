@@ -18,4 +18,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T16:39:06Z
+started_at: 2026-12-18T16:38:58Z
+started_event: sha256:db62871e9e6f3fdc9c05d355b80d631080896e66346f5dea47a760585136aec3
+verified_at: 2026-12-18T16:39:01Z
+verified_event: sha256:3a60c06553bda4c3193f93411464f4ad885dd92be0f396efe9fa2117392c0349
+completed_at: 2026-12-18T16:39:06Z
+completed_event: sha256:51cf5567310168c5aa796dcd0a85216c7cfc53a1a4e8059d854cd2cac2b74f1a
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "ci run 50328937051: each_simulation_only_guard_refuses_its_mutation, the_reference_plan_passes_every_guard. The validator with the four guards is the one the site runs: the whole browser check passed on production"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50328937051"
+    commit: eaf7d868a67b81c630e2e637d6f26e7e4cfa0817
+    recorded_at: 2026-12-18T16:39:04Z

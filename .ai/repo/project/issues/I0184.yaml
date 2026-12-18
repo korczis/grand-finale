@@ -25,4 +25,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:54:26Z
+started_at: 2026-12-18T15:54:18Z
+started_event: sha256:6b5078150b9a86a7da2d13dfe307e4f77f04e50c6b1389b60614419a1e1d31a4
+verified_at: 2026-12-18T15:54:21Z
+verified_event: sha256:ce9dd66ee3096f5416e9b535561d09ddf99b90992270db5c444e5ed05990d619
+completed_at: 2026-12-18T15:54:26Z
+completed_event: sha256:ffd075907858e4aec994589eaeffbd25262d7e7cb3a8f287440a6665d5ffb0f4
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: golden-path.spec.mjs:34 golden path (cs): home, own situation, story, editor, repair, graph, export, clean import, (and 1 more); editor.spec.mjs:215 the graph follows the plan, leads to a field and keeps the last readable version. ci run 50322062583: site::tests::the_editor_has_words_for_every_code_and_field, tests::project_draws_the_plan_in_the_request"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:54:24Z

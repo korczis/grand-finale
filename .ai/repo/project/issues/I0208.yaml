@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the merged commit and a green verify job of its Pages run"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:55:25Z
+started_at: 2026-12-18T15:55:17Z
+started_event: sha256:76446d41c3bdf9a2e1bc0a1ceee738cdb55848d021caca0bd77bfdadea40f844
+verified_at: 2026-12-18T15:55:20Z
+verified_event: sha256:398283e8e2952cefd3c4282cbfe0f25d073b1a0d4db4574caa827aa8f92b526b
+completed_at: 2026-12-18T15:55:25Z
+completed_event: sha256:987ffd8b0ba12c0933cc993f874827f416662f4eaae441b0ec12370c3f259c1d
+evidence:
+  - covers: "the merged commit and a green verify job of its Pages run"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: views.spec.mjs:41 each view shows the same run the engine gives in the browser and in the command line (en) (and 1 more); views.spec.mjs:174 the record is the trace of the command line, step by step: scenare/aktivita-neni-potvrzeni (and 29 more). site job: e2e-engine. The verify job passes whole with the engine it builds itself. The first Pages run after the merge and the ones until 26a9529c were red on other tests (host answers, nav.spec:59 on its 30 s limit, I0212 and I0215), not on the engine"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:55:23Z

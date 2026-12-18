@@ -26,4 +26,18 @@ validation:
 evidence_required:
   - "the merged commit, GF_LIVE=1 social.spec on production, and the home card as Facebook and X would show it"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T16:09:35Z
+started_at: 2026-12-18T16:09:28Z
+started_event: sha256:1db003226e4a9ae3836c680fb49dbc5b09dc77785a4c2c523139a841310d9404
+verified_at: 2026-12-18T16:09:31Z
+verified_event: sha256:ce394b3805587f540bc934f76a65658a950730faa1f949b32433879b2b4c2643
+completed_at: 2026-12-18T16:09:35Z
+completed_event: sha256:af622e8580666c18302f8f7a07c3cae8eceec95f0374313ab3cbbcd39fb75e30
+evidence:
+  - covers: "the merged commit, GF_LIVE=1 social.spec on production, and the home card as Facebook and X would show it"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: social.spec.mjs:59 every page carries the full Open Graph and Twitter set; social.spec.mjs:71 no two pages share a social card; social.spec.mjs:81 every card is a 1200x630 PNG as declared; social.spec.mjs:95 a card looks right where it is shared. ci run 50322062583: svg::tests::wrap_binds_one_letter_words_and_cuts_at_a_word. Production read with the user agents facebookexternalhit and Twitterbot: both get og:image and twitter:image social/cs/page-home.png with summary_large_image; the card is 1200x630 with three people. Read from the tags and the picture, not from the preview tools of the two networks"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T16:09:34Z
