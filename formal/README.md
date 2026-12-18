@@ -33,7 +33,8 @@ hypotheses of the theorems that need them, never axioms.
   ten: forgery, replay, lost connectivity, compromised key, partition, incomplete observation,
   early disclosure, plaintext exposure, malicious coordinator, metadata leakage), the failure it
   causes, the engine's answer, the rule ids it writes, the invariants, Rust tests and scenarios
-  it rests on, an honest status and a gap.
+  it rests on, an honest status and a gap, each text with its Czech twin (`cs.*`), as every
+  invariant has `cs.title` and, with a gap, `cs.gap`; both checks refuse a missing twin.
 - [`threats.py`](threats.py): refuses a row the code does not back (a test that is no `fn`, a
   rule id that occurs nowhere, a missing scenario or invariant). It also refuses a status above
   `simulated`, an operational status with nothing that runs it, a low status without a gap, and
