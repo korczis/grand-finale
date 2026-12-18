@@ -182,12 +182,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "Any reply, attestation, node acknowledgment or stand-down."
+text = "Any reply, [attestation](/grand-finale/en/glossary/#attestation), node acknowledgment or [stand-down](/grand-finale/en/glossary/#stand-down)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "The statement is verified in its GF-CJ1 canonical form against the digest pinned for the cycle."
+text = "The statement is verified in its [GF-CJ1](/grand-finale/en/glossary/#canonical-json) canonical form against the digest pinned for the [cycle](/grand-finale/en/glossary/#cycle)."
 
 [[extra.table]]
 key = "authority"
@@ -197,7 +197,7 @@ text = "The holder of the registered key for the role."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The expiry stated in the challenge."
+text = "The expiry stated in the [challenge](/grand-finale/en/glossary/#challenge)."
 
 [[extra.table]]
 key = "result"

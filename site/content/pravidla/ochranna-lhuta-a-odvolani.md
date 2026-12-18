@@ -168,12 +168,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Shoda serverů."
+text = "[Shoda serverů](/grand-finale/slovnik/#node-agreement)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Odvolání podepsané klíčem autora plánu pro tento cyklus, nebo platná odpověď na výzvu tohoto cyklu."
+text = "[Odvolání](/grand-finale/slovnik/#stand-down) podepsané klíčem [autora plánu](/grand-finale/slovnik/#principal) pro tento [cyklus](/grand-finale/slovnik/#cycle), nebo platná odpověď na [výzvu](/grand-finale/slovnik/#challenge) tohoto cyklu."
 
 [[extra.table]]
 key = "authority"
@@ -183,12 +183,12 @@ text = "Jen autor plánu."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Konec ochranné lhůty; odvolání, které přijde přesně v tu chvíli, ještě platí."
+text = "Konec [ochranné lhůty](/grand-finale/slovnik/#hold); odvolání, které přijde přesně v tu chvíli, ještě platí."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`cancelled` bez účinku, nebo účinek a pozdní odvolání `late`."
+text = "`cancelled` bez [účinku](/grand-finale/slovnik/#action), nebo účinek a pozdní odvolání `late`."
 
 [[extra.table]]
 key = "exceptions"

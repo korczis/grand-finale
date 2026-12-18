@@ -188,7 +188,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/val
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Validace plánu; vstup do uzlu akce."
+text = "Validace [plánu](/grand-finale/slovnik/#plan); vstup do uzlu akce."
 
 [[extra.table]]
 key = "conditions"
@@ -208,7 +208,7 @@ text = "Při každé validaci a každém vstupu do akce."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Nebezpečný plán se nepřijme (`unsafe_path`); porušení za běhu = `invariant.r1` a pauza."
+text = "Nebezpečný plán se nepřijme (`unsafe_path`); porušení za běhu = `invariant.r1` a [pauza](/grand-finale/slovnik/#pause)."
 
 [[extra.table]]
 key = "exceptions"

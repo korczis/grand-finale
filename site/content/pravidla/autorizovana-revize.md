@@ -136,7 +136,7 @@ text = "Každé vyhodnocení."
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "`authorization.digest` = otisk plánu a podpis klíčem autora plánu sedí."
+text = "`authorization.digest` = [otisk plánu](/grand-finale/slovnik/#plan-digest) a podpis klíčem [autora plánu](/grand-finale/slovnik/#principal) sedí."
 
 [[extra.table]]
 key = "authority"
@@ -146,17 +146,17 @@ text = "Jen autor plánu."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Před prvním cyklem."
+text = "Před prvním [cyklem](/grand-finale/slovnik/#cycle)."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Neautorizovaná revize = pauza bez jediného záměru."
+text = "[Neautorizovaná revize](/grand-finale/slovnik/#authorization) = [pauza](/grand-finale/slovnik/#pause) bez jediného [záměru](/grand-finale/slovnik/#intent)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Rizikovější změny (kratší okno, nižší práh) budou vyžadovat odklad a druhý kanál: návrh."
+text = "Rizikovější změny (kratší [okno](/grand-finale/slovnik/#window), nižší práh) budou vyžadovat odklad a druhý [kanál](/grand-finale/slovnik/#channel): návrh."
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

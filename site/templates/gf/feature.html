@@ -18,7 +18,7 @@
 </details>
 <section class="mt-8 rounded-base border-s-4 border-warning bg-neutral-primary p-5" aria-labelledby="lim">
   <h2 id="lim" class="font-semibold text-heading">{{ trans(key="limits", lang=lang) }}</h2>
-  <p class="mt-1 text-body">{{ ex.limits }}</p>
+  <p class="mt-1 text-body">{{ ex.limits | markdown(inline=true) | safe }}</p>
 </section>
 {% set ltitle = trans(key="related_use_cases", lang=lang) %}{% set litems = ex.use_cases %}{% set lid = "use-cases" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}

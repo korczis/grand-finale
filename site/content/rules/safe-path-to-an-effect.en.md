@@ -188,7 +188,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/val
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "Plan validation; entering an action node."
+text = "[Plan](/grand-finale/en/glossary/#plan) validation; entering an [action](/grand-finale/en/glossary/#action) node."
 
 [[extra.table]]
 key = "conditions"
@@ -208,7 +208,7 @@ text = "At every validation and every entry into an action."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "An unsafe plan is refused (`unsafe_path`); a runtime breach = `invariant.r1` and a pause."
+text = "An unsafe plan is refused (`unsafe_path`); a runtime breach = `invariant.r1` and a [pause](/grand-finale/en/glossary/#pause)."
 
 [[extra.table]]
 key = "exceptions"

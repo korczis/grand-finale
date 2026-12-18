@@ -166,4 +166,4 @@ path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 +++
-When you go quiet, the plan first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a hold runs, and your signed stop during it wins over everything else.
+When you go quiet, the [plan](/grand-finale/en/glossary/#plan) first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a [hold](/grand-finale/en/glossary/#hold) runs, and your signed stop during it wins over everything else.

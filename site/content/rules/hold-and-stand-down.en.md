@@ -168,12 +168,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "Node agreement."
+text = "[Node agreement](/grand-finale/en/glossary/#node-agreement)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "A stand-down signed by the principal's key for this cycle, or a valid reply to this cycle's challenge."
+text = "A [stand-down](/grand-finale/en/glossary/#stand-down) signed by the [principal's](/grand-finale/en/glossary/#principal) key for this [cycle](/grand-finale/en/glossary/#cycle), or a valid reply to this cycle's [challenge](/grand-finale/en/glossary/#challenge)."
 
 [[extra.table]]
 key = "authority"
@@ -183,12 +183,12 @@ text = "Only the principal."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The end of the hold; a tie goes to the stand-down."
+text = "The end of the [hold](/grand-finale/en/glossary/#hold); a tie goes to the stand-down."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`cancelled` without effect, or the effect and a `late` stand-down."
+text = "`cancelled` without [effect](/grand-finale/en/glossary/#action), or the effect and a `late` stand-down."
 
 [[extra.table]]
 key = "exceptions"

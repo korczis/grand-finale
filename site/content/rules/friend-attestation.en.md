@@ -249,12 +249,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "An attestation during the friends' window."
+text = "An [attestation](/grand-finale/en/glossary/#attestation) during the [friends](/grand-finale/en/glossary/#friend)' [window](/grand-finale/en/glossary/#window)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "The friend is registered in the node; signed with their key; correct cycle, nonce and expiry."
+text = "The friend is registered in the node; signed with their key; correct [cycle](/grand-finale/en/glossary/#cycle), nonce and expiry."
 
 [[extra.table]]
 key = "authority"
@@ -269,7 +269,7 @@ text = "The end of the friends' window."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`contact` closes the cycle (per `contact_threshold`); `no_contact` counts toward the friends' quorum."
+text = "`contact` [closes the cycle](/grand-finale/en/glossary/#complete) (per `contact_threshold`); `no_contact` counts toward the [friends' quorum](/grand-finale/en/glossary/#quorum)."
 
 [[extra.table]]
 key = "exceptions"

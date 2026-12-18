@@ -170,4 +170,4 @@ path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 +++
-Each friend is a verifier with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An attestation carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from node agreement.
+Each [friend](/grand-finale/en/glossary/#friend) is a [verifier](/grand-finale/en/glossary/#verifier) with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An [attestation](/grand-finale/en/glossary/#attestation) carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from [node agreement](/grand-finale/en/glossary/#node-agreement).

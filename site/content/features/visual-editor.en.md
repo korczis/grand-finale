@@ -182,4 +182,4 @@ path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 +++
-The editor shows what follows from your plan: the order things happen in, what they need, and where the plan stops by itself. It enforces nothing; the plan does that when it runs. Any change to the content voids the old signature, so a changed plan counts only once you approve it again.
+The editor shows what follows from your [plan](/grand-finale/en/glossary/#plan): the order things happen in, what they need, and where the plan stops by itself. It enforces nothing; the plan does that when it runs. Any change to the content voids the old signature, so a changed plan counts only once you approve it again.

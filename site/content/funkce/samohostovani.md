@@ -132,4 +132,4 @@ path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 +++
-CLI `grand-finale` ověří, podepíše a přehraje plán lokálně a ukládá log, stopu a schránku účinků do adresáře. Výběr protokolu shody, distribuovaný čas, úložiště svědků a správa klíčů jsou v ADR a milnících.
+CLI `grand-finale` ověří, podepíše a přehraje [plán](/grand-finale/slovnik/#plan) lokálně a ukládá log, [stopu](/grand-finale/slovnik/#trace) a schránku [účinků](/grand-finale/slovnik/#action) do adresáře. Výběr protokolu shody, distribuovaný čas, úložiště svědků a správa klíčů jsou v ADR a milnících.

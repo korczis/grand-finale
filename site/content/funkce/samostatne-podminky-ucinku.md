@@ -170,4 +170,4 @@ path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 +++
-Uzel `action` nese účinek, vlastní práh shody serverů, počet kol a ochrannou lhůtu. Graf jednoho cyklu dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v plánu práce.
+Uzel `action` nese [účinek](/grand-finale/slovnik/#action), vlastní práh [shody serverů](/grand-finale/slovnik/#node-agreement), počet kol a [ochrannou lhůtu](/grand-finale/slovnik/#hold). Graf jednoho [cyklu](/grand-finale/slovnik/#cycle) dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v [plánu](/grand-finale/slovnik/#plan) práce.

@@ -132,4 +132,4 @@ path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 +++
-The `grand-finale` CLI validates, signs and replays a plan locally and stores the log, trace and effect outbox in a directory. Agreement protocol, distributed time, witness storage and key custody are in ADRs and milestones.
+The `grand-finale` CLI validates, signs and replays a [plan](/grand-finale/en/glossary/#plan) locally and stores the log, [trace](/grand-finale/en/glossary/#trace) and [effect](/grand-finale/en/glossary/#action) outbox in a directory. Agreement protocol, distributed time, witness storage and key custody are in ADRs and milestones.

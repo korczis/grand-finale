@@ -95,4 +95,4 @@ path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 +++
-Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje plán. Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako neznámý stav a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.
+Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje [plán](/grand-finale/slovnik/#plan). Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako [neznámý stav](/grand-finale/slovnik/#unknown) a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.

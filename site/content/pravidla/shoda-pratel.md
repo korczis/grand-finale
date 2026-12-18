@@ -233,7 +233,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Konec okna přátel."
+text = "Konec [okna](/grand-finale/slovnik/#window) [přátel](/grand-finale/slovnik/#friend)."
 
 [[extra.table]]
 key = "conditions"
@@ -243,7 +243,7 @@ text = "Počet různých klíčů s `no_contact` ≥ práh; žádný rozpor."
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Přátelé; práh určuje plán, politika ho smí zvýšit."
+text = "Přátelé; práh určuje [plán](/grand-finale/slovnik/#plan), [politika](/grand-finale/slovnik/#policy) ho smí zvýšit."
 
 [[extra.table]]
 key = "deadline"
@@ -253,12 +253,12 @@ text = "Konec okna přátel."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`met`, `unmet` (pauza) nebo `unknown` (pauza)."
+text = "`met`, `unmet` ([pauza](/grand-finale/slovnik/#pause)) nebo `unknown` (pauza)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Chybějící shoda sama nikdy neautorizuje účinek."
+text = "Chybějící shoda sama nikdy neautorizuje [účinek](/grand-finale/slovnik/#action)."
 
 [[extra.tests]]
 path = "fixtures/scenarios/silent-release.scenario.json"

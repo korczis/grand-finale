@@ -106,12 +106,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/val
 path = "crates/gf-model/src/canonical.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/canonical.rs"
 +++
-**Deklarované** jsou identita a klíče, kanály, plán, lhůty, pravidla v Rhai, příjemci, oprávnění akcí, prahy a koordinace. Jsou to pole dokumentu `grand-finale.plan/v1`; neznámé pole se odmítne.
+**Deklarované** jsou identita a klíče, [kanály](/grand-finale/slovnik/#channel), [plán](/grand-finale/slovnik/#plan), lhůty, pravidla v Rhai, příjemci, oprávnění akcí, prahy a koordinace. Jsou to pole dokumentu `grand-finale.plan/v1`; [neznámé](/grand-finale/slovnik/#unknown) pole se odmítne.
 
-**Odvozené** jsou pořadí uzlů (Kahnovo topologické řazení z AlgoGlyphu), potřebné schopnosti, implicitní pauzy pro neobsloužené `unknown`, počet cest k akci a nedosažitelné uzly. Editor je ukazuje, validátor je počítá.
+**Odvozené** jsou pořadí uzlů (Kahnovo topologické řazení z AlgoGlyphu), potřebné schopnosti, implicitní [pauzy](/grand-finale/slovnik/#pause) pro neobsloužené `unknown`, počet cest k akci a nedosažitelné uzly. Editor je ukazuje, [validátor](/grand-finale/slovnik/#validator) je počítá.
 
 **Generované** jsou schémata JSON, paleta uzlů, diagramy, tabulky schopností a tento web. Generuje je `cargo xtask gen` a CI odmítne zastaralý výstup.
 
-**Vynucované** jsou struktura, odkazy, meze, invariant S1, podpis revize a za běhu invariant R1, ověření důkazů a meze odpovědí politik. Uživatelské rozhraní nikdy není hranicí oprávnění.
+**Vynucované** jsou struktura, odkazy, meze, [invariant S1](/grand-finale/slovnik/#invariants), podpis [revize](/grand-finale/slovnik/#plan-revision) a za běhu invariant R1, ověření důkazů a meze odpovědí [politik](/grand-finale/slovnik/#policy). Uživatelské rozhraní nikdy není hranicí oprávnění.
 
-Otisk plánu je SHA-256 nad kanonickým JSON GF-CJ1 (profil RFC 8785 jen s celými čísly) bez `authorization` a bez rozložení editoru `ui`.
+[Otisk plánu](/grand-finale/slovnik/#plan-digest) je SHA-256 nad [kanonickým JSON GF-CJ1](/grand-finale/slovnik/#canonical-json) (profil RFC 8785 jen s celými čísly) bez `authorization` a bez rozložení editoru `ui`.

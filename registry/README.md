@@ -24,6 +24,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [audiences.toml](audiences.toml) | Audiences ("cílovky"): who a page speaks to. |
 | [exceptions.toml](exceptions.toml) | Every exception in a use case's decision table is proved by at least one engine run: the use case's own scenario with a small change, and the end it must reach. |
 | [features.toml](features.toml) | Features: one page pair each (cs /funkce/<slug_cs>/, en /en/features/<slug_en>/). |
+| [glossary.toml](glossary.toml) | The glossary: each term once, in both languages. |
 | [rules.toml](rules.toml) | Rules: what the runtime enforces. |
 | [site.toml](site.toml) | Site-wide text: the home page, section pages, FAQ and UI strings. |
 | [stories.toml](stories.toml) | The story of every use case in four lengths: one sentence, a lead (perex), a paragraph and the four parts of a page that prints on one A4 sheet. |

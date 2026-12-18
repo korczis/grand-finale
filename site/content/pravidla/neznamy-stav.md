@@ -264,12 +264,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Konec okna bez potvrzení."
+text = "Konec [okna](/grand-finale/slovnik/#window) bez [potvrzení](/grand-finale/slovnik/#confirmation)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Aspoň `min_healthy_channels` kanálů má souvislá hlášení „zdravý a úplný“ přes celé okno a žádné hlášení výpadku."
+text = "Aspoň `min_healthy_channels` [kanálů](/grand-finale/slovnik/#channel) má souvislá hlášení „zdravý a úplný“ přes celé okno a žádné hlášení výpadku."
 
 [[extra.table]]
 key = "authority"
@@ -284,12 +284,12 @@ text = "Konec okna."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "`elapsed` (ověřené mlčení) nebo `unknown` (pauza)."
+text = "`elapsed` ([ověřené mlčení](/grand-finale/slovnik/#verified-silence)) nebo `unknown` ([pauza](/grand-finale/slovnik/#pause))."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje účinek."
+text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje [účinek](/grand-finale/slovnik/#action)."
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

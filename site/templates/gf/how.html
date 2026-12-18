@@ -5,7 +5,7 @@
 {% include "gf/parts/crumbs.html" %}
 <header class="mb-8">
   <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.intro }}</p>
+  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.intro | markdown(inline=true) | safe }}</p>
 </header>
 {#- "What happens when ...": one plan, every engine run on it. The situation and the step live in
     the URL (?case=<scenario>&step=N). Graph, timeline, explanation, rule and the run in the
