@@ -397,6 +397,61 @@ fn cancellation_versus_decision_ordering() {
     }
 }
 
+/// The promise of every page and of the README: the principal stops the plan at any moment before
+/// the hold ends, by a signed stand-down or by a valid reply, whatever the servers are doing. It is
+/// swept hour by hour over every fixture that ends in a release, and over rounds in which a server
+/// saw a different position or voted hold, because the rest of such a round once went unread.
+#[test]
+fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
+    let releases = |t: &Trace| {
+        t.intents
+            .iter()
+            .filter(|i| i.kind == "simulated_release")
+            .count()
+    };
+    let mut runs: Vec<(String, Scenario)> = all_scenarios()
+        .into_iter()
+        .filter(|s| s.expect.as_ref().is_some_and(|x| x.state == "effected"))
+        .map(|s| (s.id.clone(), s))
+        .collect();
+    let mut hold_vote = scenario("partition-recovery");
+    hold_vote.coordinators = serde_json::from_value(serde_json::json!({
+        "coord.b": {"hold_rounds": [0]}, "coord.c": {"offline_rounds": [0]}
+    }))
+    .unwrap();
+    runs.push(("a server votes hold in the first round".into(), hold_vote));
+    assert!(runs.len() >= 4, "the fixtures that end in a release shrank");
+    let mut lost = Vec::new();
+    for (name, base) in runs {
+        let p = plan(&base.plan);
+        let t = run(&p, &base).trace;
+        let effect = t.intents.iter().find(|i| i.kind == "simulated_release");
+        let at = parse_instant(&effect.expect("ends in a release").at).unwrap();
+        for hour in 0..=(at - first(&p)) / HOUR {
+            for act in [
+                serde_json::json!({"do": "cancel"}),
+                serde_json::json!({"do": "confirm", "channel": "ch.git"}),
+            ] {
+                let mut event = act.clone();
+                event["cycle"] = 0.into();
+                event["after"] = format!("{hour}h").into();
+                let mut s = base.clone();
+                // A stand-down the fixture itself holds is not what is tested here.
+                s.events.retain(|e| !matches!(e.act, Act::Cancel { .. }));
+                s.events.push(serde_json::from_value(event).unwrap());
+                if releases(&run(&p, &s).trace) > 0 {
+                    lost.push(format!("{name}: {} at +{hour}h", act["do"]));
+                }
+            }
+        }
+    }
+    assert!(
+        lost.is_empty(),
+        "released in spite of the principal:\n{}",
+        lost.join("\n")
+    );
+}
+
 #[test]
 fn export_and_reimport_keep_semantics() {
     let p = plan("journalist");
