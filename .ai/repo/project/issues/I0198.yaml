@@ -29,5 +29,6 @@ validation:
 evidence_required:
   - "before and after step counts of the owner's tasks"
   - "screenshots of the real build: desktop sidebar, phone drawer, filtered catalogue, simulation step with its way back"
+  - "the owner's authorization to publish, 2026-12-18 about 08:58Z, session fcce68d1: asked whether to publish the redesign and the flowchart of every simulation, with PR #99 still open (options: push, PR and deployment; push and PR only; keep it local); answered, verbatim: 'Push, PR a nasazení (Recommended)'. It covers the push, the pull request, the merge after #99 with green checks, the deployment and the check on production"
 created_at: 2026-12-18
 updated_at: 2026-12-18
