@@ -315,7 +315,7 @@ fn type_tags(schema: schemars::Schema) -> BTreeSet<String> {
 /// What the fixture scenarios really run, read from their own logs and traces (I0054, I0058):
 /// `channel.<kind>.simulated` for every channel their plans declare, `evidence.<type>` for every
 /// entry of a log, `node.<kind>` for every step taken, `effect.<type>` for every effect given and
-/// `document.<id>` for every document handed over. What no run uses confers no more than
+/// `document.<plan>/<id>` for every document handed over. What no run uses confers no more than
 /// `documented`.
 pub fn exercised(root: &Path) -> Result<BTreeSet<String>, String> {
     let dir = root.join("fixtures/scenarios");
@@ -349,7 +349,8 @@ pub fn exercised(root: &Path) -> Result<BTreeSet<String>, String> {
             out.insert(format!("node.{}", s.kind));
         }
         for i in &run.trace.intents {
-            out.extend(i.document.iter().map(|d| format!("document.{d}")));
+            let given = i.document.iter();
+            out.extend(given.map(|d| format!("document.{}/{d}", scenario.plan)));
             for n in plan.nodes.iter().filter(|n| n.id == i.node) {
                 if let NodeSpec::Action { effect, .. } = &n.spec {
                     out.insert(format!("effect.{}", tag(json!(effect))));
@@ -1984,7 +1985,7 @@ mod tests {
             "effect.safety_notice",
             "evidence.attestation",
             "node.quorum",
-            "document.doc.archive",
+            "document.family-legacy/doc.archive",
         ] {
             assert!(reg.exercised.contains(used), "{used}");
         }
@@ -2034,7 +2035,23 @@ mod tests {
         ] {
             assert_eq!(statuses(&reg)[id], "documented", "{id}");
         }
-        reg.exercised.remove("document.doc.runbook");
+        // The maintainer's plan names its source archive `doc.archive` too, and never hands it over.
+        assert!(!reg
+            .exercised
+            .contains("document.maintainer-founder/doc.archive"));
+        for plausible in ["doc.archive", "maintainer-founder/doc.archive"] {
+            reg.nav.stand_for("source-archive", plausible);
+            assert_eq!(
+                statuses(&reg)["source-archive"],
+                "documented",
+                "{plausible}"
+            );
+        }
+        reg.nav
+            .stand_for("source-archive", "family-legacy/doc.archive");
+        assert_eq!(statuses(&reg)["source-archive"], "simulated");
+        reg.exercised
+            .remove("document.maintainer-founder/doc.runbook");
         assert_eq!(statuses(&reg)["infrastructure-runbook"], "documented");
     }
 

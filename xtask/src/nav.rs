@@ -89,7 +89,8 @@ struct Question {
 #[serde(deny_unknown_fields)]
 struct StandsFor {
     id: String,
-    /// Documents of the fixture plans; empty when no plan holds anything of this kind yet.
+    /// Documents of the fixture plans, each as `<plan>/<document>`, because an id is unique only
+    /// inside its plan; empty when no plan holds anything of this kind yet.
     documents: Vec<String>,
 }
 
@@ -168,6 +169,12 @@ impl Navigation {
     pub fn documents(&self, connector: &str) -> &[String] {
         let said = self.nav.stands_for.iter().find(|s| s.id == connector);
         said.map(|s| s.documents.as_slice()).unwrap_or_default()
+    }
+
+    #[cfg(test)]
+    pub fn stand_for(&mut self, connector: &str, document: &str) {
+        let said = self.nav.stands_for.iter_mut().find(|s| s.id == connector);
+        said.unwrap().documents = vec![document.into()];
     }
 }
 
@@ -589,13 +596,17 @@ pub fn shared_element(reference: &str) -> bool {
     )
 }
 
-/// Whether the effect of a run's plan hands over this document.
+/// Whether the effect of a run's plan hands over this document (`<plan>/<document>`).
 fn releases(sim: &Sim, document: &str) -> bool {
-    sim.plan_json["nodes"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .any(|n| n["spec"]["effect"]["document"] == json!(document))
+    let Some((plan, id)) = document.split_once('/') else {
+        return false;
+    };
+    plan == super::graph_stem(sim)
+        && sim.plan_json["nodes"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|n| n["spec"]["effect"]["document"] == json!(id))
 }
 
 /// What a scenario's run has to do with an item.
