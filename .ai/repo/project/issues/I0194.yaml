@@ -25,4 +25,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production, with the printed page"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T19:30:06Z
+started_at: 2026-12-18T19:29:49Z
+started_event: sha256:bd9341b838fc3d440ac311f2faa0d4e8dc39d3ca454dea0effbd801351846298
+verified_at: 2026-12-18T19:29:53Z
+verified_event: sha256:5e74fe5df5642927f9764f69cb829b27743c2a19695177c9695b00ce65a6d80a
+completed_at: 2026-12-18T19:30:06Z
+completed_event: sha256:e54d5ee2321311ca348bfefe6c56ada8e9707da3c8021b4527b6efda8120490a
+evidence:
+  - covers: "the served commit and a real-browser check on production, with the printed page"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50361509990) on a6a5814e: stories.spec.mjs:52 an audience tells its own story of a run in the same four lengths (cs) (and 1 more); stories.spec.mjs:85 every story prints on exactly one A4 page in the system font (cs) (and 3 more). ci run 50361509990: site::tests::an_audience_story_is_judged_like_any_other_and_named_by_its_file. Printed to A4 from production of 72376465: pro-koho/cesta-domu-v-noci/ and en/for/away-for-a-while/ give one page each, black on white, with the run over time and its digest"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50361509990"
+    commit: a6a5814e603cd6d4640a952fce1fe5c249460a71
+    recorded_at: 2026-12-18T19:29:59Z
