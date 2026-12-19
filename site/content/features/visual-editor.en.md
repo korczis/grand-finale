@@ -632,4 +632,4 @@ step = "en/simulate/cautious-policy/?step=4#s4"
 title = "The same silence, a more cautious rule"
 watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++
-The editor shows what follows from your [plan](/grand-finale/en/glossary/#plan): the order things happen in, what they need, and where the plan stops by itself. It enforces nothing; the plan does that when it runs. Any change to the content voids the old signature, so a changed plan counts only once you approve it again.
+The editor shows what follows from your [plan](/en/glossary/#plan): the order things happen in, what they need, and where the plan stops by itself. It enforces nothing; the plan does that when it runs. Any change to the content voids the old signature, so a changed plan counts only once you approve it again.

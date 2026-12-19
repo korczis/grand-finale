@@ -16,7 +16,7 @@ M001 is the owner's first milestone, kept unchanged in the product vision. Its a
 criteria: the editor exports a plan that validates against `grand-finale.plan/v1`; reloading
 the export yields the same plan digest; the browser simulation and `grand-finale simulate` give
 the same trace digest for the same plan, log and now; no effect can leave the simulation. Both
-milestones require as evidence the served commit on <https://korczis.github.io/grand-finale/>
+milestones require as evidence the served commit on <https://ifever.dev/>
 and a real-browser check of it.
 
 ## Issues

@@ -632,4 +632,4 @@ step = "simulace/opatrna-politika/?step=4#s4"
 title = "Stejné mlčení, opatrnější pravidlo"
 watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++
-Editor ti ukáže, co z [plánu](/grand-finale/slovnik/#plan) plyne: v jakém pořadí se věci stanou, co je k tomu potřeba a kde se plán sám zastaví. Nic ale nevynucuje; to dělá plán při běhu. Každá změna obsahu zruší původní podpis, takže změněný plán platí, až ho znovu schválíš.
+Editor ti ukáže, co z [plánu](/slovnik/#plan) plyne: v jakém pořadí se věci stanou, co je k tomu potřeba a kde se plán sám zastaví. Nic ale nevynucuje; to dělá plán při běhu. Každá změna obsahu zruší původní podpis, takže změněný plán platí, až ho znovu schválíš.

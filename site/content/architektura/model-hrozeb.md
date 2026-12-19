@@ -139,8 +139,8 @@ id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
 +++
-Implementováno: vazba důkazů na [plán](/grand-finale/slovnik/#plan), [cyklus](/grand-finale/slovnik/#cycle), účel a [výzvu](/grand-finale/slovnik/#challenge); odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; [neznámý stav](/grand-finale/slovnik/#unknown) místo domnělého mlčení; bezpečná cesta k [účinku](/grand-finale/slovnik/#action); [odvolání](/grand-finale/slovnik/#stand-down) v [ochranné lhůtě](/grand-finale/slovnik/#hold).
+Implementováno: vazba důkazů na [plán](/slovnik/#plan), [cyklus](/slovnik/#cycle), účel a [výzvu](/slovnik/#challenge); odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; [neznámý stav](/slovnik/#unknown) místo domnělého mlčení; bezpečná cesta k [účinku](/slovnik/#action); [odvolání](/slovnik/#stand-down) v [ochranné lhůtě](/slovnik/#hold).
 
-Mimo rozsah této verze: nátlak na [autora plánu](/grand-finale/slovnik/#principal) nebo jeho přátele (k spolupracujících [přátel](/grand-finale/slovnik/#friend) může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných [kanálů](/grand-finale/slovnik/#channel) a ochrana časových vzorců v produkci.
+Mimo rozsah této verze: nátlak na [autora plánu](/slovnik/#principal) nebo jeho přátele (k spolupracujících [přátel](/slovnik/#friend) může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných [kanálů](/slovnik/#channel) a ochrana časových vzorců v produkci.
 
 Klíčové omezení: jeden provozovatel s čitelným obsahem a publikačním oprávněním obejde logickou shodu, protože ta existuje jen v softwaru, který sám spouští. Zmírnění je šifrování pro příjemce a prahové uvolnění klíče (ADR 0009), zatím návrh. Grand Finale nic negarantuje o anonymitě ani bezpečnosti nasazení.

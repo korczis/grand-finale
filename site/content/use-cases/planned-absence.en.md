@@ -13,12 +13,12 @@ cli = "grand-finale simulate fixtures/scenarios/early-stand-down.scenario.json -
 connectors_release = []
 editor = "en/simulate/"
 id = "planned-absence"
-inputs = ["A [stand-down](/grand-finale/en/glossary/#stand-down) signed before the [cycle](/grand-finale/en/glossary/#cycle) begins", "[Verified silence](/grand-finale/en/glossary/#verified-silence) for the whole [window](/grand-finale/en/glossary/#window) and the [friends](/grand-finale/en/glossary/#friend) agreeing", "The same stand-down again during the [hold](/grand-finale/en/glossary/#hold)"]
+inputs = ["A [stand-down](/en/glossary/#stand-down) signed before the [cycle](/en/glossary/#cycle) begins", "[Verified silence](/en/glossary/#verified-silence) for the whole [window](/en/glossary/#window) and the [friends](/en/glossary/#friend) agreeing", "The same stand-down again during the [hold](/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
 og_alt = "A planned absence: a stand-down ahead is not enough – A Grand Finale card picturing the made-up people the page is for: A stand-down signed before its cycle begins stops nothing. The same stand-down…"
 og_image = "social/en/use-case-planned-absence.jpg"
-outcome = "The [plan](/grand-finale/en/glossary/#plan) did not count the stand-down sent ahead. Only the second one, which came during the hold, stopped it, and nothing was handed over."
+outcome = "The [plan](/en/glossary/#plan) did not count the stand-down sent ahead. Only the second one, which came during the hold, stopped it, and nothing was handed over."
 path = "en/use-cases/planned-absence/"
 readers = ["solo-travellers"]
 recipients = "Nobody receives anything: the second stand-down came in time."
@@ -98,11 +98,11 @@ path = "en/actions/revise-a-plan/"
 title = "Revise a plan: every change needs your new signature"
 
 [[extra.article.questions]]
-a = "No. Each stand-down names one cycle and works only while that cycle is running. For a longer absence a longer window is better. Make the change at home and [sign the new version](/grand-finale/en/actions/revise-a-plan/) before the next cycle begins."
+a = "No. Each stand-down names one cycle and works only while that cycle is running. For a longer absence a longer window is better. Make the change at home and [sign the new version](/en/actions/revise-a-plan/) before the next cycle begins."
 q = "Can I stand down several cycles with one signature?"
 
 [[extra.article.questions]]
-a = "It does not. It closes that one cycle, and the next begins on [schedule](/grand-finale/en/glossary/#schedule) as if nothing had happened. Anyone still travelling by then has to answer again or stand down again."
+a = "It does not. It closes that one cycle, and the next begins on [schedule](/en/glossary/#schedule) as if nothing had happened. Anyone still travelling by then has to answer again or stand down again."
 q = "Does a stand-down switch off the next check-in as well?"
 
 [[extra.article.questions]]
@@ -119,17 +119,17 @@ You would look in vain for the most important moment of this run among the plan'
 
 To Klára it looks like success. Nothing turned red, nobody objected, and so she goes off to pack with an easy mind. This is exactly where the whole story begins. Had the plan refused the stand-down and said why, she would have sent it again once the cycle had begun. She took silence for consent.
 
-There is some irony in that. The whole plan rests on reading nothing into silence, and the plan's own author read into it that she was done. Treat a stand-down as valid only when the record shows that it was [received and the cycle has ended](/grand-finale/en/activity/stand-down-received/)."""
+There is some irony in that. The whole plan rests on reading nothing into silence, and the plan's own author read into it that she was done. Treat a stand-down as valid only when the record shows that it was [received and the cycle has ended](/en/activity/stand-down-received/)."""
 id = "article-point"
 title = "The moment missing from the decisions"
 
 [[extra.article.sections]]
 body = """
-A stand-down does not say "I will be away". It says "stop the cycle that is running". It carries the plan's fingerprint and the number of the cycle, as [the binding of evidence](/grand-finale/en/rules/evidence-binding/) requires, but no date at all. So the plan has nowhere to put it aside. If it counted in advance, you could switch off the whole of next year in one afternoon and the plan would exist only on paper.
+A stand-down does not say "I will be away". It says "stop the cycle that is running". It carries the plan's fingerprint and the number of the cycle, as [the binding of evidence](/en/rules/evidence-binding/) requires, but no date at all. So the plan has nowhere to put it aside. If it counted in advance, you could switch off the whole of next year in one afternoon and the plan would exist only on paper.
 
 The second cycle therefore began without a single mention of mountains. The ways to Klára worked, as reported, and for 7 days she did not answer. Ana and Ben both signed that they had not got hold of her, and the plan still let the friends' time run out in full. Within 1 hour after that the nodes agreed that they saw the same state. None of those steps was a mistake. Each went by what it had.
 
-From the hut Klára sent exactly the same stand-down. You might expect the plan to set it aside as a copy, as it does with an answer delivered twice. For stand-downs that deliberately does not apply. If a repeat did not count, the first, useless attempt would have robbed her of the second, useful one. As it was, the rule decided that [a stand-down during the hold wins](/grand-finale/en/rules/hold-and-stand-down/)."""
+From the hut Klára sent exactly the same stand-down. You might expect the plan to set it aside as a copy, as it does with an answer delivered twice. For stand-downs that deliberately does not apply. If a repeat did not count, the first, useless attempt would have robbed her of the second, useful one. As it was, the rule decided that [a stand-down during the hold wins](/en/rules/hold-and-stand-down/)."""
 id = "article-reasons"
 title = "Why the plan made no note that she would be away"
 
@@ -137,11 +137,11 @@ title = "Why the plan made no note that she would be away"
 body = """
 The plan does not ask friends where Klára is. It asks whether they got hold of her. There is no box in it for "I know she is on a ridge and I am not worried". Whether they knew about the hike, the run does not say. But even if they did, signing "I could not contact her" would be true, and the plan would count it.
 
-So what should a friend who knows better do? Try once more, and sign that they spoke only if they get through. Or sign that they did not. Or sign nothing. The last one looks neutral, but it only takes away one vote, and the others' signatures still count. Cyril signed nothing in this run and stopped nothing by it. Settle this before the trip, together, over [what friends can confirm](/grand-finale/en/academy/trusted-people/).
+So what should a friend who knows better do? Try once more, and sign that they spoke only if they get through. Or sign that they did not. Or sign nothing. The last one looks neutral, but it only takes away one vote, and the others' signatures still count. Cyril signed nothing in this run and stopped nothing by it. Settle this before the trip, together, over [what friends can confirm](/en/academy/trusted-people/).
 
 On the ridge Klára herself had no idea. How far things had gone she found out only at the hut, 11 hours after the nodes had agreed. The editor and the lawyer, who would have been given the material, never learned how close it had been.
 
-And the nodes? Their consent sounds official, but it is no verdict. [Agreement of the nodes](/grand-finale/en/rules/node-agreement/) says only that they have the same record in front of them. Whether it is sensible to hand over the material while its author is out hiking, they did not judge, and could not."""
+And the nodes? Their consent sounds official, but it is no verdict. [Agreement of the nodes](/en/rules/node-agreement/) says only that they have the same record in front of them. Whether it is sensible to hand over the material while its author is out hiking, they did not judge, and could not."""
 id = "article-seen"
 title = "Ana may have known about the hike and still signed the truth"
 
@@ -149,11 +149,11 @@ title = "Ana may have known about the hike and still signed the truth"
 body = """
 Only one thing would have had to change: the moment of sending. Had Klára sent the same stand-down an hour after the second cycle began, the plan would have closed it at once. It would have asked nobody, called no nodes, and she would have had peace in the mountains until the next check-in. You will find that ending on this page among the decisions, in the row about a stand-down right after the cycle begins.
 
-The opposite change is small too. Had there been no signal at the hut and no second stand-down, a simulated handover would have followed the hold of 24 hours. What a run looks like when nobody steps in, you can see with the [family archive](/grand-finale/en/use-cases/digital-archive-handover/). A stand-down sent after that would only have been written down.
+The opposite change is small too. Had there been no signal at the hut and no second stand-down, a simulated handover would have followed the hold of 24 hours. What a run looks like when nobody steps in, you can see with the [family archive](/en/use-cases/digital-archive-handover/). A stand-down sent after that would only have been written down.
 
-Nor did Klára need the key for her stand-down at all. An ordinary answer to that cycle's check-in, say with the code from a text message, would have done the same. That is the case where [an answer comes after the deadline](/grand-finale/en/use-cases/late-reply/). And if it is the last-minute stop itself that interests you, without mountains and without a mistake beforehand, follow the [confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/).
+Nor did Klára need the key for her stand-down at all. An ordinary answer to that cycle's check-in, say with the code from a text message, would have done the same. That is the case where [an answer comes after the deadline](/en/use-cases/late-reply/). And if it is the last-minute stop itself that interests you, without mountains and without a mistake beforehand, follow the [confidential bundle](/en/use-cases/confidential-bundle-release/).
 
-One ending might surprise you. If it could not be verified that the ways to Klára worked, the plan would have stopped right after the window. Nothing would have been handed over, but the second stand-down would not have helped any more either. She would have come back from the mountains to a plan at a standstill and would have had to sign it again. That is how the [contact outage](/grand-finale/en/use-cases/contact-outage/) ends."""
+One ending might surprise you. If it could not be verified that the ways to Klára worked, the plan would have stopped right after the window. Nothing would have been handed over, but the second stand-down would not have helped any more either. She would have come back from the mountains to a plan at a standstill and would have had to sign it again. That is how the [contact outage](/en/use-cases/contact-outage/) ends."""
 id = "article-otherwise"
 title = "The same stand-down, sent once the cycle has begun"
 
@@ -163,9 +163,9 @@ One useful thing follows from this run, and few people notice it. The stand-down
 
 There are two conditions. Whoever holds such a stand-down can silence that one cycle, even when you would not want it. The plan cannot tell that it was sent not by Klára but by someone on her behalf. It belongs only with a person you would trust with the keys to your home. And it counts only for the version of the plan it was made for. If you then lengthen the window and sign a new version, the old stand-down no longer fits.
 
-For regular trips a different plan is cleaner than one more favour. This one mixes a hike with a handover of material. [Separate conditions for each effect](/grand-finale/en/features/separate-effect-conditions/) are only proposed so far, so for the mountains a plan that hands nothing over will serve you better, one after which [someone close gets in touch](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/). How long to wait for your friends is something you [set in either](/grand-finale/en/features/escalation-and-grace/).
+For regular trips a different plan is cleaner than one more favour. This one mixes a hike with a handover of material. [Separate conditions for each effect](/en/features/separate-effect-conditions/) are only proposed so far, so for the mountains a plan that hands nothing over will serve you better, one after which [someone close gets in touch](/en/use-cases/a-trusted-person-gets-in-touch/). How long to wait for your friends is something you [set in either](/en/features/escalation-and-grace/).
 
-This version only simulates and will not watch over a real hike. Before you set out, [play both stand-downs](/grand-finale/en/simulate/planned-absence/), and then read the practical advice for [trips without a partner](/grand-finale/en/for/solo-travellers/)."""
+This version only simulates and will not watch over a real hike. Before you set out, [play both stand-downs](/en/simulate/planned-absence/), and then read the practical advice for [trips without a partner](/en/for/solo-travellers/)."""
 id = "article-yours"
 title = "A signed stand-down is a piece of paper, not a key"
 

@@ -91,7 +91,7 @@ q = "Příspěvek vyšel zbytečně. Mám ho smazat, nebo opravit?"
 
 [[extra.article.sections]]
 body = """
-Na Markově účtu jsou nejlepší komentáře. Někdo se zeptá na starou základní desku, jiný poradí a za chvíli je z toho debata. Teď si představ jeho připravených pár řádků a odkaz na [stránku o sbírce](/grand-finale/konektory/predani/zverejneni-webove-stranky/). Vyjdou s Markovou fotkou a jménem. Hned pod nimi bude první otázka: co se stalo? A komu se má psát? Nikdo neodpoví.
+Na Markově účtu jsou nejlepší komentáře. Někdo se zeptá na starou základní desku, jiný poradí a za chvíli je z toho debata. Teď si představ jeho připravených pár řádků a odkaz na [stránku o sbírce](/konektory/predani/zverejneni-webove-stranky/). Vyjdou s Markovou fotkou a jménem. Hned pod nimi bude první otázka: co se stalo? A komu se má psát? Nikdo neodpoví.
 
 Prázdno pod příspěvkem si lidé vyplní sami. Jeden něco slyšel, druhý si domýšlí z poslední fotky, třetí označí Markovu sestru Evu. Té začnou psát cizí lidé možná dřív, než stačí zavolat příbuzným. Marek nic takového nechtěl. Chtěl poděkovat.
 
@@ -103,29 +103,29 @@ title = "Účet, který vždycky odpovídal, mlčí"
 body = """
 Když napíše tvůj účet, čtenář neví, jestli mluvíš ty, program, nebo zloděj hesla. Když napíše člověk „jsem Eva, Markova sestra, a o sbírku se starám já“, je jasno. Dá se jí odpovědět. Může text upravit podle toho, co se opravdu stalo. A může také usoudit, že se nemá psát nic, což žádný připravený příspěvek nedokáže.
 
-Tvým jménem má smysl vydat jen to, co zůstane pravda za všech okolností. Poděkování, prosbu o klid, odkaz na [hotový článek](/grand-finale/konektory/predani/clanek-na-blogu/). Nikdy vysvětlení, proč mlčíš. To při psaní neznáš a [plán](/grand-finale/slovnik/#plan) také ne: [ověřené ticho](/grand-finale/pravidla/neznamy-stav/) říká jen tolik, že jsi neodpověděl.
+Tvým jménem má smysl vydat jen to, co zůstane pravda za všech okolností. Poděkování, prosbu o klid, odkaz na [hotový článek](/konektory/predani/clanek-na-blogu/). Nikdy vysvětlení, proč mlčíš. To při psaní neznáš a [plán](/slovnik/#plan) také ne: [ověřené ticho](/pravidla/neznamy-stav/) říká jen tolik, že jsi neodpověděl.
 
-Cesta přes Evu něco stojí. Musí na ni mít sílu zrovna ve dnech, kdy jí bude nejmíň. Zeptej se jí tedy předem a nabídni, že to za ni vezme kamarád z komunity. Blízkým ale nic neoznamuj přes síť v žádné podobě. Na to je telefon, nebo aspoň [e-mail jen pro ně](/grand-finale/konektory/predani/e-mailova-zprava/)."""
+Cesta přes Evu něco stojí. Musí na ni mít sílu zrovna ve dnech, kdy jí bude nejmíň. Zeptej se jí tedy předem a nabídni, že to za ni vezme kamarád z komunity. Blízkým ale nic neoznamuj přes síť v žádné podobě. Na to je telefon, nebo aspoň [e-mail jen pro ně](/konektory/predani/e-mailova-zprava/)."""
 id = "article-choose"
 title = "Čím jménem má ta zpráva přijít?"
 
 [[extra.article.sections]]
 body = """
-Petra z jiného příběhu [skončila v nemocnici bez telefonu](/grand-finale/scenare/predani-duverneho-balicku/). Její plán měl předat balík dvěma lidem. Co kdyby místo toho napsal všem? Kdo by příspěvek viděl, věděl by také, že byt je nejspíš prázdný, že o Petřiny účty se nikdo nestará a že její blízcí mají strach. Pro slušného čtenáře jsou to podrobnosti. Kdo chce z vystrašené rodiny vylákat peníze, má v ruce všechno potřebné.
+Petra z jiného příběhu [skončila v nemocnici bez telefonu](/scenare/predani-duverneho-balicku/). Její plán měl předat balík dvěma lidem. Co kdyby místo toho napsal všem? Kdo by příspěvek viděl, věděl by také, že byt je nejspíš prázdný, že o Petřiny účty se nikdo nestará a že její blízcí mají strach. Pro slušného čtenáře jsou to podrobnosti. Kdo chce z vystrašené rodiny vylákat peníze, má v ruce všechno potřebné.
 
 Petra se vrátila včas a stačil jí jeden podpis. O chvíli později by mohla příspěvek už jen smazat. Kolegové i zaměstnavatel by si dál pamatovali, co četli, a zpráva „jsem v pořádku“ se nikdy nešíří tak rychle jako ta první.
 
-Přečti svůj text očima někoho, kdo ti nepřeje. Co z něj pozná o tvém domově a o tom, kdo je teď sám? Když to nejde vyškrtnout, aniž by se příspěvek rozpadl, máš odpověď: veřejně ne. Mysli i na to, že vydání do konce [ochranné lhůty](/grand-finale/slovnik/#hold) zastaví [pozdní odpověď s kódem](/grand-finale/scenare/pozdni-odpoved/). Umí to tedy i ten, kdo ti čte poštu."""
+Přečti svůj text očima někoho, kdo ti nepřeje. Co z něj pozná o tvém domově a o tom, kdo je teď sám? Když to nejde vyškrtnout, aniž by se příspěvek rozpadl, máš odpověď: veřejně ne. Mysli i na to, že vydání do konce [ochranné lhůty](/slovnik/#hold) zastaví [pozdní odpověď s kódem](/scenare/pozdni-odpoved/). Umí to tedy i ten, kdo ti čte poštu."""
 id = "article-trouble"
 title = "Oznámení, že nikdo není doma"
 
 [[extra.article.sections]]
 body = """
-Plán dnes na žádnou síť nic nenapíše a nemá to ani v simulaci. Podívej se v ní aspoň na [okamžik, kdy odvolání vyhraje](/grand-finale/simulace/predani-duverneho-balicku/), a místo balíku si dosaď svůj text. Byl bys klidný, kdyby všechno záviselo na tomhle kroku?
+Plán dnes na žádnou síť nic nenapíše a nemá to ani v simulaci. Podívej se v ní aspoň na [okamžik, kdy odvolání vyhraje](/simulace/predani-duverneho-balicku/), a místo balíku si dosaď svůj text. Byl bys klidný, kdyby všechno záviselo na tomhle kroku?
 
 Pak zkus něco, co má cenu i bez plánu. Až budeš příště mimo síť, domluv se s jedním člověkem, že na dotazy odpoví on a pod svým jménem. Po návratu si projděte, na co se lidé ptali a co nevěděl. Z toho vznikne lepší text než z konceptu psaného potmě.
 
-Ještě jeden úklid. Příspěvky, které síť vydá sama v nastavený den, nejsou pojistka pro případ ticha. Vyjdou, i když sedíš vedle a všechno je jinak, a plán je [nebere jako důkaz, že jsi tady](/grand-finale/pravidla/aktivita-neni-potvrzeni/). Komu jde hlavně o klid během delší cesty, ten nepotřebuje psát světu. Stačí mu [pár lidí, kteří se ozvou](/grand-finale/pro-koho/na-cas-mimo-kontakt/)."""
+Ještě jeden úklid. Příspěvky, které síť vydá sama v nastavený den, nejsou pojistka pro případ ticha. Vyjdou, i když sedíš vedle a všechno je jinak, a plán je [nebere jako důkaz, že jsi tady](/pravidla/aktivita-neni-potvrzeni/). Komu jde hlavně o klid během delší cesty, ten nepotřebuje psát světu. Stačí mu [pár lidí, kteří se ozvou](/pro-koho/na-cas-mimo-kontakt/)."""
 id = "article-today"
 title = "Generálka při příští dovolené"
 

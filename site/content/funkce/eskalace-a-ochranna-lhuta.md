@@ -736,4 +736,4 @@ step = "simulace/planovana-nepritomnost/?step=22#s22"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 watch = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
 +++
-Když se neozveš, [plán](/grand-finale/slovnik/#plan) se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží [ochranná lhůta](/grand-finale/slovnik/#hold): tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.
+Když se neozveš, [plán](/slovnik/#plan) se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží [ochranná lhůta](/slovnik/#hold): tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.

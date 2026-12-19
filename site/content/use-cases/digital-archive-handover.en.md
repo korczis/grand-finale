@@ -12,12 +12,12 @@ alt_lang = "cs"
 cli = "grand-finale simulate fixtures/scenarios/family-archive-handover.scenario.json --json"
 editor = "en/simulate/"
 id = "archive-handover"
-inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that every [channel](/grand-finale/en/glossary/#channel) worked the whole time", """Two [friends](/grand-finale/en/glossary/#friend)' signed "I could not reach her"""", "Two of three nodes agreeing in the first round"]
+inputs = ["A [challenge](/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that every [channel](/en/glossary/#channel) worked the whole time", """Two [friends](/en/glossary/#friend)' signed "I could not reach her"""", "Two of three nodes agreeing in the first round"]
 kind = "use_case"
 lang = "en"
 og_alt = "Passing a digital archive to a designated recipient – A Grand Finale card picturing the made-up people the page is for: The whole path from a challenge to a family archive reaching its one recipient…"
 og_image = "social/en/use-case-archive-handover.jpg"
-outcome = "The (made-up) family archive goes to Jana's brother alone, exactly once. The [plan](/grand-finale/en/glossary/#plan) lists the letter for her daughter, but no step of it hands the letter over."
+outcome = "The (made-up) family archive goes to Jana's brother alone, exactly once. The [plan](/en/glossary/#plan) lists the letter for her daughter, but no step of it hands the letter over."
 path = "en/use-cases/digital-archive-handover/"
 readers = ["digital-legacy"]
 recipients = "Only Jana's brother receives the archive (simulated). Her daughter gets nothing from this plan: no step of it hands the letter over, and separate conditions for the letter are only proposed so far. Nobody else receives anything."
@@ -103,7 +103,7 @@ path = "en/features/simulator/"
 title = "Simulator with virtual time"
 
 [[extra.article.questions]]
-a = "The friends speak about Jana, the nodes about the record. If one computer had lost Jana's answer, all it would see is silence, and it would act on that. So at least two must see the same. What happens when one of them works from an older state is shown by the [recovery after a lost connection](/grand-finale/en/use-cases/recovery-after-lost-connection/)."
+a = "The friends speak about Jana, the nodes about the record. If one computer had lost Jana's answer, all it would see is silence, and it would act on that. So at least two must see the same. What happens when one of them works from an older state is shown by the [recovery after a lost connection](/en/use-cases/recovery-after-lost-connection/)."
 q = "Why the nodes as well, once Ana and Ben have signed?"
 
 [[extra.article.questions]]
@@ -111,16 +111,16 @@ a = "Her message is written down as late, and nobody takes the archive back from
 q = "What if Jana writes the morning after the handover?"
 
 [[extra.article.questions]]
-a = "No. After a restart the plan replays the whole record from the beginning and comes to the same decision with the same label, so it can tell that it has already been carried out. The [simulator](/grand-finale/en/features/simulator/) makes this easy to check: however often you run it, it ends in one handover."
+a = "No. After a restart the plan replays the whole record from the beginning and comes to the same decision with the same label, so it can tell that it has already been carried out. The [simulator](/en/features/simulator/) makes this easy to check: however often you run it, it ends in one handover."
 q = "Could her brother get the archive twice, say after a node restarts?"
 
 [[extra.article.sections]]
 body = """
-Look at what did not happen in Jana's run. Ana signed, after 6 hours Ben's signature came, and with that the plan had everything it needed from the friends. Yet it did not move. It let the friends' [window](/grand-finale/en/glossary/#window) run on to its last minute.
+Look at what did not happen in Jana's run. Ana signed, after 6 hours Ben's signature came, and with that the plan had everything it needed from the friends. Yet it did not move. It let the friends' [window](/en/glossary/#window) run on to its last minute.
 
-What was it waiting for, if it had no use for a third vote? For an objection. Cyril might have got through to Jana on the last day, and a single "I reached her" from him would have outweighed both signatures. Jana could have answered too. Agreement is collected quickly here, but disagreement is given its full time. Only when none came did the plan work out the [friends' quorum](/grand-finale/en/rules/friends-quorum/) and go on.
+What was it waiting for, if it had no use for a third vote? For an objection. Cyril might have got through to Jana on the last day, and a single "I reached her" from him would have outweighed both signatures. Jana could have answered too. Agreement is collected quickly here, but disagreement is given its full time. Only when none came did the plan work out the [friends' quorum](/en/rules/friends-quorum/) and go on.
 
-This is the moment that separates a handover from every other ending. Other [scenarios](/grand-finale/en/glossary/#scenario) on this site end sooner, because somebody in them speaks up or because the plan does not know something. Here everything was proven, and nobody spoke who could have."""
+This is the moment that separates a handover from every other ending. Other [scenarios](/en/glossary/#scenario) on this site end sooner, because somebody in them speaks up or because the plan does not know something. Here everything was proven, and nobody spoke who could have."""
 id = "article-point"
 title = "Two signatures lay on the table and the plan went on waiting"
 
@@ -128,12 +128,12 @@ title = "Two signatures lay on the table and the plan went on waiting"
 body = """
 Sort the run by whose time each wait was, and it stops looking like delay.
 
-- **The first 7 days were Jana's.** The plan did nothing except gather proof that the ways to her worked. It needed at least two of the three ways, otherwise it would [hold](/grand-finale/en/glossary/#hold) that [it does not know and so must not go on](/grand-finale/en/rules/unknown-is-not-silence/).
+- **The first 7 days were Jana's.** The plan did nothing except gather proof that the ways to her worked. It needed at least two of the three ways, otherwise it would [hold](/en/glossary/#hold) that [it does not know and so must not go on](/en/rules/unknown-is-not-silence/).
 - **The next 3 days were the friends'.** They know things that cannot be measured.
-- **Then it was the nodes' turn.** They had 1 day for it and needed 1 hour. They did not judge Jana. They compared whether all had the same thing in the record, so that the decision would not fall to one that was missing the latest message. Had one shown a different state before two agreed, the whole round would have failed. That is the rule of [node agreement](/grand-finale/en/rules/node-agreement/).
-- **The last 24 hours were Jana's again.** This is the [hold, in which she alone decides](/grand-finale/en/rules/hold-and-stand-down/).
+- **Then it was the nodes' turn.** They had 1 day for it and needed 1 hour. They did not judge Jana. They compared whether all had the same thing in the record, so that the decision would not fall to one that was missing the latest message. Had one shown a different state before two agreed, the whole round would have failed. That is the rule of [node agreement](/en/rules/node-agreement/).
+- **The last 24 hours were Jana's again.** This is the [hold, in which she alone decides](/en/rules/hold-and-stand-down/).
 
-The order is no accident. The plan first asks the person who knows most, and at the end gives her the last word. And since somebody could also make a mistake when putting a plan together, the [whole path to the handover](/grand-finale/en/rules/safe-path-to-an-effect/) is checked twice: on paper before it runs, and again just before the plan turns to the nodes."""
+The order is no accident. The plan first asks the person who knows most, and at the end gives her the last word. And since somebody could also make a mistake when putting a plan together, the [whole path to the handover](/en/rules/safe-path-to-an-effect/) is checked twice: on paper before it runs, and again just before the plan turns to the nodes."""
 id = "article-reasons"
 title = "Whose time each wait was"
 
@@ -143,7 +143,7 @@ Cyril did not answer. Perhaps he overlooked the request, perhaps it felt silly t
 
 Ana and Ben signed the truth and then heard nothing more. So they never learn that their two signatures were the ones that sufficed. That is no trifle. Somebody who thinks of their vote as one of many looks less carefully than somebody who knows it may be the last one needed. So tell them yourself, beforehand.
 
-From the first check-in to the end, Jana got nothing new in this run. You will find a description of the [message that the hold has begun](/grand-finale/en/feedback/hold-started/) on this site, but today's version does not send it. So anybody who puts the first check-in aside with "I'll answer tomorrow" would wait in vain for another reminder.
+From the first check-in to the end, Jana got nothing new in this run. You will find a description of the [message that the hold has begun](/en/feedback/hold-started/) on this site, but today's version does not send it. So anybody who puts the first check-in aside with "I'll answer tomorrow" would wait in vain for another reminder.
 
 Before the handover her brother knew of nothing. Then, in the simulation, he received the archive, and with it only a general reason, without the names of those who signed. And her daughter? The plan told her nothing at all, not even that there is a letter for her. Only Jana could have told her to look for it."""
 id = "article-seen"
@@ -151,9 +151,9 @@ title = "What Cyril may have been thinking"
 
 [[extra.article.sections]]
 body = """
-Many endings would have been different, and almost all of them start with Jana. The code from an SMS, copied at any time before the hold ends, would have called the handover off. How it looks when somebody comes back only during the hold is shown by [Petra and her confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/). A single friend with the opposite news would have done it too: that is the story in which [Ana rings Jana](/grand-finale/en/use-cases/friend-confirmation/).
+Many endings would have been different, and almost all of them start with Jana. The code from an SMS, copied at any time before the hold ends, would have called the handover off. How it looks when somebody comes back only during the hold is shown by [Petra and her confidential bundle](/en/use-cases/confidential-bundle-release/). A single friend with the opposite news would have done it too: that is the story in which [Ana rings Jana](/en/use-cases/friend-confirmation/).
 
-Most interesting, though, is a change that nobody would notice from outside. Keep everything as it is, both signatures included, and swap only the rule the plan follows. The [more careful rule](/grand-finale/en/use-cases/cautious-policy/) does not ask the friends at all after the first miss. When their turn comes, it wants every one of them to agree. Ana's and Ben's signatures would not be enough for it, and Cyril's quiet would stop the plan.
+Most interesting, though, is a change that nobody would notice from outside. Keep everything as it is, both signatures included, and swap only the rule the plan follows. The [more careful rule](/en/use-cases/cautious-policy/) does not ask the friends at all after the first miss. When their turn comes, it wants every one of them to agree. Ana's and Ben's signatures would not be enough for it, and Cyril's quiet would stop the plan.
 
 Neither rule is the right one. Jana's gets there even when one friend happens not to respond. The careful one would rather stop, even if the archive stays locked. You are choosing which of the two would bother you more."""
 id = "article-otherwise"
@@ -161,13 +161,13 @@ title = "The same silence, the same signatures, another ending"
 
 [[extra.article.sections]]
 body = """
-One thing is easy to forget: with the handover Jana's plan ends. No further check-in goes out, the friends will never be asked again, and the letter for her daughter stays where it is. Today's plan can manage one goal. [Separate conditions for each thing](/grand-finale/en/features/separate-effect-conditions/) are only proposed so far, so the letter should have a plan of its own or, better still, a plain envelope.
+One thing is easy to forget: with the handover Jana's plan ends. No further check-in goes out, the friends will never be asked again, and the letter for her daughter stays where it is. Today's plan can manage one goal. [Separate conditions for each thing](/en/features/separate-effect-conditions/) are only proposed so far, so the letter should have a plan of its own or, better still, a plain envelope.
 
-Then look at the numbers. [Check-ins every 14 days](/grand-finale/en/features/regular-check-ins/) and a window of 7 days suit somebody who can be found almost all the time. If you go on long trips without a phone, stretch your own window first, and only then the [time your friends are given](/grand-finale/en/features/escalation-and-grace/). The other way round, you would only leave three people searching for longer.
+Then look at the numbers. [Check-ins every 14 days](/en/features/regular-check-ins/) and a window of 7 days suit somebody who can be found almost all the time. If you go on long trips without a phone, stretch your own window first, and only then the [time your friends are given](/en/features/escalation-and-grace/). The other way round, you would only leave three people searching for longer.
 
 Allow also for something the run does not show. Jana happened to stop answering just when a check-in went out. Had she gone quiet a day after answering one, everything would first have waited for the next check-in, and only then would the whole path have begun. The archive would have taken several weeks to get to her brother. For photographs that is fine. For an insurance number, or the key to a cellar with a leaking pipe, it certainly is not. Give her brother such things straight away.
 
-Jana's archive is made up and her brother received nothing; the whole handover is only a simulation. That is exactly why it is worth [going through it step by step](/grand-finale/en/simulate/digital-archive-handover/). At each wait, ask yourself where you would be at that time and what would keep you from answering. If nothing ordinary comes to mind, such as mountains or a broken phone, your times are set sensibly."""
+Jana's archive is made up and her brother received nothing; the whole handover is only a simulation. That is exactly why it is worth [going through it step by step](/en/simulate/digital-archive-handover/). At each wait, ask yourself where you would be at that time and what would keep you from answering. If nothing ordinary comes to mind, such as mountains or a broken phone, your times are set sensibly."""
 id = "article-yours"
 title = "After the handover the plan does not go on"
 

@@ -1,7 +1,11 @@
 # Site-wide text: the home page (its demonstration, needs and pilot form), section pages, FAQ and UI strings.
 # Every key exists in both languages; the generator refuses a key present in one only.
 
-base_url = "https://korczis.github.io/grand-finale/"
+# Where the site is served. GitHub Pages carries the custom domain ifever.dev (owner, 2026-12-19,
+# I0473); the pages workflow refuses a build when the Pages setting names another host.
+base_url = "https://ifever.dev/"
+# Where the site was served before; each must send a reader here (checked on production).
+former = ["https://korczis.github.io/grand-finale/"]
 repo = "https://github.com/korczis/grand-finale"
 
 [home]

@@ -1384,12 +1384,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Odpověď doručená [kanálem](/grand-finale/slovnik/#channel) během [okna](/grand-finale/slovnik/#window)."
+text = "Odpověď doručená [kanálem](/slovnik/#channel) během [okna](/slovnik/#window)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Kanál byl ve [výzvě](/grand-finale/slovnik/#challenge); [ověřovatel](/grand-finale/slovnik/#verifier) je [autor plánu](/grand-finale/slovnik/#principal); [cyklus](/grand-finale/slovnik/#cycle), výzva (nonce), účel a platnost souhlasí; kód nebo podpis Ed25519 sedí."
+text = "Kanál byl ve [výzvě](/slovnik/#challenge); [ověřovatel](/slovnik/#verifier) je [autor plánu](/slovnik/#principal); [cyklus](/slovnik/#cycle), výzva (nonce), účel a platnost souhlasí; kód nebo podpis Ed25519 sedí."
 
 [[extra.table]]
 key = "authority"
@@ -1399,12 +1399,12 @@ text = "Jen autor plánu (jeho registrovaný klíč nebo kanál)."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Konec okna `[začátek, konec)`; později už jen jako [odvolání](/grand-finale/slovnik/#stand-down)."
+text = "Konec okna `[začátek, konec)`; později už jen jako [odvolání](/slovnik/#stand-down)."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Okno skončí výsledkem `confirmed`, [cyklus se uzavře](/grand-finale/slovnik/#complete)."
+text = "Okno skončí výsledkem `confirmed`, [cyklus se uzavře](/slovnik/#complete)."
 
 [[extra.table]]
 key = "exceptions"

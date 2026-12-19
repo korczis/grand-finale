@@ -91,7 +91,7 @@ A customer pays, the shop sends a receipt, and at night a backup is stored. Lea 
 
 That is how a token differs from the key to a workshop. The key at least hangs on a hook. A token lies in the settings of a server, in a nightly job, and perhaps on a laptop nobody has opened for half a year. Tomáš, who is to take over one day, does not know about it. He would notice it only by what stopped coming.
 
-So the first question is not how to hand the token over, but what comes to a halt without it. The answer belongs in the [operations runbook](/grand-finale/en/connectors/release/infrastructure-runbook-handover/). The token's name, its purpose and where it is used may stand there, because they open no door. Only its value is secret, and that must stay out of the runbook."""
+So the first question is not how to hand the token over, but what comes to a halt without it. The answer belongs in the [operations runbook](/en/connectors/release/infrastructure-runbook-handover/). The token's name, its purpose and where it is used may stand there, because they open no door. Only its value is secret, and that must stay out of the runbook."""
 id = "article-day"
 title = "A worker nobody sees"
 
@@ -99,9 +99,9 @@ title = "A worker nobody sees"
 body = """
 Ask this about each one separately. A personal token was issued under your name and lives with you. At a number of services it stops working the moment somebody removes you from the team. A token issued for a machine or for a project survives your leaving, and you need not hand it to anyone.
 
-So the cheapest handover is a rebuild. Replace the personal tokens with operational ones while you are there. It costs an afternoon and a few short outages that you time yourself. If you do not, Tomáš pays the same price, only on the worst day and without you. The [plan](/grand-finale/en/glossary/#plan) is then left with a small job: giving your successor a role they can work with.
+So the cheapest handover is a rebuild. Replace the personal tokens with operational ones while you are there. It costs an afternoon and a few short outages that you time yourself. If you do not, Tomáš pays the same price, only on the worst day and without you. The [plan](/en/glossary/#plan) is then left with a small job: giving your successor a role they can work with.
 
-A token does not fit everywhere, though. A machine of your own is entered with [a key that belongs to your successor](/grand-finale/en/connectors/release/ssh-key-handover/). And if it is mainly about source code, start with [an invitation to the repository](/grand-finale/en/connectors/release/collaborator-access-grant/). It is cheaper, because it gives nobody the right to touch the money."""
+A token does not fit everywhere, though. A machine of your own is entered with [a key that belongs to your successor](/en/connectors/release/ssh-key-handover/). And if it is mainly about source code, start with [an invitation to the repository](/en/connectors/release/collaborator-access-grant/). It is cheaper, because it gives nobody the right to touch the money."""
 id = "article-choose"
 title = "Does the token belong to you or to the operation?"
 
@@ -111,17 +111,17 @@ Tomáš takes over and does what any careful person would do. He finds Lea's old
 
 The safe order is different. Issue a new token, replace it everywhere, check that nobody uses the old one any more, and only then revoke it. Many services show when a token was last used, and you will not find a better check. The exception is a suspicion that it leaked. Then revoke it at once and put up with the outage.
 
-At the other end are people who have never heard of any plan. Depending on its rights, a payment token can refund money or read customers' names and addresses. Revoking it stops further requests, but it brings back neither a downloaded list nor money already sent. So not even [whoever runs the plan](/grand-finale/en/people/operator/) should see its readable value. And whether your successor may see customers' data is not up to the plan but to contracts and the law. Take that to a lawyer."""
+At the other end are people who have never heard of any plan. Depending on its rights, a payment token can refund money or read customers' names and addresses. Revoking it stops further requests, but it brings back neither a downloaded list nor money already sent. So not even [whoever runs the plan](/en/people/operator/) should see its readable value. And whether your successor may see customers' data is not up to the plan but to contracts and the law. Take that to a lawyer."""
 id = "article-trouble"
 title = "The tidy-up that stopped the payments"
 
 [[extra.article.sections]]
 body = """
-Today the plan neither issues nor stores a token, all of it is only a simulation. The closest thing to this connector is [Vít's experiment with two nodes switched off](/grand-finale/en/simulate/no-node-agreement/). The [friends](/grand-finale/en/glossary/#friend) signed, and so did one node, but alone it is not enough. Each round takes 1 day, and after the second the plan stops and [waits for a person](/grand-finale/en/feedback/plan-paused/).
+Today the plan neither issues nor stores a token, all of it is only a simulation. The closest thing to this connector is [Vít's experiment with two nodes switched off](/en/simulate/no-node-agreement/). The [friends](/en/glossary/#friend) signed, and so did one node, but alone it is not enough. Each round takes 1 day, and after the second the plan stops and [waits for a person](/en/feedback/plan-paused/).
 
 For a shop this has an awkward result. Access without which no payment goes through must not hang on the plan alone. If the nodes do not agree, nobody gets it. So invite Tomáš to the payment service's team now. Give him a role in which he sees everything and cannot move money. Widening his rights is then a moment's work, but somebody besides you must be allowed to do it. If you have no second administrator, name one now, or Tomáš will only be able to watch.
 
-After that, pick the least important token and replace it. You will learn where it was stored, how long it takes and what the list is missing. How to turn such a try into a habit is shown in the lesson on [rehearsing a plan](/grand-finale/en/academy/rehearse-and-review/). And if you run all the machinery yourself, there is more on the page for [people with their own servers](/grand-finale/en/for/self-hosters/)."""
+After that, pick the least important token and replace it. You will learn where it was stored, how long it takes and what the list is missing. How to turn such a try into a habit is shown in the lesson on [rehearsing a plan](/en/academy/rehearse-and-review/). And if you run all the machinery yourself, there is more on the page for [people with their own servers](/en/for/self-hosters/)."""
 id = "article-today"
 title = "Replace one token together"
 

@@ -119,7 +119,7 @@ a = "Ne. Ve vzoru dostane jen postup, a to pouze v simulaci. Práva dává služ
 q = "Dostane nástupce od plánu práva k projektu?"
 
 [[extra.article.questions]]
-a = "Odvolat plán dopředu nestačí, jak zjistila Klára ve [scénáři](/grand-finale/slovnik/#scenario) o [plánované nepřítomnosti](/grand-finale/scenare/planovana-nepritomnost/). Před cestou podepiš verzi s delším oknem a řekni strážcům, kdy se vrátíš. Když o cestě vědí, nebudou tě marně shánět."
+a = "Odvolat plán dopředu nestačí, jak zjistila Klára ve [scénáři](/slovnik/#scenario) o [plánované nepřítomnosti](/scenare/planovana-nepritomnost/). Před cestou podepiš verzi s delším oknem a řekni strážcům, kdy se vrátíš. Když o cestě vědí, nebudou tě marně shánět."
 q = "Co když odjíždím na delší cestu bez připojení?"
 
 [[extra.article.questions]]
@@ -136,7 +136,7 @@ Když se Marek odmlčí, knihovna hned nepřestane fungovat. Stará verze se dá
 
 V té chvíli se objeví někdo ochotný. Má za sebou pár dobrých oprav, píše zdvořile a nabízí, že projekt převezme. Možná to myslí poctivě. Možná chce dostat svůj kód do desítek cizích projektů. Zvenku to vypadá stejně a spěch nahrává tomu horšímu z nich.
 
-Marek proto nechce, aby se o nástupci rozhodovalo pod tlakem a bez něj. Rozhodl sám a v klidu. [Plán](/grand-finale/slovnik/#plan) nehledá vhodného člověka, jen hlídá, kdy už platí, co Marek předem podepsal. K tomu nestačí ticho ani jeden hlas, je potřeba [shoda strážců](/grand-finale/pravidla/shoda-pratel/). Kdo přijde s větou „je to opuštěné, dejte mi práva“, dostane jednoduchou odpověď: tohle už je vyřešené a tudy cesta nevede."""
+Marek proto nechce, aby se o nástupci rozhodovalo pod tlakem a bez něj. Rozhodl sám a v klidu. [Plán](/slovnik/#plan) nehledá vhodného člověka, jen hlídá, kdy už platí, co Marek předem podepsal. K tomu nestačí ticho ani jeden hlas, je potřeba [shoda strážců](/pravidla/shoda-pratel/). Kdo přijde s větou „je to opuštěné, dejte mi práva“, dostane jednoduchou odpověď: tohle už je vyřešené a tudy cesta nevede."""
 id = "article-why"
 title = "Nejtěžší není najít nástupce, ale poznat ho"
 
@@ -144,7 +144,7 @@ title = "Nejtěžší není najít nástupce, ale poznat ho"
 body = """
 Začni nástupcem. Musí o tom vědět, musí souhlasit a ty bys měl vědět, co s projektem udělá. Pokračovat je jen jedna z možností. Slušně ho uzavřít a napsat lidem, kam přejít, je také dobrá služba. Účet, na který má předání mířit, si ověřte při osobním setkání. Podobné jméno si založí kdokoli.
 
-Strážce vybral Marek z různých světů. Eva s ním projekt spravuje, i když sama vydávat nemůže. Filip posílá opravy. Gita je kamarádka a o knihovnách neví nic. Právě proto je v plánu. Eva a Filip by poznali, že je ticho v repozitáři, ale Gita ví, že se Marek zrovna stěhuje. Kdyby ho všichni tři znali jen z diskusí, podepsali by totéž ze stejného důvodu a jejich hlasy by měly váhu jediného. Jak plán s takovými lidmi pracuje, popisuje funkce [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/). Nástupce mezi ně nepatří, protože by podepisoval ve vlastní prospěch. Proto se vyplatí [nezávislý svědek](/grand-finale/lide/nezavisly-svedek/).
+Strážce vybral Marek z různých světů. Eva s ním projekt spravuje, i když sama vydávat nemůže. Filip posílá opravy. Gita je kamarádka a o knihovnách neví nic. Právě proto je v plánu. Eva a Filip by poznali, že je ticho v repozitáři, ale Gita ví, že se Marek zrovna stěhuje. Kdyby ho všichni tři znali jen z diskusí, podepsali by totéž ze stejného důvodu a jejich hlasy by měly váhu jediného. Jak plán s takovými lidmi pracuje, popisuje funkce [důvěryhodné kontakty](/funkce/duveryhodne-kontakty/). Nástupce mezi ně nepatří, protože by podepisoval ve vlastní prospěch. Proto se vyplatí [nezávislý svědek](/lide/nezavisly-svedek/).
 
 Nakonec sepiš postup, který půjde použít bez tebe:
 
@@ -160,31 +160,31 @@ title = "Nástupce, strážci a použitelný postup"
 body = """
 Plán se Marka zeptal a on 7 dní neodpověděl. Všechny tři cesty k němu přitom celou dobu fungovaly, takže se ticho počítá. Na řadu přišli strážci. Eva podepsala, že ho nezastihla, a po dalších 6 hodinách podepsal totéž Filip. Dva ze tří strážců stačí, a přesto se plán nepohnul.
 
-Čekal totiž na konec jejich [okna](/grand-finale/slovnik/#window), celé 3 dny. Gita se ještě mohla ozvat a napsat, že s Markem ráno mluvila. Tím by celý [cyklus](/grand-finale/slovnik/#cycle) skončil, i když už dva podpisy byly na stole. Plán tedy nespěchá za prvním splněným počtem. Nechává místo člověku, který ví víc než ostatní.
+Čekal totiž na konec jejich [okna](/slovnik/#window), celé 3 dny. Gita se ještě mohla ozvat a napsat, že s Markem ráno mluvila. Tím by celý [cyklus](/slovnik/#cycle) skončil, i když už dva podpisy byly na stole. Plán tedy nespěchá za prvním splněným počtem. Nechává místo člověku, který ví víc než ostatní.
 
-Potom se do 1 hodiny shodly servery a začalo poslední čekání před předáním. [Ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) trvá 72 hodin. Je to čas pro Marka: vrátí se k počítači, uvidí, co se chystá, a jediným podpisem to zruší. Když o notebook s klíčem přišel, stačí mu kód z [výzvy](/grand-finale/slovnik/#challenge) poslaný e-mailem nebo přes SMS, protože i pozdní platná odpověď všechno zastaví.
+Potom se do 1 hodiny shodly servery a začalo poslední čekání před předáním. [Ochranná lhůta](/pravidla/ochranna-lhuta-a-odvolani/) trvá 72 hodin. Je to čas pro Marka: vrátí se k počítači, uvidí, co se chystá, a jediným podpisem to zruší. Když o notebook s klíčem přišel, stačí mu kód z [výzvy](/slovnik/#challenge) poslaný e-mailem nebo přes SMS, protože i pozdní platná odpověď všechno zastaví.
 
-V [simulaci předání](/grand-finale/simulace/predani-projektu-nastupci/) se neozval. Nástupce dostal postup, jednou a jako jediný. Archiv zdrojového kódu, který v plánu leží také, nedostal nikdo."""
+V [simulaci předání](/simulace/predani-projektu-nastupci/) se neozval. Nástupce dostal postup, jednou a jako jediný. Archiv zdrojového kódu, který v plánu leží také, nedostal nikdo."""
 id = "article-course"
 title = "Proč předání trvá déle, než by muselo"
 
 [[extra.article.sections]]
 body = """
-Dva strážci se mohou domluvit a podepsat nepravdu. Samo jim to nepomůže, dokud Marek odpovídá. Kdyby ale zrovna neodpovídal, dostali by plán až k [ochranné lhůtě](/grand-finale/slovnik/#hold), a kdyby se neozval ani v ní, postup by odešel. Proto v postupu nesmí být nic, co by samo otevíralo dveře. Když ho dostane nesprávný člověk, má mu být k ničemu.
+Dva strážci se mohou domluvit a podepsat nepravdu. Samo jim to nepomůže, dokud Marek odpovídá. Kdyby ale zrovna neodpovídal, dostali by plán až k [ochranné lhůtě](/slovnik/#hold), a kdyby se neozval ani v ní, postup by odešel. Proto v postupu nesmí být nic, co by samo otevíralo dveře. Když ho dostane nesprávný člověk, má mu být k ničemu.
 
 Opačně to jde snáz. Kdokoli ze strážců může cyklus uzavřít podpisem, že s Markem mluvil, třeba i z dobré vůle. Plán raději nic nepředá, než aby předal omylem. Když se to ale bude opakovat, nástupce se nedočká ničeho a nikdo nebude vědět proč.
 
-Cizí člověk, který se vydává za Marka, narazí jinde. [Podvržené odpovědi](/grand-finale/scenare/podvrzene-odpovedi/) plán odmítne a do záznamu ke každé napíše důvod. A když servery nenajdou společnou řeč, třeba protože [dva z nich neodpovídají](/grand-finale/scenare/nedosazena-shoda-uzlu/), nepředá se nic.
+Cizí člověk, který se vydává za Marka, narazí jinde. [Podvržené odpovědi](/scenare/podvrzene-odpovedi/) plán odmítne a do záznamu ke každé napíše důvod. A když servery nenajdou společnou řeč, třeba protože [dva z nich neodpovídají](/scenare/nedosazena-shoda-uzlu/), nepředá se nic.
 
-Nejčastější chyba ale bude obyčejná: plán zestárne. Nástupce změní práci, Filip přestane přispívat, postup popisuje starý způsob vydání. Nového člověka nestačí dopsat, protože běží [jen verze, kterou jsi podepsal](/grand-finale/pravidla/autorizovana-revize/). Projdi ji po každém velkém vydání. Připomene ti to samo vydání."""
+Nejčastější chyba ale bude obyčejná: plán zestárne. Nástupce změní práci, Filip přestane přispívat, postup popisuje starý způsob vydání. Nového člověka nestačí dopsat, protože běží [jen verze, kterou jsi podepsal](/pravidla/autorizovana-revize/). Projdi ji po každém velkém vydání. Připomene ti to samo vydání."""
 id = "article-trouble"
 title = "Co se stane, když se někdo splete nebo lže"
 
 [[extra.article.sections]]
 body = """
-Nástupce potřebuje slyšet hlavně to, co nemá. Dnes nemá žádná práva a z Markova ticha mu žádná nevznikají. Kdyby se ho někdo v diskusi ptal, ať odkáže na domluvený postup a nic neslibuje. Řekni mu také, že smí odmítnout, a to i později. A domluvte se, čím by začal: nejdřív oznámí změnu, pak projde, kdo má kam přístup, a teprve potom vydá první opravu. [Role příjemce](/grand-finale/lide/prijemce/) je v plánu tichá: nehlasuje a nic nepodepisuje.
+Nástupce potřebuje slyšet hlavně to, co nemá. Dnes nemá žádná práva a z Markova ticha mu žádná nevznikají. Kdyby se ho někdo v diskusi ptal, ať odkáže na domluvený postup a nic neslibuje. Řekni mu také, že smí odmítnout, a to i později. A domluvte se, čím by začal: nejdřív oznámí změnu, pak projde, kdo má kam přístup, a teprve potom vydá první opravu. [Role příjemce](/lide/prijemce/) je v plánu tichá: nehlasuje a nic nepodepisuje.
 
-Strážcům vysvětli jednu záludnost projektu. Markův účet umí vypadat živě i bez Marka. Robot sloučí aktualizaci, naplánovaná úloha vydá noční sestavení. Než tedy Eva podepíše „zastihla jsem ho“, měla by s ním doopravdy mluvit. Proč [stopy](/grand-finale/slovnik/#trace) na síti nestačí, ukazuje lekce o tom, že [odpověď je víc než aktivita](/grand-finale/akademie/vedome-potvrzeni/).
+Strážcům vysvětli jednu záludnost projektu. Markův účet umí vypadat živě i bez Marka. Robot sloučí aktualizaci, naplánovaná úloha vydá noční sestavení. Než tedy Eva podepíše „zastihla jsem ho“, měla by s ním doopravdy mluvit. Proč [stopy](/slovnik/#trace) na síti nestačí, ukazuje lekce o tom, že [odpověď je víc než aktivita](/akademie/vedome-potvrzeni/).
 
 Uživatelům stačí krátká zpráva v popisu projektu: předání má předem daná pravidla a o práva se nežádá v diskusi. Jméno nástupce tam psát nemusíš. Kdo by chtěl projekt získat, věděl by rázem, na koho tlačit.
 
@@ -202,7 +202,7 @@ Tato verze jen simuluje. Postup nikomu nepošle a žádná práva nepřevede. I 
 
 Stojí-li za projektem víc lidí, přesuň ho z osobního účtu pod organizaci. Práva pak náležejí lidem v ní a nevisí na jediném přihlášení.
 
-Druhý vlastník s sebou nese riziko hned, ne až jednou. Plán by mohl mírnější a tvrdší kroky oddělit: nejdřív [pozvat spolupracovníka](/grand-finale/konektory/predani/pristup-spolupracovnika/), až potom [převést repozitář](/grand-finale/konektory/predani/predani-repozitare-nastupci/). [Samostatné podmínky pro každý krok](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou ale zatím návrh, dnes má cyklus jediný [účinek](/grand-finale/slovnik/#action). Návrhem zůstává i [provoz na vlastních serverech](/grand-finale/funkce/samohostovani/). Kdo se na něj chystá, najde víc u [správce Víta](/grand-finale/pro-koho/integratori/)."""
+Druhý vlastník s sebou nese riziko hned, ne až jednou. Plán by mohl mírnější a tvrdší kroky oddělit: nejdřív [pozvat spolupracovníka](/konektory/predani/pristup-spolupracovnika/), až potom [převést repozitář](/konektory/predani/predani-repozitare-nastupci/). [Samostatné podmínky pro každý krok](/funkce/samostatne-podminky-ucinku/) jsou ale zatím návrh, dnes má cyklus jediný [účinek](/slovnik/#action). Návrhem zůstává i [provoz na vlastních serverech](/funkce/samohostovani/). Kdo se na něj chystá, najde víc u [správce Víta](/pro-koho/integratori/)."""
 id = "article-elsewhere"
 title = "Práva předej tam, kde projekt žije"
 
