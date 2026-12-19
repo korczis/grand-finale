@@ -593,7 +593,9 @@
         const step = 60;
         const act = {
           n: () => this.walk(1), p: () => this.walk(-1),
-          enter: () => this.selected && this.$refs.about.focus(),
+          // Alpine shows what is said about a step at the next frame after the choice (x-show),
+          // and an Enter right after N can come sooner: the focus waits for that frame.
+          enter: () => this.selected && requestAnimationFrame(() => this.$refs.about.focus()),
           '+': () => this.zoom(1.25), '=': () => this.zoom(1.25), '-': () => this.zoom(0.8),
           0: () => this.fit(), arrowleft: () => this.cy.panBy({ x: step, y: 0 }),
           arrowright: () => this.cy.panBy({ x: -step, y: 0 }), arrowup: () => this.cy.panBy({ x: 0, y: step }),

@@ -4,10 +4,13 @@
 import { BASE, expect, siteText, test } from './fixtures.mjs';
 
 const words = (lang) => JSON.parse(siteText(`gen/words.${lang}.json`));
+/** The editor has checked its plan in its own words: the check mark a reader sees. The page holds
+ * the mark, hidden, from the start, and toContainText reads hidden text too (I0498). */
+const checked = (page) => expect(page.locator('[data-editor=status]').getByText('✓')).toBeVisible();
 async function open(page, lang = 'en') {
   await page.goto(`${BASE}${lang === 'cs' ? 'simulace' : 'en/simulate'}/#editor`);
   await page.locator('#editor').scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-editor=status]')).toContainText('✓');
+  await checked(page);
 }
 async function put(page, field, value) {
   await page.locator(`[data-field="${field}"]`).fill(value);
@@ -133,7 +136,7 @@ for (const [lang, place, harm, fix] of [
     expect(await input.evaluate((el) => el.value)).toBe('');
     await choose(before);
     await expect(box).toBeHidden();
-    await expect(page.locator('[data-editor=status]')).toContainText('✓');
+    await checked(page);
     expect(page.consoleErrors).toEqual([]);
   });
 }
@@ -162,4 +165,48 @@ test('an imported plan with a mistake shows the same three parts as an edited fi
   await expect(page.locator('[data-editor=unread]')).toBeHidden();
   await put(page, 'window.duration', '7d');
   await expect(page.locator('[data-editor=issues]')).toBeHidden();
+});
+
+// From a slow network the editor's parts arrive late (I0498): its check mark waits for its words,
+// and a file the reader chooses while the engine still loads is not cleared by the first checks.
+/** Holds back what a glob names until the test lets it come: the reader acts while it is on its way. */
+async function hold(page, glob) {
+  let release;
+  const released = new Promise((done) => { release = done; });
+  await page.route(glob, async (route) => {
+    await released;
+    await route.continue();
+  });
+  return release;
+}
+
+test('the check mark comes with the editor\'s own words, however late they arrive', async ({ page }) => {
+  await page.route('**/gen/words.en.json', async (route) => {
+    await new Promise((done) => setTimeout(done, 1500));
+    await route.continue();
+  });
+  await open(page);
+  const t = await page.evaluate(() => window.Alpine.$data(document.getElementById('editor'))
+    .explain({ code: 'bad_algorithm', path: 'nodes.window', message: "'x' is not in 1..=3" }, true));
+  expect(t.text).toBe(words('en').issue_bad_algorithm);
+  expect(t.fix).toBe(words('en').fix_bad_algorithm);
+});
+
+test('a file chosen while the editor still loads its engine keeps what is said about it', async ({ page }) => {
+  const release = await hold(page, '**/gf_wasm.wasm');
+  await page.goto(`${BASE}en/simulate/#editor`);
+  await page.locator('#editor').scrollIntoViewIfNeeded();
+  // The first plan is in the editor, so the reader can choose a file; nothing is checked yet.
+  await expect(page.locator('[data-editor=save]')).toBeVisible();
+  const first = await page.locator('#editor').evaluate((el) => JSON.stringify(window.Alpine.$data(el).plan));
+  expect(await page.locator('#editor').evaluate((el) => window.Alpine.$data(el).report)).toBeNull();
+  await page.locator('[data-editor=import]').setInputFiles({ name: 'muj-plan.json', mimeType: 'application/json', buffer: Buffer.from('{\n "nodes": oops }') });
+  release();
+  // The checks of the editor's first plan are over, and everything it loads has come.
+  await page.locator('#editor').evaluate((el) => window.Alpine.$data(el).loaded);
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('[data-issue=malformed_json]')).toBeVisible();
+  await expect(page.locator('[data-editor=status]')).toContainText('muj-plan.json');
+  expect(await page.locator('#editor').evaluate((el) => JSON.stringify(window.Alpine.$data(el).plan))).toBe(first);
+  expect(page.consoleErrors).toEqual([]);
 });

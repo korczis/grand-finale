@@ -204,6 +204,34 @@ test('full screen frees every gesture, lays out for the screen and closes on Esc
   expect((await view(page)).full).toBe(false);
 });
 
+// A quick reader presses Enter before the browser draws the frame that shows what is said about
+// the step N chose (I0498): Alpine shows it at the next frame, and the focus still lands on it.
+test('Enter right after N, before the next frame, opens what is said about the step', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}en/how-it-works/`);
+  await ready(page);
+  const fig = page.locator('[data-graph]').first();
+  const canvas = fig.locator('[data-graph-canvas]');
+  await canvas.focus();
+  const chosen = await canvas.evaluate((el) => new Promise((done) => {
+    el.__gf.select(null, false);
+    const key = (k) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+    // At the start of a frame N chooses a step; Enter comes as the next task, before the frame.
+    requestAnimationFrame(() => {
+      key('n');
+      const { port1, port2 } = new MessageChannel();
+      port1.onmessage = () => {
+        key('Enter');
+        done(el.__gf.selected.sub);
+      };
+      port2.postMessage(null);
+    });
+  }));
+  const inspector = fig.locator('[data-graph-inspector]');
+  await expect(inspector).toBeFocused();
+  await expect(inspector.locator('h3')).toHaveText(chosen);
+});
+
 // A reader without a mouse works on the drawing itself, not only in the text version under it.
 for (const [lang, url, about] of [['cs', 'jak-to-funguje/', 'N a P'], ['en', 'en/how-it-works/', 'N and P'], ['en', 'en/architecture/plan-model/', 'N and P']]) {
   test(`the keyboard alone chooses every step and opens what is said about it: ${url}`, async ({ page }) => {

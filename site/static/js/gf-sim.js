@@ -484,6 +484,9 @@
       // A template is a fixture scenario named in the URL (`?template=<scenario>`): its plan
       // opens in the editor and its own scenario is the one offered first.
       template: null,
+      // The editor's first plan and its checks, begun once the editor is seen: a file the reader
+      // chooses meanwhile waits for them, or their check would clear what is said about the file.
+      loaded: null,
       // The editor offers only the scenarios written for the plan it holds: a scenario of
       // another plan would replay evidence that plan never asked for.
       fit() {
@@ -500,13 +503,15 @@
         this.template = this.all.find((b) => b.scenario === t) || null;
         // The editor loads the engine when it scrolls into view; a template asked for in the URL
         // wins over a plan saved in this browser, which stays saved until the reader loads it.
-        const io = new IntersectionObserver(async (entries) => {
+        const io = new IntersectionObserver((entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
           io.disconnect();
-          const saved = this.template ? null : this.read();
-          if (saved) this.plan = saved;
-          else await this.reset();
-          await this.check();
+          this.loaded = (async () => {
+            const saved = this.template ? null : this.read();
+            if (saved) this.plan = saved;
+            else await this.reset();
+            await this.check();
+          })();
         });
         io.observe(this.$el);
       },
@@ -777,6 +782,7 @@
         if (!file) return;
         // Otherwise the same file, repaired as told, could not be chosen again.
         ev.target.value = '';
+        await Promise.allSettled([this.loaded]);
         this.unread = [];
         // A file the engine cannot read as a plan is refused, and the plan in the editor stays.
         try {
