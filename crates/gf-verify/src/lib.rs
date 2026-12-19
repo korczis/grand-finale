@@ -3,6 +3,7 @@
 //! them: completeness, exact coverage, comparison, snapshots and selectors.
 //!
 //! - [`model`]: the contract types.
+//! - [`algoglyph`]: AlgoGlyph conformance, one test per fixture and architecture node.
 //! - [`junit`]: cargo-nextest JUnit.
 //! - [`coverage`]: cargo-llvm-cov JSON and LCOV exports of one instrumented run.
 //! - [`formal`]: `lake build` and `formal/check.py --json`, as proofs.
@@ -17,6 +18,7 @@
 //! - [`markdown`]: the job summary and pull request comment, every producer text escaped.
 //! - [`limits`]: bounds on every input.
 
+pub mod algoglyph;
 pub mod collect;
 pub mod compare;
 pub mod coverage;

@@ -13,6 +13,7 @@ description: "Producer output the adapters of gf-verify are checked against, wri
 
 | Folder | What it holds |
 |---|---|
+| [algoglyph/](algoglyph/README.md) | What the AlgoGlyph conformance step wrote at AlgoGlyph bc0e3f06: forty rows, one per plan fixture and architecture node, read by the algoglyph adapter's tests. |
 | [formal/](formal/README.md) | What formal/check.py --json --no-audit wrote for this repository: the fifteen invariants with their theorems, read by the formal adapter's test. |
 | [probe/](probe/README.md) | What cargo-nextest 0.9.154 and cargo-llvm-cov 0.9.1 wrote for the probe project: JUnit, the test list, and the coverage JSON and LCOV of one instrumented run, with the absolute root replaced by /work/probe. |
 

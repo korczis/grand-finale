@@ -13,6 +13,7 @@ Grand Finale verification reports (ADR 0023): the `grand-finale.verification/v1`
 
 | File | What it is |
 |---|---|
+| [algoglyph.rs](algoglyph.rs) | AlgoGlyph conformance (`grand-finale.algorithm-conformance/v1`): for each plan fixture and each architecture node that calls an AlgoGlyph algorithm, whether the engine's answer agrees with AlgoGlyph's own, at a pinned AlgoGlyph revision. Read as untrusted data. |
 | [collect.rs](collect.rs) | A report from what each step left behind: the expected matrix, and per step its exit codes, times and files. The files are read by the adapter each expectation names; nothing is guessed. |
 | [compare.rs](compare.rs) | A head report against its base: patch coverage, the coverage change and the test changes. |
 | [coverage.rs](coverage.rs) | Rust coverage from cargo-llvm-cov, read as untrusted data. |

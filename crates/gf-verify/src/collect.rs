@@ -13,7 +13,7 @@ use gf_model::canonical;
 
 use crate::coverage::Scope;
 use crate::model::{Artifact, EvidenceKind, Expectation, Outcome, ProducerRun, RunState};
-use crate::{coverage, formal, inventory, junit, playwright, scenarios};
+use crate::{algoglyph, coverage, formal, inventory, junit, playwright, scenarios};
 
 /// One expectation of `registry/verification.toml`, with the step that produces it and the adapter
 /// that reads it.
@@ -39,6 +39,8 @@ pub enum Adapter {
     ScenarioCheck,
     /// Only the `check` command's exit status: a compile check or doctests.
     ExitStatus,
+    /// `conformance.json` of the `check` command: the engine against AlgoGlyph.
+    AlgoglyphConformance,
 }
 
 impl Adapter {
@@ -51,6 +53,7 @@ impl Adapter {
             "playwright-json" => Adapter::PlaywrightJson,
             "scenario-check" => Adapter::ScenarioCheck,
             "exit-status" => Adapter::ExitStatus,
+            "algorithm-conformance" => Adapter::AlgoglyphConformance,
             _ => return None,
         })
     }
@@ -63,6 +66,7 @@ impl Adapter {
             Adapter::PlaywrightJson => playwright::ADAPTER,
             Adapter::ScenarioCheck => scenarios::ADAPTER,
             Adapter::ExitStatus => "exit-status/1",
+            Adapter::AlgoglyphConformance => algoglyph::ADAPTER,
         }
     }
 }
@@ -129,7 +133,7 @@ pub fn run(e: &Expected, step: Option<&Step>, ctx: &Context) -> ProducerRun {
     let exit = |label: &str| step.exits.get(label).copied();
     let file = |name: &str| step.files.get(name).map(Vec::as_slice);
     let main = match e.adapter {
-        Adapter::FormalCheck | Adapter::ExitStatus => "check",
+        Adapter::FormalCheck | Adapter::ExitStatus | Adapter::AlgoglyphConformance => "check",
         Adapter::ScenarioCheck => "scenarios",
         _ => "test",
     };
@@ -209,6 +213,16 @@ pub fn run(e: &Expected, step: Option<&Step>, ctx: &Context) -> ProducerRun {
                 }
             }
         }
+        Adapter::AlgoglyphConformance => match file("conformance.json").map(algoglyph::read) {
+            None => broken(&mut r, "conformance.json"),
+            Some(Err(why)) => refused(&mut r, "conformance.json", why.to_string()),
+            Some(Ok(a)) => {
+                r.producer_version = a.revision;
+                r.state = a.state;
+                r.problems.extend(a.problems);
+                r.tests = a.cases;
+            }
+        },
         Adapter::ScenarioCheck => {
             for name in ["scenarios.json", "safety.json"] {
                 match file(name).map(scenarios::read) {
@@ -252,7 +266,7 @@ fn commands(adapter: Adapter) -> &'static [&'static str] {
         Adapter::FormalCheck => &["build", "check"],
         Adapter::ScenarioCheck => &["scenarios", "safety"],
         Adapter::PlaywrightJson => &["test"],
-        Adapter::ExitStatus => &["check"],
+        Adapter::ExitStatus | Adapter::AlgoglyphConformance => &["check"],
     }
 }
 
@@ -497,10 +511,43 @@ mod tests {
             ("scenario-check", &["scenarios", "safety"]),
             ("playwright-json", &["test"]),
             ("exit-status", &["check"]),
+            ("algorithm-conformance", &["check"]),
         ];
         for (name, want) in all {
             assert_eq!(commands(Adapter::named(name).unwrap()), want, "{name}");
         }
+    }
+
+    #[test]
+    fn algoglyph_conformance_is_read_and_never_green_while_rows_are_not_run() {
+        let algo = expected(
+            "algoglyph",
+            EvidenceKind::Test,
+            "algoglyph",
+            "algoglyph",
+            "algorithm-conformance",
+        );
+        let json: &[u8] = include_bytes!("../fixtures/algoglyph/conformance.json");
+        let read = run(
+            &algo,
+            Some(&step(&[("check", 0)], &[("conformance.json", json)])),
+            &ctx(),
+        );
+        assert_eq!(
+            (read.state, read.tests.len(), read.producer_version.len()),
+            (RunState::Partial, 40, 40)
+        );
+        assert_eq!(
+            run(&algo, Some(&step(&[("check", 2)], &[])), &ctx()).state,
+            RunState::Broken
+        );
+        let refused = run(
+            &algo,
+            Some(&step(&[("check", 0)], &[("conformance.json", b"{}")])),
+            &ctx(),
+        );
+        assert_eq!(refused.state, RunState::Partial);
+        assert!(refused.problems[0].starts_with("conformance.json was refused"));
     }
 
     #[test]
