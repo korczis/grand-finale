@@ -61,7 +61,8 @@ structure Intent where
   deriving DecidableEq, Repr
 
 /-- The constant context of one evaluation: the plan, its pinned digest, verification, policies,
-hashes, the ingested log, all receive times up to `now`, and `now`. -/
+hashes, the ingested log, the known receive times up to `now` (`Ev::raw_times`: an entry refused as
+out of order has none, I0494), and `now`. -/
 structure Cfg where
   plan : Plan
   digest : Digest
@@ -154,8 +155,8 @@ def entriesInIncl (log : List Entry) (a b : Instant) : List Entry :=
   log.filter (fun e => decide (a ≤ e.recv) && decide (e.recv ≤ b))
 
 /-- `Ev::position_at`: log positions received before the second `t`, refused entries included, so
-an entry of that second never changes what a round opened in it announced (I0493). An entry refused
-as out of order counts by the time it claims (I0494). -/
+an entry of that second never changes what a round opened in it announced (I0493). `raw` holds the
+known receive times only, so an entry refused as out of order never counts (I0494). -/
 def positionAt (raw : List Instant) (t : Instant) : Nat :=
   (raw.filter (fun x => decide (x < t))).length
 
