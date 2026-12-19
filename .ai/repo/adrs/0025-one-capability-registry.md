@@ -141,5 +141,18 @@ The plan's own field types are already derived from Rust: `gf-model`'s `schema` 
   language (comments, strings, template literals and regular expressions apart, a statement over
   any comment or line break), and the executor compares the module's real exports with the
   registry again when it starts (gf-tools.js `toolbox`), where no way of writing a file escapes.
+- These checks read text, and they are no sandbox: a handler runs with every right of its page or
+  process. Every page loads the simulator (`base.html`), which exposes the engine as
+  `window.gfEngine` for "Try it with your own keys", the replay of recorded sessions and the
+  browser tests, and that engine answers every operation, `sign_test` and `evaluate` included. A
+  handler could reach it through a global (`window`, `globalThis`, `new Function(...)`) and skip
+  `ask`, and neither the compiler nor `tools.test.mjs` would refuse it. Review of each handler
+  file is the control that holds: a handler names nothing but its arguments and `ctx` (review of
+  #167, N2, 2026-12-19).
 - The API gate compares every fact of each tool in every language with the compiled registry
-  (id, version, module, behaviour, exposure, engine, output schema), not only its fingerprint.
+  (id, version, module, behaviour, exposure, engine, input schema without its words, output
+  schema, untrusted-content hint), not only its fingerprint. It refuses a tool or a capability
+  listed twice, so that none escapes behind the first, and an alias on a surface that calls the
+  capability by its name or does not offer it. It names a list of the wrong shape instead of
+  stopping. `tools.json` carries no alias, because its surfaces call a capability by its name and
+  its schema admits no other field.

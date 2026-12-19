@@ -28,7 +28,8 @@ function planted() {
   docs['capabilities.json'] = {
     operations: [{ op: 'validate', class: 'read', public: true }, { op: 'simulate', class: 'simulate', public: true },
       { op: 'evaluate', class: 'simulate', public: false }, { op: 'sign_test', class: 'test_sign', public: false }],
-    capabilities: [{ ...facts, name: 'look', engine: [{ op: 'simulate', class: 'simulate' }], output: open }], fingerprint,
+    capabilities: [{ ...facts, name: 'look', engine: [{ op: 'simulate', class: 'simulate' }], output: open,
+      input: { type: 'object', properties: { id: { type: 'string' } } }, untrusted: false, aliases: {} }], fingerprint,
   };
   const pages = {};
   const content = {};
@@ -45,7 +46,7 @@ function planted() {
       items.push({ api: api(file) });
     }
     docs[`${lang}/index.json`] = { count: 3, items };
-    docs[`${lang}/tools.json`] = { fingerprint, tools: [{ name: 'look', ...facts, inputSchema: { type: 'object', properties: { id: { type: 'string' } } }, outputSchema: open, engine: ['simulate'], annotations: { readOnlyHint: true, consequentialHint: false } }] };
+    docs[`${lang}/tools.json`] = { fingerprint, tools: [{ name: 'look', ...facts, inputSchema: { type: 'object', properties: { id: { type: 'string' } } }, outputSchema: open, engine: ['simulate'], annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false } }] };
     pages[`${lang}/r/index.html`] = `<link href="${api(`${lang}/rules/r.json`)}"><main><h1>rules ${lang}</h1></main>`;
     pages[`${lang}/g/index.html`] = '<main><p id="t">T</p></main>';
     content[`${lang}/r.md`] = `+++\ntitle = "rules ${lang}"\ndescription = "D"\n[extra]\nkind = "rule"\nid = "r"\nlang = "${lang}"\npath = "${lang}/r/"\n+++\n`;
@@ -151,6 +152,54 @@ test('the capability registry is published, holds its schema and agrees with eve
   finds(/^en\/tools.json: tool look: its behavior is not the registry's/, told((x) => { x.behavior = { ...x.behavior, effects: 'some' }; }));
   // The order of an object's keys is no difference.
   assert.deepEqual(judged(told((x) => { x.behavior = { effects: 'none', class: 'simulation' }; })).findings, []);
+});
+
+test('the input and the untrusted hint of a tool are its capability\'s, words aside', () => {
+  const told = (change) => (t) => change(t.docs['en/tools.json'].tools[0]);
+  const cap = (change) => (t) => change(t.docs['capabilities.json'].capabilities[0]);
+  finds(/^en\/tools.json: tool look: its inputSchema is not the registry's/, told((x) => { x.inputSchema.properties.id.type = 'integer'; }));
+  finds(/^en\/tools.json: tool look: its inputSchema is not the registry's/, told((x) => { delete x.inputSchema; }));
+  finds(/^en\/tools.json: tool look: its inputSchema is not the registry's/, told((x) => { x.inputSchema.properties.id = null; }));
+  finds(/^cs\/tools.json: tool look: its inputSchema is not the registry's/, cap((c) => { c.input.properties.id.enum = ['r']; }));
+  finds(/^en\/tools.json: tool look: its untrustedContentHint is not the registry's/, told((x) => { x.annotations.untrustedContentHint = true; }));
+  finds(/^cs\/tools.json: tool look: its untrustedContentHint is not the registry's/, cap((c) => { c.untrusted = true; }));
+  // A property's title and description differ by language, so they are no difference.
+  assert.deepEqual(judged(told((x) => { Object.assign(x.inputSchema.properties.id, { title: 'Id', description: 'Which one' }); })).findings, []);
+});
+
+test('an alias renames a capability only where it is offered and not called by its name', () => {
+  const cap = (change) => (t) => change(t.docs['capabilities.json'].capabilities[0]);
+  finds(/^capabilities.json: gf.m.look: an alias on mcp, where its tool name is its name/, cap((c) => { c.aliases = { mcp: 'other' }; }));
+  finds(/^capabilities.json: gf.m.look: an alias on cli, which does not offer it/, cap((c) => { c.aliases = { cli: 'check' }; }));
+  finds(/^capabilities.json: gf.m.look: 'exposure' is not a list/, cap((c) => { c.aliases = { cli: 'check' }; c.exposure = 'cli'; }));
+  assert.deepEqual(judged((t) => {
+    const offered = [t.docs['capabilities.json'].capabilities[0], ...['cs', 'en'].map((l) => t.docs[`${l}/tools.json`].tools[0])];
+    for (const x of offered) x.exposure = [...x.exposure, 'cli'];
+    offered[0].aliases = { cli: 'check' };
+  }).findings, []);
+});
+
+test('a tool or a capability listed twice is refused, so none escapes behind the first', () => {
+  finds(/^cs\/tools.json: tool look is listed 2 times/, (t) => {
+    const tools = t.docs['cs/tools.json'].tools;
+    tools.push({ ...tools[0], outputSchema: { type: 'string' } });
+  });
+  finds(/^capabilities.json: the capability gf.m.look is listed 2 times/, (t) => {
+    const all = t.docs['capabilities.json'].capabilities;
+    all.push({ ...all[0] });
+  });
+});
+
+test('a list of the wrong shape is named, and the gate goes on', () => {
+  finds(/^tool look: 'engine' is not a list/, (t) => { t.docs['en/tools.json'].tools[0].engine = 7; });
+  finds(/^capabilities.json: gf.m.look: 'engine' is not a list/, (t) => { t.docs['capabilities.json'].capabilities[0].engine = { op: 'simulate' }; });
+  finds(/^en\/tools.json: 'tools' is not a list/, (t) => { t.docs['en/tools.json'].tools = {}; });
+  finds(/^capabilities.json: 'capabilities' is not a list/, (t) => { t.docs['capabilities.json'].capabilities = 'all'; });
+  finds(/^capabilities.json: 'operations' is not a list/, (t) => { t.docs['capabilities.json'].operations = null; });
+  // A missing list is the schema's finding and the comparison's, not a shape.
+  const { findings } = judged((t) => { delete t.docs['en/tools.json'].tools; });
+  assert.ok(findings.includes('capabilities.json: gf.m.look is no tool of en/tools.json'), findings.join('\n'));
+  assert.ok(!findings.some((f) => /is not a list/.test(f)), findings.join('\n'));
 });
 
 test('nothing private is published', () => {

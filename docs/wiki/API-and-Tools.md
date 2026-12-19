@@ -40,7 +40,10 @@ runs. The engine operations it may ask for come from the engine's own table (`OP
 `crates/gf-wasm`), where every operation has a class: a tool may ask for `read` and `simulate`,
 never `test_sign`. [`/api/v1/capabilities.json`](https://korczis.github.io/grand-finale/api/v1/capabilities.json)
 publishes the compiled registry without its words, with the operations and a fingerprint (SHA-256
-over its GF-CJ1 form) that every `tools.json` repeats.
+over its GF-CJ1 form) that every `tools.json` repeats. The site's API gate (`scripts/api-gate.mjs`)
+compares each tool in both languages with its capability there, fact by fact: the input without
+its words, the output, the untrusted-content hint, the engine operations and the exposure. It
+refuses a tool or a capability listed twice.
 
 Every call crosses one boundary, `toolbox.call` in `site/static/js/gf-tools.js`, whichever surface
 makes it. The arguments are checked against the input schema before the tool runs, and the result
