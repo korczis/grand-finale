@@ -372,6 +372,1169 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[[extra.detail.applied.archive-handover.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Simulovaný účinek (nic se neodešle)"
+path = "simulace/predani-digitalniho-archivu/?step=15#s15"
+text = "15 · +10d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "effected"
+path = "simulace/predani-digitalniho-archivu/"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Tvoje odvolání: nic se nestane"
+path = "simulace/predani-duverneho-balicku/?step=15#s15"
+text = "15 · +10d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "simulace/predani-duverneho-balicku/"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.evening-walk.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evening-walk.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-03-06T00:02:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: účinek proběhl a historie se nepřepisuje · potom: Simulovaný účinek (nic se neodešle)"
+path = "simulace/vecerni-cesta-domu/?step=7#s7"
+text = "7 · +1h32m · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.evening-walk.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.evening-walk.facts.items]]
+code = "effected"
+path = "simulace/vecerni-cesta-domu/"
+text = "Večerní cesta domů: jedno upozornění a nic víc: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-17T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Simulovaný účinek (nic se neodešle)"
+path = "simulace/predani-projektu-nastupci/?step=15#s15"
+text = "15 · +10d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "effected"
+path = "simulace/predani-projektu-nastupci/"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "outcome · coordination.round_failed · round 0 failed: 1/2 acknowledgments by the deadline"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Začíná kolo shody serverů"
+path = "simulace/nedosazena-shoda-uzlu/?step=14#s14"
+text = "14 · +11d · Kolo bez shody"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "outcome · coordination.round_failed · round 1 failed: 1/2 acknowledgments by the deadline"
+note = "Kdo mohl potom zasáhnout: Jen ty, novou autorizovanou revizí plánu · potom: Servery se neshodly: pauza"
+path = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
+text = "17 · +12d · Kolo bez shody"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "status · coordination.pause · no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
+note = "Kdo mohl potom zasáhnout: Jen ty, novou autorizovanou revizí plánu · potom: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+path = "simulace/nedosazena-shoda-uzlu/?step=18#s18"
+text = "18 · +12d · Servery se neshodly: pauza"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "paused"
+path = "simulace/nedosazena-shoda-uzlu/"
+text = "Nedosažená shoda serverů vede na pauzu: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-29T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Tvoje odvolání: nic se nestane"
+path = "simulace/planovana-nepritomnost/?step=21#s21"
+text = "21 · +24d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "rejected · coordination.disagreement · coord.b acknowledged position 4, the host holds 5: views differ"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Kolo bez shody (server B)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=14#s14"
+text = "14 · +10d1h · Server plánu vidí jiný stav (server B)"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "outcome · coordination.round_failed · round 0 failed: coord.b saw a different evidence position"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Začíná kolo shody serverů"
+path = "simulace/obnova-po-ztrate-spojeni/?step=15#s15"
+text = "15 · +11d · Kolo bez shody (server B)"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-16T10:00:00Z"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) · potom: Simulovaný účinek (nic se neodešle)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=19#s19"
+text = "19 · +11d1h · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "effected"
+path = "simulace/obnova-po-ztrate-spojeni/"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.ride-without-a-return.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.ride-without-a-return.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-06-12T13:12:00Z"
+note = "Kdo mohl potom zasáhnout: Nikdo: účinek proběhl a historie se nepřepisuje · potom: Simulovaný účinek (nic se neodešle)"
+path = "simulace/po-jizde-se-neozval/?step=7#s7"
+text = "7 · +3h12m · Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.applied.ride-without-a-return.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.ride-without-a-return.facts.items]]
+code = "effected"
+path = "simulace/po-jizde-se-neozval/"
+text = "Po jízdě na motorce se neozval: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.engine]]
+id = "coordination.agreed"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+3h12m)"
+path = "simulace/po-jizde-se-neozval/?step=7#s7"
+text = "Po jízdě na motorce se neozval"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/predani-digitalniho-archivu/?step=15#s15"
+text = "Předání digitálního archivu určenému příjemci"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/predani-duverneho-balicku/?step=15#s15"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 19 (+11d1h)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=19#s19"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/predani-projektu-nastupci/?step=15#s15"
+text = "Předání projektu jmenovanému nástupci"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 21 (+24d1h)"
+path = "simulace/planovana-nepritomnost/?step=21#s21"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 7 (+1h32m)"
+path = "simulace/vecerni-cesta-domu/?step=7#s7"
+text = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"coordination.agreed",'
+text = "crates/gf-engine/src/eval.rs:1918"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1918"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(rs.contains(&"coordination.agreed"));'
+text = "crates/gf-engine/tests/semantics.rs:2059"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2059"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Everything agrees, but the principal signs a stand-down during the 24-hour hold. Cancellation wins; nothing is released."
+text = "cancel-during-hold"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal confirms cycle 0 and already signs a stand-down for cycle 1, which is not open yet and so stops nothing. In cycle 1 they fall silent, everything agrees, and the same stand-down arrives again during the hold. It is not dropped as a duplicate: cancellation wins and nothing is released."
+text = "early-stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The one channel is verified healthy for the whole 90 minutes and nobody confirms. Two nodes agree within minutes, and the two people chosen in advance are told (simulated) that contact is lost. Nothing is released and no friend is asked: a safety notice needs no quorum."
+text = "evening-walk-missed"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/evening-walk-missed.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic family archive is released (simulated) to the brother alone."
+text = "family-archive-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, the maintainer does not confirm, two of three trusted contacts attest no contact, the coordinators agree and the 72-hour hold passes: the synthetic handover runbook is released (simulated) to the successor alone."
+text = "maintainer-handover"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/maintainer-handover.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "In round 0 node C is unreachable and node B acknowledges a stale evidence position: the views differ and the round fails. In round 1 the partition has healed, all nodes agree and the hold passes."
+text = "partition-recovery"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic dossier is released (simulated)."
+text = "silent-release"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
+
+[[extra.detail.engine]]
+id = "coordination.disagreement"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Server plánu vidí jiný stav"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 14 (+10d1h)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=14#s14"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'self.ev(at, Some(k), Some(node), "rejected", "coordination.disagreement", format!("{coordinator} acknowledged position {evidence_position}, the host holds {pos}: views differ"), Some(seq));'
+text = "crates/gf-engine/src/eval.rs:1822"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1822"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'let dispute = at(&full.trace, "coordination.disagreement").remove(0);'
+text = "crates/gf-engine/tests/semantics.rs:1750"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1750"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "In round 0 node C is unreachable and node B acknowledges a stale evidence position: the views differ and the round fails. In round 1 the partition has healed, all nodes agree and the hold passes."
+text = "partition-recovery"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.engine]]
+id = "coordination.round_failed"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Kolo bez shody"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+11d)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=15#s15"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 14 (+11d), 17 (+12d)"
+path = "simulace/nedosazena-shoda-uzlu/?step=14#s14"
+text = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"coordination.round_failed",'
+text = "crates/gf-engine/src/eval.rs:1880"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1880"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'at(&full.trace, "coordination.round_failed"),'
+text = "crates/gf-engine/tests/semantics.rs:1743"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1743"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(at(&t, "coordination.round_failed").is_empty());'
+text = "crates/gf-engine/tests/semantics.rs:1763"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1763"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Nodes B and C stay unreachable for both rounds. One acknowledgment is not a quorum of nodes, so the action pauses."
+text = "no-agreement"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "In round 0 node C is unreachable and node B acknowledges a stale evidence position: the views differ and the round fails. In round 1 the partition has healed, all nodes agree and the hold passes."
+text = "partition-recovery"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.engine]]
+id = "coordination.pause"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Servery se neshodly: pauza"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 18 (+12d)"
+path = "simulace/nedosazena-shoda-uzlu/?step=18#s18"
+text = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"coordination.pause",'
+text = "crates/gf-engine/src/eval.rs:1897"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1897"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert_eq!(at(&full.trace, "coordination.pause"), [deadline(1)]);'
+text = "crates/gf-engine/tests/semantics.rs:1746"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1746"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Nodes B and C stay unreachable for both rounds. One acknowledgment is not a quorum of nodes, so the action pauses."
+text = "no-agreement"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "Co ADR rozhodlo"
+source = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Verified silence"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends' quorum"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Node agreement"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Assumptions"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn action("
+text = "crates/gf-engine/src/eval.rs:1667"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1667"
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "coordination.disagreement"
+text = "crates/gf-engine/src/eval.rs:1822"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1822"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "coordination.round_failed"
+text = "crates/gf-engine/src/eval.rs:1880"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1880"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "coordination.pause"
+text = "crates/gf-engine/src/eval.rs:1897"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1897"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "coordination.agreed"
+text = "crates/gf-engine/src/eval.rs:1918"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1918"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "Soubor"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "řádků: 2389 · funkcí: 33"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn every_fixture_scenario_meets_its_expectation()"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Počet testů v souboru: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.round_failed"
+text = "crates/gf-engine/tests/semantics.rs:1743"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1743"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.pause"
+text = "crates/gf-engine/tests/semantics.rs:1746"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1746"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.disagreement"
+text = "crates/gf-engine/tests/semantics.rs:1750"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1750"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.round_failed"
+text = "crates/gf-engine/tests/semantics.rs:1763"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1763"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.agreed"
+text = "crates/gf-engine/tests/semantics.rs:2059"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2059"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/partition-recovery.scenario.json"
+source = "fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.disagreement, coordination.round_failed, coordination.agreed"
+lang = "en"
+note = "In round 0 node C is unreachable and node B acknowledges a stale evidence position: the views differ and the round fails. In round 1 the partition has healed, all nodes agree and the hold passes."
+text = "Scénář očekává konec: effected"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/no-agreement.scenario.json"
+source = "fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.round_failed, coordination.pause"
+lang = "en"
+note = "Nodes B and C stay unreachable for both rounds. One acknowledgment is not a quorum of nodes, so the action pauses."
+text = "Scénář očekává konec: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "cyklus 0 · +10d1h"
+text = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "effected"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/predani-digitalniho-archivu/?step=15#s15"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"
+text = "otisk plánu"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · coordination.round_failed · round 0 failed: 1/2 acknowledgments by the deadline"
+note = "cyklus 0 · +11d"
+text = "Kolo bez shody"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · coordination.round_failed · round 1 failed: 1/2 acknowledgments by the deadline"
+note = "cyklus 0 · +12d"
+text = "Kolo bez shody"
+
+[[extra.detail.examples.facts.items]]
+code = "status · coordination.pause · no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
+note = "cyklus 0 · +12d"
+text = "Servery se neshodly: pauza"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/nedosazena-shoda-uzlu/?step=14#s14"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.rows.authority.facts]]
+id = "speakers"
+label = "Kdo jednal"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "coord.b"
+path = "simulace/obnova-po-ztrate-spojeni/?step=14#s14"
+text = "server B (2×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Kdo mohl potom zasáhnout"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/po-jizde-se-neozval/?step=7#s7"
+text = "Nikdo: účinek proběhl a historie se nepřepisuje (2×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/predani-digitalniho-archivu/?step=15#s15"
+text = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty) (5×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/obnova-po-ztrate-spojeni/?step=14#s14"
+text = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) (3×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
+text = "Jen ty, novou autorizovanou revizí plánu (2×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Nezávislý uzel, který potvrzuje, že vidí stejný stav plánu, než smí účinek pokračovat; v této verzi je simulovaný."
+text = "koordinátor"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "node-agreement · cs.authority"
+text = "Oprávněný aktér"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "Co jádro ověřilo, jeho slovy"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-06-12T13:12:00Z"
+note = "1×"
+path = "simulace/po-jizde-se-neozval/?step=7#s7"
+text = "Po jízdě na motorce se neozval · krok 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-15T10:00:00Z"
+note = "2×"
+path = "simulace/predani-digitalniho-archivu/?step=15#s15"
+text = "Předání digitálního archivu určenému příjemci · krok 15"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.disagreement · coord.b acknowledged position 4, the host holds 5: views differ"
+note = "1×"
+path = "simulace/obnova-po-ztrate-spojeni/?step=14#s14"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 14"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.round_failed · round 0 failed: coord.b saw a different evidence position"
+note = "1×"
+path = "simulace/obnova-po-ztrate-spojeni/?step=15#s15"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 15"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-16T10:00:00Z"
+note = "1×"
+path = "simulace/obnova-po-ztrate-spojeni/?step=19#s19"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 19"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.round_failed · round 0 failed: 1/2 acknowledgments by the deadline"
+note = "1×"
+path = "simulace/nedosazena-shoda-uzlu/?step=14#s14"
+text = "Nedosažená shoda serverů vede na pauzu · krok 14"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.round_failed · round 1 failed: 1/2 acknowledgments by the deadline"
+note = "1×"
+path = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
+text = "Nedosažená shoda serverů vede na pauzu · krok 17"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.pause · no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
+note = "1×"
+path = "simulace/nedosazena-shoda-uzlu/?step=18#s18"
+text = "Nedosažená shoda serverů vede na pauzu · krok 18"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-17T10:00:00Z"
+note = "1×"
+path = "simulace/predani-projektu-nastupci/?step=15#s15"
+text = "Předání projektu jmenovanému nástupci · krok 15"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-01-29T10:00:00Z"
+note = "1×"
+path = "simulace/planovana-nepritomnost/?step=21#s21"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 21"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "coordination.agreed · coordinators agree; hold until 2027-03-06T00:02:00Z"
+note = "1×"
+path = "simulace/vecerni-cesta-domu/?step=7#s7"
+text = "Večerní cesta domů: jedno upozornění a nic víc · krok 7"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Vědomá podepsaná odpověď principála na čerstvou výzvu doručená v okně; aktivita ani otevření odkazu potvrzením nejsou."
+text = "potvrzení"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "node-agreement · cs.conditions"
+text = "Podmínky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "Kdy v cyklu rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3h12m · krok 7"
+path = "simulace/po-jizde-se-neozval/?step=7#s7"
+text = "Po jízdě na motorce se neozval · krok 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 15"
+path = "simulace/predani-digitalniho-archivu/?step=15#s15"
+text = "Předání digitálního archivu určenému příjemci · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 15"
+path = "simulace/predani-duverneho-balicku/?step=15#s15"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 14"
+path = "simulace/obnova-po-ztrate-spojeni/?step=14#s14"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 14"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +11d · krok 15"
+path = "simulace/obnova-po-ztrate-spojeni/?step=15#s15"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +11d1h · krok 19"
+path = "simulace/obnova-po-ztrate-spojeni/?step=19#s19"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +11d · krok 14"
+path = "simulace/nedosazena-shoda-uzlu/?step=14#s14"
+text = "Nedosažená shoda serverů vede na pauzu · krok 14"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +12d · krok 17"
+path = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
+text = "Nedosažená shoda serverů vede na pauzu · krok 17"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +12d · krok 18"
+path = "simulace/nedosazena-shoda-uzlu/?step=18#s18"
+text = "Nedosažená shoda serverů vede na pauzu · krok 18"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d1h · krok 15"
+path = "simulace/predani-projektu-nastupci/?step=15#s15"
+text = "Předání projektu jmenovanému nástupci · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +24d1h · krok 21"
+path = "simulace/planovana-nepritomnost/?step=21#s21"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 21"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1h32m · krok 7"
+path = "simulace/vecerni-cesta-domu/?step=7#s7"
+text = "Večerní cesta domů: jedno upozornění a nic víc · krok 7"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "Typovaný acyklický graf jednoho cyklu (`grand-finale.plan/v1`), který říká, kdy se ověřuje, koho se systém ptá, jak se důkazy ověřují a co se za jakých podmínek smí stát."
+text = "plán"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "node-agreement · cs.deadline"
+text = "Časová hranice"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Pravidla, která rozhodla ve stejných bězích"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/vedome-potvrzeni/"
+text = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 8"
+path = "pravidla/neznamy-stav/"
+text = "Neznámý stav není mlčení"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 12"
+path = "pravidla/atestace-pritele/"
+text = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 6"
+path = "pravidla/shoda-pratel/"
+text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 3"
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+text = "Ochranná lhůta a odvolání"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 3"
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+text = "Bezpečná cesta k účinku"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 18"
+path = "pravidla/politika-navrhuje/"
+text = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "node-agreement · cs.exceptions"
+text = "Výjimky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "Co jádro zapsalo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · coordination.agreed"
+note = "výsledek"
+path = "simulace/po-jizde-se-neozval/?step=7#s7"
+text = "Servery plánu se shodly, běží ochranná lhůta (7×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "rejected · coordination.disagreement"
+note = "odmítnuto"
+path = "simulace/obnova-po-ztrate-spojeni/?step=14#s14"
+text = "Server plánu vidí jiný stav (server B) (1×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · coordination.round_failed"
+note = "výsledek"
+path = "simulace/obnova-po-ztrate-spojeni/?step=15#s15"
+text = "Kolo bez shody (server B) (3×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "status · coordination.pause"
+note = "stav"
+path = "simulace/nedosazena-shoda-uzlu/?step=18#s18"
+text = "Servery se neshodly: pauza (1×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/po-jizde-se-neozval/"
+text = "Po jízdě na motorce se neozval: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/predani-digitalniho-archivu/"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "simulace/predani-duverneho-balicku/"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/obnova-po-ztrate-spojeni/"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "simulace/nedosazena-shoda-uzlu/"
+text = "Nedosažená shoda serverů vede na pauzu: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/predani-projektu-nastupci/"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/vecerni-cesta-domu/"
+text = "Večerní cesta domů: jedno upozornění a nic víc: Simulované upozornění proběhlo, plán skončil"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Bezpečné zastavení plánu, dokud principál neautorizuje novou revizi."
+text = "pauza"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Čas mezi shodou a účinkem, během kterého může principál účinek ještě zrušit."
+text = "ochranná lhůta"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "node-agreement · cs.result"
+text = "Výsledek"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Kde v plánu událost přišla"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "notice-contact"
+note = "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě."
+path = "simulace/po-jizde-se-neozval/?step=7#s7"
+text = "Předem schválený účinek (12×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Splněna (`met`), když aspoň *k* různých přátel s různými klíči atestuje, že principála nezastihli."
+text = "shoda přátel"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "node-agreement · cs.trigger"
+text = "Vstupní událost"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 1667
 name = "action"

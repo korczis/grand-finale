@@ -289,6 +289,949 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "accepted · cancel.stand_down · the principal's signed stand-down for this cycle"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+text = "16 · +10d12h · You stand down: nothing happens"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "accepted · evidence.accepted.late_confirmation · a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/late-reply/?step=8#s8"
+text = "8 · +8d · Valid late reply: stand-down"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "cancelled"
+path = "en/simulate/late-reply/"
+text = "A late reply stops the cycle: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "ignored · cancel.cycle_not_open · the principal's signed stand-down for cycle 1, which is not open yet: it stops nothing"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: A new cycle opens"
+path = "en/simulate/planned-absence/?step=6#s6"
+text = "6 · +2d · Stand-down for a cycle that is not running: it stops nothing"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "accepted · cancel.stand_down · the principal's signed stand-down for this cycle"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/planned-absence/?step=22#s22"
+text = "22 · +24d12h · You stand down: nothing happens"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.engine]]
+id = "cancel.stand_down"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "You stand down: nothing happens"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 16 (+10d12h)"
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 22 (+24d12h)"
+path = "en/simulate/planned-absence/?step=22#s22"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.stand_down",'
+text = "crates/gf-engine/src/eval.rs:461"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L461"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.stand_down",'
+text = "crates/gf-engine/src/eval.rs:880"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L880"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '(r#""do": "cancel""#, "cancel.stand_down"),'
+text = "crates/gf-engine/tests/semantics.rs:845"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L845"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&r.trace).contains(&"cancel.stand_down"), "in time");'
+text = "crates/gf-engine/tests/semantics.rs:1388"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1388"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Everything agrees, but the principal signs a stand-down during the 24-hour hold. Cancellation wins; nothing is released."
+text = "cancel-during-hold"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal confirms cycle 0 and already signs a stand-down for cycle 1, which is not open yet and so stops nothing. In cycle 1 they fall silent, everything agrees, and the same stand-down arrives again during the hold. It is not dropped as a duplicate: cancellation wins and nothing is released."
+text = "early-stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.detail.engine]]
+id = "cancel.cycle_not_open"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Stand-down for a cycle that is not running: it stops nothing"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 6 (+2d)"
+path = "en/simulate/planned-absence/?step=6#s6"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.cycle_not_open".into(),'
+text = "crates/gf-engine/src/eval.rs:2363"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2363"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.cycle_not_open" => "ignored",'
+text = "crates/gf-engine/src/eval.rs:2373"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2373"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'const RULE: &str = "cancel.cycle_not_open";'
+text = "crates/gf-engine/tests/semantics.rs:1361"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1361"
+
+[[extra.detail.engine]]
+id = "cancel.after_effect"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Stand-down after the effect: recorded only"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"cancel.after_effect",'
+text = "crates/gf-engine/src/eval.rs:2003"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2003"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'assert!(rules(&r.trace).contains(&"cancel.after_effect"));'
+text = "crates/gf-engine/tests/semantics.rs:1322"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1322"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "A forged stand-down during the hold is rejected; the genuine one arrives after the simulated release and is recorded as late."
+text = "cancel-after-effect"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-after-effect.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.accepted.late_confirmation"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Valid late reply: stand-down"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 8 (+8d)"
+path = "en/simulate/late-reply/?step=8#s8"
+text = "A late reply stops the cycle"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = """ok.then_some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))"""
+text = "crates/gf-engine/src/eval.rs:470"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L470"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.accepted.late_confirmation",'
+text = "crates/gf-engine/tests/semantics.rs:848"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L848"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal misses the window but answers the same challenge during the friends' escalation. The valid late response stands the cycle down before any release."
+text = "late-confirmation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Deliberate confirmation only"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Never confirmation"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Binding"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Host time"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends attest under their own identity"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Stand-down"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn stand_down("
+text = "crates/gf-engine/src/eval.rs:453"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L453"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "What it says of itself (doc comment)"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "A stand-down by the principal after the answer window: a valid signed cancel, or a valid"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "response to this cycle's challenge that arrived late. `Err` carries a rejection code for a"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "cancel that does not verify."
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.stand_down"
+text = "crates/gf-engine/src/eval.rs:461"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L461"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.accepted.late_confirmation"
+text = "crates/gf-engine/src/eval.rs:470"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L470"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.stand_down"
+text = "crates/gf-engine/src/eval.rs:880"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L880"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.after_effect"
+text = "crates/gf-engine/src/eval.rs:2003"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2003"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.cycle_not_open"
+text = "crates/gf-engine/src/eval.rs:2363"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2363"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "cancel.cycle_not_open"
+text = "crates/gf-engine/src/eval.rs:2373"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L2373"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 2389 · functions: 33"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release()"
+text = "crates/gf-engine/tests/semantics.rs:1525"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+
+[[extra.detail.evidence.test.facts]]
+id = "doc"
+label = "What it says of itself (doc comment)"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "The promise of every page and of the README: the principal stops the plan at any moment before"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "the hold ends, by a signed stand-down or by a valid reply, whatever the servers are doing. It is"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "swept over every fixture that ends in an effect, a release or a safety notice alike, and over"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "rounds in which a server saw a different position or voted hold, because the rest of such a round"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "once went unread. The step is an hour, and shorter in a plan that takes only hours."
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "cancel.stand_down"
+text = "crates/gf-engine/tests/semantics.rs:845"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L845"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.late_confirmation"
+text = "crates/gf-engine/tests/semantics.rs:848"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L848"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "cancel.after_effect"
+text = "crates/gf-engine/tests/semantics.rs:1322"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1322"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "cancel.cycle_not_open"
+text = "crates/gf-engine/tests/semantics.rs:1361"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1361"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "cancel.stand_down"
+text = "crates/gf-engine/tests/semantics.rs:1388"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1388"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/cancel-during-hold.scenario.json"
+source = "fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.agreed, cancel.stand_down"
+lang = "en"
+note = "Everything agrees, but the principal signs a stand-down during the 24-hour hold. Cancellation wins; nothing is released."
+text = "The scenario expects the end: awaiting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/early-stand-down.scenario.json"
+source = "fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "coordination.agreed, cancel.stand_down"
+lang = "en"
+note = "The principal confirms cycle 0 and already signs a stand-down for cycle 1, which is not open yet and so stops nothing. In cycle 1 they fall silent, everything agrees, and the same stand-down arrives again during the hold. It is not dropped as a duplicate: cancellation wins and nothing is released."
+text = "The scenario expects the end: awaiting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/late-confirmation.scenario.json"
+source = "fixtures/scenarios/late-confirmation.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy, evidence.accepted.late_confirmation"
+lang = "en"
+note = "The principal misses the window but answers the same challenge during the friends' escalation. The valid late response stands the cycle down before any release."
+text = "The scenario expects the end: awaiting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · cancel.stand_down · the principal's signed stand-down for this cycle"
+note = "cycle 0 · +10d12h"
+text = "You stand down: nothing happens"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "cancelled"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +10d12h · the principal's stand-down"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "late · cancel.after_effect · stand-down received after the simulated effect: recorded, the effect stands"
+note = "cycle 0 · +11d2h"
+text = "Stand-down after the effect: recorded only"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "effected"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/use-cases/digital-archive-handover/"
+text = "added: cycle 0 · +11d2h · the principal's stand-down"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/family-archive-handover.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +11d2h · the principal's stand-down"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:56aced783aa8f457049d7a3410b89aedf26bf95e327d4411d50f5b82bf13e389"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Who could still act afterwards"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+text = "Nobody: the cycle is closed; the next comes on schedule (4×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "The person the plan belongs to: they decided beforehand what should happen, and only they may authorize the plan, confirm challenges and stand an effect down."
+text = "principal"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "hold-and-stand-down · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "What the engine checked, in its own words"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "cancel.stand_down · the principal's signed stand-down for this cycle"
+note = "2×"
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+text = "A confidential bundle and a stand-down in the hold · step 16"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.accepted.late_confirmation · a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
+note = "1×"
+path = "en/simulate/late-reply/?step=8#s8"
+text = "A late reply stops the cycle · step 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "cancel.cycle_not_open · the principal's signed stand-down for cycle 1, which is not open yet: it stops nothing"
+note = "1×"
+path = "en/simulate/planned-absence/?step=6#s6"
+text = "A planned absence: a stand-down ahead is not enough · step 6"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "The person the plan belongs to: they decided beforehand what should happen, and only they may authorize the plan, confirm challenges and stand an effect down."
+text = "principal"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "One repetition of the plan from the challenge to its close; the `schedule` node carries the repetition, never an edge of the graph."
+text = "cycle"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "A fresh request for confirmation with its own one-time code (nonce), bound to the plan, the cycle and the purpose, so that an old answer does not count."
+text = "challenge"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "The principal's signed statement that cancels the effect when it arrives before the hold ends; a later one is only recorded."
+text = "stand-down"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "hold-and-stand-down · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "When in the cycle it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +10d12h · step 16"
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+text = "A confidential bundle and a stand-down in the hold · step 16"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 8"
+path = "en/simulate/late-reply/?step=8#s8"
+text = "A late reply stops the cycle · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +2d · step 6"
+path = "en/simulate/planned-absence/?step=6#s6"
+text = "A planned absence: a stand-down ahead is not enough · step 6"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +24d12h · step 22"
+path = "en/simulate/planned-absence/?step=22#s22"
+text = "A planned absence: a stand-down ahead is not enough · step 22"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "The time between the agreement and the effect in which the principal can still cancel it."
+text = "hold (grace period)"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "The principal's signed statement that cancels the effect when it arrives before the hold ends; a later one is only recorded."
+text = "stand-down"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "hold-and-stand-down · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "changes"
+label = "Scenario changes the examples try"
+source = "registry/rules.toml · registry/exceptions.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "added: cycle 0 · +11d2h · the principal's stand-down"
+path = "en/use-cases/digital-archive-handover/"
+text = "Refuses: Stand-down after the effect: recorded only"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Rules that decided in the same runs"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 2"
+path = "en/rules/deliberate-confirmation/"
+text = "A deliberate confirmation closes the cycle"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 3"
+path = "en/rules/unknown-is-not-silence/"
+text = "Unknown is not silence"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 5"
+path = "en/rules/friend-attestation/"
+text = "A friend attests under their own identity"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 2"
+path = "en/rules/friends-quorum/"
+text = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 2"
+path = "en/rules/node-agreement/"
+text = "Node agreement on the same state"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 8"
+path = "en/rules/policy-proposes-host-enforces/"
+text = "The policy proposes, the host enforces"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "One repetition of the plan from the challenge to its close; the `schedule` node carries the repetition, never an edge of the graph."
+text = "cycle"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
+text = "action, effect"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "The principal's signed statement that cancels the effect when it arrives before the hold ends; a later one is only recorded."
+text = "stand-down"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "The deterministic output of an evaluation: what the system would do and why, with a digest of its own."
+text = "trace"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "hold-and-stand-down · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "What the engine wrote"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "accepted · cancel.stand_down"
+note = "accepted"
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+text = "You stand down: nothing happens (2×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "accepted · evidence.accepted.late_confirmation"
+note = "accepted"
+path = "en/simulate/late-reply/?step=8#s8"
+text = "Valid late reply: stand-down (1×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "ignored · cancel.cycle_not_open"
+note = "ignored"
+path = "en/simulate/planned-absence/?step=6#s6"
+text = "Stand-down for a cycle that is not running: it stops nothing (1×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/late-reply/"
+text = "A late reply stops the cycle: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "A step of the plan authorized beforehand (a message, a handover, a publication) with conditions of its own; always simulated in this version."
+text = "action, effect"
+
+[[extra.detail.rows.result.facts.items]]
+note = "The principal's signed statement that cancels the effect when it arrives before the hold ends; a later one is only recorded."
+text = "stand-down"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "hold-and-stand-down · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Where in the plan the event arrived"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "release"
+note = "A pre-authorized simulated effect behind node agreement and a hold."
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+text = "A pre-approved effect (2×)"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "friends"
+note = "Escalates to registered friends and collects their signed attestations."
+path = "en/simulate/late-reply/?step=8#s8"
+text = "Friends are asked (1×)"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Opens every cycle on the recurrence it declares."
+path = "en/simulate/planned-absence/?step=6#s6"
+text = "The schedule (1×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Independent coordinators sign the same plan revision, cycle, action, round, evidence position and deadline; without agreement the plan pauses."
+text = "node agreement"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "hold-and-stand-down · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 453
 name = "stand_down"

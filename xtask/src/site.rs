@@ -32,6 +32,8 @@ mod glossary;
 mod lessons;
 #[path = "nav.rs"]
 mod nav;
+#[path = "rule_detail.rs"]
+mod rule_detail;
 #[path = "rule_examples.rs"]
 mod rule_examples;
 #[path = "runs.rs"]
@@ -2895,6 +2897,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             );
             extra.insert("adr".into(), json!({"id": r.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|a| ctx.gh(&a)).unwrap_or_default()}));
             rule_examples::extend(ctx, r, lang, &mut extra);
+            rule_detail::extend(ctx, r, lang, &mut extra);
             // The rule plays where it decided; its own diagram stands above either way.
             let all: Vec<String> = reg.use_cases.iter().map(|u| u.id.clone()).collect();
             let cases = catalog::playing(ctx, &all, lang, |e| topics::covers(&r.engine_rules, e));
@@ -2924,8 +2927,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .map(|u| ctx.link_use_case(u, lang))
                     .collect::<Vec<_>>()),
             );
+            let detail = rule_detail::card(ctx, r, lang, extra.get("enforced"));
             items.push(json!({"title": t.title, "description": t.description, "path": path,
-                              "status": r.status, "status_label": status_label(reg, lang, &r.status)}));
+                              "status": r.status, "status_label": status_label(reg, lang, &r.status),
+                              "detail": detail}));
             pages.push(Page {
                 kind: Kind::Rule,
                 lang: lang.into(),

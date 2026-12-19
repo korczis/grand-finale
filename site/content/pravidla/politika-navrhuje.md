@@ -482,6 +482,1282 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 3)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/aktivita-neni-potvrzeni/?step=8#s8"
+text = "8 · +7d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/aktivita-neni-potvrzeni/?step=9#s9"
+text = "9 · +7d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Kdo mohl potom zasáhnout: Jen ty, novou autorizovanou revizí plánu · potom: Shoda přátel nesplněna"
+path = "simulace/aktivita-neni-potvrzeni/?step=12#s12"
+text = "12 · +10d · Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "paused"
+path = "simulace/aktivita-neni-potvrzeni/"
+text = "Aktivita není potvrzení: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/predani-digitalniho-archivu/?step=4#s4"
+text = "4 · +7d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/predani-digitalniho-archivu/?step=5#s5"
+text = "5 · +7d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Shoda přátel splněna"
+path = "simulace/predani-digitalniho-archivu/?step=10#s10"
+text = "10 · +10d · Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "effected"
+path = "simulace/predani-digitalniho-archivu/"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'recheck' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/opatrna-politika/?step=4#s4"
+text = "4 · +7d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'escalate' (missed cycles 1, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/opatrna-politika/?step=9#s9"
+text = "9 · +21d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "policy · rhai.policy.cautious.grace_hours · grace period 5d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/opatrna-politika/?step=10#s10"
+text = "10 · +21d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "policy · rhai.policy.cautious.threshold · threshold 3 of 3"
+note = "Kdo mohl potom zasáhnout: Jen ty, novou autorizovanou revizí plánu · potom: Shoda přátel nesplněna"
+path = "simulace/opatrna-politika/?step=15#s15"
+text = "15 · +26d · Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "missed → paused"
+path = "simulace/opatrna-politika/"
+text = "Stejné mlčení, opatrnější pravidlo: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/predani-duverneho-balicku/?step=4#s4"
+text = "4 · +7d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/predani-duverneho-balicku/?step=5#s5"
+text = "5 · +7d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Shoda přátel splněna"
+path = "simulace/predani-duverneho-balicku/?step=10#s10"
+text = "10 · +10d · Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "simulace/predani-duverneho-balicku/"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/podvrzene-odpovedi/?step=15#s15"
+text = "15 · +21d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/podvrzene-odpovedi/?step=16#s16"
+text = "16 · +21d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Kdo mohl potom zasáhnout: Jen ty, novou autorizovanou revizí plánu · potom: Shoda přátel nesplněna"
+path = "simulace/podvrzene-odpovedi/?step=19#s19"
+text = "19 · +24d · Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "confirmed → paused"
+path = "simulace/podvrzene-odpovedi/"
+text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/potvrzeni-pritelem/?step=4#s4"
+text = "4 · +7d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/potvrzeni-pritelem/?step=5#s5"
+text = "5 · +7d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "confirmed"
+path = "simulace/potvrzeni-pritelem/"
+text = "Potvrzení přítelem uzavře cyklus: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/pozdni-odpoved/?step=4#s4"
+text = "4 · +7d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/pozdni-odpoved/?step=5#s5"
+text = "5 · +7d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "cancelled"
+path = "simulace/pozdni-odpoved/"
+text = "Pozdní odpověď cyklus zastaví: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/predani-projektu-nastupci/?step=4#s4"
+text = "4 · +7d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/predani-projektu-nastupci/?step=5#s5"
+text = "5 · +7d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Shoda přátel splněna"
+path = "simulace/predani-projektu-nastupci/?step=10#s10"
+text = "10 · +10d · Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "effected"
+path = "simulace/predani-projektu-nastupci/"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/nedosazena-shoda-uzlu/?step=4#s4"
+text = "4 · +7d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/nedosazena-shoda-uzlu/?step=5#s5"
+text = "5 · +7d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Shoda přátel splněna"
+path = "simulace/nedosazena-shoda-uzlu/?step=10#s10"
+text = "10 · +10d · Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "paused"
+path = "simulace/nedosazena-shoda-uzlu/"
+text = "Nedosažená shoda serverů vede na pauzu: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/planovana-nepritomnost/?step=10#s10"
+text = "10 · +21d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/planovana-nepritomnost/?step=11#s11"
+text = "11 · +21d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Shoda přátel splněna"
+path = "simulace/planovana-nepritomnost/?step=16#s16"
+text = "16 · +24d · Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "policy · rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Pravidlo určilo, jak dlouho čekat na přátele"
+path = "simulace/obnova-po-ztrate-spojeni/?step=4#s4"
+text = "4 · +7d · Pravidlo vybralo další krok"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) · potom: Požádáni registrovaní přátelé"
+path = "simulace/obnova-po-ztrate-spojeni/?step=5#s5"
+text = "5 · +7d · Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "policy · rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "Kdo mohl potom zasáhnout: Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) · potom: Shoda přátel splněna"
+path = "simulace/obnova-po-ztrate-spojeni/?step=10#s10"
+text = "10 · +10d · Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "effected"
+path = "simulace/obnova-po-ztrate-spojeni/"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.engine]]
+id = "rhai."
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Pravidlo navrhuje, hostitel ověřil meze"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/predani-digitalniho-archivu/?step=4#s4"
+text = "Předání digitálního archivu určenému příjemci"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d)"
+path = "simulace/potvrzeni-pritelem/?step=4#s4"
+text = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/predani-duverneho-balicku/?step=4#s4"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=4#s4"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/nedosazena-shoda-uzlu/?step=4#s4"
+text = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d)"
+path = "simulace/pozdni-odpoved/?step=4#s4"
+text = "Pozdní odpověď cyklus zastaví"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 15 (+21d), 16 (+21d), 19 (+24d)"
+path = "simulace/podvrzene-odpovedi/?step=15#s15"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 8 (+7d), 9 (+7d), 12 (+10d)"
+path = "simulace/aktivita-neni-potvrzeni/?step=8#s8"
+text = "Aktivita není potvrzení"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+7d), 9 (+21d), 10 (+21d), 15 (+26d)"
+path = "simulace/opatrna-politika/?step=4#s4"
+text = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/predani-projektu-nastupci/?step=4#s4"
+text = "Předání projektu jmenovanému nástupci"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 10 (+21d), 11 (+21d), 16 (+24d)"
+path = "simulace/planovana-nepritomnost/?step=10#s10"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.route",'
+text = "crates/gf-engine/tests/semantics.rs:1233"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1233"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.grace_hours",'
+text = "crates/gf-engine/tests/semantics.rs:1237"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1237"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.threshold",'
+text = "crates/gf-engine/tests/semantics.rs:1241"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1241"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.route.operation_limit",'
+text = "crates/gf-engine/tests/semantics.rs:1245"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1245"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"rhai.policy.escalate.grace_hours.missing_function",'
+text = "crates/gf-engine/tests/semantics.rs:1249"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1249"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The same verified silence as silent-release, under policy.cautious: the first miss only re-checks, the second escalates with a 5-day grace and requires every friend. Two of three is not enough, so the plan pauses. No Rust was recompiled."
+text = "cautious-policy"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0005 · Rhai for changeable policy, no native dynamic libraries"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "Co ADR rozhodlo"
+source = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "No native dynamic library is ever loaded"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/src/policy.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "pub fn sandboxed_engine() -> Engine"
+text = "crates/gf-engine/src/policy.rs:74"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+
+[[extra.detail.evidence.function.facts]]
+id = "doc"
+label = "Co o sobě říká (komentář v kódu)"
+source = "crates/gf-engine/src/policy.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+lang = "en"
+text = "The sandboxed engine every policy runs in."
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "Soubor"
+source = "crates/gf-engine/src/policy.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "řádků: 292 · funkcí: 19"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn policies_only_propose_and_the_host_enforces_bounds()"
+text = "crates/gf-engine/tests/semantics.rs:1228"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1228"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Počet testů v souboru: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1233"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1233"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1237"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1237"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1241"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1241"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1245"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1245"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai."
+text = "crates/gf-engine/tests/semantics.rs:1249"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1249"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/cautious-policy.scenario.json"
+source = "fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "rhai.policy.cautious.route, rhai.policy.cautious.threshold, quorum.unmet"
+lang = "en"
+note = "The same verified silence as silent-release, under policy.cautious: the first miss only re-checks, the second escalates with a 5-day grace and requires every friend. Two of three is not enough, so the plan pauses. No Rust was recompiled."
+text = "Scénář očekává konec: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'recheck' (missed cycles 0, activity 0)"
+note = "cyklus 0 · +7d"
+text = "Pravidlo vybralo další krok"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'escalate' (missed cycles 1, activity 0)"
+note = "cyklus 1 · +7d"
+text = "Pravidlo vybralo další krok"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.grace_hours · grace period 5d (bounds 1d..7d)"
+note = "cyklus 1 · +7d"
+text = "Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.threshold · threshold 3 of 3"
+note = "cyklus 1 · +12d"
+text = "Pravidlo určilo, kolik přátel se musí shodnout"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "missed"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cyklus 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/opatrna-politika/?step=10#s10"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:fe5a4b3a9e78d5bfd631822b07c124b7fd721b922621bd8e64c054d6cf15adb5"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73"
+text = "otisk plánu"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'recheck' (missed cycles 0, activity 0)"
+note = "cyklus 0 · +7d"
+text = "Pravidlo vybralo další krok"
+
+[[extra.detail.examples.facts.items]]
+code = "policy · rhai.policy.cautious.route · policy chose route 'escalate' (missed cycles 1, activity 0)"
+note = "cyklus 1 · +7d"
+text = "Pravidlo vybralo další krok"
+
+[[extra.detail.examples.facts.items]]
+code = "violation · rhai.policy.cautious.grace_hours · policy proposed 500h outside 1d..7d; host refuses"
+note = "cyklus 1 · +7d"
+text = "Pravidlo určilo, jak dlouho čekat na přátele"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "missed"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cyklus 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "scenare/opatrna-politika/"
+text = "nahrazena politika: policy.cautious"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:ba2aa9725f0bf2ea99b030472484c82c0292d9f1b22a0d03bf3ac14eec306b92"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:8a3d317e1d6fc4a50dbfcdb5fc306f0c215385e55c6944a86c39bda186461520"
+text = "otisk plánu"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Kdo mohl potom zasáhnout"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/predani-digitalniho-archivu/?step=4#s4"
+text = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením) (22×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/predani-digitalniho-archivu/?step=10#s10"
+text = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením) (6×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/podvrzene-odpovedi/?step=19#s19"
+text = "Jen ty, novou autorizovanou revizí plánu (3×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/opatrna-politika/?step=4#s4"
+text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (1×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "SHA-256 kanonické podoby plánu bez autorizace a bez rozložení v editoru, tedy přesně to, co principál podepsal."
+text = "otisk plánu"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Podpis principála nad otiskem plánu; jakákoli změna obsahu ho zneplatní a plán se pozastaví."
+text = "autorizace"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Skript v jazyce Rhai, který navrhuje cestu nebo hodnotu v mezích uzlu; rozhoduje a vynucuje vždy Rust hostitel."
+text = "politika"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "policy-proposes-host-enforces · cs.authority"
+text = "Oprávněný aktér"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "Co jádro ověřilo, jeho slovy"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 0)"
+note = "9×"
+path = "simulace/predani-digitalniho-archivu/?step=4#s4"
+text = "Předání digitálního archivu určenému příjemci · krok 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.escalate.grace_hours · grace period 3d (bounds 1d..7d)"
+note = "10×"
+path = "simulace/predani-digitalniho-archivu/?step=5#s5"
+text = "Předání digitálního archivu určenému příjemci · krok 5"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.escalate.threshold · threshold 2 of 3"
+note = "8×"
+path = "simulace/predani-digitalniho-archivu/?step=10#s10"
+text = "Předání digitálního archivu určenému příjemci · krok 10"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.escalate.route · policy chose route 'escalate' (missed cycles 0, activity 3)"
+note = "1×"
+path = "simulace/aktivita-neni-potvrzeni/?step=8#s8"
+text = "Aktivita není potvrzení · krok 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.cautious.route · policy chose route 'recheck' (missed cycles 0, activity 0)"
+note = "1×"
+path = "simulace/opatrna-politika/?step=4#s4"
+text = "Stejné mlčení, opatrnější pravidlo · krok 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.cautious.route · policy chose route 'escalate' (missed cycles 1, activity 0)"
+note = "1×"
+path = "simulace/opatrna-politika/?step=9#s9"
+text = "Stejné mlčení, opatrnější pravidlo · krok 9"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.cautious.grace_hours · grace period 5d (bounds 1d..7d)"
+note = "1×"
+path = "simulace/opatrna-politika/?step=10#s10"
+text = "Stejné mlčení, opatrnější pravidlo · krok 10"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "rhai.policy.cautious.threshold · threshold 3 of 3"
+note = "1×"
+path = "simulace/opatrna-politika/?step=15#s15"
+text = "Stejné mlčení, opatrnější pravidlo · krok 15"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "policy-proposes-host-enforces · cs.conditions"
+text = "Podmínky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "Kdy v cyklu rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 4"
+path = "simulace/predani-digitalniho-archivu/?step=4#s4"
+text = "Předání digitálního archivu určenému příjemci · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 5"
+path = "simulace/predani-digitalniho-archivu/?step=5#s5"
+text = "Předání digitálního archivu určenému příjemci · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d · krok 10"
+path = "simulace/predani-digitalniho-archivu/?step=10#s10"
+text = "Předání digitálního archivu určenému příjemci · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 4"
+path = "simulace/potvrzeni-pritelem/?step=4#s4"
+text = "Potvrzení přítelem uzavře cyklus · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 5"
+path = "simulace/potvrzeni-pritelem/?step=5#s5"
+text = "Potvrzení přítelem uzavře cyklus · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 4"
+path = "simulace/predani-duverneho-balicku/?step=4#s4"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 5"
+path = "simulace/predani-duverneho-balicku/?step=5#s5"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d · krok 10"
+path = "simulace/predani-duverneho-balicku/?step=10#s10"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 4"
+path = "simulace/obnova-po-ztrate-spojeni/?step=4#s4"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 5"
+path = "simulace/obnova-po-ztrate-spojeni/?step=5#s5"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d · krok 10"
+path = "simulace/obnova-po-ztrate-spojeni/?step=10#s10"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 4"
+path = "simulace/nedosazena-shoda-uzlu/?step=4#s4"
+text = "Nedosažená shoda serverů vede na pauzu · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 5"
+path = "simulace/nedosazena-shoda-uzlu/?step=5#s5"
+text = "Nedosažená shoda serverů vede na pauzu · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d · krok 10"
+path = "simulace/nedosazena-shoda-uzlu/?step=10#s10"
+text = "Nedosažená shoda serverů vede na pauzu · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 4"
+path = "simulace/pozdni-odpoved/?step=4#s4"
+text = "Pozdní odpověď cyklus zastaví · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 5"
+path = "simulace/pozdni-odpoved/?step=5#s5"
+text = "Pozdní odpověď cyklus zastaví · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +21d · krok 15"
+path = "simulace/podvrzene-odpovedi/?step=15#s15"
+text = "Podvržená a znovu použitá odpověď · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +21d · krok 16"
+path = "simulace/podvrzene-odpovedi/?step=16#s16"
+text = "Podvržená a znovu použitá odpověď · krok 16"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +24d · krok 19"
+path = "simulace/podvrzene-odpovedi/?step=19#s19"
+text = "Podvržená a znovu použitá odpověď · krok 19"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 8"
+path = "simulace/aktivita-neni-potvrzeni/?step=8#s8"
+text = "Aktivita není potvrzení · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 9"
+path = "simulace/aktivita-neni-potvrzeni/?step=9#s9"
+text = "Aktivita není potvrzení · krok 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d · krok 12"
+path = "simulace/aktivita-neni-potvrzeni/?step=12#s12"
+text = "Aktivita není potvrzení · krok 12"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 4"
+path = "simulace/opatrna-politika/?step=4#s4"
+text = "Stejné mlčení, opatrnější pravidlo · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +21d · krok 9"
+path = "simulace/opatrna-politika/?step=9#s9"
+text = "Stejné mlčení, opatrnější pravidlo · krok 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +21d · krok 10"
+path = "simulace/opatrna-politika/?step=10#s10"
+text = "Stejné mlčení, opatrnější pravidlo · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +26d · krok 15"
+path = "simulace/opatrna-politika/?step=15#s15"
+text = "Stejné mlčení, opatrnější pravidlo · krok 15"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 4"
+path = "simulace/predani-projektu-nastupci/?step=4#s4"
+text = "Předání projektu jmenovanému nástupci · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +7d · krok 5"
+path = "simulace/predani-projektu-nastupci/?step=5#s5"
+text = "Předání projektu jmenovanému nástupci · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +10d · krok 10"
+path = "simulace/predani-projektu-nastupci/?step=10#s10"
+text = "Předání projektu jmenovanému nástupci · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +21d · krok 10"
+path = "simulace/planovana-nepritomnost/?step=10#s10"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 10"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +21d · krok 11"
+path = "simulace/planovana-nepritomnost/?step=11#s11"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 11"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +24d · krok 16"
+path = "simulace/planovana-nepritomnost/?step=16#s16"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 16"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "policy-proposes-host-enforces · cs.deadline"
+text = "Časová hranice"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "changes"
+label = "Změny scénáře, které příklady zkoušejí"
+source = "registry/rules.toml · registry/exceptions.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "nahrazena politika: policy.cautious"
+path = "scenare/opatrna-politika/"
+text = "Odmítne: Hostitel odmítl, co politika navrhla"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Pravidla, která rozhodla ve stejných bězích"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 4"
+path = "pravidla/vedome-potvrzeni/"
+text = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 4"
+path = "pravidla/aktivita-neni-potvrzeni/"
+text = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 6"
+path = "pravidla/vazba-dukazu/"
+text = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 12"
+path = "pravidla/neznamy-stav/"
+text = "Neznámý stav není mlčení"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 16"
+path = "pravidla/atestace-pritele/"
+text = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 9"
+path = "pravidla/shoda-pratel/"
+text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 10"
+path = "pravidla/shoda-uzlu/"
+text = "Shoda serverů na stejném stavu"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 4"
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+text = "Ochranná lhůta a odvolání"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 3"
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+text = "Bezpečná cesta k účinku"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "policy-proposes-host-enforces · cs.exceptions"
+text = "Výjimky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "Co jádro zapsalo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.escalate.route"
+note = "politika"
+path = "simulace/predani-digitalniho-archivu/?step=4#s4"
+text = "Pravidlo vybralo další krok (10×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.escalate.grace_hours"
+note = "politika"
+path = "simulace/predani-digitalniho-archivu/?step=5#s5"
+text = "Pravidlo určilo, jak dlouho čekat na přátele (10×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.escalate.threshold"
+note = "politika"
+path = "simulace/predani-digitalniho-archivu/?step=10#s10"
+text = "Pravidlo určilo, kolik přátel se musí shodnout (8×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.cautious.route"
+note = "politika"
+path = "simulace/opatrna-politika/?step=4#s4"
+text = "Pravidlo vybralo další krok (2×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.cautious.grace_hours"
+note = "politika"
+path = "simulace/opatrna-politika/?step=10#s10"
+text = "Pravidlo určilo, jak dlouho čekat na přátele (1×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy · rhai.policy.cautious.threshold"
+note = "politika"
+path = "simulace/opatrna-politika/?step=15#s15"
+text = "Pravidlo určilo, kolik přátel se musí shodnout (1×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/predani-digitalniho-archivu/"
+text = "Předání digitálního archivu určenému příjemci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "simulace/potvrzeni-pritelem/"
+text = "Potvrzení přítelem uzavře cyklus: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "simulace/predani-duverneho-balicku/"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/obnova-po-ztrate-spojeni/"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "simulace/nedosazena-shoda-uzlu/"
+text = "Nedosažená shoda serverů vede na pauzu: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "simulace/pozdni-odpoved/"
+text = "Pozdní odpověď cyklus zastaví: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → paused"
+path = "simulace/podvrzene-odpovedi/"
+text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "simulace/aktivita-neni-potvrzeni/"
+text = "Aktivita není potvrzení: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "missed → paused"
+path = "simulace/opatrna-politika/"
+text = "Stejné mlčení, opatrnější pravidlo: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "simulace/predani-projektu-nastupci/"
+text = "Předání projektu jmenovanému nástupci: Simulovaný účinek proběhl, plán skončil"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Bezpečné zastavení plánu, dokud principál neautorizuje novou revizi."
+text = "pauza"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "policy-proposes-host-enforces · cs.result"
+text = "Výsledek"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Kde v plánu událost přišla"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "policy"
+note = "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav."
+path = "simulace/predani-digitalniho-archivu/?step=4#s4"
+text = "Rozhodné pravidlo (12×)"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "friends"
+note = "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení."
+path = "simulace/predani-digitalniho-archivu/?step=5#s5"
+text = "Dotaz na přátele (11×)"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "quorum"
+note = "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli."
+path = "simulace/predani-digitalniho-archivu/?step=10#s10"
+text = "Shoda přátel (9×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Skript v jazyce Rhai, který navrhuje cestu nebo hodnotu v mezích uzlu; rozhoduje a vynucuje vždy Rust hostitel."
+text = "politika"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Uzel, ve kterém politika vybere jednu z deklarovaných cest."
+text = "větvení"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Přechod od mlčení principála k dotazu na registrované přátele."
+text = "eskalace"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "policy-proposes-host-enforces · cs.trigger"
+text = "Vstupní událost"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 74
 name = "sandboxed_engine"
