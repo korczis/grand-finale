@@ -177,6 +177,8 @@ test('agreeing oracles: every row expected is written, each node with its own re
   for (const r of rows) {
     assert.ok(!path.isAbsolute(r.fixture) && fs.existsSync(path.join(root, r.fixture)), r.fixture);
   }
+  const keys = rows.map((r) => `${r.node}::${r.fixture}`);
+  assert.equal(new Set(keys).size, keys.length, 'a (node, fixture) pair is written once');
 });
 
 test('refusing oracles disagree, and a node whose oracle is missing is not run', async () => {
