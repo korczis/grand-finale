@@ -1,0 +1,402 @@
+{
+  "schema": "grand-finale.plan/v1",
+  "id": "defense-detention",
+  "revision": 1,
+  "semantics": 2,
+  "title": "Synthetic detention: limited instructions go to the lawyer",
+  "principal": {
+    "label": "Synthetic principal (at risk of detention)",
+    "verifier": "key.principal"
+  },
+  "verifiers": [
+    {
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "role": "principal",
+      "algorithm": "ed25519",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+    },
+    {
+      "id": "friend.ana",
+      "label": "Ana (synthetic friend)",
+      "role": "friend",
+      "algorithm": "ed25519",
+      "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846"
+    },
+    {
+      "id": "friend.ben",
+      "label": "Ben (synthetic friend)",
+      "role": "friend",
+      "algorithm": "ed25519",
+      "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228"
+    },
+    {
+      "id": "friend.cyril",
+      "label": "Cyril (synthetic friend)",
+      "role": "friend",
+      "algorithm": "ed25519",
+      "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18"
+    },
+    {
+      "id": "coord.a",
+      "label": "Node A (simulated)",
+      "role": "coordinator",
+      "algorithm": "ed25519",
+      "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d"
+    },
+    {
+      "id": "coord.b",
+      "label": "Node B (simulated)",
+      "role": "coordinator",
+      "algorithm": "ed25519",
+      "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0"
+    },
+    {
+      "id": "coord.c",
+      "label": "Node C (simulated)",
+      "role": "coordinator",
+      "algorithm": "ed25519",
+      "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch.email",
+      "label": "E-mail reply with code",
+      "kind": "email",
+      "proof": "code",
+      "carrier": "simulated"
+    },
+    {
+      "id": "ch.sms",
+      "label": "SMS reply with code",
+      "kind": "sms",
+      "proof": "code",
+      "carrier": "simulated"
+    },
+    {
+      "id": "ch.git",
+      "label": "Signed response in a Git repository",
+      "kind": "git",
+      "proof": "signature",
+      "carrier": "simulated"
+    }
+  ],
+  "recipients": [
+    {
+      "id": "rcpt.lawyer",
+      "label": "Synthetic lawyer"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc.instructions",
+      "label": "Synthetic instructions for the lawyer (no real content)",
+      "synthetic": true,
+      "manifest_digest": "sha256:4fddf214e175683a2edb5bc27f148624a2e48182b39d887e1068655c2c2a7918"
+    }
+  ],
+  "policies": [
+    {
+      "id": "policy.escalate",
+      "language": "rhai",
+      "version": "1",
+      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "type": "schedule",
+        "every": "14d",
+        "first": "2027-01-04T09:00:00Z"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Check-in challenge",
+      "spec": {
+        "type": "challenge",
+        "channels": [
+          "ch.email",
+          "ch.sms",
+          "ch.git"
+        ],
+        "purpose": "liveness"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7-day answer window",
+      "spec": {
+        "type": "window",
+        "challenge": "challenge",
+        "duration": "7d",
+        "required_confirmations": 1,
+        "min_healthy_channels": 2,
+        "duress": true
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "policy",
+      "label": "Escalation policy",
+      "spec": {
+        "type": "branch",
+        "call": {
+          "policy": "policy.escalate",
+          "function": "route"
+        },
+        "routes": [
+          "escalate",
+          "recheck",
+          "review"
+        ]
+      },
+      "ui": {
+        "x": 580,
+        "y": 300
+      }
+    },
+    {
+      "id": "friends",
+      "label": "Friends' attestation",
+      "spec": {
+        "type": "attestation",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "duration": "3d",
+        "grace": {
+          "policy": "policy.escalate",
+          "function": "grace_hours"
+        },
+        "min_grace": "1d",
+        "max_grace": "7d",
+        "contact_threshold": 1
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum",
+      "label": "2 of 3 friends",
+      "spec": {
+        "type": "quorum",
+        "attestation": "friends",
+        "threshold": 2,
+        "raise": {
+          "policy": "policy.escalate",
+          "function": "threshold"
+        }
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Human review",
+      "spec": {
+        "type": "pause",
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision"
+      },
+      "ui": {
+        "x": 760,
+        "y": 460
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "Cycle confirmed",
+      "spec": {
+        "type": "complete",
+        "result": "confirmed"
+      },
+      "ui": {
+        "x": 760,
+        "y": 60
+      }
+    },
+    {
+      "id": "missed",
+      "label": "Missed: check again next cycle",
+      "spec": {
+        "type": "complete",
+        "result": "missed"
+      },
+      "ui": {
+        "x": 760,
+        "y": 180
+      }
+    },
+    {
+      "id": "release",
+      "label": "Release the instructions to the lawyer",
+      "spec": {
+        "type": "action",
+        "effect": {
+          "type": "simulated_release",
+          "document": "doc.instructions",
+          "recipients": [
+            "rcpt.lawyer"
+          ]
+        },
+        "coordination": {
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "threshold": 2,
+          "ack_window": "1d",
+          "rounds": 2
+        },
+        "hold": "24h"
+      }
+    },
+    {
+      "id": "help",
+      "label": "Hand the instructions to the lawyer after a duress reply",
+      "spec": {
+        "type": "action",
+        "effect": {
+          "type": "simulated_release",
+          "document": "doc.instructions",
+          "recipients": [
+            "rcpt.lawyer"
+          ]
+        },
+        "coordination": {
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "threshold": 2,
+          "ack_window": "1d",
+          "rounds": 2
+        },
+        "hold": "24h",
+        "stand_down": {
+          "type": "corroborated",
+          "friends": [
+            "friend.ana",
+            "friend.ben"
+          ],
+          "threshold": 2
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "schedule",
+      "to": "challenge",
+      "on": "due"
+    },
+    {
+      "from": "challenge",
+      "to": "window",
+      "on": "issued"
+    },
+    {
+      "from": "challenge",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "window",
+      "to": "confirmed",
+      "on": "confirmed"
+    },
+    {
+      "from": "window",
+      "to": "policy",
+      "on": "elapsed"
+    },
+    {
+      "from": "window",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "policy",
+      "to": "friends",
+      "on": "escalate"
+    },
+    {
+      "from": "policy",
+      "to": "missed",
+      "on": "recheck"
+    },
+    {
+      "from": "policy",
+      "to": "review",
+      "on": "review"
+    },
+    {
+      "from": "policy",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "friends",
+      "to": "confirmed",
+      "on": "contact"
+    },
+    {
+      "from": "friends",
+      "to": "quorum",
+      "on": "collected"
+    },
+    {
+      "from": "friends",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum",
+      "to": "review",
+      "on": "unmet"
+    },
+    {
+      "from": "quorum",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum",
+      "to": "release",
+      "on": "met"
+    },
+    {
+      "from": "window",
+      "to": "help",
+      "on": "duress"
+    }
+  ],
+  "authorization": {
+    "verifier": "key.principal",
+    "digest": "sha256:e18bbe777f7763c3c1ea34f9c6327955522966b1debccabe3279c3813ba2a08b",
+    "signature": "4ae310fd2751a2e29e8e67093b120700b3067162176edd330f3f1cc2c998d5b5c1461a44858ce42be41c37dfc9e1d42c201124d26284820677c22a6226336b08"
+  }
+}

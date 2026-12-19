@@ -1,0 +1,32 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-intimate-image-blackmail-refused",
+  "title": "A request for help from another key is refused",
+  "summary": "A request for help signed by another key is refused. Without verified channel health the three-day window ends unknown and the plan pauses; nobody is told and nothing is handed over.",
+  "plan": "defense-intimate-image-blackmail",
+  "until": "4d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "2h",
+      "do": "sos",
+      "tamper": "wrong_key"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "evidence.rejected.signature_mismatch",
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.sos"
+    ]
+  }
+}

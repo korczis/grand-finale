@@ -1,0 +1,34 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-blackmail-refused",
+  "title": "A duress reply signed with another key is refused",
+  "summary": "Someone else signs the duress reply. The signature does not match the principal's key, the reply is refused, and with no verified channel health the window ends unknown: the plan pauses and hands nothing over.",
+  "plan": "defense-blackmail",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "duress",
+      "channel": "ch.git",
+      "tamper": "wrong_key"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.rejected.signature_mismatch",
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.duress",
+      "coordination.agreed"
+    ]
+  }
+}

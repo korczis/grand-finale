@@ -1520,3 +1520,53 @@ proptest! {
         }
     }
 }
+
+// ---------------------------------------------------------------------------------------------
+// 9. The defensive family (D01 to D20)
+
+/// Every defensive plan runs under semantics 2, pins its documents, carries no class D effect,
+/// and has a positive run and a refused or unknown one that meet their expectations and do not
+/// go the same way.
+#[test]
+fn every_defensive_plan_has_a_positive_and_a_refused_run() {
+    let mut plans = 0;
+    for e in std::fs::read_dir(root().join("fixtures/plans")).unwrap() {
+        let name = e.unwrap().file_name().to_string_lossy().to_string();
+        let Some(id) = name.strip_suffix(".plan.json") else {
+            continue;
+        };
+        if !id.starts_with("defense-") {
+            continue;
+        }
+        plans += 1;
+        let p = fixture(id);
+        assert_eq!(p.semantics(), 2, "{id}");
+        assert!(p
+            .documents
+            .iter()
+            .all(|d| d.synthetic && d.manifest_digest.is_some()));
+        let mut ways = Vec::new();
+        for sid in [id.to_string(), format!("{id}-refused")] {
+            let file = root().join(format!("fixtures/scenarios/{sid}.scenario.json"));
+            let s =
+                gf_engine::sim::parse_scenario(&std::fs::read_to_string(file).unwrap()).unwrap();
+            assert_eq!(s.plan, id);
+            assert!(s.expect.is_some(), "{sid}");
+            let r = run(&p, &s);
+            assert!(r.failures.is_empty(), "{sid}: {:?}", r.failures);
+            let given = effects(&r.trace);
+            if sid.ends_with("-refused") {
+                // refused or unknown: a pause, a cycle closed by the principal's own reply, or a
+                // delivery nobody can confirm
+                let unclear = has(&r.trace, "effect.delivery_unclear");
+                assert!(given.is_empty() || unclear, "{sid}: {given:?}");
+                let rejected = r.trace.events.iter().any(|e| e.kind == "rejected");
+                let paused = r.trace.status.state == "paused";
+                assert!(paused || rejected || unclear, "{sid}");
+            }
+            ways.push(rules(&r.trace).join(" "));
+        }
+        assert_ne!(ways[0], ways[1], "{id}: its two runs go the same way");
+    }
+    assert_eq!(plans, 20);
+}

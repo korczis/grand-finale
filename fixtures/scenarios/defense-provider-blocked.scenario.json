@@ -1,0 +1,70 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-provider-blocked",
+  "title": "A failed delivery falls back to the lawyer alone",
+  "summary": "After verified silence, two attestations and the hold, the dossier goes to the lawyer and the editor (simulated). The carrier reports a failure, and the declared fallback hands the same dossier to the lawyer alone, which is acknowledged.",
+  "plan": "defense-provider-blocked",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "delivery": "failed",
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1,
+      "simulated_fallback": 1
+    },
+    "rules": [
+      "effect.delivery_failed",
+      "effect.fallback",
+      "effect.fallback_acknowledged"
+    ],
+    "absent_rules": [
+      "effect.delivery_unclear"
+    ]
+  }
+}

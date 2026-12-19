@@ -1,0 +1,33 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-stalking",
+  "title": "A signed escalation tells the safe contact",
+  "summary": "The principal records an incident and escalates with a signed request for help. Once two nodes agree the safe contact gets a private notice (simulated); the chronology stays where it is.",
+  "plan": "defense-stalking",
+  "until": "2d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "sos"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1,
+      "simulated_release": 0
+    },
+    "rules": [
+      "sos.verified",
+      "window.sos",
+      "effect.simulated_safety_notice"
+    ],
+    "absent_rules": [
+      "quorum.met"
+    ]
+  }
+}

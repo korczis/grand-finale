@@ -1,0 +1,41 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-duress-reply",
+  "title": "An ordinary check-in after a duress reply does not erase the notice",
+  "summary": "The principal answers the challenge with the reply agreed for duress. An ordinary check-in half an hour later is a stand-down, but this plan's stand-down needs two friends' confirmed contact; without them it is recorded as awaiting corroboration and the private notice goes to the sister and the flatmate (simulated).",
+  "plan": "defense-duress-reply",
+  "until": "1d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "2h",
+      "do": "duress",
+      "channel": "ch.sms"
+    },
+    {
+      "cycle": 0,
+      "after": "2h30m",
+      "do": "confirm",
+      "channel": "ch.email"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1
+    },
+    "rules": [
+      "window.duress",
+      "cancel.awaiting_corroboration",
+      "coordination.agreed",
+      "effect.simulated_safety_notice"
+    ],
+    "absent_rules": [
+      "cancel.corroborated",
+      "window.confirmed"
+    ]
+  }
+}

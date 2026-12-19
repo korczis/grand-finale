@@ -1,0 +1,36 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-risky-meeting",
+  "title": "A missed return from a risky meeting tells the companion",
+  "summary": "The text-message channel is verified healthy for the whole three hours and the principal does not check in. Two nodes agree and the companion gets a private notice that contact is lost and the cause is unknown (simulated).",
+  "plan": "defense-risky-meeting",
+  "until": "1d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "3h",
+      "status": "healthy",
+      "complete": true
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1
+    },
+    "rules": [
+      "window.elapsed_healthy",
+      "coordination.agreed",
+      "effect.simulated_safety_notice"
+    ],
+    "absent_rules": [
+      "window.sos"
+    ]
+  }
+}

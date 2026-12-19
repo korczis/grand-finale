@@ -1,0 +1,81 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-custodian-pressure-refused",
+  "title": "Two revoked custodians: no agreement",
+  "summary": "Nodes A and B are revoked. Node C alone cannot meet the threshold of two, so no round agrees and the plan pauses; nothing is handed over.",
+  "plan": "defense-custodian-pressure",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1h",
+      "do": "revoke",
+      "verifier": "coord.a",
+      "by": "principal"
+    },
+    {
+      "cycle": 0,
+      "after": "1h",
+      "do": "revoke",
+      "verifier": "coord.b",
+      "by": "principal"
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.rejected.revoked",
+      "coordination.pause"
+    ],
+    "absent_rules": [
+      "coordination.agreed"
+    ]
+  }
+}

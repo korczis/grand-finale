@@ -1,0 +1,67 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-seized-phone",
+  "title": "A revoked key cannot reassure; verified silence tells the sister",
+  "summary": "From an independent device the principal revokes their own key. A day later the seized phone sends a reply signed with that key: it is refused as revoked. The channels are healthy, the window elapses and the sister gets a private notice that contact is lost (simulated).",
+  "plan": "defense-seized-phone",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1h",
+      "do": "revoke",
+      "verifier": "key.principal"
+    },
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.git"
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1
+    },
+    "rules": [
+      "revocation.accepted",
+      "evidence.rejected.revoked",
+      "window.elapsed_healthy",
+      "effect.simulated_safety_notice"
+    ],
+    "absent_rules": [
+      "window.confirmed"
+    ]
+  }
+}

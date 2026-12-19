@@ -1,0 +1,32 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-forced-disable-refused",
+  "title": "A duress reply on a channel the challenge did not use is refused",
+  "summary": "A duress reply arrives on a channel this cycle's challenge never used. It is refused; without verified channel health the window ends unknown and the plan pauses.",
+  "plan": "defense-forced-disable",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "3h",
+      "do": "duress",
+      "channel": "ch.fax"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_notify": 0
+    },
+    "rules": [
+      "evidence.rejected.channel_not_challenged",
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.duress"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-compromised-contact-refused",
+  "title": "Two revoked friends leave too few to vouch",
+  "summary": "Ana and Ben are revoked. Cyril alone attests no contact; the threshold of two is not lowered, so the quorum is unknown and the plan pauses.",
+  "plan": "defense-compromised-contact",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1h",
+      "do": "revoke",
+      "verifier": "friend.ana",
+      "by": "principal"
+    },
+    {
+      "cycle": 0,
+      "after": "1h",
+      "do": "revoke",
+      "verifier": "friend.ben",
+      "by": "principal"
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.cyril",
+      "observation": "no_contact"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "revocation.accepted",
+      "quorum.too_few_eligible"
+    ],
+    "absent_rules": [
+      "quorum.met"
+    ]
+  }
+}

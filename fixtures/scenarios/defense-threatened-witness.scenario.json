@@ -1,0 +1,30 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-threatened-witness",
+  "title": "The witness's duress reply hands the signed statement to the lawyer",
+  "summary": "A day in, the witness signs the reply agreed for duress. After the agreement and the 12-hour hold the signed statement goes to the lawyer (simulated).",
+  "plan": "defense-threatened-witness",
+  "until": "3d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "duress",
+      "channel": "ch.git"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "window.duress",
+      "corroboration.requested",
+      "effect.simulated_release"
+    ]
+  }
+}

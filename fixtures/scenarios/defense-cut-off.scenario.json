@@ -1,0 +1,49 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-cut-off",
+  "title": "An outage, then a reply: the cycle closes",
+  "summary": "E-mail and text messages are down for the first day. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence.",
+  "plan": "defense-cut-off",
+  "until": "3d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "1d",
+      "status": "down",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "1d",
+      "status": "down",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "1d2h",
+      "do": "confirm",
+      "channel": "ch.git"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_safety_notice": 0
+    },
+    "rules": [
+      "window.confirmed"
+    ],
+    "absent_rules": [
+      "window.unknown_observation"
+    ]
+  }
+}

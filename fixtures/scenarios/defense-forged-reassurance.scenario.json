@@ -1,0 +1,77 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-forged-reassurance",
+  "title": "Forged reassurances are refused and verified silence tells the flatmate",
+  "summary": "Three replies arrive in the principal's name: one without a valid code, one for another nonce, one signed by another key. All are refused. The channels are healthy, the window elapses and the flatmate gets a private notice that contact is lost (simulated).",
+  "plan": "defense-forged-reassurance",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.email",
+      "tamper": "bad_proof"
+    },
+    {
+      "cycle": 0,
+      "after": "2d",
+      "do": "confirm",
+      "channel": "ch.sms",
+      "tamper": "wrong_nonce"
+    },
+    {
+      "cycle": 0,
+      "after": "3d",
+      "do": "confirm",
+      "channel": "ch.git",
+      "tamper": "wrong_key"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1
+    },
+    "rules": [
+      "evidence.rejected.bad_code",
+      "evidence.rejected.wrong_nonce",
+      "evidence.rejected.signature_mismatch",
+      "window.elapsed_healthy",
+      "effect.simulated_safety_notice"
+    ],
+    "absent_rules": [
+      "window.confirmed"
+    ]
+  }
+}

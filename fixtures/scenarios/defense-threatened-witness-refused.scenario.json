@@ -1,0 +1,33 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-threatened-witness-refused",
+  "title": "A duress reply for another cycle is refused",
+  "summary": "A duress reply bound to the next cycle is refused in this one; the window ends unknown without health data and the plan pauses.",
+  "plan": "defense-threatened-witness",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "duress",
+      "channel": "ch.git",
+      "tamper": "wrong_cycle"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.rejected.wrong_cycle",
+      "window.unknown_observation"
+    ],
+    "absent_rules": [
+      "window.duress"
+    ]
+  }
+}

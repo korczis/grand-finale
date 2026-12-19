@@ -1,0 +1,36 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-blackmail",
+  "title": "A duress reply hands the limited bundle to the lawyer",
+  "summary": "A day into the window the principal signs the reply agreed for duress on the signature channel. It binds this cycle's nonce and the pinned plan like any reply, so it is accepted; the coordinators agree and after the 24-hour hold the limited bundle goes to the lawyer (simulated). Nothing is published.",
+  "plan": "defense-blackmail",
+  "until": "4d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "duress",
+      "channel": "ch.git"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "evidence.accepted.duress_reply",
+      "window.duress",
+      "corroboration.requested",
+      "coordination.agreed",
+      "effect.simulated_release"
+    ],
+    "absent_rules": [
+      "window.confirmed",
+      "quorum.met"
+    ]
+  }
+}
