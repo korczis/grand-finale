@@ -96,6 +96,13 @@ q = "Dozví se přítel, co je v mém plánu?"
 a = "Jeho mlčení se nepočítá jako „nezastihl jsem“. Do shody přátel se počítají jen podepsaná svědectví; když jich do termínu není dost, plán se pozastaví."
 q = "Co když přítel neodpoví vůbec?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-trusted-friend.svg"
+width = 768
+
 [extra.next]
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"

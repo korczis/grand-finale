@@ -30,6 +30,14 @@ path = ""
 label = "Simulace"
 path = "simulace/"
 
+[extra.masthead]
+dark = "gen/audience-lamplight-dark.svg"
+first = false
+focus = "right"
+height = 400
+src = "gen/audience-lamplight.svg"
+width = 640
+
 [[extra.moments]]
 at = "2027-03-05T22:30:00Z"
 date = "5. 3. 2027, 22:30"

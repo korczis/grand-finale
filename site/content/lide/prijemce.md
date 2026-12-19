@@ -109,6 +109,13 @@ q = "Dozví se příjemce předem, že je v plánu?"
 a = "V této verzi ne: simulace předává jen syntetické dokumenty. Šifrování pro konkrétního příjemce a uvolnění klíče až po shodě je popsaný návrh, ne hotová vlastnost."
 q = "Je obsah pro příjemce šifrovaný?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-recipient.svg"
+width = 768
+
 [extra.next]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"

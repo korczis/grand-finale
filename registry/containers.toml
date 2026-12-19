@@ -76,3 +76,8 @@ why = "The footer's columns carry small headings; they belong to the shell, not 
 file = "site/templates/partials/sidebar.html"
 what = "title"
 why = "The drawer's heading is as small as its links; it belongs to the shell, not to a page."
+
+[[exception]]
+file = "site/styles/app.css"
+what = ".gf-masthead-picture"
+why = "The picture of a page's head is as tall as its panel and at most about half as wide, so the text keeps its side of the panel (gf/parts/masthead.html)."

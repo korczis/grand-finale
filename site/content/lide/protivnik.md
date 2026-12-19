@@ -154,6 +154,13 @@ q = "Může útočník poslat moji starou odpověď znovu?"
 a = "Ano. Bez ověřeně zdravých kanálů se mlčení nepočítá a plán se pozastaví, dokud nepodepíšeš novou verzi. Když ji podepsat nemůžeš, účinek nenastane vůbec. Je to vědomá volba: raději pauza než omyl."
 q = "Zastaví útočník plán tím, že vyřadí kanály?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-adversary.svg"
+width = 768
+
 [extra.next]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"

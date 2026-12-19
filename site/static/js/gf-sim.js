@@ -99,16 +99,36 @@
         this.focus(true);
         this.$nextTick(() => this.follow());
       },
-      /** Beside a graph, bring the current moment of the timeline on the screen, under the
-       * controls: a long run is taller than the window. A phone follows the graph alone. */
+      /** Beside a graph, bring the current moment of the timeline into view: first inside its own
+       * box, then by bringing the player under the site's header (its controls stand at its top,
+       * so they come along), and only for a run whose drawing is taller than the screen by moving
+       * the page what is still missing. Small steps, so they are made at once. */
       follow() {
         const line = document.querySelector('[data-timeline=play] [aria-current=step]');
-        if (!line || innerWidth < 1024) return;
-        const r = line.closest('[data-when]').getBoundingClientRect();
-        const top = document.querySelector('#player [data-scrubber]').getBoundingClientRect().bottom + 16;
-        const by = r.top < top ? r.top - top : Math.max(0, r.bottom + 16 - innerHeight);
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (by) window.scrollBy({ top: by, behavior: reduce ? 'auto' : 'smooth' });
+        const box = line?.closest('[data-timeline-box]');
+        // A view that hides the player (the record, the timeline) has nothing here to follow.
+        if (!box || innerWidth < 1024 || !box.getClientRects().length) return;
+        const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const shown = () => { const l = line.getBoundingClientRect(); return l.top >= pad && l.bottom <= innerHeight; };
+        const inside = () => {
+          const b = box.getBoundingClientRect();
+          const [top, bottom] = [Math.max(b.top, pad) + 8, Math.min(b.bottom, innerHeight) - 8];
+          if (bottom <= top) return;
+          const m = line.closest('[data-when]').getBoundingClientRect();
+          const r = m.height > bottom - top ? line.getBoundingClientRect() : m;
+          const by = r.top < top ? r.top - top : Math.max(0, r.bottom - bottom);
+          if (by) box.scrollBy({ top: by, behavior: 'instant' });
+        };
+        inside();
+        if (shown()) return;
+        const player = document.querySelector('#player');
+        if (Math.abs(player.getBoundingClientRect().top - pad) > 1) {
+          player.scrollIntoView({ block: 'start', behavior: 'instant' });
+          inside();
+          if (shown()) return;
+        }
+        const l = line.getBoundingClientRect();
+        window.scrollBy({ top: l.top < pad ? l.top - pad - 8 : l.bottom - innerHeight + 8, behavior: 'instant' });
       },
       /** The next step on `node` after the current one (wrapping to the start); a node the
        * trace never reached moves nothing. A reader who walks `back` never goes forward: the run

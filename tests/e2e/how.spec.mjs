@@ -422,18 +422,19 @@ test.describe('phone', () => {
       .filter(([, r]) => r.height < 44 || r.width < 44).map(([t]) => t));
     expect(small).toEqual([]);
     await expect.poll(() => inView(page)).toBe(true);
-    // What happens now is said in the bar that stays on screen (HOW-15).
+    // What happens now is said in the controls, on the same screen as the drawing (HOW-15).
     const now = page.locator('[data-bar-now]');
     await expect(now).toContainText(kase('friend-confirms-contact', 'cs').steps[5].label);
     await expect(now).toBeInViewport();
-    // The bar never covers the drawing, and the timeline strip shows the moment it is at, also
+    // The controls stand above the drawing and never over it (owner, 2026-12-19: "ten player je
+    // rozhaprovanej je fixed"), and the timeline strip shows the moment it is at, also
     // on a small phone and at the end of a long run.
     for (const [query, size] of [['case=friend-confirms-contact&step=6', [390, 844]], ['case=no-agreement&step=18', [390, 844]], ['case=no-agreement&step=18', [375, 667]], ['case=no-agreement&step=18', [844, 390]]]) {
       await page.setViewportSize({ width: size[0], height: size[1] });
       await page.goto(`${BASE}jak-to-funguje/?${query}`);
       await ready(page);
       const box = (q) => page.locator(q).evaluate((el) => { const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }; });
-      await expect.poll(async () => (await box('[data-graph-canvas]')).bottom - (await box('[data-scrubber]')).top, `${query} ${size}`).toBeLessThanOrEqual(0);
+      await expect.poll(async () => { const [c, b] = [await box('[data-graph-canvas]'), await box('[data-scrubber]')]; return b.bottom <= c.top; }, `${query} ${size}`).toBe(true);
       await expect.poll(async () => { const c = await box('[data-moment][aria-current=step]'); return c.left >= 0 && c.right <= size[0]; }, `${query} ${size}`).toBe(true);
       await expect.poll(() => inView(page), `${query} ${size}`).toBe(true);
     }
