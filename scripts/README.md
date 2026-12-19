@@ -26,6 +26,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [cards.test.mjs](cards.test.mjs) | The cards a share preview shows: a photograph lies where the card says, a drawn card stays as drawn, and a card too heavy or without its photograph is refused. |
 | [containers.mjs](containers.mjs) | One container, and no width typed on an element (rule project.one-container): the layout of a page decides how wide a block is, so every page has one left and one right edge. |
 | [containers.test.mjs](containers.test.mjs) | The container gate (rule project.one-container): the site passes, and each thing it must refuse is refused by name. |
+| [csp.mjs](csp.mjs) | Every page carries its own Content-Security-Policy (I0495). |
+| [csp.test.mjs](csp.test.mjs) | Every page carries its own Content-Security-Policy (I0495): the policy derived from a page's inline scripts, written before its first script, and each refusal of scripts/csp.mjs --check. |
 | [deploy-gates.test.mjs](deploy-gates.test.mjs) | Production gets nothing a gate refused (I0059): the deploy of pages.yml needs the job that built the site and every other workflow, each called from pages.yml, so it also runs once on main. |
 | [e2e-engine.test.mjs](e2e-engine.test.mjs) | Every job that runs the Playwright suite builds the engine it compares the views with and names it in GF_CLI (I0208). |
 | [front-matter.mjs](front-matter.mjs) | Every page under site/content carries front matter that site/front-matter.schema.json accepts, plus what no schema can state about one page alone: no two pages share a title tag, description, social card or card text; a page's language counterpart exists and points back; the card is in the page's own language. |
