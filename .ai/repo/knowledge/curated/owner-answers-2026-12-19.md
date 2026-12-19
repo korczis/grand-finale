@@ -75,3 +75,9 @@ and answers are quoted verbatim; times are UTC.
 - Answer: "Delete (Recommended)"
 - Consequence: only `$TMPDIR/gf-fm-test-*` older than an hour are removed, so no running test
   loses its folder.
+
+## The stuck ifever.dev deploy (18:05 UTC)
+
+Asked through AskUserQuestion: "ifever.dev has been unstyled for hours. The fix (#168) is built and green, and only its short deploy job is left, waiting since 17:50 UTC behind 207 queued hosted jobs (prismatic-majordomus 99, masscan 50, my AlgoGlyph PRs 44). Your rule forbids cancelling a queued pipeline to speed up another. What should I do?"
+
+Answer: "Wait, cancel nothing". The rule holds without exception, also for a production outage: no queued run is cancelled, not even the asking session's own.
