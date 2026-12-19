@@ -1326,22 +1326,22 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vanda, vymyšlená postava, je laborantka a je jí šedesát dva let. Upozornila na chyby v měřeních a od té doby na ni někdo tlačí. Má plán, který hlídá, jestli se ozývá. Ten člověk o plánu ví. Chce, aby ho Vanda vypnula, a stojí u ní, když to dělá. Vanda se bojí, že pak už si jejího ticha nikdo nevšimne."]
+text = ["Vanda, vymyšlená postava, je laborantka a je jí šedesát dva let. Upozornila na chyby v měřeních a od té doby na ni někdo tlačí. Ten člověk ví o jejím plánu, který hlídá, jestli se ozývá, a stojí u ní, když ho Vanda musí vypnout. Vanda se bojí, že pak už si jejího ticha nikdo nevšimne."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Výzva odchází každých 14 dní třemi cestami a Vanda má 7 dní na odpověď. Vedle běžné odpovědi zná podepsanou odpověď pro nátlak. Na telefonu po ní vypadá vše jako po běžné. Stranou se ale otevře skrytá větev, která samotnému odvolání neuvěří. Musí ho podpořit dva z jejích přátel Any, Bena a Cyrila. Jinak po shodě přátel a lhůtě dostane důvěryhodná kolegyně jedinou větu: ověř změnu, než se použije."]
+text = ["Výzva odchází každých 14 dní třemi cestami a Vanda má 7 dní na odpověď. Vedle běžné odpovědi zná podepsanou odpověď pro nátlak. Telefon pak vypadá jako po běžné, ale otevře se skrytá větev, která samotnému odvolání neuvěří. Musí ho podpořit dva z jejích přátel Any, Bena a Cyrila. Jinak po shodě přátel a lhůtě dostane důvěryhodná kolegyně jedinou větu: ověř změnu, než se použije."]
 title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Vanda podepsala odpověď pro nátlak a plán ji přijal. Její cyklus uzavřel jako potvrzený. Pak Vanda podepsala odvolání, ke kterému ji donutili. Skrytá větev ho zapsala jako čekající. Ana a Ben podepsali, že ji nezastihli, a po 3 dnech se uzavřela shoda přátel. Za hodinu se shodly servery a začala lhůta. Nikdo odvolání nepodpořil. Po 6 hodinách plán zapsal simulovanou žádost pro kolegyni."]
+text = ["Vanda podepsala odpověď pro nátlak: cyklus se uzavřel jako potvrzený a vynucené odvolání čekalo ve skryté větvi. Ana a Ben podepsali, že ji nezastihli; po 3 dnech se uzavřela shoda přátel a za hodinu se shodly servery. Odvolání nikdo nepodpořil, a tak po 6hodinové lhůtě plán zapsal simulovanou žádost pro kolegyni."]
 title = "Co se stalo"
 
 [[extra.sheet.parts]]
 key = "limit"
-text = ["Plán nátlak nepozná a nikoho neobviňuje. Kdyby Vanda odpověď pro nátlak nepodepsala, odvolání by platilo hned. Kdo drží její telefon a zná plán, obě odpovědi rozezná. Kdo má její klíč i ji, může podepsat novou verzi plánu. Ověření pak záleží jen na kolegyni. Plán Vandu neochrání."]
+text = ["Plán nátlak nepozná a nikoho neobviňuje. Kdyby Vanda odpověď pro nátlak nepodepsala, odvolání by platilo hned. Kdo drží její telefon a zná plán, obě odpovědi rozezná. Kdo má její klíč i ji, může podepsat novou verzi plánu. Plán Vandu neochrání."]
 title = "Kde záruka končí"
 
 [extra.sheet.run]

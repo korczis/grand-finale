@@ -1326,7 +1326,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vanda, a made-up character, is a lab technician of sixty-two. She pointed out errors in some measurements, and since then someone has been leaning on her. That person knows about her check-in plan and stands beside her while she switches it off. She fears nobody would then notice her silence."]
+text = ["Vanda, a made-up character, is a lab technician of sixty-two. Since she pointed out errors in some measurements, someone has been leaning on her. That person knows her check-in plan and stands beside her while she switches it off, so that nobody would notice her silence."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
@@ -1336,7 +1336,7 @@ title = "How the plan is set"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Vanda signed the duress reply and the plan accepted it. It closed her cycle as confirmed. Her forced stand-down only waited on the sealed track. Ana and Ben signed that they could not reach her, and after 3 days the friends' quorum closed. Within an hour the nodes agreed and the hold began. Nobody backed the stand-down. After 6 hours the plan recorded a simulated request to the colleague."]
+text = ["Vanda signed the duress reply: her cycle closed as confirmed and the forced stand-down waited on the sealed track. Ana and Ben signed they could not reach her; the friends' quorum closed after 3 days, the nodes an hour later. Nobody backed the stand-down, so after the 6-hour hold the colleague got a simulated request."]
 title = "What happened"
 
 [[extra.sheet.parts]]

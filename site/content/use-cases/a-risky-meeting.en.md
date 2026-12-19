@@ -912,7 +912,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Kristýna, a made-up character, runs a carpentry workshop and is looking for a cheap van. She knows the seller only from messages. The seller wanted to meet somewhere quiet; Kristýna insisted on a café. She does not want to tie anyone up for her whole morning. She only wants someone to notice her silence if she does not check in after the meeting."]
+text = ["Kristýna, a made-up character, runs a carpentry workshop and is looking for a cheap van. She knows the seller only from messages. The seller wanted to meet somewhere quiet; Kristýna insisted on a café. She only wants someone to notice her silence if she does not check in after the meeting."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
@@ -922,7 +922,7 @@ title = "How the plan is set"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Kristýna did not answer the challenge. The report on the text-message gateway covered the whole window and was complete. At 13:00 the plan recorded verified silence and opened a round for the nodes. Nodes A and B confirmed it at 14:00, and the third was not needed. Olga got a simulated notice. Had Kristýna signed an answer in Git before it went out, the plan would have cancelled it. Had she sent a signed SOS, nobody would have waited for the window to end."]
+text = ["Kristýna did not answer the challenge. The report on the text-message gateway covered the whole window and was complete. At 13:00 the plan recorded verified silence and opened a round for the nodes. Nodes A and B confirmed it at 14:00, and the third was not needed. Olga got a simulated notice. Had Kristýna signed an answer in Git before it went out, the plan would have cancelled it."]
 title = "What happened"
 
 [[extra.sheet.parts]]
