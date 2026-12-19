@@ -20,6 +20,7 @@ acceptance_criteria:
   - "Transport: a browser's WebAuthn assertion; the test configuration is proven to reach the emulator, never a provider"
   - "Failure: validation, denied, transient, permanent, unavailable, rate limited, timed out and unknown outcome each have a test, and an unknown outcome is held, never retried blindly"
   - "Inbound: replay, duplicate, other cycle, other purpose, late, expired, revoked and an unreliable sender clock are refused or held, and routine activity never counts as a confirmation"
+  - "Signature counter (ADR 0020 decision 10): the connector keeps each credential's last signCount; an assertion whose non-zero counter does not rise above it is held as a possible cloned authenticator, a synced passkey's constant 0 is recorded as such, and both cases have a test"
   - "Contract suite, unit, property and integration tests run every line and branch it adds, with the denominator recorded"
   - "Lean: the obligations it instantiates are named and bound to the Rust transition by a shared trace"
   - "Surfaces: CLI, API, MCP, WebMCP, editor palette and its documentation page show it from the registry, and a scenario uses it"

@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 127
+count = 128
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -784,6 +784,11 @@ title = "O projektu"
 description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
 path = "o-projektu/clanek/"
 title = "Ticho není důkaz: návrh a ověření Grand Finale"
+
+[[extra.groups.items]]
+description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
+path = "o-projektu/autor/"
+title = "Autor"
 
 [[extra.groups]]
 at = "lide/"
