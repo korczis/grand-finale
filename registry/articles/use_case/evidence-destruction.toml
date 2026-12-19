@@ -1,0 +1,168 @@
+# Pressure to destroy evidence (D11): the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Ulož do plánu jednu uzavřenou verzi záznamů a zapiš si, kdy jsi ji podepsal.",
+  "Vyber správce úschovy, který nepatří pod tvého vedoucího ani pod tvou firmu.",
+  "Rozmysli si, co uděláš, když tě někdo donutí podepsat odvolání. Plán to nepozná.",
+  "Nový záznam přidej jen novou podepsanou verzí plánu, nikdy ne potichu.",
+  "Originály chraň jinak. Plán má jen kopii a mazání ve firmě nezastaví.",
+]
+en.checklist = [
+  "Put one closed version of the records into the plan, and note when you signed it.",
+  "Choose a custodian who does not answer to your manager or to your firm.",
+  "Think about what you will do if someone forces you to sign a stand-down. The plan cannot tell.",
+  "Add a new record only through a new signed revision of the plan, never quietly.",
+  "Protect the originals in some other way. The plan holds a copy and cannot stop deletion at work.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Verze zapečetěná podpisem"
+en.title = "A version sealed by a signature"
+cs.body = """
+Nejdůležitější chvíle tohoto běhu nastala dřív, než běh začal. Když Šimon podepsal plán, stal se jeho součástí otisk archivu. Od té chvíle plán zná jen tuhle jednu verzi. Cokoli se pak ve vodárně stane se soubory, na ni to nemá vliv.
+
+Kdyby někdo archiv v plánu po podpisu vyměnil, plán by neprošel kontrolou podpisu a neběžel by. To hlídá [ověřování dokladů](feature:evidence-verification). Správce úschovy proto na konci dostal přesně to, co Šimon podepsal. Ne novější soubor, ne opravenou tabulku.
+
+Pro Šimona to má praktický důsledek. Na verzi, kterou podepsal, se může spolehnout, i kdyby ve vodárně zmizelo všechno ostatní. Zároveň ji ale nemůže tiše vylepšit. Každá změna znamená nový podpis plánu a s ním nový otisk.
+
+Otisk ale dokazuje jen to, že se verze nezměnila. Nedokazuje, že měření bylo správné, ani že vedoucí jednal špatně. To musí posoudit lidé, kteří k tomu mají znalosti a pravomoc. Plán o vině nerozhoduje. Dělá jen to jedno, co mu Šimon svěřil: předá verzi, kterou dostal, tomu, koho Šimon určil.
+"""
+en.body = """
+The most important moment of this run came before the run began. When Šimon signed the plan, the digest of the archive became part of it. From then on the plan knows only that one version. Whatever then happens to the files at the water works has no effect on it.
+
+Had anybody swapped the archive in the plan after signing, the plan would have failed its signature check and would not run. That is what [evidence verification](feature:evidence-verification) watches over. So in the end the custodian got exactly what Šimon had signed. Not a newer file, not a corrected table.
+
+For Šimon this has a practical consequence. He can rely on the version he signed, even if everything else at the water works vanished. But he also cannot quietly improve that version. Every change means signing the plan again, and with it a new digest.
+
+The digest, though, proves only that the version did not change. It does not prove that the measurement was right, nor that the manager acted wrongly. That must be judged by people with the knowledge and the power to do so. The plan makes no decision about guilt. It does only the one thing Šimon entrusted to it: it hands the version it was given to the person Šimon named.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Proč plán postupoval tak pomalu"
+en.title = "Why the plan moved so slowly"
+cs.body = """
+Výzva odešla jako vždy po 14 dnech, jak určují [pravidelné výzvy](feature:regular-challenges). Šimon měl 7 dní na odpověď a žádnou nedal. Všechny tři cesty přitom fungovaly. Plán tedy věděl, že odpověď nepřišla. Proč, to nevěděl a ani nehádal.
+
+Pak se zeptal přátel. Ana podepsala den po konci okna, že Šimona nezastihla, Ben o 6 hodin později. Plán ještě počkal, až uplynou 3 dny pro přátele. Teprve potom se do hodiny shodly dva ze tří serverů.
+
+Až potom začala lhůta 72 hodin. Je delší než v jiných plánech, a to schválně. Archiv nikam nespěchá, kdežto Šimon pod tlakem může potřebovat čas, aby se ke klíči vůbec dostal. Každý krok musel mít doklad, jak žádá [bezpečná cesta k účinku](rule:safe-path-to-action). Chybějící doklad by plán zastavil.
+
+Pomalost tu není chyba. Každý den navíc je den, kdy může Šimon zasáhnout. Plán, který by jednal rychle, by mu tuhle možnost vzal, a s ní i rozhodnutí o vlastní práci.
+
+Teprve po lhůtě dostal správce úschovy archiv, a to jen v simulaci. Tímhle jediným účinkem běh skončil.
+"""
+en.body = """
+The challenge went out after 14 days as always, as [regular check-ins](feature:regular-challenges) set out. Šimon had 7 days to answer and gave none. All three ways worked all the same. So the plan knew that no answer had come. Why, it did not know, and it did not guess.
+
+Then it asked the friends. On the day after the window, Ana signed that she could not find Šimon, and Ben followed 6 hours later. The plan still waited for the 3 days for friends to pass. Only then did two of the three nodes agree, within the hour.
+
+Only then did the 72-hour hold begin. It is longer than in other plans, and on purpose. The archive is in no hurry, whereas Šimon under pressure may need time just to get to his key. Every step needed evidence, as [a safe path to an effect](rule:safe-path-to-action) demands. A missing piece would have stopped the plan.
+
+The slowness here is not a fault. Each extra day is a day in which Šimon can step in. A plan that acted fast would take that chance from him, and with it the decision about his own work.
+
+Only after the hold did the custodian get the archive, and only in a simulation. With this single effect the run ended.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co se kdo dozvěděl"
+en.title = "What each person found out"
+cs.body = """
+Ana, Ben a Cyril nevědí nic o vodě ani o limitu. Dostali jen prosbu, aby se Šimonovi ozvali. Nevědí, že nějaký archiv existuje. To je dobře: koho nikdo nezná, na toho nikdo netlačí. Přátelé tak nemusí nic tajit, protože nic nevědí.
+
+Správce úschovy dostal jedinou věc, podepsanou verzi archivu. Vodárna, vedoucí ani úřady z plánu nedostali nic. Plán nic nezveřejnil a nikoho neobvinil. Co se s archivem stane dál, je na správci a na lidech, kterým ho případně ukáže. Jak se s doklady na tomhle webu zachází, shrnuje téma [o důkazech](topic:evidence).
+
+Originály ve vodárně plán nevidí a neochrání. Kdyby je někdo smazal, plán se to nedozví a nijak tomu nezabrání. Uchová jen tu kopii, kterou Šimon podepsal.
+
+Jedno ale správce nedostal: vysvětlení. Plán mu nepošle dopis o tom, proč archiv přišel. Šimon proto se správcem mluvil předem, aby věděl, co dostane a co s tím má dělat.
+
+A proč Šimon zmlkl, zůstalo všem neznámé. Plán to neví a nic o tom netvrdí. Provozovatel plánu vidí, kdy který podpis přišel, ale ne, co je v archivu.
+"""
+en.body = """
+Ana, Ben and Cyril know nothing about the water or the limit. They were only asked to get in touch with Šimon. They do not know that an archive exists. That is good: nobody presses a person nobody knows about. So the friends have nothing to hide, because they know nothing.
+
+The custodian got one thing, the signed version of the archive. The water works, the manager and the authorities got nothing from the plan. The plan published nothing and accused nobody. What happens to the archive next is up to the custodian and to whoever they may show it to. How this site treats records is summed up in the topic [about evidence](topic:evidence).
+
+The plan does not see the originals at the water works and does not protect them. If someone deleted them, the plan would not learn of it and could do nothing about it. It keeps only the copy Šimon signed.
+
+One thing the custodian did not get: an explanation. The plan sends no letter about why the archive came. So Šimon talked to the custodian beforehand, so that they knew what they would get and what to do with it.
+
+And why Šimon fell silent stayed unknown to everyone. The plan has no idea and makes no claim about it. The operator of the plan can see when each signature came, but not what the archive holds.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Podvrh nic nezmění, donucení ano"
+en.title = "A forgery changes nothing, coercion does"
+cs.body = """
+Představ si, že druhý den přijde odpověď s neplatným kódem. Plán ji odmítne a cyklus běží dál, jako by nepřišla. Platí totiž, že cyklus zavře jen [vědomá odpověď](rule:deliberate-confirmation) se správným kódem. Kdyby pak nikdo z přátel nepodepsal, kvórum by chybělo a plán by se zastavil. Hlavní běh si můžeš [projít krok za krokem](simulation:evidence-destruction) a porovnat, kde by se cesty rozdělily.
+
+Stejně dopadne odvolání s cizím klíčem. Plán ho odmítne a předání proběhne, protože [doklad platí jen pro svůj plán, cyklus a klíč](rule:evidence-binding). Proč přesně plán něco odmítl, vysvětluje návod [o odmítnutých dokladech](guide:refusal-explained).
+
+Jiné je to s donucením. Když Šimona někdo přinutí, aby odvolání podepsal vlastním klíčem, plán předání zastaví. Nátlak nepozná, protože ho nepozná žádný podpis. Tohle je hranice, kterou plán nepřekročí, a Šimon o ní musí vědět předem.
+
+Co s tím může Šimon udělat? Delší lhůta nepomůže. Může se ale předem domluvit se správcem, že archiv dostane jinou cestou, kdyby se Šimon náhle odmlčel nebo choval podivně. Taková domluva je mimo plán a plán o ní neví. Ani ona není ochrana před vším, je to jen další cesta v záloze.
+"""
+en.body = """
+Imagine that on the second day a reply comes with an invalid code. The plan refuses it, and the cycle runs on as if it had not come. For only [a deliberate confirmation](rule:deliberate-confirmation) with the right code closes a cycle. Had none of the friends signed after that, the quorum would have been missing and the plan would have stopped. [Walk through the main run](simulation:evidence-destruction) and compare where the paths would split.
+
+A stand-down signed with a stranger's key ends the same way. The plan refuses it and the handover goes ahead, because [evidence counts only for its own plan, cycle and key](rule:evidence-binding). Why exactly the plan refused something is explained in the guide [on refused evidence](guide:refusal-explained).
+
+Coercion is another matter. If someone makes Šimon sign a stand-down with his own key, the plan stops the handover. It cannot recognise the pressure, because no signature can show it. That is a line the plan will not cross, and Šimon must know about it beforehand.
+
+What can Šimon do about it? A longer hold does not help. But he can agree beforehand with the custodian on another way to pass on the archive, should Šimon suddenly go quiet or act strangely. Such an agreement lies outside the plan, and the plan knows nothing of it. Nor is it protection against everything; it is just one more road kept in reserve.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak si nastavit vlastní úschovu"
+en.title = "How to set up your own custody"
+cs.body = """
+Rozhodni, co je jedna verze. Šimon uložil záznamy k určitému dni a podepsal je. Novější měření do ní nepřidal potichu. Když chce archiv doplnit, podepíše novou verzi plánu, a tím i nový otisk.
+
+Pak lhůta. Šimon zvolil 72 hodin, protože pod tlakem může trvat, než se ke klíči dostane. Během ní stačí jeho podepsané odvolání nebo odpověď podepsaná jeho klíčem a předání se zastaví. Samotný kód ze SMS nestačí, protože ho spočítá každý, kdo má plán. Jak na to, ukazuje návod [jak cyklus odvolat](guide:stand-down) a pravidlo o [lhůtě a odvolání](rule:hold-and-stand-down).
+
+Správce vyber mimo dosah svého vedoucího. Nemusí být právník, ale musí unést, že jednou dostane něco, o co nežádal. Měl by také vědět, co s tím smí a nesmí dělat.
+
+Řekni také přátelům, co jejich podpis znamená. Nepodepisují, že se Šimonovi něco stalo. Podepisují jen to, že se s ním nespojili. Víc z jejich podpisu plán nevyvozuje. Čím jasněji to řekneš teď, tím méně otázek bude později.
+
+Než plán spustíš, vyzkoušej ho. [Simulátor s virtuálním časem](feature:simulator) projde celý cyklus za pár vteřin. Lekce [proč je potvrzení doklad](lesson:confirmation-is-evidence) vysvětlí, proč plán nevěří dojmům. Další situace z měření a výzkumu najdeš u [výzkumníků](audience:researchers). Dnes všechno běží jen v simulaci a skutečné adaptéry nic nepředávají.
+"""
+en.body = """
+Decide what one version is. Šimon stored the records as of a certain day and signed them. He did not quietly add newer measurements to it. If he wants to extend the archive, he signs a new revision of the plan, and with it a new digest.
+
+Then the hold. Šimon chose 72 hours, because under pressure it may take him a while to get to his key. During it, his signed stand-down or an answer signed with his key is enough to stop the handover. A code by SMS alone is not, because anyone holding the plan can compute it. How to do that is shown in the guide on [how to stand a cycle down](guide:stand-down) and in the rule about [the hold and the stand-down](rule:hold-and-stand-down).
+
+Pick a custodian outside your manager's power. They need not be a lawyer, but they must be able to cope with getting, one day, something they never asked for. They should also know what they may and may not do with it.
+
+Tell your friends, too, what their signature means. They do not sign that something has happened to Šimon. They sign only that they did not manage to get in touch with him. The plan draws nothing more from it. The more clearly you say it now, the fewer questions there will be later.
+
+Before you start the plan, try it out. The [simulator with virtual time](feature:simulator) runs a whole cycle in a few seconds. The lesson on [why a confirmation is evidence](lesson:confirmation-is-evidence) explains why the plan does not trust impressions. More situations from measurement and research are with the [researchers](audience:researchers). Today everything runs only in simulation and the real adapters hand nothing over.
+"""
+
+[[question]]
+cs.q = "Zabrání plán tomu, aby někdo záznamy smazal?"
+en.q = "Does the plan stop anyone from deleting the records?"
+cs.a = "Ne. Plán nemá přístup k originálům a nijak je nechrání. Uchová jen kopii, kterou Šimon podepsal, a tu předá správci. Mazání ve vodárně musí Šimon řešit jinak, třeba s pomocí člověka, kterému věří."
+en.a = "No. The plan has no access to the originals and does not protect them. It keeps only the copy Šimon signed and hands it to the custodian. Deletion at the water works is something Šimon must deal with in another way, perhaps with the help of someone he trusts."
+
+[[question]]
+cs.q = "Dokazuje otisk, že vedoucí jednal špatně?"
+en.q = "Does the digest prove that the manager did wrong?"
+cs.a = "Nedokazuje. Otisk říká jen to, že správce dostal tutéž verzi, kterou Šimon podepsal. Neříká, že měření bylo správné, ani kdo za co odpovídá. To posoudí lidé, kteří k tomu mají pravomoc."
+en.a = "It does not. The digest says only that the custodian got the same version Šimon signed. It does not say that the measurement was right, nor who is responsible for what. That is for people with the power to judge it."
+
+[[question]]
+cs.q = "Co když Šimon odvolá a pak toho lituje?"
+en.q = "What if Šimon stands it down and then regrets it?"
+cs.a = "Cyklus je pak zastavený a znovu se neotevře. Plán ale běží dál a příští výzva odejde podle plánu. Šimon může archiv předat i sám, bez plánu, kdykoli se rozhodne. Plán je pro dobu, kdy to udělat nemůže."
+en.a = "The cycle is then stopped and does not open again. The plan itself goes on, and the next challenge goes out on schedule. Šimon can also hand over the archive himself, without the plan, whenever he decides to. The plan is for a time when he cannot."
+
+[[question]]
+cs.q = "Proč má lhůta zrovna 72 hodin?"
+en.q = "Why is the hold exactly 72 hours?"
+cs.a = "Protože Šimon odhadl, za jak dlouho se ke klíči dostane i ve zlé situaci. Archiv nespěchá, takže delší čekání nic nepokazí. Kratší by mu mohlo vzít poslední šanci předání zastavit."
+en.a = "Because Šimon estimated how long it would take him to get to his key even in a bad situation. The archive is in no hurry, so a longer wait spoils nothing. A shorter one might take away his last chance to stop the handover."

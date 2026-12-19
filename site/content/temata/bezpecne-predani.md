@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 56
+count = 66
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -275,9 +275,33 @@ path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.groups.items]]
+description = "Když dopravce nahlásí, že předání selhalo, plán nic neopakuje naslepo. Pošle jen to, co Radmila předem podepsala jako zálohu: tutéž složku jen právničce."
+path = "scenare/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.groups.items]]
+description = "Když je jeden ze tří správců pod tlakem, Zdeněk jeho klíč odvolá. Plán dál chce shodu dvou serverů a podpis počítá, až když ho pokryjí úplná data o odvoláních."
+path = "scenare/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.groups.items]]
 description = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
 path = "scenare/"
 title = "Scénáře"
+
+[[extra.groups]]
+at = "simulace/"
+title = "Simulace"
+
+[[extra.groups.items]]
+description = "Nátlak na zničení důkazů: archiv v úschově: počet kroků 19, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/natlak-na-zniceni-dukazu/"
+title = "Simulace: Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.groups.items]]
+description = "Blokace poskytovatele: když předání selže: počet kroků 21, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/blokace-poskytovatele/"
+title = "Simulace: Blokace poskytovatele: když předání selže"
 
 [[extra.groups]]
 at = "funkce/"
@@ -365,17 +389,12 @@ path = "konektory/predani/skupina/zverejneni/"
 title = "Skupina: Zveřejnění · Konektory předání"
 
 [[extra.groups.items]]
-description = "Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto hodnotou: 7."
-path = "konektory/predani/co-dela/upozorneni/"
-title = "Co dělá: upozornění · Konektory předání"
-
-[[extra.groups.items]]
 description = "Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh. Konektory předání s touto hodnotou: 12."
 path = "konektory/predani/co-dela/soukrome-doruceni/"
 title = "Co dělá: soukromé doručení · Konektory předání"
 
 [[extra.groups.items]]
-description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory předání s touto hodnotou: 12."
+description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory předání s touto hodnotou: 7."
 path = "konektory/predani/stav/popsano/"
 title = "Stav: popsáno · Konektory předání"
 
@@ -415,7 +434,7 @@ path = "konektory/predani/archiv-zdrojoveho-kodu/"
 title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
 
 [[extra.groups.items]]
-description = "Popsáno. Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
+description = "Simulováno. Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
 path = "konektory/predani/upozorneni-tymu/"
 title = "Upozornění týmu, když se člen přestane ozývat"
 
@@ -445,7 +464,7 @@ path = "konektory/predani/delegace-cloudoveho-disku/"
 title = "Přístup blízkých ke složce na cloudovém disku"
 
 [[extra.groups.items]]
-description = "Popsáno. Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
+description = "Simulováno. Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
 path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
 title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
 
@@ -536,6 +555,11 @@ at = "udalosti/"
 title = "Události"
 
 [[extra.groups.items]]
+description = "Co se v cyklu zapisuje do deníku: nová výzva, odpověď, hlášení o kanálu, svědectví, shoda, ochranná lhůta i odmítnutý důkaz."
+path = "udalosti/"
+title = "Události"
+
+[[extra.groups.items]]
 description = "Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným termínem potvrdit, že vidí stejný stav deníku. Bez shody se plán pozastaví."
 path = "udalosti/kolo-shody-uzlu/"
 title = "Kolo shody koordinátorů: všichni musí vidět totéž"
@@ -544,6 +568,36 @@ title = "Kolo shody koordinátorů: všichni musí vidět totéž"
 description = "Po shodě koordinátorů běží předem daná lhůta. Až do jejího konce včetně tvé podepsané odvolání nebo platná pozdní odpověď všechno zastaví."
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.groups.items]]
+description = "Platná odpověď pod nátlakem otevře vlastní stopu. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se zapečetěná stopa"
+
+[[extra.groups.items]]
+description = "Podepsaná žádost o pomoc ukončí okno hned a vede jen k soukromému upozornění, které plán předem jmenuje. Plán bez té cesty ji jen zapíše."
+path = "udalosti/zadost-o-pomoc/"
+title = "Přišla podepsaná žádost o pomoc"
+
+[[extra.groups.items]]
+description = "Na cestě po odpovědi pod nátlakem zastaví odvolání předání jen spolu s potvrzením přátel, kteří s dotyčným mluvili. Samotné čeká."
+path = "udalosti/potvrzene-odvolani/"
+title = "Odvolání, které musí potvrdit přátelé"
+
+[[extra.groups.items]]
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+path = "udalosti/odvolany-klic/"
+title = "Klíč byl odvolán"
+
+[[extra.groups.items]]
+description = "Účinek se připraví, po lhůtě předá simulovanému doručovateli a ten ohlásí potvrzení, selhání, nebo nejasný stav. Nejasné se naslepo neopakuje."
+path = "udalosti/zprava-o-doruceni/"
+title = "Zpráva o doručení simulovaného účinku"
+
+[[extra.groups.items]]
+description = "Engine odmítne akci, které cesta nebo třída účinku nedovoluje to, co chce: upozornění po neověřeném stavu, zveřejnění bez politiky, předání přes hranici třídy."
+path = "udalosti/pojistka-odmitla/"
+title = "Pojistka plánu akci odmítla"
 
 [[extra.groups]]
 at = "api/"
@@ -601,6 +655,10 @@ title = "Digitální pozůstalost, kterou máš pod kontrolou"
 [[extra.read_in]]
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.read_in]]
+path = "scenare/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
 
 [[extra.read_in]]
 path = "konektory/"

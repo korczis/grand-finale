@@ -94,6 +94,42 @@ id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
 
+[[extra.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+id = "stand-down-corroborated"
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
+
+[[extra.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
+[[extra.items]]
+description = "After the hold the simulated carrier reports an acknowledgment, a failure or that it does not know. An unclear delivery is never retried blindly."
+id = "delivery-reported"
+path = "en/activity/delivery-reported/"
+title = "A delivery report of the simulated effect"
+
+[[extra.items]]
+description = "The engine refuses an action its path or class does not allow: a wrong notice after an unverified state, a publication without its policy, a crossed boundary."
+id = "safety-refusal"
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
+
 [[extra.kinds]]
 count = 7
 key = "people"
@@ -113,7 +149,7 @@ name = "Feedback"
 path = "en/feedback/"
 
 [[extra.kinds]]
-count = 12
+count = 18
 key = "activity"
 name = "Activity"
 path = "en/activity/"
@@ -124,9 +160,9 @@ path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.tags]]
 id = "trusted-people"
@@ -134,7 +170,7 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 +++

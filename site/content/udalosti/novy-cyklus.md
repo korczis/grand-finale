@@ -23,7 +23,7 @@ motives = ["Pevný rytmus znamená, že nikdo nemusí hádat, kdy se plán ozve:
 og_alt = "Začíná nový cyklus: plán se ozve podle rozvrhu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Každý cyklus začíná ve chvíli, kterou určuje tvůj plán. Zápis o jeho začátku je…"
 og_image = "social/cs/activity-cycle-opened.jpg"
 path = "udalosti/novy-cyklus/"
-position = [1, 12]
+position = [1, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Začíná nový cyklus: plán se ozve podle rozvrhu · Grand Finale"
@@ -107,10 +107,10 @@ path = "udalosti/vyzva-vydana/"
 title = "Výzva vydána: plán se ptá, jestli jsi v pořádku"
 
 [extra.prev]
-description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem plán odmítne a ve stopě uvede, proč."
-id = "evidence-rejected"
-path = "udalosti/dukaz-odmitnut/"
-title = "Důkaz odmítnut: záznam, který plán nepočítá"
+description = "Engine odmítne akci, které cesta nebo třída účinku nedovoluje to, co chce: upozornění po neověřeném stavu, zveřejnění bez politiky, předání přes hranici třídy."
+id = "safety-refusal"
+path = "udalosti/pojistka-odmitla/"
+title = "Pojistka plánu akci odmítla"
 
 [[extra.read_in]]
 path = "pro-koho/na-cestach-bez-doprovodu/"

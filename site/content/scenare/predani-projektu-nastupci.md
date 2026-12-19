@@ -898,6 +898,10 @@ nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "st
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
 
 [[extra.read_in]]
+path = "scenare/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
+
+[[extra.read_in]]
 path = "scenare/"
 title = "Scénáře"
 

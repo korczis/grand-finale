@@ -922,6 +922,14 @@ path = "scenare/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.read_in]]
+path = "scenare/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.read_in]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.read_in]]
 path = "scenare/"
 title = "Scénáře"
 

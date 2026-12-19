@@ -23,7 +23,7 @@ motives = ["Chceš, aby rozhodnutí na konci okna bylo předvídatelné a dalo s
 og_alt = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na konci okna plán rozhodne jen podle toho, co do té doby přijal…"
 og_image = "social/cs/activity-window-closed.jpg"
 path = "udalosti/okno-skoncilo/"
-position = [6, 12]
+position = [6, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
@@ -195,6 +195,14 @@ path = "scenare/po-jizde-se-neozval/"
 title = "Po jízdě na motorce se neozval"
 
 [[extra.read_in]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.read_in]]
+path = "scenare/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.read_in]]
 path = "scenare/"
 title = "Scénáře"
 
@@ -255,6 +263,12 @@ description = "Záznam o tom, jestli kanál fungoval a doručoval úplně. Jen s
 id = "channel-health-recorded"
 path = "udalosti/stav-kanalu/"
 title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+
+[[extra.related.items]]
+description = "Podepsaná žádost o pomoc ukončí okno hned a vede jen k soukromému upozornění, které plán předem jmenuje. Plán bez té cesty ji jen zapíše."
+id = "help-request-received"
+path = "udalosti/zadost-o-pomoc/"
+title = "Přišla podepsaná žádost o pomoc"
 
 [[extra.related.items]]
 description = "Podepsaná odpověď na čerstvou výzvu, která dorazí v okně, okno potvrdí. Rozhoduje, kdy ji plán přijal, ne čas, který uvádí odesílatel."

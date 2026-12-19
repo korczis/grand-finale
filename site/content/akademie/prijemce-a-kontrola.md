@@ -327,6 +327,18 @@ path = "pro-koho/na-cestach-bez-doprovodu/"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
 
 [[extra.read_in]]
+path = "scenare/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.read_in]]
+path = "scenare/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.read_in]]
+path = "scenare/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.read_in]]
 path = "konektory/predani/"
 title = "Konektory předání"
 

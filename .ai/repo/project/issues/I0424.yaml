@@ -1,0 +1,25 @@
+id: I0424
+milestone: M017
+title: "Recovery key: a way back after the principal revokes their own key"
+slug: recovery-key
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A plan under semantics 2 names a recovery key that may sign the next revision after the principal's key is revoked, so a seized phone (D13) has a way back: a new key, a new signed revision, the old revocation kept. validate_revision accepts a revision signed by the recovery key only after a revocation of the principal's key."
+why: "Review B2/M1 and D13 (I0415): after a self-revocation the principal can no longer confirm, cancel, send an SOS or sign a revision; ADR 0019 decision 7 states it."
+scope:
+  - "crates/gf-model/src/validate.rs"
+  - "crates/gf-engine/src/eval.rs"
+  - "crates/gf-engine/tests/defense.rs"
+  - ".ai/repo/adrs/0019-defensive-scenarios-semantics-v2.md"
+depends_on: [I0400]
+acceptance_criteria:
+  - "A revision signed by the recovery key after a self-revocation validates; before it, it is refused"
+  - "The D13 run shows the way back and is pinned"
+  - "No recovery key lowers a quorum or reaches class D"
+validation:
+  - "cargo test -p gf-engine -p gf-model"
+evidence_required:
+  - "the red test of the gap and its pinned run"
+created_at: 2026-12-19
+updated_at: 2026-12-19

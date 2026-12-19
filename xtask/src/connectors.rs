@@ -2214,8 +2214,8 @@ mod tests {
         );
     }
 
-    /// The engine can publish and notify, but no example ever does, so what depends on it alone is
-    /// described and not simulated.
+    /// The engine can publish, but no example ever does, so what depends on it alone is described
+    /// and not simulated; a notice and an SOS are simulated because a defensive example gives them.
     #[test]
     fn an_effect_is_simulated_only_when_a_fixture_scenario_gives_it() {
         let mut reg = Registry::load(&root()).unwrap();
@@ -2233,15 +2233,22 @@ mod tests {
             c.simulated_by = vec![by.into()];
             derive(reg, &c, &proven_index(reg)).status
         };
+        // No example publishes, so what depends on publishing alone stays described.
+        let (id, by) = ("static-website", "effect.simulated_publish");
+        assert!(!reg.exercised.contains(by), "{by}");
+        assert_eq!(status(&reg, id, by), "documented", "{id}");
+        reg.exercised.insert(by.into());
+        assert_eq!(status(&reg, id, by), "simulated", "{id}");
+        // The defensive scenarios send a notice and route a verified SOS (I0402): what depends on
+        // those is simulated, and only because a fixture gives it.
         for (id, by) in [
             ("email-message", "effect.simulated_notify"),
-            ("static-website", "effect.simulated_publish"),
             ("email-check-in", "evidence.sos"),
         ] {
-            assert!(!reg.exercised.contains(by), "{by}");
-            assert_eq!(status(&reg, id, by), "documented", "{id}");
-            reg.exercised.insert(by.into());
+            assert!(reg.exercised.contains(by), "{by}");
             assert_eq!(status(&reg, id, by), "simulated", "{id}");
+            reg.exercised.remove(by);
+            assert_eq!(status(&reg, id, by), "documented", "{id}");
         }
     }
 
@@ -2256,12 +2263,19 @@ mod tests {
             .filter(|c| c.family == "release" && statuses(&reg)[c.id.as_str()] == "simulated")
             .map(|c| c.id.clone())
             .collect();
+        // A release hands over its documents; a defensive notice (I0402) simulates the notice
+        // connectors of the release family.
         assert_eq!(
             by_release,
             [
                 "infrastructure-runbook",
+                "team-escalation",
                 "private-document-handover",
-                "photo-video-delivery"
+                "photo-video-delivery",
+                "email-message",
+                "sms-retrieval-notice",
+                "secure-messenger-notice",
+                "team-notification"
             ]
         );
         for id in [

@@ -332,6 +332,14 @@ path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.read_in]]
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.read_in]]
+path = "en/use-cases/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.read_in]]
 path = "en/connectors/detection/"
 title = "Detection connectors"
 

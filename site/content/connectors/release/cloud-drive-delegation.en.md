@@ -365,10 +365,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team notification"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 

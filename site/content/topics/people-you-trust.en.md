@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 125
+count = 152
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -313,6 +313,66 @@ description = "A stand-down signed before its cycle begins stops nothing. The sa
 path = "en/use-cases/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.groups.items]]
+description = "Ivana signs the reply agreed for duress and her phone shows a confirmation. After the friends, the nodes and a 24-hour hold, only her lawyer gets a bundle (simulated)."
+path = "en/use-cases/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.groups.items]]
+description = "Vanda sends the duress reply, then a coerced stand-down. That alone is not enough: after the friends and a 6-hour hold a colleague is asked to verify it (simulated)."
+path = "en/use-cases/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.groups.items]]
+description = "Hynek is silent for 7 days on ways that work, and two friends sign that they could not reach him. After the nodes and the hold, his lawyer gets instructions (simulated)."
+path = "en/use-cases/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.groups.items]]
+description = "Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells her sister. The diary stays with her, and silence alone starts nothing."
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.groups.items]]
+description = "If Radek stays silent on ways shown to work and two friends sign it, his finished text goes to an editor and a lawyer. His sources go to nobody."
+path = "en/use-cases/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.groups.items]]
+description = "Bohdana prepares a limited bundle of records for independent counsel. It goes only after verified silence, two signatures and a check of revoked keys."
+path = "en/use-cases/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.groups.items]]
+description = "Šimon deposits a signed version of his measurement records. A custodian gets it only after verified silence, two signatures and a 72-hour hold."
+path = "en/use-cases/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.groups.items]]
+description = "Irena agrees a reply for duress. If she sends it, her phone shows a confirmation. After the friends, nodes and a 12-hour hold, her lawyer gets her statement (simulated)."
+path = "en/use-cases/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.groups.items]]
+description = "Miroslav revokes the key of a friend who may have lost it. Ana can then confirm or trigger nothing, the plan asks her nothing, and the threshold of two stays."
+path = "en/use-cases/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.groups.items]]
+description = "When the carrier reports a failed delivery, the plan repeats nothing blindly. It sends only the fallback Radmila signed: the same dossier, to her lawyer alone."
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.groups.items]]
+description = "When a custodian is under pressure, Zdeněk revokes his key. The plan still needs two nodes, and a signature counts only once complete revocation data covers it."
+path = "en/use-cases/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.groups.items]]
+description = "When Teodora verifiably does not answer, her colleague Iveta gets one message with instructions bounded to 14 days. The plan gives her no access and no authority."
+path = "en/use-cases/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
@@ -366,6 +426,61 @@ title = "Simulation: Handing a project to a named successor"
 description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/planned-absence/"
 title = "Simulation: A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.items]]
+description = "Blackmail: a duress reply and a bundle for a lawyer: 23 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/blackmail/"
+title = "Simulation: Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.groups.items]]
+description = "Forced switch-off: a coerced stand-down is not enough: 25 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/forced-to-switch-protection-off/"
+title = "Simulation: Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.groups.items]]
+description = "Detention: limited instructions for a lawyer: 18 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/detention/"
+title = "Simulation: Detention: limited instructions for a lawyer"
+
+[[extra.groups.items]]
+description = "Journalist under pressure: text to the editor: 19 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/journalist-under-pressure/"
+title = "Simulation: Journalist under pressure: text to the editor"
+
+[[extra.groups.items]]
+description = "Whistleblower: one bundle to independent counsel: 23 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/whistleblower/"
+title = "Simulation: Whistleblower: one bundle to independent counsel"
+
+[[extra.groups.items]]
+description = "Pressure to destroy evidence: archive in custody: 19 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/pressure-to-destroy-evidence/"
+title = "Simulation: Pressure to destroy evidence: archive in custody"
+
+[[extra.groups.items]]
+description = "Threatened witness: statement to the lawyer: 24 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/threatened-witness/"
+title = "Simulation: Threatened witness: statement to the lawyer"
+
+[[extra.groups.items]]
+description = "A contact at risk: a revoked key keeps the threshold: 19 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/trusted-contact-at-risk/"
+title = "Simulation: A contact at risk: a revoked key keeps the threshold"
+
+[[extra.groups.items]]
+description = "A blocked provider: when a delivery fails: 21 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/a-blocked-provider/"
+title = "Simulation: A blocked provider: when a delivery fails"
+
+[[extra.groups.items]]
+description = "Pressure on a custodian: the threshold does not drop: 22 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/pressure-on-a-custodian/"
+title = "Simulation: Pressure on a custodian: the threshold does not drop"
+
+[[extra.groups.items]]
+description = "Temporary delegation: instructions with an end date: 18 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/temporary-delegation/"
+title = "Simulation: Temporary delegation: instructions with an end date"
 
 [[extra.groups.items]]
 description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
@@ -642,12 +757,12 @@ path = "en/connectors/release/status/proposed/"
 title = "Status: proposed · Release connectors"
 
 [[extra.groups.items]]
-description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 12."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 7."
 path = "en/connectors/release/status/documented/"
 title = "Status: documented · Release connectors"
 
 [[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 3."
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 8."
 path = "en/connectors/release/status/simulated/"
 title = "Status: simulated · Release connectors"
 
@@ -702,6 +817,11 @@ path = "en/connectors/release/reversibility/revocable/"
 title = "Reversibility: revocable · Release connectors"
 
 [[extra.groups.items]]
+description = "Once it happens, it cannot be undone: the message is sent, the content is out. So: strict conditions and a hold. Release connectors with this value: 30."
+path = "en/connectors/release/reversibility/irreversible/"
+title = "Reversibility: irreversible · Release connectors"
+
+[[extra.groups.items]]
 description = "Simulated. Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
 path = "en/connectors/detection/trusted-friend-attestation/"
 title = "Friends you trust confirm whether they reached you"
@@ -732,7 +852,7 @@ path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
-description = "Documented. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
+description = "Simulated. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
 path = "en/connectors/release/team-notification/"
 title = "A Slack or Discord notice to your team when you drop out"
 
@@ -891,6 +1011,21 @@ description = "After the friends' window the plan counts how many distinct frien
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[[extra.groups.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.groups.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
+
+[[extra.groups.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
 [[extra.others]]
 description = "What counts as your answer that you are well, and why a login or an opened link is not enough."
 path = "en/topics/confirmation/"
@@ -938,6 +1073,10 @@ title = "What a friend sees when asked to confirm"
 [[extra.read_in]]
 path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.read_in]]
+path = "en/use-cases/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
 
 [[extra.read_in]]
 path = "en/connectors/detection/trusted-friend-attestation/"

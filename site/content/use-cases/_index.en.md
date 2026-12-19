@@ -17,7 +17,7 @@ title_tag = "Use cases · Grand Finale"
 view = "overview"
 
 [extra.article]
-characters = 8429
+characters = 9286
 checklist = ["Decide which ending you would like to see and which one you want to avoid.", "Pick one scenario from each of those two piles, no more.", "Before you play it, write down on paper how you think it will end.", "Find the step after which the ending no longer changed, and say who took it.", "Read in the table of variations what it would have taken to change it.", "Show the scenario to the person who would play the friend in it."]
 minutes = 9
 outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories", "https://digital-strategy.ec.europa.eu/en/policies/112"]
@@ -90,6 +90,86 @@ title = "An evening walk home: one notice and nothing more"
 [[extra.article.links]]
 path = "en/use-cases/no-answer-after-a-ride/"
 title = "No answer after a motorcycle ride"
+
+[[extra.article.links]]
+path = "en/use-cases/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.article.links]]
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.article.links]]
+path = "en/use-cases/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.article.links]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.article.links]]
+path = "en/use-cases/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.article.links]]
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.article.links]]
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.article.links]]
+path = "en/use-cases/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.article.links]]
+path = "en/use-cases/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.article.links]]
+path = "en/use-cases/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.article.links]]
+path = "en/use-cases/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.article.links]]
+path = "en/use-cases/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.article.links]]
+path = "en/use-cases/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.article.links]]
+path = "en/use-cases/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.article.links]]
+path = "en/use-cases/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.article.links]]
+path = "en/use-cases/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.article.links]]
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.article.links]]
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.article.links]]
+path = "en/use-cases/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.article.links]]
+path = "en/use-cases/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.article.links]]
 path = "en/features/simulator/"
@@ -180,6 +260,13 @@ body = """
 - [Two people close to Mai get a notice](/grand-finale/en/use-cases/evening-walk-home/). The plan asks no friends and there is no hold.
 - [Jonas is not back from his ride by one](/grand-finale/en/use-cases/no-answer-after-a-ride/), and seven minutes between two signatures decide about the notice.
 
+**The defensive [scenarios](/grand-finale/en/glossary/#scenario) D01 to D20.** Here the plan detects nothing by itself. It starts from an agreed reply, a request for help, a signature or [verified silence](/grand-finale/en/glossary/#verified-silence), and all of it is simulated:
+
+- Personal protection: [Ivana sends the duress reply](/grand-finale/en/use-cases/blackmail/), [Dominik asks for help](/grand-finale/en/use-cases/blackmail-with-intimate-images/), [Vašek replies under duress](/grand-finale/en/use-cases/a-reply-under-duress/), [Kristýna does not come back from a meeting](/grand-finale/en/use-cases/a-risky-meeting/), [two friends stand behind Hynek](/grand-finale/en/use-cases/detention/), [Nikola keeps a diary](/grand-finale/en/use-cases/stalking/) and [Pavla leaves home](/grand-finale/en/use-cases/a-safe-departure/).
+- Evidence: [Radek's text for the newsroom](/grand-finale/en/use-cases/journalist-under-pressure/), [Bohdana's bundle for counsel](/grand-finale/en/use-cases/whistleblower/), [Šimon's archive](/grand-finale/en/use-cases/pressure-to-destroy-evidence/) and [Irena's statement](/grand-finale/en/use-cases/threatened-witness/).
+- Identities and access: [Vanda is pressed to switch protection off](/grand-finale/en/use-cases/forced-to-switch-protection-off/), [Ema's phone is seized](/grand-finale/en/use-cases/stolen-or-seized-phone/), [Leoš's account is taken over](/grand-finale/en/use-cases/taken-over-account/), [Miroslav's contact is at risk](/grand-finale/en/use-cases/trusted-contact-at-risk/) and [Věra gets forged reassurances](/grand-finale/en/use-cases/forged-reassurance/).
+- Operational resilience: [Igor is cut off](/grand-finale/en/use-cases/cut-off-from-communication/), [Radmila's provider fails](/grand-finale/en/use-cases/a-blocked-provider/), [Zdeněk's custodian is under pressure](/grand-finale/en/use-cases/pressure-on-a-custodian/) and [Teodora hands her work over for a while](/grand-finale/en/use-cases/temporary-delegation/).
+
 Pairs tell you the most. Jana and Petra pass the same checks, and one signature at the end makes all the difference. For Vít and Amira alike the first round of servers fails, but Amira gets her network back. Be careful with Petra's forgeries and Tomáš's automatic tools. They are not what stopped the plan, it merely did not count them. It stopped because no friend signed. Had two friends signed that they could not make contact, the run would have gone on to the servers, forgeries and all.
 
 The two Kláras teach something too. The late answer counted, the early [stand-down](/grand-finale/en/glossary/#stand-down) did not. So earlier does not mean safer: the plan counts only what belongs to a [cycle](/grand-finale/en/glossary/#cycle) that is already running."""
@@ -188,7 +275,7 @@ title = "Three endings and who brought them about"
 
 [[extra.article.sections]]
 body = """
-Nobody sat down and wrote these endings. The author entered only a plan and some events: when an answer came, when a gateway failed, who signed. The conclusion was computed by a [simulator with a clock of its own](/grand-finale/en/features/simulator/). Play a [scenario](/grand-finale/en/glossary/#scenario) ten times and it will end the same way ten times. That is what lets it show you what a single change has caused.
+Nobody sat down and wrote these endings. The author entered only a plan and some events: when an answer came, when a gateway failed, who signed. The conclusion was computed by a [simulator with a clock of its own](/grand-finale/en/features/simulator/). Play a scenario ten times and it will end the same way ten times. That is what lets it show you what a single change has caused.
 
 All the runs also keep the same order and never skip a step. First the question, then [the window for an answer](/grand-finale/en/activity/window-closed/), and after it a check that there was a working way to you. Only then do other people and servers get their turn. So on every page you can spot the place where the run parted from the one you already know.
 
@@ -337,6 +424,146 @@ path = "en/use-cases/evening-walk-home/"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
 title = "An evening walk home: one notice and nothing more"
+
+[[extra.items]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+path = "en/use-cases/blackmail/"
+state = "awaiting"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.items]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+path = "en/use-cases/blackmail-with-intimate-images/"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.items]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+path = "en/use-cases/a-reply-under-duress/"
+state = "awaiting"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.items]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+path = "en/use-cases/forced-to-switch-protection-off/"
+state = "awaiting"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.items]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+path = "en/use-cases/a-risky-meeting/"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.items]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+path = "en/use-cases/detention/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.items]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+path = "en/use-cases/stalking/"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.items]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+path = "en/use-cases/a-safe-departure/"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.items]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+path = "en/use-cases/journalist-under-pressure/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.items]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+path = "en/use-cases/whistleblower/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.items]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+path = "en/use-cases/pressure-to-destroy-evidence/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.items]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+path = "en/use-cases/threatened-witness/"
+state = "awaiting"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.items]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+path = "en/use-cases/stolen-or-seized-phone/"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.items]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+path = "en/use-cases/taken-over-account/"
+state = "awaiting"
+state_label = "Contact confirmed; the cycle has closed"
+title = "A taken-over account: one way is not enough"
+
+[[extra.items]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+path = "en/use-cases/trusted-contact-at-risk/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.items]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+path = "en/use-cases/forged-reassurance/"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.items]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, and his brother learns only that contact cannot be verified."
+path = "en/use-cases/cut-off-from-communication/"
+state = "effected"
+state_label = "The simulated notice ran; the plan has ended"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.items]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+path = "en/use-cases/a-blocked-provider/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.items]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+path = "en/use-cases/pressure-on-a-custodian/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.items]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+path = "en/use-cases/temporary-delegation/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Temporary delegation: instructions with an end date"
 
 [[extra.tags]]
 id = "handover"

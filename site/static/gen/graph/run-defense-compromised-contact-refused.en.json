@@ -1,0 +1,252 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "Ana: Key revoked: it signs nothing from now on",
+      "id": "step-3:window",
+      "outcome": "+1h",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "step-4",
+      "from_label": "Ben: Key revoked: it signs nothing from now on",
+      "id": "step-4:window",
+      "outcome": "+1h",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "challenge",
+      "from_label": "A trusted contact at risk: Challenge issued (simulated)",
+      "id": "challenge:window",
+      "outcome": "+7d",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "window",
+      "from_label": "Verified silence: channels healthy all window",
+      "id": "window:policy",
+      "outcome": "+7d",
+      "to": "policy",
+      "to_label": "The rule: ask the friends"
+    },
+    {
+      "from": "policy",
+      "from_label": "The rule: ask the friends",
+      "id": "policy:friends",
+      "outcome": "+7d",
+      "to": "friends",
+      "to_label": "Registered friends asked"
+    },
+    {
+      "from": "step-9",
+      "from_label": "Cyril: A friend attests: no contact",
+      "id": "step-9:friends.2",
+      "outcome": "+8d",
+      "to": "friends.2",
+      "to_label": "The friends' window ends"
+    },
+    {
+      "from": "friends",
+      "from_label": "Registered friends asked",
+      "id": "friends:friends.2",
+      "outcome": "+10d",
+      "to": "friends.2",
+      "to_label": "The friends' window ends"
+    },
+    {
+      "from": "friends.2",
+      "from_label": "The friends' window ends",
+      "id": "friends.2:quorum",
+      "outcome": "+10d",
+      "to": "quorum",
+      "to_label": "Too few friends left after revocation: the threshold stays"
+    },
+    {
+      "from": "quorum",
+      "from_label": "Too few friends left after revocation: the threshold stays",
+      "id": "quorum:review",
+      "outcome": "+10d",
+      "to": "review",
+      "to_label": "The plan pauses"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A trusted contact at risk: Challenge issued (simulated)",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A trusted contact at risk: Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Ana: Key revoked: it signs nothing from now on",
+      "outcomes": [
+        "+1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Ana: Key revoked: it signs nothing from now on",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-4",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Ben: Key revoked: it signs nothing from now on",
+      "outcomes": [
+        "+1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Ben: Key revoked: it signs nothing from now on",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Verified silence: channels healthy all window",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Verified silence: channels healthy all window",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "policy",
+      "kind": "branch",
+      "kind_name": "A rule decides",
+      "kind_text": "Your rule picks one of the routes set in advance; any failure means unknown.",
+      "label": "The rule: ask the friends",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The rule: ask the friends",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "Registered friends asked",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Registered friends asked",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "friends",
+      "id": "step-9",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Cyril: A friend attests: no contact",
+      "outcomes": [
+        "+8d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Cyril: A friend attests: no contact",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends.2",
+      "kind": "attestation",
+      "kind_name": "The friends' replies",
+      "kind_text": "What came of the friends' answers that arrived in time.",
+      "label": "The friends' window ends",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The friends' window ends",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "quorum",
+      "kind": "quorum",
+      "kind_name": "Did enough friends confirm?",
+      "kind_text": "The plan counts the friends who signed that they could not reach you. The plan and its rule say how many are enough.",
+      "label": "Too few friends left after revocation: the threshold stays",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Too few friends left after revocation: the threshold stays",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "The plan pauses",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan pauses",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-compromised-contact-refused",
+  "schema": "grand-finale.graph/v1"
+}

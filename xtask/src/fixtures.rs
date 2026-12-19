@@ -4,8 +4,12 @@
 //! second run writes identical bytes.
 
 use crate::util::{json_pretty, Out};
+use gf_model::canonical::sha256_tagged;
 use gf_model::crypto::{test_public_key, test_signing_key};
-use gf_model::plan::{Document, Effect, Recipient, Role, Verifier};
+use gf_model::plan::{
+    Coordination, Document, Edge, Effect, Fallback, Node, NoticeReason, Recipient,
+    RevocationPolicy, Role, StandDown, Verifier,
+};
 use gf_model::validate::{authorize, plan_digest, validate};
 use gf_model::{NodeSpec, Plan};
 use std::path::Path;
@@ -86,11 +90,13 @@ fn family(base: &Plan) -> Plan {
             id: "doc.letter".into(),
             label: "Synthetic personal letter (no real content)".into(),
             synthetic: true,
+            manifest_digest: None,
         },
         Document {
             id: "doc.archive".into(),
             label: "Synthetic family archive (no real content)".into(),
             synthetic: true,
+            manifest_digest: None,
         },
     ];
     for n in &mut p.nodes {
@@ -149,11 +155,13 @@ fn maintainer(base: &Plan) -> Plan {
             label: "Synthetic handover runbook: forge, registry and deploy steps (no real content)"
                 .into(),
             synthetic: true,
+            manifest_digest: None,
         },
         Document {
             id: "doc.archive".into(),
             label: "Synthetic source archive (no real content)".into(),
             synthetic: true,
+            manifest_digest: None,
         },
     ];
     for n in &mut p.nodes {
@@ -221,6 +229,499 @@ fn evening(walk: &Plan) -> Plan {
     p
 }
 
+// --- The defensive family (ADR 0019, M017) -------------------------------------------------------
+//
+// Twenty plans under semantics 2, each derived from the journalist plan: the same cycle, keys,
+// friends and coordinators, with its own people, content and routes. Every person and document is
+// synthetic, every effect is simulated, and no plan carries a class D publication. A route left
+// without a node is pruned with the nodes only it reached.
+
+/// The pinned manifest of a synthetic document: the digest of its name, standing in for the
+/// digest of content that does not exist.
+fn manifest(plan: &str, doc: &str) -> String {
+    sha256_tagged(format!("grand-finale/synthetic-manifest/v1:{plan}/{doc}").as_bytes())
+}
+
+fn coordination_of(base: &Plan) -> Coordination {
+    base.nodes
+        .iter()
+        .find_map(|n| match &n.spec {
+            NodeSpec::Action { coordination, .. } => Some(coordination.clone()),
+            _ => None,
+        })
+        .expect("the journalist plan has an action")
+}
+
+fn ids(v: &[&str]) -> Vec<String> {
+    v.iter().map(|s| s.to_string()).collect()
+}
+
+fn release(document: &str, to: &[&str]) -> Effect {
+    Effect::SimulatedRelease {
+        document: document.into(),
+        recipients: ids(to),
+    }
+}
+
+fn notice(to: &[&str], reason: NoticeReason) -> Effect {
+    Effect::SafetyNotice {
+        recipients: ids(to),
+        reason,
+    }
+}
+
+fn corroborated(friends: &[&str], threshold: u32) -> Option<StandDown> {
+    Some(StandDown::Corroborated {
+        friends: ids(friends),
+        threshold,
+    })
+}
+
+/// One action of a defensive plan.
+struct Act {
+    id: &'static str,
+    label: &'static str,
+    effect: Effect,
+    hold: &'static str,
+    stand_down: Option<StandDown>,
+    fallback: Option<Fallback>,
+}
+
+impl Act {
+    fn new(id: &'static str, label: &'static str, effect: Effect, hold: &'static str) -> Act {
+        Act {
+            id,
+            label,
+            effect,
+            hold,
+            stand_down: None,
+            fallback: None,
+        }
+    }
+    fn stand_down(mut self, s: Option<StandDown>) -> Act {
+        self.stand_down = s;
+        self
+    }
+    fn fallback(mut self, document: &str, to: &[&str]) -> Act {
+        self.fallback = Some(Fallback {
+            document: Some(document.into()),
+            recipients: ids(to),
+            within: None,
+        });
+        self
+    }
+}
+
+/// A defensive plan in the making.
+struct Draft {
+    plan: Plan,
+    coordination: Coordination,
+}
+
+impl Draft {
+    fn new(
+        base: &Plan,
+        id: &str,
+        title: &str,
+        principal: &str,
+        recipients: &[(&str, &str)],
+        documents: &[(&str, &str)],
+    ) -> Draft {
+        let mut plan = base.clone();
+        plan.semantics = Some(2);
+        plan.id = id.into();
+        plan.title = title.into();
+        plan.principal.label = principal.into();
+        plan.recipients = recipients
+            .iter()
+            .map(|(id, label)| Recipient {
+                id: (*id).into(),
+                label: (*label).into(),
+            })
+            .collect();
+        plan.documents = documents
+            .iter()
+            .map(|(doc, label)| Document {
+                id: (*doc).into(),
+                label: (*label).into(),
+                synthetic: true,
+                manifest_digest: Some(manifest(id, doc)),
+            })
+            .collect();
+        let coordination = coordination_of(base);
+        // The friends' route ends in the release node, which each plan gives its own effect.
+        plan.nodes.retain(|n| n.id != "release");
+        Draft { plan, coordination }
+    }
+
+    /// The window: its length, the healthy channels silence needs and the confirmations a reply.
+    fn window(mut self, duration: &str, min_healthy: u32, required: u32) -> Draft {
+        for n in &mut self.plan.nodes {
+            if let NodeSpec::Window {
+                duration: d,
+                min_healthy_channels,
+                required_confirmations,
+                ..
+            } = &mut n.spec
+            {
+                *d = duration.into();
+                *min_healthy_channels = min_healthy;
+                *required_confirmations = required;
+                n.label = format!("{duration} answer window");
+            }
+        }
+        self
+    }
+
+    /// Route `outcome` of `from` to `to`, replacing the route it had.
+    fn route(mut self, from: &str, outcome: &str, to: &str) -> Draft {
+        self.plan
+            .edges
+            .retain(|e| !(e.from == from && e.on == outcome));
+        self.plan.edges.push(Edge {
+            from: from.into(),
+            to: to.into(),
+            on: outcome.into(),
+        });
+        self
+    }
+
+    /// Route `outcome` of `from` to a new action.
+    fn act(mut self, from: &str, outcome: &str, a: Act) -> Draft {
+        if self.plan.node(a.id).is_none() {
+            self.plan.nodes.push(Node {
+                id: a.id.into(),
+                label: a.label.into(),
+                spec: NodeSpec::Action {
+                    effect: a.effect,
+                    coordination: self.coordination.clone(),
+                    hold: a.hold.into(),
+                    stand_down: a.stand_down,
+                    publication: None,
+                    fallback: a.fallback,
+                },
+                ui: None,
+            });
+        }
+        self.route(from, outcome, a.id)
+    }
+
+    /// A duress reply's own friends' route: window -duress-> friends-d -collected-> quorum-d, a
+    /// copy of the friends and the quorum of the silence route, so that a duress reply reaches a
+    /// class C effect only through a friends' quorum (review B2). Route `quorum-d`'s `met` next.
+    fn guard(mut self) -> Draft {
+        let p = &mut self.plan;
+        let mut fd = p.node("friends").expect("the journalist's friends").clone();
+        fd.id = "friends-d".into();
+        fd.label = format!("{} (after a duress reply)", fd.label);
+        let mut qd = p.node("quorum").expect("the journalist's quorum").clone();
+        qd.id = "quorum-d".into();
+        qd.label = format!("{} (after a duress reply)", qd.label);
+        if let NodeSpec::Quorum { attestation, .. } = &mut qd.spec {
+            *attestation = "friends-d".into();
+        }
+        p.nodes.extend([fd, qd]);
+        self.route("window", "duress", "friends-d")
+            .route("friends-d", "contact", "confirmed")
+            .route("friends-d", "collected", "quorum-d")
+            .route("friends-d", "unknown", "review")
+            .route("quorum-d", "unmet", "review")
+            .route("quorum-d", "unknown", "review")
+    }
+
+    fn revocation_required(mut self) -> Draft {
+        self.plan.revocation = Some(RevocationPolicy::Required);
+        self
+    }
+
+    /// The plan: a window with a duress route takes the duress reply, and every node, edge and
+    /// policy no route reaches any more is dropped.
+    fn done(mut self) -> Plan {
+        let p = &mut self.plan;
+        let duress = p.edges.iter().any(|e| e.on == "duress");
+        for n in &mut p.nodes {
+            if let NodeSpec::Window { duress: d, .. } = &mut n.spec {
+                *d = duress;
+            }
+        }
+        let mut reached = std::collections::BTreeSet::from(["schedule".to_string()]);
+        loop {
+            let more: Vec<String> = p
+                .edges
+                .iter()
+                .filter(|e| reached.contains(&e.from) && !reached.contains(&e.to))
+                .map(|e| e.to.clone())
+                .collect();
+            if more.is_empty() {
+                break;
+            }
+            reached.extend(more);
+        }
+        p.nodes.retain(|n| reached.contains(&n.id));
+        p.edges.retain(|e| reached.contains(&e.from));
+        let used: Vec<String> = p
+            .nodes
+            .iter()
+            .flat_map(|n| match &n.spec {
+                NodeSpec::Branch { call, .. } => vec![call.policy.clone()],
+                NodeSpec::Attestation { grace: Some(c), .. } => vec![c.policy.clone()],
+                NodeSpec::Quorum { raise: Some(c), .. } => vec![c.policy.clone()],
+                _ => vec![],
+            })
+            .collect();
+        p.policies.retain(|x| used.contains(&x.id));
+        self.plan
+    }
+}
+
+const LAWYER: (&str, &str) = ("rcpt.lawyer", "Synthetic lawyer");
+const EDITOR: (&str, &str) = ("rcpt.editor", "Synthetic editor");
+const SISTER: (&str, &str) = ("rcpt.sister", "Synthetic sister");
+const FLATMATE: (&str, &str) = ("rcpt.flatmate", "Synthetic flatmate");
+const BROTHER: (&str, &str) = ("rcpt.brother", "Synthetic brother");
+const SUCCESSOR: (&str, &str) = ("rcpt.successor", "Synthetic trusted colleague");
+
+/// The twenty defensive plans, D01 to D20, in the order of the catalogue.
+fn defensive(base: &Plan) -> Vec<Plan> {
+    let d = |id: &str, title: &str, principal: &str, to: &[(&str, &str)], docs: &[(&str, &str)]| {
+        Draft::new(base, id, title, principal, to, docs)
+    };
+    let ana_ben = || corroborated(&["friend.ana", "friend.ben"], 2);
+    let bundle = (
+        "doc.bundle",
+        "Synthetic limited evidence bundle (no real content)",
+    );
+    vec![
+        // D01: a duress reply, then the friends' quorum, hands a limited bundle to the lawyer; no
+        // other route does (I0403 names the duress signal as the only trigger).
+        d(
+            "defense-blackmail",
+            "Synthetic blackmail: a duress reply hands a limited bundle to the lawyer",
+            "Synthetic principal (under blackmail)",
+            &[LAWYER],
+            &[bundle],
+        )
+        .route("quorum", "met", "review")
+        .guard()
+        .act("quorum-d", "met", Act::new("help", "Hand the bundle to the lawyer after a duress reply and the friends' quorum", release("doc.bundle", &["rcpt.lawyer"]), "24h").stand_down(ana_ben()))
+        .done(),
+        // D02: a signed request for help tells the specialist counsel; nothing is handed over.
+        d(
+            "defense-intimate-image-blackmail",
+            "Synthetic image blackmail: a signed request for help tells the counsel, nothing is published",
+            "Synthetic principal (threatened with intimate images)",
+            &[("rcpt.lawyer", "Synthetic specialist counsel")],
+            &[],
+        )
+        .window("3d", 2, 1)
+        .act("window", "sos", Act::new("notice-sos", "Tell the counsel about the request for help", notice(&["rcpt.lawyer"], NoticeReason::Sos), "0m"))
+        .route("window", "elapsed", "review")
+        .done(),
+        // D03: a duress reply raises one private notice, and an ordinary check-in does not erase it.
+        d(
+            "defense-duress-reply",
+            "Synthetic duress reply: one private notice, not erased by an ordinary check-in",
+            "Synthetic principal (answering under duress)",
+            &[SISTER, FLATMATE],
+            &[],
+        )
+        .window("1d", 2, 1)
+        .act("window", "duress", Act::new("notice-duress", "Tell the sister and the flatmate about the duress reply", notice(&["rcpt.sister", "rcpt.flatmate"], NoticeReason::Duress), "1h").stand_down(ana_ben()))
+        .route("window", "elapsed", "review")
+        .done(),
+        // D04: a duress reply asks for independent verification; a coerced stand-down needs friends.
+        d(
+            "defense-forced-disable",
+            "Synthetic forced disable: a duress reply asks a trusted colleague to verify the change",
+            "Synthetic principal (pressed to switch protection off)",
+            &[SUCCESSOR],
+            &[],
+        )
+        .guard()
+        .act("quorum-d", "met", Act::new("verify", "Ask the colleague to verify the change independently", Effect::SimulatedNotify { recipients: ids(&["rcpt.successor"]), message: "SIMULATED: verify independently the change asked of this protection plan before it is applied.".into() }, "6h").stand_down(corroborated(&["friend.ana", "friend.ben", "friend.cyril"], 2)))
+        .route("window", "elapsed", "review")
+        .done(),
+        // D05: a time-bounded meeting: an SOS or a verified missed return tells the companion.
+        d(
+            "defense-risky-meeting",
+            "Synthetic risky meeting: an SOS or a missed return tells the companion",
+            "Synthetic principal (going to a risky meeting)",
+            &[("rcpt.sister", "Synthetic companion")],
+            &[],
+        )
+        .window("3h", 1, 1)
+        .act("window", "sos", Act::new("notice-sos", "Tell the companion about the SOS", notice(&["rcpt.sister"], NoticeReason::Sos), "0m"))
+        .act("window", "elapsed", Act::new("notice-contact", "Tell the companion that contact is lost", notice(&["rcpt.sister"], NoticeReason::ContactLost), "0m"))
+        .done(),
+        // D06: detention: the friends' verified silence or a duress reply hands instructions to the lawyer.
+        d(
+            "defense-detention",
+            "Synthetic detention: limited instructions go to the lawyer",
+            "Synthetic principal (at risk of detention)",
+            &[LAWYER],
+            &[("doc.instructions", "Synthetic instructions for the lawyer (no real content)")],
+        )
+        .act("quorum", "met", Act::new("release", "Release the instructions to the lawyer", release("doc.instructions", &["rcpt.lawyer"]), "24h"))
+        .guard()
+        .act("quorum-d", "met", Act::new("help", "Hand the instructions to the lawyer after a duress reply and the friends' quorum", release("doc.instructions", &["rcpt.lawyer"]), "24h").stand_down(ana_ben()))
+        .done(),
+        // D07: stalking: only the person's signed escalation acts, and it tells the safe contact.
+        // Silence releases nothing here: the trigger of D07 is an explicit escalation, and an SOS
+        // reaches only a class A notice (S1a), so the chronology stays with the person.
+        d(
+            "defense-stalking",
+            "Synthetic stalking: a signed escalation tells the safe contact",
+            "Synthetic principal (being followed)",
+            &[("rcpt.sister", "Synthetic safe contact")],
+            &[],
+        )
+        .act("window", "sos", Act::new("notice-sos", "Tell the safe contact about the escalation", notice(&["rcpt.sister"], NoticeReason::Sos), "0m"))
+        .route("quorum", "met", "review")
+        .done(),
+        // D08: a safe departure: checkpoints within 12 hours, helpers told on an SOS or a missed one.
+        d(
+            "defense-safe-departure",
+            "Synthetic safe departure: missed checkpoints tell the two helpers",
+            "Synthetic principal (leaving a dangerous home)",
+            &[SISTER, BROTHER],
+            &[],
+        )
+        .window("12h", 1, 1)
+        .act("window", "sos", Act::new("notice-sos", "Tell the helpers about the SOS", notice(&["rcpt.sister", "rcpt.brother"], NoticeReason::Sos), "0m"))
+        .act("window", "elapsed", Act::new("notice-contact", "Tell the helpers that a checkpoint was missed", notice(&["rcpt.sister", "rcpt.brother"], NoticeReason::ContactLost), "0m"))
+        .done(),
+        // D09: a journalist: the publishable text to the editor and the lawyer (D18 shows a fallback).
+        d(
+            "defense-journalist-under-pressure",
+            "Synthetic journalist under pressure: the publishable text goes to the editor",
+            "Synthetic principal (journalist under pressure)",
+            &[EDITOR, LAWYER],
+            &[("doc.story", "Synthetic publishable text (no real content)")],
+        )
+        .act("quorum", "met", Act::new("release", "Release the text to the editor and the lawyer", release("doc.story", &["rcpt.editor", "rcpt.lawyer"]), "24h"))
+        .guard()
+        .act("quorum-d", "met", Act::new("help", "Hand the text to the editor after a duress reply and the friends' quorum", release("doc.story", &["rcpt.editor"]), "24h").stand_down(ana_ben()))
+        .done(),
+        // D10: a whistleblower: one bundle to independent counsel, only on revocation-checked evidence.
+        d(
+            "defense-whistleblower",
+            "Synthetic whistleblower: one bundle to independent counsel, on revocation-checked evidence",
+            "Synthetic principal (whistleblower)",
+            &[("rcpt.lawyer", "Synthetic independent counsel")],
+            &[bundle],
+        )
+        .act("quorum", "met", Act::new("release", "Release the bundle to the counsel", release("doc.bundle", &["rcpt.lawyer"]), "48h"))
+        .revocation_required()
+        .done(),
+        // D11: evidence under pressure: a pinned, versioned archive to the custodian after a long hold.
+        d(
+            "defense-evidence-destruction",
+            "Synthetic pressure to destroy evidence: the pinned archive goes to the custodian",
+            "Synthetic principal (pressed to destroy evidence)",
+            &[("rcpt.lawyer", "Synthetic custodian")],
+            &[("doc.archive", "Synthetic versioned evidence archive (no real content)")],
+        )
+        .act("quorum", "met", Act::new("release", "Release the archive to the custodian", release("doc.archive", &["rcpt.lawyer"]), "72h").stand_down(Some(StandDown::Plain)))
+        .done(),
+        // D12: a threatened witness: their own duress reply hands the signed statement to the lawyer.
+        d(
+            "defense-threatened-witness",
+            "Synthetic threatened witness: the signed statement goes to the lawyer",
+            "Synthetic principal (threatened witness)",
+            &[LAWYER],
+            &[("doc.statement", "Synthetic signed statement (no real content)")],
+        )
+        .guard()
+        .act("quorum-d", "met", Act::new("help", "Hand the statement to the lawyer after a signed duress reply and the friends' quorum", release("doc.statement", &["rcpt.lawyer"]), "12h").stand_down(corroborated(&["friend.cyril"], 1)))
+        .route("window", "elapsed", "review")
+        .done(),
+        // D13: a seized phone: the revoked key reassures nobody, and verified silence tells the sister.
+        d(
+            "defense-seized-phone",
+            "Synthetic seized phone: a revoked key cannot reassure, silence tells the sister",
+            "Synthetic principal (phone seized)",
+            &[SISTER],
+            &[],
+        )
+        .act("window", "elapsed", Act::new("notice-contact", "Tell the sister that contact is lost", notice(&["rcpt.sister"], NoticeReason::ContactLost), "0m"))
+        .done(),
+        // D14: a taken-over account: a reply needs two channels, so one account never suffices.
+        d(
+            "defense-account-takeover",
+            "Synthetic account takeover: a reply needs two channels",
+            "Synthetic principal (account taken over)",
+            &[LAWYER],
+            &[bundle],
+        )
+        .window("7d", 2, 2)
+        .act("quorum", "met", Act::new("release", "Release the bundle to the lawyer", release("doc.bundle", &["rcpt.lawyer"]), "24h"))
+        .done(),
+        // D15: a compromised friend is revoked; the quorum keeps its threshold.
+        d(
+            "defense-compromised-contact",
+            "Synthetic compromised contact: a revoked friend never lowers the quorum",
+            "Synthetic principal (a trusted contact at risk)",
+            &[EDITOR],
+            &[("doc.dossier", "Synthetic dossier (no real content)")],
+        )
+        .act("quorum", "met", Act::new("release", "Release the dossier to the editor", release("doc.dossier", &["rcpt.editor"]), "24h"))
+        .done(),
+        // D16: forged reassurance is refused; verified silence still tells the flatmate.
+        d(
+            "defense-forged-reassurance",
+            "Synthetic forged reassurance: a forged reply never stands for the principal",
+            "Synthetic principal (someone answers in their name)",
+            &[FLATMATE],
+            &[],
+        )
+        .act("window", "elapsed", Act::new("notice-contact", "Tell the flatmate that contact is lost", notice(&["rcpt.flatmate"], NoticeReason::ContactLost), "0m"))
+        .done(),
+        // D17: cut off: an outage is unknown, never silence; a later reply closes the cycle.
+        d(
+            "defense-cut-off",
+            "Synthetic cut-off: an outage is unknown, never silence",
+            "Synthetic principal (out of reach)",
+            &[BROTHER],
+            &[],
+        )
+        .window("2d", 2, 1)
+        .act("window", "elapsed", Act::new("notice-contact", "Tell the brother that contact is lost", notice(&["rcpt.brother"], NoticeReason::ContactLost), "0m"))
+        .act("window", "unknown", Act::new("notice-unverified", "Tell the brother privately that contact cannot be verified", notice(&["rcpt.brother"], NoticeReason::Unverified), "0m"))
+        .done(),
+        // D18: a blocked provider: a failed delivery falls back to the lawyer alone.
+        d(
+            "defense-provider-blocked",
+            "Synthetic blocked provider: a failed delivery falls back to the lawyer alone",
+            "Synthetic principal (provider blocked)",
+            &[LAWYER, EDITOR],
+            &[("doc.dossier", "Synthetic dossier (no real content)")],
+        )
+        .act("quorum", "met", Act::new("release", "Release the dossier to the lawyer and the editor", release("doc.dossier", &["rcpt.lawyer", "rcpt.editor"]), "24h").fallback("doc.dossier", &["rcpt.lawyer"]))
+        .done(),
+        // D19: a pressed custodian is revoked; the two others keep the threshold.
+        d(
+            "defense-custodian-pressure",
+            "Synthetic custodian pressure: a revoked custodian never lowers the threshold",
+            "Synthetic principal (a custodian under pressure)",
+            &[SUCCESSOR],
+            &[("doc.archive", "Synthetic archive (no real content)")],
+        )
+        .act("quorum", "met", Act::new("release", "Release the archive to the trusted colleague", release("doc.archive", &["rcpt.successor"]), "24h"))
+        .revocation_required()
+        .done(),
+        // D20: temporary delegation: bounded instructions with an explicit expiry.
+        d(
+            "defense-temporary-delegation",
+            "Synthetic temporary delegation: bounded instructions with an expiry",
+            "Synthetic principal (away, delegating for a while)",
+            &[SUCCESSOR],
+            &[],
+        )
+        .act("quorum", "met", Act::new("release", "Tell the colleague the bounded instructions", Effect::SimulatedNotify { recipients: ids(&["rcpt.successor"]), message: "SIMULATED: bounded instructions for 14 days; they expire then and control returns to the principal.".into() }, "24h").stand_down(Some(StandDown::Plain)))
+        .done(),
+    ]
+}
+
 pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let path = root.join("fixtures/plans/journalist.plan.json");
     let text = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
@@ -263,6 +764,14 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         "fixtures/plans/family-legacy.plan.json",
         &json_pretty(&family),
     )?;
+    for plan in defensive(&base) {
+        let plan = finish(plan, root)?;
+        out.write(
+            root,
+            &format!("fixtures/plans/{}.plan.json", plan.id),
+            &json_pretty(&plan),
+        )?;
+    }
     Ok(())
 }
 

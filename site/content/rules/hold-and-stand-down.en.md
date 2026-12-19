@@ -79,6 +79,18 @@ label = "You stand down: nothing happens"
 n = 22
 offset = "+24d12h"
 
+[[extra.applied]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.applied.steps]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 10
+offset = "+5h"
+
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
@@ -290,16 +302,16 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 453
+line = 621
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L453"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L621"
 
 [extra.enforced.test]
-line = 1525
+line = 1561
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1561"
 
 [[extra.examples]]
 changes = []
@@ -473,6 +485,18 @@ description = "Your signed stand-down, or a valid late reply, stops the cycle at
 id = "stand-down-received"
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
+
+[[extra.guide.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.guide.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+id = "stand-down-corroborated"
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
 
 [[extra.questions]]
 path = "en/faq/#late"
@@ -651,6 +675,97 @@ id = "planned-absence"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.use_cases]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.use_cases]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+id = "intimate-image-blackmail"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.use_cases]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.use_cases]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.use_cases]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.use_cases]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.use_cases]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
 
 [extra.words]
 accepts = "Accepts"

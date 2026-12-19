@@ -24,7 +24,6 @@ path = "en/for/living-alone/"
 portrait = "img/persona-living-alone.webp"
 readers = ["living-alone"]
 steps = ["Every 14 days a challenge goes out to Karel by e-mail, SMS and in a Git repository (only simulated today).", "He answers the first one after 2 days with a signature. His granddaughter set up the key and the repository.", "For the second, copying the code from the SMS within 1 day is enough.", "Each cycle closes as confirmed. Nobody asked his friends and nothing was sent."]
-templates = []
 title_tag = "Living alone: answer now and then, and keep your peace"
 view = "story"
 views = ["story", "a4"]
@@ -35,6 +34,20 @@ id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[[extra.also]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+id = "stalking"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.also]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
 
 [extra.article]
 characters = 9197
@@ -504,6 +517,148 @@ title = "Silence and doubt"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-stalking#editor"
+id = "defense-stalking"
+persona = "Nikola (a made-up character) keeps a diary of encounters with a person who follows her. A signed SOS lets her sister Iva know; the diary stays with her alone. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "Stalking"
+
+[extra.templates.plan]
+id = "defense-stalking"
+path = "fixtures/plans/defense-stalking.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-stalking.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Nikola by e-mail, text message and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 7 days to answer. At any time in the window she may send a signed SOS. Silence counts only when at least two of the three ways verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "Her rule decides: ask the friends, check again next cycle, or hand the matter to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril are asked to get in touch with her and have 3 days."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "The quorum: two of three must sign that they could not reach Nikola. Even then the plan hands nothing over: it pauses and waits. One confirmed contact closes the cycle."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Nikola or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Nikola answered, or one of her friends verifiably reached her: the cycle closes."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "Missed: the plan checks again next cycle and hands nothing over."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "notice-sos"
+text = "Nikola sent a signed SOS: once two of three nodes agree, Iva gets a simulated message that she asked for help. The diary stays with Nikola."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-threatened-witness#editor"
+id = "defense-threatened-witness"
+persona = "Irena (a made-up character) saw a hit-and-run, and the driver's relatives are pressing her. If she signs the reply agreed for duress, her lawyer gets her signed statement once her friends agree. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "A threatened witness"
+
+[extra.templates.plan]
+id = "defense-threatened-witness"
+path = "fixtures/plans/defense-threatened-witness.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-threatened-witness.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Irena by e-mail, SMS and to a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 7 days to answer. The ordinary reply closes the cycle. The signed duress reply closes it the same way, but opens a sealed track. Silence alone leads only to a pause."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "Silence or an unknown state is a pause: the plan stops and waits for Irena or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Irena answered, or a friend verifiably reached her: the cycle closes and nobody receives anything."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends-d"
+text = 'The sealed track asks Ana, Ben and Cyril to confirm within 3 days whether they reached Irena. One signed "I reached her" ends the track.'
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum-d"
+text = "Two of three friends must sign that they could not reach her. Without them the sealed track pauses."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "help"
+text = "After the friends' quorum and two of three nodes agreeing, the lawyer gets the signed statement after a 12-hour hold (simulated). Only Irena's stand-down backed by Cyril's signature stops it."
 
 [extra.use_case]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."

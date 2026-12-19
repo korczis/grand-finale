@@ -352,7 +352,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 8
+count = 17
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -486,8 +486,8 @@ away = false
 href = "funkce/pravidelne-vyzvy/#use-cases"
 key = "situations"
 kind = "number"
-sort = "8"
-text = "8"
+sort = "17"
+text = "17"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -671,6 +671,69 @@ path = "scenare/vecerni-cesta-domu/"
 sim = "simulace/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Kristýna se po schůzce v kavárně do 3 hodin neozve a její kamarádka Olga dostane simulované upozornění, že kontakt se ztratil."
+id = "risky-meeting"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.use_cases]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+id = "safe-departure"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.use_cases]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.use_cases]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.use_cases]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.use_cases]]
+description = "Ema přijde o telefon, ze záložního tabletu zneplatní svůj klíč a odpověď z telefonu už plán neuklidní."
+id = "seized-phone"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.use_cases]]
+description = "Leoš odpoví kódem z e-mailu a podpisem v Gitu, protože jeden převzatý účet by plán sám neuklidnil."
+id = "account-takeover"
+path = "scenare/prevzaty-ucet/"
+sim = "simulace/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.use_cases]]
+description = "Igorovi na cestě nefunguje e-mail ani SMS, plán to nepočítá jako ticho a bratr se dozví jen to, že kontakt nejde ověřit."
+id = "cut-off"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
@@ -782,5 +845,131 @@ sim = "simulace/vecerni-cesta-domu/"
 step = "simulace/vecerni-cesta-domu/?step=8#s8"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 watch = "Simulované upozornění dvěma předem vybraným lidem, že kontakt chybí; žádný dokument se nepředá."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "duress-reply"
+label = "Vědomé potvrzení přijato"
+n = 7
+offset = "+2h"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+step = "simulace/odpoved-pod-natlakem/?step=7#s7"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+watch = "Vědomé potvrzení přijato"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "risky-meeting"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+4h"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+step = "simulace/riskantni-schuzka/?step=3#s3"
+title = "Riziková schůzka: když se po ní neozveš"
+watch = "Okno skončí bez odpovědi a cesta přes SMS prokazatelně fungovala: plán zapíše ověřené ticho, nic víc."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "safe-departure"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 9
+offset = "+13h"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+step = "simulace/bezpecny-odchod/?step=9#s9"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+watch = "Dana a Luboš dostanou simulovanou zprávu: kontakt se nepodařilo navázat a příčina není známá. Nic víc, ani polohu, ani důvod."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "journalist-under-pressure"
+label = "Doručení potvrzeno (simulovaně)"
+n = 19
+offset = "+11d1h10m"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+step = "simulace/novinar-pod-tlakem/?step=19#s19"
+title = "Novinář pod tlakem: text pro editorku"
+watch = "Simulovaný doručovatel potvrdí předání textu editorce a právníkovi. Neříká to, že ho někdo četl."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "evidence-destruction"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+step = "simulace/natlak-na-zniceni-dukazu/?step=15#s15"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+watch = "Dva servery se shodnou a začne lhůta 72 hodin. Do jejího konce stačí Šimonovo podepsané odvolání nebo jeho podepsaná odpověď, aby se nic nepředalo."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "threatened-witness"
+label = "Vědomé potvrzení přijato"
+n = 7
+offset = "+1d"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+step = "simulace/ohrozena-svedkyne/?step=7#s7"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+watch = "Vědomé potvrzení přijato"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "seized-phone"
+label = "Důkaz odmítnut"
+n = 4
+offset = "+1d"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+step = "simulace/odcizeny-nebo-zabaveny-telefon/?step=4#s4"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+watch = "Odpověď z telefonu nese podpis zneplatněného klíče, a proto se odmítne. Cyklus neuklidní."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "account-takeover"
+label = "Okno skončilo potvrzením"
+n = 5
+offset = "+1d1h"
+path = "scenare/prevzaty-ucet/"
+sim = "simulace/prevzaty-ucet/"
+step = "simulace/prevzaty-ucet/?step=5#s5"
+title = "Převzatý účet: jedna cesta nestačí"
+watch = "Druhá platná odpověď jinou cestou zavře cyklus. Samotný e-mail by na to nestačil."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "cut-off"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+2d"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+step = "simulace/odriznuti-od-spojeni/?step=3#s3"
+title = "Odříznutí od spojení: výpadek není ticho"
+watch = "Fungovala jen jedna cesta ze dvou potřebných. Okno skončí jako neznámé, ne jako ticho."
 +++
 Periodicitu nese uzel `schedule`, ne hrana grafu: jeden graf popisuje jeden [cyklus](/grand-finale/slovnik/#cycle) a [plánovač](/grand-finale/slovnik/#schedule) ho opakuje. Každá [výzva](/grand-finale/slovnik/#challenge) má vlastní nonce, takže odpověď z minulého cyklu neplatí. [Kanály](/grand-finale/slovnik/#channel) jsou v této verzi simulované; skutečné doručování je registrované jako [neaktivní adaptér](/grand-finale/slovnik/#inert-adapter).

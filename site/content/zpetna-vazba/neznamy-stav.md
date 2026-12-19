@@ -117,6 +117,14 @@ path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.read_in]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.read_in]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.read_in]]
 path = "konektory/detekce/"
 title = "Konektory detekce"
 

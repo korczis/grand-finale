@@ -23,7 +23,7 @@ motives = ["I dobře nastavený plán tě může zastihnout dlouho mimo signál;
 og_alt = "Běží ochranná lhůta: poslední chvíle vše zastavit – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po shodě koordinátorů běží předem daná lhůta. Až do jejího konce včetně tvé…"
 og_image = "social/cs/activity-hold-running.jpg"
 path = "udalosti/ochranna-lhuta-bezi/"
-position = [10, 12]
+position = [10, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Běží ochranná lhůta: poslední chvíle vše zastavit · Grand Finale"
@@ -172,6 +172,12 @@ description = "Než se účinek vůbec přiblíží, nezávislí koordinátoři 
 id = "coordination-round"
 path = "udalosti/kolo-shody-uzlu/"
 title = "Kolo shody koordinátorů: všichni musí vidět totéž"
+
+[[extra.related.items]]
+description = "Účinek se připraví, po lhůtě předá simulovanému doručovateli a ten ohlásí potvrzení, selhání, nebo nejasný stav. Nejasné se naslepo neopakuje."
+id = "delivery-reported"
+path = "udalosti/zprava-o-doruceni/"
+title = "Zpráva o doručení simulovaného účinku"
 
 [[extra.related.items]]
 description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už se jen zapíše."

@@ -99,6 +99,96 @@ label = "The window ends confirmed"
 n = 4
 offset = "+1d"
 
+[[extra.applied]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 7
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 8
+offset = "+1d"
+
+[[extra.applied]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 7
+offset = "+2h"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 8
+offset = "+2h"
+
+[[extra.applied]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 7
+offset = "+3h"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 8
+offset = "+3h"
+
+[[extra.applied]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 7
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 8
+offset = "+1d"
+
+[[extra.applied]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+id = "account-takeover"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Deliberate confirmation accepted"
+n = 4
+offset = "+1d1h"
+
+[[extra.applied.steps]]
+label = "The window ends confirmed"
+n = 5
+offset = "+1d1h"
+
 [[extra.audiences]]
 description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
 id = "motorcycle-riders"
@@ -320,16 +410,16 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 629
+line = 839
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L839"
 
 [extra.enforced.test]
-line = 2046
+line = 2167
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2167"
 
 [[extra.examples]]
 changes = []
@@ -618,6 +708,48 @@ id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+id = "risky-meeting"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.use_cases]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+id = "safe-departure"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+id = "account-takeover"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.use_cases]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, and his brother learns only that contact cannot be verified."
+id = "cut-off"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
 
 [extra.words]
 accepts = "Accepts"

@@ -91,7 +91,7 @@ name = "Zpětná vazba"
 path = "zpetna-vazba/"
 
 [[extra.kinds]]
-count = 12
+count = 18
 key = "activity"
 name = "Události"
 path = "udalosti/"

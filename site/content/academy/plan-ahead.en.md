@@ -239,6 +239,10 @@ path = "en/for/"
 title = "Who it is for"
 
 [[extra.read_in]]
+path = "en/use-cases/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
+[[extra.read_in]]
 path = "en/connectors/detection/check-in-window-observer/"
 title = "A window observer: when silence is a miss, and when it is unknown"
 

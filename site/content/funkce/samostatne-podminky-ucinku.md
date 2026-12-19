@@ -333,13 +333,35 @@ id = "effect-simulated"
 path = "zpetna-vazba/simulovany-ucinek/"
 title = "Simulovaný účinek: co by se stalo, ale nestalo"
 
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Podepsaná žádost o pomoc ukončí okno hned a vede jen k soukromému upozornění, které plán předem jmenuje. Plán bez té cesty ji jen zapíše."
+id = "help-request-received"
+path = "udalosti/zadost-o-pomoc/"
+title = "Přišla podepsaná žádost o pomoc"
+
+[[extra.guide.items]]
+description = "Účinek se připraví, po lhůtě předá simulovanému doručovateli a ten ohlásí potvrzení, selhání, nebo nejasný stav. Nejasné se naslepo neopakuje."
+id = "delivery-reported"
+path = "udalosti/zprava-o-doruceni/"
+title = "Zpráva o doručení simulovaného účinku"
+
+[[extra.guide.items]]
+description = "Engine odmítne akci, které cesta nebo třída účinku nedovoluje to, co chce: upozornění po neověřeném stavu, zveřejnění bez politiky, předání přes hranici třídy."
+id = "safety-refusal"
+path = "udalosti/pojistka-odmitla/"
+title = "Pojistka plánu akci odmítla"
+
 [[extra.presence]]
 count = 4
 href = "funkce/samostatne-podminky-ucinku/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 6
+count = 10
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 surface = "situations"
 
@@ -473,8 +495,8 @@ away = false
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 key = "situations"
 kind = "number"
-sort = "6"
-text = "6"
+sort = "10"
+text = "10"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -664,6 +686,34 @@ path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
+[[extra.use_cases]]
+description = "Kristýna se po schůzce v kavárně do 3 hodin neozve a její kamarádka Olga dostane simulované upozornění, že kontakt se ztratil."
+id = "risky-meeting"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.use_cases]]
+description = "Hynek se týden neozve, Ana a Ben podepíšou, že ho nezastihli, a jeho advokát po ochranné lhůtě dostane simulované pokyny."
+id = "detention"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.use_cases]]
+description = "Nikola zapíše další setkání se svým pronásledovatelem, pošle podepsanou žádost o pomoc a sestra Iva dostane simulované upozornění."
+id = "stalking"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.use_cases]]
+description = "Radmilina složka uvízne u zablokovaného dopravce a plán ji podle předem podepsané zálohy pošle jen právničce, v simulaci."
+id = "provider-blocked"
+path = "scenare/blokace-poskytovatele/"
+sim = "simulace/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
 [[extra.walks]]
 coverage = "intended"
 coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
@@ -746,6 +796,62 @@ path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 step = "simulace/planovana-nepritomnost/?step=21#s21"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "risky-meeting"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+5h"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+step = "simulace/riskantni-schuzka/?step=7#s7"
+title = "Riziková schůzka: když se po ní neozveš"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "detention"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+path = "scenare/zadrzeni/"
+sim = "simulace/zadrzeni/"
+step = "simulace/zadrzeni/?step=15#s15"
+title = "Zadržení: omezené pokyny pro advokáta"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "stalking"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 8
+offset = "+1d1h"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+step = "simulace/pronasledovani/?step=8#s8"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "provider-blocked"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+path = "scenare/blokace-poskytovatele/"
+sim = "simulace/blokace-poskytovatele/"
+step = "simulace/blokace-poskytovatele/?step=15#s15"
+title = "Blokace poskytovatele: když předání selže"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++
 Uzel `action` nese [účinek](/grand-finale/slovnik/#action), vlastní práh [shody serverů](/grand-finale/slovnik/#node-agreement), počet kol a [ochrannou lhůtu](/grand-finale/slovnik/#hold). Graf jednoho [cyklu](/grand-finale/slovnik/#cycle) dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v [plánu](/grand-finale/slovnik/#plan) práce.

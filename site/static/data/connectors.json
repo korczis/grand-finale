@@ -1472,7 +1472,7 @@
       "simulated_by": [
         "effect.simulated_notify"
       ],
-      "status": "documented",
+      "status": "simulated",
       "summary": {
         "cs": "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět.",
         "en": "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
@@ -1484,7 +1484,8 @@
       "use_cases": [
         "archive-handover",
         "friend-confirmation",
-        "no-node-agreement"
+        "no-node-agreement",
+        "temporary-delegation"
       ],
       "visibility": "restricted"
     },
@@ -1961,7 +1962,7 @@
       "simulated_by": [
         "effect.simulated_notify"
       ],
-      "status": "documented",
+      "status": "simulated",
       "summary": {
         "cs": "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou.",
         "en": "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
@@ -1973,7 +1974,8 @@
       "use_cases": [
         "archive-handover",
         "confidential-bundle",
-        "no-node-agreement"
+        "no-node-agreement",
+        "temporary-delegation"
       ],
       "visibility": "recipients"
     },
@@ -2012,7 +2014,7 @@
       "simulated_by": [
         "effect.simulated_notify"
       ],
-      "status": "documented",
+      "status": "simulated",
       "summary": {
         "cs": "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese.",
         "en": "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
@@ -2024,7 +2026,8 @@
       "use_cases": [
         "archive-handover",
         "confidential-bundle",
-        "no-node-agreement"
+        "no-node-agreement",
+        "temporary-delegation"
       ],
       "visibility": "recipients"
     },
@@ -2060,7 +2063,7 @@
       "simulated_by": [
         "effect.simulated_notify"
       ],
-      "status": "documented",
+      "status": "simulated",
       "summary": {
         "cs": "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí.",
         "en": "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
@@ -2072,7 +2075,8 @@
       "use_cases": [
         "archive-handover",
         "confidential-bundle",
-        "no-node-agreement"
+        "no-node-agreement",
+        "temporary-delegation"
       ],
       "visibility": "recipients"
     },
@@ -2105,7 +2109,7 @@
       "simulated_by": [
         "effect.simulated_notify"
       ],
-      "status": "documented",
+      "status": "simulated",
       "summary": {
         "cs": "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství.",
         "en": "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
@@ -2117,7 +2121,8 @@
       "use_cases": [
         "archive-handover",
         "no-node-agreement",
-        "cautious-policy"
+        "cautious-policy",
+        "temporary-delegation"
       ],
       "visibility": "restricted"
     },
@@ -3187,7 +3192,7 @@
           "value": "proposed"
         },
         {
-          "count": 12,
+          "count": 7,
           "url": {
             "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/popsano/",
             "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/documented/"
@@ -3199,7 +3204,7 @@
           "value": "illustrated"
         },
         {
-          "count": 3,
+          "count": 8,
           "url": {
             "cs": "https://korczis.github.io/grand-finale/konektory/predani/stav/simulovano/",
             "en": "https://korczis.github.io/grand-finale/en/connectors/release/status/simulated/"

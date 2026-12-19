@@ -23,7 +23,7 @@ motives = ["Even a well-set plan can find you out of signal for a long time; the
 og_alt = "The hold is running: the last moment to stop everything – A Grand Finale card picturing the made-up people the page is for: After the coordinators agree, a hold set in advance runs. Up to and…"
 og_image = "social/en/activity-hold-running.jpg"
 path = "en/activity/hold-running/"
-position = [10, 12]
+position = [10, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "The hold is running: the last moment to stop everything"
@@ -172,6 +172,12 @@ description = "Before an effect comes anywhere near, independent coordinators mu
 id = "coordination-round"
 path = "en/activity/coordination-round/"
 title = "A coordinators' round: each confirms the same state"
+
+[[extra.related.items]]
+description = "After the hold the simulated carrier reports an acknowledgment, a failure or that it does not know. An unclear delivery is never retried blindly."
+id = "delivery-reported"
+path = "en/activity/delivery-reported/"
+title = "A delivery report of the simulated effect"
 
 [[extra.related.items]]
 description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."

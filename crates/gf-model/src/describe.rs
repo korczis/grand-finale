@@ -118,6 +118,7 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 duration,
                 required_confirmations,
                 min_healthy_channels,
+                ..
             } => {
                 let time = ("duration", self.span(duration));
                 let many = i64::from(*required_confirmations);
@@ -130,6 +131,10 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 self.line("answer", id, key, &vals);
                 let then = self.then(id, "elapsed");
                 self.line("people", id, "say_elapsed", &[time, ("then", then)]);
+                if self.plan.edge(id, "duress").is_some() {
+                    let then = self.then(id, "duress");
+                    self.line("people", id, "say_duress", &[("then", then)]);
+                }
                 if self.plan.edge(id, "sos").is_some() {
                     let then = self.then(id, "sos");
                     self.line("people", id, "say_sos", &[("then", then)]);
@@ -216,6 +221,7 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 effect,
                 coordination: c,
                 hold,
+                ..
             } => {
                 let vals = [
                     ("k", c.threshold.to_string()),
@@ -391,6 +397,8 @@ fn effect_word(effect: &Effect) -> &'static str {
         Effect::SafetyNotice { reason, .. } => match reason {
             NoticeReason::Sos => "notice_sos",
             NoticeReason::ContactLost => "notice_contact",
+            NoticeReason::Duress => "notice_duress",
+            NoticeReason::Unverified => "notice_unverified",
         },
     }
 }

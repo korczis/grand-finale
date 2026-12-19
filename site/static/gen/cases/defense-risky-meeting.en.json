@@ -1,0 +1,366 @@
+{
+  "data": "sim/defense-risky-meeting.json",
+  "decided": {
+    "at": "2027-01-04T14:00:00Z",
+    "cycle": 0,
+    "detail": "fx-a3d5ca88fd50899b: simulated effect (inert)",
+    "edge": "notice-contact.3:notice-contact.4",
+    "engine_rule": "effect.simulated_safety_notice",
+    "gate": "released",
+    "gate_label": "The notice went out (in the simulation only)",
+    "intervene": "Nobody: the effect ran and history is not rewritten",
+    "kind": "intent",
+    "kind_label": "effect intent",
+    "label": "Simulated effect (nothing is sent)",
+    "n": 9,
+    "node": "notice-contact.4",
+    "node_kind": "action",
+    "node_name": "Effect",
+    "offset": "+5h",
+    "said": "Simulated effect (nothing is sent)",
+    "then": "Delivery started (simulated)",
+    "waiting": "The simulated effect ran; the plan has ended"
+  },
+  "end": "effected",
+  "end_label": "The chosen people get a notice (simulated)",
+  "graph": "gen/graph/run-defense-risky-meeting.en.json",
+  "id": "defense-risky-meeting",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Challenge issued (simulated)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-04T13:00:00Z",
+      "first": 3,
+      "last": 4,
+      "name": "Verified silence: channels healthy all window",
+      "offset": "+4h",
+      "refused": false,
+      "waited": "4h"
+    },
+    {
+      "at": "2027-01-04T14:00:00Z",
+      "first": 5,
+      "last": 10,
+      "name": "Simulated effect (nothing is sent)",
+      "offset": "+5h",
+      "refused": false,
+      "waited": "1h"
+    }
+  ],
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:elapsed",
+      "window:elapsed",
+      "window:elapsed",
+      "window:elapsed",
+      "window:elapsed",
+      "window:elapsed",
+      "window:elapsed"
+    ],
+    "graph": "gen/graph/defense-risky-meeting.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect",
+      "A pre-approved effect"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "notice-contact",
+      "notice-contact",
+      "notice-contact",
+      "notice-contact",
+      "notice-contact",
+      "notice-contact",
+      "notice-contact"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "notice-contact",
+              "outcome": "effected"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_digest": "sha256:58061e685427d0a58df14190994b23b6b82bf15f584f580c5a98522cb466470d",
+  "released": [
+    {
+      "at": "2027-01-04T14:00:00Z",
+      "effect_id": "fx-a3d5ca88fd50899b",
+      "kind": "simulated_safety_notice",
+      "kind_label": "A safety notice (simulated)",
+      "offset": "+5h",
+      "reason": "SIMULATED safety notice: unable to establish contact. The cause is unknown.",
+      "recipient_labels": [
+        "the sister"
+      ],
+      "recipients": [
+        "rcpt.sister"
+      ]
+    }
+  ],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 1,
+      "node": "challenge",
+      "node_kind": "schedule",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "said": "A new cycle opens",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Verified silence: channels healthy all window (+4h)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "said": "Challenge issued (simulated)",
+      "then": "Verified silence: channels healthy all window",
+      "waiting": "Verified silence: channels healthy all window (+4h)"
+    },
+    {
+      "at": "2027-01-04T13:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/3 (1 needed); activity 0, rejected 0; ch.email has no report from 2027-01-04T09:00:00Z on; ch.git has no report from 2027-01-04T09:00:00Z on",
+      "edge": "challenge:window",
+      "engine_rule": "window.elapsed_healthy",
+      "gate": "waiting",
+      "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
+      "intervene": "You (late reply or stand-down) and the servers (acknowledge or hold)",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "Verified silence: channels healthy all window",
+      "n": 3,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+4h",
+      "rule": {
+        "path": "en/rules/unknown-is-not-silence/",
+        "title": "Unknown is not silence"
+      },
+      "said": "Verified silence: channels healthy all window",
+      "then": "A node-agreement round opens",
+      "waiting": "A node acknowledges the same state (+5h)"
+    },
+    {
+      "at": "2027-01-04T13:00:00Z",
+      "cycle": 0,
+      "detail": "round 0: coordinators must acknowledge evidence position 1 by 2027-01-05T13:00:00Z",
+      "edge": "window:notice-contact",
+      "engine_rule": "coordination.round_opened",
+      "gate": "waiting",
+      "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
+      "intervene": "You (late reply or stand-down) and the servers (acknowledge or hold)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "A node-agreement round opens",
+      "n": 4,
+      "node": "notice-contact",
+      "node_kind": "action",
+      "node_name": "Servers are asked",
+      "offset": "+4h",
+      "said": "A node-agreement round opens",
+      "then": "A node acknowledges the same state (server A)",
+      "waiting": "A node acknowledges the same state (+5h)"
+    },
+    {
+      "at": "2027-01-04T14:00:00Z",
+      "cycle": 0,
+      "detail": "coord.a acknowledges (1/2)",
+      "edge": "step-5:notice-contact.2",
+      "engine_rule": "coordination.ack",
+      "gate": "released",
+      "gate_label": "The notice went out (in the simulation only)",
+      "intervene": "Nobody: the effect ran and history is not rewritten",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "A node acknowledges the same state (server A)",
+      "n": 5,
+      "node": "step-5",
+      "node_kind": "action",
+      "node_name": "Accepted",
+      "offset": "+5h",
+      "said": "A node acknowledges the same state",
+      "then": "A node acknowledges the same state (server B)",
+      "waiting": "The simulated effect ran; the plan has ended"
+    },
+    {
+      "at": "2027-01-04T14:00:00Z",
+      "cycle": 0,
+      "detail": "coord.b acknowledges (2/2)",
+      "edge": "step-6:notice-contact.2",
+      "engine_rule": "coordination.ack",
+      "gate": "released",
+      "gate_label": "The notice went out (in the simulation only)",
+      "intervene": "Nobody: the effect ran and history is not rewritten",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "A node acknowledges the same state (server B)",
+      "n": 6,
+      "node": "step-6",
+      "node_kind": "action",
+      "node_name": "Accepted",
+      "offset": "+5h",
+      "said": "A node acknowledges the same state",
+      "then": "The plan's nodes agree; the hold runs",
+      "waiting": "The simulated effect ran; the plan has ended"
+    },
+    {
+      "at": "2027-01-04T14:00:00Z",
+      "cycle": 0,
+      "detail": "coordinators agree; hold until 2027-01-04T14:00:00Z",
+      "edge": "notice-contact:notice-contact.2",
+      "engine_rule": "coordination.agreed",
+      "gate": "released",
+      "gate_label": "The notice went out (in the simulation only)",
+      "intervene": "Nobody: the effect ran and history is not rewritten",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The plan's nodes agree; the hold runs",
+      "n": 7,
+      "node": "notice-contact.2",
+      "node_kind": "action",
+      "node_name": "Check",
+      "offset": "+5h",
+      "rule": {
+        "path": "en/rules/node-agreement/",
+        "title": "Node agreement on the same state"
+      },
+      "said": "The plan's nodes agree; the hold runs",
+      "then": "Effect prepared (simulated)",
+      "waiting": "The simulated effect ran; the plan has ended"
+    },
+    {
+      "at": "2027-01-04T14:00:00Z",
+      "cycle": 0,
+      "detail": "fx-a3d5ca88fd50899b: prepared for the simulated carrier, given at the end of the hold",
+      "edge": "notice-contact.2:notice-contact.3",
+      "engine_rule": "effect.prepared",
+      "gate": "released",
+      "gate_label": "The notice went out (in the simulation only)",
+      "intervene": "Nobody: the effect ran and history is not rewritten",
+      "kind": "status",
+      "kind_label": "status",
+      "label": "Effect prepared (simulated)",
+      "n": 8,
+      "node": "notice-contact.3",
+      "node_kind": "action",
+      "node_name": "A pre-approved effect",
+      "offset": "+5h",
+      "said": "Effect prepared (simulated)",
+      "then": "Simulated effect (nothing is sent)",
+      "waiting": "The simulated effect ran; the plan has ended"
+    },
+    {
+      "at": "2027-01-04T14:00:00Z",
+      "cycle": 0,
+      "detail": "fx-a3d5ca88fd50899b: simulated effect (inert)",
+      "edge": "notice-contact.3:notice-contact.4",
+      "engine_rule": "effect.simulated_safety_notice",
+      "gate": "released",
+      "gate_label": "The notice went out (in the simulation only)",
+      "intervene": "Nobody: the effect ran and history is not rewritten",
+      "kind": "intent",
+      "kind_label": "effect intent",
+      "label": "Simulated effect (nothing is sent)",
+      "n": 9,
+      "node": "notice-contact.4",
+      "node_kind": "action",
+      "node_name": "Effect",
+      "offset": "+5h",
+      "said": "Simulated effect (nothing is sent)",
+      "then": "Delivery started (simulated)",
+      "waiting": "The simulated effect ran; the plan has ended"
+    },
+    {
+      "at": "2027-01-04T14:00:00Z",
+      "cycle": 0,
+      "detail": "fx-a3d5ca88fd50899b: handed to the simulated carrier",
+      "edge": "notice-contact.4:notice-contact.5",
+      "engine_rule": "effect.started",
+      "gate": "released",
+      "gate_label": "The notice went out (in the simulation only)",
+      "intervene": "Nobody: the effect ran and history is not rewritten",
+      "kind": "status",
+      "kind_label": "status",
+      "label": "Delivery started (simulated)",
+      "n": 10,
+      "node": "notice-contact.5",
+      "node_kind": "action",
+      "node_name": "A pre-approved effect",
+      "offset": "+5h",
+      "said": "Delivery started (simulated)",
+      "then": "The simulated effect ran; the plan has ended",
+      "waiting": "The simulated effect ran; the plan has ended"
+    }
+  ],
+  "story": {
+    "path": "en/simulate/a-risky-meeting/",
+    "state": "effected",
+    "state_label": "People told",
+    "title": "A risky meeting: when you do not check in afterwards"
+  },
+  "title": "A missed return from a meeting tells the companion",
+  "trace_digest": "sha256:cc4a56f00730153ad1ed499e77b15be4d8679dfa88e8467e9b00dfcc0599ada7"
+}

@@ -14,6 +14,26 @@ Fixture plans (grand-finale.plan/v1), signed with the published test keys by car
 | File | What it is |
 |---|---|
 | [away-for-a-while.plan.json](away-for-a-while.plan.json) | Synthetic traveller: someone she trusts gets in touch after a missed check-in |
+| [defense-account-takeover.plan.json](defense-account-takeover.plan.json) | Synthetic account takeover: a reply needs two channels |
+| [defense-blackmail.plan.json](defense-blackmail.plan.json) | Synthetic blackmail: a duress reply hands a limited bundle to the lawyer |
+| [defense-compromised-contact.plan.json](defense-compromised-contact.plan.json) | Synthetic compromised contact: a revoked friend never lowers the quorum |
+| [defense-custodian-pressure.plan.json](defense-custodian-pressure.plan.json) | Synthetic custodian pressure: a revoked custodian never lowers the threshold |
+| [defense-cut-off.plan.json](defense-cut-off.plan.json) | Synthetic cut-off: an outage is unknown, never silence |
+| [defense-detention.plan.json](defense-detention.plan.json) | Synthetic detention: limited instructions go to the lawyer |
+| [defense-duress-reply.plan.json](defense-duress-reply.plan.json) | Synthetic duress reply: one private notice, not erased by an ordinary check-in |
+| [defense-evidence-destruction.plan.json](defense-evidence-destruction.plan.json) | Synthetic pressure to destroy evidence: the pinned archive goes to the custodian |
+| [defense-forced-disable.plan.json](defense-forced-disable.plan.json) | Synthetic forced disable: a duress reply asks a trusted colleague to verify the change |
+| [defense-forged-reassurance.plan.json](defense-forged-reassurance.plan.json) | Synthetic forged reassurance: a forged reply never stands for the principal |
+| [defense-intimate-image-blackmail.plan.json](defense-intimate-image-blackmail.plan.json) | Synthetic image blackmail: a signed request for help tells the counsel, nothing is published |
+| [defense-journalist-under-pressure.plan.json](defense-journalist-under-pressure.plan.json) | Synthetic journalist under pressure: the publishable text goes to the editor |
+| [defense-provider-blocked.plan.json](defense-provider-blocked.plan.json) | Synthetic blocked provider: a failed delivery falls back to the lawyer alone |
+| [defense-risky-meeting.plan.json](defense-risky-meeting.plan.json) | Synthetic risky meeting: an SOS or a missed return tells the companion |
+| [defense-safe-departure.plan.json](defense-safe-departure.plan.json) | Synthetic safe departure: missed checkpoints tell the two helpers |
+| [defense-seized-phone.plan.json](defense-seized-phone.plan.json) | Synthetic seized phone: a revoked key cannot reassure, silence tells the sister |
+| [defense-stalking.plan.json](defense-stalking.plan.json) | Synthetic stalking: a signed escalation tells the safe contact |
+| [defense-temporary-delegation.plan.json](defense-temporary-delegation.plan.json) | Synthetic temporary delegation: bounded instructions with an expiry |
+| [defense-threatened-witness.plan.json](defense-threatened-witness.plan.json) | Synthetic threatened witness: the signed statement goes to the lawyer |
+| [defense-whistleblower.plan.json](defense-whistleblower.plan.json) | Synthetic whistleblower: one bundle to independent counsel, on revocation-checked evidence |
 | [evening-walk.plan.json](evening-walk.plan.json) | Synthetic evening walk: a missed check-in or an SOS raises only a safety notice |
 | [family-legacy.plan.json](family-legacy.plan.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [journalist-cautious.plan.json](journalist-cautious.plan.json) | Synthetic journalist, cautious policy: escalate after two missed cycles |

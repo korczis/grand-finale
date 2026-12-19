@@ -13,7 +13,7 @@ examples_data = "sim/rule/evidence-binding.json"
 graph_alt = "Jak se rozhoduje: Důkaz je vázaný na plán, cyklus, účel a výzvu"
 graph_focus = ""
 graph_src = "gen/graph/rule-evidence-binding.cs.json"
-graphs = ["gen/graph/run-forged-and-replayed.cs.json"]
+graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-defense-forged-reassurance.cs.json"]
 id = "evidence-binding"
 kind = "rule"
 lang = "cs"
@@ -75,6 +75,38 @@ offset = "+18d"
 label = "Důkaz odmítnut"
 n = 13
 offset = "+19d"
+
+[[extra.applied]]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.applied.steps]]
+label = "Duplicitní záznam započten jednou"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Důkaz odmítnut"
+n = 4
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Důkaz odmítnut"
+n = 5
+offset = "+2d"
+
+[[extra.applied.steps]]
+label = "Důkaz odmítnut"
+n = 6
+offset = "+3d"
+
+[[extra.applied.steps]]
+label = "Důkaz odmítnut"
+n = 7
+offset = "+4d"
 
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
@@ -156,6 +188,70 @@ path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
+[[extra.cases]]
+end = "effected"
+end_label = "Vybraní lidé dostanou upozornění (simulace)"
+graph = "gen/graph/run-defense-forged-reassurance.cs.json"
+id = "defense-forged-reassurance"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/defense-forged-reassurance.cs.json"
+start = 3
+title = "Podvržená uklidnění se odmítnou, ověřené ticho upozorní spolubydlící"
+
+[extra.cases.decided]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "fx-673b76aee50d4235: simulated effect (inert)"
+edge = "notice-contact.3:notice-contact.4"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "Upozornění odešlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 15
+node = "notice-contact.4"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+7d1h"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Doručování začalo (simulovaně)"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[[extra.cases.hits]]
+label = "Duplicitní záznam započten jednou"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Důkaz odmítnut"
+n = 4
+offset = "+1d"
+
+[[extra.cases.released]]
+at = "2027-01-11T10:00:00Z"
+effect_id = "fx-673b76aee50d4235"
+kind = "simulated_safety_notice"
+kind_label = "Bezpečnostní upozornění (simulovaně)"
+offset = "+7d1h"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["spolubydlící"]
+recipients = ["rcpt.flatmate"]
+
+[extra.cases.story]
+path = "simulace/podvrzene-ujisteni/"
+state = "effected"
+state_label = "Upozorněno"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[extra.cases.use_case]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -165,10 +261,10 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 209
+line = 318
 name = "response_statement"
 path = "crates/gf-model/src/evidence.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L318"
 
 [extra.enforced.test]
 line = 60
@@ -400,6 +496,24 @@ id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
+[[extra.guide.items]]
+description = "Platná odpověď pod nátlakem otevře vlastní stopu. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+id = "duress-reply-received"
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se zapečetěná stopa"
+
+[[extra.guide.items]]
+description = "Podepsaná žádost o pomoc ukončí okno hned a vede jen k soukromému upozornění, které plán předem jmenuje. Plán bez té cesty ji jen zapíše."
+id = "help-request-received"
+path = "udalosti/zadost-o-pomoc/"
+title = "Přišla podepsaná žádost o pomoc"
+
+[[extra.guide.items]]
+description = "Podepsané odvolání vyřadí klíč na zbytek plánu. Kvórum kvůli tomu nesnižuje práh, a když je odvolaný klíč dotyčného, ticho nic nedokazuje."
+id = "key-revoked"
+path = "udalosti/odvolany-klic/"
+title = "Klíč byl odvolán"
+
 [[extra.read_in]]
 path = "scenare/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
@@ -491,6 +605,83 @@ id = "planned-absence"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.use_cases]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.use_cases]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+id = "intimate-image-blackmail"
+path = "scenare/vydirani-intimnim-obsahem/"
+sim = "simulace/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.use_cases]]
+description = "Nikola zapíše další setkání se svým pronásledovatelem, pošle podepsanou žádost o pomoc a sestra Iva dostane simulované upozornění."
+id = "stalking"
+path = "scenare/pronasledovani/"
+sim = "simulace/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.use_cases]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+id = "safe-departure"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.use_cases]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+id = "journalist-under-pressure"
+path = "scenare/novinar-pod-tlakem/"
+sim = "simulace/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.use_cases]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.use_cases]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.use_cases]]
+description = "Ema přijde o telefon, ze záložního tabletu zneplatní svůj klíč a odpověď z telefonu už plán neuklidní."
+id = "seized-phone"
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+sim = "simulace/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.use_cases]]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+id = "forged-reassurance"
+path = "scenare/podvrzene-ujisteni/"
+sim = "simulace/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
 
 [extra.words]
 accepts = "Přijme"

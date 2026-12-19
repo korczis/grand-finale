@@ -1,0 +1,402 @@
+{
+  "expect": {
+    "state": "paused",
+    "trace_digest": "sha256:bf38c40a3b23e345618a9d552b2892a3371b8ba460012c38493aae24b4c84801"
+  },
+  "plan": {
+    "authorization": {
+      "digest": "sha256:8f51f57715f03354c4d15b1b7f9e333aee938c14f09a20501975cf3935e71965",
+      "signature": "fe2e91b413eca4fe0d8c8084ff567653c18e890c07617fbcc29987fc492048e9033c0c1dcb223b1099433eb3ec95b2b1a8b6a7ef6eda5e0d35dee133adec0c03",
+      "verifier": "key.principal"
+    },
+    "channels": [
+      {
+        "carrier": "simulated",
+        "id": "ch.email",
+        "kind": "email",
+        "label": "E-mail reply with code",
+        "proof": "code"
+      },
+      {
+        "carrier": "simulated",
+        "id": "ch.sms",
+        "kind": "sms",
+        "label": "SMS reply with code",
+        "proof": "code"
+      },
+      {
+        "carrier": "simulated",
+        "id": "ch.git",
+        "kind": "git",
+        "label": "Signed response in a Git repository",
+        "proof": "signature"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc.bundle",
+        "label": "Synthetic limited evidence bundle (no real content)",
+        "manifest_digest": "sha256:e4117b8ca274ce011fadaa495390cc30d01df81c247f65e1e9f483990fe8ebbe",
+        "synthetic": true
+      }
+    ],
+    "edges": [
+      {
+        "from": "schedule",
+        "on": "due",
+        "to": "challenge"
+      },
+      {
+        "from": "challenge",
+        "on": "issued",
+        "to": "window"
+      },
+      {
+        "from": "challenge",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "window",
+        "on": "confirmed",
+        "to": "confirmed"
+      },
+      {
+        "from": "window",
+        "on": "elapsed",
+        "to": "policy"
+      },
+      {
+        "from": "window",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "policy",
+        "on": "escalate",
+        "to": "friends"
+      },
+      {
+        "from": "policy",
+        "on": "recheck",
+        "to": "missed"
+      },
+      {
+        "from": "policy",
+        "on": "review",
+        "to": "review"
+      },
+      {
+        "from": "policy",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "friends",
+        "on": "contact",
+        "to": "confirmed"
+      },
+      {
+        "from": "friends",
+        "on": "collected",
+        "to": "quorum"
+      },
+      {
+        "from": "friends",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "quorum",
+        "on": "unmet",
+        "to": "review"
+      },
+      {
+        "from": "quorum",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "quorum",
+        "on": "met",
+        "to": "release"
+      }
+    ],
+    "id": "defense-account-takeover",
+    "nodes": [
+      {
+        "id": "schedule",
+        "label": "Every 14 days",
+        "spec": {
+          "every": "14d",
+          "first": "2027-01-04T09:00:00Z",
+          "type": "schedule"
+        },
+        "ui": {
+          "x": 40,
+          "y": 200
+        }
+      },
+      {
+        "id": "challenge",
+        "label": "Check-in challenge",
+        "spec": {
+          "channels": [
+            "ch.email",
+            "ch.sms",
+            "ch.git"
+          ],
+          "purpose": "liveness",
+          "type": "challenge"
+        },
+        "ui": {
+          "x": 220,
+          "y": 200
+        }
+      },
+      {
+        "id": "window",
+        "label": "7d answer window",
+        "spec": {
+          "challenge": "challenge",
+          "duration": "7d",
+          "min_healthy_channels": 2,
+          "required_confirmations": 2,
+          "type": "window"
+        },
+        "ui": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "policy",
+        "label": "Escalation policy",
+        "spec": {
+          "call": {
+            "function": "route",
+            "policy": "policy.escalate"
+          },
+          "routes": [
+            "escalate",
+            "recheck",
+            "review"
+          ],
+          "type": "branch"
+        },
+        "ui": {
+          "x": 580,
+          "y": 300
+        }
+      },
+      {
+        "id": "friends",
+        "label": "Friends' attestation",
+        "spec": {
+          "contact_threshold": 1,
+          "duration": "3d",
+          "friends": [
+            "friend.ana",
+            "friend.ben",
+            "friend.cyril"
+          ],
+          "grace": {
+            "function": "grace_hours",
+            "policy": "policy.escalate"
+          },
+          "max_grace": "7d",
+          "min_grace": "1d",
+          "type": "attestation"
+        },
+        "ui": {
+          "x": 760,
+          "y": 300
+        }
+      },
+      {
+        "id": "quorum",
+        "label": "2 of 3 friends",
+        "spec": {
+          "attestation": "friends",
+          "raise": {
+            "function": "threshold",
+            "policy": "policy.escalate"
+          },
+          "threshold": 2,
+          "type": "quorum"
+        },
+        "ui": {
+          "x": 940,
+          "y": 300
+        }
+      },
+      {
+        "id": "review",
+        "label": "Human review",
+        "spec": {
+          "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+          "type": "pause"
+        },
+        "ui": {
+          "x": 760,
+          "y": 460
+        }
+      },
+      {
+        "id": "confirmed",
+        "label": "Cycle confirmed",
+        "spec": {
+          "result": "confirmed",
+          "type": "complete"
+        },
+        "ui": {
+          "x": 760,
+          "y": 60
+        }
+      },
+      {
+        "id": "missed",
+        "label": "Missed: check again next cycle",
+        "spec": {
+          "result": "missed",
+          "type": "complete"
+        },
+        "ui": {
+          "x": 760,
+          "y": 180
+        }
+      },
+      {
+        "id": "release",
+        "label": "Release the bundle to the lawyer",
+        "spec": {
+          "coordination": {
+            "ack_window": "1d",
+            "coordinators": [
+              "coord.a",
+              "coord.b",
+              "coord.c"
+            ],
+            "rounds": 2,
+            "threshold": 2
+          },
+          "effect": {
+            "document": "doc.bundle",
+            "recipients": [
+              "rcpt.lawyer"
+            ],
+            "type": "simulated_release"
+          },
+          "hold": "24h",
+          "type": "action"
+        }
+      }
+    ],
+    "policies": [
+      {
+        "id": "policy.escalate",
+        "language": "rhai",
+        "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n",
+        "version": "1"
+      }
+    ],
+    "principal": {
+      "label": "Synthetic principal (account taken over)",
+      "verifier": "key.principal"
+    },
+    "recipients": [
+      {
+        "id": "rcpt.lawyer",
+        "label": "Synthetic lawyer"
+      }
+    ],
+    "revision": 1,
+    "schema": "grand-finale.plan/v1",
+    "semantics": 2,
+    "title": "Synthetic account takeover: a reply needs two channels",
+    "verifiers": [
+      {
+        "algorithm": "ed25519",
+        "id": "key.principal",
+        "label": "Principal's signing key",
+        "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+        "role": "principal"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.ana",
+        "label": "Ana (synthetic friend)",
+        "public_key": "9d06262ddb6548aae8a744f6b5ce588d569e006f47620bb9415b74c3b366c846",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.ben",
+        "label": "Ben (synthetic friend)",
+        "public_key": "0497c95f2a0980c9e94ca5b22af11197043ab645d2a9d5e9fb8a1184cf2ad228",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.cyril",
+        "label": "Cyril (synthetic friend)",
+        "public_key": "4a936f1572b264b4acb311750d22383e032badcc3ba601a9fdbf67a76929dc18",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.a",
+        "label": "Node A (simulated)",
+        "public_key": "034800617d34d71fc3073ff25458c8f00820e7b8047db9fa32a95e446f89138d",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.b",
+        "label": "Node B (simulated)",
+        "public_key": "a00eef77b9ef7a23efd81d3846e33fa2490395824861d199e25999030abaa6c0",
+        "role": "coordinator"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "coord.c",
+        "label": "Node C (simulated)",
+        "public_key": "c4300d384356a10922f327508bfe08b5ce19fd6d693ad2d7f15ed6e6a74dd356",
+        "role": "coordinator"
+      }
+    ]
+  },
+  "scenario": {
+    "events": [
+      {
+        "after": "1d",
+        "channel": "ch.email",
+        "cycle": 0,
+        "do": "confirm"
+      }
+    ],
+    "expect": {
+      "absent_rules": [
+        "window.confirmed"
+      ],
+      "cycles": [
+        "paused"
+      ],
+      "intents": {
+        "simulated_release": 0
+      },
+      "rules": [
+        "evidence.accepted.deliberate_confirmation",
+        "window.unknown_observation"
+      ],
+      "state": "paused"
+    },
+    "id": "defense-account-takeover-refused",
+    "plan": "defense-account-takeover",
+    "schema": "grand-finale.scenario/v1",
+    "summary": "Only the e-mail account answers. One channel does not satisfy a plan that needs two, and without health data the window ends unknown: the plan pauses.",
+    "title": "One taken-over account is not enough",
+    "until": "8d"
+  },
+  "schema": "grand-finale.site-sim/v1"
+}

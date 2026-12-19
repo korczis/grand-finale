@@ -18,6 +18,11 @@ pub struct Plan {
     pub id: String,
     /// Monotonic revision; every authorized change increments it.
     pub revision: u32,
+    /// The semantics the plan runs under (ADR 0019). Absent means 1, exactly as before the
+    /// defensive fields existed, and is never serialized, so every older digest stays the same.
+    /// Every field ADR 0019 adds is accepted only under `2`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub semantics: Option<u32>,
     /// Digest of the authorized revision this one replaces (absent for revision 1).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub parent_digest: Option<String>,
@@ -35,9 +40,23 @@ pub struct Plan {
     pub policies: Vec<Policy>,
     pub nodes: Vec<Node>,
     pub edges: Vec<Edge>,
+    /// Whether an attestation or an acknowledgment counts only inside a span a complete
+    /// revocation status covers (ADR 0019 decision 7, semantics 2).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revocation: Option<RevocationPolicy>,
     /// The principal's signature over the plan digest. Without it the runtime pauses.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub authorization: Option<Authorization>,
+}
+
+/// How a plan treats revocation data (ADR 0019 decision 7).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum RevocationPolicy {
+    /// A friend's attestation of no contact and a coordinator's acknowledgment count only when a
+    /// complete revocation status received at or after them covers their receive time.
+    Required,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -121,6 +140,10 @@ pub struct Document {
     pub label: String,
     /// Must be `true`: the scaffold only ever releases synthetic documents.
     pub synthetic: bool,
+    /// `sha256:<hex>` of the document's synthetic content manifest (semantics 2). The plan digest
+    /// covers it, so the authorization pins the content an effect hands over.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub manifest_digest: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -166,6 +189,84 @@ pub struct Node {
     pub ui: Option<Ui>,
 }
 
+/// How a signed cancel or a valid late reply stops an action inside its hold (ADR 0019
+/// decision 6).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+pub enum StandDown {
+    /// Today's rule: a stand-down at or before the end of the hold wins, a tie included.
+    Plain,
+    /// A stand-down stops the action only together with `threshold` `contact` attestations from
+    /// the listed friends for this cycle; until then it is recorded as awaiting corroboration.
+    Corroborated {
+        friends: Vec<String>,
+        threshold: u32,
+    },
+}
+
+/// The separate policy a class D publication needs (ADR 0019 decision 5).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Publication {
+    /// The approved text: the manifest digest of the published document.
+    pub content_digest: String,
+    /// A document id: the preview the principal approved.
+    pub preview: String,
+    /// When, after the hold starts, the publication becomes decisive. At least the hold: a
+    /// stand-down is read until that moment.
+    pub decisive_after: String,
+    /// How a stand-down stops it.
+    pub withdraw: Withdraw,
+    /// The principal's own approval of this publication: an Ed25519 signature over
+    /// `gf.publish/v1` (plan, action, content digest and the preview's manifest digest), apart
+    /// from the plan's signature, so signing a plan never approves a text by the way.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub approval: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum Withdraw {
+    /// The action's stand-down rule, read until the decisive moment.
+    StandDown,
+}
+
+/// A second delivery an action declares for a failed one: the same document, a subset of the
+/// recipients (ADR 0019 decision 8).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Fallback {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub document: Option<String>,
+    pub recipients: Vec<String>,
+    /// How long after the primary delivery started a failure may still start the fallback
+    /// (default [`FALLBACK_WITHIN`]). A failure reported later starts nothing: the fallback is a
+    /// new effect with its own deadline, not a standing promise.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub within: Option<String>,
+}
+
+/// The deadline of a fallback that declares none.
+pub const FALLBACK_WITHIN: &str = "1d";
+
+/// The words a semantics 2 notify effect may carry, each derived from a declared purpose (ADR
+/// 0019, review M6). A template names one of these texts exactly; free text, which could threaten,
+/// expose or retaliate against someone, is refused by the validator.
+pub const NOTIFY_MESSAGES: [(&str, &str); 2] = [
+    (
+        "verify_change",
+        "SIMULATED: verify independently the change asked of this protection plan before it is applied.",
+    ),
+    (
+        "bounded_instructions",
+        "SIMULATED: bounded instructions for 14 days; they expire then and control returns to the principal.",
+    ),
+];
+
 /// A Rhai function the host calls, with the bounds it enforces on the answer.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -210,6 +311,13 @@ pub enum NoticeReason {
     /// A missed check-in (a window's `elapsed` outcome): unable to establish contact, nothing
     /// more.
     ContactLost,
+    /// The reply the principal agreed beforehand for duress (a window's `duress` outcome,
+    /// semantics 2). It proves only that this signal was received for this challenge.
+    Duress,
+    /// The window could not be decided (a window's `unknown` outcome, semantics 2): an outage or
+    /// a missing proof of reachability. It says that contact cannot be verified, nothing more,
+    /// and is its own policy: never silence, never a release (I0419).
+    Unverified,
 }
 
 impl NoticeReason {
@@ -222,6 +330,15 @@ impl NoticeReason {
             }
             NoticeReason::ContactLost => {
                 "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+            }
+            NoticeReason::Duress => {
+                "SIMULATED safety notice: the principal sent the reply agreed beforehand for \
+                 duress. This is an incident candidate; it proves nothing more."
+            }
+            NoticeReason::Unverified => {
+                "SIMULATED safety notice: contact with the principal cannot be verified (an \
+                 outage or no proof of reachability). The cause is unknown; this is not a \
+                 missed check-in."
             }
         }
     }
@@ -325,6 +442,10 @@ pub enum NodeSpec {
         /// Channels whose health must be verified for the whole window before silence counts as
         /// an elapsed healthy observation.
         min_healthy_channels: u32,
+        /// The principal agreed a duress reply for this window (semantics 2): it adds the
+        /// outcome `duress`.
+        #[serde(default, skip_serializing_if = "is_false")]
+        duress: bool,
     },
     /// A Rhai policy chooses one of `routes`.
     Branch {
@@ -356,11 +477,24 @@ pub enum NodeSpec {
         effect: Effect,
         coordination: Coordination,
         hold: String,
+        /// How a stand-down stops it (semantics 2); absent is `plain`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        stand_down: Option<StandDown>,
+        /// The publication policy a class D effect needs (semantics 2).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        publication: Option<Publication>,
+        /// A second delivery for a failed one (semantics 2).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        fallback: Option<Fallback>,
     },
     /// Stop the plan safely until a new authorized revision.
     Pause { reason: String },
     /// Close the cycle. `confirmed` resets the miss counter; `missed` increments it.
     Complete { result: CycleResult },
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -429,14 +563,20 @@ impl NodeSpec {
     /// Every outcome this node can produce.
     pub fn outcomes(&self) -> Vec<String> {
         let mut v: Vec<String> = self.info().outcomes.iter().map(|s| s.to_string()).collect();
-        if let NodeSpec::Branch { routes, .. } = self {
-            v.extend(routes.iter().cloned());
+        match self {
+            NodeSpec::Branch { routes, .. } => v.extend(routes.iter().cloned()),
+            NodeSpec::Window { duress: true, .. } => v.push("duress".into()),
+            _ => {}
         }
         v
     }
 }
 
 impl Plan {
+    /// The semantics the plan runs under: 1 unless it declares another.
+    pub fn semantics(&self) -> u32 {
+        self.semantics.unwrap_or(1)
+    }
     pub fn node(&self, id: &str) -> Option<&Node> {
         self.nodes.iter().find(|n| n.id == id)
     }

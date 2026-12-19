@@ -289,7 +289,7 @@ href = "funkce/samohostovani/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 2
+count = 3
 href = "funkce/samohostovani/#use-cases"
 surface = "situations"
 
@@ -423,8 +423,8 @@ away = false
 href = "funkce/samohostovani/#use-cases"
 key = "situations"
 kind = "number"
-sort = "2"
-text = "2"
+sort = "3"
+text = "3"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -558,6 +558,13 @@ path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
 
+[[extra.use_cases]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+id = "custodian-pressure"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
 [[extra.walks]]
 coverage = "intended"
 coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
@@ -585,5 +592,19 @@ sim = "simulace/obnova-po-ztrate-spojeni/"
 step = "simulace/obnova-po-ztrate-spojeni/?step=19#s19"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 watch = "Po neshodě proběhne nové kolo a servery se shodnou."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "custodian-pressure"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+10d2h"
+path = "scenare/natlak-na-spravce-uschovy/"
+sim = "simulace/natlak-na-spravce-uschovy/"
+step = "simulace/natlak-na-spravce-uschovy/?step=19#s19"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++
 CLI `grand-finale` ověří, podepíše a přehraje [plán](/grand-finale/slovnik/#plan) lokálně a ukládá log, [stopu](/grand-finale/slovnik/#trace) a schránku [účinků](/grand-finale/slovnik/#action) do adresáře. Výběr protokolu shody, distribuovaný čas, úložiště svědků a správa klíčů jsou v ADR a milnících.

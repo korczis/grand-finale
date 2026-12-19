@@ -156,6 +156,14 @@ path = "en/use-cases/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.read_in]]
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.read_in]]
+path = "en/use-cases/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.read_in]]
 path = "en/use-cases/"
 title = "Use cases"
 
@@ -251,6 +259,18 @@ title = "Simulated effect: what would happen, but did not"
 [[extra.related]]
 key = "activity"
 title = "Activity"
+
+[[extra.related.items]]
+description = "After the hold the simulated carrier reports an acknowledgment, a failure or that it does not know. An unclear delivery is never retried blindly."
+id = "delivery-reported"
+path = "en/activity/delivery-reported/"
+title = "A delivery report of the simulated effect"
+
+[[extra.related.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
 
 [[extra.related.items]]
 description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."

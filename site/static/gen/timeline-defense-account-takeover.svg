@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 224" width="960" height="224" role="img" aria-label="timeline defense-account-takeover" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" rx="12" fill="var(--gf-paper, #f6f8fc)"/>
+<line x1="40" y1="190" x2="930" y2="190" stroke="var(--gf-muted, #64748b)" stroke-width="2"/>
+<line x1="40.0" y1="190" x2="40.0" y2="196" stroke="var(--gf-muted, #64748b)"/>
+<text x="40.0" y="214" font-size="14" fill="var(--gf-muted, #64748b)" text-anchor="middle">d0</text>
+<line x1="485.0" y1="190" x2="485.0" y2="196" stroke="var(--gf-muted, #64748b)"/>
+<text x="485.0" y="214" font-size="14" fill="var(--gf-muted, #64748b)" text-anchor="middle">d1</text>
+<line x1="930.0" y1="190" x2="930.0" y2="196" stroke="var(--gf-muted, #64748b)"/>
+<text x="930.0" y="214" font-size="14" fill="var(--gf-muted, #64748b)" text-anchor="middle">d2</text>
+<line x1="40.0" y1="20" x2="40.0" y2="190" stroke="var(--gf-brand, #1d4ed8)" stroke-dasharray="4 4" opacity="0.5"/>
+<text x="44.0" y="16" font-size="14" fill="var(--gf-brand, #1d4ed8)">#0</text>
+<line x1="40.0" y1="177.0" x2="40.0" y2="190" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
+<circle cx="40.0" cy="166.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
+<text x="40.0" y="170.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">1</text>
+<line x1="40.0" y1="147.0" x2="40.0" y2="190" stroke="var(--gf-brand, #1d4ed8)" opacity="0.25"/>
+<circle cx="40.0" cy="136.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-brand, #1d4ed8)" stroke-width="2"/>
+<text x="40.0" y="140.5" font-size="13" font-weight="700" fill="var(--gf-brand, #1d4ed8)" text-anchor="middle">2</text>
+<line x1="485.0" y1="177.0" x2="485.0" y2="190" stroke="var(--gf-green, #047857)" opacity="0.25"/>
+<circle cx="485.0" cy="166.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-green, #047857)" stroke-width="2"/>
+<text x="485.0" y="170.5" font-size="13" font-weight="700" fill="var(--gf-green, #047857)" text-anchor="middle">3</text>
+<line x1="503.5" y1="147.0" x2="503.5" y2="190" stroke="var(--gf-green, #047857)" opacity="0.25"/>
+<circle cx="503.5" cy="136.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-green, #047857)" stroke-width="2"/>
+<text x="503.5" y="140.5" font-size="13" font-weight="700" fill="var(--gf-green, #047857)" text-anchor="middle">4</text>
+<line x1="503.5" y1="117.0" x2="503.5" y2="190" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
+<circle cx="503.5" cy="106.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
+<text x="503.5" y="110.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">5</text>
+<line x1="503.5" y1="87.0" x2="503.5" y2="190" stroke="var(--gf-ink, #0b1020)" opacity="0.25"/>
+<circle cx="503.5" cy="76.0" r="12" fill="var(--gf-card, #ffffff)" stroke="var(--gf-ink, #0b1020)" stroke-width="2"/>
+<text x="503.5" y="80.5" font-size="13" font-weight="700" fill="var(--gf-ink, #0b1020)" text-anchor="middle">6</text>
+</svg>

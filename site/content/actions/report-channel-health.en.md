@@ -171,6 +171,10 @@ path = "en/actions/simulate-a-plan/"
 title = "Simulate a plan: a whole cycle as a dry run, step by step"
 
 [[extra.read_in]]
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.read_in]]
 path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
 

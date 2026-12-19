@@ -1,0 +1,404 @@
+{
+  "edges": [
+    {
+      "from": "step-7",
+      "from_label": "Git: Deliberate confirmation accepted",
+      "id": "step-7:window",
+      "outcome": "+2h",
+      "to": "window",
+      "to_label": "The window ends confirmed"
+    },
+    {
+      "from": "challenge",
+      "from_label": "A reply under duress: Challenge issued (simulated)",
+      "id": "challenge:window",
+      "outcome": "+2h",
+      "to": "window",
+      "to_label": "The window ends confirmed"
+    },
+    {
+      "from": "window",
+      "from_label": "The window ends confirmed",
+      "id": "window:confirmed",
+      "outcome": "+2h",
+      "to": "confirmed",
+      "to_label": "The cycle closed in peace"
+    },
+    {
+      "from": "step-3",
+      "from_label": "Git: The reply agreed for duress accepted",
+      "id": "step-3:window.2",
+      "outcome": "+2h",
+      "to": "window.2",
+      "to_label": "Reply under duress: private help only"
+    },
+    {
+      "from": "confirmed",
+      "from_label": "The cycle closed in peace",
+      "id": "confirmed:window.2",
+      "outcome": "+2h",
+      "to": "window.2",
+      "to_label": "Reply under duress: private help only"
+    },
+    {
+      "from": "window.2",
+      "from_label": "Reply under duress: private help only",
+      "id": "window.2:notice-duress",
+      "outcome": "+2h",
+      "to": "notice-duress",
+      "to_label": "A stand-down will need the friends' confirmation (simulated)"
+    },
+    {
+      "from": "notice-duress",
+      "from_label": "A stand-down will need the friends' confirmation (simulated)",
+      "id": "notice-duress:notice-duress.2",
+      "outcome": "+2h",
+      "to": "notice-duress.2",
+      "to_label": "A node-agreement round opens"
+    },
+    {
+      "from": "step-10",
+      "from_label": "The stand-down waits for the friends: alone it stops nothing",
+      "id": "step-10:notice-duress.3",
+      "outcome": "+2h30m",
+      "to": "notice-duress.3",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "step-11",
+      "from_label": "Server A: A node acknowledges the same state",
+      "id": "step-11:notice-duress.3",
+      "outcome": "+3h",
+      "to": "notice-duress.3",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "step-12",
+      "from_label": "Server B: A node acknowledges the same state",
+      "id": "step-12:notice-duress.3",
+      "outcome": "+3h",
+      "to": "notice-duress.3",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "notice-duress.2",
+      "from_label": "A node-agreement round opens",
+      "id": "notice-duress.2:notice-duress.3",
+      "outcome": "+3h",
+      "to": "notice-duress.3",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "notice-duress.3",
+      "from_label": "The plan's nodes agree; the hold runs",
+      "id": "notice-duress.3:notice-duress.4",
+      "outcome": "+3h",
+      "to": "notice-duress.4",
+      "to_label": "Effect prepared (simulated)"
+    },
+    {
+      "from": "notice-duress.4",
+      "from_label": "Effect prepared (simulated)",
+      "id": "notice-duress.4:notice-duress.5",
+      "outcome": "+4h",
+      "to": "notice-duress.5",
+      "to_label": "A safety notice (simulated): the sister, the flatmate"
+    },
+    {
+      "from": "notice-duress.5",
+      "from_label": "A safety notice (simulated): the sister, the flatmate",
+      "id": "notice-duress.5:notice-duress.6",
+      "outcome": "+4h",
+      "to": "notice-duress.6",
+      "to_label": "Delivery started (simulated)"
+    },
+    {
+      "from": "notice-duress.6",
+      "from_label": "Delivery started (simulated)",
+      "id": "notice-duress.6:notice-duress.7",
+      "outcome": "+4h",
+      "to": "notice-duress.7",
+      "to_label": "The duress reply's sealed track: where it ended"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A reply under duress: Challenge issued (simulated)",
+      "outcomes": [
+        "+2h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A reply under duress: Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-7",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Git: Deliberate confirmation accepted",
+      "outcomes": [
+        "+2h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Git: Deliberate confirmation accepted",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "The window ends confirmed",
+      "outcomes": [
+        "+2h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The window ends confirmed",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "The cycle closed in peace",
+      "outcomes": [
+        "+2h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The cycle closed in peace",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "confirmed",
+      "id": "step-3",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Git: The reply agreed for duress accepted",
+      "outcomes": [
+        "+2h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Git: The reply agreed for duress accepted",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window.2",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Reply under duress: private help only",
+      "outcomes": [
+        "+2h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Reply under duress: private help only",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-duress",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "A stand-down will need the friends' confirmation (simulated)",
+      "outcomes": [
+        "+2h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A stand-down will need the friends' confirmation (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-duress.2",
+      "kind": "component",
+      "kind_name": "Servers are asked",
+      "kind_text": "The plan's servers confirm whether they see the same state. Without their agreement nothing happens.",
+      "label": "A node-agreement round opens",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A node-agreement round opens",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-duress.2",
+      "id": "step-10",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "The stand-down waits for the friends: alone it stops nothing",
+      "outcomes": [
+        "+2h30m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The stand-down waits for the friends: alone it stops nothing",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-duress.2",
+      "id": "step-11",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server A: A node acknowledges the same state",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server A: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-duress.2",
+      "id": "step-12",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server B: A node acknowledges the same state",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server B: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-duress.3",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "The plan's nodes agree; the hold runs",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan's nodes agree; the hold runs",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-duress.4",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "Effect prepared (simulated)",
+      "outcomes": [
+        "+4h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Effect prepared (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-duress.5",
+      "kind": "effect",
+      "kind_name": "Effect",
+      "kind_text": "What the plan would cause. Only simulated in this release.",
+      "label": "A safety notice (simulated): the sister, the flatmate",
+      "outcomes": [
+        "+4h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "A safety notice (simulated): the sister, the flatmate",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-duress.6",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "Delivery started (simulated)",
+      "outcomes": [
+        "+4h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Delivery started (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-duress.7",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "The duress reply's sealed track: where it ended",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The duress reply's sealed track: where it ended",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-duress-reply",
+  "schema": "grand-finale.graph/v1"
+}

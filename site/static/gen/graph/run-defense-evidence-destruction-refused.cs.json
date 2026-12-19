@@ -1,0 +1,200 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "E-mail: špatný kód",
+      "id": "step-3:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "Ověřené mlčení: kanály zdravé po celé okno"
+    },
+    {
+      "from": "challenge",
+      "from_label": "Nátlak na zničení důkazů: Výzva odeslána (simulovaně)",
+      "id": "challenge:window",
+      "outcome": "+7d",
+      "to": "window",
+      "to_label": "Ověřené mlčení: kanály zdravé po celé okno"
+    },
+    {
+      "from": "window",
+      "from_label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "id": "window:policy",
+      "outcome": "+7d",
+      "to": "policy",
+      "to_label": "Pravidlo: zeptat se přátel"
+    },
+    {
+      "from": "policy",
+      "from_label": "Pravidlo: zeptat se přátel",
+      "id": "policy:friends",
+      "outcome": "+7d",
+      "to": "friends",
+      "to_label": "Požádáni registrovaní přátelé"
+    },
+    {
+      "from": "friends",
+      "from_label": "Požádáni registrovaní přátelé",
+      "id": "friends:friends.2",
+      "outcome": "+10d",
+      "to": "friends.2",
+      "to_label": "Okno přátel skončilo"
+    },
+    {
+      "from": "friends.2",
+      "from_label": "Okno přátel skončilo",
+      "id": "friends.2:quorum",
+      "outcome": "+10d",
+      "to": "quorum",
+      "to_label": "Shoda přátel nesplněna (potvrzení: 0, potřeba: 2)"
+    },
+    {
+      "from": "quorum",
+      "from_label": "Shoda přátel nesplněna (potvrzení: 0, potřeba: 2)",
+      "id": "quorum:review",
+      "outcome": "+10d",
+      "to": "review",
+      "to_label": "Plán pozastaven"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Nátlak na zničení důkazů: Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Nátlak na zničení důkazů: Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "threat",
+      "kind_name": "Odmítnuto",
+      "kind_text": "Důkaz, který neprošel kontrolou. Nic nemění.",
+      "label": "E-mail: špatný kód",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "E-mail: špatný kód",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ověřené mlčení: kanály zdravé po celé okno",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "policy",
+      "kind": "branch",
+      "kind_name": "Rozhodné pravidlo",
+      "kind_text": "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.",
+      "label": "Pravidlo: zeptat se přátel",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Pravidlo: zeptat se přátel",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends",
+      "kind": "attestation",
+      "kind_name": "Dotaz na přátele",
+      "kind_text": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
+      "label": "Požádáni registrovaní přátelé",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Požádáni registrovaní přátelé",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends.2",
+      "kind": "attestation",
+      "kind_name": "Odpovědi přátel",
+      "kind_text": "Co vyšlo z odpovědí přátel, které přišly včas.",
+      "label": "Okno přátel skončilo",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Okno přátel skončilo",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "quorum",
+      "kind": "quorum",
+      "kind_name": "Potvrdil dost přátel?",
+      "kind_text": "Plán spočítá přátele, kteří tě podle svého podpisu nezastihli. Kolik jich stačí, určuje plán a jeho pravidlo.",
+      "label": "Shoda přátel nesplněna (potvrzení: 0, potřeba: 2)",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Shoda přátel nesplněna (potvrzení: 0, potřeba: 2)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Plán pozastaven",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Plán pozastaven",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-evidence-destruction-refused",
+  "schema": "grand-finale.graph/v1"
+}

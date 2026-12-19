@@ -1,0 +1,100 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "podpis nesedí",
+      "id": "step-3:window",
+      "outcome": "+2h",
+      "to": "window",
+      "to_label": "Neznámý stav: pozorování neúplné"
+    },
+    {
+      "from": "challenge",
+      "from_label": "Vydírání intimním obsahem: žádost o pomoc: Výzva odeslána (simulovaně)",
+      "id": "challenge:window",
+      "outcome": "+3d1h",
+      "to": "window",
+      "to_label": "Neznámý stav: pozorování neúplné"
+    },
+    {
+      "from": "window",
+      "from_label": "Neznámý stav: pozorování neúplné",
+      "id": "window:review",
+      "outcome": "+3d1h",
+      "to": "review",
+      "to_label": "Plán pozastaven"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Vydírání intimním obsahem: žádost o pomoc: Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+3d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Vydírání intimním obsahem: žádost o pomoc: Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "threat",
+      "kind_name": "Odmítnuto",
+      "kind_text": "Důkaz, který neprošel kontrolou. Nic nemění.",
+      "label": "podpis nesedí",
+      "outcomes": [
+        "+2h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "podpis nesedí",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Neznámý stav: pozorování neúplné",
+      "outcomes": [
+        "+3d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Neznámý stav: pozorování neúplné",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Plán pozastaven",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Plán pozastaven",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-intimate-image-blackmail-refused",
+  "schema": "grand-finale.graph/v1"
+}

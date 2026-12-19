@@ -13,7 +13,7 @@ examples_data = "sim/rule/evidence-binding.json"
 graph_alt = "How it decides: Evidence is bound to plan, cycle, purpose and challenge"
 graph_focus = ""
 graph_src = "gen/graph/rule-evidence-binding.en.json"
-graphs = ["gen/graph/run-forged-and-replayed.en.json"]
+graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-defense-forged-reassurance.en.json"]
 id = "evidence-binding"
 kind = "rule"
 lang = "en"
@@ -75,6 +75,38 @@ offset = "+18d"
 label = "Evidence rejected"
 n = 13
 offset = "+19d"
+
+[[extra.applied]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
+[[extra.applied.steps]]
+label = "Duplicate entry counted once"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Evidence rejected"
+n = 4
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Evidence rejected"
+n = 5
+offset = "+2d"
+
+[[extra.applied.steps]]
+label = "Evidence rejected"
+n = 6
+offset = "+3d"
+
+[[extra.applied.steps]]
+label = "Evidence rejected"
+n = 7
+offset = "+4d"
 
 [[extra.audiences]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
@@ -156,6 +188,70 @@ path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
+[[extra.cases]]
+end = "effected"
+end_label = "The chosen people get a notice (simulated)"
+graph = "gen/graph/run-defense-forged-reassurance.en.json"
+id = "defense-forged-reassurance"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/defense-forged-reassurance.en.json"
+start = 3
+title = "Forged reassurances are refused and verified silence tells the flatmate"
+
+[extra.cases.decided]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "fx-673b76aee50d4235: simulated effect (inert)"
+edge = "notice-contact.3:notice-contact.4"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "The notice went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 15
+node = "notice-contact.4"
+node_kind = "action"
+node_name = "Effect"
+offset = "+7d1h"
+said = "Simulated effect (nothing is sent)"
+then = "Delivery started (simulated)"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.cases.hits]]
+label = "Duplicate entry counted once"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Evidence rejected"
+n = 4
+offset = "+1d"
+
+[[extra.cases.released]]
+at = "2027-01-11T10:00:00Z"
+effect_id = "fx-673b76aee50d4235"
+kind = "simulated_safety_notice"
+kind_label = "A safety notice (simulated)"
+offset = "+7d1h"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["the flatmate"]
+recipients = ["rcpt.flatmate"]
+
+[extra.cases.story]
+path = "en/simulate/forged-reassurance/"
+state = "effected"
+state_label = "People told"
+title = "A forged reassurance: a false answer calms nothing"
+
+[extra.cases.use_case]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -165,10 +261,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 209
+line = 318
 name = "response_statement"
 path = "crates/gf-model/src/evidence.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L318"
 
 [extra.enforced.test]
 line = 60
@@ -400,6 +496,24 @@ id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
 
+[[extra.guide.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.guide.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.guide.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
 [[extra.read_in]]
 path = "en/use-cases/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
@@ -491,6 +605,83 @@ id = "planned-absence"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.use_cases]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.use_cases]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+id = "intimate-image-blackmail"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.use_cases]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+id = "stalking"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.use_cases]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+id = "safe-departure"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.use_cases]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+id = "seized-phone"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.use_cases]]
+description = "Five forged answers come in Věra's name, the plan refuses them all, and her flatmate gets one notice that contact is missing."
+id = "forged-reassurance"
+path = "en/use-cases/forged-reassurance/"
+sim = "en/simulate/forged-reassurance/"
+title = "A forged reassurance: a false answer calms nothing"
 
 [extra.words]
 accepts = "Accepts"

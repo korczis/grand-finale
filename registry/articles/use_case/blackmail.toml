@@ -1,0 +1,156 @@
+# Blackmail (D01): the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Domluv si odpověď pro nátlak, kterou podepíšeš stejně snadno jako tu běžnou.",
+  "Napiš si, co přesně do balíku patří, a nic dalšího tam nepřidávej.",
+  "Vyber jednoho příjemce, kterému balík svěříš, a řekni mu, co v něm najde a co ne.",
+  "Domluv se se třemi přáteli, že na žádost plánu poctivě podepíšou, jestli tě zastihli.",
+  "Projdi si v simulaci odmítnutý podpis, chybějící shodu přátel i odvolání bez potvrzení.",
+]
+en.checklist = [
+  "Agree a reply for duress that you can sign as easily as the ordinary one.",
+  "Write down exactly what belongs in the bundle, and add nothing else to it.",
+  "Choose one recipient for the bundle, and tell them what they will find in it and what not.",
+  "Agree with three friends that, when the plan asks, they will sign honestly whether they reached you.",
+  "Go through the refused signature, the missing friends' quorum and the unbacked stand-down in the simulation.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Odpověď, po které telefon ukáže totéž"
+en.title = "A reply after which the phone shows the same"
+cs.body = """
+Celý běh se rozhodne v jedné chvíli. Den po výzvě Ivana v Gitu podepíše odpověď, kterou si s plánem domluvila pro nátlak. Musí být podepsaná. Kód z e-mailu nebo SMS by nestačil, protože ho spočítá každý, kdo má plán. Odpověď nejdřív projde stejnou kontrolou jako každá jiná. Musí patřit k této výzvě, tomuto cyklu a tomuto plánu a nést Ivanin klíč. To hlídá [vazba odpovědi na jednu výzvu](rule:evidence-binding).
+
+Pak se stane to hlavní. Ivanin vlastní cyklus se uzavře jako potvrzený. Na telefonu uvidí totéž, co po běžné odpovědi: potvrzení a za 14 dní další výzvu. Stranou se otevře skrytá větev. Každý její krok je v záznamu zapečetěný a k Ivaně se nevrací.
+
+Neznamená to, že je odpověď neviditelná. Kdo drží její telefon a zná plán, obě odpovědi od sebe rozezná přímo ve zprávě, protože podpis sedí jen na jednu z nich. Neuvidí to až potom, v tom, co plán Ivaně ukazuje. Sama odpověď dokládá jen jedno: domluvený signál patří k této výzvě. Nedokazuje vydírání a nikoho neobviňuje. Co plán u odpovědi ověřuje, popisuje [ověření důkazů](feature:evidence-verification).
+"""
+en.body = """
+The whole run is decided at one moment. A day after the challenge, Ivana signs in Git the reply she agreed with her plan for duress. It has to be signed. A code from e-mail or SMS would not do, because anyone who holds the plan can compute it. The reply first goes through the same check as any other. It must belong to this challenge, this cycle and this plan, and carry Ivana's key. That is the job of [tying a reply to one challenge](rule:evidence-binding).
+
+Then the main thing happens. Ivana's own cycle closes as confirmed. Her phone shows what it shows after an ordinary reply: a confirmation, and in 14 days the next challenge. Apart from it, a sealed track opens. Every step of it is sealed in the record and never comes back to Ivana.
+
+That does not make the reply invisible. Whoever holds her phone and knows the plan can tell the two replies apart in the message itself, because the signature fits only one of them. What they cannot see is any difference afterwards, in what the plan shows Ivana. The reply itself proves only that the agreed signal came for this challenge. It proves no blackmail and accuses nobody. What the plan checks in a reply is described under [evidence verification](feature:evidence-verification).
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Proč skrytá větev čekala a na koho"
+en.title = "Why the sealed track waited, and for whom"
+cs.body = """
+Samotná odpověď pro nátlak balík nepředá. Skrytá větev se nejdřív zeptala Any, Bena a Cyrila, jestli Ivanu zastihli. Na podpis měli 3 dny. Ana a Ben do dvou hodin podepsali, že ne. Když okno pro přátele skončilo, byla [shoda přátel](rule:quorum-of-friends) splněná: dva ze tří. Kdyby kdokoli z nich podepsal, že s Ivanou mluvil, větev by se uzavřela a nic by se nepředalo.
+
+Ani shoda přátel nestačila. Plán se zeptal tří serverů, jestli viděly totéž, a dva to do hodiny podepsaly. Bez té [shody serverů](rule:node-agreement) by se nestalo nic, protože jediný stroj se může mýlit nebo být napadený.
+
+Pak běžela ochranná lhůta 24 hodin. Odvolání v ní samo nestačí. Kdo Ivanu vydírá, ji k němu může donutit. Proto platí jen spolu s podpisy Any a Bena, že s ní mluvili. Jak se v běžných plánech chová [odvolání a ochranná lhůta](rule:hold-and-stand-down), stojí za porovnání.
+
+Ana, Ben a Cyril nejsou náhodní lidé. Ivana si je vybrala předem jako [blízké lidi s vlastním klíčem](feature:trusted-contacts). Lhůta uplynula bez potvrzeného odvolání a plán zapsal simulované předání. Tím skrytá větev skončila. Jeden běh nemá víc účinků.
+"""
+en.body = """
+The duress reply alone hands no bundle over. The sealed track first asked Ana, Ben and Cyril whether they had reached Ivana. They had 3 days to sign. Within two hours Ana and Ben signed that they had not. When the friends' window ended, the [friends' quorum](rule:quorum-of-friends) was met: two of three. Had any of them signed that they spoke to Ivana, the track would have closed and nothing would have been handed over.
+
+Even the friends' quorum was not enough. Next the plan put the same evidence to its three nodes, and two of them signed within an hour. Without that [agreement of the nodes](rule:node-agreement) nothing would have happened, because a single machine can be wrong or attacked.
+
+Then a hold of 24 hours ran. A stand-down alone does not do in it. Whoever is blackmailing Ivana can force one out of her. So it counts only together with Ana's and Ben's signatures that they spoke to her. It is worth comparing with how [a hold and a stand-down](rule:hold-and-stand-down) behave in ordinary plans.
+
+Ana, Ben and Cyril are not chance people. Ivana chose them in advance as [people close to her, each with a key](feature:trusted-contacts). The hold ended with no backed stand-down, and the plan recorded a simulated handover. That ended the sealed track. One run has no more than one effect.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Co se kdo dozvěděl"
+en.title = "Who learned what"
+cs.body = """
+Právník dostal jedinou věc: omezený balík, který Ivana sestavila předem. Otisk jeho obsahu je v podepsaném plánu, takže ho nikdo nemohl cestou vyměnit. Ani to ale neříká, že je obsah pravdivý. Je to jen ten balík, který Ivana schválila. Dnes je navíc vymyšlený a předání proběhlo jen v simulaci.
+
+Ana, Ben a Cyril z balíku neviděli nic. Dostali jen žádost, aby podepsali, jestli Ivanu zastihli. Tahle žádost je ale vidět. Kdo sleduje její přátele, pozná, že je plán o něco žádá. Diskrétní cesta se dá prozradit i jinak, například když právník začne jednat. Jak takové předání vidí lidé, kteří pracují s citlivými zdroji, popisuje stránka pro [novináře](audience:journalists).
+
+Ten, kdo vydírá, od plánu nedostal nic. Plán mu nic neposlal a nic nezveřejnil.
+
+Ivana sama na telefonu viděla jen potvrzený cyklus. Zapečetěný záznam větve si může přečíst později, až bude v klidu. Víc o tom, kdy a komu se co předává, shrnuje téma [předání](topic:handover).
+"""
+en.body = """
+The lawyer received one thing: the limited bundle that Ivana put together in advance. The fingerprint of its content is in the signed plan, so nobody could swap it on the way. Even that does not say the content is true. It is just the bundle Ivana approved. Today it is also made up, and the handover was only simulated.
+
+Ana, Ben and Cyril saw nothing of the bundle. They only got a request to sign whether they had reached Ivana. That request can be seen, though. Whoever watches her friends can tell that the plan is asking them something. A discreet path can give itself away in other ways too, for instance once the lawyer starts to act. How such a handover looks to people who work with sensitive sources is covered on the page for [journalists](audience:journalists).
+
+Whoever is blackmailing got nothing from the plan. The plan sent them nothing and published nothing.
+
+On her phone Ivana saw only a confirmed cycle. She can read the sealed record of the track later, once she is somewhere calm. More on when and to whom anything is handed over is gathered under the topic of [handover](topic:handover).
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Jedna změna a jiný konec"
+en.title = "One change and another ending"
+cs.body = """
+Kdyby domluvenou odpověď podepsal cizí klíč, plán by ji odmítl a skrytá větev by se neotevřela. V simulaci pak k Ivaně nevede žádná ověřená cesta, takže okno po 7 dnech skončí jako neznámé a plán se zastaví. [Neznámý stav není ticho](rule:unknown-is-not-silence) a nic nepředá.
+
+Kdyby žádný z přátel nepodepsal, že ji nezastihl, shoda přátel by se nesešla a větev by se zastavila. Kdyby Cyril podepsal, že s ní mluvil, větev by se uzavřela. Neshoda serverů v obou kolech ji také zastaví. Ve všech třech případech se nic nepředá.
+
+Kdyby Ivana během lhůty podepsala odvolání a Ana s Benem ho potvrdili, předání by se zastavilo. Bez jejich podpisů odvolání jen čeká a balík po lhůtě odejde stejně.
+
+A co když Ivana prostě 7 dní mlčí? Plán požádá přátele i po ověřeném tichu. I když dva ze tří podepíšou, že ji nezastihli, plán se jen zastaví. Mlčení samo balík nepředá; to umí jen podepsaná odpověď pro nátlak. Jinou cestu k předání, po tichu, ukazuje příběh o [důvěrném balíku](use_case:confidential-bundle). Bez balíku, jen s upozorněním pro dva blízké lidi, pracuje [odpověď pod nátlakem](use_case:duress-reply).
+"""
+en.body = """
+Had another key signed the agreed reply, the plan would have refused it, and no sealed track would have opened. In the simulation there is then no verified way to Ivana, so the window ends unknown after 7 days and the plan pauses. [Unknown is not silence](rule:unknown-is-not-silence), and it hands nothing over.
+
+Had none of the friends signed that they could not reach her, the quorum would not have come together and the track would have paused. Had Cyril signed that he spoke to her, the track would have closed. Nodes that disagree in both rounds pause it as well. In all three cases nothing is handed over.
+
+Had Ivana signed a stand-down in the hold and had Ana and Ben backed it, the handover would have stopped. Without their signatures a stand-down only waits, and the bundle goes after the hold all the same.
+
+And what if Ivana is simply silent for 7 days? The plan asks the friends after verified silence too. Even if two of three sign that they could not reach her, the plan only pauses. Silence alone hands no bundle over; only the signed duress reply can. Another path to a handover, after silence, is shown by the story of a [confidential bundle](use_case:confidential-bundle). A plan without any bundle, with only a notice for two people close to someone, is shown in [a reply under duress](use_case:duress-reply).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak si takový plán nastavit"
+en.title = "How to set up such a plan"
+cs.body = """
+Rozhodni nejdřív, co má plán udělat, a ne čeho se bojíš. Tento plán dělá jedinou věc: předá jeden předem daný balík jednomu člověku. Nezveřejňuje, nevaruje veřejnost a nikoho neobviňuje. Veřejné prohlášení by muselo být samostatný plán s vlastním schválením a takový tu nenabízíme.
+
+Potom vyber odpověď pro nátlak. Musí jít podepsat stejně snadno jako běžná a nesmí se ti plést. Kdo tě přinutí odpovědět, tě může přinutit i k běžné odpovědi. Domluvená odpověď proto pomůže jen tehdy, když ji pošleš ty. Plán nátlak sám nepozná. To vysvětluje [model hrozeb](architecture:threat-model).
+
+Do balíku dej jen to, co právník opravdu potřebuje: zprávy, data a krátký popis. Nedávej tam nic, co by ublížilo tobě nebo jiným lidem, kdyby to četl někdo cizí. Balík se po podpisu plánu nemění, takže ho připrav v klidu.
+
+Ivana platí dvě ceny. Bez dvou přátel, kteří podepíšou, že ji nezastihli, se balík nepředá. A bez podpisů Any a Bena ho nezastaví ani ona sama. Rozmysli si, jestli je chceš platit.
+
+Tahle verze jen simuluje a skutečné adaptéry jsou nečinné. Nic se nikam neodešle. Celý běh si můžeš [projít krok za krokem](simulation:blackmail) a vyzkoušet odmítnutý podpis i odvolání. Jak [simulátor](feature:simulator) funguje, je popsané zvlášť.
+"""
+en.body = """
+Decide first what the plan should do, not what you fear. This plan does one thing: it hands one bundle, fixed in advance, to one person. It publishes nothing, warns no public and accuses nobody. A public statement would have to be a separate plan with its own approval, and none is offered here.
+
+Then choose the reply for duress. It must be as easy to sign as the ordinary one, and you must not mix them up. Whoever forces you to answer can also force the ordinary reply out of you. So the agreed reply helps only when you are the one who sends it. The plan does not detect pressure by itself. The [threat model](architecture:threat-model) explains why.
+
+The bundle should hold just what Ivana's lawyer truly needs: the messages, the dates and a brief account. Leave out anything that would harm you or other people if a stranger read it. The bundle does not change once the plan is signed, so prepare it calmly.
+
+Ivana pays two prices. Without two friends who sign that they could not reach her, the bundle is not handed over. And without Ana's and Ben's signatures, not even she can stop it. Think about whether you want to pay them.
+
+This version only simulates, and the real adapters are inert. Nothing is sent anywhere. You can [walk through the whole run step by step](simulation:blackmail) and try the refused signature and the stand-down. How the [simulator](feature:simulator) works is described on its own page.
+"""
+
+[[question]]
+cs.q = "Pozná plán, že mě někdo vydírá?"
+en.q = "Does the plan detect that someone is blackmailing me?"
+cs.a = "Ne. Plán pozná jen to, kterou ze dvou předem domluvených odpovědí jsi podepsala a jestli patří k této výzvě. Jestli jsi ji poslala pod tlakem, nebo omylem, neví. Proto ji nikdy nebere jako důkaz vydírání a nikoho z ničeho neobviňuje."
+en.a = "No. The plan only knows which of the two replies agreed in advance you signed, and whether it belongs to this challenge. Whether you sent it under pressure or by mistake, it does not know. So it never takes it as proof of blackmail and accuses nobody of anything."
+
+[[question]]
+cs.q = "Může ten, kdo mi drží telefon, poznat, kterou odpověď jsem poslala?"
+en.q = "Can whoever holds my phone tell which reply I sent?"
+cs.a = "Ano, pokud zná plán. Podpis sedí jen na jednu ze dvou odpovědí, takže se dají rozeznat přímo ve zprávě. Co plán ukazuje potom, je stejné jako po běžné odpovědi. Kdo sleduje tvé přátele, navíc uvidí, že je plán o něco žádá. Nespoléhej na to, že odpověď nikdo nepozná."
+en.a = "Yes, if they know the plan. The signature fits only one of the two replies, so they can be told apart in the message itself. What the plan shows afterwards is the same as after an ordinary reply. Whoever watches your friends also sees that the plan asks them something. Do not count on nobody noticing the reply."
+
+[[question]]
+cs.q = "Proč nestačí, když odvolání podepíšu sama?"
+en.q = "Why is it not enough if I sign the stand-down myself?"
+cs.a = "Protože tě k němu může donutit ten, kdo tě vydírá. Odvolání po odpovědi pro nátlak proto platí jen s podpisy dvou lidí, které jsi vybrala předem. Bez nich se zapíše a čeká. Když je nezastihneš, předání nezastavíš ani ty."
+en.a = "Because whoever is blackmailing you can force you to sign it. After the duress reply, a stand-down therefore counts only with the signatures of two people you chose in advance. Without them it is recorded and waits. If you cannot get hold of them, not even you can stop the handover."
+
+[[question]]
+cs.q = "Co když přijde podvržená odpověď pro nátlak?"
+en.q = "What if a forged duress reply comes in?"
+cs.a = "Odmítne se stejně jako každý jiný podvrh: cizí podpis, jiná výzva nebo jiný cyklus nesedí. Skrytá větev se neotevře. Plán pak čeká na konec okna, a když cesty k tobě nejde ověřit, zastaví se a nic nepředá."
+en.a = "It is refused like any other forgery: another signature, another challenge or another cycle does not fit. No sealed track opens. The plan then waits for the window to end, and if the ways to you cannot be verified, it pauses and hands nothing over."

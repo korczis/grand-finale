@@ -446,8 +446,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
 family = "release"
 group = "messages"
@@ -460,16 +460,16 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "E-mailová zpráva"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
 family = "release"
 group = "messages"
@@ -482,16 +482,16 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "SMS s oznámením o vyzvednutí"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-coverage = "intended"
-coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
 family = "release"
 group = "messages"
@@ -504,10 +504,10 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
+status = "simulated"
+status_label = "simulováno"
 title = "Oznámení v messengeru"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -1400,6 +1400,22 @@ title = "Předání projektu jmenovanému nástupci"
 [[extra.read_in]]
 path = "scenare/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "scenare/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.read_in]]
+path = "scenare/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.read_in]]
+path = "scenare/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.read_in]]
+path = "scenare/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
 
 [[extra.read_in]]
 path = "scenare/"

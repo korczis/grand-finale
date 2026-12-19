@@ -99,6 +99,96 @@ label = "Okno skončilo potvrzením"
 n = 4
 offset = "+1d"
 
+[[extra.applied]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+id = "blackmail"
+path = "scenare/vydirani/"
+sim = "simulace/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 7
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 8
+offset = "+1d"
+
+[[extra.applied]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 7
+offset = "+2h"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 8
+offset = "+2h"
+
+[[extra.applied]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+id = "forced-disable"
+path = "scenare/vynucene-vypnuti-ochrany/"
+sim = "simulace/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 7
+offset = "+3h"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 8
+offset = "+3h"
+
+[[extra.applied]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+id = "threatened-witness"
+path = "scenare/ohrozena-svedkyne/"
+sim = "simulace/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 7
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 8
+offset = "+1d"
+
+[[extra.applied]]
+description = "Leoš odpoví kódem z e-mailu a podpisem v Gitu, protože jeden převzatý účet by plán sám neuklidnil."
+id = "account-takeover"
+path = "scenare/prevzaty-ucet/"
+sim = "simulace/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.applied.steps]]
+label = "Vědomé potvrzení přijato"
+n = 4
+offset = "+1d1h"
+
+[[extra.applied.steps]]
+label = "Okno skončilo potvrzením"
+n = 5
+offset = "+1d1h"
+
 [[extra.audiences]]
 description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
 id = "motorcycle-riders"
@@ -320,16 +410,16 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 629
+line = 839
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L839"
 
 [extra.enforced.test]
-line = 2046
+line = 2167
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2167"
 
 [[extra.examples]]
 changes = []
@@ -618,6 +708,48 @@ id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.use_cases]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+id = "duress-reply"
+path = "scenare/odpoved-pod-natlakem/"
+sim = "simulace/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.use_cases]]
+description = "Kristýna se po schůzce v kavárně do 3 hodin neozve a její kamarádka Olga dostane simulované upozornění, že kontakt se ztratil."
+id = "risky-meeting"
+path = "scenare/riskantni-schuzka/"
+sim = "simulace/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.use_cases]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+id = "safe-departure"
+path = "scenare/bezpecny-odchod/"
+sim = "simulace/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.use_cases]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+id = "evidence-destruction"
+path = "scenare/natlak-na-zniceni-dukazu/"
+sim = "simulace/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.use_cases]]
+description = "Leoš odpoví kódem z e-mailu a podpisem v Gitu, protože jeden převzatý účet by plán sám neuklidnil."
+id = "account-takeover"
+path = "scenare/prevzaty-ucet/"
+sim = "simulace/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.use_cases]]
+description = "Igorovi na cestě nefunguje e-mail ani SMS, plán to nepočítá jako ticho a bratr se dozví jen to, že kontakt nejde ověřit."
+id = "cut-off"
+path = "scenare/odriznuti-od-spojeni/"
+sim = "simulace/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
 
 [extra.words]
 accepts = "Přijme"

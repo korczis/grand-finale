@@ -29,6 +29,9 @@ pub struct Run {
     with: Vec<Value>,
     until: Option<String>,
     coordinators: Option<Value>,
+    /// How the simulated carrier reports the effect's delivery (ADR 0019 §8): `acknowledged`,
+    /// `failed`, `unclear` or `late_ack`; the engine refuses any other word.
+    delivery: Option<String>,
     policy: Option<Policy>,
     expect: Value,
 }
@@ -47,6 +50,8 @@ pub struct Change<'a> {
     pub with: &'a [Value],
     pub until: Option<&'a str>,
     pub coordinators: Option<&'a Value>,
+    /// The delivery report of the simulated carrier, replacing the scenario's.
+    pub delivery: Option<&'a str>,
     pub policy: Option<&'a Policy>,
     /// The plan without its authorization: a revision the principal never signed.
     pub unsigned: bool,
@@ -115,16 +120,17 @@ fn end_of(root: &Path, scenario: &str, r: &Run) -> Result<String, String> {
         with: &r.with,
         until: r.until.as_deref(),
         coordinators: r.coordinators.as_ref(),
+        delivery: r.delivery.as_deref(),
         policy: r.policy.as_ref(),
         unsigned: false,
         expect: Some(&r.expect),
     };
-    run_changed(root, scenario, &change)?
-        .out
-        .trace
+    let trace = run_changed(root, scenario, &change)?.out.trace;
+    // A duress reply's sealed track ends the row where the track ends (cases::ending).
+    trace
         .cycles
         .last()
-        .map(|c| c.result.clone())
+        .map(|_| super::cases::ending(&trace))
         .ok_or_else(|| "no cycle opened".into())
 }
 
@@ -157,6 +163,9 @@ pub fn run_changed(root: &Path, scenario: &str, c: &Change) -> Result<Changed, S
     events.extend(c.with.iter().cloned());
     if let Some(u) = c.until {
         s["until"] = json!(u);
+    }
+    if let Some(d) = c.delivery {
+        s["delivery"] = json!(d);
     }
     if let Some(co) = c.coordinators {
         s["coordinators"] = co.clone();
@@ -277,5 +286,47 @@ mod tests {
         );
         r.use_case = "nobody".into();
         assert!(refused(r)[0].contains("no such use case"));
+    }
+
+    /// A run of a use case's own scenario, by its table.
+    fn ends_of(scenario: &str, extra: &str) -> (Ends, Vec<String>) {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let text = format!("use_case = \"u\"\nrow = \"r\"\n{extra}\n");
+        let r: Run = toml::from_str(&text).unwrap();
+        replay(
+            root,
+            &[r],
+            &[Table {
+                id: "u",
+                scenario,
+                rows: vec!["r"],
+            }],
+        )
+    }
+
+    #[test]
+    fn a_run_replaces_the_carrier_report_and_an_unclear_delivery_has_no_fallback() {
+        let (ends, p) = ends_of(
+            "defense-provider-blocked",
+            "delivery = \"unclear\"\nexpect = { state = \"effected\", intents = { simulated_fallback = 0 }, rules = [\"effect.delivery_unclear\"], absent_rules = [\"effect.fallback\"] }",
+        );
+        assert_eq!(p, Vec::<String>::new());
+        assert_eq!(ends.into_values().collect::<Vec<_>>(), [["effected"]]);
+        // The engine refuses a word it does not know.
+        let (_, p) = ends_of(
+            "defense-provider-blocked",
+            "delivery = \"lost\"\nexpect = { state = \"effected\" }",
+        );
+        assert!(!p.is_empty());
+    }
+
+    #[test]
+    fn a_duress_run_ends_where_its_sealed_track_ends() {
+        let (ends, p) = ends_of(
+            "defense-blackmail",
+            "expect = { state = \"awaiting\", cycles = [\"confirmed\"], duress = \"effected\" }",
+        );
+        assert_eq!(p, Vec::<String>::new());
+        assert_eq!(ends.into_values().collect::<Vec<_>>(), [["effected"]]);
     }
 }

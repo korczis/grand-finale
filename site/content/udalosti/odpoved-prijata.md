@@ -23,7 +23,7 @@ motives = ["Chceš jednoduchý a jednoznačný způsob, jak dát najevo, že je 
 og_alt = "Odpověď přijata: tvé vědomé potvrzení výzvy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Podepsaná odpověď na čerstvou výzvu, která dorazí v okně, okno potvrdí. Rozhoduje…"
 og_image = "social/cs/activity-response-received.jpg"
 path = "udalosti/odpoved-prijata/"
-position = [3, 12]
+position = [3, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Odpověď přijata: tvé vědomé potvrzení výzvy · Grand Finale"
@@ -214,10 +214,22 @@ path = "udalosti/vyzva-vydana/"
 title = "Výzva vydána: plán se ptá, jestli jsi v pořádku"
 
 [[extra.related.items]]
+description = "Platná odpověď pod nátlakem otevře vlastní stopu. Dotyčný uvidí totéž co po běžné odpovědi; předání čeká na shodu přátel, serverů a lhůtu."
+id = "duress-reply-received"
+path = "udalosti/odpoved-pod-natlakem/"
+title = "Přišla odpověď domluvená pro nátlak: otevře se zapečetěná stopa"
+
+[[extra.related.items]]
 description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem plán odmítne a ve stopě uvede, proč."
 id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.related.items]]
+description = "Podepsaná žádost o pomoc ukončí okno hned a vede jen k soukromému upozornění, které plán předem jmenuje. Plán bez té cesty ji jen zapíše."
+id = "help-request-received"
+path = "udalosti/zadost-o-pomoc/"
+title = "Přišla podepsaná žádost o pomoc"
 
 [[extra.related.items]]
 description = "Na konci okna plán rozhodne jen podle toho, co do té doby přijal: potvrzení, mlčení na ověřeně zdravých kanálech, nebo neznámý stav."

@@ -17,6 +17,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
 | [controls.html](controls.html) | The controls of a player, once, for a run (run_player.html) and for situations (player.html): Flowbite's player bar (round icon buttons, the slider after the time so far, the step and the speed) in semantic tokens. |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
+| [defense.html](defense.html) | The defensive family's facts on a use case page (ADR 0019): what starts it, the evidence it needs, the one effect with its recipients and document, what is refused, what an outage does, how it stops, what is never disclosed, and the status derived from the engine (xtask defense::page). |
 | [facts.html](facts.html) | The technical facts of one engine run from `ex.sim`: state, scenario, digests, the moment it was evaluated at and the simulated intents. |
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
 | [graph.html](graph.html) | The one node graph (rule project.graphs-are-responsive, component gfGraph in js/gf-graph.js). |

@@ -23,7 +23,7 @@ motives = ["Výpadek telefonu nebo poštovního serveru nesmí vypadat jako tvoj
 og_alt = "Hlášení o kanálu: dalo se tě vůbec zastihnout? – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Záznam o tom, jestli kanál fungoval a doručoval úplně. Jen s ním může plán brát…"
 og_image = "social/cs/activity-channel-health-recorded.jpg"
 path = "udalosti/stav-kanalu/"
-position = [5, 12]
+position = [5, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "Hlášení o kanálu: dalo se tě vůbec zastihnout? · Grand Finale"
@@ -114,6 +114,14 @@ title = "Novinář v terénu: výpadek brány není mlčení"
 [[extra.read_in]]
 path = "scenare/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.read_in]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
 
 [[extra.read_in]]
 path = "konektory/detekce/potvrzeni-pres-matrix/"

@@ -1,0 +1,154 @@
+# A reply under duress (D03): the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyber si odpověď pro nátlak, kterou podepíšeš i roztřesenýma rukama a kterou si nespleteš s běžnou.",
+  "Vysvětli příjemcům předem, co jim upozornění řekne a co v něm nikdy nestojí.",
+  "Domluv se se dvěma přáteli, jak se ti v nouzi ozvou a jak poznají, že mluví opravdu s tebou.",
+  "Rozhodni, jak dlouhá má být lhůta, a uvědom si, že kratší dává přátelům méně času.",
+  "Přehraj si v simulaci běh s jedním podpisem přátel i se dvěma a porovnej jejich konec.",
+]
+en.checklist = [
+  "Pick a reply for duress that you can sign even with shaking hands, and that you will not mix up with the ordinary one.",
+  "Explain to the recipients beforehand what the notice will tell them and what it never contains.",
+  "Agree with two friends how they will get in touch in an emergency, and how they will know it is really you.",
+  "Decide how long the hold should be, and keep in mind that a shorter one leaves your friends less time.",
+  "Replay the run in the simulation with one friend's signature and with two, and compare how they end.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Dvě zprávy za půl hodiny"
+en.title = "Two messages in half an hour"
+cs.body = """
+Tenhle běh rozhodne první zpráva, ne druhá. V jedenáct dopoledne Vašek v Gitu podepíše odpověď, kterou si předem domluvil pro nátlak. Jeho cyklus se uzavře jako potvrzený a telefon ukáže totéž, co po běžné odpovědi. Stranou, mimo to, co Vašek vidí, se otevře skrytá větev. Ta vede k upozornění.
+
+Půl hodiny nato Vašek podepíše i obyčejnou odpověď. Zní jako „všechno je v pořádku“. Obyčejný plán by na ni zareagoval jednoduše: Vašek se ozval, poplach končí. Tento plán to tak nebere. Kdo Vaška donutil k první odpovědi, ho klidně donutí i ke druhé. Proto druhou zprávu zapíše jako odvolání. A odvolání na skryté větvi platí jen tehdy, když ho podpoří dva lidé, které si Vašek vybral předem.
+
+To je celá pointa. Druhá zpráva nic nesmaže. Obě musely být podepsané. Kód z SMS nebo e-mailu by tu neplatil vůbec, protože ho spočítá každý, kdo má plán. Obě zprávy navíc prošly stejnou kontrolou: [vazbou na jednu výzvu](rule:evidence-binding), cyklus a plán.
+"""
+en.body = """
+This run is decided by the first message, not the second. At eleven in the morning Vašek signs in Git the reply he agreed in advance for duress. His cycle closes as confirmed, and his phone shows what it shows after an ordinary reply. Apart from it, outside what Vašek sees, a sealed track opens. That track leads to the notice.
+
+Half an hour on, Vašek signs the ordinary reply as well. It reads like "all is well". An ordinary plan would react simply: Vašek has answered, the alarm is over. This plan does not see it that way. Whoever forced the first reply out of Vašek can just as easily force the second. So the plan records the second message as a stand-down. And on the sealed track, a stand-down counts only when two people Vašek chose in advance back it.
+
+That is the whole point. The second message erases nothing. Both had to be signed. A code from SMS or e-mail would not count here at all, because anyone who holds the plan can compute it. Both messages also passed the same check: [being tied to one challenge](rule:evidence-binding), one cycle and one plan.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán věděl a co si nedovolil"
+en.title = "What the plan knew and what it did not presume"
+cs.body = """
+Po první zprávě plán věděl jedno: přišla podepsaná odpověď pro nátlak a patří k této výzvě. Nevěděl, kde Vašek je, kdo je s ním ani co se děje. Neví to dodnes. Proto nic z toho nikomu netvrdí. Pro Vaškův vlastní cyklus funguje odpověď jako [vědomé potvrzení](rule:deliberate-confirmation), a proto se cyklus uzavřel. Skrytá větev ji ale čte jinak.
+
+Hned po přijetí zapsal, že upozornění zastaví jen odvolání s podpisy Any a Bena. Zeptal se tří serverů a dva to podepsaly hodinu po Vaškově odpovědi. [Shoda serverů](rule:node-agreement) chrání před tím, aby jediný napadený stroj něco spustil nebo zamlčel.
+
+Pak běžela ochranná lhůta 1 hodina. Je krátká schválně: jde o zprávu dvěma blízkým lidem, ne o předání dokumentu. Tady ani není potřeba shoda přátel jako u předání balíku, protože upozornění nic nepředává. Během lhůty se Ana ani Ben neozvali. Jak se jinak chovají [ochranná lhůta a odvolání](rule:hold-and-stand-down), stojí za porovnání.
+
+Ana a Ben jsou v plánu jako [lidé, kterým Vašek věří](feature:trusted-contacts). Každý má vlastní klíč. Jejich podpis neříká, že je Vašek v bezpečí. Říká jen, že s ním mluvili.
+"""
+en.body = """
+After the first message the plan knew one thing: a signed duress reply had come, and it belonged to this challenge. It did not know where Vašek was, who was with him or what was going on. It still does not know. So it claims none of that to anyone. For Vašek's own cycle the reply works as a [deliberate confirmation](rule:deliberate-confirmation), which is why the cycle closed. The sealed track reads it differently.
+
+Right after accepting the reply, the plan noted that only a stand-down with Ana's and Ben's signatures would stop the notice. It asked three nodes, and two of them signed an hour after Vašek's reply. [The agreement of the nodes](rule:node-agreement) keeps a single attacked machine from starting or hiding anything.
+
+Then a hold of 1 hour ran. It is short on purpose: this is a message to two people close to him, not the handover of a document. Nor does it need a friends' quorum the way a bundle handover does, because the notice hands nothing over. During the hold neither Ana nor Ben came forward. It is worth comparing how [a hold and a stand-down](rule:hold-and-stand-down) behave elsewhere.
+
+Ana and Ben are in the plan as [people Vašek trusts](feature:trusted-contacts). Each has a key of their own. Their signature does not say that Vašek is safe. It says only that they spoke to him.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Komu se co dostalo do ruky"
+en.title = "What reached whose hands"
+cs.body = """
+Sestra a spolubydlící dostali jednu zprávu: od Vaška přišel domluvený signál pro nátlak a nic víc z něj neplyne. Žádné místo, žádné jméno, žádný popis. Plán jim neřekl, co mají dělat. To si Vašek musí domluvit s nimi předem. Zpráva navíc vznikla jen v simulaci.
+
+Spolubydlící je v plánu záměrně. Bydlí s Vaškem, zná jeho den a pozná, když se večer nevrátí. Sestra zase ví, komu zavolat. Každý z nich tak se stejnou zprávou udělá něco jiného, a to je dobře.
+
+Ana a Ben nedostali žádnou zprávu. Plán jim nepíše, že mají Vaškovi zavolat. Ví o nich jen to, že jejich podpisy by upozornění mohly zastavit.
+
+Muž, který na Vaška čeká, uviděl na telefonu potvrzený cyklus, stejný jako po běžné odpovědi. Jistota to ale není. Kdo má Vaškův telefon i kopii plánu, pozná z odeslané zprávy, o kterou odpověď šlo: ověří její podpis proti oběma možným zněním. Kdo sleduje sestru, může poznat, že se něco stalo. Jak takový strach prožívají lidé, kteří pomáhají druhým, popisuje stránka o [obráncích lidských práv](audience:human-rights-defenders).
+
+Zapečetěný záznam skryté větve si Vašek může přečíst později. Proč se co zapsalo, vysvětlí stránka o [vysvětlení odmítnutí](guide:refusal-explained).
+"""
+en.body = """
+His sister and his flatmate received one message: the signal Vašek agreed for duress had come in, and nothing more follows from it. No place, no name, no account. The plan did not tell them what to do. Vašek has to agree that with them in advance. The message, too, existed only in the simulation.
+
+The flatmate is in the plan on purpose. He lives with Vašek, knows his day and will notice if he does not come home in the evening. His sister, for her part, knows whom to call. So each of them does something different with the same message, and that is a good thing.
+
+Ana and Ben received no message. The plan does not write to them to call Vašek. All it knows of them is that their signatures could stop the notice.
+
+The man waiting for Vašek saw on the phone a confirmed cycle, the same as after an ordinary reply. That is no certainty, though. Anyone with Vašek's phone and a copy of the plan learns from the sent message which reply it was: they check its signature against both possible texts. Someone who watches his sister may notice that something happened. How such fear feels to people who help others is covered on the page for [human rights defenders](audience:human-rights-defenders).
+
+Vašek can read the sealed record of the track later. Why each thing was recorded is explained on the page about [a refusal explained](guide:refusal-explained).
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby se ozvali oba přátelé"
+en.title = "If both friends had come forward"
+cs.body = """
+Stačila by jedna změna. Kdyby Ana i Ben během lhůty podepsali, že s Vaškem mluvili, upozornění by se zastavilo. Kdyby podepsala jen Ana, nestačilo by to. Plán chce oba, protože jeden člověk se může mýlit nebo může být pod tlakem taky.
+
+Jiný konec by měla i podvržená odpověď. Kdyby odpověď pro nátlak byla podepsaná k jiné výzvě, plán by ji odmítl. Stejně by odmítl odpověď pro nátlak poslanou jen jako kód v SMS. Pak by platila jen běžná odpověď, která přišla správně, a cyklus by se tiše uzavřel. Co plán u každé zprávy prověřuje, popisuje [ověření důkazů](feature:evidence-verification).
+
+Kdyby Vašek neodpověděl vůbec a žádnou cestu by nešlo ověřit, plán by se zastavil a nikomu nic neřekl. Neshoda serverů v obou kolech by zastavila skrytou větev a upozornění by nevzniklo.
+
+A co kdyby Vašek poslal jen běžnou odpověď? Cyklus by se uzavřel a nikdo by se nic nedozvěděl. To je dobře, když je Vašek v pořádku. Je to ale také přesně to, co by chtěl ten, kdo ho nutí. Plán ten rozdíl nevidí. Vidí jen, kterou odpověď Vašek podepsal.
+
+Jak platná pozdní odpověď zastaví plán bez nátlaku, ukazuje [pozdní odpověď](use_case:late-reply). Jak stejný mechanismus chrání ochranu samotnou, když tě někdo nutí ji vypnout, ukazuje [vynucené vypnutí ochrany](use_case:forced-disable).
+"""
+en.body = """
+One change would have been enough. Had Ana and Ben both signed during the hold that they had spoken to Vašek, the notice would have stopped. Had only Ana signed, it would not have been enough. The plan wants both, because one person can be wrong, or can be under pressure too.
+
+A forged reply would also have ended it differently. Had the duress reply been signed for another challenge, the plan would have refused it. It would equally have refused a duress reply that came as an SMS code instead of a signature. Only the ordinary reply, which came in correctly, would then have counted, and the cycle would have closed quietly. What the plan checks in every message is described under [evidence verification](feature:evidence-verification).
+
+Had Vašek not answered at all, and had no way been verifiable, the plan would have paused and told nobody anything. Nodes that disagree in both rounds would have paused the sealed track, and no notice would have been raised.
+
+And if Vašek had signed nothing but the ordinary reply? Then the cycle closes and nobody learns anything. That is good when Vašek is fine. But it is also exactly what whoever is pressing him would want. The plan cannot see the difference. It sees only which reply Vašek signed.
+
+How a valid late reply stops a plan with no duress in it is shown in [a late reply](use_case:late-reply). How the same mechanism guards the protection itself, when someone forces you to switch it off, is shown in [a forced switch-off](use_case:forced-disable).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak to nastavit pro sebe"
+en.title = "How to set it up for yourself"
+cs.body = """
+Začni odpovědí pro nátlak. Musí jít podepsat stejně snadno jako běžná, jinak ji v nouzi nepošleš. Nesmí se ti ale plést, protože omyl spustí upozornění, které jde zastavit jen s pomocí přátel. Výzvu dostáváš [pravidelně](feature:regular-challenges), takže si obě odpovědi můžeš v klidu nacvičit.
+
+Pak vyber příjemce a domluv se s nimi. Upozornění jim neřekne, co dělat, a neřekne ani, kde jsi. Musí to vědět předem. Stejně důležití jsou Ana a Ben. Bez nich upozornění nezastavíš, ani kdyby šlo o omyl. Kdy a jak jde plán zastavit, shrnuje téma [zastavení](topic:stopping).
+
+Nečekej od plánu víc, než umí. Nátlak nepozná, nikoho neochrání a nikoho k tobě nepošle. Neskryje ani to, kterou odpověď jsi poslal, před tím, kdo drží tvůj telefon a zná plán. Proč to žádný systém nepozná a co z toho plyne, vysvětluje [model hrozeb](architecture:threat-model).
+
+V této verzi se nic neodesílá a skutečné adaptéry nic nedělají. Jeden běh má nanejvýš jeden účinek. Vaškův běh si můžeš [přehrát celý](simulation:duress-reply) a zkusit, co udělá jeden podpis přátel a co dva. Co [simulace](feature:simulator) ukazuje a co ne, je vysvětlené zvlášť.
+"""
+en.body = """
+Start with the reply for duress. Signing it must take no more effort than signing the ordinary one, or you will not send it in an emergency. But you must not mix them up, because a mistake starts a notice that can be stopped only with your friends' help. The challenge comes [regularly](feature:regular-challenges), so you can practise both replies calmly.
+
+Then choose the recipients and talk to them. The notice will not tell them what to do, nor where you are. They must know that in advance. Ana and Ben matter just as much. Without them you cannot stop the notice, even if it was a mistake. When and how a plan can be stopped is gathered under the topic of [stopping](topic:stopping).
+
+Do not expect more of the plan than it can do. It does not detect pressure, keeps nobody safe and sends nobody to you. Nor does it hide which reply you sent from whoever holds your phone and knows the plan. Why no system can notice pressure, and what follows from that, is explained in the [threat model](architecture:threat-model).
+
+In this version nothing is sent, and the real adapters do nothing. One run has at most one effect. You can [replay Vašek's whole run](simulation:duress-reply) and try what one friend's signature does and what two do. What the [simulation](feature:simulator) shows and what not is explained separately.
+"""
+
+[[question]]
+cs.q = "Pozná někdo, kdo mi drží telefon, že jsem poslal odpověď pro nátlak?"
+en.q = "Can someone holding my phone tell that I sent the duress reply?"
+cs.a = "Když zná tvůj plán, tak ano. Podpis v odeslané zprávě si může ověřit proti oběma možným zněním a sedět bude jen na jedno. Až potom, v tom, co ti plán ukazuje, už rozdíl nevidí. Kdo sleduje tvé blízké, si může všimnout i upozornění. Plán neslibuje, že zůstane skrytý."
+en.a = "If they know your plan, yes. They can check the signature in the sent message against both possible texts, and it matches only one. Afterwards, in what the plan shows you, they see no difference. Someone who watches the people close to you may notice the notice too. The plan does not promise to stay hidden."
+
+[[question]]
+cs.q = "Proč nestačí, když hned potom napíšu, že je všechno v pořádku?"
+en.q = "Why is it not enough if I write right afterwards that all is well?"
+cs.a = "Protože tě k té zprávě může donutit stejný člověk jako k té první. Po odpovědi pro nátlak proto plán bere každé odvolání i běžnou odpověď jen jako žádost, kterou musí podpisem podpořit dva tví přátelé. Bez nich upozornění po lhůtě odejde."
+en.a = "Because the same person who forced the first message can force that one too. After the duress reply the plan therefore takes every stand-down, and every ordinary reply, only as a request that two of your friends must back with their signatures. Without them the notice goes after the hold."
+
+[[question]]
+cs.q = "Co se dozví moje sestra?"
+en.q = "What will my sister learn?"
+cs.a = "Jen to, že od tebe přišel domluvený signál pro nátlak a že z něj nic dalšího neplyne. Nedozví se, kde jsi, co se děje ani kdo je s tebou. Co má potom udělat, jí musíš říct předem. Dnes je navíc všechno jen simulace a nic jí nepřijde."
+en.a = "Only that the agreed duress signal came from you, and that nothing more can be read into it. She will not learn where you are, what is going on or who is with you. What she should do then, you have to tell her in advance. Today, besides, everything is a simulation and nothing reaches her."

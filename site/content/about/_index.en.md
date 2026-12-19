@@ -28,12 +28,12 @@ path = "en/rules/"
 
 [[extra.facts]]
 label = "situations to play"
-n = 22
+n = 64
 path = "en/how-it-works/"
 
 [[extra.facts]]
 label = "proven invariants of the model"
-n = 15
+n = 23
 path = "en/about/paper/#proofs"
 
 [[extra.facts]]

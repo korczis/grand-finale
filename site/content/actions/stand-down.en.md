@@ -124,6 +124,14 @@ path = "en/use-cases/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
 [[extra.read_in]]
+path = "en/use-cases/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.read_in]]
+path = "en/use-cases/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.read_in]]
 path = "en/connectors/release/github-release-publication/"
 title = "A final GitHub release of your project, prepared in advance"
 
@@ -184,6 +192,12 @@ description = "After the coordinators agree, a hold set in advance runs. Up to a
 id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
+
+[[extra.related.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+id = "stand-down-corroborated"
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
 
 [[extra.related.items]]
 description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."

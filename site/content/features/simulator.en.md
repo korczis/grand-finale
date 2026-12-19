@@ -294,13 +294,19 @@ id = "cycle-opened"
 path = "en/activity/cycle-opened/"
 title = "A new cycle opens: the plan checks in on schedule"
 
+[[extra.guide.items]]
+description = "After the hold the simulated carrier reports an acknowledgment, a failure or that it does not know. An unclear delivery is never retried blindly."
+id = "delivery-reported"
+path = "en/activity/delivery-reported/"
+title = "A delivery report of the simulated effect"
+
 [[extra.presence]]
 count = 3
 href = "en/features/simulator/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 7
+count = 20
 href = "en/features/simulator/#use-cases"
 surface = "situations"
 
@@ -434,8 +440,8 @@ away = false
 href = "en/features/simulator/#use-cases"
 key = "situations"
 kind = "number"
-sort = "7"
-text = "7"
+sort = "20"
+text = "20"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -623,6 +629,97 @@ path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
 
+[[extra.use_cases]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.use_cases]]
+description = "Dominik signs a request for help and, once the nodes agree, only his counsel receives a private notice, in a simulation and without a single image."
+id = "intimate-image-blackmail"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.use_cases]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+id = "risky-meeting"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.use_cases]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+id = "safe-departure"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.use_cases]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, and his brother learns only that contact cannot be verified."
+id = "cut-off"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.use_cases]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.use_cases]]
+description = "The custodian of node A is under pressure, Zdeněk revokes his key, and the archive later goes out, in a simulation, only on the word of the two other nodes."
+id = "custodian-pressure"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "The run really uses it"
@@ -719,6 +816,188 @@ path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 step = "en/simulate/evening-walk-home/?step=7#s7"
 title = "An evening walk home: one notice and nothing more"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "blackmail"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+4d1h"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+step = "en/simulate/blackmail/?step=19#s19"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "intimate-image-blackmail"
+label = "The plan's nodes agree; the hold runs"
+n = 8
+offset = "+3h"
+path = "en/use-cases/blackmail-with-intimate-images/"
+sim = "en/simulate/blackmail-with-intimate-images/"
+step = "en/simulate/blackmail-with-intimate-images/?step=8#s8"
+title = "Blackmail with intimate images: a call for help only"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "duress-reply"
+label = "The plan's nodes agree; the hold runs"
+n = 13
+offset = "+3h"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+step = "en/simulate/a-reply-under-duress/?step=13#s13"
+title = "A reply under duress: the phone shows a confirmation"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "forced-disable"
+label = "The plan's nodes agree; the hold runs"
+n = 21
+offset = "+3d4h"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+step = "en/simulate/forced-to-switch-protection-off/?step=21#s21"
+title = "Forced switch-off: a coerced stand-down is not enough"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "risky-meeting"
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+5h"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+step = "en/simulate/a-risky-meeting/?step=7#s7"
+title = "A risky meeting: when you do not check in afterwards"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "safe-departure"
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+13h"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+step = "en/simulate/a-safe-departure/?step=7#s7"
+title = "A safe departure: a checkpoint and two helpers"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "journalist-under-pressure"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+step = "en/simulate/journalist-under-pressure/?step=15#s15"
+title = "Journalist under pressure: text to the editor"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "evidence-destruction"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+step = "en/simulate/pressure-to-destroy-evidence/?step=15#s15"
+title = "Pressure to destroy evidence: archive in custody"
+watch = "Two nodes agree and a 72-hour hold begins. Until it ends, Šimon's signed stand-down or his signed answer is enough for nothing to be handed over."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "threatened-witness"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+4d1h"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+step = "en/simulate/threatened-witness/?step=19#s19"
+title = "Threatened witness: statement to the lawyer"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "cut-off"
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+2d1h"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+step = "en/simulate/cut-off-from-communication/?step=7#s7"
+title = "Cut off from communication: an outage is not silence"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "provider-blocked"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+step = "en/simulate/a-blocked-provider/?step=15#s15"
+title = "A blocked provider: when a delivery fails"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "custodian-pressure"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+10d2h"
+path = "en/use-cases/pressure-on-a-custodian/"
+sim = "en/simulate/pressure-on-a-custodian/"
+step = "en/simulate/pressure-on-a-custodian/?step=19#s19"
+title = "Pressure on a custodian: the threshold does not drop"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "temporary-delegation"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+step = "en/simulate/temporary-delegation/?step=15#s15"
+title = "Temporary delegation: instructions with an end date"
 watch = "The plan's nodes agree; the hold runs"
 +++
 The simulator answers only what the runtime actually published ([challenges](/grand-finale/en/glossary/#challenge), escalations, rounds), signs with the published [test keys](/grand-finale/en/glossary/#test-key) and orders entries by receive time. The evaluator is a pure function `evaluate(plan, log, now)`.

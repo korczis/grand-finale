@@ -1,0 +1,60 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-evidence-destruction-refused",
+  "title": "A forged reply and no attestations pause the plan",
+  "summary": "A reply without a valid code is refused. The channels are healthy and the window elapses, but no friend attests no contact, so the quorum is not met and the plan pauses.",
+  "plan": "defense-evidence-destruction",
+  "until": "12d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.email",
+      "tamper": "bad_proof"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.rejected.bad_code",
+      "quorum.unmet"
+    ],
+    "absent_rules": [
+      "window.confirmed"
+    ]
+  }
+}

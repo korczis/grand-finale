@@ -92,14 +92,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.values]]
 count = 24
@@ -110,7 +110,7 @@ text = "Designed in words, nothing built yet. It describes what the connector wo
 value = "proposed"
 
 [[extra.values]]
-count = 12
+count = 7
 explore = "en/connectors/release/?status=documented"
 label = "documented"
 path = "en/connectors/release/status/documented/"
@@ -124,7 +124,7 @@ text = "Shown by a picture or a walkthrough, not by the engine. It helps underst
 value = "illustrated"
 
 [[extra.values]]
-count = 3
+count = 8
 explore = "en/connectors/release/?status=simulated"
 label = "simulated"
 path = "en/connectors/release/status/simulated/"

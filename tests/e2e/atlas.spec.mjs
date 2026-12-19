@@ -48,13 +48,14 @@ test('every connector tells search engines and language models its status first'
   }
 });
 
-// No example publishes, notifies by message or hands over a key, so none of them may read as
-// simulated (I0058); what an example does give still does.
+// No example publishes or hands over a key, so none of them may read as simulated (I0058); what an
+// example does give still does: a defensive run sends a simulated notice (D20, I0402), so the
+// notice connectors are simulated by it.
 test('a connector is simulated only when an example runs what is its own', () => {
   const status = Object.fromEntries(all.map((c) => [c.id, c.status]));
   for (const c of family('release').filter((x) => x.visibility === 'public')) expect(c.status, c.id).not.toBe('simulated');
-  for (const id of ['email-message', 'team-escalation', 'encrypted-archive', 'multi-recipient-package', 'recovery-package', 'independent-witness']) expect(status[id], id).toBe('documented');
-  for (const id of ['private-document-handover', 'photo-video-delivery', 'infrastructure-runbook']) expect(status[id], id).toBe('simulated');
+  for (const id of ['encrypted-archive', 'multi-recipient-package', 'recovery-package', 'independent-witness']) expect(status[id], id).toBe('documented');
+  for (const id of ['private-document-handover', 'photo-video-delivery', 'infrastructure-runbook', 'email-message', 'team-escalation']) expect(status[id], id).toBe('simulated');
 });
 
 // I0174: what every connector page answers. A run is shown only where the connector's own part ran;

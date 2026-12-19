@@ -1,0 +1,174 @@
+# A threatened witness (D12): the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Nacvič si obě odpovědi tak, abys je odeslal i s třesoucíma se rukama.",
+  "Domluv se s Cyrilem nebo jiným člověkem, jak pozná, že mluví opravdu s tebou.",
+  "Řekni advokátovi předem, že může jednou dostat tvou výpověď bez dalšího slova.",
+  "Nespoléhej na plán, když ti někdo hrozí. Volej pomoc, jakmile to jde.",
+]
+en.checklist = [
+  "Practise both replies until you could send them even with shaking hands.",
+  "Agree with Cyril, or someone else, how he will know that he is really speaking with you.",
+  "Tell your lawyer beforehand that one day they may get your statement without another word.",
+  "Do not rely on the plan when someone threatens you. Call for help as soon as you can.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Odpověď, která vypadá jako každá jiná"
+en.title = "A reply that looks like any other"
+cs.body = """
+Celý běh rozhodla jediná zpráva. Den po výzvě Irena v Gitu podepsala tu druhou odpověď, kterou si předem domluvila pro nátlak. Příbuzní řidiče u dveří viděli, že odpovídá, a na telefonu pak potvrzený cyklus, stejný jako po běžné odpovědi. Stranou se otevřela skrytá větev, kterou Irenin telefon neukazuje.
+
+Neznamená to, že rozdíl nejde poznat. Kdo zná Irenin plán a vidí odeslanou zprávu, může si ověřit, ke kterému ze dvou znění podpis patří. Odpověď pro nátlak tedy není neviditelná. Je jen stejně snadná jako běžná a po ní vypadá Irenin telefon stejně.
+
+Co z té zprávy plán vyvodil? Jen to, že přišel domluvený signál k této výzvě. Nevyvodil obvinění, nevyvodil čin a nevyvodil, že Irena je v nebezpečí. Nátlak plán nepozná. Pozná jen signál, který Irena poslala sama, protože se tak rozhodla.
+
+A kam ten signál smí vést? Nanejvýš k předání jmenovanému příjemci, a to až po shodě přátel. Nikdy ke zveřejnění. Tak to žádá [bezpečná cesta k účinku](rule:safe-path-to-action): z odpovědi pro nátlak nevede žádná cesta k tomu, aby se něco objevilo veřejně.
+"""
+en.body = """
+A single message decided the whole run. A day after the challenge Irena signed in Git the second reply, the one she had agreed beforehand for duress. The driver's relatives at the door saw her answer, and then a confirmed cycle on her phone, the same as after the ordinary reply. Apart from it a sealed track opened, which Irena's phone does not show.
+
+That does not mean the difference cannot be found. Someone who knows Irena's plan and sees the sent message can check which of the two wordings the signature belongs to. So the duress reply is not invisible. It is only as easy as the ordinary one, and after it Irena's phone looks the same.
+
+What did the plan conclude from that message? Only that the agreed signal had come for this challenge. It concluded no accusation, no deed, and not that Irena was in danger. The plan cannot recognise pressure. It recognises only a signal that Irena sent herself, because she chose to.
+
+And where may that signal lead? At most to a handover to a named recipient, and only after the friends agree. Never to a publication. That is what [a safe path to an effect](rule:safe-path-to-action) demands: no path leads from a duress reply to anything appearing in public.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán udělal a proč tak rychle"
+en.title = "What the plan did, and why so fast"
+cs.body = """
+Výzva odchází každých 14 dní, jak určují [pravidelné výzvy](feature:regular-challenges), a Irena má 7 dní na odpověď. Tentokrát odpověděla hned druhý den. Plán nejdřív ověřil, že odpověď patří k tomuto plánu, cyklu a výzvě a že ji podepsal Irenin klíč. Bez toho by ji odmítl, protože [doklad platí jen pro svůj plán a cyklus](rule:evidence-binding).
+
+Pak se skrytá větev obrátila na tři přátele. Ana, Ben i Cyril měli 3 dny na podpis, zda se k Ireně dostali. Ana s Benem do dvou hodin odpověděli, že ne. Po třech dnech tak platila [shoda přátel](rule:quorum-of-friends), dva ze tří. Kdyby jediný z nich podepsal, že s Irenou mluvil, větev by skončila a nikdo by nic nedostal.
+
+Potom se plán zeptal serverů. Do hodiny se shodly dva ze tří, jak žádá [shoda serverů](rule:node-agreement). Teprve potom začala lhůta 12 hodin.
+
+Proč vůbec nějaká lhůta? Protože i Irena se může splést, třeba sáhnout po špatné odpovědi. Dává jí čas to napravit, ale jen spolu s Cyrilem. Shoda přátel pak přidává čekání, ale bez ní by z jediné odpovědi rovnou vedla cesta k předání dokumentu.
+
+Lhůta uplynula a advokát v simulaci dostal výpověď. Za 10 minut přišlo simulované potvrzení, že ji převzal. Plán mezitím jen odpočítává čas a nic víc nedělá. Irena může kdykoli zavolat sousedce nebo jinému člověku, kterému věří.
+"""
+en.body = """
+A challenge goes out every 14 days, as [regular check-ins](feature:regular-challenges) set out, and Irena has 7 days to answer. This time she answered on the very next day. First the plan checked that the reply belonged to this plan, cycle and challenge, and that Irena's key had signed it. Without that it would have refused it, because [evidence counts only for its own plan and cycle](rule:evidence-binding).
+
+Then the sealed track turned to three friends. Ana, Ben and Cyril each had 3 days to sign whether they had got through to Irena. Within two hours Ana and Ben answered that they had not. So after three days the [friends' quorum](rule:quorum-of-friends) held, two out of three. Had a single one of them signed that they spoke with Irena, the track would have ended and nobody would have got anything.
+
+After that the plan asked the nodes. Within an hour two of the three agreed, as [the nodes' agreement](rule:node-agreement) requires. Only then did the 12-hour hold begin.
+
+Why any hold at all? Because Irena, too, can make a mistake, for instance pick the wrong reply. It gives her time to put it right, but only together with Cyril. The friends' quorum adds waiting, but without it a single reply would lead straight on to a document being handed over.
+
+The hold ended and the lawyer got the statement in the simulation. 10 minutes later a simulated acknowledgment said it was received. Meanwhile the plan only counts down the time and does nothing more. Irena can call her neighbour, or someone else she trusts, at any moment.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Kdo co viděl u dveří i jinde"
+en.title = "Who saw what, at the door and elsewhere"
+cs.body = """
+Příbuzní řidiče viděli, že Irena odpověděla a že jí telefon ukázal potvrzení. Plán jim nic neposlal. Jistotu, že nic nepoznají, ale Irena nemá. Kdo zná plán, rozliší odpovědi podle podpisu. A kdo sleduje její přátele, může vidět, že je plán o něco žádá.
+
+Advokát dostal jediný dokument, Ireninu podepsanou výpověď. Žádný další účinek nenásledoval, protože jeden běh má nanejvýš jeden. Nikdo jiný z plánu nedostal nic, ani policie, ani soud, ani rodina řidiče. Co advokát s výpovědí udělá, je jeho rozhodnutí a jeho práce. Plán za něj nerozhoduje a ani nevidí, co se stalo potom.
+
+Ani advokát se z plánu nedozvěděl, proč výpověď přišla právě teď. Plán mu nepošle žádné vysvětlení. Irena proto s advokátem předem mluvila o tom, co má udělat, až výpověď jednou dostane.
+
+Ana, Ben a Cyril dostali jen žádost, aby podepsali, jestli Irenu zastihli. Výpověď neviděli. Cyril má v plánu jako [důvěryhodný kontakt](feature:trusted-contacts) ještě jednu roli: jen jeho podpis může podpořit Irenino odvolání. Co přesně takový podpis znamená, popisuje návod pro [důvěryhodného přítele](guide:trusted-friend).
+
+A nikdo se nedozvěděl, co se u dveří dělo. Plán to neví a nic o tom netvrdí. Irena si zapečetěný záznam skryté větve může přečíst později, až bude v klidu.
+"""
+en.body = """
+The driver's relatives saw Irena answer and her phone show a confirmation. The plan sent them nothing. But Irena has no certainty that they notice nothing. Someone who knows the plan can tell the replies apart by the signature. And someone watching her friends may see the plan ask them something.
+
+The lawyer got one document, Irena's signed statement. No other effect followed, because one run has one effect at most. Nobody else got anything from the plan: not the police, not the court, not the family. What the lawyer does with the statement is their decision and their job. The plan does not decide for them, and does not even see what happened next.
+
+Nor did the lawyer learn from the plan why the statement came just now. The plan sends no explanation. So Irena had talked with the lawyer beforehand about what to do once the statement came one day.
+
+Ana, Ben and Cyril got only a request to sign whether they had reached Irena. They never saw the statement. As a [trusted contact](feature:trusted-contacts), Cyril has one more role in the plan: only his signature can back Irena's stand-down. What such a signature means exactly is described in the guide for a [trusted friend](guide:trusted-friend).
+
+And nobody learned what happened at the door. That stays outside the plan's knowledge, and it makes no claim about it. The sealed record of the track waits for Irena; she can open it whenever she feels safe.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdy by se nestalo nic"
+en.title = "When nothing would have happened"
+cs.body = """
+Kdyby odpověď pro nátlak patřila k jinému cyklu, plán by ji odmítl. Okno by pak skončilo bez dokladu o cestách, tedy jako neznámé, a plán by se zastavil. Že neznámý stav je stav, a ne ticho, vysvětluje lekce [o neznámém stavu](lesson:unknown-is-a-state). Hlavní běh si můžeš [projít krok za krokem](simulation:threatened-witness).
+
+Stejně by dopadla odpověď pro nátlak s cizím klíčem. Kdo Ireně ukradne telefon bez jejího klíče, nemůže tím spustit předání. Proč plán počítá i s takovým útočníkem, vysvětluje [model hrozeb](architecture:threat-model).
+
+Kdyby žádný z přátel nepodepsal, že Irenu nezastihl, shoda by se nesešla a skrytá větev by se zastavila. A kdyby Irena celé okno mlčela? Ani pak by se nic nepředalo. V tomhle plánu vede ticho jen k pauze a k člověku, který ji posoudí.
+
+Každá z těch cest končí stejně: plán nic nepředá a čeká na člověka. Je to záměr. Když si plán není jistý, raději neudělá nic, než aby udělal něco, co nejde vzít zpátky.
+
+Jiný konec by měl i Cyril. Kdyby v lhůtě podepsal, že s Irenou mluvil, a ona podepsala odvolání, předání by se zastavilo. Samotné Irenino odvolání nestačí, protože i k němu ji mohou u dveří donutit.
+"""
+en.body = """
+Had the duress reply belonged to another cycle, the plan would have refused it. The window would then have ended with no proof about the ways, so as unknown, and the plan would have stopped. That an unknown state is a state, and not silence, is explained in the lesson [on the unknown state](lesson:unknown-is-a-state). You can [follow the main run step by step](simulation:threatened-witness).
+
+A duress reply signed with a stranger's key would end the same way. Whoever steals Irena's phone without her key cannot start the handover with it. Why the plan reckons even with such an attacker is explained by the [threat model](architecture:threat-model).
+
+Had no friend reported a failed attempt to reach Irena, the quorum would have failed and the sealed track would have paused. And had Irena been silent the whole window? Even then nothing would have been handed over. In this plan silence leads only to a pause, and to a person who reviews it.
+
+Each of those paths ends the same way: the plan hands nothing over and waits for a person. That is on purpose. When the plan is not sure, it would rather do nothing than do something that cannot be taken back.
+
+Cyril could have changed the ending too. Had he signed in the hold that he had spoken with Irena, and had she signed a stand-down, the handover would have stopped. Irena's stand-down alone is not enough, since she could be forced into that at the door as well.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jak si takový plán připravit"
+en.title = "How to prepare such a plan"
+cs.body = """
+Nejdřív odpovědi. Obě musí být tak jednoduché, abys je poslal i pod tlakem a nespletl si je. Nacvič si je doma, v klidu, několikrát. Jak plán čte běžnou odpověď a proč ji bere jako doklad, shrnuje téma [o potvrzení](topic:confirmation).
+
+Pak lhůta. Irena zvolila 12 hodin. Delší by výpověď zdržela, kratší by jí s Cyrilem nedala čas na nápravu. Pravidlo o [lhůtě a odvolání](rule:hold-and-stand-down) platí i tady, jen s podmínkou navíc: odvolání musí podepsat i Cyril.
+
+Cyrila vyber dobře. Musí tě umět zastihnout a musí poznat, že mluví opravdu s tebou a v klidu. Řekni mu předem, co jeho potvrzení znamená a co ne.
+
+Mysli i na to, že se situace změní. Když tlak skončí nebo se Irena odstěhuje, podepíše novou verzi plánu.
+
+Nakonec si celý plán vyzkoušej v [simulátoru s virtuálním časem](feature:simulator). Další situace lidí, kteří žijí sami, najdeš na stránce [pro lidi žijící o samotě](audience:living-alone). Dnes plán jen simuluje a skutečné adaptéry jsou nečinné. Když ti někdo hrozí, plán tě nechrání: volej pomoc, jakmile to jde.
+
+Plán také nenahradí nikoho, kdo může skutečně přijít. Irena má vedle plánu sousedku s klíčem od bytu a číslo, na které zavolá.
+"""
+en.body = """
+First the replies. Both must be so simple that you could send them under pressure without mixing them up. Practise them at home, calmly, several times. How the plan reads an ordinary reply, and why it takes it as evidence, is summed up in the topic [about confirmation](topic:confirmation).
+
+Then the hold. Irena chose 12 hours. A longer one would delay the statement; a shorter one would leave her and Cyril no time to put a mistake right. The rule about [the hold and the stand-down](rule:hold-and-stand-down) applies here too, with one condition more: Cyril must sign the stand-down too.
+
+Choose Cyril well. He must be able to find you, and he must be able to tell that he is really speaking with you, and that you are calm. Tell him beforehand what his confirmation means and what it does not.
+
+Remember, too, that things change. If the pressure ends or Irena moves away, she signs a new revision of the plan.
+
+Finally, try the whole plan in the [simulator with virtual time](feature:simulator). More situations of people who live alone are on the page [for people living alone](audience:living-alone). Today the plan only simulates and the real adapters are inert. When someone threatens you, the plan does not protect you: call for help as soon as you can.
+
+Nor does the plan replace anyone who can actually come. Beside the plan, Irena has a neighbour with a key to her flat and a number to call.
+"""
+
+[[question]]
+cs.q = "Pozná plán, že Irena odpovídá pod nátlakem?"
+en.q = "Can the plan tell that Irena is answering under pressure?"
+cs.a = "Ne. Žádný podpis nerozliší svobodnou odpověď od vynucené. Plán pozná jen odpověď, kterou si Irena předem domluvila pro nátlak. Kdyby ji neposlala, plán by nic nevěděl."
+en.a = "No. No signature can tell a free reply from a forced one. The plan recognises only the reply Irena agreed beforehand for duress. Had she not sent it, the plan would know nothing."
+
+[[question]]
+cs.q = "Dokazuje odpověď pro nátlak, že jí někdo vyhrožoval?"
+en.q = "Does the duress reply prove that someone threatened her?"
+cs.a = "Nedokazuje. Dokazuje jen to, že k této výzvě přišel domluvený signál. Výhrůžky, čin ani vinu z něj nikdo vyvodit nemůže. Posoudit to mohou jen lidé s pravomocí to vážit."
+en.a = "It does not. All it shows is that the agreed signal was received for this one challenge. Nobody can derive threats, a deed or guilt from it. Only people with the authority to weigh it can judge that."
+
+[[question]]
+cs.q = "Proč nestačí, když Irena sama odvolá?"
+en.q = "Why is Irena's own stand-down not enough?"
+cs.a = "Protože k odvolání ji mohou donutit stejně snadno jako k té první odpovědi. Cyrilův podpis ukazuje jen to, že s ní mluvil. Tu cenu si Irena zvolila předem a vidí ji v editoru plánu."
+en.a = "Because she can be forced into a stand-down as easily as into the first reply. Cyril's signature shows only that he spoke with her. Irena chose that price beforehand, and she sees it in the plan editor."
+
+[[question]]
+cs.q = "Co když Irena pošle odpověď pro nátlak omylem?"
+en.q = "What if Irena sends the duress reply by mistake?"
+cs.a = "Pak má čas do konce lhůty, aby to napravila. Podepíše odvolání a Cyril podepíše, že s ní mluvil. Bez Cyrila to nejde, a proto je dobré mít ho po ruce a domluvit se s ním předem."
+en.a = "Then she has until the hold ends to put it right. She signs a stand-down, and Cyril signs that he spoke with her. Without Cyril it cannot be done, so it helps to have him close by and to agree with him in advance."

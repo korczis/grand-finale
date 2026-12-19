@@ -17,7 +17,7 @@ title_tag = "Scénáře · Grand Finale"
 view = "overview"
 
 [extra.article]
-characters = 7328
+characters = 8082
 checklist = ["Řekni si, jaký konec bys chtěl vidět a kterému se chceš vyhnout.", "Vyber jeden scénář z každé z těch dvou hromádek, ne víc.", "Než si scénář pustíš, napiš na papír, jak podle tebe skončí.", "Najdi krok, po kterém už se konec nezměnil, a řekni si, kdo ho udělal.", "Přečti si v tabulce odchylek, co by stačilo změnit.", "Ukaž ten scénář člověku, který by v něm hrál roli přítele."]
 minutes = 7
 outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories", "https://digital-strategy.ec.europa.eu/en/policies/112"]
@@ -90,6 +90,86 @@ title = "Večerní cesta domů: jedno upozornění a nic víc"
 [[extra.article.links]]
 path = "scenare/po-jizde-se-neozval/"
 title = "Po jízdě na motorce se neozval"
+
+[[extra.article.links]]
+path = "scenare/vydirani/"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.article.links]]
+path = "scenare/vydirani-intimnim-obsahem/"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.article.links]]
+path = "scenare/odpoved-pod-natlakem/"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.article.links]]
+path = "scenare/riskantni-schuzka/"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.article.links]]
+path = "scenare/zadrzeni/"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.article.links]]
+path = "scenare/pronasledovani/"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.article.links]]
+path = "scenare/bezpecny-odchod/"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.article.links]]
+path = "scenare/novinar-pod-tlakem/"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.article.links]]
+path = "scenare/oznamovatel/"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.article.links]]
+path = "scenare/natlak-na-zniceni-dukazu/"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.article.links]]
+path = "scenare/ohrozena-svedkyne/"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.article.links]]
+path = "scenare/vynucene-vypnuti-ochrany/"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.article.links]]
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.article.links]]
+path = "scenare/prevzaty-ucet/"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.article.links]]
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.article.links]]
+path = "scenare/podvrzene-ujisteni/"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.article.links]]
+path = "scenare/odriznuti-od-spojeni/"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.article.links]]
+path = "scenare/blokace-poskytovatele/"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.article.links]]
+path = "scenare/natlak-na-spravce-uschovy/"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.article.links]]
+path = "scenare/docasne-zastoupeni/"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.article.links]]
 path = "funkce/simulator/"
@@ -180,6 +260,13 @@ body = """
 - [Dva Maini blízcí dostanou upozornění](/grand-finale/scenare/vecerni-cesta-domu/). Přátel se plán neptá a ochranná lhůta tu není.
 - [Jonas se do jedné nevrátí z vyjížďky](/grand-finale/scenare/po-jizde-se-neozval/) a o upozornění rozhodne sedm minut mezi dvěma podpisy.
 
+**Obranné [scénáře](/grand-finale/slovnik/#scenario) D01 až D20.** Plán tu nic nepozná sám. Vychází z domluvené odpovědi, žádosti o pomoc, podpisu nebo ověřeného ticha a všechno je jen simulované:
+
+- Osobní ochrana: [Ivana pošle odpověď pro nátlak](/grand-finale/scenare/vydirani/), [Dominik požádá o pomoc](/grand-finale/scenare/vydirani-intimnim-obsahem/), [Vašek odpoví pod nátlakem](/grand-finale/scenare/odpoved-pod-natlakem/), [Kristýna se nevrátí ze schůzky](/grand-finale/scenare/riskantni-schuzka/), [za Hynkem stojí dva přátelé](/grand-finale/scenare/zadrzeni/), [Nikola si vede deník](/grand-finale/scenare/pronasledovani/) a [Pavla odchází z domova](/grand-finale/scenare/bezpecny-odchod/).
+- Důkazy: [Radkův text pro redakci](/grand-finale/scenare/novinar-pod-tlakem/), [Bohdanin balík pro advokáta](/grand-finale/scenare/oznamovatel/), [Šimonův archiv](/grand-finale/scenare/natlak-na-zniceni-dukazu/) a [Irenina výpověď](/grand-finale/scenare/ohrozena-svedkyne/).
+- Identity a přístupy: [Vanda je nucena ochranu vypnout](/grand-finale/scenare/vynucene-vypnuti-ochrany/), [Emě zabaví telefon](/grand-finale/scenare/odcizeny-nebo-zabaveny-telefon/), [Leošův převzatý účet](/grand-finale/scenare/prevzaty-ucet/), [Miroslavův rizikový kontakt](/grand-finale/scenare/rizikovy-duveryhodny-kontakt/) a [Věřina podvržená ujištění](/grand-finale/scenare/podvrzene-ujisteni/).
+- Provozní odolnost: [Igor je odříznutý od spojení](/grand-finale/scenare/odriznuti-od-spojeni/), [Radmilin poskytovatel selže](/grand-finale/scenare/blokace-poskytovatele/), [Zdeňkův správce je pod tlakem](/grand-finale/scenare/natlak-na-spravce-uschovy/) a [Teodora předá práci na čas](/grand-finale/scenare/docasne-zastoupeni/).
+
 Nejvíc prozradí dvojice. Jana a Petra projdou stejným ověřením a rozdíl udělá jediný podpis na konci. Vítovi i Amiře se nepovede první kolo serverů, jenže Amiře se síť vrátí. Pozor na Petřiny podvrhy a Tomášovy automaty. Plán se tam nezastavil kvůli nim, jen je nezapočítal. Zastavil se, protože nepodepsal žádný přítel. Kdyby dva přátelé podepsali, že se s nimi nespojili, běh by pokračoval k serverům i s hromadou podvrhů za zády.
 
 Poučná je i dvojice Klára a Klára. Pozdní odpověď platila, předčasné [odvolání](/grand-finale/slovnik/#stand-down) ne. Dřív tedy neznamená bezpečněji: plán počítá jen to, co patří k cyklu, který už běží."""
@@ -188,7 +275,7 @@ title = "Tři konce a kdo za ně může"
 
 [[extra.article.sections]]
 body = """
-Žádný z těch konců nikdo nenapsal od stolu. Autor zadal jen plán a události: v kolik přišla odpověď, kdy spadla brána, kdo podepsal. Závěr z toho spočítal [simulátor s vlastním časem](/grand-finale/funkce/simulator/). Když [scénář](/grand-finale/slovnik/#scenario) přehraješ desetkrát, dopadne desetkrát stejně. Proto se na něm dá ukázat, co způsobila jedna změna.
+Žádný z těch konců nikdo nenapsal od stolu. Autor zadal jen plán a události: v kolik přišla odpověď, kdy spadla brána, kdo podepsal. Závěr z toho spočítal [simulátor s vlastním časem](/grand-finale/funkce/simulator/). Když scénář přehraješ desetkrát, dopadne desetkrát stejně. Proto se na něm dá ukázat, co způsobila jedna změna.
 
 Všechny běhy se také drží stejného pořadí a nikdy ho nepřeskočí. Nejdřív otázka, potom [okno na odpověď](/grand-finale/udalosti/okno-skoncilo/) a po něm kontrola, jestli k tobě vedla cesta. Až pak přijdou na řadu jiní lidé a servery. Díky tomu na každé stránce poznáš místo, kde se běh odchýlil od toho, který už znáš.
 
@@ -337,6 +424,146 @@ path = "scenare/vecerni-cesta-domu/"
 state = "effected"
 state_label = "Simulované upozornění proběhlo, plán skončil"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.items]]
+description = "Ivana podepíše odpověď domluvenou pro nátlak, její telefon ukáže běžné potvrzení a omezený balík po shodě přátel a lhůtě dostane jen její právník, v simulaci."
+path = "scenare/vydirani/"
+state = "awaiting"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Vydírání: odpověď pro nátlak a balík pro právníka"
+
+[[extra.items]]
+description = "Dominik podepíše žádost o pomoc a po shodě serverů dostane soukromé upozornění jen jeho poradkyně, v simulaci a bez jediného obrázku."
+path = "scenare/vydirani-intimnim-obsahem/"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Vydírání intimním obsahem: jen žádost o pomoc"
+
+[[extra.items]]
+description = "Vašek podepíše odpověď domluvenou pro nátlak, telefon mu ukáže potvrzení, pozdější běžná odpověď upozornění nesmaže a sestra se spolubydlícím se to soukromě dozvědí, v simulaci."
+path = "scenare/odpoved-pod-natlakem/"
+state = "awaiting"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Odpověď pod nátlakem: telefon ukáže potvrzení"
+
+[[extra.items]]
+description = "Vandu nutí vypnout ochranu, ona nejdřív podepíše domluvenou odpověď pro nátlak a vynucené odvolání pak nezastaví žádost o ověření, v simulaci."
+path = "scenare/vynucene-vypnuti-ochrany/"
+state = "awaiting"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Vynucené vypnutí: odvolání nezastaví ověření"
+
+[[extra.items]]
+description = "Kristýna se po schůzce v kavárně do 3 hodin neozve a její kamarádka Olga dostane simulované upozornění, že kontakt se ztratil."
+path = "scenare/riskantni-schuzka/"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Riziková schůzka: když se po ní neozveš"
+
+[[extra.items]]
+description = "Hynek se týden neozve, Ana a Ben podepíšou, že ho nezastihli, a jeho advokát po ochranné lhůtě dostane simulované pokyny."
+path = "scenare/zadrzeni/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Zadržení: omezené pokyny pro advokáta"
+
+[[extra.items]]
+description = "Nikola zapíše další setkání se svým pronásledovatelem, pošle podepsanou žádost o pomoc a sestra Iva dostane simulované upozornění."
+path = "scenare/pronasledovani/"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Pronásledování: žádost o pomoc a deník u tebe"
+
+[[extra.items]]
+description = "Pavla odchází z domova, kde se už necítí bezpečně, do 12 hodin smluvený bod nepotvrdí a sourozenci dostanou simulovanou zprávu, že kontakt se ztratil."
+path = "scenare/bezpecny-odchod/"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Bezpečný odchod: smluvený bod a dva pomocníci"
+
+[[extra.items]]
+description = "Radek neodpoví, dva přátelé podepíšou, že ho nezastihli, a hotový text pak v simulaci dostane editorka a právník."
+path = "scenare/novinar-pod-tlakem/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Novinář pod tlakem: text pro editorku"
+
+[[extra.items]]
+description = "Bohdana neodpoví, dva přátelé to podepíšou a po kontrole jejich klíčů dostane omezený balík v simulaci nezávislý advokát."
+path = "scenare/oznamovatel/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Oznamovatel: jeden balík nezávislému advokátovi"
+
+[[extra.items]]
+description = "Šimon se neozve, dva přátelé to podepíšou a po lhůtě 72 hodin dostane podepsanou verzi archivu v simulaci správce úschovy."
+path = "scenare/natlak-na-zniceni-dukazu/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Nátlak na zničení důkazů: archiv v úschově"
+
+[[extra.items]]
+description = "Irena podepíše odpověď domluvenou pro nátlak a po shodě přátel a lhůtě 12 hodin dostane její podepsanou výpověď v simulaci advokát."
+path = "scenare/ohrozena-svedkyne/"
+state = "awaiting"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Ohrožená svědkyně: výpověď advokátovi"
+
+[[extra.items]]
+description = "Ema přijde o telefon, ze záložního tabletu zneplatní svůj klíč a odpověď z telefonu už plán neuklidní."
+path = "scenare/odcizeny-nebo-zabaveny-telefon/"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Zabavený telefon: jeho klíč už nic neuklidní"
+
+[[extra.items]]
+description = "Leoš odpoví kódem z e-mailu a podpisem v Gitu, protože jeden převzatý účet by plán sám neuklidnil."
+path = "scenare/prevzaty-ucet/"
+state = "awaiting"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+title = "Převzatý účet: jedna cesta nestačí"
+
+[[extra.items]]
+description = "Miroslav zneplatní klíč přítelkyně Any, které mohli klíč vzít, a práh dvou podpisů pak splní jen Ben a Cyril."
+path = "scenare/rizikovy-duveryhodny-kontakt/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Rizikový kontakt: odvolaný podpis práh nesníží"
+
+[[extra.items]]
+description = "Za Věru přijde pět podvržených odpovědí, plán je všechny odmítne a spolubydlící dostane jedno upozornění, že kontakt chybí."
+path = "scenare/podvrzene-ujisteni/"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Podvržené ujištění: falešná odpověď plán neuklidní"
+
+[[extra.items]]
+description = "Igorovi na cestě nefunguje e-mail ani SMS, plán to nepočítá jako ticho a bratr se dozví jen to, že kontakt nejde ověřit."
+path = "scenare/odriznuti-od-spojeni/"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Odříznutí od spojení: výpadek není ticho"
+
+[[extra.items]]
+description = "Radmilina složka uvízne u zablokovaného dopravce a plán ji podle předem podepsané zálohy pošle jen právničce, v simulaci."
+path = "scenare/blokace-poskytovatele/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Blokace poskytovatele: když předání selže"
+
+[[extra.items]]
+description = "Správce serveru A je pod tlakem, Zdeněk jeho klíč odvolá a archiv pak v simulaci odejde jen na slovo dvou zbylých serverů."
+path = "scenare/natlak-na-spravce-uschovy/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Nátlak na správce úschovy: práh se nesnižuje"
+
+[[extra.items]]
+description = "Teodora se z cesty neozve a kolegyně Iveta dostane v simulaci pokyny pro dílnu na 14 dní, pak se kontrola vrací jí."
+path = "scenare/docasne-zastoupeni/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Dočasné zastoupení: pokyny s koncem platnosti"
 
 [[extra.tags]]
 id = "handover"

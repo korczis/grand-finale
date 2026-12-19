@@ -378,6 +378,14 @@ path = "en/for/motorcycle-riders/"
 title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.read_in]]
+path = "en/use-cases/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.read_in]]
 path = "en/connectors/release/recovery-codes/"
 title = "Recovery codes and backup keys for the people close to you"
 

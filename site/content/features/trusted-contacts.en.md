@@ -343,13 +343,31 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[[extra.guide.items]]
+description = "A valid duress reply opens its own track. The person sees the same as after an ordinary reply; a handover waits for the friends, the nodes and a hold."
+id = "duress-reply-received"
+path = "en/activity/duress-reply-received/"
+title = "The reply agreed for duress arrived: a sealed track opens"
+
+[[extra.guide.items]]
+description = "On a duress reply's path a stand-down stops the handover only together with friends confirming that they spoke to the person. Alone, it waits."
+id = "stand-down-corroborated"
+path = "en/activity/stand-down-corroborated/"
+title = "A stand-down the friends must back"
+
+[[extra.guide.items]]
+description = "A signed revocation removes a key for the rest of the plan. The quorum keeps its threshold, and once the person's own key is revoked, silence proves nothing."
+id = "key-revoked"
+path = "en/activity/key-revoked/"
+title = "A key was revoked"
+
 [[extra.presence]]
 count = 5
 href = "en/features/trusted-contacts/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 3
+count = 13
 href = "en/features/trusted-contacts/#use-cases"
 surface = "situations"
 
@@ -483,8 +501,8 @@ away = false
 href = "en/features/trusted-contacts/#use-cases"
 key = "situations"
 kind = "number"
-sort = "3"
-text = "3"
+sort = "13"
+text = "13"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -644,6 +662,76 @@ path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
+[[extra.use_cases]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Vanda is pressed to switch her protection off, signs the agreed duress reply first, and the coerced stand-down then fails to stop the request to check, in a simulation."
+id = "forced-disable"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+title = "Forced switch-off: a coerced stand-down is not enough"
+
+[[extra.use_cases]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.use_cases]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+id = "stalking"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.use_cases]]
+description = "Bohdana does not answer, two friends sign it, and after a check of their keys an independent lawyer gets a limited bundle in a simulation."
+id = "whistleblower"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+title = "Whistleblower: one bundle to independent counsel"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+id = "account-takeover"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.use_cases]]
+description = "Miroslav revokes the key of his friend Ana, whose key may have been taken, and only Ben and Cyril can then meet the threshold of two signatures."
+id = "compromised-contact"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+title = "A contact at risk: a revoked key keeps the threshold"
+
+[[extra.use_cases]]
+description = "Teodora does not answer from her trip, and her colleague Iveta gets, in a simulation, instructions for the workshop for 14 days, after which control returns to her."
+id = "temporary-delegation"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+title = "Temporary delegation: instructions with an end date"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "The run really uses it"
@@ -685,5 +773,145 @@ sim = "en/simulate/project-handover-to-successor/"
 step = "en/simulate/project-handover-to-successor/?step=7#s7"
 title = "Handing a project to a named successor"
 watch = "A friend attests: no contact (Eva)"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "blackmail"
+label = "A friend attests: no contact (Ana)"
+n = 10
+offset = "+1d1h"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+step = "en/simulate/blackmail/?step=10#s10"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+watch = "A friend attests: no contact (Ana)"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "duress-reply"
+label = "The stand-down waits for the friends: alone it stops nothing"
+n = 10
+offset = "+2h30m"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+step = "en/simulate/a-reply-under-duress/?step=10#s10"
+title = "A reply under duress: the phone shows a confirmation"
+watch = "An ordinary reply after the duress reply does not cancel the notice: it is recorded as a stand-down that waits for two friends' signatures."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "forced-disable"
+label = "A friend attests: no contact (Ana)"
+n = 12
+offset = "+6h"
+path = "en/use-cases/forced-to-switch-protection-off/"
+sim = "en/simulate/forced-to-switch-protection-off/"
+step = "en/simulate/forced-to-switch-protection-off/?step=12#s12"
+title = "Forced switch-off: a coerced stand-down is not enough"
+watch = "A friend attests: no contact (Ana)"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "detention"
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+step = "en/simulate/detention/?step=11#s11"
+title = "Detention: limited instructions for a lawyer"
+watch = "Two of three friends sign that they could not reach Hynek: the quorum is met, but nothing is handed over yet."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "stalking"
+label = "Signed SOS verified"
+n = 3
+offset = "+1d"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+step = "en/simulate/stalking/?step=3#s3"
+title = "Stalking: a call for help, a diary that stays"
+watch = "The signed SOS belongs to Nikola's key and to this cycle: the plan accepts it and does not wait for the window to end."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "whistleblower"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+path = "en/use-cases/whistleblower/"
+sim = "en/simulate/whistleblower/"
+step = "en/simulate/whistleblower/?step=7#s7"
+title = "Whistleblower: one bundle to independent counsel"
+watch = "A friend attests: no contact (Ana)"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "threatened-witness"
+label = "A friend attests: no contact (Ana)"
+n = 10
+offset = "+1d1h"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+step = "en/simulate/threatened-witness/?step=10#s10"
+title = "Threatened witness: statement to the lawyer"
+watch = "A friend attests: no contact (Ana)"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "account-takeover"
+label = "The window ends confirmed"
+n = 5
+offset = "+1d1h"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+step = "en/simulate/taken-over-account/?step=5#s5"
+title = "A taken-over account: one way is not enough"
+watch = "The second valid answer, on another way, closes the cycle. The e-mail alone would not have been enough."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "compromised-contact"
+label = "The friends' quorum is met"
+n = 12
+offset = "+10d"
+path = "en/use-cases/trusted-contact-at-risk/"
+sim = "en/simulate/trusted-contact-at-risk/"
+step = "en/simulate/trusted-contact-at-risk/?step=12#s12"
+title = "A contact at risk: a revoked key keeps the threshold"
+watch = "Ben and Cyril sign that they could not reach Miroslav. The threshold of two still holds, although Ana no longer counts."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "temporary-delegation"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+path = "en/use-cases/temporary-delegation/"
+sim = "en/simulate/temporary-delegation/"
+step = "en/simulate/temporary-delegation/?step=7#s7"
+title = "Temporary delegation: instructions with an end date"
+watch = "A friend attests: no contact (Ana)"
 +++
 Each [friend](/grand-finale/en/glossary/#friend) is a [verifier](/grand-finale/en/glossary/#verifier) with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An [attestation](/grand-finale/en/glossary/#attestation) carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from [node agreement](/grand-finale/en/glossary/#node-agreement).

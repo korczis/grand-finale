@@ -53,6 +53,27 @@ path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
+[[extra.also]]
+description = "Ivana signs the reply agreed for duress, her phone shows an ordinary confirmation, and after her friends agree only her lawyer receives a limited bundle, in a simulation."
+id = "blackmail"
+path = "en/use-cases/blackmail/"
+sim = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.also]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.also]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
 [extra.article]
 characters = 8238
 checklist = ["Write down how long a silence is still normal for you. Set the window by that, not by what the newsroom would like.", "Choose three people who can find you by something other than your phone, and ask them whether they will do it.", "Agree with the newsroom who decides when the plan stops and waits for a person.", "List what the editor should receive, and cross out everything that could put a source at risk.", "Play the gateway outage in the simulation, and then an ordinary cycle in which the answer arrives in time.", "Save the contact for journalists in trouble before you leave."]
@@ -417,10 +438,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Email message"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -437,10 +458,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Messenger notice"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "temporary-delegation"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -457,10 +478,10 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "documented"
-status_label = "documented"
+status = "simulated"
+status_label = "simulated"
 title = "Team notification"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy", "temporary-delegation"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -978,6 +999,267 @@ kind = "complete"
 kind_name = "End of the cycle"
 node = "missed"
 text = "The cycle closes as missed; only a further missed cycle can lead to escalation."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-blackmail#editor"
+id = "defense-blackmail"
+persona = "Ivana (a made-up character) is being blackmailed. She agreed a signed reply for duress. After it, and after her friends agree, only her lawyer receives a limited bundle of evidence. Nothing is published. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "Blackmail: a signed duress reply and a bundle for the lawyer"
+
+[extra.templates.plan]
+id = "defense-blackmail"
+path = "fixtures/plans/defense-blackmail.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-blackmail.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/blackmail/"
+title = "Blackmail: a duress reply and a bundle for a lawyer"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Ivana by e-mail, SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 7 days. The ordinary reply closes the cycle. The signed duress reply closes it the same way, but opens a sealed track. Silence counts only when at least two of three ways verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "After verified silence her rule decides: ask the friends, check again next cycle, or hand it to a person."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = 'After silence, Ana, Ben and Cyril are asked to confirm (only simulated). One signed "I reached her" closes the cycle.'
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "Two of three friends sign that they could not reach her after the silence. Even then nothing is handed over: the plan pauses."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Ivana or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Ivana answered, or a friend verifiably reached her: the cycle closes."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The rule chose to wait: the cycle ends as missed and the next one comes as planned."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends-d"
+text = 'The sealed track asks Ana, Ben and Cyril to confirm within 3 days whether they reached Ivana. One signed "I reached her" ends the track.'
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum-d"
+text = "Two of three friends must sign that they could not reach her. Without them the sealed track pauses."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "help"
+text = "After the friends' quorum and two of three nodes agreeing, a 24-hour hold runs; then only the lawyer receives the bundle (simulated). A stand-down counts only with Ana's and Ben's signatures."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-journalist-under-pressure#editor"
+id = "defense-journalist-under-pressure"
+persona = "Radek (a made-up character) is writing about a building firm's contracts and is being threatened. If he falls silent on ways shown to work, an editor and a lawyer should get the finished text. His sources are not in the plan. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "A journalist under pressure"
+
+[extra.templates.plan]
+id = "defense-journalist-under-pressure"
+path = "fixtures/plans/defense-journalist-under-pressure.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-journalist-under-pressure.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Radek by e-mail, SMS and to a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "He has 7 days to answer. Silence counts only when at least two ways verifiably worked for the whole window. The reply agreed for duress, signed in Git, leads elsewhere."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "His rule proposes the next step: ask the friends, try again next cycle, or hand it to a person."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril are asked to get in touch with him (only simulated). They have 3 days."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "Two of the three must sign that they could not reach him. One confirmed contact closes the cycle."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Radek or a new signed revision of the plan."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Radek answered, or one of his friends verifiably reached him: the cycle closes."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The rule chose to wait: the cycle closes as missed and the next challenge goes out on schedule."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "Once two of three nodes agree and a 24-hour hold passes, the editor and the lawyer get the text (simulated). A signed stand-down in the hold wins."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends-d"
+text = "After a duress reply Radek's phone shows an ordinary confirmation. Separately, Ana, Ben and Cyril are asked to get in touch with him (only simulated). They have 3 days."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum-d"
+text = "Two of the three must sign that they could not reach him. If one of them reaches him, the path closes."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "help"
+text = "Once the nodes agree and a 24-hour hold passes, the editor alone gets the text (simulated). Radek's stand-down stops it only when both Ana and Ben confirm that they spoke to him."
+
+[[extra.templates]]
+editor = "en/simulate/?template=defense-provider-blocked#editor"
+id = "defense-provider-blocked"
+persona = "Radmila (a made-up character) coordinates research at a small newsroom. If she goes silent, her lawyer and her editor should get her dossier. If a carrier blocks that delivery, the plan may send only the one fallback Radmila signed. Only simulated today."
+status = "simulated"
+status_label = "simulated"
+title = "A blocked provider"
+
+[extra.templates.plan]
+id = "defense-provider-blocked"
+path = "fixtures/plans/defense-provider-blocked.plan.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/defense-provider-blocked.plan.json"
+
+[extra.templates.sim]
+path = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
+[[extra.templates.steps]]
+kind = "schedule"
+kind_name = "The schedule"
+node = "schedule"
+text = "Every 14 days a new cycle begins."
+
+[[extra.templates.steps]]
+kind = "challenge"
+kind_name = "A check-in request"
+node = "challenge"
+text = "A challenge goes out to Radmila by e-mail, SMS and in a Git repository (only simulated today)."
+
+[[extra.templates.steps]]
+kind = "window"
+kind_name = "Time to reply"
+node = "window"
+text = "She has 7 days to answer with a code or a signature. Silence counts only when at least two of the three ways verifiably worked the whole time."
+
+[[extra.templates.steps]]
+kind = "branch"
+kind_name = "A rule decides"
+node = "policy"
+text = "Her rule decides: escalate, wait for the next cycle, or hand it to a person to review."
+
+[[extra.templates.steps]]
+kind = "attestation"
+kind_name = "Friends are asked"
+node = "friends"
+text = "Ana, Ben and Cyril receive a request to confirm, valid for 3 days (only simulated)."
+
+[[extra.templates.steps]]
+kind = "quorum"
+kind_name = "Friends agree"
+node = "quorum"
+text = "Two of the three must sign that they could not reach Radmila. One confirmed contact closes the cycle."
+
+[[extra.templates.steps]]
+kind = "pause"
+kind_name = "Pause"
+node = "review"
+text = "An unknown state is a pause: the plan stops and waits for Radmila or a new signed revision of the plan. Nothing is released."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "confirmed"
+text = "Radmila answered, or a friend verifiably reached her: the cycle closes and nothing is released."
+
+[[extra.templates.steps]]
+kind = "complete"
+kind_name = "End of the cycle"
+node = "missed"
+text = "The cycle closes as missed and the plan asks again in the next cycle."
+
+[[extra.templates.steps]]
+kind = "action"
+kind_name = "A pre-approved effect"
+node = "release"
+text = "After two of three nodes agree and a 24-hour hold, her lawyer and her editor get the made-up dossier (simulated). If the carrier reports a failure within one day, the same dossier goes to her lawyer alone. After an unclear result nothing is sent again."
 
 [extra.use_case]
 description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."

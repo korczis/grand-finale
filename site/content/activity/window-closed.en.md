@@ -23,7 +23,7 @@ motives = ["You want the decision at the end of the window to be predictable and
 og_alt = "The window closes: confirmed, verified silence, or unknown – A Grand Finale card picturing the made-up people the page is for: When the window ends, the plan decides only on what it received by then…"
 og_image = "social/en/activity-window-closed.jpg"
 path = "en/activity/window-closed/"
-position = [6, 12]
+position = [6, 18]
 readers = ["everyone"]
 steps = []
 title_tag = "The window closes: confirmed, verified silence, or unknown"
@@ -195,6 +195,14 @@ path = "en/use-cases/no-answer-after-a-ride/"
 title = "No answer after a motorcycle ride"
 
 [[extra.read_in]]
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.read_in]]
+path = "en/use-cases/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.read_in]]
 path = "en/use-cases/"
 title = "Use cases"
 
@@ -255,6 +263,12 @@ description = "A record of whether a channel worked and delivered everything. On
 id = "channel-health-recorded"
 path = "en/activity/channel-health-recorded/"
 title = "Channel health recorded: could you be reached at all?"
+
+[[extra.related.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
 
 [[extra.related.items]]
 description = "A signed answer to a fresh challenge that arrives inside the window confirms that window. What counts is when the plan received it, not the sender's clock."

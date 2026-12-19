@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 28
+count = 43
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "server-agreement"
 kind = "topic"
@@ -253,6 +253,31 @@ description = "The check-in after a walk home is missing. Two people chosen in a
 path = "en/use-cases/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
 
+[[extra.groups.items]]
+description = "Dominik signs a request for help. Once the nodes agree, only the counsel he chose gets a notice. The plan holds no document, so it hands over or publishes nothing."
+path = "en/use-cases/blackmail-with-intimate-images/"
+title = "Blackmail with intimate images: a call for help only"
+
+[[extra.groups.items]]
+description = "Kristýna meets a stranger. If she does not check in within 3 hours and the way to her worked, her friend gets a simulated notice that contact was lost."
+path = "en/use-cases/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.groups.items]]
+description = "Nikola keeps a diary of encounters with a person who follows her. A signed SOS tells her sister. The diary stays with her, and silence alone starts nothing."
+path = "en/use-cases/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.groups.items]]
+description = "When e-mail and SMS are down, the plan does not count it as silence. The window ends unknown and his brother only hears that contact cannot be verified (simulated)."
+path = "en/use-cases/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
+[[extra.groups.items]]
+description = "When a custodian is under pressure, Zdeněk revokes his key. The plan still needs two nodes, and a signature counts only once complete revocation data covers it."
+path = "en/use-cases/pressure-on-a-custodian/"
+title = "Pressure on a custodian: the threshold does not drop"
+
 [[extra.groups]]
 at = "en/simulate/"
 title = "Simulation"
@@ -276,6 +301,56 @@ title = "Simulation: Missing node agreement leads to a pause"
 description = "An evening walk home: one notice and nothing more: 8 steps, outcome “people told”. The command line's engine, in your browser."
 path = "en/simulate/evening-walk-home/"
 title = "Simulation: An evening walk home: one notice and nothing more"
+
+[[extra.groups.items]]
+description = "Blackmail with intimate images: a call for help only: 11 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/blackmail-with-intimate-images/"
+title = "Simulation: Blackmail with intimate images: a call for help only"
+
+[[extra.groups.items]]
+description = "A reply under duress: the phone shows a confirmation: 17 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/a-reply-under-duress/"
+title = "Simulation: A reply under duress: the phone shows a confirmation"
+
+[[extra.groups.items]]
+description = "A risky meeting: when you do not check in afterwards: 10 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/a-risky-meeting/"
+title = "Simulation: A risky meeting: when you do not check in afterwards"
+
+[[extra.groups.items]]
+description = "Stalking: a call for help, a diary that stays: 11 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/stalking/"
+title = "Simulation: Stalking: a call for help, a diary that stays"
+
+[[extra.groups.items]]
+description = "A safe departure: a checkpoint and two helpers: 10 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/a-safe-departure/"
+title = "Simulation: A safe departure: a checkpoint and two helpers"
+
+[[extra.groups.items]]
+description = "A seized phone: its key can no longer reassure: 12 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/stolen-or-seized-phone/"
+title = "Simulation: A seized phone: its key can no longer reassure"
+
+[[extra.groups.items]]
+description = "Cut off from communication: an outage is not silence: 10 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/cut-off-from-communication/"
+title = "Simulation: Cut off from communication: an outage is not silence"
+
+[[extra.groups.items]]
+description = "A blocked provider: when a delivery fails: 21 steps, outcome “simulated effect”. The command line's engine, in your browser."
+path = "en/simulate/a-blocked-provider/"
+title = "Simulation: A blocked provider: when a delivery fails"
+
+[[extra.groups.items]]
+description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
+path = "en/simulate/"
+title = "Simulation"
+
+[[extra.groups.items]]
+description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
+path = "en/simulate/own-keys/"
+title = "Walk a handover with your own keys"
 
 [[extra.groups]]
 at = "en/features/"

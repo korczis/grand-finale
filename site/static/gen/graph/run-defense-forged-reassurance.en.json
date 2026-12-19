@@ -1,0 +1,382 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "The same answer came twice; it counts once",
+      "id": "step-3:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "step-4",
+      "from_label": "E-mail: a wrong code",
+      "id": "step-4:window",
+      "outcome": "+1d",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "step-5",
+      "from_label": "SMS: an answer to another challenge",
+      "id": "step-5:window",
+      "outcome": "+2d",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "step-6",
+      "from_label": "Git: the signature does not match",
+      "id": "step-6:window",
+      "outcome": "+3d",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "step-7",
+      "from_label": "E-mail: an answer from another cycle",
+      "id": "step-7:window",
+      "outcome": "+4d",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "step-8",
+      "from_label": "SMS: an expiry other than the challenge set",
+      "id": "step-8:window",
+      "outcome": "+5d",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "challenge",
+      "from_label": "A forged reassurance: Challenge issued (simulated)",
+      "id": "challenge:window",
+      "outcome": "+7d",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "window",
+      "from_label": "Verified silence: channels healthy all window",
+      "id": "window:notice-contact",
+      "outcome": "+7d",
+      "to": "notice-contact",
+      "to_label": "A node-agreement round opens"
+    },
+    {
+      "from": "step-11",
+      "from_label": "Server A: A node acknowledges the same state",
+      "id": "step-11:notice-contact.2",
+      "outcome": "+7d1h",
+      "to": "notice-contact.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "step-12",
+      "from_label": "Server B: A node acknowledges the same state",
+      "id": "step-12:notice-contact.2",
+      "outcome": "+7d1h",
+      "to": "notice-contact.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "notice-contact",
+      "from_label": "A node-agreement round opens",
+      "id": "notice-contact:notice-contact.2",
+      "outcome": "+7d1h",
+      "to": "notice-contact.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "notice-contact.2",
+      "from_label": "The plan's nodes agree; the hold runs",
+      "id": "notice-contact.2:notice-contact.3",
+      "outcome": "+7d1h",
+      "to": "notice-contact.3",
+      "to_label": "Effect prepared (simulated)"
+    },
+    {
+      "from": "notice-contact.3",
+      "from_label": "Effect prepared (simulated)",
+      "id": "notice-contact.3:notice-contact.4",
+      "outcome": "+7d1h",
+      "to": "notice-contact.4",
+      "to_label": "A safety notice (simulated): the flatmate"
+    },
+    {
+      "from": "notice-contact.4",
+      "from_label": "A safety notice (simulated): the flatmate",
+      "id": "notice-contact.4:notice-contact.5",
+      "outcome": "+7d1h",
+      "to": "notice-contact.5",
+      "to_label": "Delivery started (simulated)"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A forged reassurance: Challenge issued (simulated)",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A forged reassurance: Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "pause",
+      "kind_name": "Does not count",
+      "kind_text": "A record the plan sees but does not take as an answer.",
+      "label": "The same answer came twice; it counts once",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The same answer came twice; it counts once",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-4",
+      "kind": "threat",
+      "kind_name": "Refused",
+      "kind_text": "Evidence that failed a check. It changes nothing.",
+      "label": "E-mail: a wrong code",
+      "outcomes": [
+        "+1d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "E-mail: a wrong code",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-5",
+      "kind": "threat",
+      "kind_name": "Refused",
+      "kind_text": "Evidence that failed a check. It changes nothing.",
+      "label": "SMS: an answer to another challenge",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "SMS: an answer to another challenge",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-6",
+      "kind": "threat",
+      "kind_name": "Refused",
+      "kind_text": "Evidence that failed a check. It changes nothing.",
+      "label": "Git: the signature does not match",
+      "outcomes": [
+        "+3d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Git: the signature does not match",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-7",
+      "kind": "threat",
+      "kind_name": "Refused",
+      "kind_text": "Evidence that failed a check. It changes nothing.",
+      "label": "E-mail: an answer from another cycle",
+      "outcomes": [
+        "+4d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "E-mail: an answer from another cycle",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-8",
+      "kind": "threat",
+      "kind_name": "Refused",
+      "kind_text": "Evidence that failed a check. It changes nothing.",
+      "label": "SMS: an expiry other than the challenge set",
+      "outcomes": [
+        "+5d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "SMS: an expiry other than the challenge set",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Verified silence: channels healthy all window",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Verified silence: channels healthy all window",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact",
+      "kind": "component",
+      "kind_name": "Servers are asked",
+      "kind_text": "The plan's servers confirm whether they see the same state. Without their agreement nothing happens.",
+      "label": "A node-agreement round opens",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A node-agreement round opens",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-contact",
+      "id": "step-11",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server A: A node acknowledges the same state",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server A: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-contact",
+      "id": "step-12",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server B: A node acknowledges the same state",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server B: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact.2",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "The plan's nodes agree; the hold runs",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan's nodes agree; the hold runs",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact.3",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "Effect prepared (simulated)",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Effect prepared (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact.4",
+      "kind": "effect",
+      "kind_name": "Effect",
+      "kind_text": "What the plan would cause. Only simulated in this release.",
+      "label": "A safety notice (simulated): the flatmate",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "A safety notice (simulated): the flatmate",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact.5",
+      "kind": "action",
+      "kind_name": "A pre-approved effect",
+      "kind_text": "A pre-authorized simulated effect behind node agreement and a hold.",
+      "label": "Delivery started (simulated)",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Delivery started (simulated)",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-defense-forged-reassurance",
+  "schema": "grand-finale.graph/v1"
+}

@@ -333,13 +333,35 @@ id = "effect-simulated"
 path = "en/feedback/effect-simulated/"
 title = "Simulated effect: what would happen, but did not"
 
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "A signed request for help ends the window at once and leads only to the private notice the plan names in advance. A plan with no such path only records it."
+id = "help-request-received"
+path = "en/activity/help-request-received/"
+title = "A signed request for help arrived"
+
+[[extra.guide.items]]
+description = "After the hold the simulated carrier reports an acknowledgment, a failure or that it does not know. An unclear delivery is never retried blindly."
+id = "delivery-reported"
+path = "en/activity/delivery-reported/"
+title = "A delivery report of the simulated effect"
+
+[[extra.guide.items]]
+description = "The engine refuses an action its path or class does not allow: a wrong notice after an unverified state, a publication without its policy, a crossed boundary."
+id = "safety-refusal"
+path = "en/activity/safety-refusal/"
+title = "A safety check of the plan refused an action"
+
 [[extra.presence]]
 count = 4
 href = "en/features/separate-effect-conditions/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 6
+count = 10
 href = "en/features/separate-effect-conditions/#use-cases"
 surface = "situations"
 
@@ -473,8 +495,8 @@ away = false
 href = "en/features/separate-effect-conditions/#use-cases"
 key = "situations"
 kind = "number"
-sort = "6"
-text = "6"
+sort = "10"
+text = "10"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -664,6 +686,34 @@ path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.use_cases]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+id = "risky-meeting"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.use_cases]]
+description = "Hynek is silent for a week, Ana and Ben sign that they could not reach him, and after the hold his lawyer gets simulated instructions."
+id = "detention"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+title = "Detention: limited instructions for a lawyer"
+
+[[extra.use_cases]]
+description = "Nikola writes down another encounter with the person following her, sends a signed request for help, and her sister Iva gets a simulated notice."
+id = "stalking"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+title = "Stalking: a call for help, a diary that stays"
+
+[[extra.use_cases]]
+description = "Radmila's dossier is stuck at a blocked carrier, and the plan sends it to her lawyer alone by a fallback she signed in advance, in a simulation."
+id = "provider-blocked"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+title = "A blocked provider: when a delivery fails"
+
 [[extra.walks]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
@@ -746,6 +796,62 @@ path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 step = "en/simulate/planned-absence/?step=21#s21"
 title = "A planned absence: a stand-down ahead is not enough"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "risky-meeting"
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+5h"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+step = "en/simulate/a-risky-meeting/?step=7#s7"
+title = "A risky meeting: when you do not check in afterwards"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "detention"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/detention/"
+sim = "en/simulate/detention/"
+step = "en/simulate/detention/?step=15#s15"
+title = "Detention: limited instructions for a lawyer"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "stalking"
+label = "The plan's nodes agree; the hold runs"
+n = 8
+offset = "+1d1h"
+path = "en/use-cases/stalking/"
+sim = "en/simulate/stalking/"
+step = "en/simulate/stalking/?step=8#s8"
+title = "Stalking: a call for help, a diary that stays"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "provider-blocked"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/a-blocked-provider/"
+sim = "en/simulate/a-blocked-provider/"
+step = "en/simulate/a-blocked-provider/?step=15#s15"
+title = "A blocked provider: when a delivery fails"
 watch = "The plan's nodes agree; the hold runs"
 +++
 An `action` node carries the [effect](/grand-finale/en/glossary/#action), its own node-agreement threshold, rounds and [hold](/grand-finale/en/glossary/#hold). A [cycle's](/grand-finale/en/glossary/#cycle) graph ends in one action today; fanning out into several effects with different conditions is on the roadmap.

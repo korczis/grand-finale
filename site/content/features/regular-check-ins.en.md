@@ -352,7 +352,7 @@ href = "en/features/regular-check-ins/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 8
+count = 17
 href = "en/features/regular-check-ins/#use-cases"
 surface = "situations"
 
@@ -486,8 +486,8 @@ away = false
 href = "en/features/regular-check-ins/#use-cases"
 key = "situations"
 kind = "number"
-sort = "8"
-text = "8"
+sort = "17"
+text = "17"
 zero = false
 
 [extra.presence_table.rows.cells.data]
@@ -671,6 +671,69 @@ path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
 
+[[extra.use_cases]]
+description = "Vašek signs the duress reply, his phone shows a confirmation, his later ordinary reply erases nothing, and his sister and flatmate learn of it privately, in a simulation."
+id = "duress-reply"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+title = "A reply under duress: the phone shows a confirmation"
+
+[[extra.use_cases]]
+description = "Kristýna does not check in within 3 hours of a meeting in a café, and her friend Olga gets a simulated notice that contact was lost."
+id = "risky-meeting"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+title = "A risky meeting: when you do not check in afterwards"
+
+[[extra.use_cases]]
+description = "Pavla leaves a home where she no longer feels safe, does not confirm the agreed checkpoint within 12 hours, and her siblings get a simulated notice that contact was lost."
+id = "safe-departure"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+title = "A safe departure: a checkpoint and two helpers"
+
+[[extra.use_cases]]
+description = "Radek does not answer, two friends sign that they could not reach him, and the finished text then goes to an editor and a lawyer in a simulation."
+id = "journalist-under-pressure"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+title = "Journalist under pressure: text to the editor"
+
+[[extra.use_cases]]
+description = "Šimon does not answer, two friends sign it, and after a 72-hour hold a custodian gets the signed version of his archive in a simulation."
+id = "evidence-destruction"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+title = "Pressure to destroy evidence: archive in custody"
+
+[[extra.use_cases]]
+description = "Irena signs the reply agreed for duress, and after her friends agree and a 12-hour hold her lawyer gets her signed statement in a simulation."
+id = "threatened-witness"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+title = "Threatened witness: statement to the lawyer"
+
+[[extra.use_cases]]
+description = "Ema loses her phone, revokes her key from a backup tablet, and a reply from the phone can no longer calm the plan."
+id = "seized-phone"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+title = "A seized phone: its key can no longer reassure"
+
+[[extra.use_cases]]
+description = "Leoš answers with an e-mail code and a signature in Git, because one taken-over account could not calm the plan alone."
+id = "account-takeover"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+title = "A taken-over account: one way is not enough"
+
+[[extra.use_cases]]
+description = "E-mail and SMS fail for Igor on the road, the plan does not count it as silence, and his brother learns only that contact cannot be verified."
+id = "cut-off"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+title = "Cut off from communication: an outage is not silence"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "The run really uses it"
@@ -782,5 +845,131 @@ sim = "en/simulate/evening-walk-home/"
 step = "en/simulate/evening-walk-home/?step=8#s8"
 title = "An evening walk home: one notice and nothing more"
 watch = "The simulated notice to two people chosen in advance that contact is lost; no document moves."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "duress-reply"
+label = "Deliberate confirmation accepted"
+n = 7
+offset = "+2h"
+path = "en/use-cases/a-reply-under-duress/"
+sim = "en/simulate/a-reply-under-duress/"
+step = "en/simulate/a-reply-under-duress/?step=7#s7"
+title = "A reply under duress: the phone shows a confirmation"
+watch = "Deliberate confirmation accepted"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "risky-meeting"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+4h"
+path = "en/use-cases/a-risky-meeting/"
+sim = "en/simulate/a-risky-meeting/"
+step = "en/simulate/a-risky-meeting/?step=3#s3"
+title = "A risky meeting: when you do not check in afterwards"
+watch = "The window ends without an answer while the text-message way verifiably worked: the plan records verified silence, nothing more."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "safe-departure"
+label = "Simulated effect (nothing is sent)"
+n = 9
+offset = "+13h"
+path = "en/use-cases/a-safe-departure/"
+sim = "en/simulate/a-safe-departure/"
+step = "en/simulate/a-safe-departure/?step=9#s9"
+title = "A safe departure: a checkpoint and two helpers"
+watch = "Dana and Luboš get a simulated notice: contact could not be established and the cause is unknown. Nothing more, neither a location nor a reason."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "journalist-under-pressure"
+label = "Delivery acknowledged (simulated)"
+n = 19
+offset = "+11d1h10m"
+path = "en/use-cases/journalist-under-pressure/"
+sim = "en/simulate/journalist-under-pressure/"
+step = "en/simulate/journalist-under-pressure/?step=19#s19"
+title = "Journalist under pressure: text to the editor"
+watch = "The simulated carrier acknowledges handing the text to the editor and the lawyer. It does not say that anyone read it."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "evidence-destruction"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/pressure-to-destroy-evidence/"
+sim = "en/simulate/pressure-to-destroy-evidence/"
+step = "en/simulate/pressure-to-destroy-evidence/?step=15#s15"
+title = "Pressure to destroy evidence: archive in custody"
+watch = "Two nodes agree and a 72-hour hold begins. Until it ends, Šimon's signed stand-down or his signed answer is enough for nothing to be handed over."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "threatened-witness"
+label = "Deliberate confirmation accepted"
+n = 7
+offset = "+1d"
+path = "en/use-cases/threatened-witness/"
+sim = "en/simulate/threatened-witness/"
+step = "en/simulate/threatened-witness/?step=7#s7"
+title = "Threatened witness: statement to the lawyer"
+watch = "Deliberate confirmation accepted"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "seized-phone"
+label = "Evidence rejected"
+n = 4
+offset = "+1d"
+path = "en/use-cases/stolen-or-seized-phone/"
+sim = "en/simulate/stolen-or-seized-phone/"
+step = "en/simulate/stolen-or-seized-phone/?step=4#s4"
+title = "A seized phone: its key can no longer reassure"
+watch = "The reply from the phone carries the signature of a revoked key, so it is refused. It calms nothing."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "account-takeover"
+label = "The window ends confirmed"
+n = 5
+offset = "+1d1h"
+path = "en/use-cases/taken-over-account/"
+sim = "en/simulate/taken-over-account/"
+step = "en/simulate/taken-over-account/?step=5#s5"
+title = "A taken-over account: one way is not enough"
+watch = "The second valid answer, on another way, closes the cycle. The e-mail alone would not have been enough."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "cut-off"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+2d"
+path = "en/use-cases/cut-off-from-communication/"
+sim = "en/simulate/cut-off-from-communication/"
+step = "en/simulate/cut-off-from-communication/?step=3#s3"
+title = "Cut off from communication: an outage is not silence"
+watch = "Only one of the two ways needed worked. The window ends unknown, not as silence."
 +++
 Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/grand-finale/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/grand-finale/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/grand-finale/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/grand-finale/en/glossary/#inert-adapter).

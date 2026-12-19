@@ -14,21 +14,41 @@ One text per scenario, named by the id of its use case. The skeleton `use_case` 
 
 | File | What it is |
 |---|---|
+| [account-takeover.toml](account-takeover.toml) | A taken-over account: the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
 | [activity-not-proof.toml](activity-not-proof.toml) | Activity is not proof: the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
 | [archive-handover.toml](archive-handover.toml) | Passing a digital archive on: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [blackmail.toml](blackmail.toml) | Blackmail (D01): the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
 | [cautious-policy.toml](cautious-policy.toml) | Cautious policy: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [compromised-contact.toml](compromised-contact.toml) | A trusted contact at risk: the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
 | [confidential-bundle.toml](confidential-bundle.toml) | A confidential bundle and a stand-down: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [contact-outage.toml](contact-outage.toml) | Contact outage: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [custodian-pressure.toml](custodian-pressure.toml) | Pressure on a custodian: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [cut-off.toml](cut-off.toml) | Cut off from communication: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [detention.toml](detention.toml) | Detention: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [duress-reply.toml](duress-reply.toml) | A reply under duress (D03): the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
 | [evening-walk.toml](evening-walk.toml) | An evening walk home: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [evidence-destruction.toml](evidence-destruction.toml) | Pressure to destroy evidence (D11): the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [forced-disable.toml](forced-disable.toml) | Forced to switch protection off (D04): the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
+| [forged-reassurance.toml](forged-reassurance.toml) | A forged reassurance: the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
 | [forged-replies.toml](forged-replies.toml) | Forged and replayed replies: the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
 | [friend-confirmation.toml](friend-confirmation.toml) | A friend's confirmation: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [intimate-image-blackmail.toml](intimate-image-blackmail.toml) | Blackmail with intimate images (D02): the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
+| [journalist-under-pressure.toml](journalist-under-pressure.toml) | A journalist under pressure (D09): the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [late-reply.toml](late-reply.toml) | A late reply: the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
 | [maintainer-handover.toml](maintainer-handover.toml) | Maintainer handover: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [no-node-agreement.toml](no-node-agreement.toml) | No node agreement: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [planned-absence.toml](planned-absence.toml) | A planned absence: the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
+| [provider-blocked.toml](provider-blocked.toml) | A blocked provider: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [recovery-after-outage.toml](recovery-after-outage.toml) | Recovery after a lost connection: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [regular-check-in.toml](regular-check-in.toml) | A regular check-in: the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
 | [ride-without-a-return.toml](ride-without-a-return.toml) | No answer after a motorcycle ride: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [risky-meeting.toml](risky-meeting.toml) | A risky meeting: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [safe-departure.toml](safe-departure.toml) | A safe departure: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [seized-phone.toml](seized-phone.toml) | A stolen or seized phone: the long text of the scenario (rule project.long-texts-follow-a-skeleton). |
+| [stalking.toml](stalking.toml) | Stalking: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [temporary-delegation.toml](temporary-delegation.toml) | Temporary delegation: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [threatened-witness.toml](threatened-witness.toml) | A threatened witness (D12): the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [trusted-person-reaches.toml](trusted-person-reaches.toml) | Someone you trust gets in touch: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [whistleblower.toml](whistleblower.toml) | A whistleblower (D10): the long text of the page (rule project.long-texts-follow-a-skeleton). |
 
 <!-- readme-index:end -->

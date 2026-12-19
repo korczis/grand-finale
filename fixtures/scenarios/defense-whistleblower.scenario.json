@@ -1,0 +1,80 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-whistleblower",
+  "title": "Revocation-checked evidence releases the bundle to the counsel",
+  "summary": "Every channel is healthy, nobody confirms, two friends attest no contact. Complete revocation data covers their attestations and later the nodes' acknowledgments, so the agreement stands and after the 48-hour hold the bundle goes to the counsel (simulated).",
+  "plan": "defense-whistleblower",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "7d",
+      "do": "revocation_status",
+      "span": "3d"
+    },
+    {
+      "cycle": 0,
+      "after": "10d",
+      "do": "revocation_status",
+      "span": "2h"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "quorum.met",
+      "evidence.revocation_unverified",
+      "coordination.agreed",
+      "effect.simulated_release",
+      "effect.acknowledged"
+    ]
+  },
+  "delivery": "acknowledged"
+}
