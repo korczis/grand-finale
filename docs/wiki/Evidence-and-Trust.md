@@ -36,6 +36,10 @@ Document `grand-finale.evidence/v1`. Each entry is `{seq, at, source, evidence}`
   time. A stand-down, an SOS and a health report are the exceptions: they are never counted,
   so every copy is read. The earlier stand-down may have come before its cycle opened (scenario
   `early-stand-down`), and the earlier health report before the time it speaks about was over.
+- **Before its step.** An attestation that came while its cycle was open but before the friends
+  were asked, or an acknowledgment that came before its round opened, is read by no step. It is
+  named at the time it came (`evidence.ignored.step_not_open`) and counts for nothing. A step reads
+  what comes in the second it opens.
 - **Append-only storage.** A stored log accepts only an extension of itself; a log that would
   rewrite a stored position is refused.
 

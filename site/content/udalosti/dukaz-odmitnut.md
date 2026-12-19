@@ -239,6 +239,10 @@ id = "evidence.ignored.cycle_not_open"
 label = "Přišlo dřív, než se cyklus otevřel: nic nezpůsobí"
 
 [[extra.trace]]
+id = "evidence.ignored.step_not_open"
+label = "Přišlo dřív, než se krok otevřel: nic nezpůsobí"
+
+[[extra.trace]]
 id = "evidence.rejected."
 label = "Důkaz odmítnut"
 +++
