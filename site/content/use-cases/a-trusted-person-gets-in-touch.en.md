@@ -25,7 +25,7 @@ readers = ["away-for-a-while"]
 recipients = "Nobody receives anything: the plan has no document, no recipient and no effect."
 sim_path = "en/simulate/a-trusted-person-gets-in-touch/"
 situation = "Klára is in the mountains for a month and does not answer the challenge within 7 days. The ways to reach her verifiably worked the whole time."
-table = [["Normal course", "Klára is in the mountains for a month and does not answer the challenge within 7 days. The ways to reach her verifiably worked the whole time.", "The plan asks her sister, a friend and a neighbour to get in touch. Her sister reaches her, signs it, and the cycle closes.", ["The cycle closes calmly"]], ["Exception", "Klára answers within the 7-day window", "The cycle closes and nobody else is asked", ["The cycle closes calmly"]], ["Exception", "Neither of the ways can be shown to have worked", "Unknown: the plan stops and asks nobody", ["The system stops and waits for a person"]], ["Exception", "Nobody reaches her in 3 days", "The plan stops and the next step is up to people", ["The system stops and waits for a person"]], ["Exception", "Someone signs with a key that is not theirs", "The signature is rejected and closes nothing", ["The system stops and waits for a person"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Someone you trust gets in touch"
 title_tag = "Someone you trust gets in touch · Grand Finale"
 view = "story"
@@ -178,6 +178,223 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára is in the mountains for a month and does not answer the challenge within 7 days. the ways to reach her verifiably worked the whole time."
+text = "Klára is in the mountains for a month and does not answer the challenge within 7 days. The ways to reach her verifiably worked the whole time."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan asks her sister, a friend and a neighbour to get in touch. her sister reaches her, signs it, and the cycle closes."
+text = "The plan asks her sister, a friend and a neighbour to get in touch. Her sister reaches her, signs it, and the cycle closes."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára answers within the 7-day window"
+text = "Klára answers within the 7-day window"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle closes and nobody else is asked"
+text = "The cycle closes and nobody else is asked"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "neither of the ways can be shown to have worked"
+text = "Neither of the ways can be shown to have worked"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown: the plan stops and asks nobody"
+text = "Unknown: the plan stops and asks nobody"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "nobody reaches her in 3 days"
+text = "Nobody reaches her in 3 days"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan stops and the next step is up to people"
+text = "The plan stops and the next step is up to people"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "someone signs with a key that is not theirs"
+text = "Someone signs with a key that is not theirs"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the signature is rejected and closes nothing"
+text = "The signature is rejected and closes nothing"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."

@@ -21,6 +21,7 @@ path = "jak-to-funguje/"
 readers = ["everyone"]
 reference = "silent-release"
 rules_path = "pravidla/"
+tables = true
 title_tag = "Jak to funguje · Grand Finale"
 view = "flow"
 
@@ -663,9 +664,897 @@ state = "effected"
 state_label = "Předáno"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
+[extra.compare_table]
+caption = "Tabulka srovnání"
+id = "compare"
+tools = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "link"
+label = "Situace"
+sortable = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = ["Cyklus se v klidu uzavře", "Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka", "Zastaveno tebou"]
+key = "end"
+kind = "text"
+label = "Konec"
+sortable = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = []
+key = "decided"
+kind = "text"
+label = "Co rozhodlo"
+sortable = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = []
+key = "when"
+kind = "code"
+label = "Kdy"
+sortable = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = ["nic", "redaktor, právník"]
+key = "left"
+kind = "text"
+label = "Co odešlo (simulace)"
+sortable = true
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "přijde poškozená a zdvojená zpráva"
+text = "Přijde poškozená a zdvojená zpráva"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "vědomé potvrzení přijato"
+text = "Vědomé potvrzení přijato"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+1d"
+text = "+1d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "malformed-and-duplicates"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/potvrzeni-pritelem/"
+key = "case"
+kind = "link"
+sort = "přítel tě zastihne"
+text = "Přítel tě zastihne"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "přítel potvrzuje: zastihl/a (ana)"
+text = "Přítel potvrzuje: zastihl/a (Ana)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+8d"
+text = "+8d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "friend-confirms-contact"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "přátelé se neshodnou"
+text = "Přátelé se neshodnou"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "přítel potvrzuje: zastihl/a (ben)"
+text = "Přítel potvrzuje: zastihl/a (Ben)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+8d6h"
+text = "+8d6h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "friends-disagree"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/bezne-potvrzeni/"
+key = "case"
+kind = "link"
+sort = "ozveš se včas"
+text = "Ozveš se včas"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "vědomé potvrzení přijato"
+text = "Vědomé potvrzení přijato"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+15d"
+text = "+15d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "timely-confirmation"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/pozdni-odpoved/"
+key = "case"
+kind = "link"
+sort = "odpovíš pozdě"
+text = "Odpovíš pozdě"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno tebou"
+text = "Zastaveno tebou"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "pozdní platná odpověď: odvolání"
+text = "Pozdní platná odpověď: odvolání"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+8d"
+text = "+8d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "late-confirmation"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/predani-duverneho-balicku/"
+key = "case"
+kind = "link"
+sort = "zastavíš to v ochranné lhůtě"
+text = "Zastavíš to v ochranné lhůtě"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno tebou"
+text = "Zastaveno tebou"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "tvoje odvolání: nic se nestane"
+text = "Tvoje odvolání: nic se nestane"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+10d12h"
+text = "+10d12h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "cancel-during-hold"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/planovana-nepritomnost/"
+key = "case"
+kind = "link"
+sort = "odvolání pošleš předem a pak znovu včas"
+text = "Odvolání pošleš předem a pak znovu včas"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno tebou"
+text = "Zastaveno tebou"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "tvoje odvolání: nic se nestane"
+text = "Tvoje odvolání: nic se nestane"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+24d12h"
+text = "+24d12h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "early-stand-down"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/vypadek-kontaktu/"
+key = "case"
+kind = "link"
+sort = "vypadne poskytovatel spojení"
+text = "Vypadne poskytovatel spojení"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "neznámý stav: pozorování neúplné"
+text = "Neznámý stav: pozorování neúplné"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+7d1h"
+text = "+7d1h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "channel-outage"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "přítel si protiřečí"
+text = "Přítel si protiřečí"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "potvrzení si odporují, shodu nelze určit"
+text = "Potvrzení si odporují, shodu nelze určit"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+10d"
+text = "+10d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "conflicting-attestations"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/aktivita-neni-potvrzeni/"
+key = "case"
+kind = "link"
+sort = "běží jen automat"
+text = "Běží jen automat"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "shoda přátel nesplněna"
+text = "Shoda přátel nesplněna"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+10d"
+text = "+10d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "automated-activity"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "někdo se vydává za přátele"
+text = "Někdo se vydává za přátele"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "shoda přátel nesplněna"
+text = "Shoda přátel nesplněna"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+10d"
+text = "+10d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "forged-attestations"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/nedosazena-shoda-uzlu/"
+key = "case"
+kind = "link"
+sort = "odpoví příliš málo serverů"
+text = "Odpoví příliš málo serverů"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "kolo bez shody"
+text = "Kolo bez shody"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+12d"
+text = "+12d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "no-agreement"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/podvrzene-odpovedi/"
+key = "case"
+kind = "link"
+sort = "někdo podvrhne tvou odpověď"
+text = "Někdo podvrhne tvou odpověď"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "shoda přátel nesplněna"
+text = "Shoda přátel nesplněna"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+24d"
+text = "+24d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nic"
+text = "nic"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "forged-and-replayed"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "dva přátelé tě nezastihnou"
+text = "Dva přátelé tě nezastihnou"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "simulovaný účinek (nic se neodešle)"
+text = "Simulovaný účinek (nic se neodešle)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+11d1h"
+text = "+11d1h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "redaktor, právník"
+text = "redaktor, právník"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "silent-release"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "zkusíš to zastavit až po předání"
+text = "Zkusíš to zastavit až po předání"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "simulovaný účinek (nic se neodešle)"
+text = "Simulovaný účinek (nic se neodešle)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+11d1h"
+text = "+11d1h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "redaktor, právník"
+text = "redaktor, právník"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "cancel-after-effect"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "simulace/obnova-po-ztrate-spojeni/"
+key = "case"
+kind = "link"
+sort = "síť se rozdělí a zase spojí"
+text = "Síť se rozdělí a zase spojí"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "simulovaný účinek (nic se neodešle)"
+text = "Simulovaný účinek (nic se neodešle)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+12d1h"
+text = "+12d1h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "redaktor, právník"
+text = "redaktor, právník"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "partition-recovery"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
+
+[extra.kinds_table]
+caption = "Kroky jednoho cyklu"
+id = "kinds"
+tools = true
+
+[[extra.kinds_table.columns]]
+align = "start"
+facets = []
+key = "node"
+kind = "code"
+label = "Uzel"
+sortable = true
+
+[[extra.kinds_table.columns]]
+align = "start"
+facets = []
+key = "outcomes"
+kind = "code"
+label = "Výsledky"
+sortable = true
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-schedule"
+key = "node"
+kind = "code"
+sort = "schedule"
+text = "schedule"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "due"
+text = "due"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-challenge"
+key = "node"
+kind = "code"
+sort = "challenge"
+text = "challenge"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "issued, unknown"
+text = "issued, unknown"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-window"
+key = "node"
+kind = "code"
+sort = "window"
+text = "window"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "confirmed, elapsed, unknown, sos"
+text = "confirmed, elapsed, unknown, sos"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-branch"
+key = "node"
+kind = "code"
+sort = "branch"
+text = "branch"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "unknown"
+text = "unknown"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-attestation"
+key = "node"
+kind = "code"
+sort = "attestation"
+text = "attestation"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "contact, collected, unknown"
+text = "contact, collected, unknown"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-quorum"
+key = "node"
+kind = "code"
+sort = "quorum"
+text = "quorum"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "met, unmet, unknown"
+text = "met, unmet, unknown"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-action"
+key = "node"
+kind = "code"
+sort = "action"
+text = "action"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = ""
+text = ""
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-pause"
+key = "node"
+kind = "code"
+sort = "pause"
+text = "pause"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = ""
+text = ""
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-complete"
+key = "node"
+kind = "code"
+sort = "complete"
+text = "complete"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = ""
+text = ""
+zero = false
 
 [[extra.moments]]
 at = "2027-01-04T09:00:00Z"

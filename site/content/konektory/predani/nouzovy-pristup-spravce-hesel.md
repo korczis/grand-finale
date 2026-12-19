@@ -153,6 +153,15 @@ image = "gen/audience-workshop.svg"
 path = "pro-koho/rodinna-firma/"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
 
+[extra.contract]
+issue = "I0364"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

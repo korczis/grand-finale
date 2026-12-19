@@ -151,6 +151,19 @@ image = "gen/audience-station.svg"
 path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
+[extra.contract]
+issue = "I0331"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

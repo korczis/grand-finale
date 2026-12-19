@@ -5,6 +5,8 @@
 //   1. the README signposts and the generated illustrations must be current (--check); the
 //      README tree itself is not published here: the site explains the product, and the wiki
 //      (generated from the same tree) and the architecture pages carry the technical detail;
+//      the image manifest (registry/images/manifest.toml) must hold (scripts/images.mjs --check),
+//      and its projection site/static/data/images.json, which gf/parts/photo.html reads, is written;
 //   2. static/build.json records the commit the footer and revision.txt show;
 //   3. Flowbite and Alpine are copied from node_modules (self-hosted, never a CDN);
 //   4. Tailwind 4 compiles site/styles/app.css;
@@ -64,6 +66,8 @@ run('node', ['--test', 'scripts/cards.test.mjs']);
 run('node', ['scripts/cards.mjs', 'site/static']);
 run('node', ['scripts/readme-index.mjs', '--check']);
 run('node', ['scripts/illustrations.mjs', '--check']);
+run('node', ['scripts/images.mjs', '--check']);
+run('node', ['scripts/images.mjs', '--project', 'site/static/data/images.json']);
 const baseUrl = opt('--base-url');
 run('cargo', ['xtask', 'api', ...(baseUrl ? [baseUrl] : [])]);
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });

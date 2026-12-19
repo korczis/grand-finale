@@ -154,7 +154,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 

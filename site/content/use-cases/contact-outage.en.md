@@ -23,7 +23,7 @@ readers = ["away-for-a-while", "motorcycle-riders", "journalists", "researchers"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/contact-outage/"
 situation = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
-table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released.", ["The system stops and waits for a person"]], ["Exception", "The principal answers by e-mail", "Confirmed", ["The cycle closes calmly"]], ["Exception", "All channels healthy, no answer", "Verified silence, escalation", ["The cycle keeps running"]], ["Exception", "The channels were healthy, but reports about them stop after three days", "Unknown, the plan pauses", ["The system stops and waits for a person"]], ["Exception", "That two channels were down in the window is learned later, but before the handover", "The silence no longer counts, the plan pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "That two channels were down in the window is learned after the handover", "Recorded as late; history is not rewritten", ["The handover happens (simulated)"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
 title_tag = "Contact outage: unknown, not escalation · Grand Finale"
 view = "story"
@@ -472,6 +472,259 @@ path = "en/"
 label = "Use cases"
 path = "en/use-cases/"
 
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "only e-mail is verified healthy for the whole window. the plan requires two healthy channels."
+text = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the observation is unknown and the plan pauses for human review. friends are not asked; nothing is released."
+text = "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the principal answers by e-mail"
+text = "The principal answers by e-mail"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "confirmed"
+text = "Confirmed"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "all channels healthy, no answer"
+text = "All channels healthy, no answer"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "verified silence, escalation"
+text = "Verified silence, escalation"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle keeps running"
+text = "The cycle keeps running"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the channels were healthy, but reports about them stop after three days"
+text = "The channels were healthy, but reports about them stop after three days"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "unknown, the plan pauses"
+text = "Unknown, the plan pauses"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "that two channels were down in the window is learned later, but before the handover"
+text = "That two channels were down in the window is learned later, but before the handover"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the silence no longer counts, the plan pauses and nothing is handed over"
+text = "The silence no longer counts, the plan pauses and nothing is handed over"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "that two channels were down in the window is learned after the handover"
+text = "That two channels were down in the window is learned after the handover"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "recorded as late; history is not rewritten"
+text = "Recorded as late; history is not rewritten"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
 id = "regular-challenges"
@@ -493,7 +746,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 

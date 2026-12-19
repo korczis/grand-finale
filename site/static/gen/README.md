@@ -50,13 +50,6 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [audience-workshop-dark.svg](audience-workshop-dark.svg) | — |
 | [audience-workshop.svg](audience-workshop.svg) | — |
 | [hero.svg](hero.svg) | — |
-| [person-adversary.svg](person-adversary.svg) | — |
-| [person-coordinator.svg](person-coordinator.svg) | — |
-| [person-independent-witness.svg](person-independent-witness.svg) | — |
-| [person-operator.svg](person-operator.svg) | — |
-| [person-principal.svg](person-principal.svg) | — |
-| [person-recipient.svg](person-recipient.svg) | — |
-| [person-trusted-friend.svg](person-trusted-friend.svg) | — |
 | [persona-away.svg](persona-away.svg) | — |
 | [persona-ride.svg](persona-ride.svg) | — |
 | [plan-challenge.svg](plan-challenge.svg) | — |

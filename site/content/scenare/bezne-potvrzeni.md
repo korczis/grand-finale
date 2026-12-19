@@ -24,7 +24,7 @@ readers = ["living-alone", "walking-home"]
 recipients = "Nikdo nic nedostane; přátelé ani příjemci se o cyklu nedozví."
 sim_path = "simulace/bezne-potvrzeni/"
 situation = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
-table = [["Běžný průběh", "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy.", "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Odpověď na starou výzvu", "Nepočítá se, okno běží dál", ["Cyklus běží dál"]], ["Výjimka", "Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál", ["Cyklus běží dál"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Běžné potvrzení: odpovíš a nic se neděje"
 title_tag = "Běžné potvrzení: odpovíš a nic se neděje · Grand Finale"
 view = "story"
@@ -440,6 +440,151 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "dostaneš výzvu e-mailem, sms a do git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
+text = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
+text = "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odpověď na starou výzvu"
+text = "Odpověď na starou výzvu"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "nepočítá se, okno běží dál"
+text = "Nepočítá se, okno běží dál"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus běží dál"
+text = "Cyklus běží dál"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "jen aktivita (commit bez podpisu výzvy)"
+text = "Jen aktivita (commit bez podpisu výzvy)"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "nepotvrzuje, okno běží dál"
+text = "Nepotvrzuje, okno běží dál"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus běží dál"
+text = "Cyklus běží dál"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."

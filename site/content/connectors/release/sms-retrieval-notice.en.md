@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-sms-retrieval-notice.en.json"
 group = "messages"
 group_label = "Messages and notices"
 id = "sms-retrieval-notice"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "en"
 lead = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
@@ -157,6 +157,10 @@ id = "walking-home"
 image = "gen/audience-lamplight.svg"
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

@@ -2,6 +2,7 @@
 //! wiki, derived from the registry, the recorded runs and the tests its rules name. A feature
 //! missing on a surface is refused, so the matrix has no gap to explain.
 
+use crate::table::{Cell as TableCell, Kind, Table};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
@@ -52,6 +53,37 @@ pub fn json(cells: &[Cell]) -> Value {
         .iter()
         .map(|c| json!({"surface": c.surface, "count": c.count, "href": c.href}))
         .collect::<Vec<_>>())
+}
+
+/// One feature as the matrix of the site shows it.
+pub struct Feature<'a> {
+    pub title: &'a str,
+    pub path: &'a str,
+    pub status: &'a str,
+    pub cells: &'a [Cell],
+}
+
+/// The matrix as the one table of the site: a row per feature, a column per surface whose count
+/// leads to what it counts, then the feature's status. `word` names a column (`site.ui`).
+pub fn table(caption: &str, word: impl Fn(&str) -> String, features: &[Feature]) -> Value {
+    let mut t =
+        Table::new("presence", caption).column("feature", word("presence_feature"), Kind::Link);
+    for (surface, _) in SURFACES {
+        t = t.column(surface, word(&format!("presence_{surface}")), Kind::Number);
+    }
+    // The status comes last: on a phone the counts are what the first screen shows.
+    t = t.column("status", word("status"), Kind::Badge);
+    for f in features {
+        let mut cells = vec![TableCell::link(f.title, f.path)];
+        cells.extend(
+            f.cells.iter().map(|c| {
+                TableCell::number(c.count, Some(c.href.clone())).data("surface", c.surface)
+            }),
+        );
+        cells.push(TableCell::text(f.status));
+        t.row(cells, Some(("presence-row", f.path.to_string())));
+    }
+    t.json()
 }
 
 /// The surfaces a feature is missing on.
@@ -151,6 +183,36 @@ mod tests {
         assert_eq!(href(1), "en/features/x/#use-cases");
         assert_eq!(href(5), "api/v1/en/features/x.json");
         assert!(href(6).ends_with("/wiki/Features#x"));
+    }
+
+    #[test]
+    fn the_matrix_is_one_table_whose_numbers_lead_to_what_they_count() {
+        let cells = all(2);
+        let f = Feature {
+            title: "Title",
+            path: "en/features/x/",
+            status: "Simulated",
+            cells: &cells,
+        };
+        let t = table("Where", |k| format!("<{k}>"), &[f]);
+        assert_eq!(t["id"], "presence");
+        let keys: Vec<&str> = t["columns"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|c| c["key"].as_str().unwrap())
+            .collect();
+        assert_eq!(keys[0], "feature");
+        assert_eq!(keys[1..=SURFACES.len()], SURFACES.map(|(s, _)| s));
+        assert_eq!(keys.last(), Some(&"status"));
+        assert_eq!(t["columns"][2]["label"], "<presence_situations>");
+        let row = &t["rows"][0];
+        assert_eq!(row["data"]["presence-row"], "en/features/x/");
+        assert_eq!(row["cells"][0]["href"], "en/features/x/");
+        assert_eq!(row["cells"][2]["href"], "en/features/x/#use-cases");
+        assert_eq!(row["cells"][2]["data"]["surface"], "situations");
+        assert_eq!(row["cells"][2]["text"], "2");
+        assert_eq!(row["cells"][8]["text"], "Simulated");
     }
 
     #[test]

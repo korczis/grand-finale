@@ -24,7 +24,7 @@ readers = ["journalists", "researchers"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/aktivita-neni-potvrzeni/"
 situation = "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
-table = [["Běžný průběh", "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví.", "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez shody přátel se plán pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Podepsaná odpověď nesená commitem", "Platná, pokud je vázaná na výzvu", ["Cyklus se v klidu uzavře"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
 title_tag = "Aktivita není potvrzení · Grand Finale"
 view = "story"
@@ -320,6 +320,115 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
+text = "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez shody přátel se plán pozastaví."
+text = "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez shody přátel se plán pozastaví."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "podepsaná odpověď nesená commitem"
+text = "Podepsaná odpověď nesená commitem"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "platná, pokud je vázaná na výzvu"
+text = "Platná, pokud je vázaná na výzvu"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."

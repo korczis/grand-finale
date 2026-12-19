@@ -24,7 +24,7 @@ readers = ["solo-travellers"]
 recipients = "Nikdo nic nedostane: druhé odvolání přišlo včas."
 sim_path = "simulace/planovana-nepritomnost/"
 situation = "Klára odpoví na první výzvu a dopředu podepíše odvolání pro příští cyklus. Ten ještě nezačal. V horách pak neodpoví, přátelé ji nezastihnou a servery se shodnou."
-table = [["Běžný průběh", "Klára odpoví na první výzvu a dopředu podepíše odvolání pro příští cyklus. Ten ještě nezačal. V horách pak neodpoví, přátelé ji nezastihnou a servery se shodnou.", "Odvolání poslané předem plán nepočítal. Zastavilo ho až druhé, které přišlo během ochranné lhůty, a nic se nepředalo.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání přijde jen předem a podruhé už ne", "Nezastaví nic: po ochranné lhůtě proběhne simulované předání", ["Dojde k předání (simulace)"]], ["Výjimka", "Místo odvolání přijde pozdní odpověď na výzvu", "Platí stejně, cyklus se zavře", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání přijde hned po začátku cyklu", "Zastaví ho dřív, než se plán kohokoli zeptá", ["Zastaveno včas, nic neodejde"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Plánovaná nepřítomnost: odvolání předem nestačí"
 title_tag = "Plánovaná nepřítomnost: odvolání předem nestačí · Grand Finale"
 view = "story"
@@ -219,6 +219,187 @@ path = ""
 [[extra.crumbs]]
 label = "Scénáře"
 path = "scenare/"
+
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára odpoví na první výzvu a dopředu podepíše odvolání pro příští cyklus. ten ještě nezačal. v horách pak neodpoví, přátelé ji nezastihnou a servery se shodnou."
+text = "Klára odpoví na první výzvu a dopředu podepíše odvolání pro příští cyklus. Ten ještě nezačal. V horách pak neodpoví, přátelé ji nezastihnou a servery se shodnou."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "odvolání poslané předem plán nepočítal. zastavilo ho až druhé, které přišlo během ochranné lhůty, a nic se nepředalo."
+text = "Odvolání poslané předem plán nepočítal. Zastavilo ho až druhé, které přišlo během ochranné lhůty, a nic se nepředalo."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odvolání přijde jen předem a podruhé už ne"
+text = "Odvolání přijde jen předem a podruhé už ne"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "nezastaví nic: po ochranné lhůtě proběhne simulované předání"
+text = "Nezastaví nic: po ochranné lhůtě proběhne simulované předání"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "místo odvolání přijde pozdní odpověď na výzvu"
+text = "Místo odvolání přijde pozdní odpověď na výzvu"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "platí stejně, cyklus se zavře"
+text = "Platí stejně, cyklus se zavře"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "odvolání přijde hned po začátku cyklu"
+text = "Odvolání přijde hned po začátku cyklu"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "zastaví ho dřív, než se plán kohokoli zeptá"
+text = "Zastaví ho dřív, než se plán kohokoli zeptá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "zastaveno včas, nic neodejde"
+text = "Zastaveno včas, nic neodejde"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."

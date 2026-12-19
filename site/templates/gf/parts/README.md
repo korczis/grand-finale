@@ -25,8 +25,9 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [masthead.html](masthead.html) | The picture of a page's head (rule project.masthead-picture-fills-its-edge). |
 | [moments.html](moments.html) | The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by gfCases (js/gf-sim.js) and opened on the first one. |
 | [partner.html](partner.html) | The call for design partners (I0093, ADR 0013): a link to a public issue form on GitHub. |
+| [photo.html](photo.html) | One editorial photograph from the image manifest (registry/images/manifest.toml, I0401), in one slot of the style contract (registry/images/style.toml: hero, card, detail, social). |
 | [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |
-| [presence.html](presence.html) | Where each feature can be seen: `groups` holds lists of features, each with `presence` (a count and an address per surface); on a feature's own page it is that one feature. |
+| [presence.html](presence.html) | Where each feature can be seen: `ex.presence_table` (xtask/src/presence.rs), a row per feature with its status and a count per surface that leads to what it counts; on a feature's own page it is that one feature. |
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
 | [record_table.html](record_table.html) | The engine's own record of a run, for engineers: each step with its exact time, kind, rule id and detail, as one table that never scrolls sideways. |
 | [run_facts.html](run_facts.html) | What a story's run did, before anyone opens it: how many steps, how long it lasted, how many cycles and rules, how it ended, and one mark per step on a strip that opens the run's flow. |
@@ -35,6 +36,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [sheet.html](sheet.html) | A story on one A4 sheet (I0193, I0194), of a scenario or of an audience: `ex.sheet`. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |
+| [table.html](table.html) | The one table of the site (rule project.tables-are-one-component; Flowbite Pro advanced table, component gfTable in js/gf-table.js): `table`, a model from xtask/src/table.rs with its id, caption, columns and rows. |
 | [tags.html](tags.html) | The page's topics (`ex.tags`, derived by xtask/src/topics.rs), each a link to its own page. |
 | [timeline.html](timeline.html) | The record of one run as one timeline (rule project.a-run-is-one-timeline): `ex.moments`, its moments in order, each with the steps it holds. |
 | [timeline_chart.html](timeline_chart.html) | The timeline of one run as a chart (component gfTimeline in js/gf-timeline.js, rule project.timelines-are-one-component): every step of `tc_steps` on a time axis, one row per kind of step in the plan, the mark's colour and shape saying what happened. |

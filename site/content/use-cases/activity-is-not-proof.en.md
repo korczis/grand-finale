@@ -24,7 +24,7 @@ readers = ["journalists", "researchers"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/activity-is-not-proof/"
 situation = "Routine automated activity happens during the window, but the principal does not deliberately answer."
-table = [["Normal course", "Routine automated activity happens during the window, but the principal does not deliberately answer.", "Activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "A signed reply carried by a commit", "Valid when bound to the challenge", ["The cycle closes calmly"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
 title_tag = "Activity is not confirmation · Grand Finale"
 view = "story"
@@ -320,6 +320,115 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "routine automated activity happens during the window, but the principal does not deliberately answer."
+text = "Routine automated activity happens during the window, but the principal does not deliberately answer."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses."
+text = "Activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a signed reply carried by a commit"
+text = "A signed reply carried by a commit"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "valid when bound to the challenge"
+text = "Valid when bound to the challenge"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."

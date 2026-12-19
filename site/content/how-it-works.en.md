@@ -21,6 +21,7 @@ path = "en/how-it-works/"
 readers = ["everyone"]
 reference = "silent-release"
 rules_path = "en/rules/"
+tables = true
 title_tag = "How it works · Grand Finale"
 view = "flow"
 
@@ -663,9 +664,897 @@ state = "effected"
 state_label = "Handed over"
 title = "Recovery after a lost connection"
 
+[extra.compare_table]
+caption = "Comparison table"
+id = "compare"
+tools = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "link"
+label = "Situation"
+sortable = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = ["Stopped by you", "The cycle closes calmly", "The handover happens (simulated)", "The system stops and waits for a person"]
+key = "end"
+kind = "text"
+label = "End"
+sortable = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = []
+key = "decided"
+kind = "text"
+label = "What decided"
+sortable = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = []
+key = "when"
+kind = "code"
+label = "When"
+sortable = true
+
+[[extra.compare_table.columns]]
+align = "start"
+facets = ["nothing", "the editor, the lawyer"]
+key = "left"
+kind = "text"
+label = "What left (simulated)"
+sortable = true
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "a damaged message and a duplicate arrive"
+text = "A damaged message and a duplicate arrive"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "deliberate confirmation accepted"
+text = "Deliberate confirmation accepted"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+1d"
+text = "+1d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "malformed-and-duplicates"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/friend-confirmation/"
+key = "case"
+kind = "link"
+sort = "a friend reaches you"
+text = "A friend reaches you"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "a friend attests: contact (ana)"
+text = "A friend attests: contact (Ana)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+8d"
+text = "+8d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "friend-confirms-contact"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "friends disagree"
+text = "Friends disagree"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "a friend attests: contact (ben)"
+text = "A friend attests: contact (Ben)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+8d6h"
+text = "+8d6h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "friends-disagree"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/regular-check-in/"
+key = "case"
+kind = "link"
+sort = "you reply in time"
+text = "You reply in time"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the cycle closes calmly"
+text = "The cycle closes calmly"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "deliberate confirmation accepted"
+text = "Deliberate confirmation accepted"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+15d"
+text = "+15d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "timely-confirmation"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/late-reply/"
+key = "case"
+kind = "link"
+sort = "you reply late"
+text = "You reply late"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped by you"
+text = "Stopped by you"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "valid late reply: stand-down"
+text = "Valid late reply: stand-down"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+8d"
+text = "+8d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "late-confirmation"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/confidential-bundle-release/"
+key = "case"
+kind = "link"
+sort = "you stop it during the hold"
+text = "You stop it during the hold"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped by you"
+text = "Stopped by you"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "you stand down: nothing happens"
+text = "You stand down: nothing happens"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+10d12h"
+text = "+10d12h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "cancel-during-hold"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/planned-absence/"
+key = "case"
+kind = "link"
+sort = "you send the stand-down early, then again in time"
+text = "You send the stand-down early, then again in time"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped by you"
+text = "Stopped by you"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "you stand down: nothing happens"
+text = "You stand down: nothing happens"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+24d12h"
+text = "+24d12h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "early-stand-down"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/contact-outage/"
+key = "case"
+kind = "link"
+sort = "a provider goes down"
+text = "A provider goes down"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "unknown: the observation is incomplete"
+text = "Unknown: the observation is incomplete"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+7d1h"
+text = "+7d1h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "channel-outage"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "a friend contradicts themselves"
+text = "A friend contradicts themselves"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "the attestations conflict; the quorum cannot be decided"
+text = "The attestations conflict; the quorum cannot be decided"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+10d"
+text = "+10d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "conflicting-attestations"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/activity-is-not-proof/"
+key = "case"
+kind = "link"
+sort = "only automation is active"
+text = "Only automation is active"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "the friends' quorum is not met"
+text = "The friends' quorum is not met"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+10d"
+text = "+10d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "automated-activity"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "someone poses as your friends"
+text = "Someone poses as your friends"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "the friends' quorum is not met"
+text = "The friends' quorum is not met"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+10d"
+text = "+10d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "forged-attestations"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/no-node-agreement/"
+key = "case"
+kind = "link"
+sort = "too few servers answer"
+text = "Too few servers answer"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "the round fails"
+text = "The round fails"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+12d"
+text = "+12d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "no-agreement"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/forged-replies/"
+key = "case"
+kind = "link"
+sort = "someone forges your reply"
+text = "Someone forges your reply"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "the friends' quorum is not met"
+text = "The friends' quorum is not met"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+24d"
+text = "+24d"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "nothing"
+text = "nothing"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "forged-and-replayed"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "two friends cannot reach you"
+text = "Two friends cannot reach you"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "simulated effect (nothing is sent)"
+text = "Simulated effect (nothing is sent)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+11d1h"
+text = "+11d1h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "the editor, the lawyer"
+text = "the editor, the lawyer"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "silent-release"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+key = "case"
+kind = "link"
+sort = "you try to stop it after the handover"
+text = "You try to stop it after the handover"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "simulated effect (nothing is sent)"
+text = "Simulated effect (nothing is sent)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+11d1h"
+text = "+11d1h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "the editor, the lawyer"
+text = "the editor, the lawyer"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "cancel-after-effect"
+
+[[extra.compare_table.rows]]
+
+[[extra.compare_table.rows.cells]]
+away = false
+href = "en/simulate/recovery-after-lost-connection/"
+key = "case"
+kind = "link"
+sort = "the network splits and heals"
+text = "The network splits and heals"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "decided"
+kind = "text"
+sort = "simulated effect (nothing is sent)"
+text = "Simulated effect (nothing is sent)"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "when"
+kind = "code"
+sort = "+12d1h"
+text = "+12d1h"
+zero = false
+
+[[extra.compare_table.rows.cells]]
+key = "left"
+kind = "text"
+sort = "the editor, the lawyer"
+text = "the editor, the lawyer"
+zero = false
+
+[extra.compare_table.rows.data]
+compare-row = "partition-recovery"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
+
+[extra.kinds_table]
+caption = "The steps of one cycle"
+id = "kinds"
+tools = true
+
+[[extra.kinds_table.columns]]
+align = "start"
+facets = []
+key = "node"
+kind = "code"
+label = "Node"
+sortable = true
+
+[[extra.kinds_table.columns]]
+align = "start"
+facets = []
+key = "outcomes"
+kind = "code"
+label = "Outcomes"
+sortable = true
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-schedule"
+key = "node"
+kind = "code"
+sort = "schedule"
+text = "schedule"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "due"
+text = "due"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-challenge"
+key = "node"
+kind = "code"
+sort = "challenge"
+text = "challenge"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "issued, unknown"
+text = "issued, unknown"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-window"
+key = "node"
+kind = "code"
+sort = "window"
+text = "window"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "confirmed, elapsed, unknown, sos"
+text = "confirmed, elapsed, unknown, sos"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-branch"
+key = "node"
+kind = "code"
+sort = "branch"
+text = "branch"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "unknown"
+text = "unknown"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-attestation"
+key = "node"
+kind = "code"
+sort = "attestation"
+text = "attestation"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "contact, collected, unknown"
+text = "contact, collected, unknown"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-quorum"
+key = "node"
+kind = "code"
+sort = "quorum"
+text = "quorum"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = "met, unmet, unknown"
+text = "met, unmet, unknown"
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-action"
+key = "node"
+kind = "code"
+sort = "action"
+text = "action"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = ""
+text = ""
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-pause"
+key = "node"
+kind = "code"
+sort = "pause"
+text = "pause"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = ""
+text = ""
+zero = false
+
+[[extra.kinds_table.rows]]
+
+[[extra.kinds_table.rows.cells]]
+away = true
+href = "#kind-complete"
+key = "node"
+kind = "code"
+sort = "complete"
+text = "complete"
+zero = false
+
+[[extra.kinds_table.rows.cells]]
+key = "outcomes"
+kind = "code"
+sort = ""
+text = ""
+zero = false
 
 [[extra.moments]]
 at = "2027-01-04T09:00:00Z"

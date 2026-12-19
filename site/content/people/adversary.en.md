@@ -23,7 +23,8 @@ motives = ["Someone may want the content before you mean them to have it: out of
 og_alt = "Adversary: who would set the plan off early, or block it – A Grand Finale card picturing the made-up people the page is for: A stolen friend's key, a forged or replayed reply, a jammed channel: what…"
 og_image = "social/en/people-adversary.jpg"
 path = "en/people/adversary/"
-portrait = "gen/person-adversary.svg"
+photo_caption = "The adversary is never shown as a person, only what they could reach. An invented, illustrative scene; the photograph was made with AI."
+portrait = "img/role-adversary-detail-768.webp"
 position = [7, 7]
 readers = ["everyone"]
 steps = []
@@ -158,20 +159,20 @@ q = "Can an attacker stop the plan by knocking out the channels?"
 first = true
 focus = "center"
 height = 480
-src = "gen/person-adversary.svg"
+src = "img/role-adversary-detail-768.webp"
 width = 768
 
 [extra.next]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [extra.prev]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 

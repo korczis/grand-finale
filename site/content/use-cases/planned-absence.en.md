@@ -24,7 +24,7 @@ readers = ["solo-travellers"]
 recipients = "Nobody receives anything: the second stand-down came in time."
 sim_path = "en/simulate/planned-absence/"
 situation = "Klára answers the first challenge and signs a stand-down for the next cycle in advance. That cycle has not begun. In the mountains she then does not answer, her friends cannot contact her and the nodes agree."
-table = [["Normal course", "Klára answers the first challenge and signs a stand-down for the next cycle in advance. That cycle has not begun. In the mountains she then does not answer, her friends cannot contact her and the nodes agree.", "The plan did not count the stand-down sent ahead. Only the second one, which came during the hold, stopped it, and nothing was handed over.", ["Stopped in time, nothing goes out"]], ["Exception", "The stand-down comes only ahead and never again", "It stops nothing: a simulated handover follows the hold", ["The handover happens (simulated)"]], ["Exception", "A late answer to the challenge comes instead of a stand-down", "It counts the same, the cycle closes", ["Stopped in time, nothing goes out"]], ["Exception", "The stand-down comes right after the cycle begins", "It stops the cycle before the plan asks anyone", ["Stopped in time, nothing goes out"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A planned absence: a stand-down ahead is not enough"
 title_tag = "A planned absence: a stand-down ahead is not enough"
 view = "story"
@@ -219,6 +219,187 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "klára answers the first challenge and signs a stand-down for the next cycle in advance. that cycle has not begun. in the mountains she then does not answer, her friends cannot contact her and the nodes agree."
+text = "Klára answers the first challenge and signs a stand-down for the next cycle in advance. That cycle has not begun. In the mountains she then does not answer, her friends cannot contact her and the nodes agree."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the plan did not count the stand-down sent ahead. only the second one, which came during the hold, stopped it, and nothing was handed over."
+text = "The plan did not count the stand-down sent ahead. Only the second one, which came during the hold, stopped it, and nothing was handed over."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the stand-down comes only ahead and never again"
+text = "The stand-down comes only ahead and never again"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "it stops nothing: a simulated handover follows the hold"
+text = "It stops nothing: a simulated handover follows the hold"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a late answer to the challenge comes instead of a stand-down"
+text = "A late answer to the challenge comes instead of a stand-down"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "it counts the same, the cycle closes"
+text = "It counts the same, the cycle closes"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the stand-down comes right after the cycle begins"
+text = "The stand-down comes right after the cycle begins"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "it stops the cycle before the plan asks anyone"
+text = "It stops the cycle before the plan asks anyone"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."

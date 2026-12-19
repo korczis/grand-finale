@@ -112,6 +112,29 @@ the log can be written out one JSON entry per line and replayed with `evaluate`.
 derived from verifier ids, and Ed25519 signatures are deterministic, so regenerating the fixtures
 (`cargo xtask gen`) writes identical bytes.
 
+## Inspect the connector contract
+
+Every connector of the catalog goes through one contract
+([ADR 0018](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0018-one-contract-for-every-connector.md)).
+The command line reads it, and nothing it does sends, resolves a secret or writes a journal.
+
+```sh
+grand-finale connectors list
+grand-finale connectors describe potvrzeni-e-mailem
+grand-finale connectors check fixtures/plans/journalist.plan.json \
+  fixtures/bindings/journalist.signed-webhook.binding.json
+```
+
+- `list` prints every connector with its state: built and verified against the provider's
+  emulator, or pending with the issue that builds it and what that issue waits for.
+- `describe` takes an id or an alias and prints the whole descriptor: its capabilities, limits,
+  settings (and which are secret), the proof it reads, its idempotency window, and whether it
+  publishes to everyone.
+- `check` judges a `grand-finale.binding/v1` document the way the gateway would before any call,
+  and exits 1 when the binding does not fit its connector or this plan revision.
+- The browser's `connectors`, `connector` and `binding_check` operations give the same JSON; both
+  come from `gf_connect::surface`.
+
 ## Replay a safety session
 
 A safety session is a ride or a walk home with an end, regular check-ins, agreed contacts and a

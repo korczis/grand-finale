@@ -15,6 +15,7 @@ mod presence;
 mod scene;
 mod site;
 mod svg;
+mod table;
 mod util;
 
 use std::path::PathBuf;

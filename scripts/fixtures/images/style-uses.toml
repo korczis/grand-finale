@@ -1,0 +1,80 @@
+# The fixture contract with a use root: uses/ holds a page that uses the fixture asset.
+# fixture files stay a few kilobytes. Not a contract for real photographs.
+id = "fixture"
+version = 1
+summary = "Fixture contract: small synthetic block pictures, not photographs."
+budget_reason = "Fixture budgets: large enough for the valid fixture, small in style-tight.toml."
+forbidden = ["anything; these are synthetic block pictures"]
+
+[[references]]
+path = "files/ref-a.png"
+sha256 = "0e274bc52a8ac58a893dd6b749e5635dd4217e6cc86b9c6e002743d4724d9853"
+width = 32
+height = 20
+observed = "Synthetic coloured blocks, 8 px."
+
+[[references]]
+path = "files/ref-b.png"
+sha256 = "0ae34151734b4e2425af0ed1a6d94b94ce8241c34c6dc374a430eaa46d999739"
+width = 32
+height = 20
+observed = "Synthetic coloured blocks, 4 px."
+
+[look]
+light = "None: synthetic fixture."
+colour = "Random block colours."
+contrast = "Random block colours."
+camera = "None: synthetic fixture."
+depth_of_field = "None: synthetic fixture."
+environment = "None: synthetic fixture."
+expression = "None: synthetic fixture."
+composition = "Blocks of 10 px."
+casting = "None: synthetic fixture."
+
+[paths]
+masters = "files/m-"
+served = "files/v-"
+
+[phone]
+media = "(max-width: 639px)"
+reason = "The same query as the real contract."
+
+[uses]
+roots = ["uses"]
+keys = ["photo", "photo_id"]
+
+[tokens]
+classes = []
+components = []
+stylesheet = "files/none.css"
+
+[text]
+alt = "Fixture alt rule."
+caption = "Fixture caption rule."
+role = "Fixture role rule."
+
+[slots.hero]
+ratio = "4:3"
+widths = [96]
+phone_widths = [48]
+phone_zoom = 1.1
+sizes = "96px"
+derived_from = "Fixture: a 4:3 slot with a phone crop."
+max_bytes = 20000
+anchor = { x = 0.5, y = 0.45 }
+safe = { x = 0.0, y = 0.0, w = 1.0, h = 1.0 }
+zoom = 1.0
+first_screen = true
+quality = 76
+
+[slots.card]
+ratio = "16:10"
+widths = [64]
+sizes = "64px"
+derived_from = "Fixture: a 16:10 slot without a phone crop."
+max_bytes = 20000
+anchor = { x = 0.5, y = 0.45 }
+safe = { x = 0.0, y = 0.0, w = 1.0, h = 1.0 }
+zoom = 1.0
+first_screen = false
+quality = 76
