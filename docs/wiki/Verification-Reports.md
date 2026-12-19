@@ -100,6 +100,27 @@ one comment on the pull request current and adds a check run named `verification
 `success` only for a passed report, `failure` for a failed one, `action_required` for an incomplete
 one or for no trusted report.
 
+## How long the reporting takes
+
+`cargo xtask verify bench [--iterations <n>]` times each stage of the reporting path on the inputs of
+the last local run in `target/verification` (run `cargo xtask verify run` first), plus a synthetic
+JUnit file of 50,000 cases. The stages are reading JUnit, coverage and Playwright output, validating,
+the canonical digest, the verdict and the summary. It prints a table and writes `bench.json`, with
+the inputs' sizes and counts, their combined digest, the platform and the iterations. It is a
+diagnostic and never a gate: timings on a shared machine are noise, so nothing fails on a number.
+Memory is not measured.
+
+A run on an 18-CPU Apple Silicon laptop under load from other work (20 iterations, medians):
+
+- the real nextest JUnit (455 cases, 80 kB): 0.8 ms;
+- the synthetic one (50,000 cases, 6.9 MB): 380 ms;
+- coverage (7.8 MB of JSON and LCOV): 230 ms;
+- Playwright (2,561 cases, 2.7 MB): 58 ms;
+- validate and digest of the 2 MB report: about 100 ms each.
+
+The verdict and the summary take well under a millisecond. Timings from another machine are not
+comparable.
+
 ## Troubleshooting
 
 | Message | What to do |

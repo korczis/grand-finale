@@ -52,6 +52,13 @@ stabilní rustc žádné neinstrumentuje. Změna pokrytí proti základu se poč
 toho základního commitu; jinak souhrn řekne, že není k dispozici, a proč. Každý odkaz do zdrojového
 kódu vede na testovaný commit, nikdy na větev.
 
+## Jak dlouho hlášení trvá
+
+`cargo xtask verify bench` změří každý krok zpracování na vstupech posledního lokálního běhu a na
+syntetickém souboru JUnit s 50 000 testy. Vypíše tabulku a zapíše `bench.json`. Je to jen
+diagnostika, ne brána: časy na sdíleném stroji kolísají, takže na číslu nic neselže. Paměť se
+neměří.
+
 ## V CI a v pull requestu
 
 Workflow `pages` běží jednou pro každý pull request a každý push do `main`. Volá `ci.yml` a `lean.yml`

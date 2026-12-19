@@ -11,6 +11,10 @@ description: "`cargo xtask <command>`: the repository's generators and gates."
 
 **Path:** [Grand Finale](../../README.md) / [xtask](../README.md) / src
 
+| Folder | What it holds |
+|---|---|
+| [verify/](verify/README.md) | `cargo xtask verify bench`: how long each stage of the reporting path takes on the inputs of a real run, plus a synthetic JUnit file of a size no real run here has reached yet. |
+
 | File | What it is |
 |---|---|
 | [about.rs](about.rs) | The About page and its paper: the project told at five lengths (one sentence, a perex, a paragraph, one page, a detailed paper) from `registry/about.toml`, in both languages. |

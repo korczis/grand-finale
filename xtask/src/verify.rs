@@ -32,6 +32,8 @@ use gf_verify::model::{
 use gf_verify::{compare, judge, markdown, validate};
 use serde::{Deserialize, Serialize};
 
+mod bench;
+
 const MATRIX: &str = "registry/verification.toml";
 
 #[derive(Deserialize)]
@@ -626,6 +628,25 @@ fn read_steps(raw: &Path) -> Result<Found, String> {
 }
 
 /// Builds and writes the report of what `<out>/raw/` holds. Returns the report and its verdict.
+/// The coverage scope the matrix declares, rooted at `root`.
+fn scope(root: &Path, m: &Matrix) -> Scope {
+    Scope {
+        name: m.coverage.scope.clone(),
+        root: root.to_string_lossy().to_string(),
+        included: m.coverage.included.clone(),
+        excluded: m
+            .coverage
+            .excluded
+            .iter()
+            .map(|e| Exclusion {
+                prefix: e.prefix.clone(),
+                because: e.because.clone(),
+            })
+            .collect(),
+        branches_because: m.coverage.branches_because.clone(),
+    }
+}
+
 pub fn collect_into(root: &Path, out: &Path) -> Result<(Report, judge::Judgement), String> {
     let (m, expected) = matrix(root)?;
     let Found {
@@ -637,21 +658,7 @@ pub fn collect_into(root: &Path, out: &Path) -> Result<(Report, judge::Judgement
     let source = source(root)?;
     let ctx = Context {
         root: root.to_string_lossy().to_string(),
-        coverage: Scope {
-            name: m.coverage.scope.clone(),
-            root: root.to_string_lossy().to_string(),
-            included: m.coverage.included.clone(),
-            excluded: m
-                .coverage
-                .excluded
-                .iter()
-                .map(|e| Exclusion {
-                    prefix: e.prefix.clone(),
-                    because: e.because.clone(),
-                })
-                .collect(),
-            branches_because: m.coverage.branches_because.clone(),
-        },
+        coverage: scope(root, &m),
     };
     // Each producer's paths are made relative to the checkout its step ran in.
     let runs = expected
@@ -838,6 +845,16 @@ pub fn main(root: &Path, args: &[String]) -> Result<bool, String> {
             print!("{}", outputs(&t, &judge::judge(&report)));
             Ok(true)
         }
+        Some("bench") => {
+            let n = flag(args, "--iterations").map_or(Ok(20), str::parse::<u32>)
+                .map_err(|e| format!("--iterations: {e}"))?
+                .max(1);
+            let b = bench::measure(root, &out, n, 50_000)?;
+            std::fs::write(out.join("bench.json"), crate::util::json_pretty(&b))
+                .map_err(|e| format!("bench.json: {e}"))?;
+            print!("{}", bench::table(&b));
+            Ok(true)
+        }
         Some("summarize") => {
             let path = args.get(1).ok_or("verify summarize <report.json>")?;
             let report = read_report(path)?;
@@ -883,7 +900,7 @@ pub fn main(root: &Path, args: &[String]) -> Result<bool, String> {
             }
             Ok(true)
         }
-        _ => Err("usage: cargo xtask verify run [--step <id>,...] [--out <dir>] | collect [--out <dir>] | validate <report.json> | summarize <report.json> [--base <report.json> --base-sha <sha> --diff <file>] [--url <url>] [--out <file>]".into()),
+        _ => Err("usage: cargo xtask verify run [--step <id>,...] [--out <dir>] | collect [--out <dir>] | validate <report.json> | summarize <report.json> [--base <report.json> --base-sha <sha> --diff <file>] [--url <url>] [--out <file>] | bench [--iterations <n>] [--out <dir>]".into()),
     }
 }
 
