@@ -33,10 +33,10 @@ pages had moved to photographs. A card now takes the photograph of the person it
 `tests/e2e/social.spec.mjs` compares the cards of the home page and of every person who has a
 photograph with the photograph itself.
 
-**Version 3.** Version 2 made the cards JPEGs, because a photograph as a full-colour PNG weighs up to
-1 MB and messengers drop a picture that heavy. Other sites had linked the PNG addresses: the owner's
-home page lost its picture the same day. The owner ordered PNG everywhere. A card is now a PNG with a
-palette of 256 colours, about 200 kB for a photograph and 60 for a drawing, and
+**Version 3.** Version 2 made the cards JPEGs, because a photograph as a full-colour PNG weighs
+up to 1 MB and messengers drop a picture that heavy. Other sites had linked the PNG addresses: the
+owner's home page lost its picture the same day. The owner ordered PNG everywhere. A card is now a
+PNG with a palette of 256 colours, about 200 kB for a photograph and 60 for a drawing, and
 `scripts/pictures.mjs` refuses a JPEG wherever it would come back.
 
 # Source
