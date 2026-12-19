@@ -19,7 +19,7 @@
   <h2 id="ways" class="gf-h2 mb-4">{{ w.ways }}</h2>
   <ol class="grid gap-4 lg:grid-cols-3">
     <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_files }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_files_text }}</p>
-      <p class="mt-4 flex flex-wrap gap-2"><a href="{{ base }}{{ ex.files.openapi }}" class="{{ button }}" data-file="openapi">{{ w.openapi }}</a><a href="{{ base }}{{ ex.files.index }}" class="{{ button }}" data-file="index">{{ w.index }}</a></p></li>
+      <p class="mt-4 flex flex-wrap gap-2"><a href="{{ base }}{{ ex.files.openapi }}" class="{{ button }}" data-file="openapi">{{ w.openapi }}</a><a href="{{ base }}{{ ex.files.index }}" class="{{ button }}" data-file="index">{{ w.index }}</a><a href="{{ base }}llms-full.txt" class="{{ button }}" data-file="text">{{ w.full_text }}</a></p></li>
     <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_browser }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_browser_text }}</p>
       <p class="mt-4 flex flex-wrap gap-2"><a href="#console" class="{{ button }}">{{ w.console }}</a><a href="{{ base }}{{ ex.files.tools }}" class="{{ button }}" data-file="tools">{{ w.tools_file }}</a></p></li>
     <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_server }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_server_text }}</p>

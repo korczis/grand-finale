@@ -381,6 +381,10 @@ surface = "docs"
 path = "otazky/#friends"
 title = "Co přátelé vidí a co potvrzují?"
 
+[[extra.questions]]
+path = "otazky/#advance-declaration"
+title = "Určí plán, kdo se o mě postará, když nebudu moct rozhodovat?"
+
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"

@@ -53,7 +53,6 @@ limits = "One action per path; public publication is not modeled."
 og_alt = "Separate conditions per effect – A Grand Finale card picturing the made-up people the page is for: A private message, a bundle handover and a public release each need their own conditions. Today one…"
 og_image = "social/en/feature-separate-effect-conditions.png"
 path = "en/features/separate-effect-conditions/"
-questions = []
 readers = ["motorcycle-riders", "digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
 status = "proposed"
 status_label = "proposed"
@@ -367,6 +366,10 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
 surface = "docs"
+
+[[extra.questions]]
+path = "en/faq/#will"
+title = "Is Grand Finale a will?"
 
 [[extra.read_in]]
 path = "en/connectors/"

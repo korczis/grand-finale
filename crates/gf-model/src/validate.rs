@@ -15,6 +15,7 @@ use crate::canonical::{digest_value, plan_signing_view};
 use crate::crypto::verify_statement;
 use crate::evidence::plan_statement;
 use crate::plan::*;
+use crate::soonest::{soonest, waits, Soonest, Wait};
 use crate::time::{parse_instant, parse_span, DAY, HEALTH_SETTLE, HOUR};
 use algoglyph_kernels::workflow::planner::{topo_order, Binding, PortRef, INPUT_NODE};
 use serde::Serialize;
@@ -54,6 +55,10 @@ pub struct Inferred {
     pub action_paths: u64,
     /// Nodes not reachable from the schedule.
     pub unreachable: Vec<String>,
+    /// The least time from a due check-in to each action (a valid plan only).
+    pub soonest: Vec<Soonest>,
+    /// The plan's edges with the least time along each, the question `soonest` answers.
+    pub waits: Vec<Wait>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -897,6 +902,10 @@ pub fn validate(plan: &Plan) -> Report {
         }
     }
 
+    if errors.is_empty() {
+        inferred.soonest = soonest(plan);
+        inferred.waits = waits(plan).unwrap_or_default();
+    }
     inferred.capabilities = caps.into_iter().collect();
     let digest = plan_digest(plan);
     let authorization = match &plan.authorization {

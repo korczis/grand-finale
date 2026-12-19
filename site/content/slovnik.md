@@ -337,6 +337,10 @@ path = "architektura/model-hrozeb/"
 title = "Model hrozeb a soukromí"
 
 [[extra.groups.terms.uses]]
+path = "otazky/"
+title = "Otázky"
+
+[[extra.groups.terms.uses]]
 path = "konektory/"
 title = "Konektory"
 
@@ -1599,6 +1603,10 @@ path = "architektura/model-hrozeb/"
 title = "Model hrozeb a soukromí"
 
 [[extra.groups.terms.uses]]
+path = "architektura/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+
+[[extra.groups.terms.uses]]
 path = "otazky/"
 title = "Otázky"
 
@@ -1987,6 +1995,10 @@ path = "architektura/distribuovana-koordinace/"
 title = "Distribuovaná koordinace: co je simulované a co je návrh"
 
 [[extra.groups.terms.uses]]
+path = "otazky/"
+title = "Otázky"
+
+[[extra.groups.terms.uses]]
 path = "konektory/"
 title = "Konektory"
 
@@ -2091,6 +2103,10 @@ title = "Ochranná lhůta a odvolání"
 [[extra.groups.terms.uses]]
 path = "architektura/model-hrozeb/"
 title = "Model hrozeb a soukromí"
+
+[[extra.groups.terms.uses]]
+path = "architektura/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
 
 [[extra.groups.terms.uses]]
 path = "architektura/samohostovane-kontroly/"

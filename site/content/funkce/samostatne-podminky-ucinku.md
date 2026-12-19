@@ -53,7 +53,6 @@ limits = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
 og_alt = "Samostatné podmínky každého účinku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce…"
 og_image = "social/cs/feature-separate-effect-conditions.png"
 path = "funkce/samostatne-podminky-ucinku/"
-questions = []
 readers = ["motorcycle-riders", "digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
 status = "proposed"
 status_label = "navrženo"
@@ -367,6 +366,10 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#separate-effect-conditions"
 surface = "docs"
+
+[[extra.questions]]
+path = "otazky/#will"
+title = "Je Grand Finale závěť?"
 
 [[extra.read_in]]
 path = "konektory/"

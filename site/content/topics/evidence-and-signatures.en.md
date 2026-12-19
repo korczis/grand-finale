@@ -369,7 +369,7 @@ at = "en/faq/"
 title = "FAQ"
 
 [[extra.groups.items]]
-description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends and the operator."
+description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends, the operator and how it relates to a will."
 path = "en/faq/"
 title = "FAQ"
 

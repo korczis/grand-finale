@@ -325,6 +325,10 @@ title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
 
+[[extra.questions]]
+path = "otazky/#hosting"
+title = "Kde Grand Finale poběží a kolik bude stát?"
+
 [[extra.read_in]]
 path = "konektory/predani/predani-domeny-a-dns/"
 title = "Předání domény a správy DNS nástupci podle registrátora"

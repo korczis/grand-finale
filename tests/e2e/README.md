@@ -26,6 +26,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
 | [facets.spec.mjs](facets.spec.mjs) | Every facet value of the connector atlas is a page (rule project.every-facet-value-is-a-page). |
+| [faq.spec.mjs](faq.spec.mjs) | What the FAQ says about the law (I0092, ADR 0013): the answers stand on the page in both languages, each links the text of the law or the authority it speaks of, and none shows an unresolved source. |
 | [findings.spec.mjs](findings.spec.mjs) | A finding in the editor says where it is, what follows from it and how to repair it (I0211). |
 | [first-person.spec.mjs](first-person.spec.mjs) | Two people, one path (I0201, I0206): someone who will be out of contact for a while, and a rider who is expected back after a Saturday ride. |
 | [fixtures.mjs](fixtures.mjs) | Shared fixtures: the site's base URL, the interception that serves the build under it, and per-test V8 coverage of the site's scripts (collected across navigations, written for the coverage gate in coverage.mjs). |
@@ -41,8 +42,10 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [journeys.spec.mjs](journeys.spec.mjs) | The release journeys of the connector atlas, clicked from the home page as a reader would. |
 | [landing-premium.spec.mjs](landing-premium.spec.mjs) | A user-facing landing must remain a genuine entry point, not just a set of pretty cards. |
 | [layout.spec.mjs](layout.spec.mjs) | One container, and width belongs to the layout (rule project.one-container), measured on the built pages: a container never stands in another, all of a page share their edges, and a block in the normal flow fills its parent. |
+| [llms.spec.mjs](llms.spec.mjs) | llms-full.txt on the built site (issue I0021): it has every page of the sitemap once, under the title the page shows, in the part of its language, and llms.txt leads to it. |
 | [nav.spec.mjs](nav.spec.mjs) | Finding things (issue I0198, registry/navigation.toml, xtask/src/nav.rs): the sidebar's areas and task groups, the finder, the catalogue tree, its filters and comparison, the links from a feature or a connector to the simulation step that shows it, and the way back. |
 | [own-keys.spec.mjs](own-keys.spec.mjs) | One path with keys the browser makes (I0097): every signature is made by WebCrypto and verified by the Rust engine; a forged one is refused; the command line reaches the same trace from the downloaded files; and nothing leaves the page. |
+| [partner.spec.mjs](partner.spec.mjs) | The call for design partners (I0093, ADR 0013): the landing and the maintainers' page lead to an issue form that exists in this repository, in the reader's language, and say that it is public. |
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
 | [presence.spec.mjs](presence.spec.mjs) | Where each feature can be seen (xtask/src/presence.rs, rule project.every-feature-is-present). |
 | [prose.spec.mjs](prose.spec.mjs) | Prose is readable in both themes (I0027). |

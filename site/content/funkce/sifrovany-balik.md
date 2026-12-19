@@ -30,7 +30,6 @@ limits = "Neimplementováno; simulace předává syntetický dokument."
 og_alt = "Předání šifrovaného balíku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč…"
 og_image = "social/cs/feature-encrypted-bundle.png"
 path = "funkce/sifrovany-balik/"
-questions = []
 readers = ["digital-legacy", "whistleblowers"]
 status = "proposed"
 status_label = "navrženo"
@@ -291,6 +290,10 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
 surface = "docs"
+
+[[extra.questions]]
+path = "otazky/#deceased-data"
+title = "Platí GDPR i pro údaje člověka, který zemřel?"
 
 [[extra.read_in]]
 path = "konektory/predani/"

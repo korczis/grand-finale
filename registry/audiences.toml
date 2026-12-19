@@ -367,6 +367,7 @@ also = ["forged-replies", "no-node-agreement"]
 rules = ["quorum-of-friends", "hold-and-stand-down", "authorized-revision"]
 features = ["trusted-contacts", "separate-effect-conditions", "self-hosting"]
 motif = "successor"
+partner = true
 name = "Marek"
 cs.persona = "Správce projektu"
 en.persona = "Project maintainer"

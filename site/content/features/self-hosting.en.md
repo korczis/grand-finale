@@ -325,6 +325,10 @@ title = "Can I use it today to protect someone at risk?"
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
 
+[[extra.questions]]
+path = "en/faq/#hosting"
+title = "Where will Grand Finale run and what will it cost?"
+
 [[extra.read_in]]
 path = "en/connectors/release/domain-and-dns-handover/"
 title = "Handing a domain and its DNS to a successor, registrar's way"

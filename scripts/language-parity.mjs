@@ -16,8 +16,9 @@
 //
 // The whole page is compared, so nothing here names a page, a section or a word. The policy file names
 // the pages that links made from the words of a text lead to (`by_words`, the glossary: the two
-// languages use a term in other sentences) and the pairs that must differ (`exempt`), each with its
-// reason. An entry that no longer applies fails the gate, so the file only shrinks.
+// languages use a term in other sentences), the documents outside the site that have an address per
+// language (`twins`: a Czech page links the Czech one) and the pairs that must differ (`exempt`), each
+// with its reason. An entry that no longer applies fails the gate, so the file only shrinks.
 //
 //   node scripts/language-parity.mjs <public dir> --site <base url> --policy <json> [--json <file>]
 
@@ -141,7 +142,7 @@ export function less(a, b) {
   return a.filter((x) => { const i = left.indexOf(x); if (i >= 0) left.splice(i, 1); return i < 0; });
 }
 
-// pages: URL -> html; tables: { cs, en } of interface texts; policy: { exempt: { address: { facet: reason } } }.
+// pages: URL -> html; tables: { cs, en } of interface texts; policy: { exempt: { address: { facet: reason } }, twins: [{ cs, en, reason }] }.
 export function judge(pages, tables, policy, site) {
   const failures = [];
   const pairs = new Map();
@@ -167,10 +168,17 @@ export function judge(pages, tables, policy, site) {
     return Boolean(hit);
   };
   const at = { neutral, place, byWords };
+  const twins = new Map((policy.twins ?? []).map((t) => [t.en, t]));
+  const met = new Set();
+  const twin = (x) => {
+    if (twins.has(x)) met.add(x);
+    return twins.get(x)?.cs ?? x;
+  };
   const words = { cs: foreign(tables, 'cs'), en: foreign(tables, 'en') };
   for (const [cs, en] of pairs) {
     const [a, b] = [pages.get(cs), pages.get(en)];
     const [fa, fb] = [facets(a, cs, 'cs', at), facets(b, en, 'en', at)];
+    fb.links = fb.links.map(twin);
     for (const facet of Object.keys(fa)) {
       const [csOnly, enOnly] = [less(fa[facet], fb[facet]), less(fb[facet], fa[facet])];
       const show = (x) => [...new Set(x)].slice(0, 6).map((y) => y.replace(site, '/')).join(', ');
@@ -205,6 +213,10 @@ export function judge(pages, tables, policy, site) {
   for (const [page, reason] of Object.entries(policy.by_words ?? {})) {
     if (!wordy.has(page)) refused.push({ page, facet: 'links', detail: 'no link made from words leads here, remove it from by_words' });
     else if (!String(reason).trim()) refused.push({ page, facet: 'links', detail: 'its by_words entry has no reason' });
+  }
+  for (const t of policy.twins ?? []) {
+    if (!met.has(t.en)) refused.push({ page: t.en, facet: 'links', detail: 'no English page links it, remove it from twins' });
+    else if (!String(t.reason ?? '').trim()) refused.push({ page: t.en, facet: 'links', detail: 'its twins entry has no reason' });
   }
   return { pairs: pairs.size, refused };
 }

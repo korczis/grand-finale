@@ -336,6 +336,10 @@ title = "Can I use it today to protect someone at risk?"
 path = "en/faq/#same"
 title = "Does the browser give the same result as the command line?"
 
+[[extra.questions]]
+path = "en/faq/#hosting"
+title = "Where will Grand Finale run and what will it cost?"
+
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"

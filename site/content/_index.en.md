@@ -400,7 +400,7 @@ path = "en/architecture/"
 title = "Mechanisms and principles"
 
 [[extra.sections]]
-description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends and the operator."
+description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends, the operator and how it relates to a will."
 path = "en/faq/"
 title = "FAQ"
 

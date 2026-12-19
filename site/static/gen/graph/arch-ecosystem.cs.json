@@ -6,7 +6,39 @@
       "id": "gf->algoglyph",
       "outcome": "závislost v Cargo",
       "to": "algoglyph",
-      "to_label": "AlgoGlyph (Kahnovo řazení, rev bc0e3f0)"
+      "to_label": "AlgoGlyph (rev bc0e3f0)"
+    },
+    {
+      "from": "algoglyph",
+      "from_label": "AlgoGlyph (rev bc0e3f0)",
+      "id": "algoglyph->order",
+      "outcome": "Kahnův algoritmus",
+      "to": "order",
+      "to_label": "Pořadí kroků a kontrola smyček"
+    },
+    {
+      "from": "algoglyph",
+      "from_label": "AlgoGlyph (rev bc0e3f0)",
+      "id": "algoglyph->soonest",
+      "outcome": "Dijkstrův algoritmus",
+      "to": "soonest",
+      "to_label": "Nejkratší čas do účinku"
+    },
+    {
+      "from": "algoglyph",
+      "from_label": "AlgoGlyph (rev bc0e3f0)",
+      "id": "algoglyph->smooth",
+      "outcome": "filtr One Euro",
+      "to": "smooth",
+      "to_label": "Vyhlazení polohy"
+    },
+    {
+      "from": "soonest",
+      "from_label": "Nejkratší čas do účinku",
+      "id": "soonest->second-opinion",
+      "outcome": "stejná otázka pro server AlgoGlyphu",
+      "to": "second-opinion",
+      "to_label": "Druhý názor přes MCP"
     },
     {
       "from": "majordomus",
@@ -49,13 +81,79 @@
       "kind": "component",
       "kind_name": "Součást",
       "kind_text": "Kód, který něco počítá nebo ověřuje.",
-      "label": "AlgoGlyph (Kahnovo řazení, rev bc0e3f0)",
-      "outcomes": [],
+      "label": "AlgoGlyph (rev bc0e3f0)",
+      "outcomes": [
+        "Kahnův algoritmus",
+        "Dijkstrův algoritmus",
+        "filtr One Euro"
+      ],
       "source": "Cargo.toml",
       "source_url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "AlgoGlyph (Kahnovo řazení, rev bc0e3f0)",
+      "sub": "AlgoGlyph (rev bc0e3f0)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "order",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Pořadí kroků a kontrola smyček",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Pořadí kroků a kontrola smyček",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "soonest",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Nejkratší čas do účinku",
+      "outcomes": [
+        "stejná otázka pro server AlgoGlyphu"
+      ],
+      "source": "crates/gf-model/src/soonest.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/soonest.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Nejkratší čas do účinku",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "smooth",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Vyhlazení polohy",
+      "outcomes": [],
+      "source": "crates/gf-model/src/safety/smooth.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/safety/smooth.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Vyhlazení polohy",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "second-opinion",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Druhý názor přes MCP",
+      "outcomes": [],
+      "source": "site/static/js/gf-tools.js",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/site/static/js/gf-tools.js",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Druhý názor přes MCP",
       "terminal": true,
       "unwired": []
     },
