@@ -82,7 +82,7 @@ for (const [lang, list] of [['cs', 'pravidla/'], ['en', 'en/rules/']]) {
       await page.goto(BASE + at);
       // The rows of the table keep their ids.
       for (const key of TABLE) {
-        const d = await opens(page.locator(`tr#${key}`), detail.rows[key]);
+        const d = await opens(page.locator(`[data-rule-fields] > #${key}`), detail.rows[key]);
         await expect(d.locator('[data-box-fact="source"] [data-box-code]')).toHaveText(`${r.id} · ${lang}.${key}`);
       }
       // Each example: every event of its scenario and the digests of its run.
@@ -159,7 +159,7 @@ test('a box opens from the keyboard and closes again', async ({ page }) => {
   const r = rules.find((x) => x.id === 'activity-is-not-confirmation');
   const at = pageOf(r, 'en');
   await page.goto(BASE + at);
-  const d = await opens(page.locator('tr#result'), front(at).detail.rows.result, 'key');
+  const d = await opens(page.locator('[data-rule-fields] > #result'), front(at).detail.rows.result, 'key');
   await d.locator('summary').press('Enter');
   await expect(d).not.toHaveAttribute('open');
   await expect(d.locator('[data-box-fact]').first()).toBeHidden();

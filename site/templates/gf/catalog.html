@@ -7,6 +7,9 @@
   <h1 class="gf-title">{{ ctx.title }}</h1>
   <p class="mt-3 text-lg text-body">{{ ctx.description }}</p>
   <p class="mt-2 text-body-subtle">{{ ex.lead }}</p>
+  {%- if ex.photographs %}
+  <p class="mt-3 inline-flex items-center gap-2 rounded-base bg-neutral-secondary-medium px-3 py-1.5 text-sm text-body" data-photo-note><svg class="h-4 w-4 shrink-0 text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 18V8a1 1 0 0 1 1-1h1.5l1.707-1.707A1 1 0 0 1 8.914 5h6.172a1 1 0 0 1 .707.293L17.5 7H19a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path stroke="currentColor" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>{{ trans(key="catalog_photos", lang=lang) }}</p>
+  {%- endif %}
 </header>
 <nav class="mb-8 overflow-x-auto" aria-label="{{ trans(key='catalog_guide', lang=lang) }}">
   <ul class="flex min-w-max gap-2 border-b border-default">

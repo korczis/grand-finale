@@ -146,6 +146,15 @@ image = "gen/audience-workshop.svg"
 path = "en/for/family-business/"
 title = "A family business: a late reply breaks nothing"
 
+[extra.contract]
+issue = "I0335"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

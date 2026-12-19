@@ -139,6 +139,15 @@ image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
+[extra.contract]
+issue = "I0329"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "typy účinků pro delegaci a změnu stavu"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

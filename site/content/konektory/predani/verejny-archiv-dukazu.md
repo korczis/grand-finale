@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-public-evidence-archive.cs.json"
 group = "publication"
 group_label = "Zveřejnění"
 id = "public-evidence-archive"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
@@ -138,6 +138,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-emergency-escalation.en.json"
 group = "messages"
 group_label = "Messages and notices"
 id = "emergency-escalation"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "en"
 lead = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
@@ -169,6 +169,10 @@ id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

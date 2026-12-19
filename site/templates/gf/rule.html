@@ -14,15 +14,12 @@
   <h2 id="diagram" class="gf-h2 mb-3">{{ trans(key="diagram_rule", lang=lang) }}</h2>
   {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
 </section>
-<div class="overflow-x-auto rounded-base border border-default">
-  <table class="w-full text-left text-base sm:text-sm text-body">
-    <tbody class="block sm:table-row-group">
-      {%- for row in ex.table %}
-      <tr id="{{ row.key }}" class="block sm:table-row border-t border-default bg-neutral-primary first:border-t-0"><th scope="row" class="block sm:table-cell sm:w-48 bg-neutral-secondary-soft px-4 py-3 align-top font-medium text-heading">{{ row.label }}</th><td class="block sm:table-cell px-4 py-3">{{ row.text | markdown(inline=true) | safe }}{% include "gf/parts/box_row.html" %}</td></tr>
-      {%- endfor %}
-    </tbody>
-  </table>
-</div>
+{#- One rule's own fields, a description list: each field a term and its text, never a grid to sort. -#}
+<dl class="divide-y divide-default rounded-base border border-default bg-neutral-primary text-base sm:text-sm" data-rule-fields>
+  {%- for row in ex.table %}
+  <div id="{{ row.key }}" class="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4"><dt class="font-medium text-heading">{{ row.label }}</dt><dd class="min-w-0 text-body">{{ row.text | markdown(inline=true) | safe }}{% include "gf/parts/box_row.html" %}</dd></div>
+  {%- endfor %}
+</dl>
 {%- set w = ex.words %}
 <section class="gf-section" id="examples" aria-labelledby="examples-h" data-rule-examples>
   <h2 id="examples-h" class="gf-h2 mb-2">{{ w.examples_h }}</h2>

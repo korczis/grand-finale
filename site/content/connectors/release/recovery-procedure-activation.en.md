@@ -139,6 +139,15 @@ image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
+[extra.contract]
+issue = "I0338"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

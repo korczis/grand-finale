@@ -1,0 +1,37 @@
+id: I0452
+milestone: M008
+title: "Every role of the guide is a photograph of an invented person, and both languages of a page share its card"
+slug: role-photographs
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The people of the guide (/lide/, /en/people/) are editorial photographs of invented people, made through the image manifest (registry/images/manifest.toml) and named by each catalog entry's `photo`; the list says that the people are invented and the photographs made with AI, every role's page opens with its photograph and the caption of its scene, the drawn persons are removed, and the generator refuses an entry without a ready photograph of itself. A page's social card shows the same people in Czech and in English."
+why: "The owner, 2026-12-19: 'jaktoze zde stale nejsou real codex photo real faces - https://korczis.github.io/grand-finale/lide/ ?' (asked as I0236), and 'v cestine nefunguji social previews, asi nejak spatne sklada cesta': production served every Czech card, but 66 pages showed another person in Czech than in English, because the rotation counted the cards written across both languages."
+scope:
+  - "assets/photos/masters/"
+  - "registry/images/manifest.toml"
+  - "registry/catalog/people.toml"
+  - "registry/site.toml"
+  - "site/static/img/"
+  - "site/static/gen/"
+  - "site/templates/gf/catalog.html"
+  - "site/templates/gf/entry.html"
+  - "site/content/"
+  - "xtask/src/catalog.rs"
+  - "xtask/src/site.rs"
+  - "tests/e2e/people-photographs.spec.mjs"
+depends_on: [I0401]
+acceptance_criteria:
+  - "Every entry of a kind with portraits names a ready manifest asset that shows it, with a caption and a card, detail and social variant; the generator refuses one that is missing, not ready, of someone else or short of a slot"
+  - "/lide/ and /en/people/ show each role's card photograph and the note that the people are invented and the photographs made with AI; each role's page opens with its detail photograph and its caption; no gen/person- drawing is served"
+  - "Both languages of every page show the same people on its social card, and two neighbouring section cards differ"
+validation:
+  - "cargo test -p xtask"
+  - "cargo run -p xtask -- gen --check"
+  - "node scripts/images.mjs --check --reproduce"
+  - "node scripts/site-build.mjs"
+  - "npx playwright test -c tests/e2e/playwright.config.mjs people-photographs social masthead routes"
+evidence_required:
+  - "the pinned run, /lide/ and a role's page with its photograph on production, and a Czech and an English social card of one page"
+created_at: 2026-12-19
+updated_at: 2026-12-19
