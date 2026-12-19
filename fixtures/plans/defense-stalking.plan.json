@@ -3,7 +3,7 @@
   "id": "defense-stalking",
   "revision": 1,
   "semantics": 2,
-  "title": "Synthetic stalking: an escalation tells the safe contact, the chronology is kept",
+  "title": "Synthetic stalking: a signed escalation tells the safe contact",
   "principal": {
     "label": "Synthetic principal (being followed)",
     "verifier": "key.principal"
@@ -88,14 +88,7 @@
       "label": "Synthetic safe contact"
     }
   ],
-  "documents": [
-    {
-      "id": "doc.chronology",
-      "label": "Synthetic incident chronology (no real content)",
-      "synthetic": true,
-      "manifest_digest": "sha256:b7d23612fb15a65c56a3f646a19386c1142ca340943603ae87bd7002872ed241"
-    }
-  ],
+  "documents": [],
   "policies": [
     {
       "id": "policy.escalate",
@@ -271,31 +264,6 @@
         },
         "hold": "0m"
       }
-    },
-    {
-      "id": "release",
-      "label": "Release the chronology summary to the safe contact",
-      "spec": {
-        "type": "action",
-        "effect": {
-          "type": "simulated_release",
-          "document": "doc.chronology",
-          "recipients": [
-            "rcpt.sister"
-          ]
-        },
-        "coordination": {
-          "coordinators": [
-            "coord.a",
-            "coord.b",
-            "coord.c"
-          ],
-          "threshold": 2,
-          "ack_window": "1d",
-          "rounds": 2
-        },
-        "hold": "24h"
-      }
     }
   ],
   "edges": [
@@ -381,13 +349,13 @@
     },
     {
       "from": "quorum",
-      "to": "release",
+      "to": "review",
       "on": "met"
     }
   ],
   "authorization": {
     "verifier": "key.principal",
-    "digest": "sha256:5219d16e9fbef3723392671036f4c4ed9a53251ac0ca0c25e2967399035c6299",
-    "signature": "3bcb4f6aa1312bf9c08a68e0e7f1990f037d26be5c5d14b7b4f69be2dff93adf78e7639566d51b4a378ea968e1faa0c11a5c8a9af60d9b340b56e8d3c0d3c80d"
+    "digest": "sha256:8055fc2e988fe81f2065b9704b3311dee3602f014d2e0e1318ebb49f02713791",
+    "signature": "0f242e5ef2b98d52ff45d4dfd52dce6497751f005379f6d75877622118d45e2875fe2c0b2d70a763fe958cae95562cb17fbc25bde3c9dcd5e6e007e0b0a6fc06"
   }
 }

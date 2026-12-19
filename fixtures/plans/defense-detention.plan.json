@@ -274,8 +274,49 @@
       }
     },
     {
+      "id": "friends-d",
+      "label": "Friends' attestation (after a duress reply)",
+      "spec": {
+        "type": "attestation",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "duration": "3d",
+        "grace": {
+          "policy": "policy.escalate",
+          "function": "grace_hours"
+        },
+        "min_grace": "1d",
+        "max_grace": "7d",
+        "contact_threshold": 1
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum-d",
+      "label": "2 of 3 friends (after a duress reply)",
+      "spec": {
+        "type": "quorum",
+        "attestation": "friends-d",
+        "threshold": 2,
+        "raise": {
+          "policy": "policy.escalate",
+          "function": "threshold"
+        }
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
+      }
+    },
+    {
       "id": "help",
-      "label": "Hand the instructions to the lawyer after a duress reply",
+      "label": "Hand the instructions to the lawyer after a duress reply and the friends' quorum",
       "spec": {
         "type": "action",
         "effect": {
@@ -390,13 +431,43 @@
     },
     {
       "from": "window",
-      "to": "help",
+      "to": "friends-d",
       "on": "duress"
+    },
+    {
+      "from": "friends-d",
+      "to": "confirmed",
+      "on": "contact"
+    },
+    {
+      "from": "friends-d",
+      "to": "quorum-d",
+      "on": "collected"
+    },
+    {
+      "from": "friends-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unmet"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "help",
+      "on": "met"
     }
   ],
   "authorization": {
     "verifier": "key.principal",
-    "digest": "sha256:e18bbe777f7763c3c1ea34f9c6327955522966b1debccabe3279c3813ba2a08b",
-    "signature": "4ae310fd2751a2e29e8e67093b120700b3067162176edd330f3f1cc2c998d5b5c1461a44858ce42be41c37dfc9e1d42c201124d26284820677c22a6226336b08"
+    "digest": "sha256:8a76d659062bfe187b7befc15903ea1c81584e82bde57163f3d3e0dccb645e97",
+    "signature": "248dcb5afd94e3909ff94bb89b3a989bd2f1ca302401ddc1f0f0852496cb338ffc28ad03be1f3686e96a858ebb4e77bf5a27b28b05cf3c3fabde9444024e770d"
   }
 }

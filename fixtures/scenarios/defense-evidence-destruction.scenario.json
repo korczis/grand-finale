@@ -59,7 +59,9 @@
     "rules": [
       "quorum.met",
       "coordination.agreed",
-      "effect.simulated_release"
+      "effect.simulated_release",
+      "effect.acknowledged"
     ]
-  }
+  },
+  "delivery": "acknowledged"
 }

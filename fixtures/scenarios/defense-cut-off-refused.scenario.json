@@ -1,8 +1,8 @@
 {
   "schema": "grand-finale.scenario/v1",
   "id": "defense-cut-off-refused",
-  "title": "Cut off for the whole window: unknown, never silence",
-  "summary": "Two of three channels are down for the whole two-day window. Silence is not verified, the window ends unknown and the plan pauses; the brother is not told.",
+  "title": "An outage, a forged reply, then the principal's own reply: no notice",
+  "summary": "E-mail and text messages are down for the first day. A reply signed with another key is refused. The principal then confirms by signature, and the cycle closes as confirmed; the outage never counted as silence and nobody is told.",
   "plan": "defense-cut-off",
   "until": "3d",
   "events": [
@@ -11,7 +11,7 @@
       "after": "0h",
       "do": "health",
       "channel": "ch.email",
-      "span": "2d",
+      "span": "1d",
       "status": "down",
       "complete": true
     },
@@ -20,33 +20,38 @@
       "after": "0h",
       "do": "health",
       "channel": "ch.sms",
-      "span": "2d",
+      "span": "1d",
       "status": "down",
       "complete": true
     },
     {
       "cycle": 0,
-      "after": "0h",
-      "do": "health",
+      "after": "3h",
+      "do": "confirm",
       "channel": "ch.git",
-      "span": "2d",
-      "status": "healthy",
-      "complete": true
+      "tamper": "wrong_key"
+    },
+    {
+      "cycle": 0,
+      "after": "1d2h",
+      "do": "confirm",
+      "channel": "ch.git"
     }
   ],
   "expect": {
-    "state": "paused",
+    "state": "awaiting",
     "cycles": [
-      "paused"
+      "confirmed"
     ],
     "intents": {
       "simulated_safety_notice": 0
     },
     "rules": [
-      "window.unknown_observation"
+      "evidence.rejected.signature_mismatch",
+      "window.confirmed"
     ],
     "absent_rules": [
-      "window.elapsed_healthy"
+      "window.unknown_observation"
     ]
   }
 }

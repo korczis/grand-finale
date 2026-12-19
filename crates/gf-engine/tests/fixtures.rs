@@ -54,68 +54,68 @@ const TRACES: &[(&str, &str, &str)] = &[
     ),
     (
         "defense-blackmail",
-        "effected",
-        "sha256:79f789f0ce03798c2707a7e8e96ebc7d14b97fe65eb956e7a1ecf77c2b8ff625",
+        "awaiting",
+        "sha256:4b60b88c12eae0fe42a959b2bfc3daca1d45d94b05c0e4b5efd73451a674387b",
     ),
     (
         "defense-blackmail-refused",
         "paused",
-        "sha256:97d3884b885b88282e901a96b06d90d9ffad0edc4ab26ae1aec102bc1c17e37e",
+        "sha256:7050141ac36e1b1d005fa31f2c4f6522210fd9e094f00dc77855afebbb16337b",
     ),
     (
         "defense-compromised-contact",
         "effected",
-        "sha256:38333f7aadf6ab6c0edf789173267f9edf9dea2b3884724f72c6571c5c606681",
+        "sha256:94491aec7c84ea3dcadf416f1cbb11da646c34513f30de9046f4a98a94530e22",
     ),
     (
         "defense-compromised-contact-refused",
         "paused",
-        "sha256:739ffddca3196f034ae951c5473cc56dccb39f9017e6b6c9e30a5ee10e72de48",
+        "sha256:f1fa8822c2695191e5e0810605ddcfbf722cc534ea433be61378fce68b85a745",
     ),
     (
         "defense-custodian-pressure",
         "effected",
-        "sha256:5a9fefc5f834e1f6d70587b2cdad0222885d3525bb62326df14ba632544221fa",
+        "sha256:a7da779159a04eee1effb55d3203d8d3924c95a6352306da2fadd805496d1ec3",
     ),
     (
         "defense-custodian-pressure-refused",
         "paused",
-        "sha256:8471174b89c71a248637921a1f3a3c55555fdd29967686dc1e761cd666c9033a",
+        "sha256:301ca80a65a04d3975acf3bed972c5eaec1a380c2891a73800f69526c9015245",
     ),
     (
         "defense-cut-off",
-        "awaiting",
-        "sha256:2194c44aea54f791c680e504957e93176ac88cb2150c19152520510ed15ac7a6",
+        "effected",
+        "sha256:328a2bbcee38f264bc1712341ecebaa0e92c35d8f3cbbe9185d00d57c1b3cc0b",
     ),
     (
         "defense-cut-off-refused",
-        "paused",
-        "sha256:3b1ef7452dea9a341fde3c7b84bcea2a1a55dd4e5a34e58d31fc69b321d451c8",
+        "awaiting",
+        "sha256:3f8e8781a8571c96565a6776cbc872b2b131246674499284b8564c6b112ba123",
     ),
     (
         "defense-detention",
         "effected",
-        "sha256:42c5452aaa8d74e5c20691b79a836c6fc8f389bba95e02fca65a0d5b292c85e3",
+        "sha256:8ed01a3c5f6dacbbfd4864f59e83b4eadda6ae21501ec34f3e41ae76b3ea182d",
     ),
     (
         "defense-detention-refused",
         "paused",
-        "sha256:ff8285b6b1a5a57719388b1b585cda8b1e9d7d08d298ff7987fed7ba6bb71301",
+        "sha256:ead3abc4b25777537c7774bc3f62d1f126bca585a5585f25dc50ff43fc5c2987",
     ),
     (
         "defense-duress-reply",
-        "effected",
-        "sha256:a59d6a850df91f617e95fcb7057346002339f55a71b3beee229929f03409b0f5",
+        "awaiting",
+        "sha256:ccb520ad59c8b067ffa62efb78203264ddfd0398d8ee59d545f881e079f771bb",
     ),
     (
         "defense-duress-reply-refused",
         "awaiting",
-        "sha256:cc9082e007725f33b1017670b31df38553e8b24e8523a530a9cd0d0d6fb3d24d",
+        "sha256:0386aee369fd9df1d425374cb5816de4922cbd2d3b82c67a08c0d0168bd3652e",
     ),
     (
         "defense-evidence-destruction",
         "effected",
-        "sha256:c9b3693803a197db3a673c9d5785bc2d420b6d15cf107c0d8fb2bc9153bffcdb",
+        "sha256:48a537372b532714790179f27cfa9a0a9d0933fd17e44a268ba67b53a0784404",
     ),
     (
         "defense-evidence-destruction-refused",
@@ -124,18 +124,18 @@ const TRACES: &[(&str, &str, &str)] = &[
     ),
     (
         "defense-forced-disable",
-        "effected",
-        "sha256:22669f69692622456da96d61c28a9eac8c4a2974e3b3700797ddc1c41469f74b",
+        "awaiting",
+        "sha256:c3830a290b7a0e469ee632a1584ef6eb7a31a45a49edac37c63f915e81f23b8c",
     ),
     (
         "defense-forced-disable-refused",
         "paused",
-        "sha256:c66e7e473f599cf28fab79c8cacd3f620fe470079e63b7c6b6208f7b6b590930",
+        "sha256:eeb770501f1201d201bef3eb78b44240e995a9186d9e9976569ab5d1f29ce3c1",
     ),
     (
         "defense-forged-reassurance",
         "effected",
-        "sha256:f08714439b56fc20110d3273d85cf97c51e824fc41e7b1a4f973e96e2b3775f3",
+        "sha256:db9b272249428ae0ced2433566694fd00db9e009897cdbfd29abe3bacc2faf3d",
     ),
     (
         "defense-forged-reassurance-refused",
@@ -145,7 +145,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-intimate-image-blackmail",
         "effected",
-        "sha256:3ccf75a1b76824eecf18eaa183906980e3077b57938c974ae8a401f4b4f7b83a",
+        "sha256:c89ba3468b92a99b88f1fb9ffe598067c10e301f7883dade855c32ad243853f1",
     ),
     (
         "defense-intimate-image-blackmail-refused",
@@ -155,27 +155,32 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-journalist-under-pressure",
         "effected",
-        "sha256:b1df4a93f8b440652a89ef5da603dcf90b8cc4ca7300ff681efc735cb04f5cf9",
+        "sha256:f857e217272d979619f2e9be92620c1e573994216f4bb36b749b3f5b22ad0246",
     ),
     (
         "defense-journalist-under-pressure-refused",
         "paused",
-        "sha256:d75355ae5687f068fdaf8b00956377a669ac5f25c04f0740ba46db3163a62628",
+        "sha256:ee73f7a28faa8f62ece3a9ac41dbda44ca608e14efa3e8f0be13167f709b6bba",
     ),
     (
         "defense-provider-blocked",
         "effected",
-        "sha256:622561812826c1be1d67efcc452cae65a957856f1cc1cbed0f112bc6d01f1b77",
+        "sha256:cd35407c36f485ac00d43acad28261f5de5da3c475ecb9e7b7cb5f3327c08ce1",
     ),
     (
         "defense-provider-blocked-refused",
+        "paused",
+        "sha256:3bedc9a182fbf36195507cbf04d204b4412f3126b4c65860916421d7825dabae",
+    ),
+    (
+        "defense-provider-blocked-unclear",
         "effected",
-        "sha256:a8c7b3272c81c080059bb8be42e3d3daf762f7b73ec13933de3c81f88dd0aca3",
+        "sha256:c59b7831739cd308ac8097452c57ac50569d277e298895b673cd7da83f59a45e",
     ),
     (
         "defense-risky-meeting",
         "effected",
-        "sha256:68c8ee498332d4f750a10c24702c05ec1f58100cf7f39b2542a77d71a9dcf5f4",
+        "sha256:cc4a56f00730153ad1ed499e77b15be4d8679dfa88e8467e9b00dfcc0599ada7",
     ),
     (
         "defense-risky-meeting-refused",
@@ -188,6 +193,11 @@ const TRACES: &[(&str, &str, &str)] = &[
         "sha256:92d264903180d78fbff889f912a540dbc170e28824288246d998cc88991118e8",
     ),
     (
+        "defense-safe-departure-missed",
+        "effected",
+        "sha256:050225612a709947a84a3187ce280750c18be9113738b7baa6bb07f8e40f4047",
+    ),
+    (
         "defense-safe-departure-refused",
         "paused",
         "sha256:8e706e82126e91e0993e850b76eb48666a6fcb19fed592dde373ca7a4828b130",
@@ -195,7 +205,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-seized-phone",
         "effected",
-        "sha256:dd0432c636acbd94d0b597bba8ba724e97317e9e922853756fbf1e81c7a1cbe4",
+        "sha256:20c7403840b9c48dbd27c35190f11cfdc0f2e4dccdfcf51e537d2e93bdbb6777",
     ),
     (
         "defense-seized-phone-refused",
@@ -205,17 +215,17 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "defense-stalking",
         "effected",
-        "sha256:edc73e047cf5d636c33e0b392b6b365ec101fa72b142ef91429386eaf76e3236",
+        "sha256:51d0e448054012a4b50aa3f8e7ad335819a2448de042b9efdc0dc244a4e4f2c0",
     ),
     (
         "defense-stalking-refused",
         "paused",
-        "sha256:ca60a9e512e2f6a1e56dbbbb70f4442fc6f6adb4e3272d1b2bc611a8444d8932",
+        "sha256:6bf1f92fc32778f78cb5f98913a27f9502c938dae2eb588be9726b916c6d8772",
     ),
     (
         "defense-temporary-delegation",
         "effected",
-        "sha256:873ea680a3b4120efd8aa5c9c388fe310b2c6a4a316eb7676634f1ae3d9bd94a",
+        "sha256:8af8f24b0e3c2eab73f4486e602800f0ae06797a4aff36ed3f4b21b6b662e5dd",
     ),
     (
         "defense-temporary-delegation-refused",
@@ -224,18 +234,18 @@ const TRACES: &[(&str, &str, &str)] = &[
     ),
     (
         "defense-threatened-witness",
-        "effected",
-        "sha256:8d2d5902b003d2721b32046d7ce87cd82123365feca9342c59c4af770ca8cdcf",
+        "awaiting",
+        "sha256:bcf1133792031358f119d6df2eda207c0069c9b8b57ffc6b9b6f6a0ef9af53ad",
     ),
     (
         "defense-threatened-witness-refused",
         "paused",
-        "sha256:2adcd924e39a8e219773e5a8552de82d79972d36d29e2466eda632fe3d8cc8a5",
+        "sha256:eabcbf6aa33616c7538addcb9c3f8290a08406e7f692b551021e50cf0605a3cb",
     ),
     (
         "defense-whistleblower",
         "effected",
-        "sha256:25f45074577e74beff80d5e64af749d440cedbc11a1628a6b851482559543cbf",
+        "sha256:1e66f38158cd97acc704a4d205a49eedd0250c73e3baa41c04451f7337db8bc2",
     ),
     (
         "defense-whistleblower-refused",
@@ -336,7 +346,7 @@ const PLANS: &[(&str, &str)] = &[
     ),
     (
         "defense-blackmail",
-        "sha256:32062a24f435d6c687ab0690b549993866dae7d6b370133a6e56f8a022c73d7e",
+        "sha256:f0a01fc17f615e2ec7e0f327b9d538718fb771ae5d1814be0f03754bec006ec6",
     ),
     (
         "defense-compromised-contact",
@@ -344,15 +354,15 @@ const PLANS: &[(&str, &str)] = &[
     ),
     (
         "defense-custodian-pressure",
-        "sha256:5e392c53123d10fc84c91811084bef96bed9e7f1ab6c9b4c27f59110dae45172",
+        "sha256:7a90a9e7546efaea9545ed2a3e9a273519350d9b4e6634b7a3b102b6a4770552",
     ),
     (
         "defense-cut-off",
-        "sha256:ecb9de32713f1a64031b4dfe4021d3b0b4fb8dc10c6124459808ffd76e03c9a7",
+        "sha256:0d6ccbe538752e33f08ad46602933ea311bc9e94fb35c60bbe6491878fb162a7",
     ),
     (
         "defense-detention",
-        "sha256:e18bbe777f7763c3c1ea34f9c6327955522966b1debccabe3279c3813ba2a08b",
+        "sha256:8a76d659062bfe187b7befc15903ea1c81584e82bde57163f3d3e0dccb645e97",
     ),
     (
         "defense-duress-reply",
@@ -364,7 +374,7 @@ const PLANS: &[(&str, &str)] = &[
     ),
     (
         "defense-forced-disable",
-        "sha256:740180820769607a8d31a93c58dae557f604407ae538942bb3d30bdb87691986",
+        "sha256:c920f48b9ea894c4a9d92be0ddb186ffbaa842553bb64c0642e18493cc6e4178",
     ),
     (
         "defense-forged-reassurance",
@@ -376,7 +386,7 @@ const PLANS: &[(&str, &str)] = &[
     ),
     (
         "defense-journalist-under-pressure",
-        "sha256:c875c8ac200545cec31f50b1a61d73fb37701c080babd1a340a4dbf89643d365",
+        "sha256:c68c2aaaf7643e9a2254275bc343c0d5b3232a24bf3c968e61c9be6256956908",
     ),
     (
         "defense-provider-blocked",
@@ -396,7 +406,7 @@ const PLANS: &[(&str, &str)] = &[
     ),
     (
         "defense-stalking",
-        "sha256:5219d16e9fbef3723392671036f4c4ed9a53251ac0ca0c25e2967399035c6299",
+        "sha256:8055fc2e988fe81f2065b9704b3311dee3602f014d2e0e1318ebb49f02713791",
     ),
     (
         "defense-temporary-delegation",
@@ -404,7 +414,7 @@ const PLANS: &[(&str, &str)] = &[
     ),
     (
         "defense-threatened-witness",
-        "sha256:7a7f93c5a9f28738500674d04c760f236f29ed115284834794a12b7ab74a6952",
+        "sha256:73ba3f9eee824049d722b422ea62d261c579892daf70e7f0fc099b675ec5f584",
     ),
     (
         "defense-whistleblower",

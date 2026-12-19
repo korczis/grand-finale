@@ -249,33 +249,49 @@
       }
     },
     {
-      "id": "release",
-      "label": "Release the bundle to the lawyer",
+      "id": "friends-d",
+      "label": "Friends' attestation (after a duress reply)",
       "spec": {
-        "type": "action",
-        "effect": {
-          "type": "simulated_release",
-          "document": "doc.bundle",
-          "recipients": [
-            "rcpt.lawyer"
-          ]
+        "type": "attestation",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "duration": "3d",
+        "grace": {
+          "policy": "policy.escalate",
+          "function": "grace_hours"
         },
-        "coordination": {
-          "coordinators": [
-            "coord.a",
-            "coord.b",
-            "coord.c"
-          ],
-          "threshold": 2,
-          "ack_window": "1d",
-          "rounds": 2
-        },
-        "hold": "24h"
+        "min_grace": "1d",
+        "max_grace": "7d",
+        "contact_threshold": 1
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum-d",
+      "label": "2 of 3 friends (after a duress reply)",
+      "spec": {
+        "type": "quorum",
+        "attestation": "friends-d",
+        "threshold": 2,
+        "raise": {
+          "policy": "policy.escalate",
+          "function": "threshold"
+        }
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
       }
     },
     {
       "id": "help",
-      "label": "Hand the bundle to the lawyer after a duress reply",
+      "label": "Hand the bundle to the lawyer after a duress reply and the friends' quorum",
       "spec": {
         "type": "action",
         "effect": {
@@ -385,18 +401,48 @@
     },
     {
       "from": "quorum",
-      "to": "release",
+      "to": "review",
       "on": "met"
     },
     {
       "from": "window",
-      "to": "help",
+      "to": "friends-d",
       "on": "duress"
+    },
+    {
+      "from": "friends-d",
+      "to": "confirmed",
+      "on": "contact"
+    },
+    {
+      "from": "friends-d",
+      "to": "quorum-d",
+      "on": "collected"
+    },
+    {
+      "from": "friends-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unmet"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "help",
+      "on": "met"
     }
   ],
   "authorization": {
     "verifier": "key.principal",
-    "digest": "sha256:32062a24f435d6c687ab0690b549993866dae7d6b370133a6e56f8a022c73d7e",
-    "signature": "1387de1238000be27fda0273a19a3fad7d0c4534ec1536b666797c4f0515ad9f4e9ae700e41933b65cfcebc9cf77036fef8e39e4c5d05d9e62ac03a7f936e403"
+    "digest": "sha256:f0a01fc17f615e2ec7e0f327b9d538718fb771ae5d1814be0f03754bec006ec6",
+    "signature": "174a0a4010f01a4aa922927f7a8ce14ef5e52975205185dc48481f95ede95d33b2b2bd2bebb65a0ac2cbe1c8f220f4b04472a7a66b5f95ea5f03aeccd46ca102"
   }
 }

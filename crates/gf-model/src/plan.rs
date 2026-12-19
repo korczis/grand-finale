@@ -219,6 +219,11 @@ pub struct Publication {
     pub decisive_after: String,
     /// How a stand-down stops it.
     pub withdraw: Withdraw,
+    /// The principal's own approval of this publication: an Ed25519 signature over
+    /// `gf.publish/v1` (plan, action, content digest and the preview's manifest digest), apart
+    /// from the plan's signature, so signing a plan never approves a text by the way.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub approval: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -238,7 +243,29 @@ pub struct Fallback {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub document: Option<String>,
     pub recipients: Vec<String>,
+    /// How long after the primary delivery started a failure may still start the fallback
+    /// (default [`FALLBACK_WITHIN`]). A failure reported later starts nothing: the fallback is a
+    /// new effect with its own deadline, not a standing promise.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub within: Option<String>,
 }
+
+/// The deadline of a fallback that declares none.
+pub const FALLBACK_WITHIN: &str = "1d";
+
+/// The words a semantics 2 notify effect may carry, each derived from a declared purpose (ADR
+/// 0019, review M6). A template names one of these texts exactly; free text, which could threaten,
+/// expose or retaliate against someone, is refused by the validator.
+pub const NOTIFY_MESSAGES: [(&str, &str); 2] = [
+    (
+        "verify_change",
+        "SIMULATED: verify independently the change asked of this protection plan before it is applied.",
+    ),
+    (
+        "bounded_instructions",
+        "SIMULATED: bounded instructions for 14 days; they expire then and control returns to the principal.",
+    ),
+];
 
 /// A Rhai function the host calls, with the bounds it enforces on the answer.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -287,6 +314,10 @@ pub enum NoticeReason {
     /// The reply the principal agreed beforehand for duress (a window's `duress` outcome,
     /// semantics 2). It proves only that this signal was received for this challenge.
     Duress,
+    /// The window could not be decided (a window's `unknown` outcome, semantics 2): an outage or
+    /// a missing proof of reachability. It says that contact cannot be verified, nothing more,
+    /// and is its own policy: never silence, never a release (I0419).
+    Unverified,
 }
 
 impl NoticeReason {
@@ -303,6 +334,11 @@ impl NoticeReason {
             NoticeReason::Duress => {
                 "SIMULATED safety notice: the principal sent the reply agreed beforehand for \
                  duress. This is an incident candidate; it proves nothing more."
+            }
+            NoticeReason::Unverified => {
+                "SIMULATED safety notice: contact with the principal cannot be verified (an \
+                 outage or no proof of reachability). The cause is unknown; this is not a \
+                 missed check-in."
             }
         }
     }

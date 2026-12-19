@@ -398,6 +398,7 @@ fn effect_word(effect: &Effect) -> &'static str {
             NoticeReason::Sos => "notice_sos",
             NoticeReason::ContactLost => "notice_contact",
             NoticeReason::Duress => "notice_duress",
+            NoticeReason::Unverified => "notice_unverified",
         },
     }
 }

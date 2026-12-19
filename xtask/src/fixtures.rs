@@ -306,6 +306,7 @@ impl Act {
         self.fallback = Some(Fallback {
             document: Some(document.into()),
             recipients: ids(to),
+            within: None,
         });
         self
     }
@@ -405,6 +406,29 @@ impl Draft {
         self.route(from, outcome, a.id)
     }
 
+    /// A duress reply's own friends' route: window -duress-> friends-d -collected-> quorum-d, a
+    /// copy of the friends and the quorum of the silence route, so that a duress reply reaches a
+    /// class C effect only through a friends' quorum (review B2). Route `quorum-d`'s `met` next.
+    fn guard(mut self) -> Draft {
+        let p = &mut self.plan;
+        let mut fd = p.node("friends").expect("the journalist's friends").clone();
+        fd.id = "friends-d".into();
+        fd.label = format!("{} (after a duress reply)", fd.label);
+        let mut qd = p.node("quorum").expect("the journalist's quorum").clone();
+        qd.id = "quorum-d".into();
+        qd.label = format!("{} (after a duress reply)", qd.label);
+        if let NodeSpec::Quorum { attestation, .. } = &mut qd.spec {
+            *attestation = "friends-d".into();
+        }
+        p.nodes.extend([fd, qd]);
+        self.route("window", "duress", "friends-d")
+            .route("friends-d", "contact", "confirmed")
+            .route("friends-d", "collected", "quorum-d")
+            .route("friends-d", "unknown", "review")
+            .route("quorum-d", "unmet", "review")
+            .route("quorum-d", "unknown", "review")
+    }
+
     fn revocation_required(mut self) -> Draft {
         self.plan.revocation = Some(RevocationPolicy::Required);
         self
@@ -468,7 +492,8 @@ fn defensive(base: &Plan) -> Vec<Plan> {
         "Synthetic limited evidence bundle (no real content)",
     );
     vec![
-        // D01: a duress reply hands a limited bundle to the lawyer; the friends' route does too.
+        // D01: a duress reply, then the friends' quorum, hands a limited bundle to the lawyer; no
+        // other route does (I0403 names the duress signal as the only trigger).
         d(
             "defense-blackmail",
             "Synthetic blackmail: a duress reply hands a limited bundle to the lawyer",
@@ -476,8 +501,9 @@ fn defensive(base: &Plan) -> Vec<Plan> {
             &[LAWYER],
             &[bundle],
         )
-        .act("quorum", "met", Act::new("release", "Release the bundle to the lawyer", release("doc.bundle", &["rcpt.lawyer"]), "24h"))
-        .act("window", "duress", Act::new("help", "Hand the bundle to the lawyer after a duress reply", release("doc.bundle", &["rcpt.lawyer"]), "24h").stand_down(ana_ben()))
+        .route("quorum", "met", "review")
+        .guard()
+        .act("quorum-d", "met", Act::new("help", "Hand the bundle to the lawyer after a duress reply and the friends' quorum", release("doc.bundle", &["rcpt.lawyer"]), "24h").stand_down(ana_ben()))
         .done(),
         // D02: a signed request for help tells the specialist counsel; nothing is handed over.
         d(
@@ -511,7 +537,8 @@ fn defensive(base: &Plan) -> Vec<Plan> {
             &[SUCCESSOR],
             &[],
         )
-        .act("window", "duress", Act::new("verify", "Ask the colleague to verify the change independently", Effect::SimulatedNotify { recipients: ids(&["rcpt.successor"]), message: "SIMULATED: verify independently the change asked of this protection plan before it is applied.".into() }, "6h").stand_down(corroborated(&["friend.ana", "friend.ben", "friend.cyril"], 2)))
+        .guard()
+        .act("quorum-d", "met", Act::new("verify", "Ask the colleague to verify the change independently", Effect::SimulatedNotify { recipients: ids(&["rcpt.successor"]), message: "SIMULATED: verify independently the change asked of this protection plan before it is applied.".into() }, "6h").stand_down(corroborated(&["friend.ana", "friend.ben", "friend.cyril"], 2)))
         .route("window", "elapsed", "review")
         .done(),
         // D05: a time-bounded meeting: an SOS or a verified missed return tells the companion.
@@ -535,18 +562,21 @@ fn defensive(base: &Plan) -> Vec<Plan> {
             &[("doc.instructions", "Synthetic instructions for the lawyer (no real content)")],
         )
         .act("quorum", "met", Act::new("release", "Release the instructions to the lawyer", release("doc.instructions", &["rcpt.lawyer"]), "24h"))
-        .act("window", "duress", Act::new("help", "Hand the instructions to the lawyer after a duress reply", release("doc.instructions", &["rcpt.lawyer"]), "24h").stand_down(ana_ben()))
+        .guard()
+        .act("quorum-d", "met", Act::new("help", "Hand the instructions to the lawyer after a duress reply and the friends' quorum", release("doc.instructions", &["rcpt.lawyer"]), "24h").stand_down(ana_ben()))
         .done(),
-        // D07: stalking: a signed escalation tells the safe contact; the chronology follows the friends.
+        // D07: stalking: only the person's signed escalation acts, and it tells the safe contact.
+        // Silence releases nothing here: the trigger of D07 is an explicit escalation, and an SOS
+        // reaches only a class A notice (S1a), so the chronology stays with the person.
         d(
             "defense-stalking",
-            "Synthetic stalking: an escalation tells the safe contact, the chronology is kept",
+            "Synthetic stalking: a signed escalation tells the safe contact",
             "Synthetic principal (being followed)",
             &[("rcpt.sister", "Synthetic safe contact")],
-            &[("doc.chronology", "Synthetic incident chronology (no real content)")],
+            &[],
         )
         .act("window", "sos", Act::new("notice-sos", "Tell the safe contact about the escalation", notice(&["rcpt.sister"], NoticeReason::Sos), "0m"))
-        .act("quorum", "met", Act::new("release", "Release the chronology summary to the safe contact", release("doc.chronology", &["rcpt.sister"]), "24h"))
+        .route("quorum", "met", "review")
         .done(),
         // D08: a safe departure: checkpoints within 12 hours, helpers told on an SOS or a missed one.
         d(
@@ -560,7 +590,7 @@ fn defensive(base: &Plan) -> Vec<Plan> {
         .act("window", "sos", Act::new("notice-sos", "Tell the helpers about the SOS", notice(&["rcpt.sister", "rcpt.brother"], NoticeReason::Sos), "0m"))
         .act("window", "elapsed", Act::new("notice-contact", "Tell the helpers that a checkpoint was missed", notice(&["rcpt.sister", "rcpt.brother"], NoticeReason::ContactLost), "0m"))
         .done(),
-        // D09: a journalist: the publishable text to the editor and the lawyer, the editor alone as fallback.
+        // D09: a journalist: the publishable text to the editor and the lawyer (D18 shows a fallback).
         d(
             "defense-journalist-under-pressure",
             "Synthetic journalist under pressure: the publishable text goes to the editor",
@@ -568,8 +598,9 @@ fn defensive(base: &Plan) -> Vec<Plan> {
             &[EDITOR, LAWYER],
             &[("doc.story", "Synthetic publishable text (no real content)")],
         )
-        .act("quorum", "met", Act::new("release", "Release the text to the editor and the lawyer", release("doc.story", &["rcpt.editor", "rcpt.lawyer"]), "24h").fallback("doc.story", &["rcpt.editor"]))
-        .act("window", "duress", Act::new("help", "Hand the text to the editor after a duress reply", release("doc.story", &["rcpt.editor"]), "24h").stand_down(ana_ben()))
+        .act("quorum", "met", Act::new("release", "Release the text to the editor and the lawyer", release("doc.story", &["rcpt.editor", "rcpt.lawyer"]), "24h"))
+        .guard()
+        .act("quorum-d", "met", Act::new("help", "Hand the text to the editor after a duress reply and the friends' quorum", release("doc.story", &["rcpt.editor"]), "24h").stand_down(ana_ben()))
         .done(),
         // D10: a whistleblower: one bundle to independent counsel, only on revocation-checked evidence.
         d(
@@ -600,7 +631,8 @@ fn defensive(base: &Plan) -> Vec<Plan> {
             &[LAWYER],
             &[("doc.statement", "Synthetic signed statement (no real content)")],
         )
-        .act("window", "duress", Act::new("help", "Hand the statement to the lawyer after a duress reply", release("doc.statement", &["rcpt.lawyer"]), "12h").stand_down(corroborated(&["friend.cyril"], 1)))
+        .guard()
+        .act("quorum-d", "met", Act::new("help", "Hand the statement to the lawyer after a signed duress reply and the friends' quorum", release("doc.statement", &["rcpt.lawyer"]), "12h").stand_down(corroborated(&["friend.cyril"], 1)))
         .route("window", "elapsed", "review")
         .done(),
         // D13: a seized phone: the revoked key reassures nobody, and verified silence tells the sister.
@@ -654,6 +686,7 @@ fn defensive(base: &Plan) -> Vec<Plan> {
         )
         .window("2d", 2, 1)
         .act("window", "elapsed", Act::new("notice-contact", "Tell the brother that contact is lost", notice(&["rcpt.brother"], NoticeReason::ContactLost), "0m"))
+        .act("window", "unknown", Act::new("notice-unverified", "Tell the brother privately that contact cannot be verified", notice(&["rcpt.brother"], NoticeReason::Unverified), "0m"))
         .done(),
         // D18: a blocked provider: a failed delivery falls back to the lawyer alone.
         d(
@@ -674,6 +707,7 @@ fn defensive(base: &Plan) -> Vec<Plan> {
             &[("doc.archive", "Synthetic archive (no real content)")],
         )
         .act("quorum", "met", Act::new("release", "Release the archive to the trusted colleague", release("doc.archive", &["rcpt.successor"]), "24h"))
+        .revocation_required()
         .done(),
         // D20: temporary delegation: bounded instructions with an explicit expiry.
         d(

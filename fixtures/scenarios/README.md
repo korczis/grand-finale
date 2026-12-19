@@ -22,13 +22,13 @@ Simulator scenarios (grand-finale.scenario/v1): each one plays a situation and s
 | [defense-account-takeover-refused.scenario.json](defense-account-takeover-refused.scenario.json) | One taken-over account is not enough |
 | [defense-account-takeover.scenario.json](defense-account-takeover.scenario.json) | Two channels confirm: the cycle closes |
 | [defense-blackmail-refused.scenario.json](defense-blackmail-refused.scenario.json) | A duress reply signed with another key is refused |
-| [defense-blackmail.scenario.json](defense-blackmail.scenario.json) | A duress reply hands the limited bundle to the lawyer |
+| [defense-blackmail.scenario.json](defense-blackmail.scenario.json) | A signed duress reply and the friends' quorum hand the limited bundle to the lawyer |
 | [defense-compromised-contact-refused.scenario.json](defense-compromised-contact-refused.scenario.json) | Two revoked friends leave too few to vouch |
 | [defense-compromised-contact.scenario.json](defense-compromised-contact.scenario.json) | A revoked friend is excluded and the two others make the quorum |
 | [defense-custodian-pressure-refused.scenario.json](defense-custodian-pressure-refused.scenario.json) | Two revoked custodians: no agreement |
 | [defense-custodian-pressure.scenario.json](defense-custodian-pressure.scenario.json) | A revoked custodian is excluded and the two others agree |
-| [defense-cut-off-refused.scenario.json](defense-cut-off-refused.scenario.json) | Cut off for the whole window: unknown, never silence |
-| [defense-cut-off.scenario.json](defense-cut-off.scenario.json) | An outage, then a reply: the cycle closes |
+| [defense-cut-off-refused.scenario.json](defense-cut-off-refused.scenario.json) | An outage, a forged reply, then the principal's own reply: no notice |
+| [defense-cut-off.scenario.json](defense-cut-off.scenario.json) | Cut off for the whole window: unknown, and a private notice that contact cannot be verified |
 | [defense-detention-refused.scenario.json](defense-detention-refused.scenario.json) | Forged attestations do not make a quorum |
 | [defense-detention.scenario.json](defense-detention.scenario.json) | Verified silence and two friends hand the instructions to the lawyer |
 | [defense-duress-reply-refused.scenario.json](defense-duress-reply-refused.scenario.json) | A duress reply with the wrong nonce is refused, and the check-in confirms |
@@ -43,10 +43,12 @@ Simulator scenarios (grand-finale.scenario/v1): each one plays a situation and s
 | [defense-intimate-image-blackmail.scenario.json](defense-intimate-image-blackmail.scenario.json) | A signed request for help tells the specialist counsel |
 | [defense-journalist-under-pressure-refused.scenario.json](defense-journalist-under-pressure-refused.scenario.json) | Two channels down: no verified silence |
 | [defense-journalist-under-pressure.scenario.json](defense-journalist-under-pressure.scenario.json) | Verified silence releases the text, and its delivery is acknowledged |
-| [defense-provider-blocked-refused.scenario.json](defense-provider-blocked-refused.scenario.json) | An unclear delivery is never retried blindly |
+| [defense-provider-blocked-refused.scenario.json](defense-provider-blocked-refused.scenario.json) | Forged attestations: nothing is released, so nothing can fall back |
+| [defense-provider-blocked-unclear.scenario.json](defense-provider-blocked-unclear.scenario.json) | An unclear delivery is never retried blindly |
 | [defense-provider-blocked.scenario.json](defense-provider-blocked.scenario.json) | A failed delivery falls back to the lawyer alone |
 | [defense-risky-meeting-refused.scenario.json](defense-risky-meeting-refused.scenario.json) | An incomplete health report is not silence |
 | [defense-risky-meeting.scenario.json](defense-risky-meeting.scenario.json) | A missed return from a risky meeting tells the companion |
+| [defense-safe-departure-missed.scenario.json](defense-safe-departure-missed.scenario.json) | A missed checkpoint tells the two helpers |
 | [defense-safe-departure-refused.scenario.json](defense-safe-departure-refused.scenario.json) | An expired checkpoint reply during an outage pauses |
 | [defense-safe-departure.scenario.json](defense-safe-departure.scenario.json) | A checkpoint answered in time closes the cycle |
 | [defense-seized-phone-refused.scenario.json](defense-seized-phone-refused.scenario.json) | A revocation signed by another key is refused |

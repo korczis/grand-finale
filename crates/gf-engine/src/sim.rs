@@ -10,7 +10,7 @@
 //! events of one cycle are materialized before any acknowledgment of that cycle, so evidence
 //! positions referenced by acknowledgments are stable.
 
-use crate::eval::{evaluate_with, Request, Trace};
+use crate::eval::{derive_nonce, evaluate_with, Request, Trace};
 use gf_model::canonical::sha256_tagged;
 use gf_model::crypto::{response_code, sign_statement, test_signing_key};
 use gf_model::time::{format_instant, parse_instant, parse_span, Instant};
@@ -144,13 +144,16 @@ pub enum Act {
         tamper: Option<String>,
     },
     /// The revocation feed reports for [after, after + span), received once it can be true or
-    /// later, like a channel report.
+    /// later, like a channel report, signed by the plan's first coordinator.
     RevocationStatus {
         span: String,
         #[serde(default = "yes")]
         complete: bool,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         received: Option<String>,
+        /// The coordinator who signs it (default: the plan's first).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        issuer: Option<String>,
     },
     /// A listed friend attests contact for a corroborated stand-down of this cycle.
     Corroborate {
@@ -204,6 +207,10 @@ pub struct Expect {
     /// Rules that must not appear.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub absent_rules: Vec<String>,
+    /// The state of the duress reply's track (semantics 2), when the run opens one; the plan's
+    /// own `state` is then what the principal sees.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub duress: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -233,6 +240,14 @@ pub fn only_warns(plan: &Plan) -> bool {
 /// something did happen; and before its first cycle it is `scheduled`, because there is no
 /// challenge to answer yet. The trace and its digest do not change.
 pub fn ending(plan: &Plan, trace: &Trace) -> String {
+    // A duress reply's track is what such a run is about; the principal's own view goes on as
+    // after a confirmation.
+    if let Some(d) = &trace.duress {
+        return match d.status.state.as_str() {
+            "effected" if only_warns(plan) => "notified".into(),
+            s => s.into(),
+        };
+    }
     let state = trace.status.state.as_str();
     match (state, trace.cycles.last()) {
         ("effected", _) if only_warns(plan) => "notified".into(),
@@ -516,10 +531,11 @@ fn deliveries(
     delivered: &mut BTreeSet<String>,
     pending: &mut Vec<Pending>,
 ) -> bool {
-    const REQUESTS: [&str; 2] = ["simulated_challenge", "simulated_escalation_notice"];
     let mut said = false;
     for (j, i) in trace.intents.iter().enumerate() {
-        if REQUESTS.contains(&i.kind.as_str()) || !delivered.insert(i.effect_id.clone()) {
+        // A challenge is the principal's own: the carrier reports on everything else, the
+        // friends' escalation notices included (they bar a publication when undelivered).
+        if i.kind == "simulated_challenge" || !delivered.insert(i.effect_id.clone()) {
             continue;
         }
         let at = parse_instant(&i.at).expect("the trace's own time");
@@ -532,8 +548,10 @@ fn deliveries(
             },
         };
         let fallback = i.kind == "simulated_fallback";
+        let notice = i.kind == "simulated_escalation_notice";
         match d {
             _ if fallback => pending.push(report(DeliveryState::Acknowledged, 600)),
+            Delivery::LateAck if notice => pending.push(report(DeliveryState::Failed, 600)),
             Delivery::Acknowledged => pending.push(report(DeliveryState::Acknowledged, 600)),
             Delivery::Failed => pending.push(report(DeliveryState::Failed, 600)),
             Delivery::Unclear => pending.push(report(DeliveryState::Unclear, 600)),
@@ -674,16 +692,30 @@ fn materialize(
             by,
             tamper,
         } => {
+            // `stale`: signed two days before it is sent, and held back.
+            let mut issued = at;
             let signer = match (by.as_deref(), tamper.as_deref()) {
                 (_, Some("wrong_key")) => "key.attacker".to_string(),
+                (by, Some("stale")) => {
+                    issued = at - 2 * 86_400;
+                    by.map_or(verifier.clone(), |b| {
+                        if b == "principal" {
+                            principal.clone()
+                        } else {
+                            b.to_string()
+                        }
+                    })
+                }
                 (_, Some(t)) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
                 (Some("principal"), None) => principal.clone(),
                 (Some(other), None) => other.to_string(),
                 (None, None) => verifier.clone(),
             };
-            let st = revoke_statement(&plan.id, digest, verifier);
+            let issued_at = format_instant(issued);
+            let st = revoke_statement(&plan.id, verifier, &issued_at);
             Evidence::Revocation {
                 verifier: verifier.clone(),
+                issued_at,
                 signature: sign_statement(&test_signing_key(&signer), &st),
             }
         }
@@ -691,6 +723,7 @@ fn materialize(
             span,
             complete,
             received,
+            issuer,
         } => {
             let to = at + parse_span(span).map_err(|x| x.0)?;
             let said = match received {
@@ -704,26 +737,44 @@ fn materialize(
                     format_instant(to)
                 )));
             }
+            let issuer = match issuer {
+                Some(i) => i.clone(),
+                None => plan
+                    .verifiers
+                    .iter()
+                    .find(|v| v.role == Role::Coordinator)
+                    .map(|v| v.id.clone())
+                    .ok_or_else(|| {
+                        Missing::Invalid("no coordinator serves revocation data".into())
+                    })?,
+            };
+            let (from, to) = (format_instant(at), format_instant(to));
+            let st = revocation_status_statement(&plan.id, &issuer, &from, &to, *complete);
             return Ok(vec![(
                 said,
                 Evidence::RevocationStatus {
-                    from: format_instant(at),
-                    to: format_instant(to),
+                    signature: sign_statement(&test_signing_key(&issuer), &st),
+                    issuer,
+                    from,
+                    to,
                     complete: *complete,
                 },
             )]);
         }
         Act::Corroborate { friend, tamper } => {
-            let (nonce, expires_at) = trace
+            let (action, nonce, expires_at) = trace
                 .requests
                 .iter()
                 .find_map(|r| match r {
                     Request::Corroboration {
                         cycle,
+                        action,
                         nonce,
                         expires_at,
                         ..
-                    } if *cycle == e.cycle => Some((nonce.clone(), expires_at.clone())),
+                    } if *cycle == e.cycle => {
+                        Some((action.clone(), nonce.clone(), expires_at.clone()))
+                    }
                     _ => None,
                 })
                 .ok_or_else(|| {
@@ -732,7 +783,6 @@ fn materialize(
                         e.cycle
                     ))
                 })?;
-            let basis = sha256_tagged(format!("synthetic basis of contact by {friend}").as_bytes());
             let (mut n, mut signer) = (nonce, friend.clone());
             match tamper.as_deref() {
                 None => {}
@@ -740,21 +790,13 @@ fn materialize(
                 Some("wrong_key") => signer = "key.attacker".into(),
                 Some(t) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
             }
-            let st = attestation_statement(
-                digest,
-                e.cycle,
-                &n,
-                friend,
-                Observation::Contact,
-                &basis,
-                &expires_at,
-            );
-            Evidence::Attestation {
+            let st =
+                corroborate_statement(&plan.id, digest, e.cycle, &action, &n, friend, &expires_at);
+            Evidence::Corroboration {
                 friend: friend.clone(),
                 cycle: e.cycle,
+                action,
                 nonce: n,
-                observation: Observation::Contact,
-                basis_digest: basis,
                 expires_at,
                 signature: sign_statement(&test_signing_key(&signer), &st),
             }
@@ -848,10 +890,35 @@ fn materialize(
             } else {
                 principal.clone()
             };
-            let st = cancel_statement(digest, cycle);
-            Evidence::Cancel {
-                cycle,
-                signature: sign_statement(&test_signing_key(&signer), &st),
+            if plan.semantics() == 2 {
+                // gf.cancel/v2: the cycle's challenge nonce, and an expiry a day on.
+                let (node, purpose) = plan
+                    .nodes
+                    .iter()
+                    .find_map(|n| match &n.spec {
+                        NodeSpec::Challenge { purpose, .. } => {
+                            Some((n.id.clone(), purpose.clone()))
+                        }
+                        _ => None,
+                    })
+                    .ok_or_else(|| Missing::Invalid("the plan issues no challenge".into()))?;
+                let nonce = derive_nonce(digest, cycle, &node, &purpose);
+                let expires_at = format_instant(at + 86_400);
+                let st = cancel_statement_v2(&plan.id, digest, cycle, &nonce, &expires_at);
+                Evidence::Cancel {
+                    cycle,
+                    signature: sign_statement(&test_signing_key(&signer), &st),
+                    nonce: Some(nonce),
+                    expires_at: Some(expires_at),
+                }
+            } else {
+                let st = cancel_statement(digest, cycle);
+                Evidence::Cancel {
+                    cycle,
+                    signature: sign_statement(&test_signing_key(&signer), &st),
+                    nonce: None,
+                    expires_at: None,
+                }
             }
         }
         Act::Sos { tamper } => {
@@ -881,6 +948,13 @@ pub fn check(x: &Expect, trace: &Trace) -> Vec<String> {
         f.push(format!(
             "state: expected {}, got {} ({})",
             x.state, trace.status.state, trace.status.reason
+        ));
+    }
+    let track = trace.duress.as_ref().map(|d| d.status.state.as_str());
+    if track != x.duress.as_deref() {
+        f.push(format!(
+            "duress track: expected {:?}, got {:?}",
+            x.duress, track
         ));
     }
     if !x.cycles.is_empty() {

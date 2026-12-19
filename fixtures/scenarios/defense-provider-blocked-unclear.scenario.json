@@ -1,0 +1,69 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "defense-provider-blocked-unclear",
+  "title": "An unclear delivery is never retried blindly",
+  "summary": "The same release, but the carrier cannot say whether it arrived. The engine records the delivery as unclear and sends nothing again; the fallback is not used.",
+  "plan": "defense-provider-blocked",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "delivery": "unclear",
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1,
+      "simulated_fallback": 0
+    },
+    "rules": [
+      "effect.delivery_unclear"
+    ],
+    "absent_rules": [
+      "effect.fallback",
+      "effect.acknowledged"
+    ]
+  }
+}

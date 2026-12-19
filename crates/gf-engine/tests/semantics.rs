@@ -1402,7 +1402,16 @@ fn a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace() {
         let r = run(&plan(&s.plan), &s);
         let found = named(&r.trace);
         if s.id != "early-stand-down" {
-            assert!(found.is_empty(), "{}: {found:?}", s.id);
+            // Semantics 2: a stand-down after a duress reply is read on the reply's sealed track,
+            // while the principal's own cycle, closed as after a confirmation, names it like any
+            // other (review B1). Nothing else names one.
+            for (_, seq, detail) in &found {
+                let on_track = r.trace.events.iter().any(|e| {
+                    e.sealed && e.evidence == *seq && e.rule == "cancel.awaiting_corroboration"
+                });
+                assert!(on_track, "{}: {found:?}", s.id);
+                assert!(detail.ends_with("the cycle stays as it closed"), "{detail}");
+            }
             continue;
         }
         let sent = cancels(&r.log);
@@ -1465,6 +1474,8 @@ fn a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace() {
                 &test_signing_key(&p.principal.verifier),
                 &cancel_statement(&digest, 9),
             ),
+            nonce: None,
+            expires_at: None,
         },
     });
     let (short, long) = (evaluate(&p, &tie, end), evaluate(&p, &tie, end + 1));
@@ -1557,9 +1568,14 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
         let is_effect = |i: &&Intent| EFFECTS.contains(&i.kind.as_str());
         t.intents.iter().filter(is_effect).count()
     };
+    // A run whose duress reply's track ends in an effect is swept too (semantics 2).
     let mut runs: Vec<(String, Scenario)> = all_scenarios()
         .into_iter()
-        .filter(|s| s.expect.as_ref().is_some_and(|x| x.state == "effected"))
+        .filter(|s| {
+            s.expect
+                .as_ref()
+                .is_some_and(|x| x.state == "effected" || x.duress.as_deref() == Some("effected"))
+        })
         .map(|s| (s.id.clone(), s))
         .collect();
     let mut hold_vote = scenario("partition-recovery");
@@ -1570,6 +1586,7 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     runs.push(("a server votes hold in the first round".into(), hold_vote));
     assert!(runs.len() >= 4, "the fixtures that end in an effect shrank");
     let mut lost = Vec::new();
+    let mut swept = (0, 0, 0);
     for (name, base) in runs {
         let p = plan(&base.plan);
         let t = run(&p, &base).trace;
@@ -1578,33 +1595,41 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
             .iter()
             .find(|i| EFFECTS.contains(&i.kind.as_str()));
         let effect = effect.expect("ends in an effect");
-        // A principal who revoked their own key signs nothing after it (ADR 0019): defense.rs
-        // holds that, and the seized-phone run shows it.
-        let principal = &p.principal.verifier;
-        let revoked_own = base.events.iter().any(|e| {
-            matches!(&e.act, Act::Revoke { verifier, tamper: None, .. } if verifier == principal)
-        });
-        if revoked_own {
-            continue;
-        }
-        // A corroborated stand-down needs its friends (ADR 0019): defense.rs holds it.
-        let corroborated = p.node(&effect.node).is_some_and(|n| {
-            matches!(
-                n.spec,
-                NodeSpec::Action {
-                    stand_down: Some(StandDown::Corroborated { .. }),
-                    ..
-                }
-            )
-        });
-        if corroborated {
-            continue;
-        }
         let at = parse_instant(&effect.at).unwrap();
         let channel = &p.channels.last().expect("a channel to answer on").id;
         let lasts = at - first(&p);
         let step = HOUR.min(lasts / 24 / 60 * 60) as usize;
-        for minute in (0..=lasts).step_by(step).map(|t| t / 60) {
+        // A principal who revoked their own key signs nothing after it (ADR 0019 decision 7):
+        // until then a stand-down stops the effect, from then on it is refused as revoked.
+        let principal = &p.principal.verifier;
+        let revoked_at = base.events.iter().find_map(|e| match &e.act {
+            Act::Revoke {
+                verifier,
+                tamper: None,
+                ..
+            } if verifier == principal => Some(parse_span(&e.after).unwrap()),
+            _ => None,
+        });
+        // A duress reply outranks what came before it in its window (ADR 0019 decision 3): a
+        // stand-down is one from the reply on.
+        let since = t.duress.as_ref().map_or(0, |d| {
+            parse_instant(&d.cycle.opened_at).unwrap() - first(&p)
+        });
+        // A corroborated stand-down stops the action with its friends' corroboration (ADR 0019
+        // decision 6): they corroborate in the same minute, or when the action asks them.
+        let corroborators = match p.node(&effect.node).map(|n| &n.spec) {
+            Some(NodeSpec::Action {
+                stand_down: Some(StandDown::Corroborated { friends, threshold }),
+                ..
+            }) => friends[..*threshold as usize].to_vec(),
+            _ => vec![],
+        };
+        let asked = t
+            .events
+            .iter()
+            .find(|e| e.rule == "corroboration.requested")
+            .map(|e| parse_instant(&e.at).unwrap() - first(&p));
+        for minute in (since..=lasts).step_by(step).map(|t| t / 60) {
             for act in [
                 serde_json::json!({"do": "cancel"}),
                 serde_json::json!({"do": "confirm", "channel": channel}),
@@ -1616,12 +1641,56 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
                 // A stand-down the fixture itself holds is not what is tested here.
                 s.events.retain(|e| !matches!(e.act, Act::Cancel { .. }));
                 s.events.push(serde_json::from_value(event).unwrap());
-                if releases(&run(&p, &s).trace) > 0 {
+                let when = (minute * 60).max(asked.unwrap_or(0));
+                for f in &corroborators {
+                    let c = serde_json::json!({"cycle": 0, "after": format!("{}m", when / 60),
+                        "do": "corroborate", "friend": f});
+                    s.events.push(serde_json::from_value(c).unwrap());
+                }
+                let r = run(&p, &s);
+                let refused_as_revoked = revoked_at.is_some_and(|r| minute * 60 >= r);
+                if refused_as_revoked {
+                    swept.2 += 1;
+                    let sent = format_instant(first(&p) + minute * 60);
+                    let seq = r.log.iter().find(|e| {
+                        e.at == sent
+                            && match &e.evidence {
+                                Evidence::Cancel { .. } => true,
+                                Evidence::Response { channel: c, .. } => c == channel,
+                                _ => false,
+                            }
+                    });
+                    let seq = seq.expect("the stand-down is in the log").seq;
+                    let revoked = |seq: u64| {
+                        r.trace.events.iter().any(|e| {
+                            e.evidence == Some(seq) && e.rule == "evidence.rejected.revoked"
+                        })
+                    };
+                    // the fixture's own reply may be the same evidence: counted once, as revoked
+                    let entry = &r.log[seq as usize].evidence;
+                    let twin = r.log.iter().find(|e| &e.evidence == entry).unwrap().seq;
+                    let told = revoked(seq) || (twin < seq && revoked(twin));
+                    if !told {
+                        lost.push(format!(
+                            "{name}: {} at +{minute}m not refused as revoked",
+                            act["do"]
+                        ));
+                    }
+                    continue;
+                }
+                if corroborators.is_empty() {
+                    swept.0 += 1;
+                } else {
+                    swept.1 += 1;
+                }
+                if releases(&r.trace) > 0 {
                     lost.push(format!("{name}: {} at +{minute}m", act["do"]));
                 }
             }
         }
     }
+    // every kind of run was swept: plain, corroborated and after a self-revocation
+    assert!(swept.0 > 0 && swept.1 > 0 && swept.2 > 0, "{swept:?}");
     assert!(
         lost.is_empty(),
         "an effect ran in spite of the principal:\n{}",

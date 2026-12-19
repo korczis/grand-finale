@@ -184,6 +184,31 @@
         },
         "hold": "0m"
       }
+    },
+    {
+      "id": "notice-unverified",
+      "label": "Tell the brother privately that contact cannot be verified",
+      "spec": {
+        "type": "action",
+        "effect": {
+          "type": "safety_notice",
+          "recipients": [
+            "rcpt.brother"
+          ],
+          "reason": "unverified"
+        },
+        "coordination": {
+          "coordinators": [
+            "coord.a",
+            "coord.b",
+            "coord.c"
+          ],
+          "threshold": 2,
+          "ack_window": "1d",
+          "rounds": 2
+        },
+        "hold": "0m"
+      }
     }
   ],
   "edges": [
@@ -209,18 +234,18 @@
     },
     {
       "from": "window",
-      "to": "review",
-      "on": "unknown"
+      "to": "notice-contact",
+      "on": "elapsed"
     },
     {
       "from": "window",
-      "to": "notice-contact",
-      "on": "elapsed"
+      "to": "notice-unverified",
+      "on": "unknown"
     }
   ],
   "authorization": {
     "verifier": "key.principal",
-    "digest": "sha256:ecb9de32713f1a64031b4dfe4021d3b0b4fb8dc10c6124459808ffd76e03c9a7",
-    "signature": "2488cf61baad60fda86641e679356181877aa2c19a94214c8eea09625bedeb4c7612e7fb69c7515de01d29e893a6859e80a4e04c89205b9f0dfba75ce75f1d03"
+    "digest": "sha256:0d6ccbe538752e33f08ad46602933ea311bc9e94fb35c60bbe6491878fb162a7",
+    "signature": "43b0c837f270404331421f2d74b88285d1e48581ff14fe407b04c59e7998092bb771c676cf4122f419d07548d12d2dc9f8b78a38e5dd237a490930e16f75d002"
   }
 }

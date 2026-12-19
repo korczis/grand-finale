@@ -96,7 +96,14 @@
       "manifest_digest": "sha256:797ef531c87b8b38a64c0f0a3a5f3f099054afffe40e7179fbe21c5917056b49"
     }
   ],
-  "policies": [],
+  "policies": [
+    {
+      "id": "policy.escalate",
+      "language": "rhai",
+      "version": "1",
+      "source": "// policy.escalate v1: escalate to friends as soon as one window elapses with verified silence.\n// Functions only; the host calls them with a ctx map and enforces every answer's bounds.\n\nfn route(ctx) {\n    \"escalate\"\n}\n\n// Grace period for friends, in hours (host bounds: the node's min_grace..max_grace).\nfn grace_hours(ctx) {\n    72\n}\n\n// Friends' quorum threshold (the host only lets a policy raise it).\nfn threshold(ctx) {\n    ctx.threshold\n}\n"
+    }
+  ],
   "nodes": [
     {
       "id": "schedule",
@@ -169,8 +176,49 @@
       }
     },
     {
+      "id": "friends-d",
+      "label": "Friends' attestation (after a duress reply)",
+      "spec": {
+        "type": "attestation",
+        "friends": [
+          "friend.ana",
+          "friend.ben",
+          "friend.cyril"
+        ],
+        "duration": "3d",
+        "grace": {
+          "policy": "policy.escalate",
+          "function": "grace_hours"
+        },
+        "min_grace": "1d",
+        "max_grace": "7d",
+        "contact_threshold": 1
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "quorum-d",
+      "label": "2 of 3 friends (after a duress reply)",
+      "spec": {
+        "type": "quorum",
+        "attestation": "friends-d",
+        "threshold": 2,
+        "raise": {
+          "policy": "policy.escalate",
+          "function": "threshold"
+        }
+      },
+      "ui": {
+        "x": 940,
+        "y": 300
+      }
+    },
+    {
       "id": "help",
-      "label": "Hand the statement to the lawyer after a duress reply",
+      "label": "Hand the statement to the lawyer after a signed duress reply and the friends' quorum",
       "spec": {
         "type": "action",
         "effect": {
@@ -229,8 +277,38 @@
     },
     {
       "from": "window",
-      "to": "help",
+      "to": "friends-d",
       "on": "duress"
+    },
+    {
+      "from": "friends-d",
+      "to": "confirmed",
+      "on": "contact"
+    },
+    {
+      "from": "friends-d",
+      "to": "quorum-d",
+      "on": "collected"
+    },
+    {
+      "from": "friends-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unmet"
+    },
+    {
+      "from": "quorum-d",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "quorum-d",
+      "to": "help",
+      "on": "met"
     },
     {
       "from": "window",
@@ -240,7 +318,7 @@
   ],
   "authorization": {
     "verifier": "key.principal",
-    "digest": "sha256:7a7f93c5a9f28738500674d04c760f236f29ed115284834794a12b7ab74a6952",
-    "signature": "68e029b6f50b4470e85dd9f41637880922090221d36401fcd289ba77f06783a7bc4f416f558e47e4f421e68687f02ca21226f7f3dbbcaac21d6f5bc50dc7c80c"
+    "digest": "sha256:73ba3f9eee824049d722b422ea62d261c579892daf70e7f0fc099b675ec5f584",
+    "signature": "ea27aa1fc711b3c74256d1fc18c30e33096221f15aef7aec62fd6f932502cb45a330df0bd3d9d756677bb6c175a7ccc3e5500b1a8fd03a32d4f54bfbfaeef206"
   }
 }

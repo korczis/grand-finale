@@ -61,7 +61,21 @@ fn beats(sim: &Sim) -> (Vec<Beat>, Vec<(usize, Option<usize>)>) {
     let mut out: Vec<Beat> = Vec::new();
     let mut waiting: Vec<usize> = Vec::new();
     let mut entered: Vec<(usize, Option<usize>)> = Vec::new();
-    for (i, e) in events.iter().enumerate() {
+    // A duress reply's track (ADR 0019 decision 3) is drawn after what the principal saw, as its
+    // own way on: its evidence enters its own decisions, never the principal's.
+    let order = (0..events.len())
+        .filter(|i| !events[*i].sealed)
+        .chain((0..events.len()).filter(|i| events[*i].sealed));
+    let mut sealed = false;
+    for i in order {
+        let e = &events[i];
+        if e.sealed && !sealed {
+            sealed = true;
+            entered.extend(waiting.drain(..).map(|w| (w, out.len().checked_sub(1))));
+            if let Some(b) = out.last_mut() {
+                b.closed = true;
+            }
+        }
         if is_evidence(e) {
             waiting.push(i);
             continue;

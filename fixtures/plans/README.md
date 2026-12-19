@@ -30,7 +30,7 @@ Fixture plans (grand-finale.plan/v1), signed with the published test keys by car
 | [defense-risky-meeting.plan.json](defense-risky-meeting.plan.json) | Synthetic risky meeting: an SOS or a missed return tells the companion |
 | [defense-safe-departure.plan.json](defense-safe-departure.plan.json) | Synthetic safe departure: missed checkpoints tell the two helpers |
 | [defense-seized-phone.plan.json](defense-seized-phone.plan.json) | Synthetic seized phone: a revoked key cannot reassure, silence tells the sister |
-| [defense-stalking.plan.json](defense-stalking.plan.json) | Synthetic stalking: an escalation tells the safe contact, the chronology is kept |
+| [defense-stalking.plan.json](defense-stalking.plan.json) | Synthetic stalking: a signed escalation tells the safe contact |
 | [defense-temporary-delegation.plan.json](defense-temporary-delegation.plan.json) | Synthetic temporary delegation: bounded instructions with an expiry |
 | [defense-threatened-witness.plan.json](defense-threatened-witness.plan.json) | Synthetic threatened witness: the signed statement goes to the lawyer |
 | [defense-whistleblower.plan.json](defense-whistleblower.plan.json) | Synthetic whistleblower: one bundle to independent counsel, on revocation-checked evidence |

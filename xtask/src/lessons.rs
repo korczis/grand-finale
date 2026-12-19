@@ -108,6 +108,7 @@ mod tests {
             rule: rule.into(),
             detail: String::new(),
             evidence: None,
+            sealed: false,
         }
     }
 

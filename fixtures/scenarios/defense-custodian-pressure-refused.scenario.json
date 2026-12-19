@@ -2,7 +2,7 @@
   "schema": "grand-finale.scenario/v1",
   "id": "defense-custodian-pressure-refused",
   "title": "Two revoked custodians: no agreement",
-  "summary": "Nodes A and B are revoked. Node C alone cannot meet the threshold of two, so no round agrees and the plan pauses; nothing is handed over.",
+  "summary": "Nodes A and B are revoked. Node C alone cannot meet the threshold of two, so no round agrees and the plan pauses; nothing is handed over. Under this plan every signed statement counts only once complete revocation data covers it.",
   "plan": "defense-custodian-pressure",
   "until": "13d",
   "events": [
@@ -60,6 +60,20 @@
       "do": "attest",
       "friend": "friend.ben",
       "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "7d",
+      "do": "revocation_status",
+      "span": "3d",
+      "issuer": "coord.c"
+    },
+    {
+      "cycle": 0,
+      "after": "10d",
+      "do": "revocation_status",
+      "span": "2h",
+      "issuer": "coord.c"
     }
   ],
   "expect": {
