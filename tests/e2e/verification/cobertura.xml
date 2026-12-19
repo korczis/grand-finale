@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<!DOCTYPE coverage SYSTEM "http://cobertura.sourceforge.net/xml/coverage-04.dtd">
+<coverage lines-valid="6" lines-covered="4" line-rate="0.6667" branches-valid="0" branches-covered="0" branch-rate="0" timestamp="1797652800" version="2.0.3">
+  <sources><source>/nowhere</source></sources>
+  <packages><package name="gf-engine" line-rate="0.6667" branch-rate="0" complexity="0"><classes>
+    <class name="eval" filename="crates/gf-engine/src/eval.rs" line-rate="0.6" branch-rate="0" complexity="0"><methods/><lines>
+      <line number="1" hits="4"/><line number="2" hits="4"/><line number="3" hits="0"/><line number="4" hits="0"/><line number="9" hits="2"/>
+    </lines></class>
+    <class name="semantics" filename="crates/gf-engine/tests/semantics.rs" line-rate="1" branch-rate="0" complexity="0"><methods/><lines>
+      <line number="60" hits="1"/>
+    </lines></class>
+  </classes></package></packages>
+</coverage>

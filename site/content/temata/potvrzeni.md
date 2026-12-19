@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 64
+count = 65
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -581,6 +581,15 @@ title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
 description = "Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to nepovažuje. Automatické otevření odkazu rovnou odmítne."
 path = "udalosti/aktivita-nepotvrzuje/"
 title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[[extra.groups]]
+at = "overeni/"
+title = "Ověření"
+
+[[extra.groups.items]]
+description = "Co testy a měření pokrytí doložily o kódu této verze webu: výsledky testů, pokrytí souborů a vazby na pravidla a invarianty, nebo poctivé „neměřeno“."
+path = "overeni/"
+title = "Ověření"
 
 [[extra.others]]
 description = "Kdy se ticho počítá, kdy je stav neznámý a proč plán při pochybnosti raději zastaví."

@@ -58,6 +58,9 @@
 <link rel="alternate" hreflang="en" href="{{ here }}">
 {%- endif %}
 {#- The page as data: the API document of the entry it shows (rule project.public-data-has-an-api). -#}
+{%- if ex.json is defined %}
+<link rel="alternate" type="application/json" href="{{ base }}{{ ex.json | split(pat="#") | first }}">
+{%- endif %}
 {%- if ex.id is defined and ex.kind in config.extra.api %}
 <link rel="alternate" type="application/json" href="{{ base }}api/v1/{{ lang }}/{{ config.extra.api[ex.kind] }}/{{ ex.id }}.json">
 {%- endif %}
@@ -90,6 +93,9 @@
 {%- endif %}
 {%- if ex.kind is defined and ex.kind == "api" %}
 <script type="module" src="{{ get_url(path='js/gf-console.js', cachebust=true) }}"></script>
+{%- endif %}
+{%- if ex.kind is defined and ex.kind == "verification-run" %}
+<script defer src="{{ get_url(path='js/gf-verification.js', cachebust=true) }}"></script>
 {%- endif %}
 <script defer src="{{ base }}vendor/alpine.min.js"></script>
 {%- if ex.views is defined %}

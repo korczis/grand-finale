@@ -378,6 +378,7 @@ connectors-release = "a list; its entries are the connectors"
 own_keys = "a place to act in; the scenario it walks and the plan it signs are entries"
 connector-facet = "a filter over the connectors, published in data/connectors.json"
 connector-facet-value = "a filter over the connectors, published in data/connectors.json"
+verification = "the verification of the built version, published as verification/status.json and verification/report.json"
 
 [page]
 cs.nav = "API a nástroje"

@@ -8,7 +8,7 @@
 //!   nothing; `gen` refuses the same.
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
 //!   site/static/api/ (ignored).
-//! - `verification build|check-run|attach ...`: the report of one CI run of the Rust suite
+//! - `verification build|check-run|attach|site ...`: the report of one CI run of the Rust suite
 //!   (`grand-finale.verification/v1`, ADR 0021) from its JUnit and coverage files.
 
 mod fixtures;
@@ -88,7 +88,7 @@ fn main() {
         )
         .map(|s| println!("{s}")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>] | cargo xtask verification build|check-run|attach ..."
+            "usage: cargo xtask gen [--check] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>] | cargo xtask verification build|check-run|attach|site ..."
                 .into(),
         ),
     };

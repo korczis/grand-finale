@@ -1,0 +1,72 @@
+{#- One test of a verification report (built by `cargo xtask verification site`, never committed):
+    its outcome and message, where it is in the code at the tested revision, the rules and
+    invariants that name it, and its neighbours in the run. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+{%- set t = ex.test %}
+<header class="mb-8">
+  <h1 class="gf-title break-all">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body wrap-anywhere">{{ ctx.description }}</p>
+</header>
+<section class="gf-panel" aria-labelledby="result-h" data-verification-test="{{ t.outcome }}">
+  <h2 id="result-h" class="gf-h2-box mb-3 flex flex-wrap items-center gap-3">{{ trans(key="verification_outcome", lang=lang) }} {% set oc = t.outcome %}{% set ocl = trans(key="verification_outcome_" ~ t.outcome, lang=lang) %}{% include "gf/parts/outcome.html" %}</h2>
+  <dl class="grid gap-x-6 gap-y-1 text-base sm:grid-cols-[auto_1fr]">
+    <dt class="font-medium text-heading">{{ trans(key="verification_test", lang=lang) }}</dt><dd class="break-all font-mono text-body" data-test-id>{{ t.id }}</dd>
+    <dt class="font-medium text-heading">{{ trans(key="verification_binary", lang=lang) }}</dt><dd class="break-all font-mono text-body">{{ t.binary }}</dd>
+    <dt class="font-medium text-heading">{{ trans(key="verification_package", lang=lang) }}</dt><dd class="font-mono text-body">{{ t.package }}</dd>
+    <dt class="font-medium text-heading">{{ trans(key="verification_duration", lang=lang) }}</dt><dd class="tabular-nums text-body">{% if t.duration %}{{ t.duration }} s{% else %}–{% endif %}</dd>
+    <dt class="font-medium text-heading">{{ trans(key="verification_retries", lang=lang) }}</dt><dd class="tabular-nums text-body">{{ t.retries }}</dd>
+  </dl>
+  {%- if t.message %}
+  <h3 class="mt-4 text-lg font-bold text-heading">{{ trans(key="verification_message", lang=lang) }}</h3>
+  <pre class="mt-2 overflow-x-auto rounded-base border border-default bg-neutral-secondary-soft p-3 text-sm text-heading" data-test-message><code>{{ t.message }}</code></pre>
+  {%- endif %}
+</section>
+{%- set n = ex.siblings | length %}
+<section class="gf-section" aria-labelledby="siblings-h" data-verification-siblings>
+  <h2 id="siblings-h" class="gf-h2 mb-3">{{ trans(key="verification_siblings", lang=lang) }}</h2>
+  <figure class="gf-card">
+    <svg class="h-8 w-full" viewBox="0 0 {{ n * 10 }} 10" preserveAspectRatio="none" role="img" aria-label="{{ trans(key='verification_siblings', lang=lang) }}: {{ n }}">
+      {%- for x in ex.siblings %}
+      {%- if x.outcome == "passed" %}{% set c = "text-fg-success-strong" %}{% elif x.outcome == "failed" %}{% set c = "text-fg-danger-strong" %}{% elif x.outcome == "passed_after_retry" %}{% set c = "text-fg-warning" %}{% else %}{% set c = "text-body-subtle" %}{% endif %}
+      <rect x="{{ loop.index0 * 10 + 1 }}" y="{% if x.me %}0{% else %}3{% endif %}" width="8" height="{% if x.me %}10{% else %}4{% endif %}" class="{{ c }}" fill="currentColor"{% if x.me %} data-me{% endif %}/>
+      {%- endfor %}
+    </svg>
+    <figcaption class="mt-2 text-base sm:text-sm text-body">{{ trans(key="verification_siblings_note", lang=lang) }}</figcaption>
+  </figure>
+</section>
+<section class="gf-section" aria-labelledby="source-h" data-verification-source>
+  <h2 id="source-h" class="gf-h2 mb-3">{{ trans(key="verification_source", lang=lang) }}</h2>
+  {%- if ex.source %}
+  <p><a href="{{ ex.source.url }}" class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand hover:underline" data-pinned-source>{{ ex.source.file }}{% if ex.source.line %}:{{ ex.source.line }}{% endif %}</a></p>
+  {%- if ex.file_page %}<p><a href="{{ base }}{{ ex.file_page.path }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline" data-file-page>{{ trans(key="verification_coverage", lang=lang) }}: {{ ex.file_page.title }}</a></p>{% endif %}
+  {%- else %}
+  <p class="text-base text-body" data-source-unknown>{{ trans(key="verification_source_unknown", lang=lang) }}</p>
+  {%- endif %}
+</section>
+<section class="gf-section" aria-labelledby="backs-h" data-verification-backs>
+  <h2 id="backs-h" class="gf-h2 mb-3">{{ trans(key="verification_backs", lang=lang) }}</h2>
+  {%- if ex.rules | length > 0 or ex.invariants | length > 0 %}
+  <ul class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
+    {%- for r in ex.rules %}
+    <li><a href="{{ base }}{{ r.path }}" class="flex min-h-11 flex-col gap-1 p-4 hover:bg-neutral-secondary-soft" data-backs-rule="{{ r.id }}"><span class="font-medium text-fg-brand">{{ r.title }}</span><span class="text-base sm:text-sm text-body">{{ r.description }}</span></a></li>
+    {%- endfor %}
+    {%- for i in ex.invariants %}
+    <li class="flex min-h-11 flex-col gap-1 p-4" data-backs-invariant="{{ i.id }}"><span class="font-medium text-heading">{{ trans(key="verification_theorem", lang=lang) }}: <code>{{ i.theorem }}</code></span>{% if i.known_gap %}<span class="text-base sm:text-sm text-fg-warning">{{ trans(key="verification_gap", lang=lang) }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="text-base text-body">{{ trans(key="verification_backs_none", lang=lang) }}</p>
+  {%- endif %}
+</section>
+{% set rv = ex.revision %}{% set rn = ex.run %}
+<section class="gf-section" aria-labelledby="run-h">
+  <h2 id="run-h" class="gf-h2 mb-3"><a href="{{ base }}{{ ex.run_path }}" class="hover:underline">{{ trans(key="verification_run", lang=lang) }}</a></h2>
+  {% include "gf/parts/verification_revision.html" %}
+</section>
+<nav class="gf-section flex flex-wrap justify-between gap-3" aria-label="{{ trans(key='verification_run', lang=lang) }}">
+  {%- if ex.previous %}<a href="{{ base }}{{ ex.previous.path }}" rel="prev" class="inline-flex min-h-11 max-w-full items-center gap-2 break-all py-2 rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft"><span aria-hidden="true">←</span> {{ trans(key="verification_previous", lang=lang) }}: {{ ex.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {%- if ex.next %}<a href="{{ base }}{{ ex.next.path }}" rel="next" class="inline-flex min-h-11 max-w-full items-center gap-2 break-all py-2 rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft">{{ trans(key="verification_next", lang=lang) }}: {{ ex.next.title }} <span aria-hidden="true">→</span></a>{% endif %}
+</nav>
+{% endblock content %}

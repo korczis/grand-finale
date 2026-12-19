@@ -1,0 +1,19 @@
+{#- Tests by outcome: `counts` ([code, count]), `total` and `doctests` (the outcome of the documentation tests), drawn as bars beside the table that carries the same figures. -#}
+<section class="gf-section" aria-labelledby="counts-h" data-verification-counts>
+  <h2 id="counts-h" class="gf-h2 mb-3">{{ trans(key="verification_counts", lang=lang) }}</h2>
+  <div class="grid gap-4 lg:grid-cols-2">
+    {% set bars = counts %}{% set bar_max = total %}{% set bar_label = trans(key="verification_chart_outcomes", lang=lang) %}{% set bar_kind = "outcomes" %}{% include "gf/parts/verification_bars.html" %}
+    <div class="overflow-x-auto rounded-base border border-default">
+      <table class="w-full text-left text-base sm:text-sm text-body">
+        <thead class="bg-neutral-secondary-soft text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="verification_outcome", lang=lang) }}</th><th scope="col" class="px-4 py-3 text-right">{{ trans(key="verification_count_total", lang=lang) }}</th></tr></thead>
+        <tbody>
+          {%- for c in counts %}
+          <tr class="border-t border-default bg-neutral-primary" data-count="{{ c[0] }}"><th scope="row" class="px-4 py-3 font-medium text-heading">{% set oc = c[0] %}{% set ocl = trans(key="verification_outcome_" ~ c[0], lang=lang) %}{% include "gf/parts/outcome.html" %}</th><td class="px-4 py-3 text-right tabular-nums">{{ c[1] }}</td></tr>
+          {%- endfor %}
+          <tr class="border-t border-default bg-neutral-primary"><th scope="row" class="px-4 py-3 font-medium text-heading">{{ trans(key="verification_count_total", lang=lang) }}</th><td class="px-4 py-3 text-right font-medium tabular-nums" data-count-total>{{ total }}</td></tr>
+          <tr class="border-t border-default bg-neutral-primary"><th scope="row" class="px-4 py-3 font-medium text-heading">{{ trans(key="verification_part_doctests", lang=lang) }}</th><td class="px-4 py-3 text-right">{% set oc = doctests %}{% set ocl = trans(key="verification_outcome_" ~ doctests, lang=lang) %}{% include "gf/parts/outcome.html" %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

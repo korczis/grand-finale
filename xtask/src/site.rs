@@ -41,6 +41,9 @@ mod stories;
 pub mod templates;
 #[path = "topics.rs"]
 mod topics;
+#[path = "verification_site.rs"]
+mod verification_site;
+pub use verification_site::write as verification_site;
 
 use crate::presence;
 use crate::svg;
@@ -828,6 +831,14 @@ pub enum Kind {
     /// A list and an entry of the guide: their routes come from registry/catalog/.
     Catalog,
     CatalogEntry,
+    /// The verification of the presented version (committed; it reads the report at build time).
+    Verification,
+    /// The run of a verification report and every test of it, one page each (build time only).
+    VerificationRun,
+    VerificationTest,
+    /// The coverage of that run and every measured file, one page each (build time only).
+    VerificationCoverage,
+    VerificationFile,
 }
 
 /// The scenario whose plan a reader can run with keys of their own (`Kind::OwnKeys`).
@@ -1019,6 +1030,27 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
             }
         }
         Kind::Catalog | Kind::CatalogEntry => "",
+        Kind::Verification => {
+            if cs {
+                "overeni/"
+            } else {
+                "en/verification/"
+            }
+        }
+        Kind::VerificationRun | Kind::VerificationTest => {
+            if cs {
+                "overeni/beh/"
+            } else {
+                "en/verification/run/"
+            }
+        }
+        Kind::VerificationCoverage | Kind::VerificationFile => {
+            if cs {
+                "overeni/pokryti/"
+            } else {
+                "en/verification/coverage/"
+            }
+        }
     }
 }
 
@@ -1055,6 +1087,9 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::About
             | Kind::Topics
             | Kind::Catalog
+            | Kind::Verification
+            | Kind::VerificationRun
+            | Kind::VerificationCoverage
     );
     if is_section {
         if rel.is_empty() {
@@ -1218,6 +1253,12 @@ impl Ctx<'_> {
 
     fn gh(&self, rel: &str) -> String {
         format!("{}/blob/main/{rel}", self.reg.site.repo)
+    }
+
+    /// `rel` as it stood at commit `sha`, at `line` when one is known: a result belongs to one
+    /// commit, so a link from a verification report never moves with main (I0444).
+    fn gh_at(&self, sha: &str, rel: &str, line: Option<u32>) -> String {
+        crate::verification::blob(&self.reg.site.repo, sha, rel, line)
     }
 
     fn audience(&self, id: &str) -> Option<&Audience> {
@@ -1502,7 +1543,9 @@ impl Page {
             | Kind::Paper
             | Kind::DetectionConnector
             | Kind::ReleaseConnector
-            | Kind::CatalogEntry => "reference",
+            | Kind::CatalogEntry
+            | Kind::VerificationTest
+            | Kind::VerificationFile => "reference",
             Kind::Audiences
             | Kind::UseCases
             | Kind::Features
@@ -1517,7 +1560,10 @@ impl Page {
             | Kind::ReleaseFacetValue
             | Kind::Topics
             | Kind::Topic
-            | Kind::Catalog => "overview",
+            | Kind::Catalog
+            | Kind::Verification
+            | Kind::VerificationRun
+            | Kind::VerificationCoverage => "overview",
         }
     }
 
@@ -4046,6 +4092,9 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
             ("glossary", Kind::Glossary),
             ("topics", Kind::Topics),
             ("api", Kind::Api),
+            ("verification", Kind::Verification),
+            ("verification_run", Kind::VerificationRun),
+            ("verification_coverage", Kind::VerificationCoverage),
         ]
         .iter()
         .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
@@ -4150,6 +4199,7 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     connectors::pages(&mut ctx, &mut pages);
     about::pages(&mut ctx, &mut pages)?;
     pages.extend(catalog::pages(&mut ctx));
+    pages.extend(verification_site::overview(&ctx)?);
     nav::enrich(&mut ctx, &mut pages);
     catalog::backlinks(&ctx, &mut pages);
     // Reverse the typed Academy links into the source entities, including their simulations.
@@ -4431,7 +4481,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
                 .unwrap()
                 .to_string_lossy()
                 .replace('\\', "/");
-            if rel == "site/content/docs" {
+            if rel == "site/content/docs" || verification_site::built(&rel) {
                 continue;
             }
             if p.is_dir() {
@@ -4559,6 +4609,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             "faq",
             "glossary",
             "topics",
+            "verification",
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();
@@ -4670,6 +4721,10 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         }
         connectors::cards(&reg, lang, &mut write)?;
         catalog::cards(&reg, lang, &mut write)?;
+    }
+    // The run's own pages exist only in a build that has its report (verification_site.rs).
+    for (lang, name, kicker, title, sub) in verification_site::cards(&root.join("site"), &reg)? {
+        write(&lang, &name, &kicker, &title, &sub, &[])?;
     }
     Ok(n)
 }

@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 64
+count = 65
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -581,6 +581,15 @@ title = "Response received: your deliberate answer to the challenge"
 description = "Being online, reading mail or pushing a commit is recorded, but the plan never takes it as an answer. An automated link fetch is rejected outright."
 path = "en/activity/activity-ignored/"
 title = "Activity is recorded but confirms nothing"
+
+[[extra.groups]]
+at = "en/verification/"
+title = "Verification"
+
+[[extra.groups.items]]
+description = "What the tests and the coverage proved about the code of this site version: test results, file coverage, rules and invariants, or an honest “not measured”."
+path = "en/verification/"
+title = "Verification"
 
 [[extra.others]]
 description = "When silence counts, when the state is unknown, and why the plan would rather stop when in doubt."

@@ -27,7 +27,7 @@ items = ["use_cases", "simulate", "editor"]
 id = "learn"
 cs = "Nápověda a technické detaily"
 en = "Learn and reference"
-items = ["academy", "faq", "topics", "guide", "architecture", "api", "about"]
+items = ["academy", "faq", "topics", "guide", "architecture", "api", "verification", "about"]
 
 # Names the navigation uses where the visitor's word differs from the page's own title. The page
 # title stays searchable.

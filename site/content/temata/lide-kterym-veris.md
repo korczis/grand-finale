@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 125
+count = 126
 graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -890,6 +890,15 @@ title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
 description = "Po okně přátel plán spočítá, kolik různých přátel s různými klíči podepsalo „nezastihl/a“. Chybějící shoda nikdy nic nepovolí."
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+
+[[extra.groups]]
+at = "overeni/"
+title = "Ověření"
+
+[[extra.groups.items]]
+description = "Co testy a měření pokrytí doložily o kódu této verze webu: výsledky testů, pokrytí souborů a vazby na pravidla a invarianty, nebo poctivé „neměřeno“."
+path = "overeni/"
+title = "Ověření"
 
 [[extra.others]]
 description = "Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."

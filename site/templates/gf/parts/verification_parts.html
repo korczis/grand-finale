@@ -1,0 +1,14 @@
+{#- What a run measured and what it did not, and why: `parts` ([{id, state, reason}] of the report's completeness). A part nobody measured is said so, with its reason, and never counted as passed. -#}
+<section class="gf-section" aria-labelledby="parts-h" data-verification-parts>
+  <h2 id="parts-h" class="gf-h2 mb-3">{{ trans(key="verification_parts", lang=lang) }}</h2>
+  <div class="overflow-x-auto rounded-base border border-default">
+    <table class="w-full text-left text-base sm:text-sm text-body">
+      <thead class="bg-neutral-secondary-soft text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="verification_part", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="verification_state", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="verification_reason", lang=lang) }}</th></tr></thead>
+      <tbody>
+        {%- for p in parts %}
+        <tr class="border-t border-default bg-neutral-primary" data-part="{{ p.id }}" data-part-state="{{ p.state }}"><th scope="row" class="px-4 py-3 font-medium text-heading">{{ trans(key="verification_part_" ~ p.id, lang=lang) }}</th><td class="px-4 py-3">{% if p.state == "measured" %}{% set oc = "passed" %}{% elif p.state == "missing" %}{% set oc = "missing" %}{% else %}{% set oc = "not_measured" %}{% endif %}{% set ocl = trans(key="verification_state_" ~ p.state, lang=lang) %}{% include "gf/parts/outcome.html" %}</td><td class="px-4 py-3">{{ trans(key="verification_reason_" ~ p.reason, lang=lang) }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>

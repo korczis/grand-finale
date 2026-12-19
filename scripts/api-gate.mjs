@@ -68,7 +68,15 @@ export function check({ dir, site, content, scenarios, pageKinds }) {
     if (x.id) {
       const kind = pageKinds[x.kind];
       if (kind) expected.set(`${x.lang}/${kind}/${x.id}.json`, { rel, title: front.title, description: front.description, own: true });
-      else say(rel, `a page of kind ${x.kind} has an id and no kind of document`);
+      // A page that shows one part of a document the site publishes whole (a verification report)
+      // names that document and the part: `json = "verification/report.json#/tests/3"`.
+      else if (x.json) {
+        const [file, pointer = ''] = x.json.split('#');
+        const doc = fs.existsSync(path.join(dir, file)) ? JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) : undefined;
+        const part = pointer.split('/').slice(1).reduce((at, key) => at?.[key], doc);
+        if (part === undefined) say(rel, `its document ${x.json} is not in the site`);
+        else if (!(page(rel) ?? '').includes(`href="${site}${file}"`)) say(rel, `it does not point to its document ${file}`);
+      } else say(rel, `a page of kind ${x.kind} has an id and no kind of document`);
     }
   }
   for (const f of fs.readdirSync(scenarios).filter((n) => n.endsWith('.scenario.json'))) {

@@ -80,6 +80,18 @@ test('an entry without its document is refused, whatever kind it is', () => {
   finds(/the site has no API/, (t) => delete t.docs['index.json']);
 });
 
+test('a page that shows part of a document published whole points to that part', () => {
+  const part = (json, html = `<link href="${SITE}report.json"><main></main>`) => (t) => {
+    t.content['en/p.md'] = `+++\ntitle = "P"\n[extra]\nkind = "part"\nid = "p"\nlang = "en"\npath = "en/p/"\njson = "${json}"\n+++\n`;
+    t.pages['en/p/index.html'] = html;
+    t.pages['report.json'] = JSON.stringify({ tests: [{ id: 'a' }] });
+  };
+  assert.deepEqual(judged(part('report.json#/tests/0')).findings, []);
+  finds(/en\/p\/: its document report.json#\/tests\/1 is not in the site/, part('report.json#/tests/1'));
+  finds(/en\/p\/: its document gone.json is not in the site/, part('gone.json'));
+  finds(/en\/p\/: it does not point to its document report.json/, part('report.json', '<main></main>'));
+});
+
 test('a document that is not what the page says is refused', () => {
   const rule = (change) => (t) => change(t.docs['en/rules/r.json'], t);
   finds(/its title is not the page's/, rule((d) => { d.title = 'Other'; }));

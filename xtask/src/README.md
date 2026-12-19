@@ -42,6 +42,8 @@ description: "`cargo xtask <command>`: the repository's generators and gates."
 | [topics.rs](topics.rs) | Topics: the site's tags (`registry/topics.toml`). A topic names its rules and features; every other page inherits topics from the pages it links to, so no page is tagged by hand and a page that inherits none is refused. Each topic has a page pair with its pages and the moments of a run in which its rules decided. |
 | [util.rs](util.rs) | Writing generated files, or checking them for drift. |
 | [verification.rs](verification.rs) | Verification reports (`grand-finale.verification/v1`, ADR 0021): the result of one concrete CI run of the Rust suite, attached to the links the registries declare. |
+| [verification_site.rs](verification_site.rs) | The site's verification pages (ADR 0021, I0443): what one CI run of the Rust suite measured on the commit the site is built from, in the site's own shell and both languages. |
+| [verification_site_tests.rs](verification_site_tests.rs) | The verification pages from the fixture run the browser tests build too (tests/e2e/verification/): a test of every outcome, a missing report, a report of another commit, and the words, slugs and titles the pages are named by. |
 | [verification_tests.rs](verification_tests.rs) | The report end to end: every outcome, a missing report, a revision mismatch, the command line and the words GitHub shows. |
 
 <!-- readme-index:end -->

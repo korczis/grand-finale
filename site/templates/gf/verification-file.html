@@ -1,0 +1,61 @@
+{#- One measured file of a verification report (built by `cargo xtask verification site`, never
+    committed): its figures, the covered and uncovered stretches drawn along the file and listed,
+    each linked to its lines at the tested revision, its tests, the rules it implements and its
+    neighbours. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+{%- set f = ex.file %}
+<header class="mb-8">
+  <h1 class="gf-title break-all">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body wrap-anywhere">{{ ctx.description }}</p>
+  <p class="mt-4"><a href="{{ f.url }}" class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand hover:underline" data-pinned-source>{{ f.path }}</a></p>
+</header>
+<section aria-labelledby="figures-h" data-verification-file>
+  <h2 id="figures-h" class="gf-h2 mb-3">{{ trans(key="verification_coverage", lang=lang) }}</h2>
+  {% set rows = ex.ratios %}{% include "gf/parts/verification_ratios.html" %}
+</section>
+<section class="gf-section" aria-labelledby="strip-h" data-verification-strip>
+  <h2 id="strip-h" class="gf-h2 mb-3">{{ trans(key="verification_strip", lang=lang) }}</h2>
+  <figure class="gf-card">
+    <svg class="h-10 w-full" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="{{ trans(key='verification_strip', lang=lang) }}">
+      <rect x="0" y="0" width="100" height="10" class="text-neutral-tertiary" fill="currentColor"/>
+      {%- for s in ex.strip %}
+      <rect x="{{ s.x }}" y="0" width="{{ s.w }}" height="10" class="{% if s.covered %}text-fg-success-strong{% else %}text-fg-danger-strong{% endif %}" fill="currentColor" data-stretch="{% if s.covered %}covered{% else %}missed{% endif %}"/>
+      {%- endfor %}
+    </svg>
+  </figure>
+  <h3 class="mt-4 mb-2 text-lg font-bold text-heading">{{ trans(key="verification_missed", lang=lang) }}</h3>
+  {%- if ex.missed | length > 0 %}
+  <ul class="flex flex-wrap gap-2" data-missed>
+    {%- for s in ex.missed %}
+    <li><a href="{{ s.url }}" class="inline-flex min-h-11 items-center rounded-base border border-danger-subtle bg-danger-soft px-3 text-base font-medium text-fg-danger-strong hover:underline">{{ trans(key="verification_lines_range", lang=lang) }} {{ s.from }}{% if s.to != s.from %}–{{ s.to }}{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="text-base text-body" data-missed-none>{{ trans(key="verification_missed_none", lang=lang) }}</p>
+  {%- endif %}
+</section>
+{%- if ex.tests | length > 0 %}
+<section class="gf-section" aria-labelledby="tests-h" data-verification-file-tests>
+  <h2 id="tests-h" class="gf-h2 mb-3">{{ trans(key="verification_tests_in_file", lang=lang) }}</h2>
+  <ul class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
+    {%- for t in ex.tests %}
+    <li><a href="{{ base }}{{ t.path }}" class="flex min-h-11 flex-wrap items-center justify-between gap-2 p-4 hover:bg-neutral-secondary-soft"><span class="break-all font-medium text-fg-brand">{{ t.title }}</span>{% set oc = t.outcome %}{% set ocl = trans(key="verification_outcome_" ~ t.outcome, lang=lang) %}{% include "gf/parts/outcome.html" %}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+{%- if ex.rules | length > 0 %}
+{% set ltitle = trans(key="verification_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}
+{%- endif %}
+{% set rv = ex.revision %}{% set rn = ex.run %}
+<section class="gf-section" aria-labelledby="run-h">
+  <h2 id="run-h" class="gf-h2 mb-3"><a href="{{ base }}{{ ex.coverage_path }}" class="hover:underline">{{ trans(key="verification_coverage", lang=lang) }}</a></h2>
+  {% include "gf/parts/verification_revision.html" %}
+</section>
+<nav class="gf-section flex flex-wrap justify-between gap-3" aria-label="{{ trans(key='verification_files', lang=lang) }}">
+  {%- if ex.previous %}<a href="{{ base }}{{ ex.previous.path }}" rel="prev" class="inline-flex min-h-11 items-center gap-2 break-all rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft"><span aria-hidden="true">←</span> {{ ex.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {%- if ex.next %}<a href="{{ base }}{{ ex.next.path }}" rel="next" class="inline-flex min-h-11 items-center gap-2 break-all rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft">{{ ex.next.title }} <span aria-hidden="true">→</span></a>{% endif %}
+</nav>
+{% endblock content %}

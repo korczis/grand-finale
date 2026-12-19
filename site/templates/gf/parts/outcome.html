@@ -1,0 +1,7 @@
+{#- An outcome badge of a verification report: `oc` (passed, passed_after_retry, skipped, not_run, failed, missing or not_measured) and its label `ocl`; text and icon, never colour alone. -#}
+{%- if oc == "passed" %}{% set c = "bg-success-soft text-fg-success-strong border-success-subtle" %}{% set i = "M5 13l4 4L19 7" %}
+{%- elif oc == "failed" %}{% set c = "bg-danger-soft text-fg-danger-strong border-danger-subtle" %}{% set i = "M6 18 18 6M6 6l12 12" %}
+{%- elif oc == "passed_after_retry" %}{% set c = "bg-warning-soft text-fg-warning border-warning-subtle" %}{% set i = "M4 4v5h5M20 20v-5h-5M5 9a7 7 0 0 1 12-3l3 3M19 15a7 7 0 0 1-12 3l-3-3" %}
+{%- elif oc == "missing" %}{% set c = "bg-danger-soft text-fg-danger-strong border-danger-subtle" %}{% set i = "M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" %}
+{%- else %}{% set c = "bg-neutral-secondary-medium text-heading border-default" %}{% set i = "M8 12h8M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" %}{% endif -%}
+<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-base border px-2 py-0.5 text-sm font-medium {{ c }}" data-outcome="{{ oc }}"><svg class="h-4 w-4 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ i }}"/></svg>{{ ocl }}</span>

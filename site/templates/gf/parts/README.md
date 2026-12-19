@@ -23,6 +23,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [guide.html](guide.html) | The guide pages that link to this page (xtask/src/catalog.rs backlinks): one titled list per kind, read from `ex.guide`; nothing when no entry links here. |
 | [links.html](links.html) | A titled list of links, with an optional index for atlas ids and a short note. |
 | [moments.html](moments.html) | The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by gfCases (js/gf-sim.js) and opened on the first one. |
+| [outcome.html](outcome.html) | An outcome badge of a verification report: `oc` (passed, passed_after_retry, skipped, not_run, failed, missing or not_measured) and its label `ocl`; text and icon, never colour alone. |
 | [partner.html](partner.html) | The call for design partners (I0093, ADR 0013): a link to a public issue form on GitHub. |
 | [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |
 | [presence.html](presence.html) | Where each feature can be seen: `groups` holds lists of features, each with `presence` (a count and an address per surface); on a feature's own page it is that one feature. |
@@ -35,6 +36,12 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |
 | [tags.html](tags.html) | The page's topics (`ex.tags`, derived by xtask/src/topics.rs), each a link to its own page. |
 | [timeline.html](timeline.html) | The record of one run as one timeline (rule project.a-run-is-one-timeline): `ex.moments`, its moments in order, each with the steps it holds. |
+| [verification_bars.html](verification_bars.html) | Tests by outcome as horizontal bars: `bars` ([code, count]), `bar_max`, `bar_label` and `bar_kind`. |
+| [verification_counts.html](verification_counts.html) | Tests by outcome: `counts` ([code, count]), `total` and `doctests` (the outcome of the documentation tests), drawn as bars beside the table that carries the same figures. |
+| [verification_parts.html](verification_parts.html) | What a run measured and what it did not, and why: `parts` ([{id, state, reason}] of the report's completeness). |
+| [verification_percent.html](verification_percent.html) | Coverage in per cent as horizontal bars: `pbars` ([part, ratio or null]) and `bar_label`. |
+| [verification_ratios.html](verification_ratios.html) | Coverage figures as a table: `rows` ([part, ratio or null]); a ratio nobody measured reads "not measured", never 100 %. |
+| [verification_revision.html](verification_revision.html) | The facts a verification page states first: the tested revision (pinned), the run and when it ran, from `rv` (revision) and `rn` (run). |
 | [view_a4.html](view_a4.html) | The view `?view=a4`: the story on one printable sheet, with the button that prints it. |
 | [views.html](views.html) | The switch between the views of a page (`ex.views`), inside a gfViews component: tabs, and one select on a phone. |
 | [walks.html](walks.html) | Where the simulation shows this feature or connector: every scenario that names it, opened on the step that shows it, with what that run really covers (xtask/src/nav.rs: direct, explains or intended). |

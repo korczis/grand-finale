@@ -43,6 +43,7 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [terminal-session.json](terminal-session.json) | The terminal session the README's animated SVG and the landing's live terminal both play: real commands with their real closing lines (counts omitted so the recording stays true as the repository grows). |
 | [tools.test.mjs](tools.test.mjs) | The public tools over the built site (rule project.public-data-has-an-api): every tool does what its schemas say on every entry and every scenario, the command line gives the same digests, and no tool can reach further than its record. |
 | [typography.mjs](typography.mjs) | The site's typography, derived: typography.js (https://github.com/KyleAMathews/typography.js) over registry/typography.json writes site/styles/typography.gen.css. |
+| [verification-states.mjs](verification-states.mjs) | The site in each state its verification pages can be in (ADR 0021), for tests/e2e/verification.spec.mjs. |
 | [wiki-sync.sh](wiki-sync.sh) | Publish docs/wiki and the README tree's folder pages to the GitHub wiki: show each page's diff, apply only that diff, gate drift. |
 | [wiki-sync.test.sh](wiki-sync.test.sh) | Self-test of scripts/wiki-sync.sh and of `readme-index.mjs --wiki`, hermetic: a seeded local bare repository stands in for the GitHub wiki, so nothing is cloned or pushed over the network. |
 
