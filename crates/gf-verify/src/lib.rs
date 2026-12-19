@@ -6,11 +6,13 @@
 //! - [`junit`]: cargo-nextest JUnit.
 //! - [`coverage`]: cargo-llvm-cov JSON and LCOV exports of one instrumented run.
 //! - [`inventory`]: the nextest list, so a test that never ran is `not_run`.
+//! - [`compare`]: patch coverage, the coverage change and test changes against an exact base.
 //! - [`judge`]: the verdict from the expected matrix.
 //! - [`paths`]: repository-relative paths, or refusal.
 //! - [`validate`]: whole-report checks and the canonical digest.
 //! - [`limits`]: bounds on every input.
 
+pub mod compare;
 pub mod coverage;
 pub mod inventory;
 pub mod judge;

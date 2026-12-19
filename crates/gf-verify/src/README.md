@@ -13,6 +13,7 @@ Grand Finale verification reports (ADR 0018): the `grand-finale.verification/v1`
 
 | File | What it is |
 |---|---|
+| [compare.rs](compare.rs) | A head report against its base: patch coverage, the coverage change and the test changes. |
 | [coverage.rs](coverage.rs) | Rust coverage from cargo-llvm-cov, read as untrusted data. |
 | [inventory.rs](inventory.rs) | What nextest was asked to run (`cargo nextest list --message-format json`), so that a test it never reached is `not_run`, not absent, and an ignored test is listed as skipped. |
 | [judge.rs](judge.rs) | The verdict of one report, decided from its expected matrix (ADR 0018). |
