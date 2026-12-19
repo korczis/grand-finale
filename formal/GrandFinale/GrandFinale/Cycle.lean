@@ -155,14 +155,25 @@ theorem settled_got {chs : List Ident} {a b limit now : Instant} {early : List E
         · simp only [List.mem_singleton] at h'; subst h'; exact Or.inr List.mem_cons_self
       · exact Or.inr (List.mem_cons_of_mem _ h')
 
-theorem windowStep_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c : Ident} {d : Span} {req mh : Nat}
+/-- What a window has heard changes neither invariant: no challenge gets another nonce or purpose. -/
+theorem inv_hears {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} (c : Ident) (l : List Entry)
+    (h : Inv cfg k base s) : Inv cfg k base (s.hears c l) := by
+  refine ⟨⟨h.1.path, h.1.attests, ?_⟩, h.2⟩
+  intro c' ch hm
+  obtain ⟨⟨c₀, ch₀⟩, hm₀, heq⟩ := List.mem_map.mp hm
+  have hold := h.1.challenges c₀ ch₀ hm₀
+  by_cases hc : (c₀ == c) = true
+  · simp only [hc, ite_true, Prod.mk.injEq] at heq
+    obtain ⟨rfl, rfl⟩ := heq; exact hold
+  · simp only [hc] at heq
+    obtain ⟨rfl, rfl⟩ := heq; exact hold
+
+theorem windowOver_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c : Ident} {ch : ChallengeInfo}
+    {d : Span} {req mh : Nat}
     {n : Node} (hn : cfg.plan.node? s.node = some n) (hsp : n.spec = .window c d req mh)
-    (h : Inv cfg k base s) : Inv cfg k base (windowStep cfg k s c d req mh).state := by
-  unfold windowStep; dsimp only
-  split
-  · exact inv_routeUnknown h
-  · rename_i ch hch
-    split
+    (h : Inv cfg k base s) : Inv cfg k base (windowOver cfg k s ch d req mh).state := by
+  unfold windowOver; dsimp only
+  · split
     · exact h
     · exact inv_advance h (stepOK_trivial (Or.inl (by simp)) (Or.inr (by simp)))
     · split
@@ -192,6 +203,14 @@ theorem windowStep_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c : 
                   simp only [List.not_mem_nil, false_or] at this
                   exact (List.mem_filter.mp this).1
               · exact inv_advance h (stepOK_trivial (Or.inl (by simp)) (Or.inr (by simp)))
+
+theorem windowStep_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c : Ident} {d : Span} {req mh : Nat}
+    {n : Node} (hn : cfg.plan.node? s.node = some n) (hsp : n.spec = .window c d req mh)
+    (h : Inv cfg k base s) : Inv cfg k base (windowStep cfg k s c d req mh).state := by
+  unfold windowStep; dsimp only
+  split
+  · exact inv_routeUnknown h
+  · exact windowOver_inv hn hsp (inv_hears _ _ h)
 
 theorem branchStep_inv {cfg : Cfg} {k m : Nat} {base : List Intent} {s : St} {rs : List Ident} (h : Inv cfg k base s) :
     Inv cfg k base (branchStep cfg k m s rs).state := by
@@ -443,12 +462,11 @@ theorem vouch_unlessWithdrawn {cfg : Cfg} {vs ws : List Vouched} {l : List Entry
   · exact hr
   · exact hs
 
-theorem windowStep_vouch {cfg : Cfg} {vs : List Vouched} {k : Nat} {s : St} {c : Ident} {d : Span} {req mh : Nat}
+theorem windowOver_vouch {cfg : Cfg} {vs : List Vouched} {k : Nat} {s : St} {c : Ident} {ch : ChallengeInfo}
+    {d : Span} {req mh : Nat}
     {n : Node} (hn : cfg.plan.node? s.node = some n) (hsp : n.spec = .window c d req mh)
-    (h : VouchInv cfg vs s) : VouchInv cfg vs (windowStep cfg k s c d req mh).state := by
-  unfold windowStep; dsimp only
-  split
-  · exact vouch_routeUnknown h
+    (h : VouchInv cfg vs s) : VouchInv cfg vs (windowOver cfg k s ch d req mh).state := by
+  unfold windowOver; dsimp only
   · split
     · exact h
     · exact vouch_advance h (Or.inr (by simp))
@@ -472,6 +490,14 @@ theorem windowStep_vouch {cfg : Cfg} {vs : List Vouched} {k : Nat} {s : St} {c :
                 · obtain ⟨v, hv, hrest⟩ := h.2 x hx hk he
                   exact ⟨v, List.mem_cons_of_mem _ hv, hrest⟩
               · exact vouch_advance h (Or.inr (by simp))
+
+theorem windowStep_vouch {cfg : Cfg} {vs : List Vouched} {k : Nat} {s : St} {c : Ident} {d : Span} {req mh : Nat}
+    {n : Node} (hn : cfg.plan.node? s.node = some n) (hsp : n.spec = .window c d req mh)
+    (h : VouchInv cfg vs s) : VouchInv cfg vs (windowStep cfg k s c d req mh).state := by
+  unfold windowStep; dsimp only
+  split
+  · exact vouch_routeUnknown h
+  · exact windowOver_vouch hn hsp (vouch_same h rfl rfl)
 
 /-- The step function keeps what every elapsed window stands on. -/
 theorem stepNode_vouch {cfg : Cfg} {vs : List Vouched} {k m : Nat} {s : St} (h : VouchInv cfg vs s) :
