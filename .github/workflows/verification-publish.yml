@@ -1,0 +1,62 @@
+# Publish a finished CI run's verification report as a check run (ADR 0021). It runs from the
+# default branch with a token that can write checks, and never checks out or runs the code of the
+# run it reports on, so a pull request from a fork cannot reach that token: the run's artifact is
+# read as data by this branch's xtask, which refuses a report of another run or another commit.
+name: verification-publish
+
+on:
+  workflow_run:
+    workflows: [ci, pages]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+
+jobs:
+  check:
+    if: github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - name: The default branch (trusted code only)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: The run's report, as data
+        id: artifact
+        # A pages run on a pull request has no report (its engine job runs on main only).
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-report
+          path: ${{ runner.temp }}/verification
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Toolchain (rust-toolchain.toml)
+        if: steps.artifact.outcome == 'success'
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@v4
+        if: steps.artifact.outcome == 'success'
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: publish-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+
+      - name: Check run on the commit the run tested
+        if: steps.artifact.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          cargo xtask verification check-run \
+            --report "$RUNNER_TEMP/verification/report.json" \
+            --run-id "$RUN_ID" --head-sha "$HEAD_SHA" > "$RUNNER_TEMP/check.json"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input "$RUNNER_TEMP/check.json" --jq '.html_url'

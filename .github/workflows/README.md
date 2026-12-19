@@ -16,5 +16,6 @@ GitHub Actions: the Pages workflow builds, gates and deploys the site.
 | [ci.yml](ci.yml) | The Rust gates: format, lint, tests, the MSRV, the browser build, generated-file drift and every fixture scenario. |
 | [lean.yml](lean.yml) | The formal model: build the Lean 4 proofs of INV-001 to INV-015, audit their axioms and validate formal/invariants.toml. |
 | [pages.yml](pages.yml) | Build, gate, deploy and verify the site on GitHub Pages. |
+| [verification-publish.yml](verification-publish.yml) | Publish a finished CI run's verification report as a check run (ADR 0021). |
 
 <!-- readme-index:end -->
