@@ -10,6 +10,7 @@ Every effect is simulated. Product story:
 - [[One Plan in Browser and CLI]]
 - [[Build and Verify]]
 - [[Testing and Reproduction]]
+- [[Verification Reports]]
 
 **Engine**
 - [[Plan Schema]]

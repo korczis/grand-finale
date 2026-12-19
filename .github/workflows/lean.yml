@@ -1,13 +1,12 @@
 # The formal model: build the Lean 4 proofs of INV-001 to INV-015, audit their axioms and validate
 # formal/invariants.toml. The Lean toolchain comes from formal/GrandFinale/lean-toolchain (elan
-# reads it), so CI and local builds use one pin. A pull request runs it only when formal/ or this
-# file changes; on main the Pages workflow calls it before every deploy (I0059).
+# reads it), so CI and local builds use one pin. The Pages workflow calls it for every pull request
+# and every push to main, before every deploy (I0059), so every verification report holds the
+# proofs of the commit it describes (I0432).
 name: lean
 
 on:
   workflow_call:
-  pull_request:
-    paths: ['formal/**', '.github/workflows/lean.yml']
   workflow_dispatch:
 
 permissions:
@@ -25,14 +24,14 @@ jobs:
       run:
         working-directory: formal/GrandFinale
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
 
       - name: Cache the Lean toolchain
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.elan
           key: elan-${{ runner.os }}-${{ hashFiles('formal/GrandFinale/lean-toolchain') }}
@@ -48,14 +47,32 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
 
-      - name: lake build
+      - name: Rust toolchain (rust-toolchain.toml), for cargo xtask
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: lean-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+
+      # lake build, then the axiom audit, the sources and the invariant table (formal/check.py
+      # --json), one result per theorem. A failed build or check fails the step.
+      - name: lake build and check.py (cargo xtask verify run --step lean)
+        working-directory: .
         run: |
           lean --version
-          time lake build
+          cargo xtask verify run --step lean
 
-      - name: Axiom audit, sources and invariant table
-        working-directory: formal
-        run: python3 check.py
+      - name: Keep the producer's output for the report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verification-raw-lean
+          path: target/verification/raw/
+          if-no-files-found: ignore
 
       - name: The check refuses what it exists for
         working-directory: formal

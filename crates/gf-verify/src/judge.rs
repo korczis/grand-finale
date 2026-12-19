@@ -127,6 +127,22 @@ pub fn judge(report: &Report) -> Judgement {
     j
 }
 
+/// A GitHub check run's conclusion and title for a verdict. Only a passed report is a success; an
+/// incomplete one asks for action, so a required check never reads it as green.
+pub fn check_run(c: Completeness) -> (&'static str, &'static str) {
+    match c {
+        Completeness::Passed => (
+            "success",
+            "Passed: every expected producer ran and nothing failed",
+        ),
+        Completeness::Failed => ("failure", "Failed: a test, proof or producer failed"),
+        Completeness::Incomplete => (
+            "action_required",
+            "Incomplete: expected evidence is missing; this is not a pass",
+        ),
+    }
+}
+
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
@@ -206,6 +222,15 @@ pub(crate) mod tests {
     }
 
     use Outcome::*;
+
+    #[test]
+    fn only_a_passed_report_is_a_successful_check() {
+        assert_eq!(check_run(Completeness::Passed).0, "success");
+        assert_eq!(check_run(Completeness::Failed).0, "failure");
+        let (conclusion, title) = check_run(Completeness::Incomplete);
+        assert_eq!(conclusion, "action_required");
+        assert!(title.contains("not a pass"));
+    }
 
     #[test]
     fn everything_complete_and_passing_is_passed_and_flaky_is_listed() {

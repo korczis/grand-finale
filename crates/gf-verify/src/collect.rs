@@ -229,18 +229,31 @@ pub fn run(e: &Expected, step: Option<&Step>, ctx: &Context) -> ProducerRun {
         r.problems
             .push("the producer exited 0 and reported failed tests".into());
     }
-    if r.state == RunState::Complete
-        && r.exit_code.is_some_and(|c| c != 0)
-        && !failed
-        && !r.tests.is_empty()
-    {
-        r.state = RunState::Partial;
-        r.problems.push(format!(
-            "the producer exited {} with no failed test",
-            r.exit_code.unwrap_or(0)
-        ));
+    // A command of this producer that failed while no test failed left the run unexplained: it is
+    // partial, never a pass. The tests of a failed run already decide the verdict.
+    if r.state == RunState::Complete && !failed {
+        for label in commands(e.adapter) {
+            if let Some(code) = exit(label).filter(|c| *c != 0) {
+                r.state = RunState::Partial;
+                r.problems
+                    .push(format!("{label} exited {code} with no failed test"));
+            }
+        }
     }
     r
+}
+
+/// The commands of a step whose exit belongs to a producer. Coverage leaves out the test run:
+/// its failed tests are the test producer's verdict, and its profiles are still measured.
+fn commands(adapter: Adapter) -> &'static [&'static str] {
+    match adapter {
+        Adapter::NextestJunit => &["list", "test"],
+        Adapter::LlvmCov => &["clean", "json", "lcov"],
+        Adapter::FormalCheck => &["build", "check"],
+        Adapter::ScenarioCheck => &["scenarios", "safety"],
+        Adapter::PlaywrightJson => &["test"],
+        Adapter::ExitStatus => &["check"],
+    }
 }
 
 /// Every expectation's run, in the matrix's order.
@@ -461,10 +474,33 @@ mod tests {
             &ctx(),
         );
         assert_eq!(crashed.state, RunState::Partial);
-        assert_eq!(
-            crashed.problems,
-            ["the producer exited 9 with no failed test"]
+        assert_eq!(crashed.problems, ["test exited 9 with no failed test"]);
+        // A command beside the main one counts too: the list, here, failed while every test passed.
+        let listed = run(
+            &tests,
+            Some(&step(
+                &[("list", 2), ("test", 0)],
+                &[("junit.xml", passing), ("list.json", list)],
+            )),
+            &ctx(),
         );
+        assert_eq!(listed.state, RunState::Partial);
+        assert_eq!(listed.problems, ["list exited 2 with no failed test"]);
+    }
+
+    #[test]
+    fn each_producer_owns_its_commands() {
+        let all = [
+            ("nextest-junit", &["list", "test"][..]),
+            ("llvm-cov", &["clean", "json", "lcov"]),
+            ("formal-check", &["build", "check"]),
+            ("scenario-check", &["scenarios", "safety"]),
+            ("playwright-json", &["test"]),
+            ("exit-status", &["check"]),
+        ];
+        for (name, want) in all {
+            assert_eq!(commands(Adapter::named(name).unwrap()), want, "{name}");
+        }
     }
 
     #[test]

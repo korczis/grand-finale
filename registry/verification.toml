@@ -21,7 +21,7 @@ cargo-nextest = "0.9.154"
 cargo-llvm-cov = "0.9.1"
 
 [coverage]
-scope = "the Rust workspace except gf-wasm: unit, integration and property tests of one nextest run under cargo-llvm-cov, dev profile"
+scope = "the whole Rust workspace: unit, integration and property tests of one nextest run under cargo-llvm-cov, dev profile"
 included = ["crates/", "xtask/"]
 excluded = []
 branches_because = "stable rustc instruments no branches; cargo-llvm-cov reports 0 of 0, which is not a measurement"

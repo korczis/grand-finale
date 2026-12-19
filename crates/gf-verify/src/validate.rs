@@ -259,6 +259,51 @@ pub fn digest(report: &Report) -> Result<String, String> {
     canonical::digest_value(&value).map_err(|e| e.0)
 }
 
+/// What a publisher may act on, once a report written by untrusted code is shown to be the one
+/// GitHub says its run produced.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Trusted {
+    /// The pull request to comment on, when the run was for one.
+    pub pull_request: Option<u64>,
+    /// The commit the producers tested (for a pull request, GitHub's merge commit).
+    pub tested_sha: String,
+    /// The pull request's base, whose report the coverage change is computed against.
+    pub base_sha: Option<String>,
+}
+
+/// Checks a report against what the publisher knows from GitHub itself: the repository, the run
+/// that triggered it and that run's head commit. Every problem is named; any one refuses it.
+pub fn trusted(
+    report: &Report,
+    repository: &str,
+    run_id: u64,
+    head_sha: &str,
+) -> Result<Trusted, Vec<String>> {
+    let mut problems = validate(report);
+    if report.source.repository != repository {
+        problems.push(format!(
+            "the report names another repository than {repository}"
+        ));
+    }
+    match (&report.execution.origin, &report.execution.ci) {
+        (Origin::Ci, Some(ci)) if ci.run_id == run_id => {}
+        _ => problems.push(format!("the report is not of CI run {run_id}")),
+    }
+    let pr = report.source.pull_request.as_ref();
+    let head = pr.map_or(report.source.sha.as_str(), |p| p.head_sha.as_str());
+    if head != head_sha {
+        problems.push(format!("the report tested another head than {head_sha}"));
+    }
+    if !problems.is_empty() {
+        return Err(problems);
+    }
+    Ok(Trusted {
+        pull_request: pr.map(|p| p.number),
+        tested_sha: report.source.sha.clone(),
+        base_sha: pr.map(|p| p.base_sha.clone()),
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -478,6 +523,69 @@ mod tests {
         says(&r, "address");
         r.execution.origin = Origin::Local;
         says(&r, "names its CI run");
+    }
+
+    #[test]
+    fn a_publisher_trusts_only_the_run_and_head_github_names() {
+        let mut r = valid();
+        r.runs[0].tests[1].outcome = Outcome::Passed;
+        r.execution.origin = Origin::Ci;
+        r.execution.ci = Some(CiRun {
+            run_id: 7,
+            attempt: 1,
+            workflow: "pages".into(),
+            job: "report".into(),
+            event: "push".into(),
+            url: run_url("korczis/grand-finale", 7, 1),
+        });
+        let sha = r.source.sha.clone();
+        assert_eq!(
+            trusted(&r, "korczis/grand-finale", 7, &sha),
+            Ok(Trusted {
+                pull_request: None,
+                tested_sha: sha.clone(),
+                base_sha: None
+            })
+        );
+        let refused = |r: &Report, repo: &str, id: u64, head: &str, what: &str| {
+            let problems = trusted(r, repo, id, head).unwrap_err();
+            assert!(
+                problems.iter().any(|p| p.contains(what)),
+                "{what:?} not in {problems:?}"
+            );
+        };
+        refused(&r, "someone/else", 7, &sha, "another repository");
+        refused(&r, "korczis/grand-finale", 8, &sha, "not of CI run 8");
+        refused(
+            &r,
+            "korczis/grand-finale",
+            7,
+            &"c".repeat(40),
+            "another head",
+        );
+        let mut local = r.clone();
+        local.execution.origin = Origin::Local;
+        local.execution.ci = None;
+        refused(&local, "korczis/grand-finale", 7, &sha, "not of CI run 7");
+        let mut invalid = r.clone();
+        invalid.schema = "other".into();
+        refused(&invalid, "korczis/grand-finale", 7, &sha, "schema");
+        // A pull request's head is its own head commit, not the merge commit that was tested.
+        let mut pr = r.clone();
+        pr.source.pull_request = Some(PullRequest {
+            number: 12,
+            head_sha: "d".repeat(40),
+            base_sha: "b".repeat(40),
+        });
+        assert_eq!(
+            trusted(&pr, "korczis/grand-finale", 7, &"d".repeat(40)),
+            Ok(Trusted {
+                pull_request: Some(12),
+                tested_sha: sha.clone(),
+                base_sha: Some("b".repeat(40))
+            })
+        );
+        refused(&pr, "korczis/grand-finale", 7, &sha, "another head");
     }
 
     #[test]

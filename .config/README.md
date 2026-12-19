@@ -13,6 +13,6 @@ description: "Tool configuration read from the repository root: the cargo-nextes
 
 | File | What it is |
 |---|---|
-| [nextest.toml](nextest.toml) | cargo-nextest profiles (ADR 0018). |
+| [nextest.toml](nextest.toml) | cargo-nextest profiles (ADR 0023). |
 
 <!-- readme-index:end -->

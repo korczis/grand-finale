@@ -60,8 +60,12 @@ whether a proof was checked. A visitor could not tell a test, a proof and a simu
    different kinds of evidence and are never added together. A proof is about the formal model. A
    scenario replays synthetic events with simulated effects. Neither is an observation of a real
    delivery.
-5. **Coverage is integer counts.** Lines come from LCOV, which is LLVM's own line algorithm, and
-   functions and regions from the JSON summary. No percentage is stored or averaged. Branches are
+5. **Coverage is integer counts.** Every executable line counts once. Lines come from LCOV's
+   records, which on this workspace equal the distinct lines of every code region and LLVM's own
+   line algorithm over each file's merged segments. llvm-cov's JSON line summary counts a line once
+   per function record that spans it (a closure, a file built as a binary and as its test harness),
+   so it is larger: 29 343 against 27 255 lines on 2026-12-19. The report names that difference.
+   Functions and regions come from the JSON summary. No percentage is stored or averaged. Branches are
    `not_measured`, with the reason, because stable rustc instruments none. Patch coverage counts the
    changed executable lines. The coverage change is computed only against a clean report of the
    exact base commit with the same scope; otherwise it is `unavailable`, with the reason.
@@ -76,6 +80,10 @@ whether a proof was checked. A visitor could not tell a test, a proof and a simu
 
 - A test that never ran is `not_run`, an ignored one is `skipped`, and a flaky one is listed. Their
   counts come from the producer's inventory, not from the results that arrived.
+- No gate gets weaker by moving to these producers. The `ci` nextest profile retries nothing, as
+  `cargo test` never did, so a test that fails once still fails the run instead of passing as
+  flaky. The tests run on the whole workspace, gf-wasm included. A Playwright retry exists only
+  against production, where it existed before.
 - `gf-verify` is held at 100 % of its lines under cargo-llvm-cov. Its verdict has property tests:
   the order of runs does not matter, and no failure hides behind a run state.
 - The publisher of pull request comments and of the report pages consumes these reports as data,

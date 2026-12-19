@@ -125,6 +125,7 @@ Nic neodejde: simulované účinky zůstanou v lokální schránce (outbox), a s
 
 | File | What it is |
 |---|---|
+| [overeni.md](overeni.md) | Jak se ověřuje Grand Finale: jeden příkaz spustí testy, pokrytí, kontrolu nejstarší verze Rustu, scénáře, důkazy a prohlížeč a zprávu posoudí podle předem deklarované matice. |
 | [slovnik.md](slovnik.md) | Slovník pojmů Grand Finale: český termín, anglický termín, který používá kód a web, a definice jednou větou. |
 
 <!-- readme-index:end -->

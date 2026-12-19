@@ -1,5 +1,8 @@
 // Production gets nothing a gate refused (I0059): the deploy of pages.yml needs the job that built
-// the site and every other workflow, each called from pages.yml, so it also runs once on main.
+// the site and every other workflow, each called from pages.yml on every event, so a change runs
+// each gate once, in one run whose verification report holds them all (I0432). A publisher (a
+// workflow_run workflow that deploys nothing) is no gate: it may only run from the default branch,
+// check out nothing else, keep no credentials and grant no write permission to the whole workflow.
 // Before, a deploy waited for the site alone, and a commit whose Rust tests or proofs failed could
 // still be served. The workflows are held to one plain form, so a way around it has to change a
 // line this test reads. What it cannot see: a re-run of an old run uses that commit's workflows, and
@@ -38,22 +41,34 @@ export function holes(files) {
   if (when(pages.deploy ?? '') !== ON_MAIN) out.push('deploy runs on another condition');
   for (const [id, text] of Object.entries(pages)) {
     const call = text.match(CALL);
-    if (call && when(text) !== ON_MAIN) out.push(`${id} calls ${call[1]} on another condition than deploy`);
+    if (call && when(text) !== undefined) out.push(`${id} can skip ${call[1]}`);
     // Only what checks production may come after the deploy; a gate never does.
     const after = needs(text).includes('deploy') && !call;
     if (id !== 'deploy' && !after && !waits.includes(id)) out.push(`deploy does not wait for ${id}`);
   }
   for (const [file, text] of Object.entries(texts)) {
     if (/continue-on-error/.test(text)) out.push(`${file} lets a failure pass`);
+    const head = text.split(/^jobs:/m)[0];
+    const deploysAny = /actions\/deploy-pages|github-pages/.test(text);
+    const publisher = file !== DEPLOY && !deploysAny && /^ {2}workflow_run:$/m.test(head)
+      && !/\b(push|pull_request|pull_request_target|workflow_call)\b/.test(head);
     for (const [id, job] of Object.entries(jobs(text))) {
       const deploys = /actions\/deploy-pages|github-pages/.test(job);
       if (deploys && !(file === DEPLOY && id === 'deploy')) out.push(`${file} deploys from ${id} too`);
-      if (file !== DEPLOY && when(job) !== undefined) out.push(`${file} can skip ${id}`);
+      if (file !== DEPLOY && !publisher && when(job) !== undefined) out.push(`${file} can skip ${id}`);
     }
     if (file === DEPLOY) continue;
+    if (publisher) {
+      if (/^\s+ref:/m.test(text)) out.push(`${file} checks out another commit`);
+      const checkouts = text.match(/uses: actions\/checkout@/g)?.length ?? 0;
+      const dropped = text.match(/persist-credentials: false/g)?.length ?? 0;
+      if (checkouts > dropped) out.push(`${file} keeps the checkout's credentials`);
+      if (!/^permissions:\n {2}contents: read\n(?! )/m.test(head)) out.push(`${file} grants more than read to every job`);
+      continue;
+    }
     if (!Object.values(pages).some((t) => t.match(CALL)?.[1] === file)) out.push(`${DEPLOY} does not call ${file}`);
     if (!/^ {2}workflow_call:$/m.test(text)) out.push(`${file} cannot be called`);
-    if (/\b(push|workflow_run)\b/.test(text.split(/^jobs:/m)[0])) out.push(`${file} runs by itself on main`);
+    if (/\b(push|workflow_run|pull_request|pull_request_target)\b/.test(head)) out.push(`${file} runs by itself`);
   }
   return out;
 }
@@ -69,7 +84,7 @@ test('a deploy waits for the site and for every workflow that judges a change', 
 // Most of these were found by a reviewer who tried to get a red gate past the first version.
 test('each way around a gate is named', () => {
   const files = read();
-  const NEEDS = 'needs: [site, engine, proofs]';
+  const NEEDS = 'needs: [site, engine, proofs, report]';
   const ship = (on) => `name: fast\n${on}jobs:\n  ship:\n    steps:\n      - uses: actions/deploy-pages@v4\n`;
   const change = (file, ...swaps) => holes({ ...files, [file]: swaps.reduce((text, [from, to]) => {
     assert.ok(text.includes(from), `${file} holds ${from}`);
@@ -78,21 +93,41 @@ test('each way around a gate is named', () => {
   const added = (name, text) => holes({ ...files, [name]: text });
   const names = (found, ...want) => assert.deepEqual(found, want);
 
-  names(change(DEPLOY, [NEEDS, 'needs: site']), 'deploy does not wait for engine', 'deploy does not wait for proofs');
-  names(change(DEPLOY, [NEEDS, 'needs: [site, proofs]'], ['  engine:\n', '  engine:\n    needs: deploy\n']), 'deploy does not wait for engine');
+  names(change(DEPLOY, [NEEDS, 'needs: site']), 'deploy does not wait for engine', 'deploy does not wait for proofs', 'deploy does not wait for report');
+  names(change(DEPLOY, [NEEDS, 'needs: [site, proofs, report]'], ['  engine:\n', '  engine:\n    needs: deploy\n']), 'deploy does not wait for engine');
   for (const other of ['always() && ', 'success() || ', '>-\n      always() && ']) {
     names(change(DEPLOY, [`${NEEDS}\n    if: `, `${NEEDS}\n    if: ${other}`]), 'deploy runs on another condition');
   }
-  names(change(DEPLOY, ['  engine:\n    if: github.ref', '  engine:\n    if: false && github.ref']), 'engine calls ci.yml on another condition than deploy');
+  names(change(DEPLOY, ['  engine:\n', `  engine:\n    if: ${ON_MAIN}\n`]), 'engine can skip ci.yml');
+  names(change(DEPLOY, ['  proofs:\n', '  proofs:\n    if: false\n']), 'proofs can skip lean.yml');
   names(change(DEPLOY, ['    uses: ./.github/workflows/ci.yml', '    # uses: ./.github/workflows/ci.yml\n    uses: ./.github/workflows/lean.yml']), 'pages.yml does not call ci.yml');
   names(change('ci.yml', ['  rust:\n', '  rust:\n    continue-on-error: true\n']), 'ci.yml lets a failure pass');
-  names(change('ci.yml', ['      - name: test\n', '      - name: test\n        continue-on-error: true\n']), 'ci.yml lets a failure pass');
+  names(change('ci.yml', ['      - name: test, coverage', '      - continue-on-error: true\n        name: test, coverage']), 'ci.yml lets a failure pass');
   names(change('ci.yml', ['  rust:\n', "  rust:\n    if: github.event_name == 'pull_request'\n"]), 'ci.yml can skip rust');
-  names(change('ci.yml', ['  workflow_call:\n', '  push:\n    branches: [main]\n']), 'ci.yml cannot be called', 'ci.yml runs by itself on main');
+  names(change('ci.yml', ['  workflow_call:\n', '  push:\n    branches: [main]\n']), 'ci.yml cannot be called', 'ci.yml runs by itself');
+  // A gate run by a pull request by itself runs twice per change and misses the report.
+  names(change('lean.yml', ['  workflow_call:\n', '  workflow_call:\n  pull_request:\n']), 'lean.yml runs by itself');
   for (const on of ['on:\n  push:\n    branches: [main]\n', 'on:\n  workflow_run:\n    workflows: [pages]\n']) {
-    names(added('fast.yml', ship(on)), 'fast.yml deploys from ship too', 'pages.yml does not call fast.yml', 'fast.yml cannot be called', 'fast.yml runs by itself on main');
+    names(added('fast.yml', ship(on)), 'fast.yml deploys from ship too', 'pages.yml does not call fast.yml', 'fast.yml cannot be called', 'fast.yml runs by itself');
   }
   for (const on of ['on: [pull_request]\n', '"on":\n  pull_request:\n']) {
-    names(added('new.yaml', `name: new\n${on}jobs:\n  a:\n    runs-on: x\n`), 'pages.yml does not call new.yaml', 'new.yaml cannot be called');
+    names(added('new.yaml', `name: new\n${on}jobs:\n  a:\n    runs-on: x\n`), 'pages.yml does not call new.yaml', 'new.yaml cannot be called', 'new.yaml runs by itself');
   }
+});
+
+test('a publisher runs only trusted code with what it needs', () => {
+  const files = read();
+  assert.ok(files['verification.yml'], 'the verification publisher exists');
+  const change = (...swaps) => holes({ ...files, 'verification.yml': swaps.reduce((text, [from, to]) => {
+    assert.ok(text.includes(from), `verification.yml holds ${from}`);
+    return text.replace(from, to);
+  }, files['verification.yml']) });
+  const names = (found, ...want) => assert.deepEqual(found, want);
+  const checkout = 'persist-credentials: false\n';
+  names(change([checkout, `${checkout}          ref: \${{ github.event.workflow_run.head_sha }}\n`]), 'verification.yml checks out another commit');
+  names(change([checkout, 'fetch-depth: 1\n']), "verification.yml keeps the checkout's credentials");
+  names(change(['permissions:\n  contents: read\n', 'permissions: write-all\n']), 'verification.yml grants more than read to every job');
+  names(change(['permissions:\n  contents: read\n', 'permissions:\n  contents: read\n  pull-requests: write\n']), 'verification.yml grants more than read to every job');
+  // Another trigger makes it a gate, which pages.yml must call and the deploy must wait for.
+  names(change(['  workflow_run:\n', '  pull_request_target:\n  workflow_run:\n']), 'verification.yml can skip publish', 'pages.yml does not call verification.yml', 'verification.yml cannot be called', 'verification.yml runs by itself');
 });

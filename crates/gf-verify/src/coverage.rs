@@ -236,9 +236,12 @@ pub fn read(json: &[u8], lcov_bytes: &[u8], scope: &Scope) -> Result<Read, Refus
     }
     let mut lines = lcov(text(lcov_bytes)?)?;
     let mut problems = Vec::new();
-    // Files whose JSON line summary differs from their LCOV line records. On this workspace the
-    // two exports of one profile disagreed for some files (measured 2026-12-19, I0432); the report
-    // counts the LCOV records, which say which lines ran, and names the difference once.
+    // Files whose JSON line summary differs from their LCOV line records. The LCOV records are
+    // each executable line once: on this workspace they equal the distinct lines of every code
+    // region, and LLVM's own line algorithm over the file's merged segments. The summary counts a
+    // line once per function record that spans it (a closure inside a function, a file built as a
+    // binary and as its test harness), so it is larger (29 343 against 27 255 lines, measured
+    // 2026-12-19, I0432). The report counts each line once and names the difference once.
     let mut differ: Vec<String> = Vec::new();
     let mut outside_root = 0;
     let mut files = Vec::new();
@@ -277,7 +280,7 @@ pub fn read(json: &[u8], lcov_bytes: &[u8], scope: &Scope) -> Result<Read, Refus
     }
     if let Some(first) = differ.first() {
         problems.push(format!(
-            "{} file(s), first {first}: llvm-cov's JSON line summary differs from its LCOV line records; lines are counted from LCOV",
+            "{} file(s), first {first}: llvm-cov's JSON line summary counts some lines more than once; each line is counted once, from LCOV",
             differ.len()
         ));
     }
@@ -440,7 +443,7 @@ mod tests {
             r.problems,
             vec![
                 "b.rs has a JSON summary and no LCOV line counts".to_string(),
-                "1 file(s), first a.rs: llvm-cov's JSON line summary differs from its LCOV line records; lines are counted from LCOV".to_string(),
+                "1 file(s), first a.rs: llvm-cov's JSON line summary counts some lines more than once; each line is counted once, from LCOV".to_string(),
                 "LCOV counts a file the JSON summary does not hold (7 bytes of path)".to_string(),
             ]
         );

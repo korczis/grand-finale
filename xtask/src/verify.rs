@@ -250,6 +250,9 @@ fn execution(repository: &str, tools: BTreeMap<String, String>, started: i64) ->
 #[serde(deny_unknown_fields)]
 pub struct StepRecord {
     pub step: String,
+    /// The checkout the step ran in: producers write absolute paths, and collect makes them
+    /// relative to this root, which in CI is another job's folder.
+    pub root: String,
     pub exits: BTreeMap<String, i32>,
     pub versions: BTreeMap<String, String>,
     pub started_ms: i64,
@@ -377,10 +380,14 @@ fn run_step(root: &Path, raw: &Path, step: &str) -> Result<StepRecord, String> {
     let out = |name: &str| dir.join(name).to_string_lossy().to_string();
     let mut record = StepRecord {
         step: step.into(),
+        root: root.to_string_lossy().to_string(),
         started_ms: now_ms(),
         ..Default::default()
     };
-    let workspace = ["--workspace", "--exclude", "gf-wasm", "--locked"];
+    // The tests run on every crate, as `cargo test --workspace` did. The MSRV check leaves out
+    // gf-wasm, as CI's msrv job always has: it is built for the browser with the pinned toolchain.
+    let workspace = ["--workspace", "--locked"];
+    let msrv_workspace = ["--workspace", "--exclude", "gf-wasm", "--locked"];
     let mut cmds: Vec<Cmd> = Vec::new();
     match step {
         "rust" => {
@@ -473,7 +480,11 @@ fn run_step(root: &Path, raw: &Path, step: &str) -> Result<StepRecord, String> {
                 version_of(root, &["cargo", &msrv, "--version"]),
             );
             cmds.push(Cmd {
-                argv: line(&[&["cargo", &msrv, "check"], &workspace, &["--all-targets"]]),
+                argv: line(&[
+                    &["cargo", &msrv, "check"],
+                    &msrv_workspace,
+                    &["--all-targets"],
+                ]),
                 ..cmd("check", root, &["cargo"])
             });
         }
@@ -512,17 +523,8 @@ fn run_step(root: &Path, raw: &Path, step: &str) -> Result<StepRecord, String> {
             if !root.join("site/public/index.html").exists() {
                 return Err("the browser step tests the built site: run `node scripts/site-build.mjs` first".into());
             }
-            let mut test = cmd(
-                "test",
-                root,
-                &[
-                    "npx",
-                    "playwright",
-                    "test",
-                    "-c",
-                    "tests/e2e/playwright.config.mjs",
-                ],
-            );
+            // package.json's own script, the one CI and a developer run.
+            let mut test = cmd("test", root, &["npm", "run", "--silent", "test:e2e"]);
             test.env
                 .push(("GF_REPORT_JSON".into(), out("playwright.json")));
             cmds.push(test);
@@ -559,6 +561,8 @@ fn run_step(root: &Path, raw: &Path, step: &str) -> Result<StepRecord, String> {
 /// The steps found under a raw folder, the producer versions they reported, and the earliest start.
 struct Found {
     steps: BTreeMap<String, Step>,
+    /// The checkout each step ran in.
+    roots: BTreeMap<String, String>,
     tools: BTreeMap<String, String>,
     started: i64,
 }
@@ -566,11 +570,13 @@ struct Found {
 /// Reads every step folder under `raw`.
 fn read_steps(raw: &Path) -> Result<Found, String> {
     let mut steps = BTreeMap::new();
+    let mut roots = BTreeMap::new();
     let mut tools = BTreeMap::new();
     let mut started = i64::MAX;
     let Ok(entries) = std::fs::read_dir(raw) else {
         return Ok(Found {
             steps,
+            roots: BTreeMap::new(),
             tools,
             started: now_ms(),
         });
@@ -593,6 +599,7 @@ fn read_steps(raw: &Path) -> Result<Found, String> {
                 files.insert(name, std::fs::read(f.path()).map_err(|e| e.to_string())?);
             }
         }
+        roots.insert(record.step.clone(), record.root.clone());
         for (k, v) in &record.versions {
             tools.insert(k.clone(), v.clone());
         }
@@ -612,6 +619,7 @@ fn read_steps(raw: &Path) -> Result<Found, String> {
     };
     Ok(Found {
         steps,
+        roots,
         tools,
         started,
     })
@@ -622,6 +630,7 @@ pub fn collect_into(root: &Path, out: &Path) -> Result<(Report, judge::Judgement
     let (m, expected) = matrix(root)?;
     let Found {
         steps,
+        roots,
         tools,
         started,
     } = read_steps(&out.join("raw"))?;
@@ -644,7 +653,18 @@ pub fn collect_into(root: &Path, out: &Path) -> Result<(Report, judge::Judgement
             branches_because: m.coverage.branches_because.clone(),
         },
     };
-    let runs = collect::runs(&expected, &steps, &ctx);
+    // Each producer's paths are made relative to the checkout its step ran in.
+    let runs = expected
+        .iter()
+        .map(|e| {
+            let mut ctx = ctx.clone();
+            if let Some(r) = roots.get(&e.step) {
+                ctx.root = r.clone();
+                ctx.coverage.root = r.clone();
+            }
+            collect::run(e, steps.get(&e.step), &ctx)
+        })
+        .collect();
     let report = Report {
         schema: SCHEMA.into(),
         execution: execution(&source.repository, tools, started),
@@ -681,8 +701,16 @@ fn flag<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
         .map(String::as_str)
 }
 
+/// A report read as untrusted data: bounded in size before it is parsed.
 fn read_report(path: &str) -> Result<Report, String> {
-    let text = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+    let bytes = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+    if bytes.len() > gf_verify::limits::INPUT_BYTES {
+        return Err(format!(
+            "{path}: larger than {} bytes",
+            gf_verify::limits::INPUT_BYTES
+        ));
+    }
+    let text = String::from_utf8(bytes).map_err(|_| format!("{path}: not UTF-8"))?;
     serde_json::from_str(&text).map_err(|e| format!("{path}: {e}"))
 }
 
@@ -714,25 +742,68 @@ fn print_verdict(j: &judge::Judgement, out: &Path) {
     println!("verify: report in {}", out.display());
 }
 
+/// `key=value` lines for `$GITHUB_OUTPUT`. Every value is a number, a validated commit or a fixed
+/// text, so none can carry a newline into the file.
+fn outputs(t: &validate::Trusted, j: &judge::Judgement) -> String {
+    let (conclusion, title) = judge::check_run(j.completeness);
+    format!(
+        "pull_request={}\ntested_sha={}\nbase_sha={}\nconclusion={conclusion}\ntitle={title}\n",
+        t.pull_request.map(|n| n.to_string()).unwrap_or_default(),
+        t.tested_sha,
+        t.base_sha.clone().unwrap_or_default(),
+    )
+}
+
+/// GitHub keeps a comment to 65 536 characters; a longer summary is cut at a line, and says so.
+pub const COMMENT_BYTES: usize = 60_000;
+
+fn bounded_comment(text: String) -> String {
+    if text.len() <= COMMENT_BYTES {
+        return text;
+    }
+    let mut cut = COMMENT_BYTES;
+    while !text.is_char_boundary(cut) {
+        cut -= 1;
+    }
+    let end = text[..cut].rfind('\n').map_or(cut, |i| i + 1);
+    format!(
+        "{}\n_The summary is cut at {COMMENT_BYTES} bytes; the whole report is the run's verification-report artifact._\n",
+        &text[..end]
+    )
+}
+
 /// `cargo xtask verify ...`; the exit code is 1 for a failed or invalid report.
 pub fn main(root: &Path, args: &[String]) -> Result<bool, String> {
     let out = flag(args, "--out").map_or_else(|| root.join("target/verification"), PathBuf::from);
     match args.first().map(String::as_str) {
         Some("run") => {
             let (m, _) = matrix(root)?;
-            let tools = check_pins(root, &m)?;
             let chosen: Vec<String> = match flag(args, "--step") {
                 Some(list) => list.split(',').map(str::to_string).collect(),
                 None => STEPS.iter().map(|s| s.to_string()).collect(),
             };
-            std::fs::create_dir_all(out.join("raw")).map_err(|e| e.to_string())?;
-            for step in &chosen {
-                run_step(root, &out.join("raw"), step)?;
+            // The pinned cargo tools are the Rust step's producers; other steps need none.
+            if chosen.iter().any(|s| s == "rust") {
+                let tools = check_pins(root, &m)?;
+                eprintln!("verify: pinned tools {tools:?}");
             }
-            eprintln!("verify: pinned tools {tools:?}");
+            std::fs::create_dir_all(out.join("raw")).map_err(|e| e.to_string())?;
+            let mut failed_commands = Vec::new();
+            for step in &chosen {
+                let record = run_step(root, &out.join("raw"), step)?;
+                for (label, code) in record.exits.iter().filter(|(_, c)| **c != 0) {
+                    failed_commands.push(format!("{step}/{label} exited {code}"));
+                }
+            }
             let (_, j) = collect_into(root, &out)?;
             print_verdict(&j, &out);
-            Ok(j.completeness != gf_verify::model::Completeness::Failed)
+            // A gate never gets weaker than the commands it runs: any command that failed fails
+            // the run, whatever the report could read.
+            for f in &failed_commands {
+                println!("  command failed: {f}");
+            }
+            Ok(failed_commands.is_empty()
+                && j.completeness != gf_verify::model::Completeness::Failed)
         }
         Some("collect") => {
             let (_, j) = collect_into(root, &out)?;
@@ -751,6 +822,21 @@ pub fn main(root: &Path, args: &[String]) -> Result<bool, String> {
                 print_verdict(&judge::judge(&report), Path::new(path));
             }
             Ok(problems.is_empty())
+        }
+        Some("trust") => {
+            // The publisher's check of a report from an untrusted run: it prints the GitHub outputs
+            // the publisher acts on, or refuses with every problem named.
+            let path = args.get(1).ok_or("verify trust <report.json> --repository <owner/name> --run-id <id> --head-sha <sha>")?;
+            let report = read_report(path)?;
+            let repository = flag(args, "--repository").ok_or("--repository is required")?;
+            let run_id = flag(args, "--run-id")
+                .and_then(|v| v.parse().ok())
+                .ok_or("--run-id <number> is required")?;
+            let head = flag(args, "--head-sha").ok_or("--head-sha is required")?;
+            let t = validate::trusted(&report, repository, run_id, head)
+                .map_err(|p| format!("{path} is not trusted:\n  {}", p.join("\n  ")))?;
+            print!("{}", outputs(&t, &judge::judge(&report)));
+            Ok(true)
         }
         Some("summarize") => {
             let path = args.get(1).ok_or("verify summarize <report.json>")?;
@@ -784,7 +870,13 @@ pub fn main(root: &Path, args: &[String]) -> Result<bool, String> {
             };
             let j = judge::judge(&report);
             let digest = validate::digest(&report)?;
-            let text = markdown::summary(&report, &j, &digest, comparison.as_ref().map(|(c, p)| (c, p)), flag(args, "--url"));
+            let text = bounded_comment(markdown::summary(
+                &report,
+                &j,
+                &digest,
+                comparison.as_ref().map(|(c, p)| (c, p)),
+                flag(args, "--url"),
+            ));
             match flag(args, "--out") {
                 Some(file) => std::fs::write(file, text).map_err(|e| format!("{file}: {e}"))?,
                 None => print!("{text}"),
@@ -826,6 +918,51 @@ mod tests {
                 ("C".into(), "it's".into())
             ]
         );
+    }
+
+    #[test]
+    fn a_long_comment_is_cut_at_a_line_and_says_so() {
+        assert_eq!(bounded_comment("short\n".into()), "short\n");
+        let long = "ab\n".repeat(COMMENT_BYTES);
+        let cut = bounded_comment(long);
+        assert!(cut.len() < COMMENT_BYTES + 200);
+        assert!(cut.ends_with("verification-report artifact._\n"));
+        assert!(cut.contains("ab\n\n_The summary is cut"));
+        // A multi-byte character at the bound is never split.
+        let wide = "\u{17e}".repeat(COMMENT_BYTES);
+        assert!(bounded_comment(wide).starts_with('\u{17e}'));
+    }
+
+    #[test]
+    fn the_outputs_carry_no_newline_from_the_report() {
+        let t = validate::Trusted {
+            pull_request: Some(3),
+            tested_sha: "a".repeat(40),
+            base_sha: Some("b".repeat(40)),
+        };
+        let j = judge::Judgement {
+            completeness: gf_verify::model::Completeness::Incomplete,
+            missing: vec![],
+            incomplete: vec![],
+            failed: vec![],
+            broken: vec![],
+            flaky: vec![],
+            not_run: vec![],
+            open_proofs: vec![],
+            unexpected: vec![],
+            optional_missing: vec![],
+            outcomes: BTreeMap::new(),
+        };
+        let out = outputs(&t, &j);
+        assert_eq!(out.lines().count(), 5);
+        assert!(out.starts_with("pull_request=3\ntested_sha=aaaa"));
+        let push = validate::Trusted {
+            pull_request: None,
+            base_sha: None,
+            ..t
+        };
+        assert!(outputs(&push, &j).contains("pull_request=\n"));
+        assert!(out.contains("conclusion=action_required\n"));
     }
 
     #[test]
