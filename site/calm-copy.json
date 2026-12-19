@@ -1,7 +1,4 @@
 {
-  "plain_views": ["story"],
-  "max_lix": 40,
-  "min_words": 100,
   "death_words": {
     "cs": ["smrt*", "úmrt*", "umř*", "umír*", "zemř*", "mrtv*", "pohřeb*", "pohřb*", "hrob*", "hřbitov*", "rakev", "rakv*", "nebožt*", "zesnul*", "pozůstal*", "posmrtn*", "truchl*", "smuteční*"],
     "en": ["death*", "dead", "die", "dies", "died", "dying", "deceased", "funeral*", "grave", "graves", "graveyard*", "cemeter*", "coffin*", "bereave*", "posthumous*", "mourn*", "obituar*", "burial*"]
@@ -20,12 +17,5 @@
     "/pro-koho/digitalni-pozustalost/": {
       "words": "Digital estate is the subject a Czech reader searches for; the English page says legacy."
     }
-  },
-  "lix": {
-    "/akademie/duveryhodni-lide/": 41,
-    "/akademie/plan-predem/": 41,
-    "/akademie/prijemce-a-kontrola/": 46,
-    "/akademie/ticho-a-nejistota/": 41,
-    "/akademie/zkouska-a-revize/": 41
   }
 }

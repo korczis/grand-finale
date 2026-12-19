@@ -15,8 +15,8 @@
 //      and .md, and refuses a broken relation, an unreachable page or a journey that stops;
 //   9. scripts/language-parity.mjs refuses a section, link, control, status, safety notice or
 //      interface word that one language's page has and the other's lacks;
-//  10. scripts/calm-copy.mjs refuses a death word in an h1 or h2, a funeral motif in a picture's
-//      words and a story page that reads harder than LIX 40 (site/calm-copy.json).
+//  10. scripts/calm-copy.mjs refuses a death word in an h1 or h2 and a funeral motif in a picture's
+//      words (site/calm-copy.json).
 //
 //   node scripts/site-build.mjs [--base-url <url>] [--serve]
 

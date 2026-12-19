@@ -36,7 +36,7 @@ specific reader, and never sells more than the evidence supports.
 | 7 | Native tools first: point to the platforms' own legacy tools, never claim to replace them | `gf.native-tools-first` | I0049 |
 | 8 | Honest limits on every page; referrals for high-risk audiences, no publish template by default | `gf.threat-model-linked`, `gf.high-risk-referral` | I0049 |
 | 9 | Continuity, not death: no funeral imagery, no death words in heroes or headings, no fear copy | `gf.no-death-imagery`, `gf.death-words-placed` (both in `scripts/calm-copy.mjs`, lists and reasoned exceptions in `site/calm-copy.json`); fear copy is a reviewer's line | I0050 |
-| 10 | Plain language by audience: LIX 40 on story, legal and family pages, terms link the glossary | `gf.reading-level-per-audience` (`scripts/calm-copy.mjs`: every page whose declared view is `story`; the pages over 40 are listed with their LIX and the list only shrinks); `tests/e2e/glossary.spec.mjs` walks a term from a technical page to the glossary and back | I0050 |
+| 10 | Plain language by audience: LIX 40 on story, legal and family pages, terms link the glossary | `gf.reading-level-per-audience` | I0050 |
 | 11 | Bilingual parity of claims, views, formats and journeys; jurisdiction-specific legal notes | `gf.bilingual-parity`, `gf.journeys-walkable` | I0043 |
 | 12 | Enforced: each check runs before deploy and on production; a failure outside the shrink-only baseline refuses the publish | the runner of I0043 | I0043 |
 
