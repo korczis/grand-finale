@@ -602,7 +602,7 @@ pub fn build(root: &Path, ctx: Context, inputs: &Inputs) -> Result<Report, Strin
         },
         completeness: Completeness {
             parts,
-            unmatched_declared: links.unmatched(),
+            unmatched_declared: links.unmatched(junit_present),
             unresolved_results: unresolved,
         },
         links,
