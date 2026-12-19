@@ -11,6 +11,9 @@
 
 #[path = "about.rs"]
 mod about;
+#[path = "masthead.rs"]
+pub mod masthead;
+use masthead::Masthead as _;
 #[path = "api.rs"]
 mod api;
 #[path = "articles.rs"]
@@ -1479,6 +1482,8 @@ struct Page {
     crumbs: Vec<(String, String)>,
     social: Option<(String, String)>,
     extra: Map<String, Value>,
+    /// The picture of the page's head, or None: every page says which (masthead.rs).
+    masthead: Option<masthead::Picture>,
     body: String,
 }
 
@@ -1583,6 +1588,9 @@ fn chars(s: &str) -> usize {
 impl Page {
     fn front_matter(&self, reg: &Registry) -> Result<String, String> {
         let mut extra = self.extra.clone();
+        if let Some(m) = &self.masthead {
+            extra.insert("masthead".into(), json!(m));
+        }
         extra.insert("lang".into(), json!(self.lang));
         extra.insert("path".into(), json!(self.path));
         extra.insert("readers".into(), json!(self.audience()));
@@ -1859,6 +1867,14 @@ const HERO: &str = "img/continuity-hero.webp";
 /// Where the editorial photograph of an invented person is, if there is one.
 fn photograph(id: &str) -> String {
     format!("img/persona-{id}.webp")
+}
+
+/// The head of an audience's page shows its person's photograph: every audience has one, and the
+/// generator refuses a page whose photograph is missing (masthead::measure).
+impl masthead::Masthead for Audience {
+    fn masthead(&self) -> masthead::Picture {
+        masthead::Picture::new(photograph(&self.id), None, masthead::Focus::Center, true)
+    }
 }
 
 /// An audience's portrait: its editorial photograph when one exists, else the invented person of
@@ -2157,6 +2173,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             crumbs: vec![],
             social: social("page", "home", lang, reg.site.home.get(lang).h1.clone()),
             extra,
+            masthead: None,
             body: String::new(),
         });
 
@@ -2238,6 +2255,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             crumbs: vec![home.clone()],
             social: social("page", "how", lang, hw.title.clone()),
             extra,
+            masthead: None,
             body: String::new(),
         });
 
@@ -2368,6 +2386,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("audience", &a.id, lang, t.title.clone()),
                 extra,
+                masthead: Some(a.masthead()),
                 body: String::new(),
             });
         }
@@ -2508,6 +2527,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("use-case", &u.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
             // Simulation of the same use case: a story first, the engine's proof last.
@@ -2590,6 +2610,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("simulation", &u.id, lang, t.title.clone()),
                 extra,
+                masthead: uc_audiences
+                    .get(u.id.as_str())
+                    .and_then(|ids| ids.first())
+                    .and_then(|id| ctx.audience(id))
+                    .map(|a| masthead::Scene(a).masthead()),
                 body: String::new(),
             });
         }
@@ -2665,6 +2690,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("page", "own-keys", lang, own.title.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
@@ -2818,6 +2844,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("feature", &f.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: t.body.clone() + "\n",
             });
         }
@@ -2945,6 +2972,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 crumbs: vec![home.clone(), crumb_section(reg, lang, Kind::Rules, "rules")],
                 social: social("rule", &r.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
@@ -3039,6 +3067,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("architecture", &a.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: t.body.trim().to_string() + "\n",
             });
         }
@@ -3173,6 +3202,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("lesson", &lesson.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: t.body.trim().to_string() + "\n",
             });
         }
@@ -3214,6 +3244,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             crumbs: vec![home.clone()],
             social: social("page", "faq", lang, sec("faq")),
             extra,
+            masthead: None,
             body: String::new(),
         });
     }
@@ -3306,6 +3337,7 @@ fn link_terms(ctx: &mut Ctx, pages: &mut Vec<Page>) {
             ],
             social: social("page", "glossary", lang, section("glossary")),
             extra,
+            masthead: None,
             body: String::new(),
         });
     }
@@ -3458,6 +3490,7 @@ fn list_page(
         crumbs: vec![home],
         social: social("page", key, lang, title),
         extra,
+        masthead: None,
         body: String::new(),
     }
 }
@@ -4280,6 +4313,14 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     pages.extend(catalog::pages(&mut ctx));
     nav::enrich(&mut ctx, &mut pages);
     catalog::backlinks(&ctx, &mut pages);
+    // The size of every picture in a page's head, read from its file.
+    let root = ctx.root;
+    for page in &mut pages {
+        let found = page.masthead.as_mut().map(|m| masthead::measure(root, m));
+        for p in found.unwrap_or_default() {
+            ctx.problem(format!("{}: {p}", page.path));
+        }
+    }
     // Reverse the typed Academy links into the source entities, including their simulations.
     for page in &mut pages {
         let Some(id) = page.extra.get("id").and_then(Value::as_str) else {

@@ -77,12 +77,15 @@ impl Cell {
     }
 }
 
+/// A row's cells, and the `data-*` attribute that names it to a script, if any.
+type Row = (Vec<Cell>, Option<(String, String)>);
+
 /// A table under construction: its columns in order, then its rows.
 pub struct Table {
     id: String,
     caption: String,
     columns: Vec<(String, String, Kind)>,
-    rows: Vec<(Vec<Cell>, Option<(String, String)>)>,
+    rows: Vec<Row>,
 }
 
 impl Table {

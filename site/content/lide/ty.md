@@ -235,6 +235,13 @@ path = "lide/"
 a = "Na kanálu s podpisem ne: platí jen odpověď podepsaná tvým klíčem. Na kanálu s kódem (e-mail, SMS) může odpovědět každý, kdo si výzvu přečte. Odpověď je vždy vázaná na tuto výzvu a tento cyklus. Přítel může podepsat, že tě zastihl, ale to je jiný druh důkazu s vlastním pravidlem."
 q = "Může za mě na výzvu odpovědět někdo jiný?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-principal.svg"
+width = 768
+
 [extra.next]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"

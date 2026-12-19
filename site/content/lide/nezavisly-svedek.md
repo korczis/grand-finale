@@ -280,6 +280,13 @@ path = "lide/"
 a = "Ne, plán to nevyžaduje. Je to doporučení: čím víc přátel, kteří z výsledku nic nemají, tím důvěryhodnější je jejich shoda."
 q = "Musí být v plánu nezávislý svědek?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "gen/person-independent-witness.svg"
+width = 768
+
 [extra.next]
 description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
 id = "operator"

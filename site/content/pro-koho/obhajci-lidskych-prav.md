@@ -329,6 +329,13 @@ path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-human-rights-defenders.webp"
+width = 768
+
 [extra.opens]
 label = "Příběh"
 path = "scenare/podvrzene-odpovedi/?view=story"
