@@ -30,7 +30,7 @@ body:
     id: tried
     attributes:
       label: "Prošel jsi ukázku nebo simulaci? Co chybělo nebo nebylo jasné?"
-      description: "https://korczis.github.io/grand-finale/simulace/potvrzeni-pritelem/"
+      description: "https://ifever.dev/simulace/potvrzeni-pritelem/"
   - type: checkboxes
     id: public
     attributes:

@@ -30,7 +30,7 @@ body:
     id: tried
     attributes:
       label: "Did you play the demo or a simulation? What was missing or unclear?"
-      description: "https://korczis.github.io/grand-finale/en/simulate/friend-confirmation/"
+      description: "https://ifever.dev/en/simulate/friend-confirmation/"
   - type: checkboxes
     id: public
     attributes:
