@@ -1,6 +1,6 @@
 // The glossary: a term opens at its own address from its first use on a technical page and leads back
 // to the pages that use it.
-import { BASE, expect, test } from './fixtures.mjs';
+import { BASE, expect, linkTo, test } from './fixtures.mjs';
 
 for (const [lang, rule, glossary, counterpart] of [
   ['cs', 'pravidla/vedome-potvrzeni/', 'slovnik/', 'en/glossary/'],
@@ -8,7 +8,7 @@ for (const [lang, rule, glossary, counterpart] of [
 ]) {
   test(`glossary ${lang}: a term links once, opens its definition and leads back`, async ({ page }) => {
     await page.goto(BASE + rule);
-    const links = page.locator(`#main a[href*="/${glossary}#"]`);
+    const links = page.locator(`#main a >> ${linkTo(`${BASE}${glossary}#`, '^=')}`);
     const ids = await links.evaluateAll((all) => all.map((a) => a.hash));
     expect(ids.length).toBeGreaterThan(2);
     expect(new Set(ids).size).toBe(ids.length);
@@ -18,7 +18,7 @@ for (const [lang, rule, glossary, counterpart] of [
     await expect(term).toBeInViewport();
     await term.locator('summary').focus();
     await page.keyboard.press('Enter');
-    await term.locator(`a[href$="/${rule}"]`).click();
+    await term.locator(`a >> ${linkTo(BASE + rule)}`).click();
     await expect(page).toHaveURL(BASE + rule);
     expect(page.consoleErrors).toEqual([]);
   });

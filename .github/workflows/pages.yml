@@ -87,7 +87,7 @@ jobs:
         run: bash scripts/wiki-sync.test.sh
 
       - name: Link-graph, page inventory, language-parity, deploy gate, container, llms-full and image manifest self-tests
-        run: node --test scripts/images.test.mjs scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs scripts/containers.test.mjs scripts/llms-full.test.mjs scripts/pages-address.test.mjs
+        run: node --test scripts/images.test.mjs scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs scripts/containers.test.mjs scripts/llms-full.test.mjs scripts/pages-address.test.mjs scripts/relativize.test.mjs
 
       - name: Build and gate the site
         run: node scripts/site-build.mjs --base-url "${{ steps.address.outputs.base_url }}"

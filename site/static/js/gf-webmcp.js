@@ -5,7 +5,9 @@
 import { toolbox } from './gf-tools.js';
 import { engineFrom } from './gf-wasm.js';
 
-const { base, lang } = document.body.dataset;
+const { lang } = document.body.dataset;
+// data-base is relative (scripts/relativize.mjs); this module's fetch needs it absolute (I0490).
+const base = new URL(document.body.dataset.base || './', document.baseURI).href;
 const kept = new Map();
 
 async function load(path, as) {

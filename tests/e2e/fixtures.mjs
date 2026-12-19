@@ -1,7 +1,8 @@
-// Shared fixtures: the site's base URL, the interception that serves the build under it, and
+// Shared fixtures: the site's base URL, the interception that serves the build under it,
 // per-test V8 coverage of the site's scripts (collected across navigations, written for the
-// coverage gate in coverage.mjs).
-import { test as base, expect } from '@playwright/test';
+// coverage gate in coverage.mjs), and the address a link leads to as a reader's browser resolves
+// it (toLinkTo, linkTo, resolveHref), since every link of the build is relative to its page.
+import { test as base, expect as baseExpect, selectors } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -151,7 +152,98 @@ export async function widerFont(page) {
   expect(wider, 'this machine has no wide font to test with').toBeGreaterThan(1.1);
 }
 
+// Every link and asset of a built page is relative to the page (scripts/relativize.mjs, I0490), so
+// a test asserts the address a reader's browser follows, resolved against the page, never the text
+// of the attribute.
+
+/** The address `href` leads to from the page at `pageUrl` (BASE + its path), as a browser resolves
+ * it. For tests that read a page's HTML from the build rather than open it. */
+export const resolveHref = (href, pageUrl) => new URL(href, pageUrl).href;
+
+/** The page a built file is: `en/rules/index.html` is BASE + `en/rules/`. */
+export const pageUrlOf = (rel) => BASE + rel.replace(/(^|\/)index\.html$/, '$1');
+
+/** Every `href="..."` of an HTML text, resolved against the page at `pageUrl`. */
+export const hrefsIn = (html, pageUrl) => [...html.matchAll(/href="([^"]*)"/g)].map((m) => resolveHref(m[1], pageUrl));
+
+/** A selector for elements whose resolved address (href, else src) is `value`; with `op` '^=',
+ * '$=' or '*=' it starts with, ends with or contains it, as CSS attribute operators do. The element
+ * a chain stands on counts too: `main a >> ${linkTo(url)}` is a link of main to url. */
+export const linkTo = (value, op = '') => `resolved=${op}${value}`;
+
+// The engine behind linkTo, registered once per worker before any page opens.
+const resolvedEngine = () => {
+  const address = (el) => {
+    const raw = el.getAttribute('href') ?? el.getAttribute('src');
+    if (raw === null) return null;
+    try { return new URL(raw, el.baseURI).href; } catch { return null; }
+  };
+  const queryAll = (root, selector) => {
+    const [, op = '=', want] = /^(\^=|\$=|\*=)?([\s\S]*)$/.exec(selector);
+    const ok = {
+      '=': (v) => v === want, '^=': (v) => v.startsWith(want), '$=': (v) => v.endsWith(want), '*=': (v) => v.includes(want),
+    }[op];
+    const self = root.matches?.('[href],[src]') ? [root] : [];
+    return [...self, ...root.querySelectorAll('[href],[src]')].filter((el) => {
+      const v = address(el);
+      return v !== null && ok(v);
+    });
+  };
+  return { query: (root, selector) => queryAll(root, selector)[0] ?? null, queryAll };
+};
+
+/** The address an element leads to, read in the page: its href, else its src, resolved. */
+const addressOf = (el) => {
+  const raw = el.getAttribute('href') ?? el.getAttribute('src');
+  return raw === null ? null : new URL(raw, el.baseURI).href;
+};
+
+export const expect = baseExpect.extend({
+  /** `await expect(link).toLinkTo(url)`: the element's resolved href (else src) is `url`, or
+   * matches it when it is a RegExp; retried like toHaveAttribute. */
+  async toLinkTo(locator, expected, { timeout = this.timeout } = {}) {
+    let actual;
+    let failure;
+    const read = async () => {
+      try {
+        actual = await locator.evaluate(addressOf, undefined, { timeout: Math.min(1000, timeout || 1000) });
+        failure = undefined;
+      } catch (e) {
+        actual = undefined;
+        failure = e.message.split('\n')[0];
+      }
+      return actual;
+    };
+    const poll = baseExpect.poll(read, { timeout });
+    const check = this.isNot ? poll.not : poll;
+    let held = true;
+    try {
+      await (expected instanceof RegExp ? check.toMatch(expected) : check.toBe(expected));
+    } catch {
+      held = false;
+    }
+    const pass = this.isNot ? !held : held;
+    const message = () => [
+      this.utils.matcherHint('toLinkTo', undefined, undefined, { isNot: this.isNot }),
+      '',
+      `Locator: ${locator}`,
+      `Expected: ${this.isNot ? 'not ' : ''}${this.utils.printExpected(expected)}`,
+      `Received: ${this.utils.printReceived(actual)}${failure ? ` (${failure})` : ''}`,
+    ].join('\n');
+    return { pass, message, name: 'toLinkTo', expected, actual };
+  },
+});
+
+let engineRegistered = false;
+
 export const test = base.extend({
+  resolvedSelector: [async ({}, use) => { // eslint-disable-line no-empty-pattern
+    if (!engineRegistered) {
+      await selectors.register('resolved', resolvedEngine);
+      engineRegistered = true;
+    }
+    await use();
+  }, { scope: 'worker', auto: true }],
   context: async ({ context }, use) => {
     await serveBuild(context);
     await use(context);
@@ -189,7 +281,6 @@ export const test = base.extend({
     }
   },
 });
-export { expect };
 
 /** The pages that replay one scenario: everything below the simulations except the run with the
  * reader's own keys (own-keys.spec.mjs), which has no recorded digest to replay. */

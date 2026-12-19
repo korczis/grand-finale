@@ -2,7 +2,9 @@
 // (crates/gf-wasm, called through gf-wasm.js); it is fetched only when a reader runs a simulation
 // or opens the editor (load on use).
 (() => {
-  const base = () => document.body.dataset.base || '/';
+  // data-base is relative (scripts/relativize.mjs); resolved against the page, it is an absolute
+  // address that fetch, import() and a Worker read alike, whatever the host (I0490).
+  const base = () => new URL(document.body.dataset.base || './', document.baseURI).href;
   let engine = null;
 
   async function load() {

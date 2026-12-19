@@ -3,7 +3,7 @@
 // every plan node's plain step text and the way into the simulation that replays the template's
 // plan, and fits a phone without sideways scrolling. Texts and ids come from the emitted
 // sim/templates.json, never typed here.
-import { BASE, expect, siteText, test } from './fixtures.mjs';
+import { BASE, expect, linkTo, siteText, test } from './fixtures.mjs';
 
 const template = (audience) =>
   JSON.parse(siteText('sim/templates.json')).templates.find((t) => t.audience === audience);
@@ -17,7 +17,7 @@ for (const [lang, index, path, simulate] of [
     expect(t.plan).toBe('maintainer-founder');
     await page.setViewportSize({ width: 390, height: 900 });
     expect((await page.goto(BASE + index)).status()).toBe(200);
-    await page.locator(`main a[href$="/${path}"]`).first().click();
+    await page.locator(`main a >> ${linkTo(BASE + path)}`).first().click();
     await expect(page).toHaveURL(BASE + path);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     const portrait = page.locator('header img').first();

@@ -1,7 +1,7 @@
 // A user-facing landing must remain a genuine entry point, not just a set of pretty cards.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, ROOT, expect, test } from './fixtures.mjs';
+import { BASE, ROOT, expect, linkTo, test } from './fixtures.mjs';
 
 // One persona per audience of the registry, counted rather than typed.
 const REGISTRY = fs.readFileSync(path.join(ROOT, 'registry/audiences.toml'), 'utf8').split(/^\[\[audience\]\]$/m).slice(1);
@@ -43,12 +43,12 @@ for (const [locale, home, audience, academy] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       expect(page.consoleErrors).toEqual([]);
       const landingAcademy = page.locator('[data-home-academy]');
-      await expect(landingAcademy).toHaveAttribute('href', BASE + academy);
-      const face = await portrait.getAttribute('src');
+      await expect(landingAcademy).toLinkTo(BASE + academy);
+      const face = await portrait.evaluate((e) => e.src);
       await first.locator('a[data-read-story]').click();
       await expect(page).toHaveURL(BASE + audience);
       await expect(page.locator('#story')).toBeVisible();
-      await expect(page.locator(`header img[src="${face}"]`), 'the story shows the person of the card').toBeVisible();
+      await expect(page.locator(`header img >> ${linkTo(face)}`), 'the story shows the person of the card').toBeVisible();
     });
   }
   test(`premium landing ${locale} dark mode and language switch`, async ({ page }) => {

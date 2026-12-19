@@ -60,7 +60,7 @@ for (const [lang, list] of [['cs', 'pravidla/'], ['en', 'en/rules/']]) {
     await expect(cards).toHaveCount(rules.length);
     for (const [i, it] of items.entries()) {
       const card = cards.nth(i);
-      await expect(card.locator(':scope > a')).toHaveAttribute('href', BASE + it.path);
+      await expect(card.locator(':scope > a')).toLinkTo(BASE + it.path);
       const d = await opens(card, it.detail);
       // Where it is enforced: the very line of the function and of the test.
       const files = d.locator('[data-box-fact="enforced"] a');

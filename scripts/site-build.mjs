@@ -12,7 +12,9 @@
 //   4. Tailwind 4 compiles site/styles/app.css;
 //   5. zola builds site/public (internal links checked as errors);
 //   6. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links;
-//      in between llms-full.mjs writes the text of every page into llms-full.txt;
+//      in between llms-full.mjs writes the text of every page into llms-full.txt, and
+//      scripts/relativize.mjs makes every link and asset relative, so the build works under any
+//      host and path;
 //   7. scripts/link-graph.mjs refuses a page too few pages reach or that leads too few places;
 //   8. scripts/page-inventory.mjs records every entity's pages and findings in target/page-inventory.json
 //      and .md, and refuses a broken relation, an unreachable page or a journey that stops;
@@ -25,6 +27,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { read as readAddress } from './pages-address.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
@@ -108,6 +112,9 @@ const kit = ['--config', 'site/site-kit.json', ...(baseUrl ? ['--site', `${baseU
 run('node', ['scripts/vendor/site-kit/seo.mjs', OUT, ...kit]);
 const site = baseUrl ? `${baseUrl.replace(/\/$/, '')}/` : JSON.parse(fs.readFileSync(path.join(SITE, 'site-kit.json'), 'utf8')).site;
 run('node', ['scripts/llms-full.mjs', OUT, '--site', site]);
+// Content links are written from the declared address's root (registry/site.toml, I0473).
+const authored = new URL(readAddress(ROOT).declared).pathname;
+run('node', ['scripts/relativize.mjs', OUT, '--site', site, '--authored', authored]);
 run('node', ['scripts/vendor/site-kit/links.mjs', OUT, ...kit]);
 run('node', ['scripts/link-graph.mjs', OUT, '--site', site, '--policy', 'site/link-graph.json']);
 fs.mkdirSync(path.join(ROOT, 'target'), { recursive: true });

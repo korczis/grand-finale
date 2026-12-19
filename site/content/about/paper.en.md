@@ -306,7 +306,7 @@ After verified silence the plan asks the friends registered in it. Each signs th
 - A friend who signs both counts as abstaining, and the quorum ends as `unknown`.
 - A missing quorum never permits anything.
 
-A friend's attestation is a statement about an attempt to make contact. It is not a statement about what happened to the author. The rule on [the friends' quorum](@/rules/friends-quorum.en.md) describes it in detail, and the simulation of [conflicting attestations](https://ifever.dev/en/how-it-works/?case=conflicting-attestations) shows it.
+A friend's attestation is a statement about an attempt to make contact. It is not a statement about what happened to the author. The rule on [the friends' quorum](@/rules/friends-quorum.en.md) describes it in detail, and the simulation of [conflicting attestations](/en/how-it-works/?case=conflicting-attestations) shows it.
 
 ## 7. Server agreement, the hold and the stand-down {#agreement}
 
@@ -352,7 +352,7 @@ The table below is the whole trace of the situation in which nobody reaches the 
 
 Three things matter in the trace. First, days pass between the end of the window and the effect, not minutes: friends get time, and after the servers agree a hold still runs. Second, until the friends agree nothing at all may leave. Third, every row names the rule by which the engine decided, so a particular step can be disputed, not only the result.
 
-The same plan ends differently once a single piece of evidence changes. When the author sends a stand-down during the hold, the cycle closes without an effect, as [this situation](https://ifever.dev/en/how-it-works/?case=cancel-during-hold) shows. When one friend reaches the author, [it already ends with the friends](https://ifever.dev/en/how-it-works/?case=friend-confirms-contact).
+The same plan ends differently once a single piece of evidence changes. When the author sends a stand-down during the hold, the cycle closes without an effect, as [this situation](/en/how-it-works/?case=cancel-during-hold) shows. When one friend reaches the author, [it already ends with the friends](/en/how-it-works/?case=friend-confirms-contact).
 
 ## 9. Rules as a program {#policies}
 
@@ -445,27 +445,27 @@ The engine is checked against 22 scenarios. Each states in advance how its cycle
 
 | Situation | How it ended | What decided | When | Trace digest |
 |---|---|---|---|---|
-| [Only automation is active](https://ifever.dev/en/how-it-works/?case=automated-activity) | The system stops and waits for a person | The friends' quorum is not met | +10d | `f5eaa78c247d` |
-| [You try to stop it after the handover](https://ifever.dev/en/how-it-works/?case=cancel-after-effect) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `a03db5bd9335` |
-| [You stop it during the hold](https://ifever.dev/en/how-it-works/?case=cancel-during-hold) | Stopped by you | You stand down: nothing happens | +10d12h | `655c81e25e2c` |
+| [Only automation is active](/en/how-it-works/?case=automated-activity) | The system stops and waits for a person | The friends' quorum is not met | +10d | `f5eaa78c247d` |
+| [You try to stop it after the handover](/en/how-it-works/?case=cancel-after-effect) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `a03db5bd9335` |
+| [You stop it during the hold](/en/how-it-works/?case=cancel-during-hold) | Stopped by you | You stand down: nothing happens | +10d12h | `655c81e25e2c` |
 | [A more cautious rule stops the plan](@/simulate/cautious-policy.en.md) | The system stops and waits for a person | The friends' quorum is not met | +26d | `fe5a4b3a9e78` |
-| [A provider goes down](https://ifever.dev/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `222e329e3eaf` |
-| [A friend contradicts themselves](https://ifever.dev/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
-| [You send the stand-down early, then again in time](https://ifever.dev/en/how-it-works/?case=early-stand-down) | Stopped by you | You stand down: nothing happens | +24d12h | `8376250d3b85` |
+| [A provider goes down](/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `222e329e3eaf` |
+| [A friend contradicts themselves](/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
+| [You send the stand-down early, then again in time](/en/how-it-works/?case=early-stand-down) | Stopped by you | You stand down: nothing happens | +24d12h | `8376250d3b85` |
 | [You do not check in after a walk home, and your people get a notice](@/simulate/evening-walk-home.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1h32m | `9ba1823ef14c` |
 | [The designated recipient gets the archive](@/simulate/digital-archive-handover.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `56c39fb425e0` |
-| [Someone forges your reply](https://ifever.dev/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `9aad5c92b46f` |
-| [Someone poses as your friends](https://ifever.dev/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |
-| [A friend reaches you](https://ifever.dev/en/how-it-works/?case=friend-confirms-contact) | The cycle closes calmly | A friend attests: contact (Ana) | +8d | `cca47b75173a` |
-| [Friends disagree](https://ifever.dev/en/how-it-works/?case=friends-disagree) | The cycle closes calmly | A friend attests: contact (Ben) | +8d6h | `0fb24368dc89` |
-| [You reply late](https://ifever.dev/en/how-it-works/?case=late-confirmation) | Stopped by you | Valid late reply: stand-down | +8d | `659da8acd88c` |
+| [Someone forges your reply](/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `9aad5c92b46f` |
+| [Someone poses as your friends](/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |
+| [A friend reaches you](/en/how-it-works/?case=friend-confirms-contact) | The cycle closes calmly | A friend attests: contact (Ana) | +8d | `cca47b75173a` |
+| [Friends disagree](/en/how-it-works/?case=friends-disagree) | The cycle closes calmly | A friend attests: contact (Ben) | +8d6h | `0fb24368dc89` |
+| [You reply late](/en/how-it-works/?case=late-confirmation) | Stopped by you | Valid late reply: stand-down | +8d | `659da8acd88c` |
 | [The named successor takes over the project](@/simulate/project-handover-to-successor.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +13d1h | `396c72eba151` |
-| [A damaged message and a duplicate arrive](https://ifever.dev/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `0683f98e0f35` |
-| [Too few servers answer](https://ifever.dev/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `759fdcb65e46` |
-| [The network splits and heals](https://ifever.dev/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
+| [A damaged message and a duplicate arrive](/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `0683f98e0f35` |
+| [Too few servers answer](/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `759fdcb65e46` |
+| [The network splits and heals](/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
 | [No answer after a motorcycle ride](@/simulate/no-answer-after-a-ride.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +3h12m | `f5342bf10956` |
-| [Two friends cannot reach you](https://ifever.dev/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |
-| [You reply in time](https://ifever.dev/en/how-it-works/?case=timely-confirmation) | The cycle closes calmly | Deliberate confirmation accepted | +15d | `ea24defc3706` |
+| [Two friends cannot reach you](/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |
+| [You reply in time](/en/how-it-works/?case=timely-confirmation) | The cycle closes calmly | Deliberate confirmation accepted | +15d | `ea24defc3706` |
 | [A trusted person gets in touch](@/simulate/a-trusted-person-gets-in-touch.en.md) | The cycle closes calmly | A friend attests: contact (Lenka) | +8d | `f1d45f0ed935` |
 
 The table shows that only a narrow path leads to a handover. A forged reply, an outage, a contradiction between friends and servers that do not agree all end in a pause. Property tests complete the picture: they feed the engine random noise and verify that no handover happens without the whole path.

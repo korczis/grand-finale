@@ -29,7 +29,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [faq.spec.mjs](faq.spec.mjs) | What the FAQ says about the law (I0092, ADR 0013): the answers stand on the page in both languages, each links the text of the law or the authority it speaks of, and none shows an unresolved source. |
 | [findings.spec.mjs](findings.spec.mjs) | A finding in the editor says where it is, what follows from it and how to repair it (I0211). |
 | [first-person.spec.mjs](first-person.spec.mjs) | Two people, one path (I0201, I0206): someone who will be out of contact for a while, and a rider who is expected back after a Saturday ride. |
-| [fixtures.mjs](fixtures.mjs) | Shared fixtures: the site's base URL, the interception that serves the build under it, and per-test V8 coverage of the site's scripts (collected across navigations, written for the coverage gate in coverage.mjs). |
+| [fixtures.mjs](fixtures.mjs) | Shared fixtures: the site's base URL, the interception that serves the build under it, per-test V8 coverage of the site's scripts (collected across navigations, written for the coverage gate in coverage.mjs), and the address a link leads to as a reader's browser resolves it (toLinkTo, linkTo, resolveHref), since every link of the build is relative to its page. |
 | [glossary.spec.mjs](glossary.spec.mjs) | The glossary: a term opens at its own address from its first use on a technical page and leads back to the pages that use it. |
 | [golden-path.spec.mjs](golden-path.spec.mjs) | The golden path, whole, in each language: the founder of a project walks from the home page to their own situation, its simulated story, the same plan in the editor, a mistake and its repair, an edit that changes the plan's graph and one that changes how it ends, the export, a clean browser that imports it, and the command line that reaches the same digests. |
 | [graph-look.json](graph-look.json) | — |
@@ -49,6 +49,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [partner.spec.mjs](partner.spec.mjs) | The call for design partners (I0093, ADR 0013): the landing and the maintainers' page lead to an issue form that exists in this repository, in the reader's language, and say that it is public. |
 | [people-photographs.spec.mjs](people-photographs.spec.mjs) | The people of the guide are photographs of invented people (I0452). |
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
+| [portable.spec.mjs](portable.spec.mjs) | The same build works under any host and any path (I0490). |
 | [presence.spec.mjs](presence.spec.mjs) | Where each feature can be seen (xtask/src/presence.rs, rule project.every-feature-is-present). |
 | [prose.spec.mjs](prose.spec.mjs) | Prose is readable in both themes (I0027). |
 | [reader.spec.mjs](reader.spec.mjs) | What every reader gets: a phone (390 px: no sideways scroll, 16 px text, 44 px targets, a collapsed menu), a keyboard (skip link, simulation controls), no JavaScript (the static timeline and every fact), and the screenshots the report carries. |

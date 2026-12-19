@@ -459,7 +459,7 @@ test.describe('no JavaScript', () => {
         await expect(row).toContainText(c.title);
         await expect(row).toContainText(c.end_label);
         await expect(row).toContainText(c.decided.label);
-        if (c.story) await expect(row.locator('a')).toHaveAttribute('href', new RegExp(`${c.story.path}$`));
+        if (c.story) await expect(row.locator('a')).toLinkTo(BASE + c.story.path);
       }
       await expect(page.locator('[data-reference] [data-step]')).toHaveCount(kase('silent-release', lang).steps.length);
     }
