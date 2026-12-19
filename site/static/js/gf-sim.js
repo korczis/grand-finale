@@ -111,9 +111,16 @@
         if (by) window.scrollBy({ top: by, behavior: reduce ? 'auto' : 'smooth' });
       },
       /** The next step on `node` after the current one (wrapping to the start); a node the
-       * trace never reached moves nothing. */
-      seek(node) {
+       * trace never reached moves nothing. A reader who walks `back` never goes forward: the run
+       * stays where it is when it already stands on the node or was never on it before. */
+      seek(node, back = false) {
         if (!node) return false;
+        if (back && this.nodes.includes(node)) {
+          const before = this.nodes.slice(0, this.step).lastIndexOf(node);
+          this.pause();
+          if (before >= 0) this.go(before + 1);
+          return true;
+        }
         const after = this.nodes.findIndex((x, i) => i >= this.step && x === node);
         const i = after >= 0 ? after : this.nodes.indexOf(node);
         if (i < 0) return false;
@@ -221,7 +228,7 @@
           this.mark();
         });
         // Both ways: a node chosen in the graph moves to the next step on it.
-        window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
+        window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node, ev.detail.back));
         this.$nextTick(() => {
           this.mark(Boolean(asked()));
           // A link to a step opens on the player, wherever the browser put the anchor.
@@ -299,7 +306,7 @@
       failed: '',
       init() {
         this.hear();
-        window.addEventListener('gf:node', (ev) => this.node(ev.detail.node));
+        window.addEventListener('gf:node', (ev) => this.node(ev.detail.node, ev.detail.back));
         // Back and forward; a plain in-page anchor fires it too, names the view already shown and
         // leaves it alone.
         window.addEventListener('popstate', () => {
@@ -408,9 +415,9 @@
         return this.cases.find((c) => c.id === this.id).graph;
       },
       /** A node was chosen in the graph: go to its step, or say which situations reach it. */
-      node(id) {
+      node(id, back) {
         this.missed = null;
-        if (!id || !this.ready || this.seek(id)) return;
+        if (!id || !this.ready || this.seek(id, back)) return;
         this.missed = this.cases.filter((c) => c.nodes.includes(id));
       },
     }));
@@ -432,6 +439,8 @@
       // (`plan`: the engine cannot read it, `load`: a part of the editor did not load).
       issues: [],
       warnings: [],
+      // The file the engine could not read, as a finding of its own: the plan in the editor stays.
+      unread: [],
       words: {},
       trouble: '',
       // The plans before and after the one shown, as text: undoing a change brings back the very
@@ -572,6 +581,7 @@
         this.fit();
         this.forget();
         this.cause = cause;
+        this.unread = [];
         let call;
         try {
           call = await load();
@@ -740,12 +750,23 @@
       async importJson(ev) {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
+        // Otherwise the same file, repaired as told, could not be chosen again.
+        ev.target.value = '';
+        this.unread = [];
         // A file the engine cannot read as a plan is refused, and the plan in the editor stays.
         try {
           const call = await load();
           const text = await file.text();
           const { digest, errors: [e] } = call({ op: 'validate', plan: text });
-          if (!digest) throw new Error(`${this.word(`issue_${e.code}`, '')} (${e.code}: ${e.message})`);
+          if (!digest) {
+            const [, line = ''] = /^line (\d+)$/.exec(e.path) || [];
+            // In a file a value of the wrong kind is only one of the ways not to be a plan.
+            const key = e.code === 'schema' ? 'schema_file' : e.code;
+            const said = this.word(`issue_${key}`, e.message);
+            this.unread = [{ ...e, text: said, where: file.name, line, fix: this.word(`fix_${key}`, ''), node: '', field: '' }];
+            this.errors = `${file.name}: ${said} (${e.code})`;
+            return;
+          }
           this.remember();
           this.plan = JSON.parse(text);
         } catch (e) {

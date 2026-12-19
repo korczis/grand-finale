@@ -14,6 +14,7 @@ const OWN_ANCHOR = new Map([
   ['record-h', 'the engine record of this run: on this page only'],
   ['follow', 'the project on GitHub: its two links stand under the heading'],
   ['editor-h', 'the plan editor is this page'],
+  ['editor-unread-h', 'a part of the editor'],
   ['editor-issues-h', 'a part of the editor'],
   ['editor-warnings-h', 'a part of the editor'],
   ['editor-graph-h', 'a part of the editor'],
