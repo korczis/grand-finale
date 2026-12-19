@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 98
+count = 99
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -761,6 +761,15 @@ title = "The window closes: confirmed, verified silence, or unknown"
 description = "After the friends' window the plan counts how many distinct friends with distinct keys signed not reached. A missing quorum never authorizes anything."
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
+
+[[extra.groups]]
+at = "en/verification/"
+title = "Verification"
+
+[[extra.groups.items]]
+description = "What the tests and the coverage proved about the code of this site version: test results, file coverage, rules and invariants, or an honest “not measured”."
+path = "en/verification/"
+title = "Verification"
 
 [[extra.groups]]
 at = "en/faq/"

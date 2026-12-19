@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 71
+count = 72
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -621,6 +621,15 @@ title = "Aktivita zaznamenána, ale nic nepotvrzuje"
 description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem plán odmítne a ve stopě uvede, proč."
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.groups]]
+at = "overeni/"
+title = "Ověření"
+
+[[extra.groups.items]]
+description = "Co testy a měření pokrytí doložily o kódu této verze webu: výsledky testů, pokrytí souborů a vazby na pravidla a invarianty, nebo poctivé „neměřeno“."
+path = "overeni/"
+title = "Ověření"
 
 [[extra.groups]]
 at = "api/"

@@ -5,7 +5,10 @@
 #            pinned in .zola-version, Tailwind 4 + Flowbite 4, site-kit SEO and link gate; then
 #            Playwright on that exact build (every route in both languages, journeys, WASM
 #            against CLI digests, editor, phone, keyboard, no-JS, the coverage gate)
-#   engine   main only: ci.yml, the Rust gates (a pull request runs ci.yml by itself)
+#            On main it waits for engine and shows that run's verification report, of this
+#            very commit (ADR 0021); a pull request builds with none and says "not measured"
+#   engine   main only: ci.yml, the Rust gates and the verification report (a pull request runs
+#            ci.yml by itself)
 #   proofs   main only: lean.yml, the Lean proofs and their audit
 #   deploy   main only, after site, engine and proofs: a red one never reaches production (I0059)
 #   verify   production serves this commit (revision.txt), then the same Playwright suite runs
@@ -27,12 +30,26 @@ concurrency:
 
 jobs:
   site:
+    needs: engine
+    # A pull request skips engine and still builds; on main a red engine still builds and tests
+    # the site with its failing report, and deploy (which needs engine) stops it.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     env:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: 0
     steps:
       - uses: actions/checkout@v4
+
+      # The report of this commit, from engine (ci.yml) in this run. Without it the build says
+      # "not measured"; a report of another commit would be refused as a mismatch.
+      - name: Verification report of this commit (main)
+        id: report
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/download-artifact@v4
+        with:
+          name: verification-report
+          path: target/verification-report
 
       - name: Rust toolchain (rust-toolchain.toml, with wasm32)
         run: rustup show active-toolchain || rustup toolchain install
@@ -84,6 +101,8 @@ jobs:
         run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs scripts/containers.test.mjs scripts/llms-full.test.mjs
 
       - name: Build and gate the site
+        env:
+          GF_VERIFICATION_REPORT: ${{ steps.report.outcome == 'success' && 'target/verification-report/report.json' || '' }}
         run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
 
       - name: Playwright browser

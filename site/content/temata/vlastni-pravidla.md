@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 98
+count = 99
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -761,6 +761,15 @@ title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
 description = "Po okně přátel plán spočítá, kolik různých přátel s různými klíči podepsalo „nezastihl/a“. Chybějící shoda nikdy nic nepovolí."
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+
+[[extra.groups]]
+at = "overeni/"
+title = "Ověření"
+
+[[extra.groups.items]]
+description = "Co testy a měření pokrytí doložily o kódu této verze webu: výsledky testů, pokrytí souborů a vazby na pravidla a invarianty, nebo poctivé „neměřeno“."
+path = "overeni/"
+title = "Ověření"
 
 [[extra.groups]]
 at = "otazky/"

@@ -1,0 +1,19 @@
+{#- Coverage in per cent as horizontal bars: `pbars` ([part, ratio or null]) and `bar_label`. A ratio nobody measured draws no bar and says "not measured", never 100 %; the table beside it carries the figures for a screen reader. -#}
+{%- set n = pbars | length %}
+<figure class="gf-card" data-chart="coverage">
+  <svg class="h-auto w-full" viewBox="0 0 320 {{ n * 36 }}" role="img" aria-label="{{ bar_label }}">
+    {%- for b in pbars %}
+    <g transform="translate(0 {{ loop.index0 * 36 }})" data-bar="{{ b[0] }}">
+      <text x="0" y="22" font-size="13" class="fill-heading">{{ trans(key="verification_part_" ~ b[0], lang=lang) }}</text>
+      <rect x="120" y="8" width="180" height="20" rx="3" class="text-neutral-tertiary" fill="currentColor"/>
+      {%- if b[1] %}
+      {%- set w = b[1].covered / b[1].measured * 180 %}
+      <rect x="120" y="8" width="{{ w | round(precision=1) }}" height="20" rx="3" class="text-brand" fill="currentColor"/>
+      <text x="306" y="22" font-size="13" text-anchor="end" class="fill-white">{{ b[1].percent }} %</text>
+      {%- else %}
+      <text x="126" y="22" font-size="13" class="fill-heading">{{ trans(key="verification_not_measured", lang=lang) }}</text>
+      {%- endif %}
+    </g>
+    {%- endfor %}
+  </svg>
+</figure>

@@ -1,0 +1,81 @@
+{#- The coverage of a verification report (built by `cargo xtask verification site`, never
+    committed): the totals (a ratio nobody measured reads "not measured", never 100 %), the
+    packages as bars beside their table, what the measurement leaves out and why, and every
+    measured file with a filter by name. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+<header class="mb-8">
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body wrap-anywhere">{{ ctx.description }}</p>
+  <p class="mt-4 flex flex-wrap gap-3">
+    <a href="{{ base }}{{ ex.run_path }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft">{{ trans(key="verification_open_run", lang=lang) }}</a>
+    <a href="{{ base }}{{ ex.json | split(pat="#") | first }}" type="application/json" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft" data-json>{{ trans(key="verification_json", lang=lang) }}</a>
+  </p>
+</header>
+<section aria-labelledby="totals-h" data-verification-totals>
+  <h2 id="totals-h" class="gf-h2 mb-3">{{ trans(key="verification_totals", lang=lang) }}</h2>
+  <div class="grid gap-4 lg:grid-cols-2">
+    {% set pbars = ex.ratios %}{% set bar_label = trans(key="verification_chart_coverage", lang=lang) %}{% include "gf/parts/verification_percent.html" %}
+    {% set rows = ex.ratios %}{% include "gf/parts/verification_ratios.html" %}
+  </div>
+  {%- if ex.unmeasured | length > 0 %}
+  <ul class="mt-3 flex flex-col gap-1 text-base text-body" data-unmeasured>
+    {%- for u in ex.unmeasured %}
+    <li data-unmeasured-part="{{ u.id }}"><span class="font-medium text-heading">{{ trans(key="verification_part_" ~ u.id, lang=lang) }}:</span> {{ u.reason }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>
+<section class="gf-section" aria-labelledby="packages-h" data-verification-packages>
+  <h2 id="packages-h" class="gf-h2 mb-3">{{ trans(key="verification_packages", lang=lang) }}</h2>
+  <div class="overflow-x-auto rounded-base border border-default">
+    <table class="w-full text-left text-base sm:text-sm text-body">
+      <thead class="bg-neutral-secondary-soft text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="verification_package", lang=lang) }}</th>{% for k in ["lines", "regions", "functions"] %}<th scope="col" class="px-4 py-3 text-right">{{ trans(key="verification_part_" ~ k, lang=lang) }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {%- for p in ex.packages %}
+        <tr class="border-t border-default bg-neutral-primary" data-package="{{ p.package }}"><th scope="row" class="px-4 py-3 font-mono font-medium text-heading">{{ p.package }}</th>{% for k in ["lines", "regions", "functions"] %}{% set r = p | get(key=k, default=false) %}<td class="px-4 py-3 text-right tabular-nums">{% if r %}{{ r.percent }} %{% else %}{{ trans(key="verification_not_measured", lang=lang) }}{% endif %}</td>{% endfor %}</tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{%- if ex.exclusions | length > 0 %}
+<section class="gf-section" aria-labelledby="exclusions-h" data-verification-exclusions>
+  <h2 id="exclusions-h" class="gf-h2 mb-3">{{ trans(key="verification_exclusions", lang=lang) }}</h2>
+  <ul class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
+    {%- for e in ex.exclusions %}
+    <li class="flex min-h-11 flex-col gap-1 p-4"><code class="text-heading">{{ e.what }}</code><span class="text-base sm:text-sm text-body">{{ e.reason }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+<section class="gf-section" aria-labelledby="files-h" x-data="filter" data-verification-files>
+  <h2 id="files-h" class="gf-h2 mb-3">{{ trans(key="verification_files", lang=lang) }}</h2>
+  <div x-cloak class="mb-4">
+    <label for="file-filter" class="mb-2 block text-base font-medium text-heading">{{ trans(key="filter_label", lang=lang) }}</label>
+    <input id="file-filter" type="search" x-model="q" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand">
+    <p class="mt-2 text-base text-body-subtle" role="status">{{ trans(key="filter_shown", lang=lang) }}: <span x-text="shown" data-shown></span> / {{ ex.files | length }}</p>
+  </div>
+  <div class="overflow-x-auto rounded-base border border-default" data-filter-group>
+    <table class="w-full text-left text-base sm:text-sm text-body">
+      <thead class="bg-neutral-secondary-soft text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="verification_file", lang=lang) }}</th><th scope="col" class="px-4 py-3 text-right">{{ trans(key="verification_part_lines", lang=lang) }}</th><th scope="col" class="hidden px-4 py-3 text-right sm:table-cell">{{ trans(key="verification_part_functions", lang=lang) }}</th></tr></thead>
+      <tbody>
+        {%- for f in ex.files %}
+        <tr class="border-t border-default bg-neutral-primary" data-filter-item data-file-row>
+          <th scope="row" class="px-4 py-2 font-medium"><a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand hover:underline">{{ f.file }}</a></th>
+          <td class="px-4 py-2 text-right tabular-nums">{% if f.lines %}{{ f.lines.percent }} %{% else %}{{ trans(key="verification_not_measured", lang=lang) }}{% endif %}</td>
+          <td class="hidden px-4 py-2 text-right tabular-nums sm:table-cell">{% if f.functions %}{{ f.functions.percent }} %{% else %}{{ trans(key="verification_not_measured", lang=lang) }}{% endif %}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p x-cloak x-show="shown === 0" class="mt-4 text-base text-body" data-filter-none>{{ trans(key="filter_none", lang=lang) }}</p>
+</section>
+{% set rv = ex.revision %}{% set rn = ex.run %}
+<section class="gf-section" aria-labelledby="run-h">
+  <h2 id="run-h" class="gf-h2 mb-3">{{ trans(key="verification_run", lang=lang) }}</h2>
+  {% include "gf/parts/verification_revision.html" %}
+</section>
+{% endblock content %}

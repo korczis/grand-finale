@@ -1,0 +1,15 @@
+{#- The facts a verification page states first: the tested revision (pinned), the run and when it ran, from `rv` (revision) and `rn` (run). -#}
+<dl class="gf-card grid gap-x-6 gap-y-1 text-base sm:grid-cols-[auto_1fr]" data-verification-revision>
+  <dt class="font-medium text-heading">{{ trans(key="verification_tested", lang=lang) }}</dt>
+  <dd><a href="{{ rv.url }}" class="inline-flex min-h-11 items-center font-mono text-fg-brand hover:underline" data-tested-sha="{{ rv.sha }}">{{ rv.short }}</a></dd>
+  {%- if rv.head and rv.head != rv.sha %}
+  <dt class="font-medium text-heading">{{ trans(key="verification_head", lang=lang) }}</dt>
+  <dd class="font-mono text-body" data-head-sha>{{ rv.head | truncate(length=7, end="") }}{% if rv.pull_request %} (#{{ rv.pull_request }}){% endif %}</dd>
+  {%- endif %}
+  <dt class="font-medium text-heading">{{ trans(key="verification_when", lang=lang) }}</dt>
+  <dd class="text-body"><time datetime="{{ rn.when }}">{{ rn.when }}</time></dd>
+  {%- if rn.url %}
+  <dt class="font-medium text-heading">{{ trans(key="verification_run_link", lang=lang) }}</dt>
+  <dd><a href="{{ rn.url }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline" rel="noopener" data-run-url>{{ rn.workflow }} #{{ rn.id }}</a></dd>
+  {%- endif %}
+</dl>

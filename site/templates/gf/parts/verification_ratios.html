@@ -1,0 +1,19 @@
+{#- Coverage figures as a table: `rows` ([part, ratio or null]); a ratio nobody measured reads "not measured", never 100 %. -#}
+<div class="overflow-x-auto rounded-base border border-default">
+  <table class="w-full text-left text-base sm:text-sm text-body">
+    <thead class="bg-neutral-secondary-soft text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="verification_part", lang=lang) }}</th><th scope="col" class="px-4 py-3 text-right">{{ trans(key="verification_covered", lang=lang) }}</th><th scope="col" class="px-4 py-3 text-right">%</th></tr></thead>
+    <tbody>
+      {%- for r in rows %}
+      <tr class="border-t border-default bg-neutral-primary" data-ratio="{{ r[0] }}"{% if not r[1] %} data-not-measured{% endif %}>
+        <th scope="row" class="px-4 py-3 font-medium text-heading">{{ trans(key="verification_part_" ~ r[0], lang=lang) }}</th>
+        {%- if r[1] %}
+        <td class="px-4 py-3 text-right tabular-nums">{{ r[1].covered }} {{ trans(key="verification_measured_of", lang=lang) }} {{ r[1].measured }}</td>
+        <td class="px-4 py-3 text-right font-medium tabular-nums">{{ r[1].percent }} %</td>
+        {%- else %}
+        <td class="px-4 py-3 text-right" colspan="2">{% set oc = "not_measured" %}{% set ocl = trans(key="verification_not_measured", lang=lang) %}{% include "gf/parts/outcome.html" %}</td>
+        {%- endif %}
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>

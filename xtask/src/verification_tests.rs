@@ -607,7 +607,7 @@ fn the_command_line_refuses_what_it_cannot_do() {
     let go = |a: &[&str]| run(&repo(), &args(a), &env, NOW).unwrap_err();
     assert_eq!(
         go(&[]),
-        "usage: cargo xtask verification build|check-run|attach ..."
+        "usage: cargo xtask verification build|check-run|attach|site ..."
     );
     assert_eq!(go(&["build"]), "--out <file> is required");
     assert_eq!(go(&["attach"]), "--report <file> is required");
@@ -940,4 +940,59 @@ fn another_producer_adds_its_part_without_a_change_to_the_model() {
     add(&mut r, &missing).unwrap();
     assert_eq!(state(&r, "scenarios").0, PartState::Missing);
     assert_eq!(r.summary.outcome, Outcome::Missing);
+}
+
+#[test]
+fn the_command_line_writes_the_pages_of_each_state() {
+    let dir = scratch("site");
+    let p = |f: &str| dir.join(f).to_string_lossy().into_owned();
+    let env = env_of(&actions());
+    let site = p("site");
+    let go = |a: &[&str]| run(&repo(), &args(a), &env, NOW);
+    assert_eq!(go(&["site"]).unwrap_err(), "--commit <sha> is required");
+    let status =
+        || std::fs::read_to_string(dir.join("site/static/verification/status.json")).unwrap();
+    // No report: the build says so, and writes no page of a run.
+    assert_eq!(
+        go(&["site", "--commit", SHA, "--site", &site]).unwrap(),
+        format!("verification: none for {SHA}, 0 page(s) written")
+    );
+    assert!(status().contains("\"none\""));
+    let r = report(&full());
+    std::fs::write(p("r.json"), serde_json::to_string(&r).unwrap()).unwrap();
+    // A report of another commit is named, never shown as this build's.
+    assert_eq!(
+        go(&[
+            "site",
+            "--commit",
+            HEAD,
+            "--report",
+            &p("r.json"),
+            "--site",
+            &site
+        ])
+        .unwrap(),
+        format!("verification: mismatch for {HEAD}, 0 page(s) written")
+    );
+    assert!(status().contains(SHA));
+    // The report of this commit writes its pages.
+    let said = go(&[
+        "site",
+        "--commit",
+        SHA,
+        "--report",
+        &p("r.json"),
+        "--site",
+        &site,
+    ])
+    .unwrap();
+    assert!(
+        said.starts_with(&format!("verification: measured for {SHA}, ")),
+        "{said}"
+    );
+    assert!(!said.ends_with(" 0 page(s) written"), "{said}");
+    assert!(go(&["site", "--commit", SHA, "--report", &p("none.json")])
+        .unwrap_err()
+        .contains("none.json"));
+    std::fs::remove_dir_all(&dir).unwrap();
 }

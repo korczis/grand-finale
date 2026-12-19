@@ -5,7 +5,8 @@
 //   1. the README signposts and the generated illustrations must be current (--check); the
 //      README tree itself is not published here: the site explains the product, and the wiki
 //      (generated from the same tree) and the architecture pages carry the technical detail;
-//   2. static/build.json records the commit the footer and revision.txt show;
+//   2. static/build.json records the commit the footer and revision.txt show, and the verification
+//      pages show the report of that commit (GF_VERIFICATION_REPORT), or say it was not measured;
 //   3. Flowbite and Alpine are copied from node_modules (self-hosted, never a CDN);
 //   4. Tailwind 4 compiles site/styles/app.css;
 //   5. zola builds site/public (internal links checked as errors);
@@ -50,7 +51,15 @@ if (zolaVersion !== pinned) {
   process.exit(1);
 }
 
+const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
+const commit = process.env.GITHUB_SHA || (head.status === 0 ? head.stdout.trim() : '0000000000000000000000000000000000000000');
+
 run('cargo', ['xtask', 'gen', '--check']);
+// The verification pages of this commit (ADR 0021): CI hands over the report of the same commit
+// in GF_VERIFICATION_REPORT; a report of another commit is refused as a mismatch, and without one
+// the overview says "not measured", never 100 %. The gates below judge its pages too.
+const report = process.env.GF_VERIFICATION_REPORT;
+run('cargo', ['xtask', 'verification', 'site', '--commit', commit, ...(report ? ['--report', report] : [])]);
 run('node', ['--test', 'scripts/front-matter.test.mjs']);
 run('node', ['scripts/front-matter.mjs']);
 run('node', ['scripts/typography.mjs', '--check']);
@@ -66,8 +75,6 @@ run('node', ['scripts/readme-index.mjs', '--check']);
 run('node', ['scripts/illustrations.mjs', '--check']);
 const baseUrl = opt('--base-url');
 run('cargo', ['xtask', 'api', ...(baseUrl ? [baseUrl] : [])]);
-const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
-const commit = process.env.GITHUB_SHA || (head.status === 0 ? head.stdout.trim() : '0000000000000000000000000000000000000000');
 const build = {
   commit,
   built_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),

@@ -1,0 +1,17 @@
+{#- Tests by outcome as horizontal bars: `bars` ([code, count]), `bar_max`, `bar_label` and `bar_kind`. A drawing of the same figures as the table beside it, which carries them for a screen reader. -#}
+{%- set n = bars | length %}
+<figure class="gf-card" data-chart="{{ bar_kind }}">
+  <svg class="h-auto w-full" viewBox="0 0 320 {{ n * 36 }}" role="img" aria-label="{{ bar_label }}">
+    {%- for b in bars %}
+    {%- if b[0] == "passed" %}{% set c = "text-fg-success-strong" %}{% elif b[0] == "failed" %}{% set c = "text-fg-danger-strong" %}{% elif b[0] == "passed_after_retry" %}{% set c = "text-fg-warning" %}{% else %}{% set c = "text-body-subtle" %}{% endif %}
+    {%- set w = 0 %}{% if bar_max > 0 %}{% set w = b[1] / bar_max * 180 %}{% endif %}
+    {%- if b[1] > 0 and w < 2 %}{% set w = 2 %}{% endif %}
+    {%- set at = w + 126 %}
+    <g class="{{ c }}" transform="translate(0 {{ loop.index0 * 36 }})" data-bar="{{ b[0] }}">
+      <text x="0" y="22" font-size="13" class="fill-heading">{{ trans(key="verification_count_" ~ b[0], lang=lang) }}</text>
+      <rect x="120" y="8" width="{{ w | round(precision=1) }}" height="20" rx="3" fill="currentColor"/>
+      <text x="{{ at | round(precision=1) }}" y="22" font-size="13" class="fill-heading">{{ b[1] }}</text>
+    </g>
+    {%- endfor %}
+  </svg>
+</figure>

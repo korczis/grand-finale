@@ -12,6 +12,10 @@
 //!   run payload, refused when the report is of another run or commit
 //! - `cargo xtask verification attach --report <f> --commit <sha>`: refuses a report of another
 //!   revision than the one being built
+//! - `cargo xtask verification site [--report <f>] --commit <sha> [--site <dir>]`: the
+//!   verification pages of the commit being built (ignored content under site/content and
+//!   site/static/verification/); a report of another commit is recorded as a mismatch and never
+//!   shown as its result
 
 #[path = "coverage.rs"]
 pub mod coverage;
@@ -689,6 +693,38 @@ pub fn attach(r: &Report, commit: &str) -> Result<(), String> {
     }
 }
 
+/// What a site build has to show: the report of its own commit, a report of another one (refused,
+/// never shown as this build's result), or none at all.
+#[derive(Debug, Clone, PartialEq)]
+pub enum SiteState {
+    None,
+    Mismatch { tested: String },
+    Measured(Box<Report>),
+}
+
+impl SiteState {
+    /// The state of a build of `commit`, given the report it was handed, if any.
+    pub fn of(report: Option<Report>, commit: &str) -> SiteState {
+        match report {
+            None => SiteState::None,
+            Some(r) => match attach(&r, commit) {
+                Ok(()) => SiteState::Measured(Box::new(r)),
+                Err(_) => SiteState::Mismatch {
+                    tested: r.revision.tested_sha,
+                },
+            },
+        }
+    }
+
+    pub fn code(&self) -> &'static str {
+        match self {
+            SiteState::None => "none",
+            SiteState::Mismatch { .. } => "mismatch",
+            SiteState::Measured(_) => "measured",
+        }
+    }
+}
+
 /// The JSON schema of the report.
 pub fn schema() -> String {
     crate::util::json_pretty(&schemars::schema_for!(Report))
@@ -768,7 +804,21 @@ pub fn run(
                 report.summary.outcome.code()
             ))
         }
-        _ => Err("usage: cargo xtask verification build|check-run|attach ...".into()),
+        Some("site") => {
+            let commit = flag(args, "--commit").ok_or("--commit <sha> is required")?;
+            let report = match flag(args, "--report") {
+                Some(_) => Some(read_report(args)?),
+                None => None,
+            };
+            let state = SiteState::of(report, commit);
+            let site = flag(args, "--site").map_or_else(|| root.join("site"), |d| root.join(d));
+            let n = crate::site::verification_site(root, &site, &state, commit)?;
+            Ok(format!(
+                "verification: {} for {commit}, {n} page(s) written",
+                state.code()
+            ))
+        }
+        _ => Err("usage: cargo xtask verification build|check-run|attach|site ...".into()),
     }
 }
 
@@ -779,7 +829,7 @@ fn repo_url(env: &dyn Fn(&str) -> Option<String>) -> String {
     }
 }
 
-fn write(path: &str, text: &str) -> Result<(), String> {
+pub(crate) fn write(path: &str, text: &str) -> Result<(), String> {
     let dir = Path::new(path).parent().unwrap_or(Path::new(""));
     std::fs::create_dir_all(dir).map_err(|e| format!("{path}: {e}"))?;
     std::fs::write(path, text).map_err(|e| format!("{path}: {e}"))

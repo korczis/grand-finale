@@ -18,6 +18,12 @@
 !/site/static/data/connectors.json
 !/site/static/data/README.md
 /site/static/build.json
+# The verification pages of one build (cargo xtask verification site, ADR 0021)
+/site/static/verification
+/site/content/overeni/beh
+/site/content/overeni/pokryti
+/site/content/verification/run
+/site/content/verification/coverage
 /site/public
 /wiki
 /test-results

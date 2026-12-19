@@ -1,0 +1,109 @@
+{#- The verification of the presented version (xtask/src/verification_site.rs, ADR 0021): the page
+    is generated and committed, and reads static/verification/status.json when Zola builds. Without
+    a report of the built commit it says "not measured"; a report of another commit is named as a
+    mismatch and never shown as this version's result. With one: the outcome, the tests by
+    outcome and the coverage (each chart beside its table), what the run did not measure and why,
+    the tests that did not pass first time, and the outcome of every rule, feature and invariant. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+{%- set st = load_data(path="static/verification/status.json", required=false) %}
+{%- if st %}{% set state = st.state %}{% else %}{% set state = "none" %}{% endif %}
+<header class="mb-8">
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body wrap-anywhere">{{ ctx.description }}</p>
+</header>
+<div data-verification-state="{{ state }}">
+{%- if state == "measured" %}
+{%- set s = st.summary %}{% set rv = st.rv %}{% set rn = st.rn %}
+<section class="gf-panel" aria-labelledby="outcome-h" data-verification-summary>
+  <h2 id="outcome-h" class="gf-h2-box mb-3 flex flex-wrap items-center gap-3">{{ trans(key="verification_outcome", lang=lang) }} {% set oc = s.outcome %}{% set ocl = trans(key="verification_outcome_" ~ s.outcome, lang=lang) %}{% include "gf/parts/outcome.html" %}</h2>
+  {% include "gf/parts/verification_revision.html" %}
+  <p class="mt-4 flex flex-wrap gap-3">
+    <a href="{{ base }}{{ trans(key='path_verification_run', lang=lang) }}" class="inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong" data-open-run>{{ trans(key="verification_open_run", lang=lang) }}</a>
+    <a href="{{ base }}{{ trans(key='path_verification_coverage', lang=lang) }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft" data-open-coverage>{{ trans(key="verification_open_coverage", lang=lang) }}</a>
+    <a href="{{ base }}{{ ex.json | split(pat="#") | first }}" type="application/json" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft" data-json>{{ trans(key="verification_json", lang=lang) }}</a>
+  </p>
+</section>
+
+{% set counts = st.bars %}{% set total = s.counts.total %}{% set doctests = s.doctests %}{% include "gf/parts/verification_counts.html" %}
+
+{%- set ratios = st.ratios %}
+<section class="gf-section" aria-labelledby="coverage-h" data-verification-coverage>
+  <h2 id="coverage-h" class="gf-h2 mb-3">{{ trans(key="verification_coverage", lang=lang) }}</h2>
+  <div class="grid gap-4 lg:grid-cols-2">
+    {% set pbars = ratios %}{% set bar_label = trans(key="verification_chart_coverage", lang=lang) %}{% include "gf/parts/verification_percent.html" %}
+    {% set rows = ratios %}{% include "gf/parts/verification_ratios.html" %}
+  </div>
+</section>
+
+{% set parts = st.parts %}{% include "gf/parts/verification_parts.html" %}
+
+<section class="gf-section" aria-labelledby="attention-h" data-verification-attention>
+  <h2 id="attention-h" class="gf-h2 mb-3">{{ trans(key="verification_attention", lang=lang) }}</h2>
+  {%- if st.attention | length > 0 %}
+  <ul class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
+    {%- for t in st.attention %}
+    <li data-attention="{{ t.outcome }}"><a href="{{ base }}{{ trans(key='path_verification_run', lang=lang) }}{{ t.slug }}/" class="flex min-h-11 flex-wrap items-center gap-2 p-4 hover:bg-neutral-secondary-soft">{% set oc = t.outcome %}{% set ocl = trans(key="verification_outcome_" ~ t.outcome, lang=lang) %}{% include "gf/parts/outcome.html" %}<span class="min-w-0 break-all font-medium text-fg-brand">{{ t.title }}</span>{% if t.message %}<span class="w-full wrap-anywhere text-base sm:text-sm text-body"><code>{{ t.message }}</code></span>{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="text-base text-body" data-attention-none>{{ trans(key="verification_attention_none", lang=lang) }}</p>
+  {%- endif %}
+</section>
+{%- elif state == "mismatch" %}
+<div class="gf-card border-danger-subtle bg-danger-soft" role="alert" data-verification-mismatch>
+  <h2 class="gf-h2-box text-fg-danger-strong">{{ trans(key="verification_mismatch_title", lang=lang) }}</h2>
+  <p class="mt-2 text-base text-heading">{{ trans(key="verification_mismatch_text", lang=lang) }}</p>
+  <dl class="mt-3 grid gap-x-6 gap-y-1 text-base sm:grid-cols-[auto_1fr]">
+    <dt class="font-medium text-heading">{{ trans(key="verification_tested", lang=lang) }}</dt><dd class="font-mono text-heading" data-tested-sha="{{ st.tested_sha }}">{{ st.tested_sha | truncate(length=7, end="") }}</dd>
+    <dt class="font-medium text-heading">{{ trans(key="verification_built", lang=lang) }}</dt><dd class="font-mono text-heading" data-built-sha="{{ st.commit }}">{{ st.commit | truncate(length=7, end="") }}</dd>
+  </dl>
+</div>
+{%- else %}
+<div class="gf-card border-warning-subtle bg-warning-soft" role="note" data-verification-none>
+  <h2 class="gf-h2-box text-fg-warning">{{ trans(key="verification_none_title", lang=lang) }}</h2>
+  <p class="mt-2 text-base text-heading">{{ trans(key="verification_none_text", lang=lang) }}</p>
+</div>
+{%- endif %}
+</div>
+
+{%- if state == "measured" %}{% set by = st %}{% else %}{% set by = false %}{% endif %}
+<section class="gf-section" aria-labelledby="rules-h" data-verification-rules>
+  <h2 id="rules-h" class="gf-h2 mb-3">{{ trans(key="verification_rules", lang=lang) }}</h2>
+  <ul class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
+    {%- for r in ex.rules %}
+    {%- if by %}{% set oc = by.rules | get(key=r.id, default="missing") %}{% else %}{% set oc = "not_measured" %}{% endif %}
+    <li data-rule="{{ r.id }}" data-rule-outcome="{{ oc }}"><a href="{{ base }}{{ r.path }}" class="flex min-h-11 flex-wrap items-center justify-between gap-2 p-4 hover:bg-neutral-secondary-soft"><span class="font-medium text-fg-brand">{{ r.title }}</span>{% if oc == "not_measured" %}{% set ocl = trans(key="verification_state_not_measured", lang=lang) %}{% else %}{% set ocl = trans(key="verification_outcome_" ~ oc, lang=lang) %}{% endif %}{% include "gf/parts/outcome.html" %}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+<section class="gf-section" aria-labelledby="features-h" data-verification-features>
+  <h2 id="features-h" class="gf-h2 mb-3">{{ trans(key="verification_features", lang=lang) }}</h2>
+  <ul class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
+    {%- for f in ex.features %}
+    {%- if by %}{% set oc = by.features | get(key=f.id, default="missing") %}{% else %}{% set oc = "not_measured" %}{% endif %}
+    <li data-feature="{{ f.id }}" data-feature-outcome="{{ oc }}"><a href="{{ base }}{{ f.path }}" class="flex min-h-11 flex-wrap items-center justify-between gap-2 p-4 hover:bg-neutral-secondary-soft"><span class="font-medium text-fg-brand">{{ f.title }}</span>{% if oc == "not_measured" %}{% set ocl = trans(key="verification_state_not_measured", lang=lang) %}{% else %}{% set ocl = trans(key="verification_outcome_" ~ oc, lang=lang) %}{% endif %}{% include "gf/parts/outcome.html" %}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+<section class="gf-section" aria-labelledby="invariants-h" data-verification-invariants>
+  <h2 id="invariants-h" class="gf-h2 mb-3">{{ trans(key="verification_invariants", lang=lang) }}</h2>
+  <p class="mb-3 text-base text-body">{{ trans(key="verification_invariants_note", lang=lang) }}</p>
+  <div class="overflow-x-auto rounded-base border border-default">
+    <table class="w-full text-left text-base sm:text-sm text-body">
+      <thead class="bg-neutral-secondary-soft text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="verification_invariants", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="verification_outcome", lang=lang) }}</th></tr></thead>
+      <tbody>
+        {%- for i in ex.invariants %}
+        {%- if by %}{% set oc = by.invariants | get(key=i.id, default="missing") %}{% else %}{% set oc = "not_measured" %}{% endif %}
+        <tr class="border-t border-default bg-neutral-primary align-top" data-invariant="{{ i.id }}" data-invariant-outcome="{{ oc }}">
+          <th scope="row" class="px-4 py-3 font-medium text-heading">{{ i.title }}<span class="mt-1 flex flex-wrap items-center gap-x-2 font-normal text-body"><span>{{ trans(key="verification_theorem", lang=lang) }}:</span><a href="{{ i.url }}" class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand hover:underline" data-theorem>{{ i.theorem }}</a></span>{% if i.gap %}<p class="mt-1 font-normal text-body"><span class="font-medium text-fg-warning">{{ trans(key="verification_gap", lang=lang) }}:</span> {{ i.gap }}</p>{% endif %}</th>
+          <td class="px-4 py-3">{% if oc == "not_measured" %}{% set ocl = trans(key="verification_state_not_measured", lang=lang) %}{% else %}{% set ocl = trans(key="verification_outcome_" ~ oc, lang=lang) %}{% endif %}{% include "gf/parts/outcome.html" %}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-3"><a href="{{ ex.schema_url }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ trans(key="verification_schema", lang=lang) }}</a></p>
+</section>
+{% endblock content %}

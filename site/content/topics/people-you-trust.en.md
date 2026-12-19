@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 125
+count = 126
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
@@ -890,6 +890,15 @@ title = "A friend's attestation: did they reach you or not?"
 description = "After the friends' window the plan counts how many distinct friends with distinct keys signed not reached. A missing quorum never authorizes anything."
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
+
+[[extra.groups]]
+at = "en/verification/"
+title = "Verification"
+
+[[extra.groups.items]]
+description = "What the tests and the coverage proved about the code of this site version: test results, file coverage, rules and invariants, or an honest “not measured”."
+path = "en/verification/"
+title = "Verification"
 
 [[extra.others]]
 description = "What counts as your answer that you are well, and why a login or an opened link is not enough."
