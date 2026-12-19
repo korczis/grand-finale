@@ -22,19 +22,10 @@
     }
   },
   "lix": {
-    "/akademie/": 53,
+    "/akademie/duveryhodni-lide/": 41,
     "/akademie/plan-predem/": 41,
-    "/akademie/prijemce-a-kontrola/": 45,
+    "/akademie/prijemce-a-kontrola/": 46,
     "/akademie/ticho-a-nejistota/": 41,
-    "/akademie/vedome-potvrzeni/": 41,
-    "/akademie/zkouska-a-revize/": 42,
-    "/en/academy/": 48,
-    "/scenare/aktivita-neni-potvrzeni/": 42,
-    "/scenare/nedosazena-shoda-uzlu/": 43,
-    "/scenare/opatrna-politika/": 43,
-    "/scenare/planovana-nepritomnost/": 41,
-    "/scenare/predani-digitalniho-archivu/": 43,
-    "/scenare/predani-duverneho-balicku/": 44,
-    "/scenare/predani-projektu-nastupci/": 42
+    "/akademie/zkouska-a-revize/": 41
   }
 }

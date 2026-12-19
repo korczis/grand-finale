@@ -16,7 +16,7 @@ const page = (main, { lang = 'en', view = 'reference' } = {}) =>
   `<html lang="${lang}"><body><h1>The dead outside</h1><main id="main" data-page-view="${view}">${main}</main></body></html>`;
 const failures = (html, more) => judge(new Map([[`${SITE}a/`, html]]), SITE, policy(more)).failures;
 const EASY = '<p>The plan asks you once a week. You say that you are well.</p>';
-const HARD = '<p>Independently administered infrastructure coordinators acknowledge predetermined responsibilities simultaneously everywhere</p>';
+const HARD = '<p>Independently administered infrastructure coordinators acknowledge predetermined responsibilities simultaneously everywhere.</p>';
 
 test('a calm page passes, and a death word outside h1 and h2 has its place', () => {
   assert.deepEqual(failures(page('<h1>Your plan</h1><h2>Who <em>helps</em></h2><h3>After a death</h3><p>When somebody has died, the notary decides.</p>')), []);
@@ -49,7 +49,16 @@ test('LIX counts words, sentences and long words, and no date or code', () => {
   assert.deepEqual(lix('<p>One two three four five six.</p>'), { lix: 6, words: 6 });
   assert.deepEqual(lix('<p>One two three. Four five longest!</p>'), { lix: 3 + 17, words: 6 });
   assert.deepEqual(lix('<p>Jana odpoví 18. prosince večer a je klid.</p>'), { lix: 7 + 14, words: 7 });
+  assert.deepEqual(lix('<p>It is <a href="/x/">read</a> and<br>said <b>twice</b>.</p>'), { lix: 6, words: 6 });
   assert.deepEqual(lix('<pre><p>one two three four five six</p></pre><p>Too short.</p>'), { lix: 0, words: 0 });
+});
+
+test('LIX reads no attribute, label or timeline row as text', () => {
+  const six = { lix: 6, words: 6 };
+  const text = '<p>One two three four five six.</p>';
+  assert.deepEqual(lix(`<p :class="step > 4 && 'independently'" x-on:click='go(a > b)'>One two three four five six.</p>`), six);
+  assert.deepEqual(lix(`${text}<li>Acknowledged unanimously everywhere 14. 1. 2027, 9:00 independently administered</li>`), six);
+  assert.deepEqual(lix(`${text}<li><button @click="go(5)">5<span>Responsibility administered by coordinators everywhere</span></button></li>`), six);
 });
 
 test('only a page told as a story must read easily', () => {

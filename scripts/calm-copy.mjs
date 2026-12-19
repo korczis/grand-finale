@@ -20,11 +20,18 @@ import { fileURLToPath } from 'node:url';
 import { mainOf, readSite } from './link-graph.mjs';
 
 const ENTITY = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#39': "'", '#x27': "'", '#x2F': '/' };
+// A tag ends at the first `>` outside its quotes: a script's attribute may say `step > 4`.
+const ATTRS = '(?:[^<>"\']|"[^"]*"|\'[^\']*\')*';
+const INLINE = new RegExp(`</?(?:a|abbr|b|cite|code|em|i|mark|q|small|strong|sub|sup)(?=[\\s>])${ATTRS}>`, 'gi');
+const TAG = new RegExp(`</?[a-z]${ATTRS}>`, 'gi');
 const plain = (html) => html
-  .replace(/<[^>]*>/g, '')
+  .replace(INLINE, '')
+  .replace(TAG, ' ')
   .replace(/&([a-z]+|#x?[0-9a-f]+);/gi, (all, name) => ENTITY[name] ?? all)
   .replace(/\s+/g, ' ')
   .trim();
+const IMG = new RegExp(`<img(?=[\\s/>])${ATTRS}>`, 'gi');
+const BLOCK = new RegExp(`<(p|li|dd|blockquote|figcaption)(?=[\\s>])${ATTRS}>([\\s\\S]*?)</\\1>`, 'gi');
 const attribute = (tag, name) => plain((new RegExp(`\\s${name}\\s*=\\s*"([^"]*)"`, 'i').exec(tag) || [])[1] || '');
 const langOf = (html) => attribute((/<html[^>]*>/i.exec(html) || [''])[0], 'lang');
 const viewOf = (html) => attribute((/<main[^>]*>/i.exec(html) || [''])[0], 'data-page-view');
@@ -37,7 +44,7 @@ export function listed(text, words) {
 
 /** Every picture's words: the text it is described by and the words of its file name. */
 export function picturesOf(main) {
-  const images = [...main.matchAll(/<img\b[^>]*>/gi)].map(([tag]) => [
+  const images = [...main.matchAll(IMG)].map(([tag]) => [
     attribute(tag, 'alt'), path.basename(attribute(tag, 'src')).replace(/\.[a-z0-9]+$/i, ''),
   ].filter(Boolean).join(' '));
   const drawings = [...main.matchAll(/<svg\b[^>]*>(?:\s*<title[^>]*>[\s\S]*?<\/title>)?(?:\s*<desc[^>]*>[\s\S]*?<\/desc>)?/gi)]
@@ -45,11 +52,12 @@ export function picturesOf(main) {
   return [...images, ...drawings].filter(Boolean);
 }
 
-/** The LIX of a page's running text and how many words it is measured on. */
+/** The LIX of a page's running text and how many words it is measured on. Running text is a block
+ *  of six words or more that ends as a sentence: a label or a row of a timeline is neither. */
 export function lix(main) {
   const prose = main.replace(/<(script|style|template|svg|pre)[\s>][\s\S]*?<\/\1>/gi, ' ');
-  const blocks = [...prose.matchAll(/<(p|li|dd|blockquote|figcaption)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/gi)]
-    .map((m) => plain(m[2])).filter((t) => t.split(' ').length >= 6);
+  const blocks = [...prose.matchAll(BLOCK)]
+    .map((m) => plain(m[2])).filter((t) => t.split(' ').length >= 6 && /[.!?:]["“”»)]*$/u.test(t));
   const words = blocks.join(' ').match(/\p{L}[\p{L}\p{M}'’-]*/gu) || [];
   if (!words.length) return { lix: 0, words: 0 };
   const sentences = blocks.reduce((n, t) => n + Math.max(1, (t.match(/[.!?:]+["“”»)]*(?=\s+\S|$)/gu) || [])
