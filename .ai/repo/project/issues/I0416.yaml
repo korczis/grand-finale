@@ -1,0 +1,25 @@
+id: I0416
+milestone: M017
+title: "D14 A taken-over account (Převzatý účet)"
+slug: defense-account-takeover
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "D14: trigger: an independently verified report of compromise. Effect: the account no longer suffices as confirmation; recovery under the approved policy. Its own plan, scenario, editor template, bilingual story, article and page, its own photograph (focused recovery of access on a trusted laptop), a positive and a refused run."
+why: "The owner's brief of 2026-12-19, 'Grand Finale — obranné scénáře, jednotné šablony a fotorealistické ilustrace' (session d9c5357a-9355-4dbd-8bac-f5a2a81c54f7)."
+scope:
+  - "fixtures/scenarios/defense-account-takeover.scenario.json"
+  - "registry/"
+  - "site/static/img/defense-account-takeover.webp"
+depends_on: [I0400, I0401, I0402]
+acceptance_criteria:
+  - "The run is pinned and a forged or unknown variant is refused or pauses"
+  - "The page in cs and en states trigger, evidence, recipients, effect, limits and status"
+  - "The photograph is its own, reviewed and in the manifest"
+validation:
+  - "cargo test -p gf-engine"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the pinned run, the page and its photograph on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

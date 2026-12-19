@@ -1,0 +1,25 @@
+id: I0421
+milestone: M017
+title: "D19 Pressure on a custodian (Nátlak na správce úschovy)"
+slug: defense-custodian-pressure
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "D19: trigger: a report of a custodian's compromise or revocation. Effect: approved independent custodians used while the original threshold holds. Its own plan, scenario, editor template, bilingual story, article and page, its own photograph (a confidential handover meeting or custodians working apart), a positive and a refused run."
+why: "The owner's brief of 2026-12-19, 'Grand Finale — obranné scénáře, jednotné šablony a fotorealistické ilustrace' (session d9c5357a-9355-4dbd-8bac-f5a2a81c54f7)."
+scope:
+  - "fixtures/scenarios/defense-custodian-pressure.scenario.json"
+  - "registry/"
+  - "site/static/img/defense-custodian-pressure.webp"
+depends_on: [I0400, I0401, I0402]
+acceptance_criteria:
+  - "The run is pinned and a forged or unknown variant is refused or pauses"
+  - "The page in cs and en states trigger, evidence, recipients, effect, limits and status"
+  - "The photograph is its own, reviewed and in the manifest"
+validation:
+  - "cargo test -p gf-engine"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the pinned run, the page and its photograph on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19
