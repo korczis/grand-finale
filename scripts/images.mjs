@@ -137,7 +137,10 @@ async function checkFile(root, where, rec) {
   return out;
 }
 
-/** The uses of assets under the contract's roots: [{ id, file }]. */
+/**
+ * The uses of assets under the contract's roots: [{ id, file }]. A README.md documents a folder and
+ * is never a page, so a key it quotes (`photo = "fx"` in a fixture's README) is not a use.
+ */
 export function uses(root, style) {
   const keys = style.uses.keys.join('|');
   const re = new RegExp(`(?:^|[^A-Za-z0-9_])(?:${keys})\\s*=\\s*"([a-z0-9-]+)"`, 'gm');
@@ -147,7 +150,7 @@ export function uses(root, style) {
     if (!fs.existsSync(abs)) return;
     if (fs.statSync(abs).isDirectory()) {
       for (const e of fs.readdirSync(abs).sort()) walk(path.join(rel, e));
-    } else if (/\.(toml|html|md|json)$/.test(rel)) {
+    } else if (/\.(toml|html|md|json)$/.test(rel) && path.basename(rel) !== 'README.md') {
       for (const m of fs.readFileSync(abs, 'utf8').matchAll(re)) found.push({ id: m[1], file: rel });
     }
   };
