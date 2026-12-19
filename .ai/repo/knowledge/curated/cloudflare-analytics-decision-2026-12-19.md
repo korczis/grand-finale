@@ -4,7 +4,7 @@ id: cloudflare-analytics-decision-2026-12-19
 kind: knowledge
 class: fact
 title: "Owner answers of 2026-12-19: Cloudflare Web Analytics on ifever.dev is turned off, and every page carries a CSP"
-description: "Two sessions asked the owner the same question about Cloudflare's analytics beacon on ifever.dev and got opposite answers; asked to choose between them, the owner answered \"Vypnout + CSP (Recommended)\". This note quotes the questions and answers verbatim and says which one binds."
+description: "Three sessions asked the owner about Cloudflare on ifever.dev within half an hour and got different answers; asked to choose, the owner answered \"Vypnout + CSP (Recommended)\" for the analytics beacon, while Always Use HTTPS stays off for now. This note quotes the questions and answers verbatim and says which one binds."
 status: verified
 epistemics: decided
 date: 2026-12-19
@@ -71,6 +71,18 @@ options are quoted verbatim in `.ai/repo/project/issues/I0495.yaml` (#174,
 `no-injected-scripts`). Neither session knew of the other's question. Both pull requests filed
 I0495.
 
+## A third session's question (about 20:00Z), recorded only locally
+
+Session 5abbd1ee (process 43525, worktree `fix/pages-base-is-https`) asked the owner about
+Cloudflare on ifever.dev in its own dialog at about 20:00Z. It recorded the answer only in its
+local decision ledger (`.ai/local/`, which is never committed), so the repository did not hold
+it until this section. As recorded there, with the question abbreviated by that record: question
+'Cloudflare na ifever.dev ... Co s tím?', answer "Teď nic"; not chosen: "Turn both off
+(recommended)" and "only Always Use HTTPS". A later entry of the same ledger says the binding
+answer below supersedes "Teď nic" for the beacon. For Always Use HTTPS, "Teď nic" is the latest
+answer: the owner's earlier "I'll turn on Always Use HTTPS (Recommended)", quoted in I0473's
+`why`, waits for the owner.
+
 ## Third question (asked 20:25:45Z, answered 20:27:43Z), binding
 
 - Header: "Cloudflare"
@@ -105,8 +117,11 @@ I0495.
 - #173 was closed without merging. Its allowance for the beacon in the production checks, and
   its text about the host's analytics, are not wanted: the site keeps its promise that nothing
   leaves it.
+- Always Use HTTPS stays off until the owner turns it on. Until then an old link ends on
+  http://ifever.dev/, and I0497 holds that remainder of I0473.
 - The production checks stay as strict as before. The trunk's `verify` job passes once the
   beacon is gone, which is #174's evidence.
-- Two sessions asked the owner one question in parallel, and that produced a contradiction.
+- Three sessions asked the owner about one surface within half an hour, and two of the answers
+  contradicted each other.
   Before asking about a shared production surface, read the other sessions' open pull requests
   and records, and ask the session that owns the surface.
