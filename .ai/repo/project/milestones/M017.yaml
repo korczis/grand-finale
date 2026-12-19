@@ -1,0 +1,31 @@
+id: M017
+title: "Defensive scenarios: duress, detention, evidence, identity and safe handover, under plan semantics 2"
+slug: defensive-scenarios
+order: 170
+priority: p0
+problem: "The owner's brief of 2026-12-19 (session d9c5357a-9355-4dbd-8bac-f5a2a81c54f7) asks for a family of defensive templates: blackmail, duress, detention, threatened evidence, identity takeover and safe handover of control. The engine has no duress concept, no revocation, no content digest and no delivery states (ADR 0019, measured at 76ee7226)."
+outcome: "Twenty defensive scenarios D01-D20, each with its plan, scenario, simulation, editor template, bilingual page, own photograph and positive and negative runs, on the existing registries, templates and engine; plan semantics 2 enforced in Rust; semantics 1 plans byte-identical."
+scope:
+  - "crates/"
+  - "registry/"
+  - "fixtures/"
+  - "site/"
+  - "scripts/"
+  - "tests/"
+  - "xtask/"
+  - "formal/"
+acceptance_criteria:
+  - "Every rule of ADR 0019 has a runtime check, a regression test and a row in formal/invariants.toml"
+  - "Every one of D01-D20 has valid data, cs and en text, its own reviewed photograph, a page, an editor template, a pinned run and a refused run"
+  - "Existing plan digests and traces are unchanged (crates/gf-engine/tests/fixtures.rs)"
+  - "The image manifest, the style contract and every derivative are checked by the build"
+validation:
+  - "cargo test --workspace"
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/ and the production browser run on it"
+depends_on: [M016]
+created_at: 2026-12-19
+updated_at: 2026-12-19

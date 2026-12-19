@@ -40,6 +40,8 @@ Every effect is simulated. Product story:
 - `.github`
   - `ISSUE_TEMPLATE`
   - [workflows](github-workflows)
+- [assets](assets)
+  - [photos](assets-photos)
 - [crates](crates)
   - [gf-cli](crates-gf-cli)
   - [gf-engine](crates-gf-engine)
@@ -60,7 +62,9 @@ Every effect is simulated. Product story:
   - [articles](registry-articles)
   - [catalog](registry-catalog)
   - [connectors](registry-connectors)
+  - [images](registry-images)
 - [scripts](scripts)
+  - [fixtures](scripts-fixtures)
   - [vendor](scripts-vendor)
 - [site](site)
   - [static](site-static)
