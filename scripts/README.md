@@ -34,6 +34,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [language-parity.test.mjs](language-parity.test.mjs) | node --test scripts/language-parity.test.mjs: the language-parity gate on a planted pair, each defect alone. |
 | [link-graph.mjs](link-graph.mjs) | The link-graph gate of the built site (rule project.pages-are-linked-both-ways): every page the sitemap lists is reached from at least `min_in` other pages and leads to at least `min_out` pages, counting only links inside <main> (never the navigation, sidebar or footer, which link everything and so prove nothing). |
 | [link-graph.test.mjs](link-graph.test.mjs) | node --test scripts/link-graph.test.mjs: the link-graph gate on planted sites, each defect alone. |
+| [lists.mjs](lists.mjs) | One list (rule project.lists-are-one-component): an index of things the site has pages for is drawn by gf/parts/collection.html, or its items by gf/parts/list_item.html, never by a grid of cards typed again in a template. |
+| [lists.test.mjs](lists.test.mjs) | The list gate (rule project.lists-are-one-component): the site passes, and each thing it must refuse is refused by name. |
 | [llms-full.mjs](llms-full.mjs) | llms-full.txt: the text of every page of the built site in one Markdown file (issue I0021). |
 | [llms-full.test.mjs](llms-full.test.mjs) | llms-full.txt (scripts/llms-full.mjs, issue I0021): what a page's text becomes, what is left out and what is refused. |
 | [mcp-server.mjs](mcp-server.mjs) | The MCP server of the public tools (I0065, I0080): newline-delimited JSON-RPC on stdin and stdout, over the files of the built site and the WASM engine, with no dependency. |

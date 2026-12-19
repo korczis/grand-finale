@@ -1,0 +1,33 @@
+id: I0431
+milestone: M008
+title: "Every index of things is one dense, interactive list component"
+slug: lists-are-one-component
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every page that lists pages of the site draws them through site/templates/gf/parts/collection.html with site/static/js/gf-list.js, its items through gf/parts/list_item.html: dense cards or a table of the same items, found by words, sorted (given, name, status, group, as the items allow), the choice kept in the address, complete without JavaScript; a script gate refuses a list typed by hand outside a shrink-only registry/lists.toml."
+why: "The owner, 2026-12-19, about https://korczis.github.io/grand-finale/konektory/predani/ 'a vsude': 'proc je kurva vsechno tak roztahany ... jaktoze to neni pres template, pres component, dense, interactive, connected, derived, infered, generic, data driven'. Measured on production at 974ff4f6: the page was 13,214 px tall at 1280 px with three cards of 241 px to a row, and each list page drew its cards with its own markup."
+scope:
+  - "site/templates/"
+  - "site/static/js/"
+  - "registry/"
+  - "site/config.toml"
+  - "scripts/"
+  - "tests/e2e/"
+  - ".github/workflows/pages.yml"
+  - ".ai/repo/rules/project/lists-are-one-component.v1.md"
+  - ".ai/repo/project/issues/I0431.yaml"
+depends_on: [I0237]
+acceptance_criteria:
+  - "list.html, catalog.html, simulate.html, connector-facet.html, academy-index.html and topic.html draw their lists through gf/parts/collection.html, and the connector atlas its cards through gf/parts/list_item.html"
+  - "scripts/lists.mjs runs in scripts/site-build.mjs and refuses a list typed by hand beyond registry/lists.toml, with its self-test at 100 % of its lines"
+  - "tests/e2e/lists.spec.mjs passes on every built page with a list: count, both views, at least six cards on the first 1280x800 screen, card height bounds, nothing sideways at 390 px, search, sort, view and the address in both languages, and without JavaScript"
+  - "gf-list.js is in the coverage gate at 100 % of its lines"
+validation:
+  - "node --test scripts/lists.test.mjs"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and the browser suite on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

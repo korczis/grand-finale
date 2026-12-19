@@ -28,6 +28,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [exceptions.toml](exceptions.toml) | Every exception in a use case's decision table is proved by at least one engine run: the use case's own scenario with a small change, and the end it must reach. |
 | [features.toml](features.toml) | Features: one page pair each (cs /funkce/<slug_cs>/, en /en/features/<slug_en>/). |
 | [glossary.toml](glossary.toml) | The glossary: each term once, in both languages. |
+| [lists.toml](lists.toml) | Lists still typed by hand (rule project.lists-are-one-component, scripts/lists.mjs). |
 | [navigation.toml](navigation.toml) | How a visitor finds things: the sidebar's areas, the task groups of the features and of both connector families, the catalogue tree, and the words the search understands. |
 | [rules.toml](rules.toml) | Rules: what the runtime enforces. |
 | [sessions.toml](sessions.toml) | The safety sessions the site shows, minute by minute: what each recorded case is called and what its moments say. |

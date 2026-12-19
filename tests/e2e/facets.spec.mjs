@@ -93,7 +93,7 @@ test('a connector page links every badge to its value page', async ({ page }) =>
   }
   await page.locator('[data-facet-badge="group"]').click();
   await expect(page).toHaveURL(valueUrl('release', 'group', 'secrets'));
-  await expect(page.locator('[data-facet-items] a[href$="/recovery-codes/"]')).toBeVisible();
+  await expect(page.locator('[data-facet-items] [data-list-view="cards"] a[href$="/recovery-codes/"]')).toBeVisible();
 });
 
 test('a value page switches language to its counterpart', async ({ page }) => {

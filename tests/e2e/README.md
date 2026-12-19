@@ -43,6 +43,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [journeys.spec.mjs](journeys.spec.mjs) | The release journeys of the connector atlas, clicked from the home page as a reader would. |
 | [landing-premium.spec.mjs](landing-premium.spec.mjs) | A user-facing landing must remain a genuine entry point, not just a set of pretty cards. |
 | [layout.spec.mjs](layout.spec.mjs) | One container, and width belongs to the layout (rule project.one-container), measured on the built pages: a container never stands in another, all of a page share their edges, and a block in the normal flow fills its parent. |
+| [lists.spec.mjs](lists.spec.mjs) | The one list of the site (rule project.lists-are-one-component, js/gf-list.js, gf/parts/collection.html). |
 | [llms.spec.mjs](llms.spec.mjs) | llms-full.txt on the built site (issue I0021): it has every page of the sitemap once, under the title the page shows, in the part of its language, and llms.txt leads to it. |
 | [masthead.spec.mjs](masthead.spec.mjs) | Every page whose head carries a picture shows it through gf/parts/masthead.html (rule project.masthead-picture-fills-its-edge). |
 | [nav.spec.mjs](nav.spec.mjs) | Finding things (issue I0198, registry/navigation.toml, xtask/src/nav.rs): the sidebar's areas and task groups, the finder, the catalogue tree, its filters and comparison, the links from a feature or a connector to the simulation step that shows it, and the way back. |

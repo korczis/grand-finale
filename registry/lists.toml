@@ -1,0 +1,38 @@
+# Lists still typed by hand (rule project.lists-are-one-component, scripts/lists.mjs). Every other
+# index of things is drawn by gf/parts/collection.html or its items by gf/parts/list_item.html. Each
+# entry says why its list is not there yet; the numbers only go down.
+
+[[exempt]]
+file = "gf/home.html"
+lists = 1
+because = "The landing's story cards, under rule project.landing-is-dense-and-live: they show each story's run and are being rebuilt on feat/home-dense; they move to the item component when that lands."
+
+[[exempt]]
+file = "gf/parts/cards.html"
+lists = 1
+because = "Only the landing's section cards still use it (gf/home.html, data-link-index), for the same reason; it is deleted when the landing moves."
+
+[[exempt]]
+file = "gf/connector-facet.html"
+lists = 1
+because = "A facet's values, each with its own explanation, count and explorer link, not a list of pages of one kind; the item component has no field for a value's explanation yet."
+
+[[exempt]]
+file = "gf/about.html"
+lists = 1
+because = "The project told at five lengths (I0190), five fixed blocks of text, not an index."
+
+[[exempt]]
+file = "gf/api.html"
+lists = 1
+because = "The API's kinds, each a block with its schema and endpoints rather than a page of the site."
+
+[[exempt]]
+file = "gf/parts/walks.html"
+lists = 1
+because = "Guided walks drawn with their steps inline; a walk is a sequence, not an item of an index."
+
+[[exempt]]
+file = "gf/simulation.html"
+lists = 1
+because = "The counter-stories of a simulation, each with its own end state beside the story; two or three items, not an index."

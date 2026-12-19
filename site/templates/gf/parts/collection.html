@@ -1,0 +1,93 @@
+{#- The one list of the site (rule project.lists-are-one-component, js/gf-list.js). Every index of
+    things (a section, a catalogue kind, a facet value, the scenarios to simulate, a topic's pages, the
+    lessons) draws its items here: dense cards or a table of the same items, found by words, sorted,
+    with the choice kept in the address, and complete without JavaScript (every item is in the markup,
+    the cards are shown in their groups).
+    Input:
+    - `items`: each with `path`, `title`, `description` and, when it has them, `id`, `group`, `status`
+      and `status_label`, `state` and `state_label`, `role_label`, `persona` and `fiction`, `you_if`,
+      `image` (with `image_w` and `image_h`), `minutes`, `facts` ([{label, value}]);
+    - `l_id`: the list's id, the prefix of its keys in the address (default "list");
+    - `l_groups` (optional): the groups in order, each with `title` or `label` and, when it has them,
+      `id` (its anchor), `path` or `at` (its page), `alt`, `items`; a group without `items` takes the
+      items whose `group` is its `group`;
+    - `l_mark` (optional): an attribute each card's link carries with its item's id;
+    - `l_numbered` (optional): the order is the reader's path, so each card carries its number. -#}
+{%- set l_key = l_id | default(value="list") %}
+{%- set l_has_groups = l_groups is defined and l_groups | length > 0 %}
+{%- set l_items = items | default(value=[]) %}
+{#- Zola's Tera has no filter to pick or join arrays, so the shape of the list is read from its
+    first item (the items of one list share their fields), and gf-list.js counts what it shows. -#}
+{%- if l_has_groups %}{% set l_g0 = l_groups | first %}{% if l_g0.items is defined %}{% set l_first = l_g0.items | first %}{% else %}{% set l_first = l_items | first %}{% endif %}{% else %}{% set l_first = l_items | first %}{% endif %}
+{#- A list of people (its items carry a picture) keeps three to a row, so a person's line fits. -#}
+{%- set l_has_status = l_first and l_first.status is defined and l_first.status %}
+{%- set l_by_group = l_has_groups and not l_numbered | default(value=false) %}
+{%- if l_has_status and l_by_group %}{% set l_sorts = ["given", "name", "status", "group"] %}{% elif l_has_status %}{% set l_sorts = ["given", "name", "status"] %}{% elif l_by_group %}{% set l_sorts = ["given", "name", "group"] %}{% else %}{% set l_sorts = ["given", "name"] %}{% endif %}
+{%- if l_has_groups %}{% set l_gs = l_groups %}{% else %}{% set l_gs = [0] %}{% endif %}
+{%- set l_views = ["cards", "table"] %}
+<script src="{{ get_url(path='js/gf-list.js', cachebust=true) }}"></script>
+<div x-data="gfList('{{ l_key }}', {{ l_views | json_encode() }}, {{ l_sorts | json_encode() }})" data-list="{{ l_key }}">
+  <div class="mb-3 hidden flex-wrap items-center gap-2" :class="{ 'hidden': false, 'flex': true }" data-list-controls>
+    <div class="min-w-0 flex-1 basis-52">
+      <label for="{{ l_key }}-q" class="sr-only">{{ trans(key="list_find", lang=lang) }}</label>
+      <input id="{{ l_key }}-q" type="search" placeholder="{{ trans(key='list_find', lang=lang) }}" x-model="q" @input="find()" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand" data-list-q>
+    </div>
+    <div class="shrink-0">
+      <label for="{{ l_key }}-sort" class="sr-only">{{ trans(key="c_sort", lang=lang) }}</label>
+      <select id="{{ l_key }}-sort" :value="sort" @change="order($event.target.value)" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium ps-3 pe-10 text-base text-heading focus:border-brand focus:ring-brand" data-list-sort>
+        {%- for s in l_sorts %}<option value="{{ s }}">{{ trans(key="list_sort_" ~ s, lang=lang) }}</option>{% endfor %}
+      </select>
+    </div>
+    <div role="tablist" aria-label="{{ trans(key='list_views', lang=lang) }}" class="flex gap-0.5 rounded-base border border-default bg-neutral-primary p-0.5" @keydown="tab($event)">
+      {%- for v in l_views %}
+      <button type="button" role="tab" id="{{ l_key }}-tab-{{ v }}" aria-controls="{{ l_key }}-view-{{ v }}" :aria-selected="view === '{{ v }}'" :tabindex="view === '{{ v }}' ? 0 : -1" @click="look('{{ v }}')" class="inline-flex min-h-11 items-center gap-2 rounded-base px-3 text-sm font-medium" :class="view === '{{ v }}' ? 'bg-brand text-white' : 'text-heading hover:bg-neutral-secondary-soft'" data-list-tab="{{ v }}"><svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        {%- if v == "cards" %}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        {%- else %}<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16"/>{% endif %}</svg>{{ trans(key="list_view_" ~ v, lang=lang) }}</button>
+      {%- endfor %}
+    </div>
+    <p class="min-h-11 content-center text-sm text-body" aria-live="polite"><span x-text="shown" data-list-shown></span> / <span x-text="total" data-list-total></span></p>
+  </div>
+  <p class="gf-card mb-3 hidden text-base text-body" :class="{ 'hidden': shown !== 0 }" data-list-none>{{ trans(key="filter_none", lang=lang) }} <button type="button" @click="reset()" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="c_filter_reset", lang=lang) }}</button></p>
+
+  {#- The cards: a dense grid, the groups' headings spanning it. -#}
+  <ul id="{{ l_key }}-view-cards" role="tabpanel" aria-labelledby="{{ l_key }}-tab-cards" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3{% if not (l_first and l_first.image is defined and l_first.image) %} xl:grid-cols-4{% endif %}" x-show="view === 'cards'" data-list-view="cards">
+    {%- for g in l_gs %}
+    {%- if l_has_groups %}{% if g.group is defined %}{% set g_key = g.group %}{% elif g.id is defined %}{% set g_key = g.id %}{% else %}{% set g_key = "g" ~ loop.index %}{% endif %}{% if g.title is defined %}{% set g_title = g.title %}{% else %}{% set g_title = g.label %}{% endif %}{% if g.path is defined %}{% set g_path = g.path %}{% set g_link = true %}{% elif g.at is defined %}{% set g_path = g.at %}{% set g_link = true %}{% else %}{% set g_path = "" %}{% set g_link = false %}{% endif %}{% if g.id is defined %}{% set g_id = g.id %}{% elif g.group is defined %}{% set g_id = "g-" ~ g.group %}{% else %}{% set g_id = l_key ~ "-g" ~ loop.index %}{% endif %}{% if g.items is defined %}{% set g_items = g.items %}{% set g_only = "" %}{% else %}{% set g_items = l_items %}{% set g_only = g.group %}{% endif %}{% else %}{% set g_key = "" %}{% set g_title = "" %}{% set g_path = "" %}{% set g_link = false %}{% set g_id = "" %}{% set g_items = l_items %}{% set g_only = "" %}{% endif %}
+    {%- if l_has_groups %}
+    <li class="col-span-full pt-4 first:pt-0" data-list-group="{{ g_key }}"><h2 id="{{ g_id }}" class="gf-h2-box"{% if g.alt is defined %} data-alt-id="{{ g.alt }}"{% endif %} data-task-group>{% if g_link %}<a href="{{ base }}{{ g_path }}" class="inline-flex min-h-11 min-w-11 items-center hover:text-fg-brand hover:underline">{{ g_title }}</a>{% else %}<span class="inline-flex min-h-11 items-center">{{ g_title }}</span>{% endif %}{% if not g_only %} <span class="text-base font-normal text-body-subtle">{{ g_items | length }}</span>{% endif %}</h2></li>
+    {%- endif %}
+    {%- for it in g_items %}{% if not g_only or it.group == g_only %}
+    <li class="flex" data-list-item="{{ it.id | default(value=it.path) }}" data-title="{{ it.title }}" data-status="{{ it.status | default(value='') }}" data-list-g="{{ g_key }}">
+      {%- set l_n = loop.index %}{% include "gf/parts/list_item.html" %}
+    </li>
+    {%- endif %}{% endfor %}
+    {%- endfor %}
+  </ul>
+
+  {#- The same items as a table: a row each, its name a link. -#}
+  <div id="{{ l_key }}-view-table" role="tabpanel" aria-labelledby="{{ l_key }}-tab-table" class="hidden overflow-x-auto rounded-base border border-default" :class="{ 'hidden': view !== 'table' }" tabindex="0" data-list-view="table">
+    <table class="w-full text-left text-sm text-body">
+      <thead class="bg-neutral-secondary-soft text-xs text-heading">
+        <tr>
+          <th scope="col" class="px-3 py-2">{{ trans(key="list_col_name", lang=lang) }}</th>
+          {%- if l_has_groups %}<th scope="col" class="px-3 py-2">{{ trans(key="list_col_group", lang=lang) }}</th>{% endif %}
+          {%- if l_has_status %}<th scope="col" class="px-3 py-2">{{ trans(key="list_col_status", lang=lang) }}</th>{% endif %}
+          <th scope="col" class="px-3 py-2">{{ trans(key="list_col_about", lang=lang) }}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-default">
+        {%- for g in l_gs %}
+        {%- if l_has_groups %}{% if g.group is defined %}{% set g_key = g.group %}{% elif g.id is defined %}{% set g_key = g.id %}{% else %}{% set g_key = "g" ~ loop.index %}{% endif %}{% if g.title is defined %}{% set g_title = g.title %}{% else %}{% set g_title = g.label %}{% endif %}{% if g.path is defined %}{% set g_path = g.path %}{% set g_link = true %}{% elif g.at is defined %}{% set g_path = g.at %}{% set g_link = true %}{% else %}{% set g_path = "" %}{% set g_link = false %}{% endif %}{% if g.id is defined %}{% set g_id = g.id %}{% elif g.group is defined %}{% set g_id = "g-" ~ g.group %}{% else %}{% set g_id = l_key ~ "-g" ~ loop.index %}{% endif %}{% if g.items is defined %}{% set g_items = g.items %}{% set g_only = "" %}{% else %}{% set g_items = l_items %}{% set g_only = g.group %}{% endif %}{% else %}{% set g_key = "" %}{% set g_title = "" %}{% set g_path = "" %}{% set g_link = false %}{% set g_id = "" %}{% set g_items = l_items %}{% set g_only = "" %}{% endif %}
+        {%- for it in g_items %}{% if not g_only or it.group == g_only %}
+        <tr class="hover:bg-neutral-secondary-soft" data-list-item="{{ it.id | default(value=it.path) }}" data-title="{{ it.title }}" data-status="{{ it.status | default(value='') }}" data-list-g="{{ g_key }}">
+          <th scope="row" class="px-3 py-2 font-medium"><a href="{{ base }}{{ it.path }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ it.title }}</a></th>
+          {%- if l_has_groups %}<td class="px-3 py-2">{{ g_title }}</td>{% endif %}
+          {%- if l_has_status %}<td class="px-3 py-2">{% if it.status %}{{ it.status_label }}{% endif %}</td>{% endif %}
+          <td class="px-3 py-2">{{ it.description }}{% if it.facts is defined %}{% for f in it.facts %} · {{ f.label }}: {{ f.value }}{% endfor %}{% endif %}</td>
+        </tr>
+        {%- endif %}{% endfor %}
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
