@@ -79,9 +79,17 @@ fn pull_request() -> Value {
     serde_json::json!({"pull_request": {"number": 7, "head": {"sha": HEAD}, "base": {"sha": "b".repeat(40)}}})
 }
 
+/// The run's test list: one test JUnit left out because it is ignored, one it never reported.
+const LIST: &str = r#"{"rust-suites": {"gf-engine::semantics": {"package-name": "gf-engine", "testcases": {
+  "no_release_without_the_full_path": {"filter-match": {"status": "matches"}},
+  "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release": {"filter-match": {"status": "mismatch", "reason": "ignored"}},
+  "a_refused_stand_down_is_named_once_at_any_hour_and_moves_nothing": {"filter-match": {"status": "matches"}}
+}}}}"#;
+
 fn full() -> Inputs {
     Inputs {
         junit: Some(JUNIT.into()),
+        test_list: Some(LIST.into()),
         cobertura: Some(COBERTURA.into()),
         llvm_json: Some(llvm(&repo())),
         doctests: Some("success".into()),
@@ -231,13 +239,23 @@ fn a_full_run_has_every_outcome_coverage_and_links() {
     assert_eq!(
         r.summary.counts,
         Counts {
-            total: 4,
+            total: 6,
             passed: 1,
             failed: 1,
             passed_after_retry: 1,
-            skipped: 1
+            skipped: 2,
+            not_run: 1
         }
     );
+    let ignored =
+        "gf-engine::semantics::a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release";
+    assert_eq!(test(&r, ignored).outcome, Outcome::Skipped);
+    assert_eq!(test(&r, ignored).message.as_deref(), Some("ignored"));
+    assert!(test(&r, ignored).file.is_some());
+    let never =
+        "gf-engine::semantics::a_refused_stand_down_is_named_once_at_any_hour_and_moves_nothing";
+    assert_eq!(test(&r, never).outcome, Outcome::NotRun);
+    assert_eq!(state(&r, "skips").0, PartState::Measured);
     assert_eq!(r.summary.outcome, Outcome::Failed);
     assert_eq!(r.summary.doctests, Outcome::Passed);
     assert_eq!(
@@ -298,6 +316,7 @@ fn a_passing_run_passes_and_a_retry_or_a_skip_is_said() {
     let only = |junit: &str, doctests: &str| {
         report(&Inputs {
             junit: Some(junit.into()),
+            test_list: None,
             cobertura: None,
             llvm_json: None,
             doctests: Some(doctests.into()),
@@ -330,6 +349,7 @@ fn a_passing_run_passes_and_a_retry_or_a_skip_is_said() {
 fn a_missing_report_is_missing_never_a_pass() {
     let r = report(&Inputs {
         junit: None,
+        test_list: None,
         cobertura: None,
         llvm_json: None,
         doctests: None,
@@ -355,6 +375,7 @@ fn a_missing_report_is_missing_never_a_pass() {
     // A report with no test in it is no pass either.
     let empty = report(&Inputs {
         junit: Some("<testsuites/>".into()),
+        test_list: None,
         cobertura: Some(COBERTURA.into()),
         llvm_json: None,
         doctests: Some("success".into()),
@@ -369,6 +390,14 @@ fn a_missing_report_is_missing_never_a_pass() {
         (PartState::NotMeasured, "llvm_json_missing".into())
     );
     assert_eq!(state(&empty, "lines").0, PartState::Measured);
+    assert_eq!(
+        state(&empty, "skips"),
+        (PartState::Missing, "test_list_missing".into())
+    );
+    assert_eq!(
+        state(&r, "skips"),
+        (PartState::Missing, "file_missing".into())
+    );
 }
 
 #[test]
@@ -377,11 +406,17 @@ fn a_broken_input_is_refused() {
     let ctx = || context(&env, None, None, NOW).unwrap();
     let broken = |junit: Option<&str>, cobertura: Option<&str>| Inputs {
         junit: junit.map(String::from),
+        test_list: None,
         cobertura: cobertura.map(String::from),
         llvm_json: None,
         doctests: None,
     };
     assert!(build(&repo(), ctx(), &broken(Some("<"), None)).is_err());
+    let mut bad_list = broken(Some(JUNIT), None);
+    bad_list.test_list = Some("[".into());
+    assert!(build(&repo(), ctx(), &bad_list)
+        .unwrap_err()
+        .starts_with("test list: "));
     assert!(build(&repo(), ctx(), &broken(None, Some("<"))).is_err());
     let nowhere = std::env::temp_dir().join("gf-verification-no-workspace");
     assert!(build(&nowhere, ctx(), &broken(None, None)).is_err());
@@ -658,9 +693,9 @@ mod words {
         assert!(md.contains("Tested commit `1cf574d`, head `efc0cba` of pull request #7"));
         assert!(md
             .contains("[run, attempt 2](https://github.com/korczis/grand-finale/actions/runs/42)"));
-        assert!(
-            md.contains("| Tests | 1 of 4 passed · 1 failed · 1 passed after retry · 1 skipped |")
-        );
+        assert!(md.contains(
+            "| Tests | 1 of 6 passed · 1 failed · 1 passed after retry · 2 skipped · 1 not run |"
+        ));
         assert!(md.contains("| Branches | not measured |"));
         assert!(md.contains("| Lines | 50.0 % (1 of 2) |"));
         assert!(md.contains("### Failed"));
@@ -703,6 +738,7 @@ mod words {
             ctx,
             &Inputs {
                 junit: None,
+                test_list: None,
                 cobertura: None,
                 llvm_json: None,
                 doctests: None,
@@ -729,7 +765,7 @@ mod words {
         );
         assert_eq!(
             c["output"]["title"],
-            "failed: 1 of 4 tests passed, 1 failed · lines 50.0 %"
+            "failed: 1 of 6 tests passed, 1 failed · lines 50.0 %"
         );
         assert_eq!(
             check_run(&r, "41", HEAD, REPO).unwrap_err(),
@@ -790,6 +826,7 @@ mod words {
             "file_missing",
             "no_tests_in_report",
             "step_not_run",
+            "test_list_missing",
             "step_outcome_missing",
             "not_in_report",
             "llvm_json_missing",

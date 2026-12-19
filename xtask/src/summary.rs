@@ -27,6 +27,7 @@ pub fn reason_words(code: &str) -> &str {
         "file_missing" => "its report file is missing",
         "no_tests_in_report" => "the report holds no test",
         "step_not_run" => "the step did not run",
+        "test_list_missing" => "the test list is missing, so skipped tests cannot be told apart",
         "step_outcome_missing" => "the step's outcome was not recorded",
         "not_in_report" => "the report does not measure it",
         "llvm_json_missing" => "the LLVM JSON export is missing",
@@ -106,8 +107,8 @@ pub fn markdown(r: &Report, repo: &str) -> String {
         outcome_words(Outcome::Missing).to_string()
     } else {
         format!(
-            "{} of {} passed · {} failed · {} passed after retry · {} skipped",
-            c.passed, c.total, c.failed, c.passed_after_retry, c.skipped
+            "{} of {} passed · {} failed · {} passed after retry · {} skipped · {} not run",
+            c.passed, c.total, c.failed, c.passed_after_retry, c.skipped, c.not_run
         )
     };
     out.extend([
@@ -123,6 +124,7 @@ pub fn markdown(r: &Report, repo: &str) -> String {
     for (outcome, title) in [
         (Outcome::Failed, "Failed"),
         (Outcome::PassedAfterRetry, "Passed after retry"),
+        (Outcome::NotRun, "Not run"),
     ] {
         let lines = listed(r, repo, outcome);
         if !lines.is_empty() {
@@ -204,10 +206,10 @@ pub fn check_run(r: &Report, run_id: &str, head: &str, repo: &str) -> Result<Val
     );
     let mut summary = markdown(r, repo);
     if summary.len() > CHECK_SUMMARY_MAX {
-        let mut cut = CHECK_SUMMARY_MAX - 3;
-        while !summary.is_char_boundary(cut) {
-            cut -= 1;
-        }
+        let cut = (0..=CHECK_SUMMARY_MAX - 3)
+            .rev()
+            .find(|&i| summary.is_char_boundary(i))
+            .expect("0 is a boundary");
         summary.truncate(cut);
         summary.push('…');
     }

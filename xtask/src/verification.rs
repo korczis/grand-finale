@@ -6,8 +6,8 @@
 //! missing result stays missing: an absent JUnit file is `missing`, a declared test that did not
 //! run is `not_run`, and coverage nobody measured is `null`, never 100 %.
 //!
-//! - `cargo xtask verification build --junit <f> --cobertura <f> --llvm-json <f> [--doctests
-//!   <step outcome>] [--sha <tested>] --out <report.json> [--summary <file>]`
+//! - `cargo xtask verification build --junit <f> --test-list <f> --cobertura <f> --llvm-json <f>
+//!   [--doctests <step outcome>] [--sha <tested>] --out <report.json> [--summary <file>]`
 //! - `cargo xtask verification check-run --report <f> --run-id <id> --head-sha <sha>`: the check
 //!   run payload, refused when the report is of another run or commit
 //! - `cargo xtask verification attach --report <f> --commit <sha>`: refuses a report of another
@@ -182,6 +182,8 @@ pub struct Counts {
     pub failed: u64,
     pub passed_after_retry: u64,
     pub skipped: u64,
+    /// Listed tests the run was to run and has no result for.
+    pub not_run: u64,
 }
 
 /// Covered out of measured. `measured` is never 0: a metric with nothing measured is null.
@@ -290,6 +292,8 @@ pub enum PartState {
 /// The inputs of one build, read before anything is computed.
 pub struct Inputs {
     pub junit: Option<String>,
+    /// `cargo nextest list --message-format json`: the tests JUnit leaves out.
+    pub test_list: Option<String>,
     pub cobertura: Option<String>,
     pub llvm_json: Option<String>,
     pub doctests: Option<String>,
@@ -389,7 +393,7 @@ fn part(id: &str, state: PartState, reason: &str) -> Part {
 /// and linked to the registries under `root`.
 pub fn build(root: &Path, ctx: Context, inputs: &Inputs) -> Result<Report, String> {
     use coverage::CoverageFormat;
-    use junit::TestResults;
+    use junit::{TestList, TestResults};
     let mut run = ctx.run;
     let mut tests = Vec::new();
     let mut duration = None;
@@ -399,6 +403,9 @@ pub fn build(root: &Path, ctx: Context, inputs: &Inputs) -> Result<Report, Strin
             run.started_at = read.started_at;
             duration = read.duration_seconds;
             tests = read.tests;
+            if let Some(list) = &inputs.test_list {
+                junit::complete(&mut tests, junit::NextestList.read(list)?);
+            }
             if tests.is_empty() {
                 part("tests", PartState::Missing, "no_tests_in_report")
             } else {
@@ -452,6 +459,7 @@ pub fn build(root: &Path, ctx: Context, inputs: &Inputs) -> Result<Report, Strin
         failed: count(Outcome::Failed),
         passed_after_retry: count(Outcome::PassedAfterRetry),
         skipped: count(Outcome::Skipped),
+        not_run: count(Outcome::NotRun),
     };
     let measured_tests = tests_part.state == PartState::Measured;
     let outcome = overall(measured_tests, &tests, doctests);
@@ -466,8 +474,14 @@ pub fn build(root: &Path, ctx: Context, inputs: &Inputs) -> Result<Report, Strin
         Outcome::NotRun => part("doctests", PartState::NotMeasured, "step_not_run"),
         _ => part("doctests", PartState::Missing, "step_outcome_missing"),
     };
+    let list_part = match (&inputs.test_list, junit_present) {
+        (Some(_), true) => part("skips", PartState::Measured, "measured"),
+        (_, false) => part("skips", PartState::Missing, "file_missing"),
+        (None, true) => part("skips", PartState::Missing, "test_list_missing"),
+    };
     let parts = vec![
         tests_part,
+        list_part,
         doctest_part,
         coverage_part("lines", lines, "not_in_report"),
         coverage_part("regions", regions, "llvm_json_missing"),
@@ -556,6 +570,7 @@ pub fn problems(r: &Report) -> Vec<String> {
         failed: count(Outcome::Failed),
         passed_after_retry: count(Outcome::PassedAfterRetry),
         skipped: count(Outcome::Skipped),
+        not_run: count(Outcome::NotRun),
     };
     if *c != expected {
         out.push("summary.counts disagree with the tests".into());
@@ -653,6 +668,7 @@ pub fn run(
             let ctx = context(env, event.as_ref(), flag(args, "--sha"), now)?;
             let inputs = Inputs {
                 junit: read_optional(flag(args, "--junit"))?,
+                test_list: read_optional(flag(args, "--test-list"))?,
                 cobertura: read_optional(flag(args, "--cobertura"))?,
                 llvm_json: read_optional(flag(args, "--llvm-json"))?,
                 doctests: flag(args, "--doctests").map(String::from),

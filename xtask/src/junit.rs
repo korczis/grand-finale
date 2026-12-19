@@ -1,5 +1,7 @@
 //! Test results as JUnit XML: the format cargo-nextest writes (`[profile.ci.junit]` in
-//! `.config/nextest.toml`). JUnit describes results, never coverage.
+//! `.config/nextest.toml`). JUnit describes results, never coverage. Nextest's JUnit leaves out
+//! the tests it did not run, so its test list (`cargo nextest list --message-format json`) says
+//! which were skipped and which never ran.
 
 use super::{Outcome, TestResult};
 
@@ -118,6 +120,87 @@ impl TestResults for NextestJunit {
     }
 }
 
+/// One test as a test list names it.
+#[derive(Debug, PartialEq)]
+pub struct Listed {
+    pub binary: String,
+    pub name: String,
+    pub package: String,
+    /// Why the run left it out (`ignored`, a filter), or None when the run was to run it.
+    pub left_out: Option<String>,
+}
+
+/// A format the list of a run's tests arrives in.
+pub trait TestList {
+    fn read(&self, text: &str) -> Result<Vec<Listed>, String>;
+}
+
+/// `cargo nextest list --message-format json`: `rust-suites` of `testcases`, each with a
+/// `filter-match` saying whether the run was to run it and, when not, why.
+pub struct NextestList;
+
+impl TestList for NextestList {
+    fn read(&self, text: &str) -> Result<Vec<Listed>, String> {
+        let v: serde_json::Value =
+            serde_json::from_str(text).map_err(|e| format!("test list: {e}"))?;
+        let suites = v["rust-suites"]
+            .as_object()
+            .ok_or("test list: no rust-suites")?;
+        let mut out = Vec::new();
+        for (binary, suite) in suites {
+            let package = suite["package-name"]
+                .as_str()
+                .unwrap_or_else(|| binary.split("::").next().expect("one part"))
+                .to_string();
+            let cases = suite["testcases"]
+                .as_object()
+                .ok_or_else(|| format!("test list: {binary} has no testcases"))?;
+            for (name, case) in cases {
+                let filter = &case["filter-match"];
+                // An ignored test the run was asked to run (`--run-ignored`) matches the filter.
+                let left_out = (filter["status"] == "mismatch")
+                    .then(|| filter["reason"].as_str().unwrap_or("filtered").to_string());
+                out.push(Listed {
+                    binary: binary.clone(),
+                    name: name.clone(),
+                    package: package.clone(),
+                    left_out,
+                });
+            }
+        }
+        Ok(out)
+    }
+}
+
+/// `tests` with every listed test the results lack: one the run left out is `skipped` with its
+/// reason, one it was to run and has no result for is `not_run`.
+pub fn complete(tests: &mut Vec<TestResult>, listed: Vec<Listed>) {
+    let known: std::collections::BTreeSet<String> = tests.iter().map(|t| t.id.clone()).collect();
+    for l in listed {
+        let id = format!("{}::{}", l.binary, l.name);
+        if known.contains(&id) {
+            continue;
+        }
+        let (outcome, message) = match l.left_out {
+            Some(reason) => (Outcome::Skipped, Some(reason)),
+            None => (Outcome::NotRun, None),
+        };
+        tests.push(TestResult {
+            id,
+            binary: l.binary,
+            name: l.name,
+            package: l.package,
+            file: None,
+            line: None,
+            outcome,
+            duration_seconds: None,
+            retries: 0,
+            message,
+        });
+    }
+    tests.sort_by(|a, b| a.id.cmp(&b.id));
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -226,6 +309,73 @@ mod tests {
             read(r#"<testsuites><testsuite name="a"><testcase/></testsuite></testsuites>"#)
                 .unwrap_err(),
             "junit: a <testcase> of a without a name"
+        );
+    }
+
+    const LIST: &str = r#"{"rust-suites": {
+      "gf-engine::semantics": {"package-name": "gf-engine", "testcases": {
+        "passes": {"ignored": false, "filter-match": {"status": "matches"}},
+        "ignored_one": {"ignored": true, "filter-match": {"status": "mismatch", "reason": "ignored"}},
+        "never_reported": {"ignored": false, "filter-match": {"status": "matches"}}
+      }},
+      "xtask::bin/xtask": {"testcases": {
+        "filtered": {"ignored": false, "filter-match": {"status": "mismatch"}},
+        "ignored_but_run": {"ignored": true, "filter-match": {"status": "matches"}}
+      }}
+    }}"#;
+
+    #[test]
+    fn the_list_says_what_the_junit_leaves_out() {
+        let mut tests = read(RUN).unwrap().tests;
+        let listed = NextestList.read(LIST).unwrap();
+        assert_eq!(listed.len(), 5);
+        assert_eq!(listed[3].package, "xtask");
+        complete(&mut tests, listed);
+        let r = Read {
+            tests,
+            started_at: None,
+            duration_seconds: None,
+        };
+        let skipped = of(&r, "gf-engine::semantics::ignored_one");
+        assert_eq!(skipped.outcome, Outcome::Skipped);
+        assert_eq!(skipped.message.as_deref(), Some("ignored"));
+        assert_eq!(skipped.package, "gf-engine");
+        assert_eq!(
+            of(&r, "gf-engine::semantics::never_reported").outcome,
+            Outcome::NotRun
+        );
+        assert_eq!(
+            of(&r, "xtask::bin/xtask::filtered").message.as_deref(),
+            Some("filtered")
+        );
+        assert_eq!(
+            of(&r, "xtask::bin/xtask::ignored_but_run").outcome,
+            Outcome::NotRun
+        );
+        // A listed test with a result keeps its result.
+        assert_eq!(
+            of(&r, "gf-engine::semantics::passes").outcome,
+            Outcome::Passed
+        );
+        assert_eq!(r.tests.len(), 10);
+        assert!(r.tests.windows(2).all(|w| w[0].id < w[1].id));
+    }
+
+    #[test]
+    fn a_broken_list_is_refused() {
+        assert!(NextestList
+            .read("[")
+            .unwrap_err()
+            .starts_with("test list: "));
+        assert_eq!(
+            NextestList.read("{}").unwrap_err(),
+            "test list: no rust-suites"
+        );
+        assert_eq!(
+            NextestList
+                .read(r#"{"rust-suites": {"a": {}}}"#)
+                .unwrap_err(),
+            "test list: a has no testcases"
         );
     }
 

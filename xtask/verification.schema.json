@@ -89,6 +89,12 @@
           "format": "uint64",
           "minimum": 0
         },
+        "not_run": {
+          "description": "Listed tests the run was to run and has no result for.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
         "passed": {
           "type": "integer",
           "format": "uint64",
@@ -116,7 +122,8 @@
         "passed",
         "failed",
         "passed_after_retry",
-        "skipped"
+        "skipped",
+        "not_run"
       ]
     },
     "Coverage": {

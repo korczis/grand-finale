@@ -64,9 +64,17 @@ jobs:
       - name: clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
-      - name: test (nextest under llvm-cov, every test even after a failure, JUnit)
+      - name: test (nextest, instrumented, every test even after a failure, JUnit and the test list)
         id: tests
-        run: cargo llvm-cov nextest --workspace --locked --profile ci --no-report
+        # cargo llvm-cov show-env instruments plain cargo commands, so the test list (which names the
+        # ignored tests nextest's JUnit leaves out) is read from the very binaries that run.
+        run: |
+          mkdir -p target/verification
+          eval "$(cargo llvm-cov show-env --sh)"
+          cargo llvm-cov clean --workspace
+          cargo nextest list --workspace --locked --profile ci --message-format json > target/verification/test-list.tmp
+          mv target/verification/test-list.tmp target/verification/test-list.json
+          cargo nextest run --workspace --locked --profile ci
 
       - name: doctests (nextest does not run them)
         id: doctests
@@ -77,6 +85,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           mkdir -p target/verification
+          eval "$(cargo llvm-cov show-env --sh)"
           cargo llvm-cov report --cobertura --output-path target/verification/cobertura.xml || echo "::warning::no coverage to export"
           cargo llvm-cov report --json --summary-only --output-path target/verification/llvm-cov.json || echo "::warning::no coverage to export"
 
@@ -95,6 +104,7 @@ jobs:
           cp target/nextest/ci/junit.xml target/verification/junit.xml || echo "::warning::no JUnit report"
           cargo xtask verification build \
             --junit target/verification/junit.xml \
+            --test-list target/verification/test-list.json \
             --cobertura target/verification/cobertura.xml \
             --llvm-json target/verification/llvm-cov.json \
             --doctests "$DOCTESTS" \
