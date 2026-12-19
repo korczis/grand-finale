@@ -33,7 +33,7 @@ makes it. The arguments are checked against the input schema before the tool run
 is checked against the output schema before anybody gets it. A result outside its schema is a
 `ContractError`, a defect of the tool and never a result. MCP answers it as an internal error
 (`-32603`), and the console and WebMCP show it. The output checks are compiled by Ajv from the
-schemas in `registry/tools.toml` into `site/static/js/gen/tool-outputs.mjs` (`node
+schemas in `registry/tools.toml` into `site/static/js/gen/tool-outputs.js` (`node
 scripts/tool-outputs.mjs`), a module that imports nothing and is loaded with the first call. A
 registry whose schema is not the one the checks were compiled from is refused the same way.
 
@@ -59,7 +59,7 @@ node scripts/mcp-server.mjs --lang en        # newline-delimited JSON-RPC on std
 2. Write its function in `site/static/js/gf-tools.js`. A tool without a function, and a function
    without a tool, are refused when the toolbox opens.
 3. Compile the output checks: `node scripts/tool-outputs.mjs`. The pre-commit hook and the site build
-   refuse a stale `site/static/js/gen/tool-outputs.mjs`.
+   refuse a stale `site/static/js/gen/tool-outputs.js`.
 4. Build the site: `scripts/api-gate.mjs`, `scripts/tools.test.mjs` and `scripts/mcp-server.test.mjs`
    run in it.
 

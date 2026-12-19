@@ -15,7 +15,7 @@ export class ContractError extends Error {}
 // The output checks, compiled from registry/tools.toml by scripts/tool-outputs.mjs, loaded with the
 // first call so that a page that offers the tools carries none of their weight.
 let compiled = null;
-const outputs = () => (compiled ??= import('./gen/tool-outputs.mjs'));
+const outputs = () => (compiled ??= import('./gen/tool-outputs.js'));
 
 // Object keys sorted, so the registry's schema and the compiled one compare as data.
 export const canonical = (v) => (Array.isArray(v) ? `[${v.map(canonical).join(',')}]`
