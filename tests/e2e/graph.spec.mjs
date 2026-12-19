@@ -1,10 +1,10 @@
 // The graph component (js/gf-graph.js, rule project.graphs-are-responsive): every node graph
 // fits its reader's width with no sideways page scroll, reads at full size on a desktop, keeps
 // the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag,
-// buttons and keys; nodes never overlap; the text version and the inspector say what the drawing
-// says; the engine's trace marks the path it took; a failure is said, never hidden.
+// buttons and keys; nodes never overlap; the composition's tree and the inspector say what the
+// drawing says; the engine's trace marks the path it took; a failure is said, never hidden.
 import { gzipSync } from 'node:zlib';
-import { BASE, expect, siteText, sitemapUrls, test, wideInter } from './fixtures.mjs';
+import { BASE, choosePart, expect, siteText, sitemapUrls, test, wideInter } from './fixtures.mjs';
 
 const ready = async (page) => {
   await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
@@ -30,12 +30,12 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
         return {
           scroll: document.scrollingElement.scrollWidth, inner: innerWidth, zoom: g.cy.zoom(),
           nodes: boxes.length, plan: g.graph.nodes.length, boxes, canvas: { w: canvas.width, h: canvas.height },
-          items: fig.querySelectorAll('[data-graph-text] > ol > li').length,
+          items: fig.closest('[data-composition]').querySelectorAll('[data-parts-tree] > li').length,
         };
       });
       expect(m.scroll, 'no sideways scroll').toBeLessThanOrEqual(m.inner);
       expect(m.nodes).toBe(m.plan);
-      expect(m.items, 'the text version lists every node').toBe(m.plan);
+      expect(m.items, 'the tree lists every node').toBe(m.plan);
       expect(m.zoom, 'readable').toBeGreaterThanOrEqual(w < 500 ? 0.65 : 0.85);
       for (const b of m.boxes) {
         expect(b.x1, 'inside the canvas').toBeGreaterThanOrEqual(-1);
@@ -278,14 +278,13 @@ test('in full screen the line with the keys leaves the size the reader chose', a
   expect((await view(page)).zoom).toBeCloseTo(chosen.zoom, 5);
 });
 
-test('the text version and the inspector select nodes and follow outcomes', async ({ page }) => {
+test('the tree and the inspector select nodes and follow outcomes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${BASE}en/how-it-works/`);
   await ready(page);
-  await page.locator('[data-graph-text] summary').click();
-  // The text version and the inspector word each node from its spec in the page's language; the
-  // plan's own label (the principal's text) is shown beside it as written.
-  await page.locator('[data-graph-text] button', { hasText: 'Time to reply: 7 days to answer' }).click();
+  // The tree and the inspector word each node from its spec in the page's language; the plan's own
+  // label (the principal's text) is shown beside it as written.
+  await choosePart(page, 'Time to reply: 7 days to answer');
   const inspector = page.locator('[data-graph-inspector]');
   await expect(inspector.locator('h3')).toHaveText('7 days to answer');
   await expect(inspector.locator('[data-plan-label]')).toHaveText('7-day answer window');
@@ -359,12 +358,12 @@ test('a later layout overtakes an earlier one, and the theme restyles the drawin
   await expect.poll(bg).not.toBe(light);
 });
 
-test('a library or a projection that fails to load is said, and the text version stays', async ({ page }) => {
+test('a library or a projection that fails to load is said, and the tree stays', async ({ page }) => {
   await page.route('**/vendor/cytoscape.min.js', (r) => r.abort());
   await page.goto(`${BASE}jak-to-funguje/`);
   await page.locator('[data-graph]').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-graph-error]')).toContainText('cytoscape.min.js');
-  await expect(page.locator('[data-graph-text] li').first()).toBeAttached();
+  await expect(page.locator('[data-parts-tree] li').first()).toBeAttached();
   await page.unroute('**/vendor/cytoscape.min.js');
   await page.route('**/gen/graph/*.json', (r) => r.fulfill({ status: 404, body: 'gone' }));
   await page.locator('[data-graph-retry]').click();
@@ -390,7 +389,7 @@ for (const [lang, at, again] of [['cs', 'funkce/pravidelne-vyzvy/', 'Zkusit nakr
     await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
     const error = page.locator('[data-graph-error]').first();
     await expect(error).toContainText('elk-worker.min.js: not loaded');
-    await expect(page.locator('[data-graph-text] li').first()).toBeAttached();
+    await expect(page.locator('[data-parts-tree] li').first()).toBeAttached();
     const button = error.getByRole('button', { name: again });
     // Now the network itself gives no answer: the second failure is said as well.
     down = 'cut';
@@ -415,7 +414,7 @@ test('a Czech page draws and lists every node in Czech', async ({ page }) => {
   expect(texts).toContain('Plán kontrol\njednou za 14 dní');
   expect(texts).toContain('Čas na odpověď\n7 dní na odpověď');
   for (const t of texts) expect(t, 'no English second line').not.toMatch(/\b(days?|friends?|answer|challenge|policy|Every)\b/);
-  await expect(page.locator('[data-graph-text] li').first()).toContainText('Plán kontrol: jednou za 14 dní');
+  await expect(page.locator('[data-parts-tree] li').first()).toContainText('Plán kontrol: jednou za 14 dní');
 });
 
 // Finding GRAPH-TOUCH-01: Cytoscape held the page still when a finger started on a card, and the

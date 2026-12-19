@@ -80,7 +80,8 @@ test('every connector page answers the same questions and shows a run only where
         expect(card.split('</li>')[0], `${url}: hint`).toContain(hint);
       }
     }
-    expect(main, `${url}: a form`).not.toMatch(/<(form|input|textarea|select)\b/);
+    // The view switch of a figure is a way to look, not a form.
+    expect(main.replace(/<select[^>]*data-view-select[\s\S]*?<\/select>/g, ''), `${url}: a form`).not.toMatch(/<(form|input|textarea|select)\b/);
   }
   // One question per family and language, and never the same one.
   expect([...asks.detection, ...asks.release]).toHaveLength(4);

@@ -252,7 +252,7 @@ test.describe('phone', () => {
     await open(page, ARCHIVE.cs);
     await expect(page.getByRole('tablist')).toBeHidden();
     for (const v of [...VIEWS].reverse()) {
-      await page.locator('[data-view-select]').selectOption(v);
+      await page.locator('#view-select').selectOption(v);
       await expect.poll(() => shown(page), v).toEqual([v]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), v).toBeLessThanOrEqual(390);
       const small = await page.locator(`#view-${v}`).evaluate((el) => [...el.querySelectorAll('button, select, input, a')]
