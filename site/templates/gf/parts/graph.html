@@ -7,7 +7,7 @@
     rendered from the same projection at build time: every node and edge, readable without
     JavaScript and by keyboard, and each entry selects its node in the drawing. -#}
 {%- set g = load_data(path="static/" ~ g_src) %}
-<figure x-data="gfGraph('{{ g_src }}', '{{ g_focus | default(value='') }}', {{ g_max | default(value=0) }}, {{ g_live | default(value=false) }})" data-graph="{{ g.plan }}" :role="full && 'dialog'" :aria-modal="full && 'true'" data-name="{{ g_label }}" :aria-label="full && $el.dataset.name" class="not-format relative" :class="full ? 'fixed! inset-0 z-50 flex flex-col bg-neutral-primary p-3' : 'relative'" @keydown.escape.window="wiring ? unwire() : full && toggleFull()">
+<figure x-id="['graph-keys']" x-data="gfGraph('{{ g_src }}', '{{ g_focus | default(value='') }}', {{ g_max | default(value=0) }}, {{ g_live | default(value=false) }})" data-graph="{{ g.plan }}" :role="full && 'dialog'" :aria-modal="full && 'true'" data-name="{{ g_label }}" :aria-label="full && $el.dataset.name" class="not-format relative" :class="full ? 'fixed! inset-0 z-50 flex flex-col bg-neutral-primary p-3' : 'relative'" @keydown.escape.window="wiring ? unwire() : full && toggleFull()">
   {%- set_global g_tool = "" %}{% set_global g_word = "sr-only sm:not-sr-only" %}
   {%- if g_player is defined and g_player %}{% set_global g_tool = " lg:px-0 lg:w-11 xl:bg-neutral-primary" %}{% set_global g_word = "sr-only sm:not-sr-only lg:sr-only" %}{% endif %}
   <div class="mb-2 flex flex-wrap items-center gap-2" {% if g_player is defined and g_player %}:class="!full && 'xl:absolute xl:start-2 xl:top-2 xl:z-10 xl:mb-0 xl:flex-col'" {% endif %}role="toolbar" aria-label="{{ trans(key='graph_toolbar', lang=lang) }}" x-cloak x-show="state === 'ready'">
@@ -18,7 +18,7 @@
     <span class="hidden min-w-0 flex-1 text-sm text-body-subtle sm:block{% if g_player is defined and g_player %} lg:hidden{% endif %}">{{ trans(key="graph_gestures", lang=lang) }}</span>
   </div>
   <div class="relative" :class="full && 'min-h-0 flex-1'">
-    <div x-ref="canvas" tabindex="0" role="application" aria-roledescription="{{ trans(key='graph_role', lang=lang) }}" aria-label="{{ g_label }}" @keydown="key($event)" @wheel="wheel($event)" @touchstart="touch($event)" @touchmove="touch($event)" @touchend="touch($event)" @pointerdown="drag($event)" @pointermove="drag($event)" @pointerup="drag($event)" @pointercancel="drag($event)" class="h-72 w-full cursor-grab touch-pan-y overflow-hidden rounded-base border border-default bg-neutral-primary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium" :class="full && 'h-full! touch-none'" data-graph-canvas></div>
+    <div x-ref="canvas" tabindex="0" @focus="keyed = $el.matches(':focus-visible')" @blur="keyed = false" role="application" :aria-describedby="$id('graph-keys')" aria-roledescription="{{ trans(key='graph_role', lang=lang) }}" aria-label="{{ g_label }}" @keydown="key($event)" @wheel="wheel($event)" @touchstart="touch($event)" @touchmove="touch($event)" @touchend="touch($event)" @pointerdown="drag($event)" @pointermove="drag($event)" @pointerup="drag($event)" @pointercancel="drag($event)" class="h-72 w-full cursor-grab touch-pan-y overflow-hidden rounded-base border border-default bg-neutral-primary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium" :class="full && 'h-full! touch-none'" data-graph-canvas></div>
     <p x-cloak x-show="state === 'loading'" class="absolute inset-0 flex items-center justify-center text-base text-body">{{ trans(key="graph_loading", lang=lang) }}</p>
     <div x-cloak x-show="state === 'error'" class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-base text-fg-danger-strong" data-graph-error>
       <p class="max-w-full break-words">{{ trans(key="graph_error", lang=lang) }}: <span x-text="error"></span></p>
@@ -28,6 +28,7 @@
     <svg x-cloak x-show="aim" class="pointer-events-none absolute inset-0 size-full text-fg-brand" aria-hidden="true" data-graph-line><line :x1="aim?.x1 ?? 0" :y1="aim?.y1 ?? 0" :x2="aim?.x2 ?? 0" :y2="aim?.y2 ?? 0" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/></svg>
     {%- endif %}
     <p x-cloak x-show="hint" x-transition.opacity class="pointer-events-none absolute inset-x-0 top-1/2 mx-auto w-fit -translate-y-1/2 rounded-base bg-neutral-primary-strong/90 px-4 py-2 text-base text-heading shadow" data-graph-hint>{{ trans(key="graph_hint", lang=lang) }}</p>
+    <p :id="$id('graph-keys')" class="sr-only text-base text-body" :class="{ 'sr-only': !keyed, 'mt-2': keyed && !full, 'pointer-events-none absolute inset-x-2 bottom-2 rounded-base bg-neutral-primary-strong/90 px-4 py-2 shadow': keyed && full }" data-graph-keys>{{ trans(key="graph_keys", lang=lang) }}</p>
   </div>
   {%- if g_live is defined and g_live %}
   <div role="status" :class="asking() && 'mt-3 rounded-base border border-brand-subtle bg-brand-softer p-3'" data-graph-wiring><template x-if="asking()"><div class="gap-4 space-y-3 sm:flex sm:items-center sm:space-y-0"><p class="min-w-0 flex-1 text-base text-heading"><strong x-text="wiring.says"></strong> <code class="text-sm text-body" x-text="wiring.outcome"></code>: {{ trans(key="graph_wire_pick", lang=lang) }}</p>
@@ -48,7 +49,7 @@
   </div>
   {%- endif %}
   <figcaption class="sr-only">{{ g_label }}</figcaption>
-  <div x-cloak x-show="selected{% if g_live is defined and g_live %} && !asking(){% endif %}" class="gf-card mt-3" :class="full && 'max-h-[35vh] shrink-0 overflow-y-auto'" aria-live="polite" data-graph-inspector>
+  <div x-cloak x-show="selected{% if g_live is defined and g_live %} && !asking(){% endif %}" class="gf-card mt-3 focus:outline-none focus:ring-4 focus:ring-brand-medium" :class="full && 'max-h-[35vh] shrink-0 overflow-y-auto'" aria-live="polite" x-ref="about" tabindex="-1" role="group" aria-label="{{ trans(key='graph_about', lang=lang) }}" data-graph-inspector>
     <template x-if="selected">
       <div>
         <p class="flex flex-wrap items-center gap-2 text-base sm:text-sm"><span class="font-semibold text-fg-brand" x-text="selected.kind_name"></span><span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-body" x-text="selected.status_label ? selected.status_label : selected.status === 'simulated' ? '{{ trans(key='graph_status_simulated', lang=lang) }}' : '{{ trans(key='graph_status_implemented', lang=lang) }}'"></span></p>

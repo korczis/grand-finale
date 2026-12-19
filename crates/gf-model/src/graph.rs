@@ -232,8 +232,9 @@ pub(crate) fn count(n: i64, forms: &str) -> String {
     )
 }
 
-/// An edge is named by where it starts and the outcome that takes it: the plan allows one edge
-/// per (node, outcome), so this is unique and stable across revisions that keep the wiring.
+/// An edge is named by where it starts and the outcome that takes it. A valid plan has one edge per
+/// (node, outcome), so there this is unique and stable across revisions that keep the wiring; in a
+/// plan the validator refuses, two edges may share it, and the drawing shows the first.
 pub fn edge_id(from: &str, outcome: &str) -> String {
     format!("{from}:{outcome}")
 }
@@ -241,6 +242,9 @@ pub fn edge_id(from: &str, outcome: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::Edge;
+    use proptest::prelude::*;
+    use std::collections::BTreeSet;
 
     fn reference() -> Plan {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -478,6 +482,160 @@ mod tests {
                     pair[1]
                 );
             }
+        }
+    }
+
+    #[test]
+    fn a_plan_without_steps_is_projected_empty() {
+        let mut plan = reference();
+        plan.nodes.clear();
+        let g = project(&plan, "d", "s", |k| k.to_string());
+        assert_eq!(g["nodes"], json!([]));
+        assert_eq!(g["edges"].as_array().unwrap().len(), plan.edges.len());
+    }
+
+    /// Every plan the repository ships, the starting points of the plans below.
+    fn fixtures() -> Vec<Plan> {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/plans");
+        let mut files: Vec<_> = std::fs::read_dir(dir)
+            .unwrap()
+            .map(|f| f.unwrap().path())
+            .filter(|p| p.to_string_lossy().ends_with(".plan.json"))
+            .collect();
+        files.sort();
+        files
+            .iter()
+            .map(|p| serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap())
+            .collect()
+    }
+
+    /// A plan as somebody in the middle of editing may have it: steps missing, reordered and
+    /// renamed, two steps under one name, connections cut, doubled, led elsewhere (also to a step
+    /// that is gone) and given an outcome of the principal's own, branches with other routes. Most
+    /// of them are not valid plans, and the editor draws them too.
+    fn edited() -> impl Strategy<Value = Plan> {
+        let plans = fixtures();
+        assert!(plans.len() > 1, "the plans were not found");
+        (
+            proptest::sample::select(plans),
+            any::<[u64; 5]>(),
+            "[a-z][a-z0-9._-]{0,12}",
+            "\\PC{0,24}",
+        )
+            .prop_map(|(mut plan, [drop, cut, lead, turn, twice], word, label)| {
+                let bit = |mask: u64, i: usize| mask >> (i % 64) & 1 == 1;
+                let names: Vec<String> = plan.nodes.iter().map(|n| n.id.clone()).collect();
+                let mut i = 0;
+                plan.nodes.retain(|_| {
+                    i += 1;
+                    !bit(drop, i) || !bit(cut, i)
+                });
+                let by = turn as usize % plan.nodes.len().max(1);
+                plan.nodes.rotate_left(by);
+                if let Some(n) = plan.nodes.first_mut() {
+                    let old = std::mem::replace(&mut n.id, format!("{word}-renamed"));
+                    n.label = label;
+                    for e in &mut plan.edges {
+                        for end in [&mut e.from, &mut e.to] {
+                            if *end == old {
+                                *end = n.id.clone();
+                            }
+                        }
+                    }
+                }
+                let mut i = 0;
+                plan.edges.retain(|_| {
+                    i += 1;
+                    !bit(cut, i)
+                });
+                for (i, e) in plan.edges.iter_mut().enumerate() {
+                    if bit(lead, i) {
+                        e.to = names[(turn as usize).wrapping_add(i) % names.len()].clone();
+                    }
+                    if bit(lead, i + 32) {
+                        e.on = format!("{word}-{i}");
+                    }
+                }
+                for n in &mut plan.nodes {
+                    if let NodeSpec::Branch { routes, .. } = &mut n.spec {
+                        let by = turn as usize % routes.len().max(1);
+                        routes.rotate_left(by);
+                        routes.push(format!("{word}-route"));
+                    }
+                }
+                if bit(twice, 0) && plan.nodes.len() > 1 {
+                    plan.nodes[1].id = plan.nodes[0].id.clone();
+                }
+                if let Some(e) = plan.edges.first().cloned().filter(|_| bit(twice, 1)) {
+                    plan.edges.push(Edge {
+                        to: names[0].clone(),
+                        ..e
+                    });
+                }
+                plan
+            })
+    }
+
+    proptest! {
+        /// The drawing shows the plan and nothing else: every step and connection once, in the
+        /// plan's order, under the ids the engine uses, and an outcome that leads nowhere is
+        /// listed as such instead of being drawn.
+        #[test]
+        fn the_projection_adds_nothing_and_keeps_every_id(plan in edited()) {
+            let g = project(&plan, "d", "plan.json", |k| k.to_string());
+            let text = |v: &Value| v.as_str().unwrap().to_string();
+            let list = |v: &Value| v.as_array().unwrap().iter().map(text).collect::<Vec<_>>();
+
+            let nodes = g["nodes"].as_array().unwrap();
+            prop_assert_eq!(nodes.len(), plan.nodes.len());
+            let file = serde_json::to_value(&plan).unwrap();
+            for (drawn, n) in nodes.iter().zip(&plan.nodes) {
+                prop_assert_eq!(text(&drawn["id"]), n.id.clone());
+                prop_assert_eq!(text(&drawn["kind"]), n.spec.kind());
+                prop_assert_eq!(list(&drawn["outcomes"]), n.spec.outcomes());
+                let led: BTreeSet<&str> = plan.edges.iter()
+                    .filter(|e| e.from == n.id).map(|e| e.on.as_str()).collect();
+                let open: Vec<String> = n.spec.outcomes().into_iter()
+                    .filter(|o| !led.contains(o.as_str())).collect();
+                prop_assert_eq!(list(&drawn["unwired"]), open);
+                // The place it names in the plan's file is this very step.
+                let source = text(&drawn["source"]);
+                let at = source.strip_prefix("plan.json#").unwrap();
+                prop_assert_eq!(text(&file.pointer(at).unwrap()["id"]), n.id.clone());
+            }
+
+            let drawn: Vec<[String; 3]> = g["edges"].as_array().unwrap().iter()
+                .map(|e| [text(&e["from"]), text(&e["outcome"]), text(&e["to"])]).collect();
+            let wired: Vec<[String; 3]> = plan.edges.iter()
+                .map(|e| [e.from.clone(), e.on.clone(), e.to.clone()]).collect();
+            prop_assert_eq!(drawn, wired);
+            for (e, of) in g["edges"].as_array().unwrap().iter().zip(&plan.edges) {
+                prop_assert_eq!(text(&e["id"]), edge_id(&of.from, &of.on));
+            }
+            // Two connections share a name only where the plan itself leads one outcome twice.
+            let ids: BTreeSet<String> = plan.edges.iter().map(|e| edge_id(&e.from, &e.on)).collect();
+            let led: BTreeSet<(&str, &str)> = plan.edges.iter()
+                .map(|e| (e.from.as_str(), e.on.as_str())).collect();
+            prop_assert_eq!(ids.len(), led.len());
+        }
+
+        /// Neither the language nor the place of a box in the editor changes what is drawn.
+        #[test]
+        fn words_and_layout_change_no_id_and_no_connection(plan in edited(), word in "\\PC{0,12}", x in any::<i32>()) {
+            let bare = |g: &Value| {
+                let pick = |list: &str, keys: &[&str]| g[list].as_array().unwrap().iter()
+                    .map(|v| keys.iter().map(|k| v[*k].clone()).collect::<Vec<_>>()).collect::<Vec<_>>();
+                (pick("nodes", &["id", "kind", "outcomes", "unwired", "status", "terminal"]),
+                 pick("edges", &["id", "from", "to", "outcome"]))
+            };
+            let plain = project(&plan, "d", "s", |k| k.to_string());
+            let other = project(&plan, "d", "s", |_| word.clone());
+            prop_assert_eq!(bare(&plain), bare(&other));
+            let mut moved = plan.clone();
+            for n in &mut moved.nodes {
+                n.ui = serde_json::from_value(json!({"x": x, "y": -(x / 2)})).unwrap();
+            }
+            prop_assert_eq!(project(&moved, "d", "s", |k| k.to_string()), plain);
         }
     }
 }
