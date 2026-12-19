@@ -10,6 +10,13 @@ const CASES = readdirSync(DIR).filter((f) => f.endsWith('.scenario.json')).map((
 const trace = (id) => JSON.parse(readFileSync(path.join(DIR, `${id}.trace.json`), 'utf8'));
 const FILE = JSON.parse(siteText('sim/session-motorcycle-ride.json'));
 const PAGES = [['cs', 'pro-koho/motorkari/', 'Příčina není známá'], ['en', 'en/for/motorcycle-riders/', 'The cause is unknown']];
+// What the page must say about itself, in each language (I0181, I0206).
+const LIMITS = {
+  cs: ['Otevřená stránka v prohlížeči nikoho nesleduje', 'poloha je smyšlená a nikomu nic nepřijde', 'Grand Finale nevolá záchranku', 'otevřená stránka v prohlížeči tě nehlídá'],
+  en: ['An open page in a browser follows nobody', 'the position is invented and nobody receives anything', 'Grand Finale calls no rescue service', 'an open page in a browser does not watch over you'],
+};
+// An e-mail address, a phone number or coordinates exact enough to find somebody.
+const PERSONAL = /[\w.+-]+@[\w-]+\.\w+|\+\d{3}[ \d]{8,}|\b\d{1,3}\.\d{4,}\s*[,;]\s*\d{1,3}\.\d{4,}\b/;
 const clock = (page) => page.locator('[data-session-clock]');
 const phase = (page) => page.locator('[data-session-phase]');
 const pick = (page, id) => page.locator(`[data-session-case="${id}"]`).click();
@@ -35,6 +42,9 @@ for (const [lang, url, cause] of PAGES) {
       for (const [i, a] of alerts.entries()) if (a.event !== 'reminder') expect(told[i].toLowerCase(), id).toContain(a.event === 'incident_candidate' ? cause.toLowerCase().split(' ').slice(-1)[0] : cause.toLowerCase());
       for (const at of new Set(alerts.map((a) => a.raised_at.slice(11, 16)))) await expect(story).toContainText(at);
     }
+    const main = page.locator('main');
+    for (const said of LIMITS[lang]) await expect(main).toContainText(said);
+    expect(await main.innerText()).not.toMatch(PERSONAL);
     await context.close();
   });
 
@@ -58,6 +68,8 @@ for (const [lang, url, cause] of PAGES) {
     await page.locator('[data-session-next]').click();
     await expect(clock(page)).toHaveText('12:10');
     await expect(phase(page)).toHaveAttribute('data-session-phase', 'escalating');
+    // The address says which case and which minute, and nothing else.
+    expect([...new URL(page.url()).searchParams.keys()].sort()).toEqual(['case', 'minute']);
     expect(page.consoleErrors).toEqual([]);
   });
 }

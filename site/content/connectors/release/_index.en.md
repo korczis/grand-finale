@@ -110,7 +110,7 @@ path = "en/use-cases/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.article.questions]]
-a = "Not from the plan, as long as nothing is being handed over. But do tell them yourself. Somebody who knows nothing may take the message for a scam, or get a fright. You can read together what will come to them and what will not on the page about the [part of the recipient](/grand-finale/en/people/recipient/)."
+a = "Not from the plan, as long as nothing is being handed over. But do tell them yourself. Somebody who knows nothing may take the message for a scam, or get a fright. You can read together what will come to them and what will not on the page about the [part of the recipient](/en/people/recipient/)."
 q = "Will the recipient find out that they are in my plan?"
 
 [[extra.article.questions]]
@@ -118,7 +118,7 @@ a = "Nowhere today, because the plan takes in no real things. The simulation wor
 q = "Where are my things kept until they are handed over?"
 
 [[extra.article.questions]]
-a = "Not in the simulation. Every effect has a fixed label, and even when the servers fall apart and join up again, [it is recorded exactly once](/grand-finale/en/use-cases/recovery-after-lost-connection/). With real services that promise will be harder: the plan cannot see a message the post delivers twice."
+a = "Not in the simulation. Every effect has a fixed label, and even when the servers fall apart and join up again, [it is recorded exactly once](/en/use-cases/recovery-after-lost-connection/). With real services that promise will be harder: the plan cannot see a message the post delivers twice."
 q = "Could a handover run twice?"
 
 [[extra.article.questions]]
@@ -131,7 +131,7 @@ With a handover it is easy to think about yourself: what I want to say, what I k
 
 Three simpler questions grow out of that one. Who will see it: one person, a team, or everyone? Can it be withdrawn later? And does the recipient have enough to do something with it? They are a better guide here than asking whether the thing is a file or an account.
 
-Let us say the unpleasant part straight away. Nothing on the whole list can be undone completely. Some access can be cancelled later, but what somebody has read in the meantime, they know. That is why [a hold in which you can stop everything](/grand-finale/en/topics/when-you-can-stop-it/) runs before a handover. The last comfortable moment to change your mind is before it and during it, not after. A mere notice has no such safeguard, though. [The message that Mai has not checked in](/grand-finale/en/use-cases/evening-walk-home/) goes out in the simulation as soon as the servers agree, so it must [hold](/grand-finale/en/glossary/#hold) nothing you would want to take back.
+Let us say the unpleasant part straight away. Nothing on the whole list can be undone completely. Some access can be cancelled later, but what somebody has read in the meantime, they know. That is why [a hold in which you can stop everything](/en/topics/when-you-can-stop-it/) runs before a handover. The last comfortable moment to change your mind is before it and during it, not after. A mere notice has no such safeguard, though. [The message that Mai has not checked in](/en/use-cases/evening-walk-home/) goes out in the simulation as soon as the servers agree, so it must [hold](/en/glossary/#hold) nothing you would want to take back.
 
 Today all of this is only a rehearsal. The simulation puts a made-up document into a drawer of its own and sends nothing to anyone."""
 id = "article-why"
@@ -139,29 +139,29 @@ title = "Picture the day after"
 
 [[extra.article.sections]]
 body = """
-**Tell something.** A message only informs and opens no doors. [An e-mail to those close to you](/grand-finale/en/connectors/release/email-message/) can carry the background. [A text about collecting something](/grand-finale/en/connectors/release/sms-retrieval-notice/) should only say that a thing is waiting in a known place. Mind the two team versions: [a message to a shared channel](/grand-finale/en/connectors/release/team-notification/) goes to whoever happens to be in it, while [an alert to chosen colleagues](/grand-finale/en/connectors/release/team-escalation/) goes only to those you named. The simulation knows the basis of all messages, real sending does not exist.
+**Tell something.** A message only informs and opens no doors. [An e-mail to those close to you](/en/connectors/release/email-message/) can carry the background. [A text about collecting something](/en/connectors/release/sms-retrieval-notice/) should only say that a thing is waiting in a known place. Mind the two team versions: [a message to a shared channel](/en/connectors/release/team-notification/) goes to whoever happens to be in it, while [an alert to chosen colleagues](/en/connectors/release/team-escalation/) goes only to those you named. The simulation knows the basis of all messages, real sending does not exist.
 
-**Give something.** The recipient has a copy of their own, and it is theirs. [Private documents](/grand-finale/en/connectors/release/private-document-handover/) serve the household, [personal letters](/grand-finale/en/connectors/release/personal-letters/) belong to one reader, and [the encrypted archive](/grand-finale/en/connectors/release/encrypted-archive/) is meant for sensitive material. In the simulation you can play only the handover of a made-up document. Letters and the archive are documented, but no example uses them, and the encryption is not built. So nothing sensitive belongs here.
+**Give something.** The recipient has a copy of their own, and it is theirs. [Private documents](/en/connectors/release/private-document-handover/) serve the household, [personal letters](/en/connectors/release/personal-letters/) belong to one reader, and [the encrypted archive](/en/connectors/release/encrypted-archive/) is meant for sensitive material. In the simulation you can play only the handover of a made-up document. Letters and the archive are documented, but no example uses them, and the encryption is not built. So nothing sensitive belongs here.
 
-**Let somebody in.** The thing stays with you and the recipient gets access to it. That is how [a shared folder on a drive](/grand-finale/en/connectors/release/cloud-drive-delegation/) or [an invitation to a repository](/grand-finale/en/connectors/release/collaborator-access-grant/) should work. Access will be possible to withdraw, downloaded files will not. Both are only proposals so far and you will not find them in the simulation.
+**Let somebody in.** The thing stays with you and the recipient gets access to it. That is how [a shared folder on a drive](/en/connectors/release/cloud-drive-delegation/) or [an invitation to a repository](/en/connectors/release/collaborator-access-grant/) should work. Access will be possible to withdraw, downloaded files will not. Both are only proposals so far and you will not find them in the simulation.
 
-**Hand over keys.** The most delicate group. Passwords, codes and tokens are mere proposals, and the only item with a basis in the simulation is [the recovery package](/grand-finale/en/connectors/release/recovery-package/).
+**Hand over keys.** The most delicate group. Passwords, codes and tokens are mere proposals, and the only item with a basis in the simulation is [the recovery package](/en/connectors/release/recovery-package/).
 
-**Publish or set going.** A website, an article, a post, an opened repository, a transferred domain and an automatic procedure: proposals, every one. Anybody can see a publication, and [storage in a network where nothing can be deleted](/grand-finale/en/connectors/release/content-addressed-storage/) is its hardest form."""
+**Publish or set going.** A website, an article, a post, an opened repository, a transferred domain and an automatic procedure: proposals, every one. Anybody can see a publication, and [storage in a network where nothing can be deleted](/en/connectors/release/content-addressed-storage/) is its hardest form."""
 id = "article-choose"
 title = "Tell, give, let in, publish"
 
 [[extra.article.sections]]
 body = """
-The best combination is a modest one: a message says that something is waiting, and the content lies elsewhere. Whoever intercepts the text learns that a letter exists, not what it says. [The handbook for running things](/grand-finale/en/connectors/release/infrastructure-runbook-handover/) and access belong together in the same way. The handbook describes what is running and merely points to the passwords. If one part leaks, the other does not fall with it.
+The best combination is a modest one: a message says that something is waiting, and the content lies elsewhere. Whoever intercepts the text learns that a letter exists, not what it says. [The handbook for running things](/en/connectors/release/infrastructure-runbook-handover/) and access belong together in the same way. The handbook describes what is running and merely points to the passwords. If one part leaks, the other does not fall with it.
 
 Three combinations, on the other hand, only look safe:
 
 - **Archive and key by the same way.** A lock with its key in the same envelope locks nothing.
-- **Two recipients to be sure.** You raise the chance that it gets to somebody, and just as much the chance that it leaks. If each should know something different, there is [a package divided by person](/grand-finale/en/connectors/release/multi-recipient-package/).
+- **Two recipients to be sure.** You raise the chance that it gets to somebody, and just as much the chance that it leaks. If each should know something different, there is [a package divided by person](/en/connectors/release/multi-recipient-package/).
 - **Publication as a backup for a handover.** When a private handover fails, you need a second recipient, not the whole world.
 
-Bear in mind, too, that a [cycle](/grand-finale/en/glossary/#cycle) today ends in one [effect](/grand-finale/en/glossary/#action) at most. A message at once and a document later, each on its own terms, is only an intention so far.
+Bear in mind, too, that a [cycle](/en/glossary/#cycle) today ends in one [effect](/en/glossary/#action) at most. A message at once and a document later, each on its own terms, is only an intention so far.
 
 The length of the hold is part of the choice. For Jana's archive, meant for one brother, the hold is 24 hours. Marek has 72 hours, because the handover would touch many projects. The more people it affects, the more time you should leave. For a simple request to ring you, though, a long wait would only do harm."""
 id = "article-together"
@@ -169,15 +169,15 @@ title = "Message, content and access kept apart"
 
 [[extra.article.sections]]
 body = """
-The most common failure is not a leak, it is confusion. A father receives a file his tablet will not open. A colleague receives a description of servers and has no idea what is urgent. A sister sees a message from an [unknown](/grand-finale/en/glossary/#unknown) sender and sensibly deletes it, because it looks like a scam. At that moment the [plan](/grand-finale/en/glossary/#plan) records that the effect took place. Whether it helped, it does not know.
+The most common failure is not a leak, it is confusion. A father receives a file his tablet will not open. A colleague receives a description of servers and has no idea what is urgent. A sister sees a message from an [unknown](/en/glossary/#unknown) sender and sensibly deletes it, because it looks like a scam. At that moment the [plan](/en/glossary/#plan) records that the effect took place. Whether it helped, it does not know.
 
 Age belongs here too. Instructions that were right when you signed the plan may, a year later, send a successor to a server that no longer runs. An old description is worse than none, because people trust it. Put a date in it, and the name of somebody who knows their way around and can be rung. Such a line often helps more than ten further pages.
 
 The second failure hides in the content. There are other people's children in the photographs, third parties' contracts in the archive, and in the old code a password everybody forgot. You agreed to the handover, they did not. In a private handover that hurts a few people, in a publication nobody can contain it any more. Go through it beforehand, while deleting is still enough.
 
-Then there is the word "revocable". It tempts you to give access generously and trust that it can be taken away again. But who will do that when you are the very person who cannot be found? Treat withdrawing access as tidying up, not as a brake. The brake is [your word before the hold ends](/grand-finale/en/rules/hold-and-stand-down/), and that can be a [stand-down](/grand-finale/en/glossary/#stand-down) or simply a late answer.
+Then there is the word "revocable". It tempts you to give access generously and trust that it can be taken away again. But who will do that when you are the very person who cannot be found? Treat withdrawing access as tidying up, not as a brake. The brake is [your word before the hold ends](/en/rules/hold-and-stand-down/), and that can be a [stand-down](/en/glossary/#stand-down) or simply a late answer.
 
-One more thing for those who pass on sensitive material. Until [encrypting the bundle for its recipient](/grand-finale/en/features/encrypted-bundle/) is built, whoever ran the plan could read it as well. So do not put real material here yet."""
+One more thing for those who pass on sensitive material. Until [encrypting the bundle for its recipient](/en/features/encrypted-bundle/) is built, whoever ran the plan could read it as well. So do not put real material here yet."""
 id = "article-trouble"
 title = "Handed over does not mean usable"
 
@@ -185,9 +185,9 @@ title = "Handed over does not mean usable"
 body = """
 Begin with what need not wait for us. If it is a Google account, set up its [Inactive Account Manager](https://support.google.com/accounts/answer/3036546). On Apple devices there is the [Legacy Contact](https://support.apple.com/en-us/102631). Passwords are often settled by [emergency access in the password manager itself](https://bitwarden.com/help/emergency-access/). These ways work today, and you never have to read a password out to anyone. Your list is then left with only the things no service covers.
 
-From what remains take a single thing and write two sentences about it: what it is and what to do with it. If two sentences will not hold it, it is probably several handovers at once. The lesson on [the recipient and staying in control](/grand-finale/en/academy/recipient-and-control/) helps you decide what is private and what is already public.
+From what remains take a single thing and write two sentences about it: what it is and what to do with it. If two sentences will not hold it, it is probably several handovers at once. The lesson on [the recipient and staying in control](/en/academy/recipient-and-control/) helps you decide what is private and what is already public.
 
-Then look at a handover in a run. [Passing the project to Marek's successor](/grand-finale/en/simulate/project-handover-to-successor/) shows it well, and what to notice there is mainly what the successor did not receive. Compare it with your own list: how much of it is content, and how much is rights that somebody else has to transfer?
+Then look at a handover in a run. [Passing the project to Marek's successor](/en/simulate/project-handover-to-successor/) shows it well, and what to notice there is mainly what the successor did not receive. Compare it with your own list: how much of it is content, and how much is rights that somebody else has to transfer?
 
 Finally, invite the recipient for coffee and show them what the message will look like. It may be an odd conversation, but it beats a surprise. And if they say no, you know in time and can choose somebody else."""
 id = "article-start"

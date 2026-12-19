@@ -9,7 +9,7 @@ implements from what is open.
 > `crates/gf-engine/src/sim.rs`. The decision is
 > [ADR 0008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md);
 > its status is "accepted for the simulation; the production protocol is a design".
-> The reader's version: [Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) in Mechanisms and principles.
+> The reader's version: [Distributed coordination](https://ifever.dev/en/architecture/distributed-coordination/) in Mechanisms and principles.
 
 ## Status
 
@@ -103,6 +103,6 @@ logical quorum inside software an operator runs is advisory against that operato
 ## Related
 
 [[Actions and Recovery]] · [[Adapter Authoring]] · [[Roadmap]] ·
-[Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) ·
-[Self-hosted check-in and escalation workflows](https://korczis.github.io/grand-finale/en/architecture/self-hosted-check-ins/) ·
-[Node agreement on the same state](https://korczis.github.io/grand-finale/en/rules/node-agreement/)
+[Distributed coordination](https://ifever.dev/en/architecture/distributed-coordination/) ·
+[Self-hosted check-in and escalation workflows](https://ifever.dev/en/architecture/self-hosted-check-ins/) ·
+[Node agreement on the same state](https://ifever.dev/en/rules/node-agreement/)

@@ -86,7 +86,7 @@ a = "Pro tebe často ano. Nespotřebuje se, nejde vyfotit a ztracený kus u úč
 q = "Není lepší mít druhý bezpečnostní klíč?"
 
 [[extra.article.questions]]
-a = "Podle návrhu nikdo sám. Musí se sejít [ověřené ticho](/grand-finale/slovnik/#verified-silence), podpisy přátel, [shoda serverů](/grand-finale/slovnik/#node-agreement) a [čekání, které můžeš přerušit](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Tomáš je [příjemce](/grand-finale/lide/prijemce/) a ten o ničem nehlasuje. Kdyby měl být zároveň i přítelem, který podepisuje, vyber radši někoho jiného."
+a = "Podle návrhu nikdo sám. Musí se sejít [ověřené ticho](/slovnik/#verified-silence), podpisy přátel, [shoda serverů](/slovnik/#node-agreement) a [čekání, které můžeš přerušit](/pravidla/ochranna-lhuta-a-odvolani/). Tomáš je [příjemce](/lide/prijemce/) a ten o ničem nehlasuje. Kdyby měl být zároveň i přítelem, který podepisuje, vyber radši někoho jiného."
 q = "Kdo rozhoduje o tom, že kódy opravdu odejdou?"
 
 [[extra.article.sections]]
@@ -95,7 +95,7 @@ Když Eva zapínala u hlavního e-mailu druhý faktor, služba jí ukázala sezn
 
 Na tom je vidět, pro koho ty kódy vlastně jsou. V první řadě pro tebe. Rozbitý nebo ztracený telefon je obyčejná nehoda. Kdo má kódy v pořádku kvůli sobě, má hotovou i půlku práce pro blízké. A kdo by je sám musel hledat, nemá co předat.
 
-Tomáš se přitom nemá nikam přihlašovat jen proto, že je Eva chvíli bez telefonu. Mlčení má spoustu nudných důvodů a [ticho samo není důkaz](/grand-finale/akademie/ticho-a-nejistota/). Dobrý začátek je domluva, že jí nejdřív zavolá k babičce. Kódy patří až na úplný konec řady, ne na její začátek."""
+Tomáš se přitom nemá nikam přihlašovat jen proto, že je Eva chvíli bez telefonu. Mlčení má spoustu nudných důvodů a [ticho samo není důkaz](/akademie/ticho-a-nejistota/). Dobrý začátek je domluva, že jí nejdřív zavolá k babičce. Kódy patří až na úplný konec řady, ne na její začátek."""
 id = "article-day"
 title = "Soubor mezi staženými"
 
@@ -105,13 +105,13 @@ Podle toho se rozhoduj, ne podle toho, jak je účet starý. Hlavní e-mail nen�
 
 Účet, který otevírá jen sám sebe, je snadný. Předplatné novin stačí zrušit a k tomu kódy nikdo nepotřebuje.
 
-Zbývají ty uprostřed, kde je nutné heslo i kód. Obojí by podle návrhu putovalo v jednom [balíčku pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/). Je to pohodlné a má to cenu: ze dvou zámků se stane jeden. Druhý faktor měl zastavit právě toho, kdo získal heslo. V balíčku leží heslo i kód vedle sebe."""
+Zbývají ty uprostřed, kde je nutné heslo i kód. Obojí by podle návrhu putovalo v jednom [balíčku pro obnovu](/konektory/predani/balicek-pro-obnovu/). Je to pohodlné a má to cenu: ze dvou zámků se stane jeden. Druhý faktor měl zastavit právě toho, kdo získal heslo. V balíčku leží heslo i kód vedle sebe."""
 id = "article-choose"
 title = "Co všechno se tím účtem otevře?"
 
 [[extra.article.sections]]
 body = """
-Kódy ke správci hesel má Eva uložené ve správci hesel. Kódy k e-mailu poslala sama sobě e-mailem. Vypadá to pořádně, dokud se přihlašuje ze svého počítače. Jakmile je ale opravdu potřebuje, leží přesně za dveřmi, které mají otevřít. Tomáš by dostal návod, který začíná přihlášením do Eviny pošty, a tím by skončil. Kdo má správce hesel, vyřeší to lépe jeho [nouzovým přístupem](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/).
+Kódy ke správci hesel má Eva uložené ve správci hesel. Kódy k e-mailu poslala sama sobě e-mailem. Vypadá to pořádně, dokud se přihlašuje ze svého počítače. Jakmile je ale opravdu potřebuje, leží přesně za dveřmi, které mají otevřít. Tomáš by dostal návod, který začíná přihlášením do Eviny pošty, a tím by skončil. Kdo má správce hesel, vyřeší to lépe jeho [nouzovým přístupem](/konektory/predani/nouzovy-pristup-spravce-hesel/).
 
 Druhá past je počítání. Každý kód platí jednou. Když jich Eva pár spotřebuje a neškrtne, zkouší je Tomáš jeden po druhém a účet se může zamknout. Řada služeb ukazuje, kolik jich zbývá, tak se tam občas podívej.
 
@@ -125,7 +125,7 @@ Vygeneruj si nové kódy k hlavnímu e-mailu, vytiskni je a ulož je tam, kde m�
 
 Potom zkontroluj záložní číslo u účtu. Snadno tam zůstane číslo, které jsi dávno zrušil a dnes ho má někdo cizí. Tudy se dá dovnitř i bez kódů. A po výměně telefonu se podívej i na papír. Některé služby při novém nastavení druhého faktoru vydají jiné kódy a ty vytištěné přestanou platit, aniž by sis toho všiml.
 
-Dnešní verze jen simuluje a kódy po tobě nesmí chtít nikdo, ani tahle stránka. Rozhodování si ale přehraješ. Když se Jana neozvala, měli [přátelé](/grand-finale/slovnik/#friend) 3 dny na odpověď a [Ana se s ní spojila](/grand-finale/simulace/potvrzeni-pritelem/) hned druhý den. [Její jediný podpis](/grand-finale/akce/atestovat-kontakt/) [cyklus](/grand-finale/slovnik/#cycle) zavřel. Kdyby na konci čekaly Eviny kódy, zůstaly by zamčené. Co se od takové kamarádky chce, vysvětluje stránka pro [rodinu a přátele](/grand-finale/pro-koho/rodina-a-pratele/)."""
+Dnešní verze jen simuluje a kódy po tobě nesmí chtít nikdo, ani tahle stránka. Rozhodování si ale přehraješ. Když se Jana neozvala, měli [přátelé](/slovnik/#friend) 3 dny na odpověď a [Ana se s ní spojila](/simulace/potvrzeni-pritelem/) hned druhý den. [Její jediný podpis](/akce/atestovat-kontakt/) [cyklus](/slovnik/#cycle) zavřel. Kdyby na konci čekaly Eviny kódy, zůstaly by zamčené. Co se od takové kamarádky chce, vysvětluje stránka pro [rodinu a přátele](/pro-koho/rodina-a-pratele/)."""
 id = "article-today"
 title = "Vytiskni, škrtni, schovej"
 
@@ -142,6 +142,19 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[extra.contract]
+issue = "I0363"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

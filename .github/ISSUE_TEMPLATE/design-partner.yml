@@ -1,0 +1,47 @@
+# The form the site's call for design partners opens (I0093, ADR 0013). The site itself collects nothing.
+name: Become a design partner
+description: You keep a project, its releases or its infrastructure running alone, and want to shape how a handover should work.
+title: "Design partner: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Write no names of other people, no keys, passwords, addresses or anything an attacker could use. Describe the situation in general words.
+
+        Grand Finale only simulates today: it sends nothing and hands nothing over. A design partner tries the simulation on a situation of their own and says what is missing. There is nothing to pay, no contract and no promise of a date.
+  - type: dropdown
+    id: role
+    attributes:
+      label: What rests on you?
+      options:
+        - An open source project or its releases
+        - A company or a product I founded
+        - Servers, domains or other infrastructure
+        - Clients I advise or represent (a lawyer, notary or consultant)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: situation
+    attributes:
+      label: What would stop if you could not be reached for a month?
+      description: In general words. Who would notice first, and what could they not do?
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How is it arranged today?
+      placeholder: A second owner of the repository, a sealed envelope, a password manager, nothing yet
+  - type: textarea
+    id: tried
+    attributes:
+      label: Did you try the simulation? What was missing or unclear?
+      description: https://ifever.dev/en/for/maintainers-and-founders/
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send it
+      options:
+        - label: I know this issue is public, and it contains no keys, passwords or private details of other people.
+          required: true

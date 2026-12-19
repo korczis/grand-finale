@@ -8,9 +8,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { ToolError, problems, toolbox } from '../site/static/js/gf-tools.js';
+import { ContractError, ToolError, engineRequest, problems, toolbox } from '../site/static/js/gf-tools.js';
 import { engineFrom } from '../site/static/js/gf-wasm.js';
-import { open } from './mcp-server.mjs';
+import { open, session } from './mcp-server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site/public');
@@ -88,6 +88,22 @@ test('a plan is checked, signed, unsigned, broken or given as text, and never si
   assert.equal((await call('validate_plan', { plan: 'nonsense' })).ok, false);
 });
 
+// AlgoGlyph's MCP server answered this question once, and its answer is kept as it came. Our question
+// must stay the one it answered, and our answer must be its answer.
+test('the least time is the one another server found for the same question', async () => {
+  const { asked, answered } = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/algoglyph/journalist.dijkstra.json'), 'utf8'));
+  const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/plans/journalist.plan.json'), 'utf8'));
+  const { soonest } = await call('validate_plan', { plan });
+  assert.equal(soonest.length, 1);
+  const [{ at_least: time, route, second_opinion: question }] = soonest;
+  assert.deepEqual(question, asked, 'the question changed: ask AlgoGlyph again and keep its answer');
+  assert.deepEqual(route.map((s) => s.node), answered.path);
+  const unit = { d: 86400, h: 3600, m: 60 };
+  assert.equal([...time.matchAll(/(\d+)([dhm])/g)].reduce((sum, [, n, u]) => sum + n * unit[u], 0), answered.cost);
+  const refused = await call('validate_plan', { plan: { ...plan, edges: [] } });
+  assert.deepEqual([refused.ok, refused.soonest], [false, []], 'a refused plan promises nothing');
+});
+
 test('arguments outside the schema are refused with the reason', async () => {
   await refuses('nothing', {}, /there is no tool/);
   await refuses('list_entities', undefined, /kind is required/);
@@ -161,4 +177,60 @@ test('a run whose digest is not the published one is not explained', async () =>
 
 test('a cancelled call stops', async () => {
   await assert.rejects(boxes.en.box.call('list_entities', { kind: 'rules' }, { signal: AbortSignal.abort() }), { name: 'AbortError' });
+});
+
+// I0471: a result is checked against the tool's output schema before anybody gets it, on every
+// surface, because every surface calls the same toolbox.
+const lying = (lang, change) => {
+  const read = (file) => {
+    const doc = JSON.parse(fs.readFileSync(path.join(SITE, file), 'utf8'));
+    return file.endsWith('/index.json') ? change(doc) : doc;
+  };
+  return toolbox({ registry: boxes[lang].registry, read, engine: () => { throw new Error('not asked'); } });
+};
+
+test('a result outside its output schema is a contract failure, not a result', async () => {
+  const box = lying('en', (doc) => ({ ...doc, count: 'many' }));
+  await assert.rejects(box.call('list_entities', { kind: 'rules' }), (e) => e instanceof ContractError
+    && !(e instanceof ToolError) && /list_entities returned a result outside its output schema: \/count must be integer/.test(e.message)
+    && !e.message.includes('many'));
+  // One missing field of one item, deep in the result.
+  const deep = lying('en', (doc) => ({ ...doc, items: doc.items.map(({ title, ...rest }, i) => (i ? { title, ...rest } : rest)) }));
+  await assert.rejects(deep.call('list_entities', { kind: 'rules' }), (e) => e instanceof ContractError && /\/items\/0 must have required property 'title'/.test(e.message));
+  // The same data unchanged is a result.
+  assert.ok((await lying('en', (doc) => doc).call('list_entities', { kind: 'rules' })).count > 0);
+});
+
+test('a registry whose output schema is not the compiled one is refused', async () => {
+  const registry = structuredClone(boxes.cs.registry);
+  registry.tools.find((t) => t.name === 'list_entities').outputSchema.properties.count = { type: 'string' };
+  const box = toolbox({ registry, read: (f) => JSON.parse(fs.readFileSync(path.join(SITE, f), 'utf8')), engine: () => null });
+  await assert.rejects(box.call('list_entities', { kind: 'rules' }), (e) => e instanceof ContractError
+    && /the output schema of list_entities is not the one its checks were compiled from/.test(e.message));
+});
+
+test('an MCP client gets a contract failure as an internal error, never as a result', async () => {
+  const box = lying('en', (doc) => ({ ...doc, count: 'many' }));
+  const receive = session({ registry: boxes.en.registry, box });
+  await receive(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } }));
+  const reply = JSON.parse(await receive(JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'list_entities', arguments: { kind: 'rules' } } })));
+  assert.equal(reply.error.code, -32603);
+  assert.match(reply.error.message, /outside its output schema/);
+  assert.equal(reply.result, undefined);
+});
+
+test('the compiled output checks are current and import nothing', async () => {
+  const { moduleFor, declared, OUT } = await import('./tool-outputs.mjs');
+  const text = moduleFor(declared());
+  assert.equal(fs.readFileSync(path.join(ROOT, OUT), 'utf8'), text);
+  assert.doesNotMatch(text, /\brequire\(|^import /m);
+  // Every declared tool has its check, and nothing else does.
+  const mod = await import(path.join(ROOT, OUT));
+  assert.deepEqual(Object.keys(mod.SCHEMAS).sort(), declared().map((t) => t.name).sort());
+  for (const t of declared()) assert.equal(typeof mod[t.name], 'function', t.name);
+});
+
+test('the engine gets the operation that was checked, whatever the request carries', () => {
+  assert.deepEqual(engineRequest('validate', { op: 'sign_test', plan: 'p' }), { op: 'validate', plan: 'p' });
+  assert.deepEqual(engineRequest('simulate', undefined), { op: 'simulate' });
 });

@@ -89,9 +89,9 @@ q = "Can I tell that somebody other than Eva used the link?"
 body = """
 Eva gets the link after work. She clicks, and the browser starts to download. Then she shuts the laptop, the connection breaks, and in the morning there is a piece of a file on her disk. The link is still valid, so she tries again, this time from a computer that does not fall asleep. Only after that come the key to the backup, the disk space and the restore itself. The download is the shortest part of the whole job.
 
-Ondra can help a good deal in advance. His backups are stored every night under a name with a date. If the [plan](/grand-finale/en/glossary/#plan) named one particular file, Eva would get the mail of that day and not of yesterday. A constant name is better, with the last good backup always behind it, and beside it a short file with instructions.
+Ondra can help a good deal in advance. His backups are stored every night under a name with a date. If the [plan](/en/glossary/#plan) named one particular file, Eva would get the mail of that day and not of yesterday. A constant name is better, with the last good backup always behind it, and beside it a short file with instructions.
 
-For the link itself says nothing. It is a long address full of characters. What it is for, in what order to go and whom to ask has to be [in the handbook for running things](/grand-finale/en/connectors/release/infrastructure-runbook-handover/), which Eva read before she needed it."""
+For the link itself says nothing. It is a long address full of characters. What it is for, in what order to go and whom to ask has to be [in the handbook for running things](/en/connectors/release/infrastructure-runbook-handover/), which Eva read before she needed it."""
 id = "article-day"
 title = "Eva's evening with somebody else's backup"
 
@@ -99,11 +99,11 @@ title = "Eva's evening with somebody else's backup"
 body = """
 A signed link is like a cloakroom ticket. They hand the coat to anyone who brings it. So ask what would happen if a stranger found it.
 
-"Nothing, they would download a jumble of characters." Then the file is locked by itself, the link is only transport, and this way suits you very well. Let the key travel by another road, best of all as the design of the [encrypted archive](/grand-finale/en/connectors/release/encrypted-archive/) has it. You pay in extra work: locking, testing that it unlocks, looking after the key.
+"Nothing, they would download a jumble of characters." Then the file is locked by itself, the link is only transport, and this way suits you very well. Let the key travel by another road, best of all as the design of the [encrypted archive](/en/connectors/release/encrypted-archive/) has it. You pay in extra work: locking, testing that it unlocks, looking after the key.
 
-"They would read other people's mail." Then do not send a link, not even a short-lived one. A short lifetime only shrinks the time in which something can happen. For people with an account at the same service, [access to a folder](/grand-finale/en/connectors/release/cloud-drive-delegation/) is better, because there at least somebody checks who has come.
+"They would read other people's mail." Then do not send a link, not even a short-lived one. A short lifetime only shrinks the time in which something can happen. For people with an account at the same service, [access to a folder](/en/connectors/release/cloud-drive-delegation/) is better, because there at least somebody checks who has come.
 
-"Let anyone download it." Then you need neither a signature nor a plan. Publish data that is meant to be public now, while you are around to answer questions about it. For research files there is more on the page [for researchers](/grand-finale/en/for/field-researchers/)."""
+"Let anyone download it." Then you need neither a signature nor a plan. Publish data that is meant to be public now, while you are around to answer questions about it. For research files there is more on the page [for researchers](/en/for/field-researchers/)."""
 id = "article-choose"
 title = "Would you pin the link to a notice board?"
 
@@ -113,17 +113,17 @@ The link says that it is valid for 7 days. Eva opens it the next day, and the st
 
 The second trap is that a signature is worked out on your side, and nobody asks the storage anything. Common tools will happily sign a link to a file that a rule for clearing old backups has already deleted. That is why, in the design, the host should first check that the file is there. If you do it by hand, check it yourself.
 
-Watch out for chats too. Many apps open a link by themselves to show a preview, and so the address passes through somebody else's hands. And finally, think of the people this is about. In the backup is the mail of Ondra's [friends](/grand-finale/en/glossary/#friend). After a restore Eva could read all of it, and they may not even know of her. Once downloaded, a copy cannot be called back. It should be a [deliberate choice of recipient](/grand-finale/en/people/recipient/), not a side [effect](/grand-finale/en/glossary/#action) of making backups."""
+Watch out for chats too. Many apps open a link by themselves to show a preview, and so the address passes through somebody else's hands. And finally, think of the people this is about. In the backup is the mail of Ondra's [friends](/en/glossary/#friend). After a restore Eva could read all of it, and they may not even know of her. Once downloaded, a copy cannot be called back. It should be a [deliberate choice of recipient](/en/people/recipient/), not a side [effect](/en/glossary/#action) of making backups."""
 id = "article-trouble"
 title = "The link that stopped working early"
 
 [[extra.article.sections]]
 body = """
-This project will not issue you any link, not even as a rehearsal. The connector is a proposal. In the simulation you can play the [archive handover](/grand-finale/en/simulate/digital-archive-handover/), and after it perhaps the [servers that drifted apart](/grand-finale/en/simulate/recovery-after-lost-connection/), to see everything that would come before a link is issued.
+This project will not issue you any link, not even as a rehearsal. The connector is a proposal. In the simulation you can play the [archive handover](/en/simulate/digital-archive-handover/), and after it perhaps the [servers that drifted apart](/en/simulate/recovery-after-lost-connection/), to see everything that would come before a link is issued.
 
 The whole technical part, however, you can try out yourself, because signed links are standard equipment in S3-compatible storage. Create a key that has only the right to read the chosen objects. Take an old backup with no one else's data in it, encrypt it and sign a short-lived link to it. Then send it to your successor and go and make some tea. Give them no advice. If they restore the backup, you have a tested backup and a tested person. If they do not, you know exactly which sentence to add to the instructions.
 
-At the end, disable the key and try the link once more. You will see that every link signed with it has stopped working, not just the one. So keep a separate key for each recipient. And if you run the servers yourself, the page [for self-hosters](/grand-finale/en/for/self-hosters/) belongs to this as well."""
+At the end, disable the key and try the link once more. You will see that every link signed with it has stopped working, not just the one. So keep a separate key for each recipient. And if you run the servers yourself, the page [for self-hosters](/en/for/self-hosters/) belongs to this as well."""
 id = "article-today"
 title = "A dress rehearsal without a plan"
 
@@ -147,6 +147,15 @@ id = "researchers"
 image = "gen/audience-station.svg"
 path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
+
+[extra.contract]
+issue = "I0345"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0302"
+text = "effect types for delegation and state change"
 
 [[extra.crumbs]]
 label = "Home"

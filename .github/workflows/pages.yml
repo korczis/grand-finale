@@ -77,21 +77,27 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      # The repository declares where the site is served (registry/site.toml); a Pages setting that
+      # names another host or path stops the build here, before any address is written (I0473).
+      - name: The site's address, compared with the Pages setting
+        id: address
+        run: node scripts/pages-address.mjs --pages "${{ steps.pages.outputs.base_url }}" >> "$GITHUB_OUTPUT"
+
       - name: Wiki sync and readme-index self-test (hermetic, no network)
         run: bash scripts/wiki-sync.test.sh
 
-      - name: Link-graph, page inventory, language-parity, deploy gate and container self-tests
-        run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs scripts/containers.test.mjs
+      - name: Link-graph, page inventory, language-parity, deploy gate, container, llms-full and image manifest self-tests
+        run: node --test scripts/images.test.mjs scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs scripts/containers.test.mjs scripts/llms-full.test.mjs scripts/pages-address.test.mjs
 
       - name: Build and gate the site
-        run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
+        run: node scripts/site-build.mjs --base-url "${{ steps.address.outputs.base_url }}"
 
       - name: Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: End to end on the built site (served under the Pages base, coverage gate)
         env:
-          GF_BASE: ${{ steps.pages.outputs.base_url }}
+          GF_BASE: ${{ steps.address.outputs.base_url }}
         run: |
           cargo build --quiet --locked -p gf-cli
           GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e
@@ -128,6 +134,10 @@ jobs:
   verify:
     needs: deploy
     runs-on: ubuntu-latest
+    # A normal check takes 16 to 22 minutes. Without a bound, a production that stopped answering
+    # (2026-12-19: assets blocked as mixed content) held the Pages group, and every deploy behind
+    # it, for GitHub's default of 360 minutes (I0473).
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -149,9 +159,20 @@ jobs:
           node-version: '24'
           cache: npm
 
+      # Production is read at the address the repository declares (I0473), not at the one Pages
+      # names: that one is http:// until Pages holds a certificate for the custom domain.
+      - name: The site's address
+        id: address
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/pages-address.mjs >> "$GITHUB_OUTPUT"
+
+      - name: Each former address sends a reader here
+        run: node scripts/pages-address.mjs --former
+
       - name: Production serves this commit
         env:
-          URL: ${{ needs.deploy.outputs.url }}
+          URL: ${{ steps.address.outputs.base_url }}
         run: |
           for i in $(seq 1 30); do
             served="$(curl -fsS "${URL}revision.txt?nocache=$(date +%s)" | tr -d '[:space:]' || true)"
@@ -168,9 +189,8 @@ jobs:
       - name: The Playwright suite against production
         env:
           GF_LIVE: '1'
-          GF_BASE: ${{ needs.deploy.outputs.url }}
+          GF_BASE: ${{ steps.address.outputs.base_url }}
         run: |
-          npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
           cargo build --quiet --locked -p gf-cli
           GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e

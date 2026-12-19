@@ -4,7 +4,7 @@ Grand Finale reuses parts of its owner's ecosystem where the code and licence al
 each integration exactly as it is. This page follows
 [ADR 0010](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md)
 The reader's version:
-[Majordomus, Prismatic and AlgoGlyph](https://korczis.github.io/grand-finale/en/architecture/majordomus-prismatic-algoglyph/)
+[Majordomus, Prismatic and AlgoGlyph](https://ifever.dev/en/architecture/majordomus-prismatic-algoglyph/)
 in Mechanisms and principles.
 
 ## Status
@@ -12,6 +12,7 @@ in Mechanisms and principles.
 | Component | How it is used | Status |
 |---|---|---|
 | AlgoGlyph `algoglyph-kernels` (`workflow`) | git dependency: `topo_order` checks acyclicity and gives the node order; `input` is a reserved node id | implemented |
+| AlgoGlyph `algoglyph-kernels` (`workflow::search`) | Dijkstra's algorithm finds the least time from a due check-in to each effect (`inferred.soonest`) | implemented |
 | AlgoGlyph WASM pattern | raw C ABI (`gf_alloc`, `gf_free`, `gf_call`) without wasm-bindgen; the pattern, no code copied | implemented |
 | Majordomus | supervises the repository: `.ai/` layer, rules, task lifecycle, hooks, decision records | implemented (development process, on `main`) |
 | Majordomus as a consumer of Grand Finale traces | the trace and evidence log as an evidence source for Majordomus | proposed |
@@ -23,7 +24,11 @@ in Mechanisms and principles.
 `bc0e3f06808d50fde423e8cbd1f7764503b0ffb8` in the workspace `Cargo.toml` with the `workflow`
 feature only. The validator binds every plan edge as a port binding and asks
 `workflow::planner::topo_order` for Kahn's order: a plan that is not acyclic is the error `cycle`,
-and the order becomes `inferred.order`. The CI refuses a `Cargo.lock` that names a
+and the order becomes `inferred.order`. Over the same edges, weighted by the least time each outcome
+takes, `workflow::search` finds the soonest an effect can happen (`gf_model::soonest`): a lower bound
+that tests compare with a walk over every route and with every recorded effect. The public tool `validate_plan`
+also returns the question itself (`second_opinion`), so a client with AlgoGlyph's MCP server connected
+can have the bound found again by another implementation. The CI refuses a `Cargo.lock` that names a
 source other than crates.io and this AlgoGlyph repository.
 
 ## Majordomus
@@ -65,4 +70,4 @@ the content atlas as a typed bilingual registry (0003). See [[ADR Index]].
 ## Related
 
 [[ADR Index]] · [[Testing and Reproduction]] ·
-[Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/)
+[Mechanisms and principles](https://ifever.dev/en/architecture/)

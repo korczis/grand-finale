@@ -97,11 +97,11 @@ q = "Is it enough to add a new key to the account where my repository is?"
 
 [[extra.article.sections]]
 body = """
-If you have signing switched on in Git, you sign everything: a fixed typo, a new version of a library, and the commit labelled "this time for sure". The signature is no longer a decision, it is a setting of your computer. So with a commit the [plan](/grand-finale/en/glossary/#plan) looks not only for the key but also for the check-in in its message. Only that makes it a [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/).
+If you have signing switched on in Git, you sign everything: a fixed typo, a new version of a library, and the commit labelled "this time for sure". The signature is no longer a decision, it is a setting of your computer. So with a commit the [plan](/en/glossary/#plan) looks not only for the key but also for the check-in in its message. Only that makes it a [deliberate answer](/en/rules/deliberate-confirmation/).
 
-In an [ordinary cycle](/grand-finale/en/use-cases/regular-check-in/) Klára answered after 2 days. It took no new app and no extra password. You need not even change a file. Git can make an empty commit, so there is no need to invent an edit just to have something to sign.
+In an [ordinary cycle](/en/use-cases/regular-check-in/) Klára answered after 2 days. It took no new app and no extra password. You need not even change a file. Git can make an empty commit, so there is no need to invent an edit just to have something to sign.
 
-Mind the last step. A commit that stayed on your laptop was seen by nobody. If you work on the train and push your changes at home, the history shows Friday's date, but the plan counts the moment it receives the commit. In everyday work that makes no difference. Here, a [branch](/grand-finale/en/glossary/#branch) you never pushed can look exactly like silence."""
+Mind the last step. A commit that stayed on your laptop was seen by nobody. If you work on the train and push your changes at home, the history shows Friday's date, but the plan counts the moment it receives the commit. In everyday work that makes no difference. Here, a [branch](/en/glossary/#branch) you never pushed can look exactly like silence."""
 id = "article-day"
 title = "A hundred signatures and one that counts"
 
@@ -109,7 +109,7 @@ title = "A hundred signatures and one that counts"
 body = """
 For some people that is a silly question, for others sadly not. But the answer matters. A commit suits people who have the computer with their key at hand even in a week when they are not working. For everyone else this way disappears exactly when the holiday starts and comes back with the first meeting.
 
-An [e-mail check-in](/grand-finale/en/connectors/detection/email-check-in/) can be dealt with from a borrowed computer, because copying a code is enough. A commit cannot. Without your key you are only a guest on somebody else's machine. So you give up freedom on the road, and gain an answer that nobody who merely reads your mail can write for you. A [passkey](/grand-finale/en/connectors/detection/passkey-check-in/) would sign from your phone and ask for no terminal. But it is still a proposal, while a signed answer through Git can already be checked in the simulation.
+An [e-mail check-in](/en/connectors/detection/email-check-in/) can be dealt with from a borrowed computer, because copying a code is enough. A commit cannot. Without your key you are only a guest on somebody else's machine. So you give up freedom on the road, and gain an answer that nobody who merely reads your mail can write for you. A [passkey](/en/connectors/detection/passkey-check-in/) would sign from your phone and ask for no terminal. But it is still a proposal, while a signed answer through Git can already be checked in the simulation.
 
 Often it works best to have the commit for ordinary weeks and a code for the rest. Just do not tell yourself that the plan is then locked by a signature. As long as the code stays in it, the code is enough to answer too."""
 id = "article-choose"
@@ -119,9 +119,9 @@ title = "Do you open a repository on holiday?"
 body = """
 Ondra's main branch has a rule that nobody writes to it directly. So he sends his answer as a pull request. A colleague approves it, and the site that hosts the repository squashes it into one new commit. The message is right and the author is still Ondra. But the signature now belongs to the site, or is missing altogether. The original commit with Ondra's key never entered the branch. By the design such an answer would not count, and yet it may carry a green "verified" mark.
 
-The strictness is in order. Anyone can set the author's name in Git to whatever they like. That is why [evidence rests on the key](/grand-finale/en/rules/evidence-binding/) and not on the name. A branch that somebody rebases ends the same way: new commits are made, and your old signature is not on them.
+The strictness is in order. Anyone can set the author's name in Git to whatever they like. That is why [evidence rests on the key](/en/rules/evidence-binding/) and not on the name. A branch that somebody rebases ends the same way: new commits are made, and your old signature is not on them.
 
-You notice at once if you look at the signature on the watched branch itself after the merge. Better still, answer in a repository where nothing is ever merged. And if you find out only after the deadline, send the right commit all the same. A [valid late answer](/grand-finale/en/use-cases/late-reply/) stops the [cycle](/grand-finale/en/glossary/#cycle) until the [hold](/grand-finale/en/glossary/#hold) ends."""
+You notice at once if you look at the signature on the watched branch itself after the merge. Better still, answer in a repository where nothing is ever merged. And if you find out only after the deadline, send the right commit all the same. A [valid late answer](/en/use-cases/late-reply/) stops the [cycle](/en/glossary/#cycle) until the [hold](/en/glossary/#hold) ends."""
 id = "article-trouble"
 title = "Right text, right name, somebody else's signature"
 
@@ -129,9 +129,9 @@ title = "Right text, right name, somebody else's signature"
 body = """
 Nobody watches a real repository yet, today's version only simulates an answer through Git. But you can try the signing with ordinary Git. Create a private repository, put an empty signed commit in it and push it. Then fetch it on another computer and have the signature checked. You may find that the other computer does not know your key and can tell you nothing.
 
-Watch your own hands while you do it. If the signature makes itself, a script that gets into your account can make it too. For fixed typos that is fine, for an answer to the plan it is not. So it is worth [registering another key for the plan](/grand-finale/en/actions/register-a-key/) than the one for daily work, best of all on a token that waits for a touch.
+Watch your own hands while you do it. If the signature makes itself, a script that gets into your account can make it too. For fixed typos that is fine, for an answer to the plan it is not. So it is worth [registering another key for the plan](/en/actions/register-a-key/) than the one for daily work, best of all on a token that waits for a touch.
 
-Then play the [forgeries sent in Petra's name](/grand-finale/en/simulate/forged-replies/). One of them carries a foreign key, just like Ondra's merged commit. The plan cannot tell whether an attacker was behind it or a helpful colleague. And if it is not only an answer that depends on you but the whole repository, read on at [maintainers and founders](/grand-finale/en/for/maintainers-and-founders/)."""
+Then play the [forgeries sent in Petra's name](/en/simulate/forged-replies/). One of them carries a foreign key, just like Ondra's merged commit. The plan cannot tell whether an attacker was behind it or a helpful colleague. And if it is not only an answer that depends on you but the whole repository, read on at [maintainers and founders](/en/for/maintainers-and-founders/)."""
 id = "article-today"
 title = "A rehearsal with an empty commit"
 
@@ -155,6 +155,10 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

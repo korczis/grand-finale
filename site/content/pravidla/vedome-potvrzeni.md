@@ -319,6 +319,844 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[[extra.detail.applied.forged-replies.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno skončilo potvrzením"
+path = "simulace/podvrzene-odpovedi/?step=3#s3"
+text = "3 · +1d · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/podvrzene-odpovedi/?step=4#s4"
+text = "4 · +1d · Okno skončilo potvrzením"
+
+[[extra.detail.applied.forged-replies.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.forged-replies.facts.items]]
+code = "confirmed → paused"
+path = "simulace/podvrzene-odpovedi/"
+text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno skončilo potvrzením"
+path = "simulace/planovana-nepritomnost/?step=3#s3"
+text = "3 · +1d · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/planovana-nepritomnost/?step=4#s4"
+text = "4 · +1d · Okno skončilo potvrzením"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.applied.regular-check-in.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno skončilo potvrzením"
+path = "simulace/bezne-potvrzeni/?step=3#s3"
+text = "3 · +2d · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/bezne-potvrzeni/?step=4#s4"
+text = "4 · +2d · Okno skončilo potvrzením"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.sms answers this cycle's challenge"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Okno skončilo potvrzením"
+path = "simulace/bezne-potvrzeni/?step=8#s8"
+text = "8 · +15d · Vědomé potvrzení přijato"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "Kdo mohl potom zasáhnout: Nikdo: cyklus je uzavřený, další přijde podle plánu · potom: Cyklus uzavřen"
+path = "simulace/bezne-potvrzeni/?step=9#s9"
+text = "9 · +15d · Okno skončilo potvrzením"
+
+[[extra.detail.applied.regular-check-in.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.regular-check-in.facts.items]]
+code = "confirmed → confirmed"
+path = "simulace/bezne-potvrzeni/"
+text = "Běžné potvrzení: odpovíš a nic se neděje: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.engine]]
+id = "evidence.accepted.deliberate_confirmation"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Vědomé potvrzení přijato"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+1d)"
+path = "simulace/podvrzene-odpovedi/?step=3#s3"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+2d), 8 (+15d)"
+path = "simulace/bezne-potvrzeni/?step=3#s3"
+text = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+1d)"
+path = "simulace/planovana-nepritomnost/?step=3#s3"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = """self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));"""
+text = "crates/gf-engine/src/eval.rs:948"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L948"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));'
+text = "crates/gf-engine/tests/semantics.rs:2066"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2066"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal answers each challenge in time: a signed Git response in cycle 0, an SMS code in cycle 1. Nothing escalates."
+text = "timely-confirmation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.engine]]
+id = "window.confirmed"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Okno skončilo potvrzením"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+1d)"
+path = "simulace/podvrzene-odpovedi/?step=4#s4"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+2d), 9 (+15d)"
+path = "simulace/bezne-potvrzeni/?step=4#s4"
+text = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+1d)"
+path = "simulace/planovana-nepritomnost/?step=4#s4"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"window.confirmed",'
+text = "crates/gf-engine/src/eval.rs:1044"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1044"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'prop_assert!(!rs.contains(&"window.confirmed"));'
+text = "crates/gf-engine/tests/semantics.rs:2065"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2065"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Garbage arrives, a health report is delivered twice and the e-mail code reply is delivered twice. Duplicates count once, garbage is never interpreted, the confirmation holds."
+text = "malformed-and-duplicates"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/malformed-and-duplicates.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The principal answers each challenge in time: a signed Git response in cycle 0, an SMS code in cycle 1. Nothing escalates."
+text = "timely-confirmation"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.engine.detail.facts]]
+id = "absent"
+label = "Scénáře, kde se objevit nesmí"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
+text = "automated-activity"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "Co ADR rozhodlo"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Deliberate confirmation only"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Never confirmation"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Binding"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Host time"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends attest under their own identity"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Stand-down"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn check_response("
+text = "crates/gf-engine/src/eval.rs:629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L629"
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.accepted.deliberate_confirmation"
+text = "crates/gf-engine/src/eval.rs:948"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L948"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "window.confirmed"
+text = "crates/gf-engine/src/eval.rs:1044"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1044"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "Soubor"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "řádků: 2389 · funkcí: 33"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn no_release_without_the_full_path(extra in proptest::collection::vec(noise(), 0..14), keep_base in any::<bool>())"
+text = "crates/gf-engine/tests/semantics.rs:2046"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
+
+[[extra.detail.evidence.test.facts]]
+id = "doc"
+label = "Co o sobě říká (komentář v kódu)"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "I1/I2/I3: whatever noise arrives, a release happens only on the full path, and invalid"
+
+[[extra.detail.evidence.test.facts.items]]
+lang = "en"
+text = "evidence or activity never confirms."
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Počet testů v souboru: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.confirmed"
+text = "crates/gf-engine/tests/semantics.rs:2065"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2065"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.deliberate_confirmation"
+text = "crates/gf-engine/tests/semantics.rs:2066"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2066"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/timely-confirmation.scenario.json"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.accepted.deliberate_confirmation, window.confirmed"
+lang = "en"
+note = "The principal answers each challenge in time: a signed Git response in cycle 0, an SMS code in cycle 1. Nothing escalates."
+text = "Scénář očekává konec: awaiting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "cyklus 0 · +2d"
+text = "Vědomé potvrzení přijato"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "cyklus 0 · +2d"
+text = "Okno skončilo potvrzením"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.sms answers this cycle's challenge"
+note = "cyklus 1 · +1d"
+text = "Vědomé potvrzení přijato"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "cyklus 1 · +1d"
+text = "Okno skončilo potvrzením"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/bezne-potvrzeni/?step=3#s3"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +2d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d · odpověď autora plánu (channel: ch.sms)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "cyklus 0 · +1d"
+text = "Vědomé potvrzení přijato"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · window.confirmed · 1 valid confirmation(s), 1 required"
+note = "cyklus 0 · +1d"
+text = "Okno skončilo potvrzením"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.bad_code · response on ch.sms rejected: bad_code"
+note = "cyklus 1 · +2d"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cyklus 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/podvrzene-odpovedi/?step=10#s10"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +1d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d · přehraná dřívější odpověď (channel: ch.git, of_cycle: 0)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d1h · odpověď autora plánu (channel: ch.git, tamper: wrong_key)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +2d · odpověď autora plánu (channel: ch.sms, tamper: bad_proof)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +3d · odpověď autora plánu (channel: ch.email, tamper: wrong_nonce)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +4d · odpověď autora plánu (channel: ch.git, tamper: wrong_cycle)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +5d · odpověď autora plánu (channel: ch.git, tamper: wrong_digest)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:9aad5c92b46fb46ce14e45b029120a9a634d1d5cd095e0a56e3755fc5ad756c7"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Kdo mohl potom zasáhnout"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/podvrzene-odpovedi/?step=3#s3"
+text = "Nikdo: cyklus je uzavřený, další přijde podle plánu (8×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Člověk, kterému plán patří: předem rozhodl, co se má stát, a jen on smí plán autorizovat, potvrzovat výzvy a odvolat účinek."
+text = "principál"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
+text = "kanál"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "deliberate-confirmation · cs.authority"
+text = "Oprávněný aktér"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "Co jádro ověřilo, jeho slovy"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "3×"
+path = "simulace/podvrzene-odpovedi/?step=3#s3"
+text = "Podvržená a znovu použitá odpověď · krok 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "window.confirmed · 1 valid confirmation(s), 1 required"
+note = "4×"
+path = "simulace/podvrzene-odpovedi/?step=4#s4"
+text = "Podvržená a znovu použitá odpověď · krok 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.accepted.deliberate_confirmation · deliberate response on ch.sms answers this cycle's challenge"
+note = "1×"
+path = "simulace/bezne-potvrzeni/?step=8#s8"
+text = "Běžné potvrzení: odpovíš a nic se neděje · krok 8"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Člověk, kterému plán patří: předem rozhodl, co se má stát, a jen on smí plán autorizovat, potvrzovat výzvy a odvolat účinek."
+text = "principál"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Kdokoli, jehož podepsaná prohlášení plán přijímá (principál, přítel, koordinátor), vždy s registrovaným veřejným klíčem a rolí."
+text = "ověřovatel"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Jedno opakování plánu od výzvy po uzavření; opakování nese uzel `schedule`, nikdy hrana grafu."
+text = "cyklus"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Čerstvá žádost o potvrzení s vlastním jednorázovým kódem (nonce), vázaná na plán, cyklus a účel, takže stará odpověď neplatí."
+text = "výzva"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
+text = "kanál"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "deliberate-confirmation · cs.conditions"
+text = "Podmínky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "Kdy v cyklu rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 3"
+path = "simulace/podvrzene-odpovedi/?step=3#s3"
+text = "Podvržená a znovu použitá odpověď · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 4"
+path = "simulace/podvrzene-odpovedi/?step=4#s4"
+text = "Podvržená a znovu použitá odpověď · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2d · krok 3"
+path = "simulace/bezne-potvrzeni/?step=3#s3"
+text = "Běžné potvrzení: odpovíš a nic se neděje · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2d · krok 4"
+path = "simulace/bezne-potvrzeni/?step=4#s4"
+text = "Běžné potvrzení: odpovíš a nic se neděje · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +15d · krok 8"
+path = "simulace/bezne-potvrzeni/?step=8#s8"
+text = "Běžné potvrzení: odpovíš a nic se neděje · krok 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 1 · +15d · krok 9"
+path = "simulace/bezne-potvrzeni/?step=9#s9"
+text = "Běžné potvrzení: odpovíš a nic se neděje · krok 9"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 3"
+path = "simulace/planovana-nepritomnost/?step=3#s3"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 4"
+path = "simulace/planovana-nepritomnost/?step=4#s4"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí · krok 4"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "Doba, po kterou plán čeká na vědomé potvrzení principála."
+text = "okno"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená."
+text = "odvolání"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "deliberate-confirmation · cs.deadline"
+text = "Časová hranice"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Pravidla, která rozhodla ve stejných bězích"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 6"
+path = "pravidla/vazba-dukazu/"
+text = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/neznamy-stav/"
+text = "Neznámý stav není mlčení"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/atestace-pritele/"
+text = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/shoda-pratel/"
+text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 1"
+path = "pravidla/shoda-uzlu/"
+text = "Shoda serverů na stejném stavu"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 2"
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+text = "Ochranná lhůta a odvolání"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 6"
+path = "pravidla/politika-navrhuje/"
+text = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
+text = "kanál"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "deliberate-confirmation · cs.exceptions"
+text = "Výjimky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "Co jádro zapsalo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation"
+note = "přijato"
+path = "simulace/podvrzene-odpovedi/?step=3#s3"
+text = "Vědomé potvrzení přijato (4×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · window.confirmed"
+note = "výsledek"
+path = "simulace/podvrzene-odpovedi/?step=4#s4"
+text = "Okno skončilo potvrzením (4×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → paused"
+path = "simulace/podvrzene-odpovedi/"
+text = "Podvržená a znovu použitá odpověď: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → confirmed"
+path = "simulace/bezne-potvrzeni/"
+text = "Běžné potvrzení: odpovíš a nic se neděje: Kontakt potvrzen, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "simulace/planovana-nepritomnost/"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí: Zastaveno včas, cyklus se uzavřel"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Doba, po kterou plán čeká na vědomé potvrzení principála."
+text = "okno"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Konec cyklu: `confirmed` vynuluje počítadlo zmeškání, `missed` ho zvýší."
+text = "uzavření cyklu"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "deliberate-confirmation · cs.result"
+text = "Výsledek"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Kde v plánu událost přišla"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "window"
+note = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
+path = "simulace/podvrzene-odpovedi/?step=3#s3"
+text = "Čas na odpověď (8×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Doba, po kterou plán čeká na vědomé potvrzení principála."
+text = "okno"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
+text = "kanál"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "deliberate-confirmation · cs.trigger"
+text = "Vstupní událost"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 665
 name = "check_response"
@@ -326,10 +1164,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L665"
 
 [extra.enforced.test]
-line = 1899
+line = 2046
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1899"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
 
 [[extra.examples]]
 changes = []
@@ -445,7 +1283,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
@@ -511,6 +1349,10 @@ title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
 path = "otazky/#late"
 title = "Co když odpovím pozdě?"
 
+[[extra.questions]]
+path = "otazky/#will"
+title = "Je Grand Finale závěť?"
+
 [[extra.read_in]]
 path = "scenare/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
@@ -542,12 +1384,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Odpověď doručená [kanálem](/grand-finale/slovnik/#channel) během [okna](/grand-finale/slovnik/#window)."
+text = "Odpověď doručená [kanálem](/slovnik/#channel) během [okna](/slovnik/#window)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Kanál byl ve [výzvě](/grand-finale/slovnik/#challenge); [ověřovatel](/grand-finale/slovnik/#verifier) je [autor plánu](/grand-finale/slovnik/#principal); [cyklus](/grand-finale/slovnik/#cycle), výzva (nonce), účel a platnost souhlasí; kód nebo podpis Ed25519 sedí."
+text = "Kanál byl ve [výzvě](/slovnik/#challenge); [ověřovatel](/slovnik/#verifier) je [autor plánu](/slovnik/#principal); [cyklus](/slovnik/#cycle), výzva (nonce), účel a platnost souhlasí; kód nebo podpis Ed25519 sedí."
 
 [[extra.table]]
 key = "authority"
@@ -557,12 +1399,12 @@ text = "Jen autor plánu (jeho registrovaný klíč nebo kanál)."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Konec okna `[začátek, konec)`; později už jen jako [odvolání](/grand-finale/slovnik/#stand-down)."
+text = "Konec okna `[začátek, konec)`; později už jen jako [odvolání](/slovnik/#stand-down)."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Okno skončí výsledkem `confirmed`, [cyklus se uzavře](/grand-finale/slovnik/#complete)."
+text = "Okno skončí výsledkem `confirmed`, [cyklus se uzavře](/slovnik/#complete)."
 
 [[extra.table]]
 key = "exceptions"

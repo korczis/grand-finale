@@ -1,0 +1,25 @@
+id: "I0301"
+milestone: "M020"
+title: "Response proofs beyond Ed25519: WebAuthn, OpenPGP and EIP-191"
+slug: "response-proofs"
+priority: "p1"
+profile: "implementation"
+parallel_safe: false
+objective: "New ResponseProof kinds verified in Rust with established libraries, bound to the same challenge statement, with migration-free plans (an added variant) and the Lean model extended."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd)."
+scope:
+  - "crates/"
+  - "registry/"
+  - "xtask/"
+  - "formal/"
+  - "tests/"
+depends_on: ["I0300"]
+acceptance_criteria:
+  - "Each proof kind verifies a valid response and refuses a forged, replayed, other-cycle and other-purpose one"
+  - "Older plans replay to the same trace digest"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

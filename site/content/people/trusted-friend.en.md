@@ -23,7 +23,8 @@ motives = ["They want to help make sure a dead phone or a holiday sets nothing o
 og_alt = "Trusted friend: signs whether they reached you – A Grand Finale card picturing the made-up people the page is for: A friend signs with their own key whether they reached you. They see no plan content…"
 og_image = "social/en/people-trusted-friend.jpg"
 path = "en/people/trusted-friend/"
-portrait = "gen/person-trusted-friend.svg"
+photo_caption = "A friend calls to check that you are all right. An invented, illustrative scene; the photograph was made with AI."
+portrait = "img/role-trusted-friend-detail-768.webp"
 position = [2, 7]
 readers = ["everyone"]
 steps = ["The friend creates their own key; you register its public half in the plan.", "When your window elapses on verifiably healthy channels, they receive a request with a deadline.", "They try to reach you their own way: a call, a visit, a word with your family.", 'Before the deadline they sign "I reached them" or "I did not".']
@@ -96,17 +97,24 @@ q = "Will my friend learn what is in my plan?"
 a = 'Their silence does not count as "no contact". Only signed attestations count toward the quorum; if there are not enough by the deadline, the plan pauses.'
 q = "What if a friend does not answer at all?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/role-trusted-friend-detail-768.webp"
+width = 768
+
 [extra.next]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [extra.prev]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
@@ -129,7 +137,7 @@ title = "People and roles"
 [[extra.related.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 

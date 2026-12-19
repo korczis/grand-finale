@@ -28,12 +28,190 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Vědomé potvrzení uzavře cyklus"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.accepted.deliberate_confirmation"
+text = "Vědomé potvrzení přijato"
+
+[[extra.items.detail.facts.items]]
+code = "window.confirmed"
+text = "Okno skončilo potvrzením"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "check_response"
+text = "crates/gf-engine/src/eval.rs:629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L629"
+
+[[extra.items.detail.facts.items]]
+code = "no_release_without_the_full_path"
+text = "crates/gf-engine/tests/semantics.rs:2046"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L2046"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+1d), 4 (+1d)"
+path = "simulace/podvrzene-odpovedi/?step=3#s3"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+2d), 4 (+2d), 8 (+15d), 9 (+15d)"
+path = "simulace/bezne-potvrzeni/?step=3#s3"
+text = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+1d), 4 (+1d)"
+path = "simulace/planovana-nepritomnost/?step=3#s3"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "timely-confirmation"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "popsáno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed, early-stand-down"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-014 · Správně utvořený stav se zachová"
+
 [[extra.items]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
 path = "pravidla/aktivita-neni-potvrzeni/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation"
+text = "Aktivita zaznamenána, nepotvrzuje"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.automated_link_fetch"
+text = "Důkaz odmítnut"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "run_cycle"
+text = "crates/gf-engine/src/eval.rs:735"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+3h), 4 (+1d), 5 (+2d), 6 (+4d)"
+path = "simulace/aktivita-neni-potvrzeni/?step=3#s3"
+text = "Aktivita není potvrzení"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-012 · Nedostatečné důkazy nikdy nepovolí nevratný účinek"
 
 [[extra.items]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
@@ -42,12 +220,322 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.wrong_nonce"
+text = "Důkaz odmítnut"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.wrong_cycle"
+text = "Důkaz odmítnut"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.signature_mismatch"
+text = "Důkaz odmítnut"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.bad_code"
+text = "Důkaz odmítnut"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.duplicate"
+text = "Duplicitní záznam započten jednou"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-model/src/evidence.rs"
+
+[[extra.items.detail.facts.items]]
+code = "response_statement"
+text = "crates/gf-model/src/evidence.rs:209"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs#L209"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+15d), 9 (+15d1h), 10 (+16d), 11 (+17d), 12 (+18d), 13 (+19d)"
+path = "simulace/podvrzene-odpovedi/?step=8#s8"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "popsáno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-014 · Správně utvořený stav se zachová"
+
 [[extra.items]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 path = "pravidla/neznamy-stav/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Neznámý stav není mlčení"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "window.unknown_observation"
+text = "Neznámý stav: pozorování neúplné"
+
+[[extra.items.detail.facts.items]]
+code = "window.elapsed_healthy"
+text = "Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.accepted.late_outage"
+text = "Pozdní zpráva: kanál v okně nefungoval"
+
+[[extra.items.detail.facts.items]]
+code = "pause.silence_withdrawn"
+text = "Mlčení už není ověřené: plán se pozastavil"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.late_outage.after_effect"
+text = "Zpráva o výpadku po účinku: jen záznam"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "settled"
+text = "crates/gf-engine/src/eval.rs:699"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L699"
+
+[[extra.items.detail.facts.items]]
+code = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
+text = "crates/gf-engine/tests/semantics.rs:112"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/ozve-se-ti-blizky-clovek/?step=3#s3"
+text = "Ozve se ti člověk, kterému věříš"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+3h)"
+path = "simulace/po-jizde-se-neozval/?step=3#s3"
+text = "Po jízdě na motorce se neozval"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/predani-digitalniho-archivu/?step=3#s3"
+text = "Předání digitálního archivu určenému příjemci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/potvrzeni-pritelem/?step=3#s3"
+text = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d1h)"
+path = "simulace/vypadek-kontaktu/?step=3#s3"
+text = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/predani-duverneho-balicku/?step=3#s3"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=3#s3"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/nedosazena-shoda-uzlu/?step=3#s3"
+text = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/pozdni-odpoved/?step=3#s3"
+text = "Pozdní odpověď cyklus zastaví"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 14 (+21d)"
+path = "simulace/podvrzene-odpovedi/?step=14#s14"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+7d)"
+path = "simulace/aktivita-neni-potvrzeni/?step=7#s7"
+text = "Aktivita není potvrzení"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d), 8 (+21d)"
+path = "simulace/opatrna-politika/?step=3#s3"
+text = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+7d)"
+path = "simulace/predani-projektu-nastupci/?step=3#s3"
+text = "Předání projektu jmenovanému nástupci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 9 (+21d)"
+path = "simulace/planovana-nepritomnost/?step=9#s9"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 3 (+1h30m)"
+path = "simulace/vecerni-cesta-domu/?step=3#s3"
+text = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
+
+[[extra.items.detail.facts.items]]
+code = "channel-outage"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-003 · Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "popsáno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-007 · Potvrzení přátel není shoda uzlů"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold, late-confirmation"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity, channel-outage"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-012 · Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-013 · Idempotentní záměr účinku"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed, early-stand-down"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
@@ -56,12 +544,325 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Přítel potvrzuje pod vlastní identitou"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "attestation.contact_confirmed"
+text = "Přítel potvrdil kontakt, cyklus uzavřen"
+
+[[extra.items.detail.facts.items]]
+code = "attestation.no_contact"
+text = "Přítel potvrzuje: nezastihl/a"
+
+[[extra.items.detail.facts.items]]
+code = "attestation.conflicting"
+text = "Rozporná potvrzení přítele: zdržení"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.rejected.not_registered_friend"
+text = "Důkaz odmítnut"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "run_cycle"
+text = "crates/gf-engine/src/eval.rs:735"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 6 (+8d)"
+path = "simulace/ozve-se-ti-blizky-clovek/?step=6#s6"
+text = "Ozve se ti člověk, kterému věříš"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/predani-digitalniho-archivu/?step=7#s7"
+text = "Předání digitálního archivu určenému příjemci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+8d)"
+path = "simulace/potvrzeni-pritelem/?step=8#s8"
+text = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/predani-duverneho-balicku/?step=7#s7"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=7#s7"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/nedosazena-shoda-uzlu/?step=7#s7"
+text = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+7d2h)"
+path = "simulace/pozdni-odpoved/?step=7#s7"
+text = "Pozdní odpověď cyklus zastaví"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 12 (+22d), 13 (+22d6h)"
+path = "simulace/opatrna-politika/?step=12#s12"
+text = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+8d), 8 (+8d6h)"
+path = "simulace/predani-projektu-nastupci/?step=7#s7"
+text = "Předání projektu jmenovanému nástupci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 13 (+22d), 14 (+22d6h)"
+path = "simulace/planovana-nepritomnost/?step=13#s13"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-007 · Potvrzení přátel není shoda uzlů"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold, late-confirmation"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-013 · Idempotentní záměr účinku"
+
+[[extra.items.detail.facts.items]]
+code = "early-stand-down"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-014 · Správně utvořený stav se zachová"
+
 [[extra.items]]
 description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 path = "pravidla/shoda-pratel/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "quorum.met"
+text = "Shoda přátel splněna"
+
+[[extra.items.detail.facts.items]]
+code = "quorum.unmet"
+text = "Shoda přátel nesplněna"
+
+[[extra.items.detail.facts.items]]
+code = "quorum.conflict"
+text = "Potvrzení si odporují, shodu nelze určit"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "run_cycle"
+text = "crates/gf-engine/src/eval.rs:735"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/predani-digitalniho-archivu/?step=11#s11"
+text = "Předání digitálního archivu určenému příjemci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/predani-duverneho-balicku/?step=11#s11"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=11#s11"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/nedosazena-shoda-uzlu/?step=11#s11"
+text = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 20 (+24d)"
+path = "simulace/podvrzene-odpovedi/?step=20#s20"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 13 (+10d)"
+path = "simulace/aktivita-neni-potvrzeni/?step=13#s13"
+text = "Aktivita není potvrzení"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 16 (+26d)"
+path = "simulace/opatrna-politika/?step=16#s16"
+text = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 11 (+10d)"
+path = "simulace/predani-projektu-nastupci/?step=11#s11"
+text = "Předání projektu jmenovanému nástupci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 17 (+24d)"
+path = "simulace/planovana-nepritomnost/?step=17#s17"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "popsáno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-007 · Potvrzení přátel není shoda uzlů"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-012 · Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-013 · Idempotentní záměr účinku"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed, early-stand-down"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
@@ -70,12 +871,241 @@ status = "simulated"
 status_label = "simulováno"
 title = "Shoda serverů na stejném stavu"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný."
+text = "simulováno"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "coordination.agreed"
+text = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.items.detail.facts.items]]
+code = "coordination.disagreement"
+text = "Server plánu vidí jiný stav"
+
+[[extra.items.detail.facts.items]]
+code = "coordination.round_failed"
+text = "Kolo bez shody"
+
+[[extra.items.detail.facts.items]]
+code = "coordination.pause"
+text = "Servery se neshodly: pauza"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "action"
+text = "crates/gf-engine/src/eval.rs:1667"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1667"
+
+[[extra.items.detail.facts.items]]
+code = "every_fixture_scenario_meets_its_expectation"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0008 · Unknown is not silence; coordination rounds and partitions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+3h12m)"
+path = "simulace/po-jizde-se-neozval/?step=7#s7"
+text = "Po jízdě na motorce se neozval"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/predani-digitalniho-archivu/?step=15#s15"
+text = "Předání digitálního archivu určenému příjemci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/predani-duverneho-balicku/?step=15#s15"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 14 (+10d1h), 15 (+11d), 19 (+11d1h)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=14#s14"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 14 (+11d), 17 (+12d), 18 (+12d)"
+path = "simulace/nedosazena-shoda-uzlu/?step=14#s14"
+text = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 15 (+10d1h)"
+path = "simulace/predani-projektu-nastupci/?step=15#s15"
+text = "Předání projektu jmenovanému nástupci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 21 (+24d1h)"
+path = "simulace/planovana-nepritomnost/?step=21#s21"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 7 (+1h32m)"
+path = "simulace/vecerni-cesta-domu/?step=7#s7"
+text = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-007 · Potvrzení přátel není shoda uzlů"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-013 · Idempotentní záměr účinku"
+
+[[extra.items.detail.facts.items]]
+code = "early-stand-down"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-014 · Správně utvořený stav se zachová"
+
 [[extra.items]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Ochranná lhůta a odvolání"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "cancel.stand_down"
+text = "Tvoje odvolání: nic se nestane"
+
+[[extra.items.detail.facts.items]]
+code = "cancel.cycle_not_open"
+text = "Odvolání pro cyklus, který neběží: nic nezastaví"
+
+[[extra.items.detail.facts.items]]
+code = "cancel.after_effect"
+text = "Odvolání po účinku: jen záznam"
+
+[[extra.items.detail.facts.items]]
+code = "evidence.accepted.late_confirmation"
+text = "Pozdní platná odpověď: odvolání"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.items.detail.facts.items]]
+code = "stand_down"
+text = "crates/gf-engine/src/eval.rs:453"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L453"
+
+[[extra.items.detail.facts.items]]
+code = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
+text = "crates/gf-engine/tests/semantics.rs:1525"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 16 (+10d12h)"
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+8d)"
+path = "simulace/pozdni-odpoved/?step=8#s8"
+text = "Pozdní odpověď cyklus zastaví"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 6 (+2d), 22 (+24d12h)"
+path = "simulace/planovana-nepritomnost/?step=6#s6"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold, late-confirmation"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
+
+[[extra.items.detail.facts.items]]
+code = "early-stand-down"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-014 · Správně utvořený stav se zachová"
 
 [[extra.items]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
@@ -84,6 +1114,91 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Bezpečná cesta k účinku"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "invariant.r1"
+text = "Invariant R1 odmítl akci"
+
+[[extra.items.detail.facts.items]]
+code = "effect.simulated_release"
+text = "Simulovaný účinek (nic se neodešle)"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.items.detail.facts.items]]
+code = "path_refusal"
+text = "crates/gf-model/src/validate.rs:1026"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1026"
+
+[[extra.items.detail.facts.items]]
+code = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
+text = "crates/gf-engine/tests/semantics.rs:1195"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0006 · One plan model, canonical digest and authorized revisions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 16 (+11d1h)"
+path = "simulace/predani-digitalniho-archivu/?step=16#s16"
+text = "Předání digitálního archivu určenému příjemci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 20 (+12d1h)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=20#s20"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 16 (+13d1h)"
+path = "simulace/predani-projektu-nastupci/?step=16#s16"
+text = "Předání projektu jmenovanému nástupci"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-013 · Idempotentní záměr účinku"
+
 [[extra.items]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 path = "pravidla/politika-navrhuje/"
@@ -91,12 +1206,225 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Politika navrhuje, hostitel rozhoduje"
 
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "rhai."
+text = "Pravidlo navrhuje, hostitel ověřil meze"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-engine/src/policy.rs"
+
+[[extra.items.detail.facts.items]]
+code = "sandboxed_engine"
+text = "crates/gf-engine/src/policy.rs:74"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+
+[[extra.items.detail.facts.items]]
+code = "policies_only_propose_and_the_host_enforces_bounds"
+text = "crates/gf-engine/tests/semantics.rs:1228"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1228"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0005 · Rhai for changeable policy, no native dynamic libraries"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+
+[[extra.items.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/predani-digitalniho-archivu/?step=4#s4"
+text = "Předání digitálního archivu určenému příjemci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d)"
+path = "simulace/potvrzeni-pritelem/?step=4#s4"
+text = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/predani-duverneho-balicku/?step=4#s4"
+text = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/obnova-po-ztrate-spojeni/?step=4#s4"
+text = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/nedosazena-shoda-uzlu/?step=4#s4"
+text = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d)"
+path = "simulace/pozdni-odpoved/?step=4#s4"
+text = "Pozdní odpověď cyklus zastaví"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 15 (+21d), 16 (+21d), 19 (+24d)"
+path = "simulace/podvrzene-odpovedi/?step=15#s15"
+text = "Podvržená a znovu použitá odpověď"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 8 (+7d), 9 (+7d), 12 (+10d)"
+path = "simulace/aktivita-neni-potvrzeni/?step=8#s8"
+text = "Aktivita není potvrzení"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 9 (+21d), 10 (+21d), 15 (+26d)"
+path = "simulace/opatrna-politika/?step=4#s4"
+text = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 4 (+7d), 5 (+7d), 10 (+10d)"
+path = "simulace/predani-projektu-nastupci/?step=4#s4"
+text = "Předání projektu jmenovanému nástupci"
+
+[[extra.items.detail.facts.items]]
+note = "kroky: 10 (+21d), 11 (+21d), 16 (+24d)"
+path = "simulace/planovana-nepritomnost/?step=10#s10"
+text = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.items.detail.facts]]
+id = "invariants"
+label = "Invarianty, které ověřují stejné scénáře"
+source = "formal/invariants.toml"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery, no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-001 · Žádný účinek bez povolení (běhový invariant R1)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-002 · Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-004 · Izolace přehrání pomocí nonce, cyklu a otisku plánu"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-005 · Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed"
+note = "popsáno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-006 · Neplatný nebo odvolaný důkaz se nikdy nepřijme"
+
+[[extra.items.detail.facts.items]]
+code = "no-agreement"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-007 · Potvrzení přátel není shoda uzlů"
+
+[[extra.items.detail.facts.items]]
+code = "cancel-during-hold, late-confirmation"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-011 · Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
+
+[[extra.items.detail.facts.items]]
+code = "automated-activity"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-012 · Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+
+[[extra.items.detail.facts.items]]
+code = "partition-recovery"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-013 · Idempotentní záměr účinku"
+
+[[extra.items.detail.facts.items]]
+code = "forged-and-replayed, early-stand-down"
+note = "simulováno"
+path = "o-projektu/clanek/#proofs"
+text = "INV-014 · Správně utvořený stav se zachová"
+
 [[extra.items]]
 description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title = "Běží jen autorizovaná revize plánu"
+
+[[extra.items.detail.facts]]
+id = "status"
+label = "Stav a co znamená"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+note = "Skutečný kód v simulovaném jádře existuje a je otestovaný, v provozu ale zatím neběžel."
+text = "implementováno v simulovaném jádře"
+
+[[extra.items.detail.facts]]
+id = "engine"
+label = "Pravidla jádra, která zapisuje do stopy"
+source = "registry/rules.toml · registry/trace.toml"
+
+[[extra.items.detail.facts.items]]
+code = "plan.unauthorized"
+text = "Neautorizovaná revize: pauza"
+
+[[extra.items.detail.facts]]
+id = "enforced"
+label = "Kde se vynucuje"
+source = "crates/gf-model/src/validate.rs"
+
+[[extra.items.detail.facts.items]]
+code = "validate"
+text = "crates/gf-model/src/validate.rs:208"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L208"
+
+[[extra.items.detail.facts.items]]
+code = "unauthorized_or_stale_revisions_pause"
+text = "crates/gf-engine/tests/semantics.rs:979"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L979"
+
+[[extra.items.detail.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = "registry/rules.toml"
+
+[[extra.items.detail.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0006 · One plan model, canonical digest and authorized revisions"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.more]]
 description = "Provozovatel s čitelným obsahem a publikačním oprávněním ano, proto je návrhem šifrování pro příjemce a prahové uvolnění klíče (ADR 0009)."

@@ -77,7 +77,7 @@ path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 
 [[extra.article.questions]]
-a = "No. It is your own setting, and the notification service keeps running behind it. The way would count as working and so would the silence. That is why the [window](/grand-finale/en/glossary/#window) has to outlast a night, a weekend and a holiday with the sound off, or you will alarm your [friends](/grand-finale/en/glossary/#friend) for nothing."
+a = "No. It is your own setting, and the notification service keeps running behind it. The way would count as working and so would the silence. That is why the [window](/en/glossary/#window) has to outlast a night, a weekend and a holiday with the sound off, or you will alarm your [friends](/en/glossary/#friend) for nothing."
 q = "Is Do Not Disturb an outage to the plan?"
 
 [[extra.article.questions]]
@@ -88,19 +88,19 @@ q = "Would it help to have the app on my phone and my watch?"
 body = """
 At the tram stop Lea confirms the check-in before the tram pulls in. But imagine the rest of her week too. On Tuesday the notification shows up in the middle of a meeting, and she swipes it away together with a calendar invitation and an offer on shoes. By evening she has forgotten it. An e-mail would stay unread in her inbox, a text message in its list. A notification that was swiped away stays in sight nowhere.
 
-It helps if the check-in has a fixed place in the app itself. Then Lea opens it over breakfast on Thursday and signs in peace. The sample [plan](/grand-finale/en/glossary/#plan) gives 7 days to answer, so seconds do not matter here at all. Speed is pleasant, but what decides is whether you think of the check-in a second time.
+It helps if the check-in has a fixed place in the app itself. Then Lea opens it over breakfast on Thursday and signs in peace. The sample [plan](/en/glossary/#plan) gives 7 days to answer, so seconds do not matter here at all. Speed is pleasant, but what decides is whether you think of the check-in a second time.
 
-The other thing is habit. In a day you tap away a great many pop-ups and read few of them. An answer to the plan is meant to be a [deliberate step](/grand-finale/en/rules/deliberate-confirmation/), so the app should say what you are signing, and wait a moment. That extra half a breath is not a flaw in the design. It is the difference between "I am here" and "leave me alone"."""
+The other thing is habit. In a day you tap away a great many pop-ups and read few of them. An answer to the plan is meant to be a [deliberate step](/en/rules/deliberate-confirmation/), so the app should say what you are signing, and wait a moment. That extra half a breath is not a flaw in the design. It is the difference between "I am here" and "leave me alone"."""
 id = "article-day"
 title = "One tap among many others"
 
 [[extra.article.sections]]
 body = """
-The closest relative of a notification is a [passkey](/grand-finale/en/connectors/detection/passkey-check-in/). Both sign, and both want the device unlocked. The difference is who comes to whom. A notification speaks up by itself, while you have to go to the page that asks for a passkey. In return you can get there from a computer or a tablet too, and if the key is synchronised, it survives a new phone. A notification is more comfortable, a passkey more resilient.
+The closest relative of a notification is a [passkey](/en/connectors/detection/passkey-check-in/). Both sign, and both want the device unlocked. The difference is who comes to whom. A notification speaks up by itself, while you have to go to the page that asks for a passkey. In return you can get there from a computer or a tablet too, and if the key is synchronised, it survives a new phone. A notification is more comfortable, a passkey more resilient.
 
-Against a [code from a text message](/grand-finale/en/connectors/detection/sms-check-in/) a signature has a clear advantage: it cannot be copied off a locked screen or coaxed out of you over the phone. The price is an app that someone has to maintain, and delivery through Apple or Google. On a phone without their services this way would lead nowhere.
+Against a [code from a text message](/en/connectors/detection/sms-check-in/) a signature has a clear advantage: it cannot be copied off a locked screen or coaxed out of you over the phone. The price is an app that someone has to maintain, and delivery through Apple or Google. On a phone without their services this way would lead nowhere.
 
-Ask yourself which is more likely. If you forget, a notification helps. If you change phones or lose them, it is wiser to start with [e-mail](/grand-finale/en/connectors/detection/email-check-in/) and add notifications to it. As the only way it does not suit even someone whose phone never leaves their hand. They are the very person who loses everything at one moment."""
+Ask yourself which is more likely. If you forget, a notification helps. If you change phones or lose them, it is wiser to start with [e-mail](/en/connectors/detection/email-check-in/) and add notifications to it. As the only way it does not suit even someone whose phone never leaves their hand. They are the very person who loses everything at one moment."""
 id = "article-choose"
 title = "A key in your pocket or a key on the web"
 
@@ -108,19 +108,19 @@ title = "A key in your pocket or a key on the web"
 body = """
 You buy a new phone and in one evening you move your backup to it. The photographs are there, the plan's app is there, it even greets you by name. You wipe the old device and sell it. Only at the next check-in does it turn out that something is missing. The key stayed in the chip of the old phone, because it cannot be moved out of there. The plan would refuse a signature by the new key as a stranger's.
 
-The second half is worse. A new key is a change of the plan, and [you have to sign a change](/grand-finale/en/rules/authorized-revision/). If your only key lived in the phone you wiped, you have nothing to sign with. You could sign neither a new version nor a [stand-down](/grand-finale/en/glossary/#stand-down). Today's plan also knows just one key of its author, so a spare phone would first have to be added to the design.
+The second half is worse. A new key is a change of the plan, and [you have to sign a change](/en/rules/authorized-revision/). If your only key lived in the phone you wiped, you have nothing to sign with. You could sign neither a new version nor a [stand-down](/en/glossary/#stand-down). Today's plan also knows just one key of its author, so a spare phone would first have to be added to the design.
 
-You notice in time if you turn the order round: first [register the new key](/grand-finale/en/actions/register-a-key/), sign the new version, answer once as a trial, and only then wipe. The passcode is a quiet trap of the same kind. On many phones it can stand in for a fingerprint, and if the app allowed that, anyone who knows it could answer. Your partner, for instance, who only wanted to put some music on."""
+You notice in time if you turn the order round: first [register the new key](/en/actions/register-a-key/), sign the new version, answer once as a trial, and only then wipe. The passcode is a quiet trap of the same kind. On many phones it can stand in for a fingerprint, and if the app allowed that, anyone who knows it could answer. Your partner, for instance, who only wanted to put some music on."""
 id = "article-trouble"
 title = "The new phone looks the same, but is not"
 
 [[extra.article.sections]]
 body = """
-This connector does not exist yet, not even as a rehearsal. All of today's version only simulates, and what it simulates is e-mail, SMS and Git, not notifications. The closest example is an [ordinary check-in](/grand-finale/en/simulate/regular-check-in/). In it Klára answers with a signature after 2 days and the [cycle closes](/grand-finale/en/glossary/#complete). Picture a tap in place of the commit and you have the whole principle. Why she signs this one check-in and no other is covered by the topic of [evidence and signatures](/grand-finale/en/topics/evidence-and-signatures/).
+This connector does not exist yet, not even as a rehearsal. All of today's version only simulates, and what it simulates is e-mail, SMS and Git, not notifications. The closest example is an [ordinary check-in](/en/simulate/regular-check-in/). In it Klára answers with a signature after 2 days and the [cycle closes](/en/glossary/#complete). Picture a tap in place of the commit and you have the whole principle. Why she signs this one check-in and no other is covered by the topic of [evidence and signatures](/en/topics/evidence-and-signatures/).
 
 You can find out whether notifications would suit you even without a plan. Put a repeating reminder for Monday morning in your calendar, and after a while see how often you really did something about it. If you swipe it away every time, you will swipe a check-in away too. That is worth more than any review of an app.
 
-Then test the lock. Put your locked phone on the table and ask someone close to see how many of your notifications they can read or deal with without your face or finger. What they manage, a stranger manages too. And if that person knows you well and a plan might one day ask them, show them [what they would sign as a friend](/grand-finale/en/people/trusted-friend/)."""
+Then test the lock. Put your locked phone on the table and ask someone close to see how many of your notifications they can read or deal with without your face or finger. What they manage, a stranger manages too. And if that person knows you well and a plan might one day ask them, show them [what they would sign as a friend](/en/people/trusted-friend/)."""
 id = "article-today"
 title = "What you can try without the app"
 
@@ -151,6 +151,10 @@ id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

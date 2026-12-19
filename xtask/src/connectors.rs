@@ -747,6 +747,58 @@ pub fn derive(
     }
 }
 
+/// Where a connector stands in the connector contract (ADR 0018), read from `gf_connect`'s
+/// registry and never typed: built, and verified against the provider's emulator, or pending with
+/// the issue that builds it and the core issues it waits for. It is a level of verification beside
+/// the status, not a rung of it: a public or key connector built here still reads as documented
+/// (I0058), because no example publishes or hands over a key.
+pub fn contract(c: &Connector) -> Option<Value> {
+    use gf_connect::registry::{find, Connector as C};
+    match find(&c.id)? {
+        C::Built { descriptor, .. } => Some(json!({
+            "state": "built",
+            "verified": "emulator",
+            "idempotency_window": descriptor.idempotency_window,
+        })),
+        k @ C::Pending { issue, blocker, .. } => Some(json!({
+            "state": if k.declined() { "declined" } else { "pending" },
+            "issue": issue,
+            "waits_for": waits_for(blocker),
+        })),
+    }
+}
+
+/// The issue ids a pending connector's blocker names, in order: every `I` and four digits.
+pub fn waits_for(blocker: &str) -> Vec<String> {
+    blocker
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|s| {
+            s.len() == 5 && s.starts_with('I') && s[1..].bytes().all(|b| b.is_ascii_digit())
+        })
+        .map(str::to_string)
+        .collect()
+}
+
+/// What a page says about the contract, in its language.
+fn contract_text(reg: &Registry, c: &Connector, lang: &str) -> Option<Value> {
+    let k = contract(c)?;
+    Some(if k["state"] == "built" {
+        json!({"state": "built", "text": reg.ui(lang, "c_contract_built")})
+    } else {
+        let waits: Vec<Value> = k["waits_for"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|i| {
+                let i = i.as_str().unwrap_or_default();
+                json!({"issue": i, "text": reg.ui(lang, &format!("c_waits_{i}"))})
+            })
+            .collect();
+        let state = k["state"].as_str().unwrap_or_default();
+        json!({"state": state, "issue": k["issue"], "text": reg.ui(lang, &format!("c_contract_{state}")), "waits_for": waits})
+    })
+}
+
 /// The derived status of every connector, by id.
 pub fn statuses(reg: &Registry) -> BTreeMap<&str, &'static str> {
     let idx = proven_index(reg);
@@ -821,6 +873,38 @@ pub fn check(ctx: &mut Ctx) {
             probs.push(format!(
                 "{at}: idempotent is for release connectors only, and required there"
             ));
+        }
+        // A built connector's provider decides whether a repeat duplicates nothing: only a key it
+        // drops forever makes it so. (That the contract's registry holds every catalog connector
+        // is gf-connect's own test, which reads this catalog.)
+        match gf_connect::registry::find(&c.id) {
+            None => {}
+            Some(gf_connect::registry::Connector::Built { descriptor, .. }) => {
+                let forever =
+                    descriptor.idempotency_window == Some(gf_connect::descriptor::FOREVER);
+                if release && c.idempotent != Some(forever) {
+                    probs.push(format!(
+                        "{at}: idempotent = {:?}, but its provider {} (gf-connect)",
+                        c.idempotent,
+                        if forever {
+                            "drops every repeat"
+                        } else {
+                            "may act on a repeat"
+                        }
+                    ));
+                }
+            }
+            Some(gf_connect::registry::Connector::Pending { blocker, .. }) => {
+                for i in waits_for(blocker) {
+                    for lang in ["cs", "en"] {
+                        if !reg.site.ui.get(lang).contains_key(&format!("c_waits_{i}")) {
+                            probs.push(format!(
+                                "{at}: no c_waits_{i} ({lang}) in registry/site.toml"
+                            ));
+                        }
+                    }
+                }
+            }
         }
         // Honesty: a public disclosure is irreversible and never critical-by-default silent; a
         // secret is never published.
@@ -1203,6 +1287,7 @@ fn facet_pages(
             crumbs: vec![home.clone(), root_crumb.clone(), fam_crumb.clone()],
             social: social("facet", &format!("{fam}-{}", f.name), lang, title),
             extra,
+            masthead: None,
             body: String::new(),
         });
         for (v, cs) in f.present() {
@@ -1305,6 +1390,7 @@ fn facet_pages(
                 ],
                 social: social("facet", &format!("{fam}-{}-{v}", f.name), lang, title),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
@@ -1364,6 +1450,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
             crumbs: vec![home.clone()],
             social: social("page", "connectors", lang, title),
             extra,
+            masthead: None,
             body: String::new(),
         });
         // One explorer per family: cards with filterable facets and a comparison table.
@@ -1453,6 +1540,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 crumbs: vec![home.clone(), root_crumb.clone()],
                 social: social("page", &key, lang, title),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
@@ -1486,6 +1574,9 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 json!(reg.ui(lang, &format!("crole_{}_text", c.role))),
             );
             extra.insert("status".into(), json!(d.status));
+            if let Some(k) = contract_text(reg, c, lang) {
+                extra.insert("contract".into(), k);
+            }
             extra.insert(
                 "status_label".into(),
                 json!(reg.ui(lang, &format!("status_{}", d.status))),
@@ -1611,6 +1702,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 crumbs: vec![home.clone(), root_crumb.clone(), fam_crumb],
                 social: social("connector", &c.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
@@ -1738,6 +1830,7 @@ pub fn inventory(reg: &Registry, base: &str) -> Value {
             json!({
                 "id": c.id, "family": c.family, "group": c.group, "role": c.role,
                 "status": d.status,
+                "contract": contract(c),
                 "simulated_by": d.simulated.iter().map(|(r, _)| r).collect::<Vec<_>>(),
                 "adapter": d.adapter.as_ref().map(|(id, s, _)| json!({"id": id, "status": s})),
                 "sensitivity": c.sensitivity, "visibility": c.visibility,
@@ -1946,6 +2039,83 @@ mod tests {
         let mut c = ctx(&reg);
         check(&mut c);
         assert_eq!(c.problems, Vec::<String>::new());
+    }
+
+    /// Where each connector stands in the contract is read from gf-connect, and a page says it in
+    /// its language: built ones as verified against the emulator, pending ones with their issue
+    /// and every core issue they wait for (ADR 0018).
+    #[test]
+    fn the_contract_state_is_derived_from_gf_connect() {
+        let reg = Registry::load(&root()).unwrap();
+        let mut built = 0;
+        for c in &reg.connectors {
+            let k = contract(c).unwrap();
+            for lang in ["cs", "en"] {
+                let said = contract_text(&reg, c, lang).unwrap().to_string();
+                assert!(!said.contains("[[missing"), "{} ({lang}): {said}", c.id);
+            }
+            if k["state"] == "built" {
+                built += 1;
+                assert_eq!(k["verified"], "emulator");
+            } else {
+                assert!(!k["waits_for"].as_array().unwrap().is_empty(), "{}", c.id);
+                let declined = ["legal-document-verification", "death-record-evidence"]
+                    .contains(&c.id.as_str());
+                assert_eq!(k["state"] == "declined", declined, "{}", c.id);
+            }
+        }
+        assert_eq!((built, reg.connectors.len()), (31, 60));
+        assert_eq!(
+            waits_for("waits for a (I0301) and b (I0098), not (x), (I12) or (Ix123)"),
+            ["I0301", "I0098"]
+        );
+        assert_eq!(
+            waits_for("declined: an outside document is never evidence (ADR 0024, I0304)"),
+            ["I0304"]
+        );
+        let mut probe = reg.connectors[0].clone();
+        probe.id = "zz-nowhere".into();
+        assert_eq!(contract(&probe), None);
+        assert_eq!(contract_text(&reg, &probe, "en"), None);
+    }
+
+    /// The catalog cannot say a repeat duplicates nothing when the built connector's provider may
+    /// act twice, and a pending connector cannot wait for an issue the pages cannot name.
+    #[test]
+    fn the_catalog_agrees_with_the_contract() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let i = reg
+            .connectors
+            .iter()
+            .position(|c| c.id == "email-message")
+            .unwrap();
+        reg.connectors[i].idempotent = Some(true);
+        let j = reg
+            .connectors
+            .iter()
+            .position(|c| c.id == "github-release")
+            .unwrap();
+        reg.connectors[j].idempotent = Some(false);
+        reg.site.ui.cs.remove("c_waits_I0301");
+        let mut c = ctx(&reg);
+        check(&mut c);
+        let probs: Vec<&String> = c
+            .problems
+            .iter()
+            .filter(|p| p.contains("gf-connect") || p.contains("c_waits_"))
+            .collect();
+        assert!(probs.iter().any(|p| p.starts_with("connector email-message: idempotent = Some(true), but its provider may act on a repeat")), "{probs:?}");
+        assert!(probs.iter().any(|p| p.starts_with("connector github-release: idempotent = Some(false), but its provider drops every repeat")), "{probs:?}");
+        assert!(
+            probs
+                .iter()
+                .any(|p| p.ends_with("no c_waits_I0301 (cs) in registry/site.toml")),
+            "{probs:?}"
+        );
+        assert!(
+            !probs.iter().any(|p| p.contains("(en) in registry")),
+            "{probs:?}"
+        );
     }
 
     /// Extensibility: a new detection and a new release connector are added by registry data

@@ -102,40 +102,40 @@ path = "pravidla/aktivita-neni-potvrzeni/"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [[extra.article.questions]]
-a = "Ne, ve vzorových plánech stačí jedna platná odpověď kteroukoli z nich. Plán si můžeš nastavit přísněji, aby chtěl [potvrzení](/grand-finale/slovnik/#confirmation) dvě. Počítej ale s tím, že pak ti jedna rozbitá cesta zkazí i poctivou odpověď. Pro začátek to nedoporučujeme."
+a = "Ne, ve vzorových plánech stačí jedna platná odpověď kteroukoli z nich. Plán si můžeš nastavit přísněji, aby chtěl [potvrzení](/slovnik/#confirmation) dvě. Počítej ale s tím, že pak ti jedna rozbitá cesta zkazí i poctivou odpověď. Pro začátek to nedoporučujeme."
 q = "Musím odpovědět všemi cestami, kterými se plán ptal?"
 
 [[extra.article.questions]]
-a = "Dokud ho má odemčený, může opsat kód a plán uvěří, že ses ozval. Může tím i zastavit předání, na které se čeká. Řekni to přátelům, zablokuj SIM a schránku a co nejdřív [zaregistruj nový klíč](/grand-finale/akce/zaregistrovat-klic/) v nové verzi plánu."
+a = "Dokud ho má odemčený, může opsat kód a plán uvěří, že ses ozval. Může tím i zastavit předání, na které se čeká. Řekni to přátelům, zablokuj SIM a schránku a co nejdřív [zaregistruj nový klíč](/akce/zaregistrovat-klic/) v nové verzi plánu."
 q = "Co když mi někdo vezme telefon?"
 
 [[extra.article.questions]]
-a = "Nepozná. Vidí jen to, že kód nebo podpis sedí. Co ustojí a co ne, popisuje [model hrozeb](/grand-finale/architektura/model-hrozeb/). Jestli ti něco takového hrozí, je silnější domluva s člověkem, který pozná tvůj hlas a ví, na co se zeptat."
+a = "Nepozná. Vidí jen to, že kód nebo podpis sedí. Co ustojí a co ne, popisuje [model hrozeb](/architektura/model-hrozeb/). Jestli ti něco takového hrozí, je silnější domluva s člověkem, který pozná tvůj hlas a ví, na co se zeptat."
 q = "Pozná plán, že mě k odpovědi někdo nutí?"
 
 [[extra.article.questions]]
-a = "Protože online umí být i tvůj počítač bez tebe. Pravidlo, že [aktivita není potvrzení](/grand-finale/pravidla/aktivita-neni-potvrzeni/), tě navíc chrání: plán se nemusí dívat, co celý den děláš. Stačí mu jedna odpověď, kterou jsi dal schválně."
+a = "Protože online umí být i tvůj počítač bez tebe. Pravidlo, že [aktivita není potvrzení](/pravidla/aktivita-neni-potvrzeni/), tě navíc chrání: plán se nemusí dívat, co celý den děláš. Stačí mu jedna odpověď, kterou jsi dal schválně."
 q = "Proč nestačí, že jsem online?"
 
 [[extra.article.sections]]
 body = """
-Nejspíš sem přicházíš s otázkou, jak se budeš [plánu](/grand-finale/slovnik/#plan) ozývat. To je jen polovina. Druhá zní: **kdo doloží, že cesta ke mně fungovala, když se neozvu?** Bez ní je každé ticho jen prázdné místo a plán z něj nesmí nic vyvodit.
+Nejspíš sem přicházíš s otázkou, jak se budeš [plánu](/slovnik/#plan) ozývat. To je jen polovina. Druhá zní: **kdo doloží, že cesta ke mně fungovala, když se neozvu?** Bez ní je každé ticho jen prázdné místo a plán z něj nesmí nic vyvodit.
 
-Představ si zvonek. Když u dveří nikdo neotevře, můžou být obyvatelé pryč, nebo je zvonek rozbitý. Zvenku to vypadá stejně. Lidé obvykle kupují lepší zvonek. Tady potřebuješ ještě někoho, kdo ho pravidelně zkouší. Proto mezi konektory detekce najdeš vedle e-mailu a podpisů i [hlídače, který zkouší poštu a brány](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/).
+Představ si zvonek. Když u dveří nikdo neotevře, můžou být obyvatelé pryč, nebo je zvonek rozbitý. Zvenku to vypadá stejně. Lidé obvykle kupují lepší zvonek. Tady potřebuješ ještě někoho, kdo ho pravidelně zkouší. Proto mezi konektory detekce najdeš vedle e-mailu a podpisů i [hlídače, který zkouší poštu a brány](/konektory/detekce/pozorovatel-zdravi-poskytovatele/).
 
-Vybíráš tedy tři věci naráz: svůj hlas, dohled nad cestou a lidi, kteří nastoupí, když hlas chybí. Žádná z nich nenahradí druhou. Hlídač nepozná tebe, [přítel](/grand-finale/slovnik/#friend) nepozná stav brány a podpis nic neřekne o dni, kdy jsi nepodepsal. Teprve dohromady z toho je [ticho, které se smí počítat](/grand-finale/pravidla/neznamy-stav/)."""
+Vybíráš tedy tři věci naráz: svůj hlas, dohled nad cestou a lidi, kteří nastoupí, když hlas chybí. Žádná z nich nenahradí druhou. Hlídač nepozná tebe, [přítel](/slovnik/#friend) nepozná stav brány a podpis nic neřekne o dni, kdy jsi nepodepsal. Teprve dohromady z toho je [ticho, které se smí počítat](/pravidla/neznamy-stav/)."""
 id = "article-why"
 title = "Dvě otázky místo jedné"
 
 [[extra.article.sections]]
 body = """
-**Opíšeš kód.** Kód dokazuje, že někdo zprávu přečetl. Že jsi to byl ty, dokazuje jen tak dobře, jak dobře chráníš schránku nebo telefon. [Kód z e-mailu](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) ocení ten, kdo sedí u pošty. [Kód z SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) ten, kdo chodí venku a data má jen někdy.
+**Opíšeš kód.** Kód dokazuje, že někdo zprávu přečetl. Že jsi to byl ty, dokazuje jen tak dobře, jak dobře chráníš schránku nebo telefon. [Kód z e-mailu](/konektory/detekce/potvrzeni-e-mailem/) ocení ten, kdo sedí u pošty. [Kód z SMS](/konektory/detekce/potvrzeni-sms/) ten, kdo chodí venku a data má jen někdy.
 
-**Podepíšeš klíčem.** Podpis dokazuje, že máš v ruce klíč, a nezáleží na tom, kudy odpověď cestuje. Z celé téhle skupiny se dnes v simulaci odpovídá jediným způsobem, [podepsaným commitem v Gitu](/grand-finale/konektory/detekce/podepsany-git-commit/). Peněženka na blockchainu je jen popsaná: simulace na ní ukazuje, že obyčejná platba nic nepotvrdí.
+**Podepíšeš klíčem.** Podpis dokazuje, že máš v ruce klíč, a nezáleží na tom, kudy odpověď cestuje. Z celé téhle skupiny se dnes v simulaci odpovídá jediným způsobem, [podepsaným commitem v Gitu](/konektory/detekce/podepsany-git-commit/). Peněženka na blockchainu je jen popsaná: simulace na ní ukazuje, že obyčejná platba nic nepotvrdí.
 
-**Podepíšou jiní.** [Přátelé s vlastními klíči](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) řeknou, jestli tě zastihli. [Nezávislý svědek](/grand-finale/konektory/detekce/nezavisly-svedek/) má být navíc někdo, kdo z plánu nic nezíská. V dnešní simulaci ale podepisuje stejně jako každý jiný přítel a jeho nezávislost nikdo neověří.
+**Podepíšou jiní.** [Přátelé s vlastními klíči](/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) řeknou, jestli tě zastihli. [Nezávislý svědek](/konektory/detekce/nezavisly-svedek/) má být navíc někdo, kdo z plánu nic nezíská. V dnešní simulaci ale podepisuje stejně jako každý jiný přítel a jeho nezávislost nikdo neověří.
 
-**Hlídají stroje.** [Pozorovatel okna](/grand-finale/konektory/detekce/pozorovatel-okna/) rozhodne, zda odpověď přišla včas, pozdě, nebo se to nedá poznat. [Nezávislé servery](/grand-finale/konektory/detekce/shoda-nezavislych-uzlu/) pak kontrolují, že všechny vidí stejné záznamy. O tobě neříkají nic. A [pravidelný signál ze zařízení](/grand-finale/konektory/detekce/pravidelny-heartbeat/) je tu hlavně jako varování, protože hlásí jen to, že běží zařízení.
+**Hlídají stroje.** [Pozorovatel okna](/konektory/detekce/pozorovatel-okna/) rozhodne, zda odpověď přišla včas, pozdě, nebo se to nedá poznat. [Nezávislé servery](/konektory/detekce/shoda-nezavislych-uzlu/) pak kontrolují, že všechny vidí stejné záznamy. O tobě neříkají nic. A [pravidelný signál ze zařízení](/konektory/detekce/pravidelny-heartbeat/) je tu hlavně jako varování, protože hlásí jen to, že běží zařízení.
 
 Zbytek je **pouhý návrh a v simulaci není vůbec**: oznámení v telefonu, Telegram, Matrix, Slack a Discord, přístupový klíč, podpis PGP, oba druhy webhooků a dokumenty od soudu nebo z matriky. Ber je jako odpověď na otázku, kam to může směřovat, ne jako nabídku."""
 id = "article-choose"
@@ -147,7 +147,7 @@ E-mail a SMS vypadají jako dobrá dvojice. Jsou to dvě sítě, dvě firmy a dv
 
 Další cesta ti navíc nepřidá jen pohodlí, přidá i dveře. Ve všech vzorových plánech stačí jediná platná odpověď kteroukoli cestou. Kdo se dostane do nejslabší z nich, může odpovědět za tebe a umlčet celý plán. Přidávej proto cesty, které opravdu střežíš. Tři napůl zapomenuté schránky jsou horší než jedna živá. Podpis to sám nespraví: dokud vedle něj stačí i kód, vejde se dovnitř ten, kdo přečte zprávu.
 
-Pak nastav, kolik cest musí prokazatelně fungovat. U Jany jsou to dvě ze tří cest, u Kláry v horách stačí jedna ze dvou cest, Mai má jen jednu. Přísnější nastavení znamená víc pauz a méně omylů. Mírnější naopak. Co je pro tebe horší, poznáš na [běhu s výpadkem brány](/grand-finale/simulace/vypadek-kontaktu/).
+Pak nastav, kolik cest musí prokazatelně fungovat. U Jany jsou to dvě ze tří cest, u Kláry v horách stačí jedna ze dvou cest, Mai má jen jednu. Přísnější nastavení znamená víc pauz a méně omylů. Mírnější naopak. Co je pro tebe horší, poznáš na [běhu s výpadkem brány](/simulace/vypadek-kontaktu/).
 
 Opatrně i s lidmi. Manželé, kteří si všechno řeknou, jsou dva podpisy, ale jeden zdroj. Lepší je sestra a kolega, kteří se sotva znají. Podobně tři servery u jedné firmy spadnou spolu. Počet tě uklidní, ale záleží na tom, co mají společného."""
 id = "article-together"
@@ -157,23 +157,23 @@ title = "Dvě cesty v jedné kapse"
 body = """
 Obvyklá chyba je vybrat podle dobrého dne. V práci u stolu je podpis hračka a pracovní pošta nejrychlejší cesta. Jenže plán tě bude nejvíc potřebovat ve chvíli, kdy u stolu nejsi. Pracovní schránka zmizí spolu s prací, klíč zůstane v zamčené kanceláři. Zeptej se, co z toho zvládneš nemocný, na cizím telefonu a bez nabíječky.
 
-Druhá chyba je věřit zeleným znakům. Zpráva „odesláno“, dvě fajfky u textu nebo otevřený odkaz nejsou tvůj hlas. Umějí je udělat stroje samy, jak ukazuje běh, kde [automaty pracují místo Tomáše](/grand-finale/scenare/aktivita-neni-potvrzeni/). Ani hlídač cest neví všechno. Pozná, že brána pracovala. Nepozná spam, vypnuté zvonění ani telefon v šuplíku.
+Druhá chyba je věřit zeleným znakům. Zpráva „odesláno“, dvě fajfky u textu nebo otevřený odkaz nejsou tvůj hlas. Umějí je udělat stroje samy, jak ukazuje běh, kde [automaty pracují místo Tomáše](/scenare/aktivita-neni-potvrzeni/). Ani hlídač cest neví všechno. Pozná, že brána pracovala. Nepozná spam, vypnuté zvonění ani telefon v šuplíku.
 
 Stránka poskytovatele, na které svítí „vše v pořádku“, pomůže ještě méně. Mluví za celou službu, ne za tvoji schránku. Zkouška má proto jít co nejpodobnější cestou, jakou se ptá plán. A protože i hlídač může mlčet, potřebuje dohled také: když jeho hlášení chybí, bere se to jako nejistota, ne jako dobrá zpráva.
 
 Třetí chybu udělá spíš někdo jiný než ty. Jakmile se ví, že odpovídáš kódem, může se za plán vydávat kdokoli. To, že zpráva chce kód, vůbec neznamená, že je pravá. Neklikej na odkaz v ní. Když tě něco zarazí, třeba přišla mimo obvyklý den, otevři si plán sám, jak jsi zvyklý, a zjisti, jestli se opravdu ptal. Heslo, platební kartu ani kód z banky po tobě plán nechce nikdy.
 
-A poslední: plán úplně bez hlídačů působí klidně, protože nikoho neobtěžuje. Ve skutečnosti skončí každé tvoje ticho [neznámým stavem](/grand-finale/zpetna-vazba/neznamy-stav/) a přátelé se nedozvědí nic."""
+A poslední: plán úplně bez hlídačů působí klidně, protože nikoho neobtěžuje. Ve skutečnosti skončí každé tvoje ticho [neznámým stavem](/zpetna-vazba/neznamy-stav/) a přátelé se nedozvědí nic."""
 id = "article-trouble"
 title = "Vybíráš pro svůj nejhorší týden"
 
 [[extra.article.sections]]
 body = """
-Celé je to zatím simulace, takže skutečnou [výzvu](/grand-finale/slovnik/#challenge) ti nikdo nepošle. Vyzkoušet si ale můžeš sám sebe. Popros kamaráda, ať ti někdy v příštích dnech pošle jedno slovo cestou, kterou sis vybral, a neříká kdy. Ty ho máš opsat zpátky. Uvidíš, za jak dlouho si ho všimneš. Podle toho poznáš, jak dlouhé [okno](/grand-finale/slovnik/#window) potřebuješ, líp než z jakékoli tabulky. Zkus to i v týdnu, kdy jsi na cestách.
+Celé je to zatím simulace, takže skutečnou [výzvu](/slovnik/#challenge) ti nikdo nepošle. Vyzkoušet si ale můžeš sám sebe. Popros kamaráda, ať ti někdy v příštích dnech pošle jedno slovo cestou, kterou sis vybral, a neříká kdy. Ty ho máš opsat zpátky. Uvidíš, za jak dlouho si ho všimneš. Podle toho poznáš, jak dlouhé [okno](/slovnik/#window) potřebuješ, líp než z jakékoli tabulky. Zkus to i v týdnu, kdy jsi na cestách.
 
-Podobně zkus druhou polovinu. Zeptej se lidí, které bys do plánu zapsal, co by udělali, kdybys nebral telefon. Když všechny napadne jen zavolat znovu, potřebuješ ještě někoho, kdo k tobě může zajít. Zvlášť se zeptej toho nejspolehlivějšího, kdo by ho zastoupil o dovolené. Co přesně po nich plán bude chtít, projdete spolu v lekci o [lidech, kterým věříš](/grand-finale/akademie/duveryhodni-lide/).
+Podobně zkus druhou polovinu. Zeptej se lidí, které bys do plánu zapsal, co by udělali, kdybys nebral telefon. Když všechny napadne jen zavolat znovu, potřebuješ ještě někoho, kdo k tobě může zajít. Zvlášť se zeptej toho nejspolehlivějšího, kdo by ho zastoupil o dovolené. Co přesně po nich plán bude chtít, projdete spolu v lekci o [lidech, kterým věříš](/akademie/duveryhodni-lide/).
 
-Kdo chce rozumět tomu, co se s odpovědí stane potom, najde všechny kontroly u [ověření důkazů](/grand-finale/funkce/overeni-dukazu/). Až budeš mít cesty i lidi, teprve má cenu přemýšlet, co se má komu předat. Tím se zabývá [druhá rodina konektorů](/grand-finale/konektory/predani/)."""
+Kdo chce rozumět tomu, co se s odpovědí stane potom, najde všechny kontroly u [ověření důkazů](/funkce/overeni-dukazu/). Až budeš mít cesty i lidi, teprve má cenu přemýšlet, co se má komu předat. Tím se zabývá [druhá rodina konektorů](/konektory/predani/)."""
 id = "article-start"
 title = "Zkouška na obyčejném úterý"
 

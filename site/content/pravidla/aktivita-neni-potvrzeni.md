@@ -146,6 +146,571 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "steps"
+label = "Kroky, ve kterých rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "rejected · evidence.rejected.automated_link_fetch · a link fetch on ch.email is automated, not deliberate"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Aktivita zaznamenána, nepotvrzuje"
+path = "simulace/aktivita-neni-potvrzeni/?step=3#s3"
+text = "3 · +3h · Důkaz odmítnut"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (git_commit) does not answer a challenge"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Aktivita zaznamenána, nepotvrzuje"
+path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+text = "4 · +1d · Aktivita zaznamenána, nepotvrzuje"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (scheduled_social_post) does not answer a challenge"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Aktivita zaznamenána, nepotvrzuje"
+path = "simulace/aktivita-neni-potvrzeni/?step=5#s5"
+text = "5 · +2d · Aktivita zaznamenána, nepotvrzuje"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (chain_transaction) does not answer a challenge"
+note = "Kdo mohl potom zasáhnout: Ty (do konce okna kódem, podpisem nebo odvoláním) · potom: Ověřené mlčení: kanály zdravé po celé okno"
+path = "simulace/aktivita-neni-potvrzeni/?step=6#s6"
+text = "6 · +4d · Aktivita zaznamenána, nepotvrzuje"
+
+[[extra.detail.applied.activity-not-proof.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.activity-not-proof.facts.items]]
+code = "paused"
+path = "simulace/aktivita-neni-potvrzeni/"
+text = "Aktivita není potvrzení: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.engine]]
+id = "evidence.ignored.activity_is_not_confirmation"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Aktivita zaznamenána, nepotvrzuje"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 4 (+1d), 5 (+2d), 6 (+4d)"
+path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+text = "Aktivita není potvrzení"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.ignored.activity_is_not_confirmation",'
+text = "crates/gf-engine/src/eval.rs:1003"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1003"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
+text = "automated-activity"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.rejected.automated_link_fetch"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "Co pravidlo jádra znamená"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Důkaz odmítnut"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Kde v simulacích rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "kroky: 3 (+3h)"
+path = "simulace/aktivita-neni-potvrzeni/?step=3#s3"
+text = "Aktivita není potvrzení"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"evidence.rejected.automated_link_fetch",'
+text = "crates/gf-engine/src/eval.rs:989"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L989"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scénáře, které ho očekávají"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
+text = "automated-activity"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Rozhodnutí (ADR)"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "Co ADR rozhodlo"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Deliberate confirmation only"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Never confirmation"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Binding"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Host time"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends attest under their own identity"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Stand-down"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
+text = "crates/gf-engine/src/eval.rs:735"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Kde ho jmenuje kód"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.rejected.automated_link_fetch"
+text = "crates/gf-engine/src/eval.rs:989"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L989"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation"
+text = "crates/gf-engine/src/eval.rs:1003"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1003"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "Soubor"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "řádků: 2389 · funkcí: 33"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "Řádek v kódu"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn every_fixture_scenario_meets_its_expectation()"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Počet testů v souboru: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/automated-activity.scenario.json"
+source = "fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation, evidence.rejected.automated_link_fetch, quorum.unmet"
+lang = "en"
+note = "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses."
+text = "Scénář očekává konec: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.git answers this cycle's challenge"
+note = "cyklus 0 · +2d"
+text = "Vědomé potvrzení přijato"
+
+[[extra.detail.examples.facts.items]]
+code = "accepted · evidence.accepted.deliberate_confirmation · deliberate response on ch.sms answers this cycle's challenge"
+note = "cyklus 1 · +1d"
+text = "Vědomé potvrzení přijato"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cyklus 1"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/bezne-potvrzeni/?step=3#s3"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +2d · odpověď autora plánu (channel: ch.git)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 1 · +1d · odpověď autora plánu (channel: ch.sms)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Všechna rozhodnutí tohoto pravidla a příkladu v běhu"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.automated_link_fetch · a link fetch on ch.email is automated, not deliberate"
+note = "cyklus 0 · +3h"
+text = "Důkaz odmítnut"
+
+[[extra.detail.examples.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (git_commit) does not answer a challenge"
+note = "cyklus 0 · +1d"
+text = "Aktivita zaznamenána, nepotvrzuje"
+
+[[extra.detail.examples.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (scheduled_social_post) does not answer a challenge"
+note = "cyklus 0 · +2d"
+text = "Aktivita zaznamenána, nepotvrzuje"
+
+[[extra.detail.examples.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation · activity (chain_transaction) does not answer a challenge"
+note = "cyklus 0 · +4d"
+text = "Aktivita zaznamenána, nepotvrzuje"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "Cykly běhu a jejich výsledek"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cyklus 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Změna proti scénáři"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+text = "Žádná: je to sama simulace scénáře"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Všechny události scénáře"
+source = "fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +1d · běžná aktivita (source: git_commit)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +2d · běžná aktivita (source: scheduled_social_post)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +3h · robot otevřel odkaz výzvy (channel: ch.email)"
+
+[[extra.detail.examples.facts.items]]
+text = "cyklus 0 · +4d · běžná aktivita (source: chain_transaction)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Otisky, které si může přepočítat kdokoli"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25"
+text = "otisk stopy"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "otisk plánu"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Kdo mohl potom zasáhnout"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "simulace/aktivita-neni-potvrzeni/?step=3#s3"
+text = "Ty (do konce okna kódem, podpisem nebo odvoláním) (4×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "activity-is-not-confirmation · cs.authority"
+text = "Oprávněný aktér"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "Co jádro ověřilo, jeho slovy"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.rejected.automated_link_fetch · a link fetch on ch.email is automated, not deliberate"
+note = "1×"
+path = "simulace/aktivita-neni-potvrzeni/?step=3#s3"
+text = "Aktivita není potvrzení · krok 3"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation · activity (git_commit) does not answer a challenge"
+note = "1×"
+path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+text = "Aktivita není potvrzení · krok 4"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation · activity (scheduled_social_post) does not answer a challenge"
+note = "1×"
+path = "simulace/aktivita-neni-potvrzeni/?step=5#s5"
+text = "Aktivita není potvrzení · krok 5"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "evidence.ignored.activity_is_not_confirmation · activity (chain_transaction) does not answer a challenge"
+note = "1×"
+path = "simulace/aktivita-neni-potvrzeni/?step=6#s6"
+text = "Aktivita není potvrzení · krok 6"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "activity-is-not-confirmation · cs.conditions"
+text = "Podmínky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "Kdy v cyklu rozhodlo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +3h · krok 3"
+path = "simulace/aktivita-neni-potvrzeni/?step=3#s3"
+text = "Aktivita není potvrzení · krok 3"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +1d · krok 4"
+path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+text = "Aktivita není potvrzení · krok 4"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +2d · krok 5"
+path = "simulace/aktivita-neni-potvrzeni/?step=5#s5"
+text = "Aktivita není potvrzení · krok 5"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cyklus 0 · +4d · krok 6"
+path = "simulace/aktivita-neni-potvrzeni/?step=6#s6"
+text = "Aktivita není potvrzení · krok 6"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "activity-is-not-confirmation · cs.deadline"
+text = "Časová hranice"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Pravidla, která rozhodla ve stejných bězích"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 1"
+path = "pravidla/neznamy-stav/"
+text = "Neznámý stav není mlčení"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 1"
+path = "pravidla/shoda-pratel/"
+text = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Kroků v těchto bězích: 3"
+path = "pravidla/politika-navrhuje/"
+text = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "activity-is-not-confirmation · cs.exceptions"
+text = "Výjimky"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "Co jádro zapsalo"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "rejected · evidence.rejected.automated_link_fetch"
+note = "odmítnuto"
+path = "simulace/aktivita-neni-potvrzeni/?step=3#s3"
+text = "Důkaz odmítnut (1×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "ignored · evidence.ignored.activity_is_not_confirmation"
+note = "ignorováno"
+path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+text = "Aktivita zaznamenána, nepotvrzuje (3×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "Jak běhy skončily"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "simulace/aktivita-neni-potvrzeni/"
+text = "Aktivita není potvrzení: Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Pojmy ze slovníku v tomto textu"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Skript v jazyce Rhai, který navrhuje cestu nebo hodnotu v mezích uzlu; rozhoduje a vynucuje vždy Rust hostitel."
+text = "politika"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "activity-is-not-confirmation · cs.result"
+text = "Výsledek"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Kde v plánu událost přišla"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "window"
+note = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
+path = "simulace/aktivita-neni-potvrzeni/?step=3#s3"
+text = "Čas na odpověď (4×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "Text pravidla"
+source = "registry/rules.toml · cs.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "activity-is-not-confirmation · cs.trigger"
+text = "Vstupní událost"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 771
 name = "run_cycle"
@@ -352,7 +917,7 @@ text = "Kdykoli."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Aktivita `ignored`, otevření odkazu `rejected`; počet je vstupem [politiky](/grand-finale/slovnik/#policy) (opatrná politika pošle rozpor na lidskou kontrolu)."
+text = "Aktivita `ignored`, otevření odkazu `rejected`; počet je vstupem [politiky](/slovnik/#policy) (opatrná politika pošle rozpor na lidskou kontrolu)."
 
 [[extra.table]]
 key = "exceptions"

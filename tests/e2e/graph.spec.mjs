@@ -369,23 +369,36 @@ test('a library or a projection that fails to load is said, and the text version
   await page.route('**/gen/graph/*.json', (r) => r.fulfill({ status: 404, body: 'gone' }));
   await page.locator('[data-graph-retry]').click();
   await expect(page.locator('[data-graph-error]')).toContainText('HTTP 404');
+  // Both are back: the third try draws.
+  await page.unroute('**/gen/graph/*.json');
+  await page.locator('[data-graph-retry]').click();
+  await ready(page);
+  await expect(page.locator('[data-graph-error]')).toBeHidden();
 });
 
 // I0222: the layout worker failed on a live page and the figure said "drawing" for ever.
 for (const [lang, at, again] of [['cs', 'funkce/pravidelne-vyzvy/', 'Zkusit nakreslit znovu'], ['en', 'en/features/regular-check-ins/', 'Try drawing it again']]) {
   test(`a layout worker that does not arrive is said, and the reader can ask again (${lang})`, async ({ page }) => {
-    let down = true;
-    await page.route('**/vendor/elk-worker.min.js', (r) => (down ? r.fulfill({ status: 503, body: '' }) : r.fallback()));
+    let down = 'refused', cut = 0;
+    await page.route('**/vendor/elk-worker.min.js', (r) => {
+      if (down === 'refused') return r.fulfill({ status: 503, body: '' });
+      if (down !== 'cut') return r.fallback();
+      cut += 1;
+      return r.abort('connectionrefused');
+    });
     await page.goto(BASE + at);
     await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
     const error = page.locator('[data-graph-error]').first();
     await expect(error).toContainText('elk-worker.min.js: not loaded');
     await expect(page.locator('[data-graph-text] li').first()).toBeAttached();
     const button = error.getByRole('button', { name: again });
-    // Still down: the second failure is said as well.
+    // Now the network itself gives no answer: the second failure is said as well.
+    down = 'cut';
     await button.click();
-    await expect(error).toBeVisible();
-    down = false;
+    await expect.poll(() => cut).toBeGreaterThan(0);
+    await expect(error).toContainText('elk-worker.min.js: not loaded');
+    await expect(button).toBeVisible();
+    down = '';
     await button.focus();
     await page.keyboard.press('Enter');
     await ready(page);
@@ -413,10 +426,12 @@ test.describe('one finger', () => {
     await page.goto(`${BASE}jak-to-funguje/`);
     await ready(page);
     await page.locator('[data-graph-canvas]').evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    // A card in the part of the drawing that is on screen, clear of the navbar; the drawing is
+    // half a phone's height high, with the controls above it.
     const card = () => page.evaluate(() => {
       const el = document.querySelector('[data-graph-canvas]');
       const r = el.getBoundingClientRect();
-      const n = el.__gf.cy.nodes('.node').filter((x) => { const y = r.top + x.renderedPosition().y; return y > Math.max(r.top, 200) && y < Math.min(r.bottom, 600); })[0];
+      const n = el.__gf.cy.nodes('.node').filter((x) => { const y = r.top + x.renderedPosition().y; return y > Math.max(r.top, 120) && y < Math.min(r.bottom, innerHeight - 40); })[0];
       const p = n.renderedPosition();
       return { x: r.left + p.x, y: r.top + p.y, id: n.id() };
     });

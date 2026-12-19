@@ -12,18 +12,18 @@ alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/channel-outage.scenario.json --json"
 editor = "simulace/"
 id = "contact-outage"
-inputs = ["E-mail zdravý celé [okno](/grand-finale/slovnik/#window)", "SMS zdravá 2 dny, pak výpadek", "Git bez hlášení"]
+inputs = ["E-mail zdravý celé [okno](/slovnik/#window)", "SMS zdravá 2 dny, pak výpadek", "Git bez hlášení"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu…"
 og_image = "social/cs/use-case-contact-outage.jpg"
-outcome = "Pozorování je [neznámé](/grand-finale/slovnik/#unknown) a [plán](/grand-finale/slovnik/#plan) se pozastaví k lidské kontrole. [Přátelé](/grand-finale/slovnik/#friend) se neosloví, nic se nepředá."
+outcome = "Pozorování je [neznámé](/slovnik/#unknown) a [plán](/slovnik/#plan) se pozastaví k lidské kontrole. [Přátelé](/slovnik/#friend) se neosloví, nic se nepředá."
 path = "scenare/vypadek-kontaktu/"
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "researchers"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/vypadek-kontaktu/"
 situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
-table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace", ["Cyklus běží dál"]], ["Výjimka", "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy", "Stav neznámý, plán se pozastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Že dva kanály v okně nefungovaly, se zjistí až později, ale ještě před předáním", "Mlčení přestane platit, plán se pozastaví a nic se nepředá", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Že dva kanály v okně nefungovaly, se zjistí až po předání", "Zaznamená se jako pozdní, historie se nepřepisuje", ["Dojde k předání (simulace)"]]]
+tables = true
 timeline_alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
 title_tag = "Výpadek kontaktu: neznámý stav místo eskalace · Grand Finale"
 view = "story"
@@ -97,7 +97,7 @@ path = "scenare/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.article.questions]]
-a = "Pro plán ne. Commit je aktivita: nic nepotvrzuje a za hlášení o stavu cesty se také nepočítá. Mohl ho poslat robot. Co plán uzná a co odmítne, popisuje [ověření důkazů](/grand-finale/funkce/overeni-dukazu/). Podepsaná odpověď na výzvu by naopak cyklus rovnou zavřela."
+a = "Pro plán ne. Commit je aktivita: nic nepotvrzuje a za hlášení o stavu cesty se také nepočítá. Mohl ho poslat robot. Co plán uzná a co odmítne, popisuje [ověření důkazů](/funkce/overeni-dukazu/). Podepsaná odpověď na výzvu by naopak cyklus rovnou zavřela."
 q = "Kdyby Tomáš během okna poslal do Gitu commit, nebylo by jasné, že ta cesta funguje?"
 
 [[extra.article.questions]]
@@ -105,7 +105,7 @@ a = "Protože umí přátelům poslat jedinou věc: žádost, aby člověka zkus
 q = "Proč plán přátelům aspoň neřekl, že má potíže?"
 
 [[extra.article.questions]]
-a = "Plán to už nevzbudí. Odpověď po termínu pomáhá jen tam, kde rozhodování ještě běží, jako v případě [Klářiny pozdní odpovědi](/grand-finale/scenare/pozdni-odpoved/). Tady je potřeba podepsat novou verzi. Dobrá zpráva je, že mezitím nikdo nic nedostal, takže není co napravovat."
+a = "Plán to už nevzbudí. Odpověď po termínu pomáhá jen tam, kde rozhodování ještě běží, jako v případě [Klářiny pozdní odpovědi](/scenare/pozdni-odpoved/). Tady je potřeba podepsat novou verzi. Dobrá zpráva je, že mezitím nikdo nic nedostal, takže není co napravovat."
 q = "Co když Tomáš odpoví, až když plán stojí?"
 
 [[extra.article.questions]]
@@ -118,17 +118,17 @@ Kdo si tenhle běh přehraje poprvé, ukáže na SMS bránu. Ta se přece rozbil
 
 Rozhodla třetí cesta, na které se zdánlivě nestalo nic. Do repozitáře možná šlo zapisovat celou dobu. Nikdo to ale nedoložil. Plán na tu zprávu počkal ještě hodinu po konci okna, a když nepřišla, rozhodl bez ní.
 
-Proto se vyplatí tenhle běh znát. O poruše se dozvíš, protože ji někdo ohlásí. O chybějícím hlášení ti neřekne nikdo, musíš si ho všimnout sám. A právě na něm tu stál rozdíl mezi „Tomáš neodpověděl“ a [„nevíme, jestli měl jak“](/grand-finale/pravidla/neznamy-stav/)."""
+Proto se vyplatí tenhle běh znát. O poruše se dozvíš, protože ji někdo ohlásí. O chybějícím hlášení ti neřekne nikdo, musíš si ho všimnout sám. A právě na něm tu stál rozdíl mezi „Tomáš neodpověděl“ a [„nevíme, jestli měl jak“](/pravidla/neznamy-stav/)."""
 id = "article-point"
 title = "Bránu by plán oželel, chybějící zprávu ne"
 
 [[extra.article.sections]]
 body = """
-Na začátku vydal plán [výzvu vázanou na tento cyklus](/grand-finale/funkce/pravidelne-vyzvy/) třemi cestami najednou a začalo běžet 7 dní. Jestli cesty fungují, ho v tu chvíli nezajímalo. Stačila by jediná platná odpověď, třeba e-mailem, a [cyklus](/grand-finale/slovnik/#cycle) by se zavřel bez ohledu na SMS i Git. Hlášení o cestách začnou mít váhu teprve tehdy, když odpověď chybí.
+Na začátku vydal plán [výzvu vázanou na tento cyklus](/funkce/pravidelne-vyzvy/) třemi cestami najednou a začalo běžet 7 dní. Jestli cesty fungují, ho v tu chvíli nezajímalo. Stačila by jediná platná odpověď, třeba e-mailem, a [cyklus](/slovnik/#cycle) by se zavřel bez ohledu na SMS i Git. Hlášení o cestách začnou mít váhu teprve tehdy, když odpověď chybí.
 
-Po 2 dnech vypadla brána. Plán si hlášení o výpadku zapsal a nic neudělal, protože odpověď pořád mohla přijít jinudy. SMS tím ale pro celé okno vypadla ze hry. Ani rychlá oprava by jí to místo nevrátila: počítá se jen cesta doložená od první chvíle do poslední. Jinak by nikdo neuměl říct, jestli [výzva](/grand-finale/slovnik/#challenge) nepropadla zrovna do té mezery.
+Po 2 dnech vypadla brána. Plán si hlášení o výpadku zapsal a nic neudělal, protože odpověď pořád mohla přijít jinudy. SMS tím ale pro celé okno vypadla ze hry. Ani rychlá oprava by jí to místo nevrátila: počítá se jen cesta doložená od první chvíle do poslední. Jinak by nikdo neuměl říct, jestli [výzva](/slovnik/#challenge) nepropadla zrovna do té mezery.
 
-Na konci zbyla jedna ověřená cesta místo dvou. Plán tedy nesměl říct „mlčí“. Zapsal neznámý stav, a z něj nevede k přátelům žádná cesta, jen k zastavení. Nebyla to opatrnost na poslední chvíli. Tak vypadá [plán, který Tomáš podepsal](/grand-finale/architektura/model-planu/).
+Na konci zbyla jedna ověřená cesta místo dvou. Plán tedy nesměl říct „mlčí“. Zapsal neznámý stav, a z něj nevede k přátelům žádná cesta, jen k zastavení. Nebyla to opatrnost na poslední chvíli. Tak vypadá [plán, který Tomáš podepsal](/architektura/model-planu/).
 
 Dá se namítnout, že je to přehnané: e-mail přece běžel a Tomáš mohl odpovědět. Mohl. Jenže obě možné chyby nestojí stejně. Když plán zbytečně stojí, ztratí se čas a někdo musí zasáhnout. Když omylem prohlásí ticho, rozběhnou se lidé, kteří Tomáše začnou shánět, a další kroky už míří k předání. Druhá chyba se bere zpátky mnohem hůř, a proto má Tomáš laťku na dvou cestách."""
 id = "article-reasons"
@@ -136,11 +136,11 @@ title = "Co plán věděl a proč se zastavil až na konci"
 
 [[extra.article.sections]]
 body = """
-Tomáš nejspíš ani netuší, že se něco stalo. Nikdo mu neřekl, že brána vypadla, že okno skončilo, ani že plán stojí. [Zastavení plánu](/grand-finale/zpetna-vazba/plan-pozastaven/) se samo nikomu neohlásí. Jestli si myslí, že za něj plán dál hlídá, mýlí se.
+Tomáš nejspíš ani netuší, že se něco stalo. Nikdo mu neřekl, že brána vypadla, že okno skončilo, ani že plán stojí. [Zastavení plánu](/zpetna-vazba/plan-pozastaven/) se samo nikomu neohlásí. Jestli si myslí, že za něj plán dál hlídá, mýlí se.
 
 Ana, Ben a Cyril nedostali nic, a tak nevědí ani to, že se jich plán málem zeptal. Pro ně je to obyčejný týden. Redaktor a právník možná vědí, že jsou v plánu zapsaní, protože jim to Tomáš řekl. Že tenhle cyklus skončil v půlce, se k nim nedostane.
 
-Nejvíc ví ten, kdo otevře záznam. Stojí v něm, kolik cest se ověřilo, kolik jich bylo potřeba, o které chybí hlášení a od kdy. Právě podle [zápisů o stavu cest](/grand-finale/udalosti/stav-kanalu/) pozná, že hledat se má u Gitu. Důvod v nich nenajde. Mohl nefungovat repozitář, nebo jen ten, kdo ho hlídá, a každé se opravuje jinde."""
+Nejvíc ví ten, kdo otevře záznam. Stojí v něm, kolik cest se ověřilo, kolik jich bylo potřeba, o které chybí hlášení a od kdy. Právě podle [zápisů o stavu cest](/udalosti/stav-kanalu/) pozná, že hledat se má u Gitu. Důvod v nich nenajde. Mohl nefungovat repozitář, nebo jen ten, kdo ho hlídá, a každé se opravuje jinde."""
 id = "article-seen"
 title = "Kdo z nich se o pauze dozvěděl"
 
@@ -148,9 +148,9 @@ title = "Kdo z nich se o pauze dozvěděl"
 body = """
 Nech všechno, jak bylo, i s rozbitou bránou. Přidej jen jedno hlášení: Git fungoval celých 7 dní. Ověřené cesty jsou najednou dvě, ticho se počítá a přátelé dostanou žádost. Tomáš přitom neudělal nic jinak. Změnilo se jen to, co se o jeho cestách dalo doložit.
 
-Dál už záleží na lidech a oba konce si můžeš prohlédnout. V jednom běhu přátelé podepíšou, že člověka nezastihli, a po dalších krocích dostane příjemce [Janin rodinný archiv](/grand-finale/scenare/predani-digitalniho-archivu/). Ve druhém stačí, že se někdo dovolá, a [jeden podpis cyklus zavře](/grand-finale/scenare/potvrzeni-pritelem/).
+Dál už záleží na lidech a oba konce si můžeš prohlédnout. V jednom běhu přátelé podepíšou, že člověka nezastihli, a po dalších krocích dostane příjemce [Janin rodinný archiv](/scenare/predani-digitalniho-archivu/). Ve druhém stačí, že se někdo dovolá, a [jeden podpis cyklus zavře](/scenare/potvrzeni-pritelem/).
 
-Právě proto chybějící hlášení není drobnost pro techniky. Kdyby si ho plán domyslel, rozběhl by všechno tohle jen na základě domněnky. [Přehraj si výpadek](/grand-finale/simulace/vypadek-kontaktu/) a pak ho porovnej s Janiným během: liší se už v prvním rozhodnutí.
+Právě proto chybějící hlášení není drobnost pro techniky. Kdyby si ho plán domyslel, rozběhl by všechno tohle jen na základě domněnky. [Přehraj si výpadek](/simulace/vypadek-kontaktu/) a pak ho porovnej s Janiným během: liší se už v prvním rozhodnutí.
 
 Představ si i opačný směr. Hlídání tvrdí, že všechno běželo, přátelé podepíšou, a teprve potom se ukáže, že dvě cesty v okně nefungovaly. Plán v tu chvíli couvne: ticho přestane platit a před předáním se zastaví. Špatná zpráva tedy může přijít i později a pořád pomůže. Jen ne po předání, to už se oprava pouze zapíše."""
 id = "article-otherwise"
@@ -158,13 +158,13 @@ title = "Stačilo by jediné hlášení navíc"
 
 [[extra.article.sections]]
 body = """
-Tomáš měl tři cesty a spolehlivé zprávy jen o dvou. Na papíře mu jedna zbývala navíc, ve skutečnosti žádná. Stačila první porucha a plán stál. Než tedy přidáš další cestu, zeptej se, [kdo bude sledovat, že opravdu funguje](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/). V této verzi je to jen simulované hlášení: nic se neposílá a skutečné cesty nikdo nehlídá. Otázka je ale dobrá už dnes.
+Tomáš měl tři cesty a spolehlivé zprávy jen o dvou. Na papíře mu jedna zbývala navíc, ve skutečnosti žádná. Stačila první porucha a plán stál. Než tedy přidáš další cestu, zeptej se, [kdo bude sledovat, že opravdu funguje](/konektory/detekce/pozorovatel-zdravi-poskytovatele/). V této verzi je to jen simulované hlášení: nic se neposílá a skutečné cesty nikdo nehlídá. Otázka je ale dobrá už dnes.
 
 Druhé rozhodnutí je počet. Když ti stačí jedna ověřená cesta, plán se zastaví zřídka, ale jediné chybné „funguje“ může vyplašit přátele. Když chceš všechny tři, zastaví ho každá maličkost. Vzorové dvě jsou střed. Dává smysl jen tehdy, když se hlídají všechny tři cesty, jinak sis rezervu pouze napsal do plánu a ve skutečnosti ji nemáš.
 
-Třetí je člověk. [Pauza](/grand-finale/slovnik/#pause) bez čtenáře je jen tichý konec plánu. Urči někoho, kdo do záznamu nahlédne v den, kdy okno končí, a řekni mu, co má udělat: najít cestu bez hlášení, zavolat tomu, kdo ji spravuje, a Tomášovi dát vědět, že plán stojí. Přátele kvůli tomu plašit nemusí.
+Třetí je člověk. [Pauza](/slovnik/#pause) bez čtenáře je jen tichý konec plánu. Urči někoho, kdo do záznamu nahlédne v den, kdy okno končí, a řekni mu, co má udělat: najít cestu bez hlášení, zavolat tomu, kdo ji spravuje, a Tomášovi dát vědět, že plán stojí. Přátele kvůli tomu plašit nemusí.
 
-A nakonec úklid. Po pauze nestačí opravit hlídání, protože stojící plán se sám znovu nerozjede. Musíš [vydat novou verzi a podepsat ji](/grand-finale/akce/upravit-plan/). Než to uděláš, projdi i ostatní cesty, ať podepisuješ jednou. U Tomáše by to znamenalo zjistit také, jestli brána SMS zase běží."""
+A nakonec úklid. Po pauze nestačí opravit hlídání, protože stojící plán se sám znovu nerozjede. Musíš [vydat novou verzi a podepsat ji](/akce/upravit-plan/). Než to uděláš, projdi i ostatní cesty, ať podepisuješ jednou. U Tomáše by to znamenalo zjistit také, jestli brána SMS zase běží."""
 id = "article-yours"
 title = "Hlídej i toho, kdo hlídá"
 
@@ -472,6 +472,259 @@ path = ""
 label = "Scénáře"
 path = "scenare/"
 
+[extra.decision_table]
+caption = "Rozhodnutí"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Průběh"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "Když"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Pak"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "Jak to skončí v simulaci"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "běžný průběh"
+text = "Běžný průběh"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "ověřeně zdravý je po celé okno jen e-mail. plán vyžaduje dva zdravé kanály."
+text = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "pozorování je neznámé a plán se pozastaví k lidské kontrole. přátelé se neosloví, nic se nepředá."
+text = "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "autor plánu odpoví e-mailem"
+text = "Autor plánu odpoví e-mailem"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "potvrzeno"
+text = "Potvrzeno"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus se v klidu uzavře"
+text = "Cyklus se v klidu uzavře"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "všechny kanály zdravé, žádná odpověď"
+text = "Všechny kanály zdravé, žádná odpověď"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "ověřené mlčení, eskalace"
+text = "Ověřené mlčení, eskalace"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "cyklus běží dál"
+text = "Cyklus běží dál"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy"
+text = "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "stav neznámý, plán se pozastaví"
+text = "Stav neznámý, plán se pozastaví"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "že dva kanály v okně nefungovaly, se zjistí až později, ale ještě před předáním"
+text = "Že dva kanály v okně nefungovaly, se zjistí až později, ale ještě před předáním"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "mlčení přestane platit, plán se pozastaví a nic se nepředá"
+text = "Mlčení přestane platit, plán se pozastaví a nic se nepředá"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "systém se zastaví a čeká na člověka"
+text = "Systém se zastaví a čeká na člověka"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "výjimka"
+text = "Výjimka"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "že dva kanály v okně nefungovaly, se zjistí až po předání"
+text = "Že dva kanály v okně nefungovaly, se zjistí až po předání"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "zaznamená se jako pozdní, historie se nepřepisuje"
+text = "Zaznamená se jako pozdní, historie se nepřepisuje"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "dojde k předání (simulace)"
+text = "Dojde k předání (simulace)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
 [[extra.features]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
 id = "regular-challenges"
@@ -493,7 +746,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 

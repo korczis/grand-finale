@@ -91,7 +91,7 @@ a = "Většinu ano. Co jí má pomoct první večer, musí mít v ruce dřív, n
 q = "Nemám příručku dát Evě rovnou, bez plánu?"
 
 [[extra.article.questions]]
-a = "Zeptej se po každé změně, jestli by Eva podle ní ještě uspěla. Nový disk, jiný poskytovatel, zrušená služba: to všechno stačí. Změnu v souboru pak musíš dostat i do plánu a [novou verzi podepsat](/grand-finale/pravidla/autorizovana-revize/), jinak by se předala ta stará."
+a = "Zeptej se po každé změně, jestli by Eva podle ní ještě uspěla. Nový disk, jiný poskytovatel, zrušená služba: to všechno stačí. Změnu v souboru pak musíš dostat i do plánu a [novou verzi podepsat](/pravidla/autorizovana-revize/), jinak by se předala ta stará."
 q = "Jak poznám, že je příručka zastaralá?"
 
 [[extra.article.sections]]
@@ -100,7 +100,7 @@ Fotky z telefonu se přestaly zálohovat a někdo z oddílu píše, že web nejd
 
 V takové chvíli nikdo nečte dvacet stran o uspořádání sítě. Pomůže jediný list s nadpisem „Když něco nejde“. Co znamená která kontrolka. Co se smí vypnout. Komu z oddílu dát vědět. A jedna věta tučně: na disk s nápisem Záloha nesahej.
 
-Všechno ostatní může být za ním a číst se doma u stolu. I tam ale piš pro Evu, ne pro sebe. Návod má sloužit [tomu, kdo ho dostane](/grand-finale/lide/prijemce/), a ten se autora nejspíš nebude moct na nic doptat. Zkratky a přezdívky strojů jí nic neřeknou. A pomysli na ty, kdo za to zaplatí, když se splete: rodina přijde o fotky, které jinde nejsou."""
+Všechno ostatní může být za ním a číst se doma u stolu. I tam ale piš pro Evu, ne pro sebe. Návod má sloužit [tomu, kdo ho dostane](/lide/prijemce/), a ten se autora nejspíš nebude moct na nic doptat. Zkratky a přezdívky strojů jí nic neřeknou. A pomysli na ty, kdo za to zaplatí, když se splete: rodina přijde o fotky, které jinde nejsou."""
 id = "article-day"
 title = "Eva stojí ve sklepě a bliká na ni oranžové světlo"
 
@@ -108,9 +108,9 @@ title = "Eva stojí ve sklepě a bliká na ni oranžové světlo"
 body = """
 Na tuhle otázku odpověz u každé služby zvlášť, protože z odpovědi plyne, co má příručka vlastně učit. Zálohy rodinných fotek nikdo provozovat nemusí. Stačí je zkopírovat na disk a server vypnout. To Eva zvládne za odpoledne. Web oddílu naopak běžet má, jenže ne ve sklepě. Ať ho převezme někdo z oddílu a příručka popíše stěhování, ne údržbu.
 
-Když všechno označíš „musí běžet“, nepředáváš návod, ale druhé zaměstnání. Pro firmu může být správná cesta [provozní předání](/grand-finale/konektory/predani/provozni-predani/), kde nástupce dostane i role u jednotlivých služeb. Je to ale zatím návrh. Má-li nástupce něco opravovat sám, potřebuje k příručce také [přístup do repozitářů](/grand-finale/konektory/predani/pristup-spolupracovnika/).
+Když všechno označíš „musí běžet“, nepředáváš návod, ale druhé zaměstnání. Pro firmu může být správná cesta [provozní předání](/konektory/predani/provozni-predani/), kde nástupce dostane i role u jednotlivých služeb. Je to ale zatím návrh. Má-li nástupce něco opravovat sám, potřebuje k příručce také [přístup do repozitářů](/konektory/predani/pristup-spolupracovnika/).
 
-Hesla sem nepatří, ať zvolíš cokoli. Kde nouzový přístup nejde nastavit, je pro ně určený [balíček pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/). Příručka je pak jen jmenuje. I tak ji celou nenechávej ležet na stole, protože popisuje, kde co najít. Vytiskni z ní první stránku."""
+Hesla sem nepatří, ať zvolíš cokoli. Kde nouzový přístup nejde nastavit, je pro ně určený [balíček pro obnovu](/konektory/predani/balicek-pro-obnovu/). Příručka je pak jen jmenuje. I tak ji celou nenechávej ležet na stole, protože popisuje, kde co najít. Vytiskni z ní první stránku."""
 id = "article-choose"
 title = "Má to běžet dál, nebo v klidu skončit?"
 
@@ -120,17 +120,17 @@ Eva udělá to, co radí každý: vypne a zapne. Server nenaběhne. Tomáš má 
 
 Přečtením se taková díra nenajde, autor ji při čtení nevidí. Najde ji jen skutečný studený start: stroj opravdu vypnout a nechat druhého, ať ho uvede do chodu. Všechno, co k tomu potřebuje, musí být dostupné, i když server neběží.
 
-S podobnou mezerou počítej i v čase. Než [plán](/grand-finale/slovnik/#plan) v ukázce cokoli předá, uplyne 7 dní na odpověď a 3 dny pro přátele. Pak se shodnou servery a začne [ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Na plný disk nebo nezaplacený účet je to dlouho. Co spěchá, musí Eva vědět už dnes."""
+S podobnou mezerou počítej i v čase. Než [plán](/slovnik/#plan) v ukázce cokoli předá, uplyne 7 dní na odpověď a 3 dny pro přátele. Pak se shodnou servery a začne [ochranná lhůta](/pravidla/ochranna-lhuta-a-odvolani/). Na plný disk nebo nezaplacený účet je to dlouho. Co spěchá, musí Eva vědět už dnes."""
 id = "article-trouble"
 title = "Restart, po kterém se server už neozval"
 
 [[extra.article.sections]]
 body = """
-Skutečnou příručku plán dnes nikomu nedoručí. Předání jen simuluje s vymyšleným dokumentem. Jak by proběhlo, uvidíš na [předání rodinného archivu](/grand-finale/simulace/predani-digitalniho-archivu/), a verze s postupem pro nástupce je v příběhu o [Markově projektu](/grand-finale/scenare/predani-projektu-nastupci/).
+Skutečnou příručku plán dnes nikomu nedoručí. Předání jen simuluje s vymyšleným dokumentem. Jak by proběhlo, uvidíš na [předání rodinného archivu](/simulace/predani-digitalniho-archivu/), a verze s postupem pro nástupce je v příběhu o [Markově projektu](/scenare/predani-projektu-nastupci/).
 
 Příručku samotnou ale můžeš vyzkoušet o víkendu. Nejdřív zkontroluj, že máš zálohu i jinde. Pak server vypni, podej Evě papír a sedni si stranou. Nesmíš radit, jen zapisovat, na co se ptá. Každá otázka je chybějící řádek. Skončete, až server běží, nebo až je jasné, proč běžet nemůže.
 
-Potom jí nastav přístup k heslům. Hotové řešení má například [Bitwarden](https://bitwarden.com/help/emergency-access/), v placené verzi. Vyzkoušejte ho od začátku do konce, i s čekáním. Provozuješ-li si správce hesel doma, platí to dvojnásob. Na co ještě myslí ten, kdo si všechno spravuje sám, popisuje [Vítův příběh](/grand-finale/pro-koho/integratori/)."""
+Potom jí nastav přístup k heslům. Hotové řešení má například [Bitwarden](https://bitwarden.com/help/emergency-access/), v placené verzi. Vyzkoušejte ho od začátku do konce, i s čekáním. Provozuješ-li si správce hesel doma, platí to dvojnásob. Na co ještě myslí ten, kdo si všechno spravuje sám, popisuje [Vítův příběh](/pro-koho/integratori/)."""
 id = "article-today"
 title = "Odpoledne, kdy smí Tomáš jen mlčet"
 
@@ -147,6 +147,19 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
+
+[extra.contract]
+issue = "I0334"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "šifrovaný balík podle ADR 0009"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "doručení balíku"
 
 [[extra.crumbs]]
 label = "Domů"

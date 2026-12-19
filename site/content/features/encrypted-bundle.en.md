@@ -30,10 +30,10 @@ limits = "Not implemented; the simulation releases a synthetic document."
 og_alt = "Encrypted bundle handover – A Grand Finale card picturing the made-up people the page is for: A bundle encrypted to one recipient and a key released only by threshold agreement: a design that…"
 og_image = "social/en/feature-encrypted-bundle.jpg"
 path = "en/features/encrypted-bundle/"
-questions = []
 readers = ["digital-legacy", "whistleblowers"]
 status = "proposed"
 status_label = "proposed"
+tables = true
 title_tag = "Encrypted bundle handover · Grand Finale"
 view = "reference"
 
@@ -239,21 +239,21 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 
 [[extra.guide.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
 [[extra.guide.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
@@ -291,6 +291,192 @@ surface = "data"
 count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
 surface = "docs"
+
+[extra.presence_table]
+caption = "Where to find it"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Feature"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Play"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situations"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Rules"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Tests"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Who for"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Docs"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Status"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/"
+key = "feature"
+kind = "link"
+sort = "encrypted bundle handover"
+text = "Encrypted bundle handover"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#moments"
+key = "moments"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#use-cases"
+key = "situations"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#tests"
+key = "tests"
+kind = "number"
+sort = "4"
+text = "4"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/encrypted-bundle/#audiences"
+key = "audiences"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/encrypted-bundle.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#encrypted-bundle"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "proposed"
+text = "proposed"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/encrypted-bundle/"
+
+[[extra.questions]]
+path = "en/faq/#deceased-data"
+title = "Does the GDPR cover the data of someone who died?"
 
 [[extra.read_in]]
 path = "en/connectors/release/"
@@ -376,4 +562,4 @@ step = "en/simulate/confidential-bundle-release/?step=16#s16"
 title = "A confidential bundle and a stand-down in the hold"
 watch = "The author stands the plan down during the hold and nothing is handed over."
 +++
-A k-of-n [quorum](/grand-finale/en/glossary/#quorum) exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among [friends](/grand-finale/en/glossary/#friend) or independent nodes, an operator without a publishing credential (ADR 0009).
+A k-of-n [quorum](/en/glossary/#quorum) exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among [friends](/en/glossary/#friend) or independent nodes, an operator without a publishing credential (ADR 0009).

@@ -50,6 +50,7 @@ path = "en/features/trusted-contacts/"
 readers = ["away-for-a-while", "family-friends", "maintainers-founders", "living-alone", "family-business", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
+tables = true
 title_tag = "Trusted contacts · Grand Finale"
 view = "reference"
 
@@ -289,14 +290,14 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 
 [[extra.guide.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 
@@ -377,9 +378,195 @@ count = 1
 href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
 surface = "docs"
 
+[extra.presence_table]
+caption = "Where to find it"
+id = "presence"
+tools = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "feature"
+kind = "link"
+label = "Feature"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "moments"
+kind = "number"
+label = "Play"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "situations"
+kind = "number"
+label = "Situations"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "rules"
+kind = "number"
+label = "Rules"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "tests"
+kind = "number"
+label = "Tests"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "audiences"
+kind = "number"
+label = "Who for"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "data"
+kind = "number"
+label = "Data"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "end"
+facets = []
+key = "docs"
+kind = "number"
+label = "Docs"
+sortable = false
+
+[[extra.presence_table.columns]]
+align = "start"
+facets = []
+key = "status"
+kind = "badge"
+label = "Status"
+sortable = false
+
+[[extra.presence_table.rows]]
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/"
+key = "feature"
+kind = "link"
+sort = "trusted contacts"
+text = "Trusted contacts"
+zero = false
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#moments"
+key = "moments"
+kind = "number"
+sort = "5"
+text = "5"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "moments"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#use-cases"
+key = "situations"
+kind = "number"
+sort = "3"
+text = "3"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "situations"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#rules"
+key = "rules"
+kind = "number"
+sort = "2"
+text = "2"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "rules"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#tests"
+key = "tests"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "tests"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "en/features/trusted-contacts/#audiences"
+key = "audiences"
+kind = "number"
+sort = "6"
+text = "6"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "audiences"
+
+[[extra.presence_table.rows.cells]]
+away = false
+href = "api/v1/en/features/trusted-contacts.json"
+key = "data"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "data"
+
+[[extra.presence_table.rows.cells]]
+away = true
+href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
+key = "docs"
+kind = "number"
+sort = "1"
+text = "1"
+zero = false
+
+[extra.presence_table.rows.cells.data]
+surface = "docs"
+
+[[extra.presence_table.rows.cells]]
+key = "status"
+kind = "badge"
+sort = "implemented in the simulated core"
+text = "implemented in the simulated core"
+zero = false
+
+[extra.presence_table.rows.data]
+presence-row = "en/features/trusted-contacts/"
+
 [[extra.questions]]
 path = "en/faq/#friends"
 title = "What do friends see and confirm?"
+
+[[extra.questions]]
+path = "en/faq/#advance-declaration"
+title = "Does a plan decide who looks after me when I cannot decide?"
 
 [[extra.read_in]]
 path = "en/for/"
@@ -499,4 +686,4 @@ step = "en/simulate/project-handover-to-successor/?step=7#s7"
 title = "Handing a project to a named successor"
 watch = "A friend attests: no contact (Eva)"
 +++
-Each [friend](/grand-finale/en/glossary/#friend) is a [verifier](/grand-finale/en/glossary/#verifier) with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An [attestation](/grand-finale/en/glossary/#attestation) carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from [node agreement](/grand-finale/en/glossary/#node-agreement).
+Each [friend](/en/glossary/#friend) is a [verifier](/en/glossary/#verifier) with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An [attestation](/en/glossary/#attestation) carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from [node agreement](/en/glossary/#node-agreement).

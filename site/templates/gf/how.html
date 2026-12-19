@@ -24,16 +24,7 @@
 <section class="gf-section" aria-labelledby="compare-h" data-compare>
   <h2 id="compare-h" class="gf-h2"><a href="#compare-h" class="hover:text-fg-brand">{{ trans(key="how_compare_h", lang=lang) }}</a></h2>
   <p class="mt-2 text-base text-body">{{ trans(key="how_compare_lead", lang=lang) }}</p>
-  <div class="mt-4 overflow-x-auto rounded-base border border-default" tabindex="0" role="region" aria-label="{{ trans(key='how_table', lang=lang) }}">
-    <table class="w-full min-w-[44rem] text-left text-base sm:text-sm text-body">
-      <thead class="bg-neutral-secondary-soft text-sm text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="how_case_pick", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_end", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_decided", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_when", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_left", lang=lang) }}</th></tr></thead>
-      <tbody>{% for c in ex.cases %}
-        <tr class="border-t border-default bg-neutral-primary" data-compare-row="{{ c.id }}"><th scope="row" class="px-4 py-1 font-medium text-heading">{% if c.story %}<a class="inline-flex min-h-11 items-center text-fg-brand hover:underline" href="{{ base }}{{ c.story.path }}">{{ c.title }}</a>{% else %}<span class="inline-flex min-h-11 items-center">{{ c.title }}</span>{% endif %}</th>
-          <td class="px-4 py-1">{{ c.end_label }}</td><td class="px-4 py-1">{{ c.decided.label }}</td><td class="px-4 py-1 font-mono">{{ c.decided.offset }}</td>
-          <td class="px-4 py-1">{% if c.released | length > 0 %}{% for r in c.released %}{{ r.recipient_labels | join(sep=", ") }}{% endfor %}{% else %}{{ trans(key="how_nothing", lang=lang) }}{% endif %}</td></tr>{% endfor %}
-      </tbody>
-    </table>
-  </div>
+  <div class="mt-4">{% set table = ex.compare_table %}{% include "gf/parts/table.html" %}</div>
 </section>
 </div>
 <section class="gf-section" aria-labelledby="kinds">
@@ -44,12 +35,7 @@
   </ol>
   <details class="mt-3 text-base sm:text-sm" data-engineers>
     <summary class="inline-flex min-h-11 cursor-pointer items-center text-body-subtle">{{ trans(key="c_engineers", lang=lang) }}</summary>
-    <div class="overflow-x-auto rounded-base border border-default">
-      <table class="w-full text-left text-base sm:text-sm text-body">
-        <thead class="bg-neutral-secondary-soft text-xs uppercase text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="node", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="outcomes", lang=lang) }}</th></tr></thead>
-        <tbody>{% for k in ex.node_kinds %}<tr class="border-t border-default bg-neutral-primary"><th scope="row" class="px-4 py-3 font-mono font-medium text-heading"><a href="#kind-{{ k.kind }}" class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline">{{ k.kind }}</a></th><td class="px-4 py-3 font-mono">{{ k.outcomes | join(sep=", ") }}</td></tr>{% endfor %}</tbody>
-      </table>
-    </div>
+    <div class="mt-2">{% set table = ex.kinds_table %}{% include "gf/parts/table.html" %}</div>
   </details>
   <p class="mt-3 text-base sm:text-sm"><a class="inline-flex min-h-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.model_path }}">{{ trans(key="declared_inferred", lang=lang) }}</a> · <a class="inline-flex min-h-11 min-w-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.rules_path }}">{{ trans(key="section_rules", lang=lang) }}</a></p>
 </section>

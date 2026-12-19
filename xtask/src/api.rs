@@ -1063,6 +1063,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) -> Result<(), String> {
             crumbs: vec![crumb_home(reg, lang)],
             social: social("page", "api", lang, text.title.clone()),
             extra,
+            masthead: None,
             body: String::new(),
         });
     }

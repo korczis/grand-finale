@@ -11,6 +11,9 @@
 
 #[path = "about.rs"]
 mod about;
+#[path = "masthead.rs"]
+pub mod masthead;
+use masthead::Masthead as _;
 #[path = "api.rs"]
 mod api;
 #[path = "articles.rs"]
@@ -29,6 +32,8 @@ mod glossary;
 mod lessons;
 #[path = "nav.rs"]
 mod nav;
+#[path = "rule_detail.rs"]
+mod rule_detail;
 #[path = "rule_examples.rs"]
 mod rule_examples;
 #[path = "runs.rs"]
@@ -44,6 +49,7 @@ mod topics;
 
 use crate::presence;
 use crate::svg;
+use crate::table::{Cell as TableCell, Kind as Column, Table};
 use crate::util::{json_pretty, Out};
 use gf_engine::eval::{Event, Trace};
 use gf_engine::sim::{parse_scenario, run as run_scenario};
@@ -102,6 +108,11 @@ impl<T> Lang<T> {
 #[serde(deny_unknown_fields)]
 struct SiteFile {
     base_url: String,
+    /// Where the site was served before; production checks that each sends a reader to
+    /// `base_url` (scripts/pages-address.mjs), and the author's snapshot may still list one.
+    #[serde(default)]
+    #[allow(dead_code)]
+    former: Vec<String>,
     repo: String,
     home: Lang<HomeText>,
     how: Lang<HowText>,
@@ -142,7 +153,7 @@ struct HowText {
     intro: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct Faq {
     id: String,
@@ -152,6 +163,9 @@ struct Faq {
     rules: Vec<String>,
     #[serde(default)]
     features: Vec<String>,
+    /// An answer about the law: it links its source in each language.
+    #[serde(default)]
+    legal: bool,
     cs: Qa,
     en: Qa,
 }
@@ -240,6 +254,10 @@ struct Audience {
     /// protects no one yet.
     #[serde(default)]
     at_risk: bool,
+    /// The people the project looks for as design partners first (ADR 0013): their page carries
+    /// the call.
+    #[serde(default)]
+    partner: bool,
     /// The story's made-up character, named on the hub's card beside the persona.
     name: String,
     cs: AudienceText,
@@ -1274,6 +1292,37 @@ impl Ctx<'_> {
     }
 }
 
+/// The words by which a text says that Grand Finale or a plan is a will or takes a will's place.
+/// Neither is ever true (ADR 0013). A denial ("není závěť", "is not a will"), a question and a plain
+/// "where the will is" are no such claim.
+fn claims_a_will(text: &str) -> Option<String> {
+    const SUBJECTS: [&str; 3] = ["grand finale", "plán", "plan"];
+    const CLAIMS: [&str; 12] = [
+        "je závěť",
+        "je závětí",
+        "je tvoje závěť",
+        "je digitální závěť",
+        "nahrazuje závěť",
+        "nahradí závěť",
+        "is a will",
+        "is your will",
+        "is a digital will",
+        "replaces a will",
+        "replaces your will",
+        "is a legal instrument",
+    ];
+    let low = text.to_lowercase();
+    SUBJECTS
+        .iter()
+        .flat_map(|who| CLAIMS.iter().map(move |claim| format!("{who} {claim}")))
+        .find(|said| {
+            low.match_indices(said).any(|(at, _)| {
+                let after = low[at + said.len()..].chars().next();
+                !after.is_some_and(char::is_alphabetic)
+            })
+        })
+}
+
 /// The FAQ entries whose answer cites an entity, as links to their anchors on the FAQ page: the
 /// inverse of `Faq::rules` and `Faq::features`.
 fn faq_citing(reg: &Registry, lang: &str, cites: impl Fn(&Faq) -> bool) -> Vec<Value> {
@@ -1440,6 +1489,8 @@ struct Page {
     crumbs: Vec<(String, String)>,
     social: Option<(String, String)>,
     extra: Map<String, Value>,
+    /// The picture of the page's head, or None: every page says which (masthead.rs).
+    masthead: Option<masthead::Picture>,
     body: String,
 }
 
@@ -1544,12 +1595,19 @@ fn chars(s: &str) -> usize {
 impl Page {
     fn front_matter(&self, reg: &Registry) -> Result<String, String> {
         let mut extra = self.extra.clone();
+        if let Some(m) = &self.masthead {
+            extra.insert("masthead".into(), json!(m));
+        }
         extra.insert("lang".into(), json!(self.lang));
         extra.insert("path".into(), json!(self.path));
         extra.insert("readers".into(), json!(self.audience()));
         extra.insert("view".into(), json!(self.view()));
         extra.insert("alt".into(), json!(self.alt));
         extra.insert("alt_lang".into(), json!(other(&self.lang)));
+        // The page loads the table's script only when it draws one (parts/table.html).
+        if self.extra.values().any(crate::table::is_table) {
+            extra.insert("tables".into(), json!(true));
+        }
         let tag = if chars(&self.title) + chars(SITE_NAME) + 3 <= TITLE_MAX
             && !self.title.contains(SITE_NAME)
         {
@@ -1792,7 +1850,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
 }
 
 /// The prefixes of the strings `gen/words.<lang>.json` carries to the plan editor.
-const EDITOR_WORDS: [&str; 14] = [
+const EDITOR_WORDS: [&str; 15] = [
     "nodename_",
     "node_",
     "graph_sub_",
@@ -1803,6 +1861,7 @@ const EDITOR_WORDS: [&str; 14] = [
     "harm_",
     "fix_",
     "story_",
+    "state_",
     "result_",
     "wire_",
     "say_",
@@ -1815,6 +1874,14 @@ const HERO: &str = "img/continuity-hero.webp";
 /// Where the editorial photograph of an invented person is, if there is one.
 fn photograph(id: &str) -> String {
     format!("img/persona-{id}.webp")
+}
+
+/// The head of an audience's page shows its person's photograph: every audience has one, and the
+/// generator refuses a page whose photograph is missing (masthead::measure).
+impl masthead::Masthead for Audience {
+    fn masthead(&self) -> masthead::Picture {
+        masthead::Picture::new(photograph(&self.id), None, masthead::Focus::Center, true)
+    }
 }
 
 /// An audience's portrait: its editorial photograph when one exists, else the invented person of
@@ -2113,6 +2180,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             crumbs: vec![],
             social: social("page", "home", lang, reg.site.home.get(lang).h1.clone()),
             extra,
+            masthead: None,
             body: String::new(),
         });
 
@@ -2143,6 +2211,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("how"));
         extra.insert("intro".into(), json!(hw.intro));
+        extra.insert("kinds_table".into(), kinds_table(&nodes, ui));
         extra.insert("node_kinds".into(), json!(nodes));
         extra.insert("plan_nodes".into(), json!(order));
         extra.insert("graph".into(), json!("gen/plan.svg"));
@@ -2169,6 +2238,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             "graphs".into(),
             json!([graph_src(&ctx.sims[reference], lang)]),
         );
+        extra.insert("compare_table".into(), compare_table(&cases, ui));
         extra.insert("cases".into(), json!(cases));
         extra.insert("reference".into(), json!(reference));
         extra.insert(
@@ -2192,6 +2262,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             crumbs: vec![home.clone()],
             social: social("page", "how", lang, hw.title.clone()),
             extra,
+            masthead: None,
             body: String::new(),
         });
 
@@ -2285,6 +2356,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("limit".into(), json!(t.limit));
+            if a.partner {
+                extra.insert("partner".into(), json!(true));
+            }
             extra.insert(
                 "related_audiences".into(),
                 json!(related_audiences(ctx, reg, a, lang)),
@@ -2319,6 +2393,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("audience", &a.id, lang, t.title.clone()),
                 extra,
+                masthead: Some(a.masthead()),
                 body: String::new(),
             });
         }
@@ -2395,7 +2470,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("outcome".into(), json!(t.outcome));
             extra.insert("actors".into(), json!(t.actors));
             extra.insert("inputs".into(), json!(t.inputs));
-            extra.insert("table".into(), json!(table));
+            extra.insert("decision_table".into(), decision_table(&table, ui));
             extra.insert("recipients".into(), json!(t.recipients));
             extra.insert(
                 "moments".into(),
@@ -2459,6 +2534,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("use-case", &u.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
             // Simulation of the same use case: a story first, the engine's proof last.
@@ -2541,6 +2617,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("simulation", &u.id, lang, t.title.clone()),
                 extra,
+                masthead: uc_audiences
+                    .get(u.id.as_str())
+                    .and_then(|ids| ids.first())
+                    .and_then(|id| ctx.audience(id))
+                    .map(|a| masthead::Scene(a).masthead()),
                 body: String::new(),
             });
         }
@@ -2616,12 +2697,15 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("page", "own-keys", lang, own.title.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
 
         // Features.
         let mut items = Vec::new();
+        // Each feature's row of the matrix: title, path, status and its surfaces.
+        let mut matrix = Vec::new();
         for (w, f) in reg.features.iter().enumerate() {
             let t = f.get(lang);
             let path = route(
@@ -2718,6 +2802,17 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ctx.problem(gap);
             }
             extra.insert("presence".into(), presence::json(&cells));
+            let label = status_label(reg, lang, &f.status);
+            let own = presence::Feature {
+                title: &t.title,
+                path: &path,
+                status: &label,
+                cells: &cells,
+            };
+            extra.insert(
+                "presence_table".into(),
+                presence::table(&ui("presence"), ui, &[own]),
+            );
             extra.insert(
                 "tests".into(),
                 json!(tests
@@ -2731,9 +2826,12 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "graph_alt".into(),
                 json!(format!("{}: {}", ui("graph_alt"), t.title)),
             );
-            items.push(json!({"title": t.title, "description": t.description, "path": path,
+            items.push(
+                json!({"title": t.title, "description": t.description, "path": path,
                               "presence": presence::json(&cells),
-                              "status": f.status, "status_label": status_label(reg, lang, &f.status)}));
+                              "status": f.status, "status_label": label}),
+            );
+            matrix.push((t.title.clone(), path.clone(), label, cells));
             pages.push(Page {
                 kind: Kind::Feature,
                 lang: lang.into(),
@@ -2753,17 +2851,25 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("feature", &f.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: t.body.clone() + "\n",
             });
         }
-        pages.push(list_page(
-            reg,
-            lang,
-            Kind::Features,
-            "features",
-            items,
-            home.clone(),
-        ));
+        let mut list = list_page(reg, lang, Kind::Features, "features", items, home.clone());
+        let rows: Vec<presence::Feature> = matrix
+            .iter()
+            .map(|(title, path, status, cells)| presence::Feature {
+                title,
+                path,
+                status,
+                cells,
+            })
+            .collect();
+        list.extra.insert(
+            "presence_table".into(),
+            presence::table(&ui("presence_all"), ui, &rows),
+        );
+        pages.push(list);
 
         // Rules.
         let mut items = Vec::new();
@@ -2826,6 +2932,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             );
             extra.insert("adr".into(), json!({"id": r.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|a| ctx.gh(&a)).unwrap_or_default()}));
             rule_examples::extend(ctx, r, lang, &mut extra);
+            rule_detail::extend(ctx, r, lang, &mut extra);
             // The rule plays where it decided; its own diagram stands above either way.
             let all: Vec<String> = reg.use_cases.iter().map(|u| u.id.clone()).collect();
             let cases = catalog::playing(ctx, &all, lang, |e| topics::covers(&r.engine_rules, e));
@@ -2855,8 +2962,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .map(|u| ctx.link_use_case(u, lang))
                     .collect::<Vec<_>>()),
             );
+            let detail = rule_detail::card(ctx, r, lang, extra.get("enforced"));
             items.push(json!({"title": t.title, "description": t.description, "path": path,
-                              "status": r.status, "status_label": status_label(reg, lang, &r.status)}));
+                              "status": r.status, "status_label": status_label(reg, lang, &r.status),
+                              "detail": detail}));
             pages.push(Page {
                 kind: Kind::Rule,
                 lang: lang.into(),
@@ -2873,6 +2982,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 crumbs: vec![home.clone(), crumb_section(reg, lang, Kind::Rules, "rules")],
                 social: social("rule", &r.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: String::new(),
             });
         }
@@ -2967,6 +3077,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("architecture", &a.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: t.body.trim().to_string() + "\n",
             });
         }
@@ -3101,6 +3212,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ],
                 social: social("lesson", &lesson.id, lang, t.title.clone()),
                 extra,
+                masthead: None,
                 body: t.body.trim().to_string() + "\n",
             });
         }
@@ -3117,7 +3229,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .map(|r| ctx.link_rule(r, lang))
                     .chain(f.features.iter().map(|x| ctx.link_feature(x, lang)))
                     .collect();
-                json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a, "links": links})
+                json!({"id": f.id, "q": f.get(lang).q, "a": articles::sourced(&reg.articles, &f.get(lang).a).0,
+                       "links": links})
             })
             .collect();
         let mut extra = Map::new();
@@ -3141,6 +3254,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             crumbs: vec![home.clone()],
             social: social("page", "faq", lang, sec("faq")),
             extra,
+            masthead: None,
             body: String::new(),
         });
     }
@@ -3233,9 +3347,108 @@ fn link_terms(ctx: &mut Ctx, pages: &mut Vec<Page>) {
             ],
             social: social("page", "glossary", lang, section("glossary")),
             extra,
+            masthead: None,
             body: String::new(),
         });
     }
+}
+
+/// The node kinds of the plan for engineers: each kind's id, leading to its card, and the
+/// outcomes its node can report (rule project.tables-are-one-component).
+fn kinds_table(nodes: &[Value], ui: impl Fn(&str) -> String) -> Value {
+    let mut t = Table::new("kinds", ui("node_kinds"))
+        .column("node", ui("node"), Column::Code)
+        .column("outcomes", ui("outcomes"), Column::Code);
+    for n in nodes {
+        let kind = n["kind"].as_str().unwrap_or_default();
+        let outcomes: Vec<&str> = n["outcomes"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .collect();
+        t.row(
+            vec![
+                TableCell::link(kind, format!("#kind-{kind}")),
+                TableCell::text(outcomes.join(", ")),
+            ],
+            None,
+        );
+    }
+    t.json()
+}
+
+/// "What happens when ...": every situation the engine plays on one plan, with how it ended,
+/// what decided it, when, and who was told (`cases::summary`).
+fn compare_table(cases: &[Value], ui: impl Fn(&str) -> String) -> Value {
+    let mut t = Table::new("compare", ui("how_table"))
+        .column("case", ui("how_case_pick"), Column::Link)
+        .column("end", ui("how_col_end"), Column::Text)
+        .column("decided", ui("how_col_decided"), Column::Text)
+        .column("when", ui("how_col_when"), Column::Code)
+        .column("left", ui("how_col_left"), Column::Text);
+    let text = |v: &Value| v.as_str().unwrap_or_default().to_string();
+    for c in cases {
+        let title = text(&c["title"]);
+        let name = match c["story"]["path"].as_str() {
+            Some(path) => TableCell::link(title, path),
+            None => TableCell::text(title),
+        };
+        let told: Vec<String> = c["released"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|r| {
+                let who = r["recipient_labels"].as_array().into_iter().flatten();
+                who.filter_map(Value::as_str).collect::<Vec<_>>().join(", ")
+            })
+            .collect();
+        let left = if told.is_empty() {
+            ui("how_nothing")
+        } else {
+            told.join("; ")
+        };
+        t.row(
+            vec![
+                name,
+                TableCell::text(text(&c["end_label"])),
+                TableCell::text(text(&c["decided"]["label"])),
+                TableCell::text(text(&c["decided"]["offset"])),
+                TableCell::text(left),
+            ],
+            Some(("compare-row", text(&c["id"]))),
+        );
+    }
+    t.json()
+}
+
+/// A use case's decision table: the normal course, then every exception, each with the end the
+/// engine reached in its own run (`rows`: label, condition, result, ends).
+fn decision_table(rows: &[Value], ui: impl Fn(&str) -> String) -> Value {
+    let mut t = Table::new("decisions", ui("view_decisions"))
+        .column("case", ui("decision_case"), Column::Text)
+        .column("condition", ui("condition"), Column::Text)
+        .column("result", ui("result"), Column::Text)
+        .column("end", ui("view_decisions_end"), Column::Text);
+    let text = |v: &Value| v.as_str().unwrap_or_default().to_string();
+    for r in rows {
+        let ends: Vec<&str> = r[3]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .collect();
+        t.row(
+            vec![
+                TableCell::text(text(&r[0])),
+                TableCell::text(text(&r[1])),
+                TableCell::text(text(&r[2])),
+                TableCell::text(ends.join(" / ")).data("engine-end", ""),
+            ],
+            Some(("row", String::new())),
+        );
+    }
+    t.json()
 }
 
 fn list_page(
@@ -3287,12 +3500,31 @@ fn list_page(
         crumbs: vec![home],
         social: social("page", key, lang, title),
         extra,
+        masthead: None,
         body: String::new(),
     }
 }
 
 // ---------------------------------------------------------------------------------------------
 // Checks
+
+/// What is wrong with the sources of an answer: an answer about the law that links none, and a link
+/// `registry/articles/outside.toml` does not declare.
+fn source_problems(q: &Faq, all: &articles::Articles) -> Vec<String> {
+    let mut out = Vec::new();
+    for lang in LANGS {
+        let (_, found, unknown) = articles::sourced(all, &q.get(lang).a);
+        if q.legal && found == 0 {
+            out.push(format!(
+                "faq '{}' ({lang}): speaks of the law and links no source",
+                q.id
+            ));
+        }
+        let wrong = |to| format!("faq '{}' ({lang}): links unknown '{to}'", q.id);
+        out.extend(unknown.into_iter().map(wrong));
+    }
+    out
+}
 
 fn check_registry(ctx: &mut Ctx) {
     let reg = ctx.reg;
@@ -3456,6 +3688,9 @@ fn check_registry(ctx: &mut Ctx) {
                 probs.push(format!("faq '{}': unknown feature '{f}'", q.id));
             }
         }
+    }
+    for q in &reg.site.faq {
+        probs.extend(source_problems(q, &reg.articles));
     }
     for a in &reg.audiences {
         let shares = |b: &Audience| {
@@ -4088,6 +4323,14 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     pages.extend(catalog::pages(&mut ctx));
     nav::enrich(&mut ctx, &mut pages);
     catalog::backlinks(&ctx, &mut pages);
+    // The size of every picture in a page's head, read from its file.
+    let root = ctx.root;
+    for page in &mut pages {
+        let found = page.masthead.as_mut().map(|m| masthead::measure(root, m));
+        for p in found.unwrap_or_default() {
+            ctx.problem(format!("{}: {p}", page.path));
+        }
+    }
     // Reverse the typed Academy links into the source entities, including their simulations.
     for page in &mut pages {
         let Some(id) = page.extra.get("id").and_then(Value::as_str) else {
@@ -4117,6 +4360,15 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     link_terms(&mut ctx, &mut pages);
     articles::place(&ctx, &mut pages);
     articles::judge(&mut ctx, &pages);
+    for p in &pages {
+        let said = json!([p.title, p.description, p.body, p.extra]).to_string();
+        if let Some(claim) = claims_a_will(&said) {
+            ctx.problem(format!(
+                "{}: '{claim}': Grand Finale is no will and replaces none (ADR 0013)",
+                p.path
+            ));
+        }
+    }
     api::pages(&mut ctx, &mut pages)?;
     topics::pages(&mut ctx, &mut pages);
     articles::backlinks(&mut pages);
@@ -4322,7 +4574,6 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
     connectors::write(root, &reg, out)?;
-    catalog::write(root, &reg, out)?;
     for a in &reg.audiences {
         out.write(
             root,
@@ -4379,8 +4630,14 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
 /// derived from the registry, never chosen per card: an audience's own person; the audiences a
 /// lesson names; the audiences that cite a use case, rule, feature or connector, or share a rule
 /// with an architecture page. A page that concerns everyone (the home page, a section) shows a
-/// group of three, rotated through the audiences so neighbouring cards differ.
+/// group of three, rotated through the audiences so neighbouring cards differ. The people of a
+/// card are the page's, never the language's: both languages of a page show the same people.
 pub fn cards(root: &Path) -> Result<usize, String> {
+    cards_into(root, &root.join("site/static/social"))
+}
+
+/// [`cards`] written into `dir`, one folder per language. Returns how many.
+fn cards_into(root: &Path, dir: &Path) -> Result<usize, String> {
     let reg = Registry::load(root)?;
     // The outcome on each simulation card is what the engine returns for its scenario.
     let mut sims = BTreeMap::new();
@@ -4396,8 +4653,12 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         return Err("registry/audiences.toml: no audience, so no card can show anyone".into());
     }
     let guide = catalog::people(&reg)?;
+    let guide_photos = catalog::photographs(root, &reg);
     let mut n = 0;
-    let dir = root.join("site/static/social");
+    // Where each card stands among the pages. Every page is named once per language and its first
+    // naming gives its place, so the rotation shows a page the same people in Czech and in English
+    // (a count of the cards written ran on through the second language and gave it others).
+    let mut places: BTreeMap<String, usize> = BTreeMap::new();
     let mut write = |lang: &str,
                      name: &str,
                      kicker: &str,
@@ -4416,10 +4677,12 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 shown.push(p);
             }
         }
+        let next = places.len();
+        let place = *places.entry(name.to_string()).or_insert(next);
         if shown.is_empty() {
-            front = Some(&people[n / 2 % people.len()].0);
+            front = Some(&people[place % people.len()].0);
             shown = (0..3.min(people.len()))
-                .map(|i| &people[(n / 2 + i) % people.len()].1)
+                .map(|i| &people[(place + i) % people.len()].1)
                 .collect();
         }
         let d = dir.join(lang);
@@ -4431,13 +4694,24 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             })
         } else {
             front
-                .map(photograph)
+                .map(|id| {
+                    let own = guide_photos.get(id).cloned();
+                    own.unwrap_or_else(|| photograph(id))
+                })
                 .map(|file| svg::Photo { file, left: 600 })
         }
         .filter(|p| root.join("site/static").join(&p.file).exists());
         std::fs::write(
             d.join(format!("{name}.svg")),
-            svg::card_with(kicker, title, sub, lang, &shown, photo.as_ref()),
+            svg::card_with(
+                &reg.site.base_url,
+                kicker,
+                title,
+                sub,
+                lang,
+                &shown,
+                photo.as_ref(),
+            ),
         )
         .map_err(|e| e.to_string())?;
         n += 1;
@@ -4602,8 +4876,124 @@ pub fn cards(root: &Path) -> Result<usize, String> {
 }
 
 #[cfg(test)]
+mod card_people_tests {
+    use super::*;
+
+    /// A card without its words (its label and every line of text): what is left is its people,
+    /// their photograph or the drawn group, and the frame every card shares.
+    fn people_of(card: &str) -> String {
+        card.lines()
+            .filter(|l| !l.starts_with("<text"))
+            .map(|l| match l.split_once(" aria-label=\"") {
+                Some((head, rest)) => {
+                    format!(
+                        "{head}{}",
+                        rest.split_once('"').map_or("", |(_, tail)| tail)
+                    )
+                }
+                None => l.to_string(),
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+
+    #[test]
+    fn both_languages_of_a_page_show_the_same_people_and_neighbours_differ() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let dir = std::env::temp_dir().join(format!("gf-cards-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let written = cards_into(root, &dir).unwrap();
+        let names = |lang: &str| -> BTreeSet<String> {
+            std::fs::read_dir(dir.join(lang))
+                .unwrap()
+                .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+                .collect()
+        };
+        let (cs, en) = (names("cs"), names("en"));
+        assert_eq!(cs, en, "every page has its card in both languages");
+        assert_eq!(written, cs.len() + en.len());
+        let read =
+            |lang: &str, name: &str| std::fs::read_to_string(dir.join(lang).join(name)).unwrap();
+        let mut photos = BTreeSet::new();
+        for name in &cs {
+            let (c, e) = (read("cs", name), read("en", name));
+            assert_ne!(c, e, "{name}: each language has its own words");
+            assert_eq!(
+                people_of(&c),
+                people_of(&e),
+                "{name}: one page, one set of people"
+            );
+            if let Some((_, rest)) = c.split_once("data-photo=\"") {
+                photos.insert(rest.split_once('"').unwrap().0.to_string());
+            }
+        }
+        // The sections concern everyone and show the audiences in turn: two neighbours differ.
+        let section = |name: &str| people_of(&read("cs", name));
+        assert_ne!(section("page-audiences.svg"), section("page-use_cases.svg"));
+        assert!(photos.len() > 10, "{photos:?}");
+        // The words are stripped and nothing else: the label goes, the photograph stays.
+        let card = r#"<svg data-photo="img/a.webp" aria-label="Lidé" font-family="x">"#;
+        assert_eq!(
+            people_of(card),
+            r#"<svg data-photo="img/a.webp" font-family="x">"#
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Every source file that mentions `word`, below the folders of the crates.
+    fn files_with(root: &Path, dir: &Path, word: &str, out: &mut BTreeSet<String>) {
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                files_with(root, &path, word, out);
+            } else if path.extension().is_some_and(|x| x == "rs")
+                && std::fs::read_to_string(&path).unwrap().contains(word)
+            {
+                let rel = path.strip_prefix(root).unwrap();
+                out.insert(rel.to_string_lossy().into_owned());
+            }
+        }
+    }
+
+    /// ADR 0010: the ecosystem page shows every use of AlgoGlyph, each as a part with the file that
+    /// makes it, and no use that is not there. A file that starts calling a kernel fails here until
+    /// the page says so; a use that is taken out takes its part with it.
+    #[test]
+    fn every_use_of_algoglyph_is_a_part_of_its_page() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let reg = Registry::load(&root).unwrap();
+        let page = reg.arch.iter().find(|a| a.id == "ecosystem").unwrap();
+        let source = |id: &str| &page.node.iter().find(|n| n.id == id).unwrap().source;
+        let shown: BTreeSet<String> = page
+            .edge
+            .iter()
+            .filter(|e| e.from == "algoglyph")
+            .map(|e| source(&e.to).clone())
+            .collect();
+        let mut used = BTreeSet::new();
+        files_with(
+            &root,
+            &root.join("crates"),
+            "use algoglyph_kernels::",
+            &mut used,
+        );
+        assert!(used.len() > 2, "{used:?}");
+        assert_eq!(shown, used);
+        // The second opinion calls no kernel: its file holds the question for AlgoGlyph's server.
+        let asked = std::fs::read_to_string(root.join(source("second-opinion"))).unwrap();
+        assert!(asked.contains("algoglyph_graph_dijkstra"));
+        // The page names the revision that is compiled.
+        let cargo = std::fs::read_to_string(root.join("Cargo.toml")).unwrap();
+        let rev = cargo.split("korczis/algoglyph\", rev = \"").nth(1).unwrap();
+        for text in [&page.cs.body, &page.en.body] {
+            assert!(text.contains(&rev[..8]), "{}", &rev[..8]);
+        }
+    }
 
     /// The editor explains every code the validator can report and names every field it lets a
     /// reader change, in both languages: a new code or field without its words fails here.
@@ -4923,6 +5313,50 @@ mod tests {
                 problems[0].contains(&a.id) && problems[0].contains("'overview'"),
                 "{problems:?}"
             );
+        }
+    }
+
+    #[test]
+    fn an_answer_about_the_law_links_a_declared_source_in_each_language() {
+        let reg = Registry::load(&root()).expect("registry");
+        let legal: Vec<&Faq> = reg.site.faq.iter().filter(|q| q.legal).collect();
+        assert!(legal.len() >= 3);
+        let mut q = legal[0].clone();
+        assert_eq!(source_problems(&q, &reg.articles), Vec::<String>::new());
+        let (text, found, _) = articles::sourced(&reg.articles, &q.cs.a);
+        assert!(found > 0 && text.contains("](https://") && !text.contains("out:"));
+        q.cs.a = "Ne.".into();
+        q.en.a += " [More](out:nowhere).";
+        assert_eq!(
+            source_problems(&q, &reg.articles),
+            [
+                "faq 'will' (cs): speaks of the law and links no source",
+                "faq 'will' (en): links unknown 'out:nowhere'"
+            ]
+        );
+        q.legal = false;
+        assert_eq!(source_problems(&q, &reg.articles).len(), 1);
+    }
+
+    #[test]
+    fn no_text_may_call_a_plan_a_will() {
+        for wrong in [
+            "Grand Finale je závěť.",
+            "Podepsaný plán nahrazuje závěť",
+            "Grand Finale is a digital will for you.",
+            "This plan replaces your will.",
+        ] {
+            assert!(claims_a_will(wrong).is_some(), "{wrong}");
+        }
+        for right in [
+            "Je Grand Finale závěť? Ne.",
+            "Grand Finale není závěť.",
+            "Plán připomene, kde je závěť uložená.",
+            "Plán nenahrazuje závěť.",
+            "Is Grand Finale a will? The plan is a willing helper.",
+            "Grand Finale is not a will.",
+        ] {
+            assert_eq!(claims_a_will(right), None, "{right}");
         }
     }
 

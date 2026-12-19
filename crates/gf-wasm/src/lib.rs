@@ -252,6 +252,18 @@ fn dispatch(req: &Value) -> Result<Value, String> {
         Some("registry") => {
             Ok(json!({"node_kinds": NODE_KINDS, "adapters": REGISTRY, "limits": LIMITS}))
         }
+        Some("connectors") => Ok(gf_connect::surface::list()),
+        Some("connector") => {
+            let name = req.get("id").and_then(Value::as_str).ok_or("missing id")?;
+            gf_connect::surface::describe(name).map_err(|e| e.to_string())
+        }
+        Some("binding_check") => {
+            let (p, _) = plan_of(req)?;
+            let b = req.get("binding").ok_or("missing binding")?;
+            let b: gf_connect::binding::Binding =
+                serde_json::from_value(b.clone()).map_err(|e| format!("binding: {e}"))?;
+            Ok(gf_connect::surface::check_binding(&p, &b))
+        }
         Some("test_public_key") => {
             let v = req
                 .get("verifier")
@@ -323,6 +335,47 @@ mod tests {
         assert!(v["result"]["node_kinds"].as_array().unwrap().len() >= 9);
     }
 
+    /// The connector contract in the browser: the same JSON the CLI prints, read only.
+    #[test]
+    fn the_connector_contract_is_the_same_as_on_the_command_line() {
+        let ask = |req: Value| -> Value { serde_json::from_str(&call(&req.to_string())).unwrap() };
+        let v = ask(json!({"op": "connectors"}));
+        assert_eq!(v["result"], gf_connect::surface::list());
+        let v = ask(json!({"op": "connector", "id": "nouzova-eskalace"}));
+        assert_eq!(
+            v["result"],
+            gf_connect::surface::describe("emergency-escalation").unwrap()
+        );
+        let v = ask(json!({"op": "connector", "id": "nothing"}));
+        assert_eq!(v["error"], "validation: no connector nothing");
+        assert_eq!(ask(json!({"op": "connector"}))["error"], "missing id");
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let plan: Value = serde_json::from_str(
+            &std::fs::read_to_string(root.join("fixtures/plans/journalist.plan.json")).unwrap(),
+        )
+        .unwrap();
+        let digest = gf_model::validate::validate(&serde_json::from_value(plan.clone()).unwrap())
+            .digest
+            .unwrap();
+        let binding = json!({"schema": gf_connect::binding::BINDING_SCHEMA, "connector": "signed-webhook",
+            "config_version": 1, "plan_digest": digest, "channels": ["ch.git"], "recipients": {}, "settings": {}});
+        let v = ask(json!({"op": "binding_check", "plan": plan, "binding": binding}));
+        assert_eq!(
+            v["result"],
+            json!({"ok": true, "connector": "signed-webhook"})
+        );
+        let v = ask(json!({"op": "binding_check", "plan": plan}));
+        assert_eq!(v["error"], "missing binding");
+        let v = ask(json!({"op": "binding_check", "plan": plan, "binding": {}}));
+        assert!(
+            v["error"]
+                .as_str()
+                .unwrap()
+                .starts_with("binding: missing field"),
+            "{v}"
+        );
+    }
+
     /// The preview the editor shows: worded from the request's own strings, and an edit changes the
     /// sentence it is about and no other. Without the words the call names what is missing.
     #[test]
@@ -356,8 +409,10 @@ mod tests {
         }
         let (before, after) = (lines(&before), lines(&ask(&plan, &words)));
         let changed: Vec<&String> = after.iter().filter(|l| !before.contains(l)).collect();
-        assert_eq!(changed.len(), 1, "{changed:?}");
-        assert!(changed[0].contains("8 days"), "{changed:?}");
+        // The sentence about the answer, and the least time to the effect that it is a part of.
+        assert_eq!(changed.len(), 2, "{changed:?}");
+        assert!(changed[0].contains("8 days to answer"), "{changed:?}");
+        assert!(changed[1].contains("sooner than 10 days"), "{changed:?}");
         let missing = ask(&plan, &json!({}));
         assert!(missing["error"].as_str().unwrap().contains("say_"));
     }

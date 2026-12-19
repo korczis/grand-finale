@@ -13,7 +13,7 @@ cli = "grand-finale simulate fixtures/scenarios/late-confirmation.scenario.json 
 connectors_release = []
 editor = "en/simulate/"
 id = "late-reply"
-inputs = ["A signed reply to [cycle](/grand-finale/en/glossary/#cycle) 0's [challenge](/grand-finale/en/glossary/#challenge) delivered after the [window](/grand-finale/en/glossary/#window)"]
+inputs = ["A signed reply to [cycle](/en/glossary/#cycle) 0's [challenge](/en/glossary/#challenge) delivered after the [window](/en/glossary/#window)"]
 kind = "use_case"
 lang = "en"
 og_alt = "A late reply stops the cycle – A Grand Finale card picturing the made-up people the page is for: The principal misses the window but answers the same challenge during the escalation to friends. A…"
@@ -24,7 +24,7 @@ readers = ["digital-legacy", "conflict-zones", "family-business", "solo-travelle
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/late-reply/"
 situation = "The window ended as verified silence and friends were asked. A day later a signed reply arrives."
-table = [["Normal course", "The window ended as verified silence and friends were asked. A day later a signed reply arrives.", "The cycle is stood down; no release starts.", ["Stopped in time, nothing goes out"]], ["Exception", "A reply made out for another cycle", "Not counted", ["The system stops and waits for a person"]], ["Exception", "A reply after the effect", "Recorded as late", ["The handover happens (simulated)"]]]
+tables = true
 timeline_alt = "Timeline (derived from the simulation): A late reply stops the cycle"
 title_tag = "A late reply stops the cycle · Grand Finale"
 view = "story"
@@ -100,15 +100,15 @@ path = "en/use-cases/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.article.questions]]
-a = "No. The cycle has closed and the next one begins on its date, 14 days after the last one began. A pause is different. Only a new version that you [change and sign](/grand-finale/en/actions/revise-a-plan/) gets the plan out of that."
+a = "No. The cycle has closed and the next one begins on its date, 14 days after the last one began. A pause is different. Only a new version that you [change and sign](/en/actions/revise-a-plan/) gets the plan out of that."
 q = "Do I have to restart the plan after a late answer?"
 
 [[extra.article.questions]]
-a = "You win. An answer or a [stand-down](/grand-finale/en/glossary/#stand-down) that the plan receives exactly at the end of the hold still counts. But it goes by the time of receipt, not of sending, so do not rely on that and send it as soon as you can."
+a = "You win. An answer or a [stand-down](/en/glossary/#stand-down) that the plan receives exactly at the end of the hold still counts. But it goes by the time of receipt, not of sending, so do not rely on that and send it as soon as you can."
 q = "What if my answer and the end of the hold fall on the same moment?"
 
 [[extra.article.questions]]
-a = "No. A cycle that was stood down sets the count of misses back to zero, just as an answer in time does. That is useful to know with plans that ask friends only after a second miss, such as the one with [a more cautious rule](/grand-finale/en/use-cases/cautious-policy/). There too, you start from zero after a late answer."
+a = "No. A cycle that was stood down sets the count of misses back to zero, just as an answer in time does. That is useful to know with plans that ask friends only after a second miss, such as the one with [a more cautious rule](/en/use-cases/cautious-policy/). There too, you start from zero after a late answer."
 q = "Does being late count as a missed cycle?"
 
 [[extra.article.questions]]
@@ -117,21 +117,21 @@ q = "What if a friend signs only after my answer?"
 
 [[extra.article.sections]]
 body = """
-It is tempting to read this story as a last-minute rescue. Klára ran down from the mountains, signed just in time and no handover took place. But look at the state the [plan](/grand-finale/en/glossary/#plan) was in just before. It held a single signature, Ana's. To take the next step it needs two of three [friends](/grand-finale/en/glossary/#friend). If nobody had done anything more, there would have been no handover either.
+It is tempting to read this story as a last-minute rescue. Klára ran down from the mountains, signed just in time and no handover took place. But look at the state the [plan](/en/glossary/#plan) was in just before. It held a single signature, Ana's. To take the next step it needs two of three [friends](/en/glossary/#friend). If nobody had done anything more, there would have been no handover either.
 
-The plan would simply have stopped once the friends' time was up. That is the real difference. When Klára answers, the [cycle closes](/grand-finale/en/glossary/#complete) and the next check-in goes out on its date. A [paused plan](/grand-finale/en/feedback/plan-paused/) asks nothing any more and waits for Klára to sign a new version. A late answer does not set it going again. So her signature did not prevent a handover. It kept the plan from standing still without telling anybody.
+The plan would simply have stopped once the friends' time was up. That is the real difference. When Klára answers, the [cycle closes](/en/glossary/#complete) and the next check-in goes out on its date. A [paused plan](/en/feedback/plan-paused/) asks nothing any more and waits for Klára to sign a new version. A late answer does not set it going again. So her signature did not prevent a handover. It kept the plan from standing still without telling anybody.
 
-The word "late" has three different meanings here. The end of the window only changes whose turn it is: Klára's before, her friends' after. The end of the friends' time decides whether the plan goes on or stops. Only the end of the [hold](/grand-finale/en/glossary/#hold) is final. Klára missed the first one, the mildest of all. Anyone who mixes up these three either panics needlessly after the first or relies needlessly on the third."""
+The word "late" has three different meanings here. The end of the window only changes whose turn it is: Klára's before, her friends' after. The end of the friends' time decides whether the plan goes on or stops. Only the end of the [hold](/en/glossary/#hold) is final. Klára missed the first one, the mildest of all. Anyone who mixes up these three either panics needlessly after the first or relies needlessly on the third."""
 id = "article-point"
 title = "What Klára's signature really stopped"
 
 [[extra.article.sections]]
 body = """
-At the end of the window it knew two things: no answer had come, and the ways to Klára had worked, as reported. She had 7 days to answer, and she had set the [rhythm of the check-ins](/grand-finale/en/features/regular-check-ins/) herself. Of the ridge, the clouds or the delayed descent it knew nothing. The sample rule adds no extra day at that point and turns to the friends at once. If it is to wait longer, you have to tell it in advance; that belongs to choosing [when to ask friends and how long to wait](/grand-finale/en/features/escalation-and-grace/).
+At the end of the window it knew two things: no answer had come, and the ways to Klára had worked, as reported. She had 7 days to answer, and she had set the [rhythm of the check-ins](/en/features/regular-check-ins/) herself. Of the ridge, the clouds or the delayed descent it knew nothing. The sample rule adds no extra day at that point and turns to the friends at once. If it is to wait longer, you have to tell it in advance; that belongs to choosing [when to ask friends and how long to wait](/en/features/escalation-and-grace/).
 
 Ana's signature came after 2 hours. By itself it set nothing off, and the plan just filed it. It still allowed for someone else getting in touch.
 
-With Klára's answer it then examined the same things as it would have done in time: the key, the cycle and the check-in. It only gave the answer another meaning. Once the window has ended, a [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/) no longer confirms the cycle, it stands it down. For Klára that is almost the same. But the record keeps the truth: she was not heard from in the window, she was heard from afterwards.
+With Klára's answer it then examined the same things as it would have done in time: the key, the cycle and the check-in. It only gave the answer another meaning. Once the window has ended, a [deliberate answer](/en/rules/deliberate-confirmation/) no longer confirms the cycle, it stands it down. For Klára that is almost the same. But the record keeps the truth: she was not heard from in the window, she was heard from afterwards.
 
 And why did the plan not wait to see what Ben would write? Because Klára's answer is not one more vote beside Ana's. The friends only stand in for her while she is silent. Once she speaks for herself there is nobody to stand in for, even if all three had signed by then and the nodes had agreed as well."""
 id = "article-reasons"
@@ -143,9 +143,9 @@ Up on the ridge Klára had no idea that she was being talked about. As long as s
 
 Ana signed what she knew, and 22 hours later it was no longer so. She did nothing wrong. Her signature belongs to this cycle alone and does not carry over, so Klára does not start the next one with a vote against her.
 
-But perhaps she signed sooner than she needed to. Had Klára rung her that same evening and Ana added a second signature saying they had spoken, the plan would have taken her two signatures as a contradiction and counted neither. There is plenty of time for "I could not reach her". Sign "I reached her" at once, though: that kind of [signature from a friend closes the cycle](/grand-finale/en/use-cases/friend-confirmation/).
+But perhaps she signed sooner than she needed to. Had Klára rung her that same evening and Ana added a second signature saying they had spoken, the plan would have taken her two signatures as a contradiction and counted neither. There is plenty of time for "I could not reach her". Sign "I reached her" at once, though: that kind of [signature from a friend closes the cycle](/en/use-cases/friend-confirmation/).
 
-Ben's and Cyril's view is the most interesting. They hold a request to try to get hold of Klára, and the plan has just stopped needing their answer. A finished plan is meant to tell them that [the cycle is over and they can stop looking](/grand-finale/en/feedback/cycle-closed/). But this version only simulates and sends no message. Picture Cyril getting into his car after work to go and see whether she is at home. One phone call from Klára saves him the whole evening. The signature settles the plan; settling the people is up to her.
+Ben's and Cyril's view is the most interesting. They hold a request to try to get hold of Klára, and the plan has just stopped needing their answer. A finished plan is meant to tell them that [the cycle is over and they can stop looking](/en/feedback/cycle-closed/). But this version only simulates and sends no message. Picture Cyril getting into his car after work to go and see whether she is at home. One phone call from Klára saves him the whole evening. The signature settles the plan; settling the people is up to her.
 
 The editor and the lawyer did not even learn that there had been a delay."""
 id = "article-seen"
@@ -153,11 +153,11 @@ title = "Cyril may still be looking"
 
 [[extra.article.sections]]
 body = """
-One more signature would have turned this run. If Ben had not got hold of Klára either and she had stayed silent, the friends would have had the agreement they need. The nodes would have come next, and after them a hold of 24 hours for her alone. [Jana's family archive](/grand-finale/en/use-cases/digital-archive-handover/) goes all that way, to a simulated handover. Klára's answer would have counted the whole time. After the handover it would only have been written down.
+One more signature would have turned this run. If Ben had not got hold of Klára either and she had stayed silent, the friends would have had the agreement they need. The nodes would have come next, and after them a hold of 24 hours for her alone. [Jana's family archive](/en/use-cases/digital-archive-handover/) goes all that way, to a simulated handover. Klára's answer would have counted the whole time. After the handover it would only have been written down.
 
 The opposite direction is just as close. Ben only had to get her on the phone in the valley and sign that they had spoken. The cycle would have closed and she would have had nothing to do at all.
 
-The third possibility is not about people. If it could not be shown that at least two of the three ways worked during the window, the plan would not have taken it for silence. It would have stopped without asking the friends, as the [contact outage](/grand-finale/en/use-cases/contact-outage/) shows. Ana would then have had nothing to sign. But a single late answer would not have got Klára out of that [pause](/grand-finale/en/glossary/#pause).
+The third possibility is not about people. If it could not be shown that at least two of the three ways worked during the window, the plan would not have taken it for silence. It would have stopped without asking the friends, as the [contact outage](/en/use-cases/contact-outage/) shows. Ana would then have had nothing to sign. But a single late answer would not have got Klára out of that [pause](/en/glossary/#pause).
 
 And then there is a mistake that looks like the right move. Down in the valley Klára hurriedly answers an older message, and her signature carries the number of another cycle. The plan does not count it. She feels that it is done, the plan goes on waiting for the friends, and after Ana's single signature it stops. So after a late answer it pays to look whether the cycle has really been stood down."""
 id = "article-otherwise"
@@ -165,13 +165,13 @@ title = "If Ben had signed and Klára had stayed up there"
 
 [[extra.article.sections]]
 body = """
-The rule on [the hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/) sounds generous: you may answer late right up to the end of the hold. But do not plan by the latest possible end. The hold begins only if the friends agree and then the nodes do too. If they do not, the plan stops sooner. The only certain time is the 3 days your friends have. That is your reserve, and not a free one, because all that while somebody is trying to find you.
+The rule on [the hold and the stand-down](/en/rules/hold-and-stand-down/) sounds generous: you may answer late right up to the end of the hold. But do not plan by the latest possible end. The hold begins only if the friends agree and then the nodes do too. If they do not, the plan stops sooner. The only certain time is the 3 days your friends have. That is your reserve, and not a free one, because all that while somebody is trying to find you.
 
-Then test what you will answer with. Klára signed with a key she had to hand in the valley. If you leave yours at home, the code from the original check-in will save you, for instance from [confirming by e-mail](/grand-finale/en/connectors/detection/email-check-in/). It counts late as well. There is another side to that: whoever reads your mail can stop the plan too, right up to the end of the hold.
+Then test what you will answer with. Klára signed with a key she had to hand in the valley. If you leave yours at home, the code from the original check-in will save you, for instance from [confirming by e-mail](/en/connectors/detection/email-check-in/). It counts late as well. There is another side to that: whoever reads your mail can stop the plan too, right up to the end of the hold.
 
-Play it [in the simulation of the late reply](/grand-finale/en/simulate/late-reply/), and at each step say where you would be sitting by then and what you would have with you. If it works out only with a lot of luck, you need a longer window, not faster legs.
+Play it [in the simulation of the late reply](/en/simulate/late-reply/), and at each step say where you would be sitting by then and what you would have with you. If it works out only with a lot of luck, you need a longer window, not faster legs.
 
-And if being late becomes a habit, count what it costs the others. This time Ana had signed after 2 hours. The third time she will probably tell herself that Klára is just on her way down again. The same experience from a workshop, where answers are put off because of orders, is told in the [story of a family business](/grand-finale/en/for/family-business/)."""
+And if being late becomes a habit, count what it costs the others. This time Ana had signed after 2 hours. The third time she will probably tell herself that Klára is just on her way down again. The same experience from a workshop, where answers are put off because of orders, is told in the [story of a family business](/en/for/family-business/)."""
 id = "article-yours"
 title = "How much time you really have after the deadline"
 
@@ -318,6 +318,151 @@ path = "en/"
 [[extra.crumbs]]
 label = "Use cases"
 path = "en/use-cases/"
+
+[extra.decision_table]
+caption = "Decisions"
+id = "decisions"
+tools = false
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "case"
+kind = "text"
+label = "Course"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "condition"
+kind = "text"
+label = "When"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "result"
+kind = "text"
+label = "Then"
+sortable = true
+
+[[extra.decision_table.columns]]
+align = "start"
+facets = []
+key = "end"
+kind = "text"
+label = "How the simulation ends"
+sortable = true
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "normal course"
+text = "Normal course"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "the window ended as verified silence and friends were asked. a day later a signed reply arrives."
+text = "The window ended as verified silence and friends were asked. A day later a signed reply arrives."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "the cycle is stood down; no release starts."
+text = "The cycle is stood down; no release starts."
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "stopped in time, nothing goes out"
+text = "Stopped in time, nothing goes out"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a reply made out for another cycle"
+text = "A reply made out for another cycle"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "not counted"
+text = "Not counted"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the system stops and waits for a person"
+text = "The system stops and waits for a person"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
+
+[[extra.decision_table.rows]]
+
+[[extra.decision_table.rows.cells]]
+key = "case"
+kind = "text"
+sort = "exception"
+text = "Exception"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "condition"
+kind = "text"
+sort = "a reply after the effect"
+text = "A reply after the effect"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "result"
+kind = "text"
+sort = "recorded as late"
+text = "Recorded as late"
+zero = false
+
+[[extra.decision_table.rows.cells]]
+key = "end"
+kind = "text"
+sort = "the handover happens (simulated)"
+text = "The handover happens (simulated)"
+zero = false
+
+[extra.decision_table.rows.cells.data]
+engine-end = ""
+
+[extra.decision_table.rows.data]
+row = ""
 
 [[extra.features]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."

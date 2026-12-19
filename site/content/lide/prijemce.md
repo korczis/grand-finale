@@ -23,7 +23,8 @@ motives = ["Chceš, aby to, co pro něj máš, dostal právě on, a nikdo jiný.
 og_alt = "Příjemce: ten, komu je účinek určený – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo…"
 og_image = "social/cs/people-recipient.jpg"
 path = "lide/prijemce/"
-portrait = "gen/person-recipient.svg"
+photo_caption = "Příjemce dostane jen to, co mu určí pravidlo účinku. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+portrait = "img/role-recipient-detail-768.webp"
 position = [4, 7]
 readers = ["everyone"]
 steps = []
@@ -109,17 +110,24 @@ q = "Dozví se příjemce předem, že je v plánu?"
 a = "V této verzi ne: simulace předává jen syntetické dokumenty. Šifrování pro konkrétního příjemce a uvolnění klíče až po shodě je popsaný návrh, ne hotová vlastnost."
 q = "Je obsah pro příjemce šifrovaný?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/role-recipient-detail-768.webp"
+width = 768
+
 [extra.next]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 
 [extra.prev]
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
@@ -226,7 +234,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 

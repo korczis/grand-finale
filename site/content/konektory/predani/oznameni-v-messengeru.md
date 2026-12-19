@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-secure-messenger-notice.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "secure-messenger-notice"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
@@ -86,9 +86,9 @@ q = "Má bot občas napsat něco na zkoušku?"
 
 [[extra.article.sections]]
 body = """
-V Tomášově místnosti se řeší titulky, termíny a kdo koupí kávu. Mezi členy je i bot, který za celou dobu neřekl ani slovo. Tak to má být. Dokud Tomáš [odpovídá na výzvy](/grand-finale/scenare/bezne-potvrzeni/), nemá bot o čem mluvit.
+V Tomášově místnosti se řeší titulky, termíny a kdo koupí kávu. Mezi členy je i bot, který za celou dobu neřekl ani slovo. Tak to má být. Dokud Tomáš [odpovídá na výzvy](/scenare/bezne-potvrzeni/), nemá bot o čem mluvit.
 
-Jenže mlčící účet, u kterého si nikdo nepamatuje, odkud se vzal, vypadá podezřele. Jednoho dne dělá mladší editorka pořádek, projde seznam členů a bota odebere. Jedná správně, jen jí nikdo nic neřekl. Na Telegramu se stane totéž ještě snáz: příjemce najde prázdnou konverzaci s robotem a zablokuje ho. [Plán](/grand-finale/slovnik/#plan) se o tom sám nedoví, dokud nebude chtít něco poslat.
+Jenže mlčící účet, u kterého si nikdo nepamatuje, odkud se vzal, vypadá podezřele. Jednoho dne dělá mladší editorka pořádek, projde seznam členů a bota odebere. Jedná správně, jen jí nikdo nic neřekl. Na Telegramu se stane totéž ještě snáz: příjemce najde prázdnou konverzaci s robotem a zablokuje ho. [Plán](/slovnik/#plan) se o tom sám nedoví, dokud nebude chtít něco poslat.
 
 Řešení zabere minutu. Připněte do místnosti jednu větu: kdo bota pozval a že se nemá odebírat. Nepiš do ní, na co přesně čeká. Pokud místnost používáte každý den, dej oznámení do jiné, klidnější. Jinak zpráva, na které záleží, zapadne pod dvaceti odpověďmi o obědě."""
 id = "article-day"
@@ -100,17 +100,17 @@ Společná místnost dělá něco, co e-mail poslaný zvlášť neudělá: uká�
 
 Když mezi příjemce patří zdroj, právník nebo kamarád z jiného života, je společná místnost chyba. Dej každému vlastní konverzaci. Zaplatíš za to prací: každý musí s botem začít sám a ty to pak u každého zvlášť vyzkoušíš.
 
-Pokud se naopak znají úplně všichni a jde o práci, sáhni po [oznámení do týmového kanálu](/grand-finale/konektory/predani/oznameni-tymu/). Zakládat kvůli němu novou aplikaci nemá smysl. Citlivý obsah do zprávy nedávej ani v jednom případě. Má odkázat na [archiv zašifrovaný pro příjemce](/grand-finale/konektory/predani/sifrovany-archiv/), který je ovšem zatím jen návrh. A kdo v messengeru není doma, tomu pošli [SMS s domluveným místem](/grand-finale/konektory/predani/sms-oznameni-o-vyzvednuti/)."""
+Pokud se naopak znají úplně všichni a jde o práci, sáhni po [oznámení do týmového kanálu](/konektory/predani/oznameni-tymu/). Zakládat kvůli němu novou aplikaci nemá smysl. Citlivý obsah do zprávy nedávej ani v jednom případě. Má odkázat na [archiv zašifrovaný pro příjemce](/konektory/predani/sifrovany-archiv/), který je ovšem zatím jen návrh. A kdo v messengeru není doma, tomu pošli [SMS s domluveným místem](/konektory/predani/sms-oznameni-o-vyzvednuti/)."""
 id = "article-choose"
 title = "Smějí se příjemci navzájem poznat?"
 
 [[extra.article.sections]]
 body = """
-Editor si koupil nový telefon a ze starého se odhlásil. Když se do Matrixu zase přihlásí, může v místnosti najít řádek, ke kterému nemá klíč. Vidí, že bot něco poslal, ale ne co. Plán mezitím zapsal, že [účinek](/grand-finale/slovnik/#action) proběhl, a dál nedělá nic. Takhle se silná ochrana obrátí proti tomu, koho měla chránit. Pomáhá záloha klíčů a hlavně zkouška po každé změně telefonu, ne až po prázdninách.
+Editor si koupil nový telefon a ze starého se odhlásil. Když se do Matrixu zase přihlásí, může v místnosti najít řádek, ke kterému nemá klíč. Vidí, že bot něco poslal, ale ne co. Plán mezitím zapsal, že [účinek](/slovnik/#action) proběhl, a dál nedělá nic. Takhle se silná ochrana obrátí proti tomu, koho měla chránit. Pomáhá záloha klíčů a hlavně zkouška po každé změně telefonu, ne až po prázdninách.
 
 Druhé nebezpečí není v šifře, ale na stole. Telefon leží na poradě displejem nahoru a rozsvítí se „Tomášův záložní plán“. Kdo to zahlédne, ví, že Tomáš něco chystá a s kým. Když je mezi příjemci zdroj a někdo mu telefon zabaví, propojí ho s Tomášem samotný název konverzace. Takové spojení už žádné smazání nezruší a odnese ho někdo, kdo o tom nerozhodoval.
 
-Počítej také s tím, že [protivník](/grand-finale/lide/protivnik/) nemusí nic lámat. Komu by se hodilo, aby oznámení nikdy neodešlo, tomu stačí číst Tomášovu poštu a včas za něj opsat kód. [Platná odpověď zastaví cyklus](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) až do konce [ochranné lhůty](/grand-finale/slovnik/#hold), ať kód opsal kdokoli. V záznamu po ní zůstane [stopa](/grand-finale/slovnik/#trace). Divnou odpověď, kterou nepoznáváš, proto ber vážně."""
+Počítej také s tím, že [protivník](/lide/protivnik/) nemusí nic lámat. Komu by se hodilo, aby oznámení nikdy neodešlo, tomu stačí číst Tomášovu poštu a včas za něj opsat kód. [Platná odpověď zastaví cyklus](/pravidla/ochranna-lhuta-a-odvolani/) až do konce [ochranné lhůty](/slovnik/#hold), ať kód opsal kdokoli. V záznamu po ní zůstane [stopa](/slovnik/#trace). Divnou odpověď, kterou nepoznáváš, proto ber vážně."""
 id = "article-trouble"
 title = "Zpráva přišla, ale nejde rozluštit"
 
@@ -118,9 +118,9 @@ title = "Zpráva přišla, ale nejde rozluštit"
 body = """
 Tahle verze nic neposílá, ani do Matrixu, ani na Telegram. Oznámení v ní jen simuluje. Místnost ale na bota čekat nemusí. Založte ji, ověřte si navzájem zařízení a domluvte se, kdo první zvedne telefon, když se Tomáš neozve. Dva editoři, kteří to mají vyjasněné, jsou dnes víc než jakýkoli robot. Jak si zabezpečit telefon a vybrat aplikaci, dobře vykládá [příručka Surveillance Self-Defense](https://ssd.eff.org/).
 
-Potom si pusť [Petřin běh s odvoláním](/grand-finale/simulace/predani-duverneho-balicku/). Všechno bylo splněné a do konce zbýval kus z 24 hodin ochranné lhůty, když Petra po 11 hodinách podepsala stop. Zkus si odpovědět, odkud bys v takovou chvíli podepisoval ty. Pokud je tvůj klíč jen v notebooku, který zůstal v redakci, odpověz aspoň kódem na poslední [výzvu](/grand-finale/slovnik/#challenge). Platí také.
+Potom si pusť [Petřin běh s odvoláním](/simulace/predani-duverneho-balicku/). Všechno bylo splněné a do konce zbýval kus z 24 hodin ochranné lhůty, když Petra po 11 hodinách podepsala stop. Zkus si odpovědět, odkud bys v takovou chvíli podepisoval ty. Pokud je tvůj klíč jen v notebooku, který zůstal v redakci, odpověz aspoň kódem na poslední [výzvu](/slovnik/#challenge). Platí také.
 
-A nakonec úklid: projděte, kdo všechno je v místnostech, které už máte. Nejspíš tam najdeš někoho, kdo už dávno dělá jinde. Další rady pro práci s důvěrným materiálem jsou na stránce pro [oznamovatele](/grand-finale/pro-koho/whistlebloweri/)."""
+A nakonec úklid: projděte, kdo všechno je v místnostech, které už máte. Nejspíš tam najdeš někoho, kdo už dávno dělá jinde. Další rady pro práci s důvěrným materiálem jsou na stránce pro [oznamovatele](/pro-koho/whistlebloweri/)."""
 id = "article-today"
 title = "Místnost založte už teď, bota nechte na později"
 
@@ -151,6 +151,10 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

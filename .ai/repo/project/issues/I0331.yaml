@@ -1,0 +1,33 @@
+id: "I0331"
+milestone: "M020"
+title: "Connector source-archive: Source code archive through the contract"
+slug: "connector-source-archive"
+priority: "p2"
+profile: "implementation"
+parallel_safe: true
+objective: "Source code archive (release, code, private-delivery, sensitivity high) runs through the connector contract as Effect::SimulatedRelease as a per-recipient encrypted bundle (ADR 0009), carried by an encrypted bundle delivered to a local store, with every interface derived from the registry."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd). Source: registry/connectors/release-code.toml:411; engine adapter action.encrypted_bundle (registered); simulated_by effect.simulated_release."
+scope:
+  - "crates/"
+  - "registry/connectors/"
+  - "fixtures/"
+  - "tests/"
+  - "site/"
+depends_on: ["I0300", "I0098", "I0303"]
+acceptance_criteria:
+  - "Descriptor: id source-archive, role private-delivery (outbound), aliases archiv-zdrojoveho-kodu, source-code-archive, contract version, config schema and limits, registered once and loaded under every alias"
+  - "Meaning: Effect::SimulatedRelease as a per-recipient encrypted bundle (ADR 0009)"
+  - "Transport: an encrypted bundle delivered to a local store; the test configuration is proven to reach the emulator, never a provider"
+  - "Failure: validation, denied, transient, permanent, unavailable, rate limited, timed out and unknown outcome each have a test, and an unknown outcome is held, never retried blindly"
+  - "Outbound: plan, pinned policy, recipient and purpose are checked when queued and again at the decisive moment; a cancel before that moment blocks the effect; a retry keeps the decision, the content and the recipients"
+  - "Contract suite, unit, property and integration tests run every line and branch it adds, with the denominator recorded"
+  - "Lean: the obligations it instantiates are named and bound to the Rust transition by a shared trace"
+  - "Surfaces: CLI, API, MCP, WebMCP, editor palette and its documentation page show it from the registry, and a scenario uses it"
+  - "Verification: simulated, emulated, sandbox and live are recorded separately; live stays open without the owner's authorization"
+validation:
+  - "cargo test --workspace"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

@@ -23,7 +23,8 @@ motives = ["They run a coordinator of their own because they do not want any sin
 og_alt = "Coordinator (a plan server): checks that everyone sees the same – A Grand Finale card picturing the made-up people the page is for: An independent computer that confirms, before any effect, that it…"
 og_image = "social/en/people-coordinator.jpg"
 path = "en/people/coordinator/"
-portrait = "gen/person-coordinator.svg"
+photo_caption = "The coordinator is an independent computer, not a person. An invented, illustrative scene; the photograph was made with AI."
+portrait = "img/role-coordinator-detail-768.webp"
 position = [3, 7]
 readers = ["everyone"]
 steps = ["The friends' quorum is met on a safe path to an effect; the plan opens a round.", 'Each coordinator signs "proceed" or "hold", bound to the same six values.', """Enough matching "proceed" votes before the round's deadline mean agreement; otherwise another round follows.""", "After the last failed round the plan pauses."]
@@ -100,17 +101,24 @@ q = "Why are friends not enough?"
 a = "More than half of the coordinators. The plan check warns about a threshold of half or less, because two separate groups of coordinators could then each go ahead on their own."
 q = "How many acknowledgments should I require?"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/role-coordinator-detail-768.webp"
+width = 768
+
 [extra.next]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 
 [extra.prev]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 

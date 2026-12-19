@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-external-workflow-webhook.cs.json"
 group = "publication"
 group_label = "Zveřejnění"
 id = "external-workflow-webhook"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Plán pošle podepsanou, minimální událost do systému, který jsi určil. O tom, co se stane dál, rozhoduje příjemce. Žádná tajemství v ní necestují."
@@ -94,26 +94,26 @@ a = "Podle návrhu ne, a je to dobře. Událost zůstane v provozních záznamec
 q = "Můžu do události přidat jméno nebo odkaz na dokument?"
 
 [[extra.article.questions]]
-a = "Plánem ne. [Tvoje odvolání](/grand-finale/akce/odvolat/) platí do konce [ochranné lhůty](/grand-finale/slovnik/#hold), potom se už jen zapíše. Domluv se proto s provozovatelem na jeho vlastní brzdě: kdo ji smí použít, jak ho seženeš a od kterého kroku už nepomůže."
+a = "Plánem ne. [Tvoje odvolání](/akce/odvolat/) platí do konce [ochranné lhůty](/slovnik/#hold), potom se už jen zapíše. Domluv se proto s provozovatelem na jeho vlastní brzdě: kdo ji smí použít, jak ho seženeš a od kterého kroku už nepomůže."
 q = "Dá se spuštěný postup ještě zastavit?"
 
 [[extra.article.sections]]
 body = """
-Představ si obyčejné ráno v organizaci, kde Marek koordinuje dobrovolníky. Do systému přijde událost: [otisk plánu](/grand-finale/slovnik/#plan-digest), číslo [cyklu](/grand-finale/slovnik/#cycle), označení [účinku](/grand-finale/slovnik/#action), jednorázové číslo a podpis. Žádné jméno, žádná prosba. Koordinátorka Jana na ni koukne a má hned vědět, co znamená. Jestli neví, je celé spojení k ničemu.
+Představ si obyčejné ráno v organizaci, kde Marek koordinuje dobrovolníky. Do systému přijde událost: [otisk plánu](/slovnik/#plan-digest), číslo [cyklu](/slovnik/#cycle), označení [účinku](/slovnik/#action), jednorázové číslo a podpis. Žádné jméno, žádná prosba. Koordinátorka Jana na ni koukne a má hned vědět, co znamená. Jestli neví, je celé spojení k ničemu.
 
-Překlad proto patří na její stranu. Vedle přijímacího skriptu má ležet text psaný pro lidi: Marek neodpověděl, [přátelé](/grand-finale/slovnik/#friend) podepsali, že ho nezastihli, a jeho [plán](/grand-finale/slovnik/#plan) došel až na konec. Proč mlčí, z toho nevyplývá. Zavolej jeho rodině. Rozpis sestav bez něj. Transporty neruš, dokud to neschválí člověk.
+Překlad proto patří na její stranu. Vedle přijímacího skriptu má ležet text psaný pro lidi: Marek neodpověděl, [přátelé](/slovnik/#friend) podepsali, že ho nezastihli, a jeho [plán](/slovnik/#plan) došel až na konec. Proč mlčí, z toho nevyplývá. Zavolej jeho rodině. Rozpis sestav bez něj. Transporty neruš, dokud to neschválí člověk.
 
-Nejlepší první krok bývá nudný: založit úkol, rozsvítit upozornění. Planý poplach tím nikomu neublíží. Jakmile má událost sama mazat, rušit nebo [něco zveřejňovat](/grand-finale/konektory/predani/zverejneni-webove-stranky/), přesunul jsi nevratné rozhodnutí do skriptu. A ten o [pojistkách na cestě k účinku](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/) nic neví."""
+Nejlepší první krok bývá nudný: založit úkol, rozsvítit upozornění. Planý poplach tím nikomu neublíží. Jakmile má událost sama mazat, rušit nebo [něco zveřejňovat](/konektory/predani/zverejneni-webove-stranky/), přesunul jsi nevratné rozhodnutí do skriptu. A ten o [pojistkách na cestě k účinku](/pravidla/bezpecna-cesta-k-ucinku/) nic neví."""
 id = "article-day"
 title = "Pět údajů a žádné vysvětlení"
 
 [[extra.article.sections]]
 body = """
-Má-li reagovat člověk, pošli mu zprávu, které rozumí. [Upozornění vybraným kolegům](/grand-finale/konektory/predani/upozorneni-tymu/) nese větu, webhook nese čísla. Posílat událost do systému, který z ní stejně jen vyrobí e-mail, znamená přidat si další místo, kde se to pokazí.
+Má-li reagovat člověk, pošli mu zprávu, které rozumí. [Upozornění vybraným kolegům](/konektory/predani/upozorneni-tymu/) nese větu, webhook nese čísla. Posílat událost do systému, který z ní stejně jen vyrobí e-mail, znamená přidat si další místo, kde se to pokazí.
 
-Webhook se vyplatí, když na druhé straně běží zavedený postup, který někdo udržuje a zkouší i bez tebe. Tomu stačí vědět, že nastala jedna předem dohodnutá věc. Když by sis ho kvůli plánu musel teprve napsat, je ti blíž [spuštění schváleného postupu](/grand-finale/konektory/predani/spusteni-schvaleneho-postupu/), kde schvaluješ podmínky i samotný krok. Cena webhooku je právě v té hranici: co je za ní, neřídíš a nezastavíš.
+Webhook se vyplatí, když na druhé straně běží zavedený postup, který někdo udržuje a zkouší i bez tebe. Tomu stačí vědět, že nastala jedna předem dohodnutá věc. Když by sis ho kvůli plánu musel teprve napsat, je ti blíž [spuštění schváleného postupu](/konektory/predani/spusteni-schvaleneho-postupu/), kde schvaluješ podmínky i samotný krok. Cena webhooku je právě v té hranici: co je za ní, neřídíš a nezastavíš.
 
-Nezaměň ho s jmenovcem na vstupu. [Podepsaným webhookem](/grand-finale/konektory/detekce/podepsany-webhook/) bys plánu odpovídal, že jsi tady. Tímhle naopak plán oznamuje něco ven. A jsou-li za hranicí lidé, kteří o tvém plánu nevědí a může se jich dotknout, nezapojuj ho, dokud jim to někdo neřekne."""
+Nezaměň ho s jmenovcem na vstupu. [Podepsaným webhookem](/konektory/detekce/podepsany-webhook/) bys plánu odpovídal, že jsi tady. Tímhle naopak plán oznamuje něco ven. A jsou-li za hranicí lidé, kteří o tvém plánu nevědí a může se jich dotknout, nezapojuj ho, dokud jim to někdo neřekne."""
 id = "article-choose"
 title = "Kdo na druhém konci čte?"
 
@@ -123,17 +123,17 @@ Jana s Markem vyzkoušeli, že druhou stejnou událost protokol pozná a nechá 
 
 Co to způsobí, záleží na konci řetězu. Dvojí úkol někdo zavře. Dvakrát rozeslaný pokyn k přesunu může vyslat lidi na cestu, která už není bezpečná. Podpis seděl pokaždé. Chyběla paměť.
 
-Seznam použitých čísel proto ukládej mimo systém, který se obnovuje. Kroky piš tak, aby druhé provedení nic nezměnilo. A po každé obnově nech události chvíli jen zapisovat. Plán sám umí v simulaci [provést účinek právě jednou](/grand-finale/scenare/obnova-po-ztrate-spojeni/), jenže ten slib končí přede dveřmi příjemce."""
+Seznam použitých čísel proto ukládej mimo systém, který se obnovuje. Kroky piš tak, aby druhé provedení nic nezměnilo. A po každé obnově nech události chvíli jen zapisovat. Plán sám umí v simulaci [provést účinek právě jednou](/scenare/obnova-po-ztrate-spojeni/), jenže ten slib končí přede dveřmi příjemce."""
 id = "article-trouble"
 title = "Záloha, která zapomněla"
 
 [[extra.article.sections]]
 body = """
-Plán zatím žádnou událost neodešle a simulace ji nezná. Druhá strana je ale celá tvoje. Napiš si malý testovací odesílatel s vlastním klíčem a pošli čtyři zprávy: správnou, tutéž podruhé, s pokaženým podpisem a pro [neznámý](/grand-finale/slovnik/#unknown) účinek. Projít smí jen první. Potom připoj jediný krok, nejlíp upozornění pro Janu, a za něj tlačítko, které mačká člověk. Pro den, kdy Jana není, jmenuj někoho dalšího.
+Plán zatím žádnou událost neodešle a simulace ji nezná. Druhá strana je ale celá tvoje. Napiš si malý testovací odesílatel s vlastním klíčem a pošli čtyři zprávy: správnou, tutéž podruhé, s pokaženým podpisem a pro [neznámý](/slovnik/#unknown) účinek. Projít smí jen první. Potom připoj jediný krok, nejlíp upozornění pro Janu, a za něj tlačítko, které mačká člověk. Pro den, kdy Jana není, jmenuj někoho dalšího.
 
-V simulaci si pak přehraj [běh, ve kterém se servery neshodly](/grand-finale/simulace/nedosazena-shoda-uzlu/). Pro příjemce z něj plyne něco nenápadného: nepřijde nic, ani slovo o tom, že [plán stojí](/grand-finale/zpetna-vazba/plan-pozastaven/). Když tedy webhook mlčí, neznamená to, že je všechno v pořádku.
+V simulaci si pak přehraj [běh, ve kterém se servery neshodly](/simulace/nedosazena-shoda-uzlu/). Pro příjemce z něj plyne něco nenápadného: nepřijde nic, ani slovo o tom, že [plán stojí](/zpetna-vazba/plan-pozastaven/). Když tedy webhook mlčí, neznamená to, že je všechno v pořádku.
 
-Zastavený plán pozná jen člověk, který čte jeho záznam. Určete, kdo to bude, a spojte to se [zkouškou, která se opakuje](/grand-finale/akademie/zkouska-a-revize/). Co jde z plánu provozovat doma dnes a co je teprve návrh, vysvětluje stránka o [postupech na vlastních strojích](/grand-finale/architektura/samohostovane-kontroly/)."""
+Zastavený plán pozná jen člověk, který čte jeho záznam. Určete, kdo to bude, a spojte to se [zkouškou, která se opakuje](/akademie/zkouska-a-revize/). Co jde z plánu provozovat doma dnes a co je teprve návrh, vysvětluje stránka o [postupech na vlastních strojích](/architektura/samohostovane-kontroly/)."""
 id = "article-today"
 title = "Přijímací stranu postavíš už teď"
 
@@ -143,6 +143,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

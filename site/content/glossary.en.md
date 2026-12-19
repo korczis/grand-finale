@@ -93,7 +93,7 @@ path = "en/features/simulator/"
 title = "Simulator with virtual time"
 
 [[extra.article.questions]]
-a = "It is the same thing seen from different distances. Stories say node or server, because everybody can picture a machine. Coordinator is its part in the plan: it confirms that it sees the same state as the others. There is more in the [guide for a coordinator](/grand-finale/en/people/coordinator/)."
+a = "It is the same thing seen from different distances. Stories say node or server, because everybody can picture a machine. Coordinator is its part in the plan: it confirms that it sees the same state as the others. There is more in the [guide for a coordinator](/en/people/coordinator/)."
 q = "Why is it sometimes a node, sometimes a server and sometimes a coordinator?"
 
 [[extra.article.questions]]
@@ -101,14 +101,14 @@ a = 'No. Talk about a question, an answer and a signature. The one thing to insi
 q = "Do I have to use these words with my family?"
 
 [[extra.article.questions]]
-a = "Then it is a mistake, and we will be glad if you report it. A definition is short and keeps to the core, a page adds the background. As for what a plan really does, [a simulation you run](/grand-finale/en/features/simulator/) decides, not a sentence in a text."
+a = "Then it is a mistake, and we will be glad if you report it. A definition is short and keeps to the core, a page adds the background. As for what a plan really does, [a simulation you run](/en/features/simulator/) decides, not a sentence in a text."
 q = "What if the glossary and another page disagree?"
 
 [[extra.article.sections]]
 body = """
-Tomáš's plan once ended with the sentence "the ways to him cannot be verified". Had it said "Tomáš is not answering", it would have sounded much the same. But his friends would have started ringing round, although only an SMS gateway had broken. [That whole run](/grand-finale/en/use-cases/contact-outage/) rests on the difference between two words.
+Tomáš's plan once ended with the sentence "the ways to him cannot be verified". Had it said "Tomáš is not answering", it would have sounded much the same. But his friends would have started ringing round, although only an SMS gateway had broken. [That whole run](/en/use-cases/contact-outage/) rests on the difference between two words.
 
-That is why the glossary does not list synonyms. Every word here has one job and settles what the plan does next. Say [unknown state](/grand-finale/en/academy/silence-and-uncertainty/) and the plan stops. Say silence and it may ask your friends. In everyday talk we forgive such looseness. With something that may one day hand your documents to others, it pays to be a pedant.
+That is why the glossary does not list synonyms. Every word here has one job and settles what the plan does next. Say [unknown state](/en/academy/silence-and-uncertainty/) and the plan stops. Say silence and it may ask your friends. In everyday talk we forgive such looseness. With something that may one day hand your documents to others, it pays to be a pedant.
 
 Read the definitions in their groups, not from A to Z. People, plan, cycle, states and running follow on from one another. If you only need a word list for a friend, the first and the third group will do. The words in the last one, such as trace or adapter, are mostly for the curious. And one note on them all: what is called an effect here is today only a simulated record. Nothing is really sent anywhere."""
 id = "article-why"
@@ -118,23 +118,23 @@ title = "One word too many and friends set out for nothing"
 body = """
 Each of these pairs invites a different mistake. Read at least the last one before you write anybody into a plan.
 
-- **Confirmation and attestation.** You confirm, and only for yourself. [A friend attests](/grand-finale/en/actions/attest-contact/), that is, signs what they saw for themselves. A friend cannot confirm for you, but their signature that they reached you closes the cycle too.
+- **Confirmation and attestation.** You confirm, and only for yourself. [A friend attests](/en/actions/attest-contact/), that is, signs what they saw for themselves. A friend cannot confirm for you, but their signature that they reached you closes the cycle too.
 - **Confirmation and authorization.** You authorize a plan once, when you sign its wording. You confirm again and again. Confirming a cycle does not approve any change to the plan.
 - **Verified silence and unknown state.** An answer is missing in both. They differ only in whether the plan has proof that the ways were working.
-- **Friends' agreement and servers' agreement.** Friends speak about a person, servers about records. Should the servers agree a hundred times, they still say nothing about how you are. Why the plan wants both is explained in the topic of [servers agreeing](/grand-finale/en/topics/server-agreement/).
-- **Pause and hold.** Both look like waiting. But a hold runs out by itself and the handover follows. From a [pause](/grand-finale/en/feedback/plan-paused/) the plan will not move until you sign a new version. And it announces the pause to nobody.
-- **Stand-down and late answer.** A stand-down is a signed order to stop. A [late answer](/grand-finale/en/use-cases/late-reply/) is just an ordinary answer after the deadline. Until the hold ends either will stop the plan, even a code from an e-mail. Sadly that is also true for anyone who reads your mail.
+- **Friends' agreement and servers' agreement.** Friends speak about a person, servers about records. Should the servers agree a hundred times, they still say nothing about how you are. Why the plan wants both is explained in the topic of [servers agreeing](/en/topics/server-agreement/).
+- **Pause and hold.** Both look like waiting. But a hold runs out by itself and the handover follows. From a [pause](/en/feedback/plan-paused/) the plan will not move until you sign a new version. And it announces the pause to nobody.
+- **Stand-down and late answer.** A stand-down is a signed order to stop. A [late answer](/en/use-cases/late-reply/) is just an ordinary answer after the deadline. Until the hold ends either will stop the plan, even a code from an e-mail. Sadly that is also true for anyone who reads your mail.
 - **Friend and recipient.** A friend signs, a recipient receives. One person can be both, but then it is harder to tell why they signed."""
 id = "article-pairs"
 title = "Seven pairs that get mixed up"
 
 [[extra.article.sections]]
 body = """
-Take [Jana's archive](/grand-finale/en/use-cases/digital-archive-handover/) and read it with the glossary in hand. The schedule opens a **cycle** and a **challenge** goes out to Jana in three ways. That starts the **window**. If Jana copied the code or signed an answer, it would be a **confirmation** and the cycle would end as **complete**. An ordinary cycle never gets any further than this.
+Take [Jana's archive](/en/use-cases/digital-archive-handover/) and read it with the glossary in hand. The schedule opens a **cycle** and a **challenge** goes out to Jana in three ways. That starts the **window**. If Jana copied the code or signed an answer, it would be a **confirmation** and the cycle would end as **complete**. An ordinary cycle never gets any further than this.
 
 Jana is silent. The plan looks at **channel health**. Since the ways verifiably worked, it may speak of **verified silence**, and **escalation** begins: it asks her friends. Ana and Ben each sign their own **attestation** that they could not make contact. With that the **friends' quorum** is met. Then the **coordinators**, the independent servers, have their say, and once two of three servers agree, the **hold** starts running.
 
-Only after it does the **simulated effect** take place, and with that the plan ends. Notice how often the story could have ended differently. A different word stands at each of those places: confirmation, unknown, a friend's word that they reached her, pause, [stand-down](/grand-finale/en/actions/stand-down/). If this order is all you take from the glossary, you will understand every other story on the site."""
+Only after it does the **simulated effect** take place, and with that the plan ends. Notice how often the story could have ended differently. A different word stands at each of those places: confirmation, unknown, a friend's word that they reached her, pause, [stand-down](/en/actions/stand-down/). If this order is all you take from the glossary, you will understand every other story on the site."""
 id = "article-cycle"
 title = "Jana's cycle, word by word"
 
@@ -142,9 +142,9 @@ title = "Jana's cycle, word by word"
 body = """
 Some words are missing on purpose. You will find none that would turn silence into news about somebody's health or life. We write "no valid answer came", because that is exactly what the plan knows. It sounds dry. But imagine your mother reading the sentence. A dry one leads her to the telephone, a dramatic one to panic.
 
-Nor do we write "online" or "active" as if that meant something. A computer can be active all week by itself. The rule of [a deliberate answer](/grand-finale/en/rules/deliberate-confirmation/) puts a single word in its place: answered.
+Nor do we write "online" or "active" as if that meant something. A computer can be active all week by itself. The rule of [a deliberate answer](/en/rules/deliberate-confirmation/) puts a single word in its place: answered.
 
-We do not promise protection, safety or anonymity. Such words let a reader suppose that nothing can go wrong any more, and they stop paying attention. Instead we describe [what the plan withstands and what it does not](/grand-finale/en/architecture/threat-model/). We are just as careful with words from the law. A signature in a plan is not consent for an authority, and a recipient is not an heir.
+We do not promise protection, safety or anonymity. Such words let a reader suppose that nothing can go wrong any more, and they stop paying attention. Instead we describe [what the plan withstands and what it does not](/en/architecture/threat-model/). We are just as careful with words from the law. A signature in a plan is not consent for an authority, and a recipient is not an heir.
 
 And one more quiet rule: we never say that you are holding the plan's question in your hand. We only know that it went out and that the way was working. Whether you read it or it ended up in spam, nobody can tell but you. If we wrote more, we would be making it up."""
 id = "article-avoid"
@@ -154,11 +154,11 @@ title = "What you will not find here, and why"
 body = """
 Do not begin with forty terms. Five will do for the first evening, each with a place where you can see it at work:
 
-1. **Cycle.** One round from a question to an ending. The calmest is in [the regular check-in](/grand-finale/en/simulate/regular-check-in/).
-2. **Window.** The time you have to answer. What happens once it is over is shown by [the request to friends](/grand-finale/en/feedback/friends-asked/).
-3. **Unknown state.** An honest "I do not know". You will grasp it best by reading about [watching the ways](/grand-finale/en/activity/channel-health-recorded/).
-4. **Attestation.** A friend's signature about what they saw for themselves. You can see one in [the story of Lenka and Klára](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/).
-5. **Hold.** The last moment when everything can be stopped. It runs in [the simulation of Petra's bundle](/grand-finale/en/simulate/confidential-bundle-release/).
+1. **Cycle.** One round from a question to an ending. The calmest is in [the regular check-in](/en/simulate/regular-check-in/).
+2. **Window.** The time you have to answer. What happens once it is over is shown by [the request to friends](/en/feedback/friends-asked/).
+3. **Unknown state.** An honest "I do not know". You will grasp it best by reading about [watching the ways](/en/activity/channel-health-recorded/).
+4. **Attestation.** A friend's signature about what they saw for themselves. You can see one in [the story of Lenka and Klára](/en/use-cases/a-trusted-person-gets-in-touch/).
+5. **Hold.** The last moment when everything can be stopped. It runs in [the simulation of Petra's bundle](/en/simulate/confidential-bundle-release/).
 
 Words are best learned by speaking. Try retelling one scenario to somebody close to you, using all five. Where you stumble or begin to say "well, it somehow gets checked", go back to the definition. Leave the rest of the glossary until you meet those words elsewhere. Each has a spot of its own on the page, so you can also send a link to a friend who asks what exactly you want from them."""
 id = "article-start"
@@ -351,6 +351,10 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.groups.terms.uses]]
 path = "en/architecture/threat-model/"
 title = "Threat model and privacy"
+
+[[extra.groups.terms.uses]]
+path = "en/faq/"
+title = "FAQ"
 
 [[extra.groups.terms.uses]]
 path = "en/connectors/"
@@ -1567,6 +1571,10 @@ path = "en/architecture/threat-model/"
 title = "Threat model and privacy"
 
 [[extra.groups.terms.uses]]
+path = "en/architecture/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+
+[[extra.groups.terms.uses]]
 path = "en/faq/"
 title = "FAQ"
 
@@ -1935,6 +1943,10 @@ title = "Distributed coordination: what is simulated and what is a design"
 [[extra.groups.terms.uses]]
 path = "en/architecture/threat-model/"
 title = "Threat model and privacy"
+
+[[extra.groups.terms.uses]]
+path = "en/architecture/majordomus-prismatic-algoglyph/"
+title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
 
 [[extra.groups.terms.uses]]
 path = "en/architecture/self-hosted-check-ins/"

@@ -12,7 +12,7 @@ description: "Your decisions, even when you can't make them: a programmable, ver
 </p>
 
 <p align="center">
-  <a href="https://korczis.github.io/grand-finale/"><img src="https://img.shields.io/badge/site-korczis.github.io%2Fgrand--finale-1d4ed8" alt="Site"></a>
+  <a href="https://ifever.dev/"><img src="https://img.shields.io/badge/site-ifever.dev-1d4ed8" alt="Site"></a>
   <a href="https://github.com/korczis/grand-finale/actions/workflows/pages.yml"><img src="https://github.com/korczis/grand-finale/actions/workflows/pages.yml/badge.svg" alt="Pages workflow"></a>
   <a href="https://github.com/korczis/grand-finale/wiki"><img src="https://img.shields.io/badge/wiki-generated%20from%20the%20README%20tree-0b1020" alt="Wiki"></a>
   <img src="https://img.shields.io/badge/licence-MIT-047857" alt="MIT licence">
@@ -50,15 +50,15 @@ produces a trace of what it *would* do, and it executes nothing.
 > `simulated`, every document is synthetic, and every real adapter is registered as inert:
 > it declares what it would need and refuses to be constructed.
 
-Site: <https://korczis.github.io/grand-finale/> · Wiki: <https://github.com/korczis/grand-finale/wiki>
+Site: <https://ifever.dev/> · Wiki: <https://github.com/korczis/grand-finale/wiki>
 
-New here? [About](https://korczis.github.io/grand-finale/en/about/) tells the project at five lengths, from one
-sentence to [a detailed paper](https://korczis.github.io/grand-finale/en/about/paper/)
-([česky](https://korczis.github.io/grand-finale/o-projektu/)).
-The guide gives every [role](https://korczis.github.io/grand-finale/en/people/),
-[action](https://korczis.github.io/grand-finale/en/actions/),
-[message](https://korczis.github.io/grand-finale/en/feedback/) and
-[event](https://korczis.github.io/grand-finale/en/activity/) of a plan a page of its own that plays
+New here? [About](https://ifever.dev/en/about/) tells the project at five lengths, from one
+sentence to [a detailed paper](https://ifever.dev/en/about/paper/)
+([česky](https://ifever.dev/o-projektu/)).
+The guide gives every [role](https://ifever.dev/en/people/),
+[action](https://ifever.dev/en/actions/),
+[message](https://ifever.dev/en/feedback/) and
+[event](https://ifever.dev/en/activity/) of a plan a page of its own that plays
 the moment it happens, from [`registry/catalog/`](registry/catalog/README.md).
 
 ## Who it is for
@@ -197,10 +197,10 @@ Rules every change keeps:
 ## The same data for programs
 
 Every entry the site publishes is also a JSON document under
-[`/api/v1/`](https://korczis.github.io/grand-finale/api/v1/index.json), in both languages, with JSON
+[`/api/v1/`](https://ifever.dev/api/v1/index.json), in both languages, with JSON
 Schemas and an OpenAPI 3.1 file. The tools list, read, search, check a plan, simulate a scenario and
 explain a run. [`registry/tools.toml`](registry/tools.toml) declares them once, and they are offered
-three ways: as forms on the [API page](https://korczis.github.io/grand-finale/en/api/), to browsers
+three ways: as forms on the [API page](https://ifever.dev/en/api/), to browsers
 with WebMCP, and by a local MCP server over stdio. No tool releases, signs, sends or reads a key.
 
 ## Commands
@@ -262,10 +262,11 @@ MIT.
 |---|---|
 | [.cargo/](.cargo/README.md) | Cargo configuration of the workspace: the cargo xtask alias. |
 | [.githooks/](.githooks/README.md) | Git hooks of the repository (git config core.hooksPath .githooks): the gates policy.yaml enforcement wires to pre-commit and pre-push. |
-| [.github/](.github) | GitHub configuration: the Actions workflows. |
+| [.github/](.github) | GitHub configuration: the Actions workflows and the issue forms. |
+| [assets/](assets/README.md) | Source files the site is built from but never serves: the masters of the editorial photographs. |
 | [crates/](crates/README.md) | The Rust crates of the engine: contracts, runtime, the command line and the browser build. |
 | [docs/](docs/README.md) | Project documentation: architecture decision records and the wiki source. |
-| [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, Rhai policies and scenarios. |
+| [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, connector bindings, Rhai policies and scenarios. |
 | [formal/](formal/README.md) | A Lean 4 model of the engine: 15 of the 15 safety invariants INV-001 to INV-015 carry a theorem the CI builds; 10 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement. |
 | [registry/](registry/README.md) | The site's registry: audiences, use cases, features, rules, architecture pages, site settings and the connector atlas; cargo xtask gen generates the bilingual pages from it. |
 | [scripts/](scripts/README.md) | Repository scripts: the README signpost generator, the site build and vendored tools. |
@@ -282,7 +283,7 @@ MIT.
 | [CLAUDE.md](CLAUDE.md) | CLAUDE.md |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to build, test and propose a change to Grand Finale: the site build, the README signposts, the hooks, the Majordomus task lifecycle, the commit format and the engine's Rust commands. |
 | [Cargo.lock](Cargo.lock) | Lockfile, written by its package manager. |
-| [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-cli, crates/gf-wasm, xtask. |
+| [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-connect, crates/gf-cli, crates/gf-wasm, xtask. |
 | [GEMINI.md](GEMINI.md) | GEMINI.md |
 | [LICENSE](LICENSE) | — |
 | [PROGRESS.md](PROGRESS.md) | Progress of the next clean push (M015) |

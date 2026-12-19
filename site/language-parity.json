@@ -2,6 +2,18 @@
   "by_words": {
     "/slovnik/": "A term links at its first use in the running text, and Czech and English sentences use other terms; tests/e2e/glossary.spec.mjs walks these links."
   },
+  "twins": [
+    {
+      "cs": "https://github.com/korczis/grand-finale/issues/new?template=design-partner-cs.yml",
+      "en": "https://github.com/korczis/grand-finale/issues/new?template=design-partner.yml",
+      "reason": "One issue form for design partners, written in the reader's language."
+    },
+    {
+      "cs": "https://gdpr-text.com/cs/read/recital-27/",
+      "en": "https://gdpr-text.com/read/recital-27",
+      "reason": "Recital 27 of the GDPR, one text of the law in two languages."
+    }
+  ],
   "exempt": {
     "/slovnik/": {
       "links": "A term lists the pages whose own words use it, so the Czech and the English list differ with the sentences."
