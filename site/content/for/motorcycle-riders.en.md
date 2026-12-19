@@ -242,6 +242,13 @@ path = "en/features/separate-effect-conditions/"
 text = "One action per path; public publication is not modeled."
 title = "Separate conditions per effect"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-motorcycle-riders.webp"
+width = 768
+
 [extra.opens]
 label = "Timeline"
 path = "en/use-cases/no-answer-after-a-ride/?view=timeline"

@@ -1,0 +1,29 @@
+id: "M020"
+title: "Every connector runs through one enforced contract"
+slug: "m020"
+order: 200
+priority: "p1"
+problem: "60 connectors are described in registry/connectors/ but the engine registers 14 adapters, every real carrier refuses to run, and no connector has a typed contract, an emulator-backed adapter, a contract test or an interface of its own."
+outcome: "Every connector of the registry has a versioned descriptor in one Rust registry, an adapter exercised against a local emulator or a recorded blocker, the shared contract suite, Lean obligations bound to the runtime, and its CLI, API, MCP, WebMCP, editor and documentation projections."
+scope:
+  - "crates/"
+  - "registry/"
+  - "xtask/"
+  - "formal/"
+  - "fixtures/"
+  - "site/"
+  - "scripts/"
+  - "tests/"
+  - "docs/"
+  - ".ai/repo/"
+acceptance_criteria:
+  - "Every issue of M020 is merged and verified on production"
+  - "The registry, the tracker, the adapters, the scenarios and the projections name the same connectors, refused otherwise by a check"
+validation:
+  - "cargo test --workspace"
+  - "cargo run -p gf-cli -- check fixtures/scenarios"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

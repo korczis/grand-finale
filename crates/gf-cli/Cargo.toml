@@ -15,4 +15,5 @@ path = "src/main.rs"
 [dependencies]
 gf-model.workspace = true
 gf-engine.workspace = true
+gf-connect.workspace = true
 serde_json.workspace = true

@@ -5,14 +5,15 @@
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
-<header class="mb-8 flex flex-col gap-6 md:flex-row md:items-center">
-  {%- if ex.portrait %}
-  <img src="{{ base }}{{ ex.portrait }}" alt="" width="768" height="480" class="aspect-[16/10] w-full rounded-base object-cover md:w-80" data-portrait>
-  {%- endif %}
-  <div class="min-w-0 flex-1">
+<header class="mb-8{% if ex.masthead is defined %} gf-panel gf-masthead{% endif %}" data-hero>
+  {%- if ex.masthead is defined %}{% include "gf/parts/masthead.html" %}{% endif %}
+  <div class="gf-masthead-text">
     <a href="{{ base }}{{ ex.kind_path }}" class="mb-3 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand-softer px-3 text-sm font-medium text-fg-brand hover:underline dark:bg-brand-soft dark:text-white">{{ ex.kind_singular }}</a>
     <h1 class="gf-title">{{ ctx.title }}</h1>
     <p class="mt-4 text-lg leading-relaxed text-body md:text-xl">{{ ex.lead }}</p>
+    {%- if ex.photo_caption %}
+    <p class="mt-4 inline-flex items-center gap-2 text-sm text-body-subtle" data-photo-note><svg class="h-4 w-4 shrink-0 text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 18V8a1 1 0 0 1 1-1h1.5l1.707-1.707A1 1 0 0 1 8.914 5h6.172a1 1 0 0 1 .707.293L17.5 7H19a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path stroke="currentColor" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>{{ ex.photo_caption }}</p>
+    {%- endif %}
   </div>
 </header>
 <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">

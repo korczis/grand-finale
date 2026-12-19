@@ -436,21 +436,21 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 
 [[extra.guide.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 
 [[extra.guide.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
@@ -468,6 +468,13 @@ title = "Samostatné podmínky každého účinku"
 path = "funkce/overeni-dukazu/"
 text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
 title = "Ověření důkazů"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-whistleblowers.webp"
+width = 768
 
 [extra.opens]
 label = "Příběh"

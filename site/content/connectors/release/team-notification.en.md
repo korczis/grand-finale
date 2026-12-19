@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-team-notification.en.json"
 group = "messages"
 group_label = "Messages and notices"
 id = "team-notification"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "en"
 lead = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
@@ -134,6 +134,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

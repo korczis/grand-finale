@@ -655,14 +655,14 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
 [[extra.guide.items]]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 
@@ -680,6 +680,13 @@ title = "Předání šifrovaného balíku"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 720
+src = "img/persona-digital-legacy.webp"
+width = 960
 
 [extra.opens]
 label = "Příběh"

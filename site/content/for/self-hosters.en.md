@@ -798,14 +798,14 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "en/people/coordinator/"
 title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.guide.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
@@ -828,6 +828,13 @@ title = "Plan editor"
 path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-self-hosters.webp"
+width = 768
 
 [extra.opens]
 label = "Decisions"

@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-external-workflow-webhook.cs.json"
 group = "publication"
 group_label = "Zveřejnění"
 id = "external-workflow-webhook"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Plán pošle podepsanou, minimální událost do systému, který jsi určil. O tom, co se stane dál, rozhoduje příjemce. Žádná tajemství v ní necestují."
@@ -143,6 +143,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

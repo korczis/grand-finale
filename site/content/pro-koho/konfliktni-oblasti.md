@@ -448,7 +448,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
@@ -461,6 +461,13 @@ title = "Nezávislé servery, které si provozuješ sám"
 path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-conflict-zones.webp"
+width = 768
 
 [extra.opens]
 label = "Příběh"

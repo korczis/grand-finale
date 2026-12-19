@@ -148,6 +148,15 @@ image = "gen/audience-forgery.svg"
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
 
+[extra.contract]
+issue = "I0314"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0301"
+text = "response proofs beyond Ed25519 (passkey, PGP, blockchain)"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

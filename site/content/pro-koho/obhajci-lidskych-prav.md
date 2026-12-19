@@ -315,7 +315,7 @@ title = "Lidé a role"
 [[extra.guide.items]]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
@@ -328,6 +328,13 @@ title = "Ověření důkazů"
 path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-human-rights-defenders.webp"
+width = 768
 
 [extra.opens]
 label = "Příběh"

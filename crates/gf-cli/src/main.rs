@@ -30,6 +30,12 @@ const USAGE: &str = "grand-finale <command>
                                           replay a safety session (a ride, a walk home): what was
                                           observed, who would be told what, and the trace digest
   safety check [<safety-dir>]             replay every case of every session and check it
+  connectors list                         every connector of the catalog and where it stands in
+                                          the connector contract (JSON)
+  connectors describe <id-or-alias>       one connector's descriptor and state (JSON)
+  connectors check <plan.json> <binding.json>
+                                          whether a binding fits its connector and this plan
+                                          revision (JSON; exit 1 when it does not)
 
 Exit codes: 0 ok, 1 invalid or expectation failed, 2 usage.";
 
@@ -436,6 +442,36 @@ fn safety_check(dir: &Path) -> Result<ExitCode, String> {
     Ok(failed(bad))
 }
 
+/// The connector contract, read only: the same JSON the browser's `connectors`, `connector` and
+/// `binding_check` operations give (`gf_connect::surface`).
+fn connectors(args: &[String]) -> Result<ExitCode, String> {
+    let print = |v: serde_json::Value| println!("{}", serde_json::to_string_pretty(&v).unwrap());
+    match args.first().map(String::as_str) {
+        Some("list") => print(gf_connect::surface::list()),
+        Some("describe") => print(
+            gf_connect::surface::describe(args.get(1).ok_or("describe needs a connector")?)
+                .map_err(|e| e.to_string())?,
+        ),
+        Some("check") => {
+            let plan = load_plan(Path::new(args.get(1).ok_or("check needs a plan")?))?;
+            let binding: gf_connect::binding::Binding = serde_json::from_str(&read(Path::new(
+                args.get(2).ok_or("check needs a binding")?,
+            ))?)
+            .map_err(|e| format!("binding: {e}"))?;
+            let verdict = gf_connect::surface::check_binding(&plan, &binding);
+            let ok = verdict["ok"] == true;
+            print(verdict);
+            return Ok(if ok {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::from(1)
+            });
+        }
+        _ => return Err("connectors list | describe <id> | check <plan> <binding>".into()),
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
 fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
     match args.first().map(String::as_str) {
         Some("validate") => {
@@ -506,6 +542,7 @@ fn main_inner(args: Vec<String>) -> Result<ExitCode, String> {
         Some("safety") if args.get(1).is_some_and(|a| a == "check") => safety_check(Path::new(
             args.get(2).map(String::as_str).unwrap_or("fixtures/safety"),
         )),
+        Some("connectors") => connectors(&args[1..]),
         Some("check") => check(Path::new(
             args.get(1)
                 .map(String::as_str)

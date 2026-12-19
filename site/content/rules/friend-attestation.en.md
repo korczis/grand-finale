@@ -383,6 +383,1142 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[[extra.detail.applied.archive-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/digital-archive-handover/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/digital-archive-handover/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.archive-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.archive-handover.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/cautious-policy/?step=12#s12"
+text = "12 · +22d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/cautious-policy/?step=13#s13"
+text = "13 · +22d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.cautious-policy.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.cautious-policy.facts.items]]
+code = "missed → paused"
+path = "en/simulate/cautious-policy/"
+text = "The same silence, a more cautious rule: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/confidential-bundle-release/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/confidential-bundle-release/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.confidential-bundle.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.confidential-bundle.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "outcome · attestation.contact_confirmed · 1 friend contact attestation(s) close the cycle"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/friend-confirmation/?step=8#s8"
+text = "8 · +8d · A friend confirmed contact; the cycle closes"
+
+[[extra.detail.applied.friend-confirmation.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.friend-confirmation.facts.items]]
+code = "confirmed"
+path = "en/simulate/friend-confirmation/"
+text = "A friend's confirmation closes the cycle: Contact confirmed; the cycle has closed"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: Valid late reply: stand-down"
+path = "en/simulate/late-reply/?step=7#s7"
+text = "7 · +7d2h · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.late-reply.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.late-reply.facts.items]]
+code = "cancelled"
+path = "en/simulate/late-reply/"
+text = "A late reply stops the cycle: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "accepted · attestation.no_contact · friend.eva attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Filip)"
+path = "en/simulate/project-handover-to-successor/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Eva)"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "accepted · attestation.no_contact · friend.filip attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/project-handover-to-successor/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Filip)"
+
+[[extra.detail.applied.maintainer-handover.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.maintainer-handover.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/no-node-agreement/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/no-node-agreement/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.no-node-agreement.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.no-node-agreement.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/planned-absence/?step=13#s13"
+text = "13 · +22d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/planned-absence/?step=14#s14"
+text = "14 · +22d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.planned-absence.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.planned-absence.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "accepted · attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: A friend attests: no contact (Ben)"
+path = "en/simulate/recovery-after-lost-connection/?step=7#s7"
+text = "7 · +8d · A friend attests: no contact (Ana)"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "accepted · attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "Who could still act afterwards: You (late reply or stand-down) and the registered friends (attestation) · then: The friends' window ends"
+path = "en/simulate/recovery-after-lost-connection/?step=8#s8"
+text = "8 · +8d6h · A friend attests: no contact (Ben)"
+
+[[extra.detail.applied.recovery-after-outage.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.recovery-after-outage.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.applied.trusted-person-reaches.facts]]
+id = "steps"
+label = "Steps where it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.trusted-person-reaches.facts.items]]
+code = "outcome · attestation.contact_confirmed · 1 friend contact attestation(s) close the cycle"
+note = "Who could still act afterwards: Nobody: the cycle is closed; the next comes on schedule · then: The cycle closes"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+text = "6 · +8d · A friend confirmed contact; the cycle closes"
+
+[[extra.detail.applied.trusted-person-reaches.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.applied.trusted-person-reaches.facts.items]]
+code = "confirmed"
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+text = "Someone you trust gets in touch: Contact confirmed; the cycle has closed"
+
+[[extra.detail.engine]]
+id = "attestation.contact_confirmed"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "A friend confirmed contact; the cycle closes"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 6 (+8d)"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+text = "Someone you trust gets in touch"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 8 (+8d)"
+path = "en/simulate/friend-confirmation/?step=8#s8"
+text = "A friend's confirmation closes the cycle"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = '"attestation.contact_confirmed",'
+text = "crates/gf-engine/src/eval.rs:1384"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1384"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The window elapses with verified channel health; friends are asked; Ana attests she reached the principal, which closes the cycle."
+text = "friend-confirms-contact"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friend-confirms-contact.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Ana attests no contact, then Ben attests that he reached the principal. One friend who reached them is enough: the cycle closes and nothing is released."
+text = "friends-disagree"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friends-disagree.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "The window elapses with verified channel health; the people the principal chose are asked to get in touch; her sister attests she reached her, which closes the cycle. The plan has no effect at all."
+text = "trusted-person-reaches"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/trusted-person-reaches.scenario.json"
+
+[[extra.detail.engine]]
+id = "attestation.no_contact"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "A friend attests: no contact"
+
+[[extra.detail.engine.detail.facts]]
+id = "decides"
+label = "Where it decided in the simulations"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/digital-archive-handover/?step=7#s7"
+text = "Passing a digital archive to a designated recipient"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/confidential-bundle-release/?step=7#s7"
+text = "A confidential bundle and a stand-down in the hold"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/recovery-after-lost-connection/?step=7#s7"
+text = "Recovery after a lost connection"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/no-node-agreement/?step=7#s7"
+text = "Missing node agreement leads to a pause"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+7d2h)"
+path = "en/simulate/late-reply/?step=7#s7"
+text = "A late reply stops the cycle"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 12 (+22d), 13 (+22d6h)"
+path = "en/simulate/cautious-policy/?step=12#s12"
+text = "The same silence, a more cautious rule"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 7 (+8d), 8 (+8d6h)"
+path = "en/simulate/project-handover-to-successor/?step=7#s7"
+text = "Handing a project to a named successor"
+
+[[extra.detail.engine.detail.facts.items]]
+note = "steps: 13 (+22d), 14 (+22d6h)"
+path = "en/simulate/planned-absence/?step=13#s13"
+text = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'self.ev(at, Some(k), Some(&node), "accepted", "attestation.no_contact", format!("{friend} attests no contact (basis recorded as digest only)"), Some(seq));'
+text = "crates/gf-engine/src/eval.rs:1356"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1356"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Ana attests no contact, then Ben attests that he reached the principal. One friend who reached them is enough: the cycle closes and nothing is released."
+text = "friends-disagree"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friends-disagree.scenario.json"
+
+[[extra.detail.engine]]
+id = "attestation.conflicting"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Conflicting attestations: abstention"
+
+[[extra.detail.engine.detail.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.engine.detail.facts.items]]
+code = 'self.ev(at, Some(k), Some(&node), "rejected", "attestation.conflicting", format!("{friend} attested both contact and no contact; counted as abstention and flagged"), Some(seq));'
+text = "crates/gf-engine/src/eval.rs:1349"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1349"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "Ana first attests no contact, then contact. Her answer counts as an abstention and is flagged; the quorum is indeterminate and the plan pauses."
+text = "conflicting-attestations"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conflicting-attestations.scenario.json"
+
+[[extra.detail.engine]]
+id = "evidence.rejected.not_registered_friend"
+
+[[extra.detail.engine.detail.facts]]
+id = "label"
+label = "What the engine rule means"
+source = "registry/trace.toml"
+
+[[extra.detail.engine.detail.facts.items]]
+text = "Evidence rejected"
+
+[[extra.detail.engine.detail.facts]]
+id = "expected"
+label = "Scenarios that expect it"
+source = "fixtures/scenarios/*.scenario.json"
+
+[[extra.detail.engine.detail.facts.items]]
+lang = "en"
+note = "One genuine attestation, one for another plan revision, one signed with a wrong key, one from an unregistered person: a quorum of one is no quorum."
+text = "forged-attestations"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.detail.evidence.adr.facts]]
+id = "adr"
+label = "Decision record (ADR)"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+note = "accepted · 2026-12-17"
+text = "ADR 0007 · Evidence binding, deliberate confirmation and the stand-down"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts]]
+id = "decision"
+label = "What the ADR decided"
+source = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Deliberate confirmation only"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Never confirmation"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Binding"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Host time"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Friends attest under their own identity"
+
+[[extra.detail.evidence.adr.facts.items]]
+lang = "en"
+text = "Stand-down"
+
+[[extra.detail.evidence.function.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.function.facts.items]]
+code = "fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End"
+text = "crates/gf-engine/src/eval.rs:735"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
+
+[[extra.detail.evidence.source.facts]]
+id = "code"
+label = "Where the code names it"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "attestation.conflicting"
+text = "crates/gf-engine/src/eval.rs:1349"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1349"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "attestation.no_contact"
+text = "crates/gf-engine/src/eval.rs:1356"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1356"
+
+[[extra.detail.evidence.source.facts.items]]
+code = "attestation.contact_confirmed"
+text = "crates/gf-engine/src/eval.rs:1384"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1384"
+
+[[extra.detail.evidence.source.facts]]
+id = "file"
+label = "The file"
+source = "crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.source.facts.items]]
+text = "lines: 2389 · functions: 33"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.detail.evidence.test.facts]]
+id = "signature"
+label = "The line in the code"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.test.facts.items]]
+code = "fn every_fixture_scenario_meets_its_expectation()"
+text = "crates/gf-engine/tests/semantics.rs:60"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "crates/gf-engine/tests/semantics.rs"
+source = "crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts.items]]
+text = "Tests in the file: 49"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/friend-confirms-contact.scenario.json"
+source = "fixtures/scenarios/friend-confirms-contact.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "window.elapsed_healthy, attestation.contact, attestation.contact_confirmed"
+lang = "en"
+note = "The window elapses with verified channel health; friends are asked; Ana attests she reached the principal, which closes the cycle."
+text = "The scenario expects the end: awaiting"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friend-confirms-contact.scenario.json"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/conflicting-attestations.scenario.json"
+source = "fixtures/scenarios/conflicting-attestations.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "attestation.conflicting, quorum.conflict"
+lang = "en"
+note = "Ana first attests no contact, then contact. Her answer counts as an abstention and is flagged; the quorum is indeterminate and the plan pauses."
+text = "The scenario expects the end: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conflicting-attestations.scenario.json"
+
+[[extra.detail.evidence.tests.facts]]
+id = "file"
+label = "fixtures/scenarios/forged-attestations.scenario.json"
+source = "fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.detail.evidence.tests.facts.items]]
+code = "evidence.rejected.signature_mismatch, evidence.rejected.not_registered_friend, quorum.unmet"
+lang = "en"
+note = "One genuine attestation, one for another plan revision, one signed with a wrong key, one from an unregistered person: a quorum of one is no quorum."
+text = "The scenario expects the end: paused"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "outcome · attestation.contact_confirmed · 1 friend contact attestation(s) close the cycle"
+note = "cycle 0 · +8d"
+text = "A friend confirmed contact; the cycle closes"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "confirmed"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/simulate/friend-confirmation/?step=8#s8"
+text = "None: this is the scenario's own simulation"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/friend-confirms-contact.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
+text = "plan digest"
+
+[[extra.detail.examples]]
+
+[[extra.detail.examples.facts]]
+id = "decided"
+label = "Every decision of this rule and of the example in the run"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "rejected · evidence.rejected.not_registered_friend · attestation by friend.stranger rejected: not_registered_friend"
+note = "cycle 0 · +8d"
+text = "Evidence rejected"
+
+[[extra.detail.examples.facts]]
+id = "cycles"
+label = "The run's cycles and their result"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "paused"
+text = "cycle 0"
+
+[[extra.detail.examples.facts]]
+id = "change"
+label = "Change against the scenario"
+source = "registry/rules.toml"
+
+[[extra.detail.examples.facts.items]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+text = "left out: a friend's attestation"
+
+[[extra.detail.examples.facts.items]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+text = "added: cycle 0 · +8d · a friend's attestation (friend: friend.stranger, observation: contact)"
+
+[[extra.detail.examples.facts]]
+id = "events"
+label = "Every event of the scenario"
+source = "fixtures/scenarios/trusted-person-reaches.scenario.json"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.detail.examples.facts.items]]
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.stranger, observation: contact)"
+
+[[extra.detail.examples.facts]]
+id = "digest"
+label = "Digests anyone can recompute"
+source = "gf-engine"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:78d9f2e6765fb5ad2b85aee2aea572a04afc181756dad2cda025adaaf8cf27de"
+text = "trace digest"
+
+[[extra.detail.examples.facts.items]]
+code = "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1"
+text = "plan digest"
+
+[[extra.detail.rows.authority.facts]]
+id = "speakers"
+label = "Who acted"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "friend.ana"
+path = "en/simulate/digital-archive-handover/?step=7#s7"
+text = "Ana (7×)"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "friend.ben"
+path = "en/simulate/digital-archive-handover/?step=8#s8"
+text = "Ben (6×)"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "friend.eva"
+path = "en/simulate/project-handover-to-successor/?step=7#s7"
+text = "Eva (1×)"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "friend.filip"
+path = "en/simulate/project-handover-to-successor/?step=8#s8"
+text = "Filip (1×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "intervene"
+label = "Who could still act afterwards"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+text = "Nobody: the cycle is closed; the next comes on schedule (2×)"
+
+[[extra.detail.rows.authority.facts.items]]
+path = "en/simulate/digital-archive-handover/?step=7#s7"
+text = "You (late reply or stand-down) and the registered friends (attestation) (15×)"
+
+[[extra.detail.rows.authority.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.authority.facts.items]]
+note = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
+text = "friend, trusted contact"
+
+[[extra.detail.rows.authority.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.authority"
+
+[[extra.detail.rows.authority.facts.items]]
+code = "friend-attestation · en.authority"
+text = "Who has authority"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.conditions.facts]]
+id = "said"
+label = "What the engine checked, in its own words"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "attestation.contact_confirmed · 1 friend contact attestation(s) close the cycle"
+note = "2×"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+text = "Someone you trust gets in touch · step 6"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "attestation.no_contact · friend.ana attests no contact (basis recorded as digest only)"
+note = "7×"
+path = "en/simulate/digital-archive-handover/?step=7#s7"
+text = "Passing a digital archive to a designated recipient · step 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "attestation.no_contact · friend.ben attests no contact (basis recorded as digest only)"
+note = "6×"
+path = "en/simulate/digital-archive-handover/?step=8#s8"
+text = "Passing a digital archive to a designated recipient · step 8"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "attestation.no_contact · friend.eva attests no contact (basis recorded as digest only)"
+note = "1×"
+path = "en/simulate/project-handover-to-successor/?step=7#s7"
+text = "Handing a project to a named successor · step 7"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "attestation.no_contact · friend.filip attests no contact (basis recorded as digest only)"
+note = "1×"
+path = "en/simulate/project-handover-to-successor/?step=8#s8"
+text = "Handing a project to a named successor · step 8"
+
+[[extra.detail.rows.conditions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
+text = "friend, trusted contact"
+
+[[extra.detail.rows.conditions.facts.items]]
+note = "One repetition of the plan from the challenge to its close; the `schedule` node carries the repetition, never an edge of the graph."
+text = "cycle"
+
+[[extra.detail.rows.conditions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.conditions"
+
+[[extra.detail.rows.conditions.facts.items]]
+code = "friend-attestation · en.conditions"
+text = "Conditions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.deadline.facts]]
+id = "when"
+label = "When in the cycle it decided"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 6"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+text = "Someone you trust gets in touch · step 6"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/digital-archive-handover/?step=7#s7"
+text = "Passing a digital archive to a designated recipient · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/digital-archive-handover/?step=8#s8"
+text = "Passing a digital archive to a designated recipient · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 8"
+path = "en/simulate/friend-confirmation/?step=8#s8"
+text = "A friend's confirmation closes the cycle · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/confidential-bundle-release/?step=7#s7"
+text = "A confidential bundle and a stand-down in the hold · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/confidential-bundle-release/?step=8#s8"
+text = "A confidential bundle and a stand-down in the hold · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/recovery-after-lost-connection/?step=7#s7"
+text = "Recovery after a lost connection · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/recovery-after-lost-connection/?step=8#s8"
+text = "Recovery after a lost connection · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/no-node-agreement/?step=7#s7"
+text = "Missing node agreement leads to a pause · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/no-node-agreement/?step=8#s8"
+text = "Missing node agreement leads to a pause · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +7d2h · step 7"
+path = "en/simulate/late-reply/?step=7#s7"
+text = "A late reply stops the cycle · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +22d · step 12"
+path = "en/simulate/cautious-policy/?step=12#s12"
+text = "The same silence, a more cautious rule · step 12"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +22d6h · step 13"
+path = "en/simulate/cautious-policy/?step=13#s13"
+text = "The same silence, a more cautious rule · step 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d · step 7"
+path = "en/simulate/project-handover-to-successor/?step=7#s7"
+text = "Handing a project to a named successor · step 7"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 0 · +8d6h · step 8"
+path = "en/simulate/project-handover-to-successor/?step=8#s8"
+text = "Handing a project to a named successor · step 8"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +22d · step 13"
+path = "en/simulate/planned-absence/?step=13#s13"
+text = "A planned absence: a stand-down ahead is not enough · step 13"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "cycle 1 · +22d6h · step 14"
+path = "en/simulate/planned-absence/?step=14#s14"
+text = "A planned absence: a stand-down ahead is not enough · step 14"
+
+[[extra.detail.rows.deadline.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
+text = "friend, trusted contact"
+
+[[extra.detail.rows.deadline.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.deadline.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.deadline"
+
+[[extra.detail.rows.deadline.facts.items]]
+code = "friend-attestation · en.deadline"
+text = "Time boundary"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "changes"
+label = "Scenario changes the examples try"
+source = "registry/rules.toml · registry/exceptions.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "left out: a friend's attestation"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+text = "Refuses: Evidence rejected"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "added: cycle 0 · +8d · a friend's attestation (friend: friend.stranger, observation: contact)"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+text = "Refuses: Evidence rejected"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "neighbours"
+label = "Rules that decided in the same runs"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 2"
+path = "en/rules/deliberate-confirmation/"
+text = "A deliberate confirmation closes the cycle"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 11"
+path = "en/rules/unknown-is-not-silence/"
+text = "Unknown is not silence"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 7"
+path = "en/rules/friends-quorum/"
+text = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 10"
+path = "en/rules/node-agreement/"
+text = "Node agreement on the same state"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 4"
+path = "en/rules/hold-and-stand-down/"
+text = "The hold and the stand-down"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 3"
+path = "en/rules/safe-path-to-an-effect/"
+text = "A safe path to an effect"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "Steps in these runs: 26"
+path = "en/rules/policy-proposes-host-enforces/"
+text = "The policy proposes, the host enforces"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
+text = "friend, trusted contact"
+
+[[extra.detail.rows.exceptions.facts.items]]
+note = "A friend's signed statement that they reached the principal (`contact`) or did not (`no_contact`), bound to the plan, the cycle and the challenge."
+text = "attestation"
+
+[[extra.detail.rows.exceptions.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.exceptions"
+
+[[extra.detail.rows.exceptions.facts.items]]
+code = "friend-attestation · en.exceptions"
+text = "Exceptions"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.result.facts]]
+id = "kinds"
+label = "What the engine wrote"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "outcome · attestation.contact_confirmed"
+note = "outcome"
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+text = "A friend confirmed contact; the cycle closes (2×)"
+
+[[extra.detail.rows.result.facts.items]]
+code = "accepted · attestation.no_contact"
+note = "accepted"
+path = "en/simulate/digital-archive-handover/?step=7#s7"
+text = "A friend attests: no contact (Ana) (15×)"
+
+[[extra.detail.rows.result.facts]]
+id = "ends"
+label = "How the runs ended"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+text = "Someone you trust gets in touch: Contact confirmed; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/digital-archive-handover/"
+text = "Passing a digital archive to a designated recipient: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed"
+path = "en/simulate/friend-confirmation/"
+text = "A friend's confirmation closes the cycle: Contact confirmed; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/confidential-bundle-release/"
+text = "A confidential bundle and a stand-down in the hold: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/recovery-after-lost-connection/"
+text = "Recovery after a lost connection: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "paused"
+path = "en/simulate/no-node-agreement/"
+text = "Missing node agreement leads to a pause: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "cancelled"
+path = "en/simulate/late-reply/"
+text = "A late reply stops the cycle: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts.items]]
+code = "missed → paused"
+path = "en/simulate/cautious-policy/"
+text = "The same silence, a more cautious rule: Paused: waiting for a person and a new authorized revision"
+
+[[extra.detail.rows.result.facts.items]]
+code = "effected"
+path = "en/simulate/project-handover-to-successor/"
+text = "Handing a project to a named successor: The simulated effect ran; the plan has ended"
+
+[[extra.detail.rows.result.facts.items]]
+code = "confirmed → cancelled"
+path = "en/simulate/planned-absence/"
+text = "A planned absence: a stand-down ahead is not enough: Stopped in time; the cycle has closed"
+
+[[extra.detail.rows.result.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.result.facts.items]]
+note = "The end of a cycle: `confirmed` resets the count of missed cycles, `missed` raises it."
+text = "complete"
+
+[[extra.detail.rows.result.facts.items]]
+note = "Met (`met`) when at least *k* different friends with different keys attest that they did not reach the principal."
+text = "friends' quorum (`quorum`)"
+
+[[extra.detail.rows.result.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.result"
+
+[[extra.detail.rows.result.facts.items]]
+code = "friend-attestation · en.result"
+text = "Result"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
+[[extra.detail.rows.trigger.facts]]
+id = "nodes"
+label = "Where in the plan the event arrived"
+source = "fixtures/scenarios/*.scenario.json → gf-engine"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "friends"
+note = "Escalates to registered friends and collects their signed attestations."
+path = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+text = "Friends are asked (17×)"
+
+[[extra.detail.rows.trigger.facts]]
+id = "terms"
+label = "Glossary terms in this text"
+source = "registry/glossary.toml"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "A registered person with their own key whom the plan asks whether they reached the principal when the principal does not answer."
+text = "friend, trusted contact"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "The time for which the plan waits for the principal's deliberate confirmation."
+text = "window"
+
+[[extra.detail.rows.trigger.facts.items]]
+note = "A friend's signed statement that they reached the principal (`contact`) or did not (`no_contact`), bound to the plan, the cycle and the challenge."
+text = "attestation"
+
+[[extra.detail.rows.trigger.facts]]
+id = "source"
+label = "The rule's text"
+source = "registry/rules.toml · en.trigger"
+
+[[extra.detail.rows.trigger.facts.items]]
+code = "friend-attestation · en.trigger"
+text = "Trigger"
+url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
+
 [extra.enforced.function]
 line = 735
 name = "run_cycle"
@@ -488,14 +1624,14 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 
 [[extra.guide.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 

@@ -448,7 +448,7 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
@@ -461,6 +461,13 @@ title = "Self-hosted independent nodes"
 path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
+
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-conflict-zones.webp"
+width = 768
 
 [extra.opens]
 label = "Story"
