@@ -1,0 +1,36 @@
+id: "I0473"
+milestone: "M016"
+title: "The site is served at ifever.dev, its one declared address"
+slug: "site-on-ifever-dev"
+priority: "p1"
+profile: "implementation"
+parallel_safe: false
+objective: "registry/site.toml declares https://ifever.dev/ as the site's address; every canonical, sitemap, OpenGraph, JSON-LD, llms and social-card address is derived from it; the pages workflow builds, tests and checks production at that address and refuses a build when the GitHub Pages setting names another host or path."
+why: "On 2026-12-19 the repository's GitHub Pages setting carried the custom domain ifever.dev, set outside the repository, so every https://korczis.github.io/grand-finale/ address redirected 301 to http://ifever.dev/ while every page still declared the old address, and the workflow built with configure-pages' address, which is http:// until Pages holds a certificate, under pages served over https. Asked through AskUserQuestion on 2026-12-19 (session 7760404f) \"Grand Finale: since about the last hour, the repository's GitHub Pages setting has the custom domain \\\"ifever.dev\\\" (nothing in the repository sets it). Every https://korczis.github.io/grand-finale/... address now redirects 301 to http://ifever.dev/..., but every page still declares korczis.github.io/grand-finale/ as its canonical, sitemap and og:image address, so search engines and messengers are sent round a redirect. HTTPS is not enforced yet (no certificate issued). What should happen?\", the owner answered \"Move the site to ifever.dev (Recommended)\", whose description read: \"I open a PR: base_url https://ifever.dev/, canonical/sitemap/og/JSON-LD/llms.txt derived from it, the build.json watchers and production checks pointed at it, a test that the old address redirects, then Enforce HTTPS once GitHub issues the certificate. Cost: one site-wide PR, rebases for open PRs.\""
+scope:
+  - "registry/site.toml"
+  - "site/site-kit.json"
+  - "scripts/pages-address.mjs"
+  - "scripts/pages-address.test.mjs"
+  - "scripts/site-build.mjs"
+  - "scripts/readme-index.mjs"
+  - ".github/workflows/pages.yml"
+  - "xtask/src/svg.rs"
+  - "xtask/src/site.rs"
+  - "tests/e2e/fixtures.mjs"
+  - "site/content/"
+  - "docs/"
+  - "README.md"
+  - "CONTRIBUTING.md"
+depends_on: []
+acceptance_criteria:
+  - "registry/site.toml is the one place the address is typed; site-kit.json and the pages workflow are refused when they disagree with it (scripts/pages-address.mjs, every line and branch tested)"
+  - "The built site names no other address of its own: canonical, sitemap, og:image, JSON-LD, llms.txt and the social cards' printed address are https://ifever.dev/"
+  - "The production check reads https://ifever.dev/revision.txt and runs the Playwright suite there; the old address answers with a redirect to the new one"
+  - "Enforce HTTPS is switched on in the Pages setting once a certificate exists, or the reason it cannot be (a proxy in front of the domain) is recorded"
+validation:
+  - "node --test scripts/pages-address.test.mjs, cargo test -p xtask, node scripts/site-build.mjs, npm run test:e2e"
+evidence_required:
+  - "the merged commit, https://ifever.dev/build.json serving it, and the live pages checked in a browser"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

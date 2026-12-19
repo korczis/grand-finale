@@ -91,7 +91,7 @@ Rodinná adresa vypadá jako příjmení se zavináčem. Chodí na ni faktury, z
 
 Předání domény se proto netýká jen Jany a Tomáše. Kdo může změnit, kam pošta směřuje, může si ji nechat posílat k sobě. Dostal by se k dopisům lidí, kteří o tom nerozhodovali a možná si s Tomášem zrovna nepíšou. Zprávy, které jednou odešly jinam, už nikdo nevrátí.
 
-Jana by to měla rodině říct. Nemusí vysvětlovat DNS. Stačí věta: ta adresa je moje, kdyby se mi dlouho nikdo nedovolal, převezme ji bratr, a komu to vadí, ať si důležité účty přesune jinam. O čem dalším se vyplatí mluvit včas, píše stránka o [digitálním odkazu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+Jana by to měla rodině říct. Nemusí vysvětlovat DNS. Stačí věta: ta adresa je moje, kdyby se mi dlouho nikdo nedovolal, převezme ji bratr, a komu to vadí, ať si důležité účty přesune jinam. O čem dalším se vyplatí mluvit včas, píše stránka o [digitálním odkazu](/pro-koho/digitalni-pozustalost/)."""
 id = "article-day"
 title = "Nikdo doma neví, že mu pošta chodí přes Janu"
 
@@ -99,13 +99,13 @@ title = "Nikdo doma neví, že mu pošta chodí přes Janu"
 body = """
 Za slovem „předat“ se schovávají tři různé věci a každá otevírá jinak velké dveře:
 
-- **Platit.** Tomáš hlídá prodloužení. Když to registrátor dovolí, zaplatí i bez přihlášení do Janina účtu. Nic nepokazí a [plán](/grand-finale/slovnik/#plan) k tomu není potřeba.
+- **Platit.** Tomáš hlídá prodloužení. Když to registrátor dovolí, zaplatí i bez přihlášení do Janina účtu. Nic nepokazí a [plán](/slovnik/#plan) k tomu není potřeba.
 - **Opravovat.** Smí měnit záznamy, třeba když se přestěhuje web. Tím už ale může přesměrovat i poštu celé rodiny.
-- **Rozhodovat.** Stane se držitelem. Doménu může převést, zrušit nebo nechat být. Stejně jako u [převodu repozitáře](/grand-finale/konektory/predani/predani-repozitare-nastupci/) ji pak Jana po návratu dostane zpátky, jen když bude chtít on.
+- **Rozhodovat.** Stane se držitelem. Doménu může převést, zrušit nebo nechat být. Stejně jako u [převodu repozitáře](/konektory/predani/predani-repozitare-nastupci/) ji pak Jana po návratu dostane zpátky, jen když bude chtít on.
 
 Vyber nejnižší stupeň, se kterým se rodina bez Jany delší dobu obejde. Většinou je to první, pro jistotu druhý. Třetí nech na chvíli, kdy je jasné, že se doma mění správce natrvalo.
 
-Když registrátor zná jen jediné přihlášení, bývá rozumnější [nouzový přístup ke správci hesel](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/) než heslo napsané v dopise. A co na doméně běží, patří do [příručky pro toho, kdo to převezme](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/), jinak bude Tomáš mazat záznamy podle citu."""
+Když registrátor zná jen jediné přihlášení, bývá rozumnější [nouzový přístup ke správci hesel](/konektory/predani/nouzovy-pristup-spravce-hesel/) než heslo napsané v dopise. A co na doméně běží, patří do [příručky pro toho, kdo to převezme](/konektory/predani/provozni-prirucka-infrastruktury/), jinak bude Tomáš mazat záznamy podle citu."""
 id = "article-choose"
 title = "Má bratr platit, opravovat, nebo rozhodovat?"
 
@@ -115,17 +115,17 @@ Jana má u registrátora uvedený svůj rodinný e-mail. Vypadá to samozřejmě
 
 Pozná se to za chvilku: otevři účet u registrátora a přečti si kontaktní adresu. Je-li na doméně, kterou tam spravuješ, změň ji dnes. Stejně zkontroluj účet u poskytovatele DNS.
 
-Druhé překvapení je čas. Když se servery plánu neshodnou, plán se zastaví a [zůstane stát, dokud nepodepíšeš novou verzi](/grand-finale/zpetna-vazba/plan-pozastaven/). Pro předání je to bezpečné. Doména ale na nikoho nečeká a vyprší ve svůj den. Propadlou adresu si časem může koupit cizí člověk a číst poštu, kterou tam lidé budou ze zvyku dál posílat. Prodloužení proto nikdy nesmí záviset na plánu."""
+Druhé překvapení je čas. Když se servery plánu neshodnou, plán se zastaví a [zůstane stát, dokud nepodepíšeš novou verzi](/zpetna-vazba/plan-pozastaven/). Pro předání je to bezpečné. Doména ale na nikoho nečeká a vyprší ve svůj den. Propadlou adresu si časem může koupit cizí člověk a číst poštu, kterou tam lidé budou ze zvyku dál posílat. Prodloužení proto nikdy nesmí záviset na plánu."""
 id = "article-trouble"
 title = "Klíč zamčený uvnitř domu"
 
 [[extra.article.sections]]
 body = """
-Doménu dnes plán nepředá a žádný krok u registrátora ani nesimuluje. Ukáže ti ale, jak přísná je [shoda serverů](/grand-finale/pravidla/shoda-uzlu/) před nevratným krokem. V běhu, kde [dva servery neodpovídají](/grand-finale/simulace/nedosazena-shoda-uzlu/), [přátelé](/grand-finale/slovnik/#friend) podepsali, a přesto se nepředalo nic. Samotné servery jsou také jen simulované, [provoz na vlastních strojích](/grand-finale/funkce/samohostovani/) je zatím návrh.
+Doménu dnes plán nepředá a žádný krok u registrátora ani nesimuluje. Ukáže ti ale, jak přísná je [shoda serverů](/pravidla/shoda-uzlu/) před nevratným krokem. V běhu, kde [dva servery neodpovídají](/simulace/nedosazena-shoda-uzlu/), [přátelé](/slovnik/#friend) podepsali, a přesto se nepředalo nic. Samotné servery jsou také jen simulované, [provoz na vlastních strojích](/funkce/samohostovani/) je zatím návrh.
 
 U domény začni výpisem. Příkazy `dig NS`, `dig MX` a `dig TXT` s tvou doménou ukážou, kdo spravuje záznamy, kam chodí pošta a které služby si doménu ověřily. Nejsou to všechny záznamy, celý seznam si stáhni ve správě DNS. Ke každému připiš jednou větou, k čemu je. Řádek, u kterého si nevzpomeneš, by Tomáš smazal jako první.
 
-Potom udělej skutečnou zkoušku. Až přijde příští [výzva](/grand-finale/slovnik/#challenge) k platbě, pošli ji bratrovi a nech ho jednat. Než doména vyprší, sám si u registrátora ověř, že je opravdu prodloužená. Zjistíte, jestli ví, kde se platí, a jestli pozná pravou fakturu od podvodné, která přišla od cizí firmy. Takových chodí držitelům domén dost."""
+Potom udělej skutečnou zkoušku. Až přijde příští [výzva](/slovnik/#challenge) k platbě, pošli ji bratrovi a nech ho jednat. Než doména vyprší, sám si u registrátora ověř, že je opravdu prodloužená. Zjistíte, jestli ví, kde se platí, a jestli pozná pravou fakturu od podvodné, která přišla od cizí firmy. Takových chodí držitelům domén dost."""
 id = "article-today"
 title = "Nech prodloužení jednou na bratrovi"
 

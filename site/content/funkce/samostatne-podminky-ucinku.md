@@ -748,4 +748,4 @@ step = "simulace/planovana-nepritomnost/?step=21#s21"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++
-Uzel `action` nese [účinek](/grand-finale/slovnik/#action), vlastní práh [shody serverů](/grand-finale/slovnik/#node-agreement), počet kol a [ochrannou lhůtu](/grand-finale/slovnik/#hold). Graf jednoho [cyklu](/grand-finale/slovnik/#cycle) dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v [plánu](/grand-finale/slovnik/#plan) práce.
+Uzel `action` nese [účinek](/slovnik/#action), vlastní práh [shody serverů](/slovnik/#node-agreement), počet kol a [ochrannou lhůtu](/slovnik/#hold). Graf jednoho [cyklu](/slovnik/#cycle) dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v [plánu](/slovnik/#plan) práce.

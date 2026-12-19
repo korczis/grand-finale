@@ -748,4 +748,4 @@ step = "en/simulate/planned-absence/?step=21#s21"
 title = "A planned absence: a stand-down ahead is not enough"
 watch = "The plan's nodes agree; the hold runs"
 +++
-An `action` node carries the [effect](/grand-finale/en/glossary/#action), its own node-agreement threshold, rounds and [hold](/grand-finale/en/glossary/#hold). A [cycle's](/grand-finale/en/glossary/#cycle) graph ends in one action today; fanning out into several effects with different conditions is on the roadmap.
+An `action` node carries the [effect](/en/glossary/#action), its own node-agreement threshold, rounds and [hold](/en/glossary/#hold). A [cycle's](/en/glossary/#cycle) graph ends in one action today; fanning out into several effects with different conditions is on the roadmap.

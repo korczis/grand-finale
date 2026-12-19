@@ -736,4 +736,4 @@ step = "en/simulate/planned-absence/?step=22#s22"
 title = "A planned absence: a stand-down ahead is not enough"
 watch = "The same stand-down, sent again during the hold, stops the plan and nothing is handed over."
 +++
-When you go quiet, the [plan](/grand-finale/en/glossary/#plan) first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a [hold](/grand-finale/en/glossary/#hold) runs, and your signed stop during it wins over everything else.
+When you go quiet, the [plan](/en/glossary/#plan) first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a [hold](/en/glossary/#hold) runs, and your signed stop during it wins over everything else.

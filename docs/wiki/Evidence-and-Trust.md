@@ -8,7 +8,7 @@ from `crates/gf-model/src/evidence.rs`, `crates/gf-model/src/crypto.rs` and
 > **Source.** The decision is [ADR 0007](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md).
 > In this release every log entry comes from the simulator (`source: simulator`) and is signed with
 > the published test keys.
-> The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.
+> The reader's version: [Threat model and privacy](https://ifever.dev/en/architecture/threat-model/) in Mechanisms and principles.
 
 ## Status
 
@@ -172,5 +172,5 @@ and the property test `no_release_without_the_full_path` over random noise.
 ## Related
 
 [[Glossary]] · [[Threat Model]] · [[Cycle Evaluation]] ·
-[Evidence is bound to plan, cycle, purpose and challenge](https://korczis.github.io/grand-finale/en/rules/evidence-binding/) ·
-[A deliberate confirmation closes the cycle](https://korczis.github.io/grand-finale/en/rules/deliberate-confirmation/)
+[Evidence is bound to plan, cycle, purpose and challenge](https://ifever.dev/en/rules/evidence-binding/) ·
+[A deliberate confirmation closes the cycle](https://ifever.dev/en/rules/deliberate-confirmation/)

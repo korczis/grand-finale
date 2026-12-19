@@ -12,12 +12,12 @@ alt_lang = "en"
 cli = "grand-finale simulate fixtures/scenarios/family-archive-handover.scenario.json --json"
 editor = "simulace/"
 id = "archive-handover"
-inputs = ["[Výzva](/grand-finale/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná [potvrzení](/grand-finale/slovnik/#confirmation) [přátel](/grand-finale/slovnik/#friend) „nezastihl/a jsem ji“", "Souhlas dvou ze tří serverů v prvním kole"]
+inputs = ["[Výzva](/slovnik/#challenge) každých 14 dní, na odpověď 7 dní", "Důkaz, že všechny cesty po celou dobu fungovaly", "Dvě podepsaná [potvrzení](/slovnik/#confirmation) [přátel](/slovnik/#friend) „nezastihl/a jsem ji“", "Souhlas dvou ze tří serverů v prvním kole"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Předání digitálního archivu určenému příjemci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené…"
 og_image = "social/cs/use-case-archive-handover.jpg"
-outcome = "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru [plán](/grand-finale/slovnik/#plan) eviduje, ale žádný jeho krok ho nepředává."
+outcome = "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru [plán](/slovnik/#plan) eviduje, ale žádný jeho krok ho nepředává."
 path = "scenare/predani-digitalniho-archivu/"
 readers = ["digital-legacy"]
 recipients = "Archiv dostane jen Janin bratr (v simulaci). Dcera z tohoto plánu nedostane nic: žádný jeho krok dopis nepředává a samostatné podmínky pro dopis jsou zatím jen navržené. Nikdo jiný nedostane nic."
@@ -103,7 +103,7 @@ path = "funkce/simulator/"
 title = "Simulátor s virtuálním časem"
 
 [[extra.article.questions]]
-a = "Přátelé mluví o Janě, servery o záznamu. Kdyby jeden počítač přišel o Janinu odpověď, zůstal by mu jen obraz ticha a jednal by podle něj. Proto musí nejmíň dva vidět totéž. Co se stane, když jeden z nich pracuje se starším stavem, ukazuje [obnova po ztrátě spojení](/grand-finale/scenare/obnova-po-ztrate-spojeni/)."
+a = "Přátelé mluví o Janě, servery o záznamu. Kdyby jeden počítač přišel o Janinu odpověď, zůstal by mu jen obraz ticha a jednal by podle něj. Proto musí nejmíň dva vidět totéž. Co se stane, když jeden z nich pracuje se starším stavem, ukazuje [obnova po ztrátě spojení](/scenare/obnova-po-ztrate-spojeni/)."
 q = "Proč ještě servery, když už Ana a Ben podepsali?"
 
 [[extra.article.questions]]
@@ -111,16 +111,16 @@ a = "Její zpráva se zapíše jako pozdní a archiv bratrovi nikdo nevezme. Pl�
 q = "Co když se Jana ozve ráno po předání?"
 
 [[extra.article.questions]]
-a = "Ne. Po restartu si plán celý záznam přehraje od začátku a dojde ke stejnému rozhodnutí se stejným označením, takže pozná, že už proběhlo. V [simulátoru](/grand-finale/funkce/simulator/) si to ověříš snadno: kolikrát běh pustíš, tolikrát skončí jedním předáním."
+a = "Ne. Po restartu si plán celý záznam přehraje od začátku a dojde ke stejnému rozhodnutí se stejným označením, takže pozná, že už proběhlo. V [simulátoru](/funkce/simulator/) si to ověříš snadno: kolikrát běh pustíš, tolikrát skončí jedním předáním."
 q = "Mohl by bratr dostat archiv dvakrát, třeba po restartu serveru?"
 
 [[extra.article.sections]]
 body = """
-Všimni si toho, co se v Janině běhu nestalo. Ana podepsala, po 6 hodinách přišel podpis od Bena a tím měl plán všechno, co od přátel potřeboval. Přesto se nehnul z místa. Dál nechal běžet [okno](/grand-finale/slovnik/#window) přátel až do poslední minuty.
+Všimni si toho, co se v Janině běhu nestalo. Ana podepsala, po 6 hodinách přišel podpis od Bena a tím měl plán všechno, co od přátel potřeboval. Přesto se nehnul z místa. Dál nechal běžet [okno](/slovnik/#window) přátel až do poslední minuty.
 
-Na co čekal, když třetí hlas k ničemu nepotřeboval? Na námitku. Cyril se mohl Janě dovolat poslední den a jediné jeho „zastihl jsem ji“ by oba podpisy přebilo. Stejně tak mohla odpovědět Jana. Souhlas se tu sbírá rychle, ale nesouhlas dostane celý svůj čas. Teprve když nepřišel, vyhodnotil plán [shodu přátel](/grand-finale/pravidla/shoda-pratel/) a šel dál.
+Na co čekal, když třetí hlas k ničemu nepotřeboval? Na námitku. Cyril se mohl Janě dovolat poslední den a jediné jeho „zastihl jsem ji“ by oba podpisy přebilo. Stejně tak mohla odpovědět Jana. Souhlas se tu sbírá rychle, ale nesouhlas dostane celý svůj čas. Teprve když nepřišel, vyhodnotil plán [shodu přátel](/pravidla/shoda-pratel/) a šel dál.
 
-Právě tahle chvíle odděluje předání od všech ostatních konců. Jiné [scénáře](/grand-finale/slovnik/#scenario) na tomhle webu skončí dřív, protože v nich někdo promluví nebo protože plán něco neví. Tady bylo všechno doložené a nepromluvil nikdo, kdo mohl."""
+Právě tahle chvíle odděluje předání od všech ostatních konců. Jiné [scénáře](/slovnik/#scenario) na tomhle webu skončí dřív, protože v nich někdo promluví nebo protože plán něco neví. Tady bylo všechno doložené a nepromluvil nikdo, kdo mohl."""
 id = "article-point"
 title = "Dva podpisy ležely na stole a plán čekal dál"
 
@@ -128,12 +128,12 @@ title = "Dva podpisy ležely na stole a plán čekal dál"
 body = """
 Když běh rozložíš podle toho, komu které čekání patří, přestane vypadat jako zdržování.
 
-- **Prvních 7 dní patřilo Janě.** Plán nedělal nic, jen si nechal dokládat, že cesty k ní fungují. Potřeboval aspoň dvě ze tří cest, jinak by platilo, že [neví, a tedy nesmí dál](/grand-finale/pravidla/neznamy-stav/).
+- **Prvních 7 dní patřilo Janě.** Plán nedělal nic, jen si nechal dokládat, že cesty k ní fungují. Potřeboval aspoň dvě ze tří cest, jinak by platilo, že [neví, a tedy nesmí dál](/pravidla/neznamy-stav/).
 - **Další 3 dny patřily přátelům.** Ti vědí věci, které se měřit nedají.
-- **Potom přišly na řadu servery.** Dostaly na to 1 den, stačila jim 1 hodina. Neposuzovaly Janu. Porovnaly, jestli mají všechny v záznamu totéž, aby nerozhodl ten, kterému chybí poslední zpráva. Kdyby jeden ukázal jiný stav dřív, než se dva shodnou, celé kolo propadne. O tom je pravidlo [shody serverů](/grand-finale/pravidla/shoda-uzlu/).
-- **Posledních 24 hodin patřilo zase Janě.** Je to [ochranná lhůta, ve které rozhoduje jen ona](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/).
+- **Potom přišly na řadu servery.** Dostaly na to 1 den, stačila jim 1 hodina. Neposuzovaly Janu. Porovnaly, jestli mají všechny v záznamu totéž, aby nerozhodl ten, kterému chybí poslední zpráva. Kdyby jeden ukázal jiný stav dřív, než se dva shodnou, celé kolo propadne. O tom je pravidlo [shody serverů](/pravidla/shoda-uzlu/).
+- **Posledních 24 hodin patřilo zase Janě.** Je to [ochranná lhůta, ve které rozhoduje jen ona](/pravidla/ochranna-lhuta-a-odvolani/).
 
-Pořadí není náhoda. Plán se nejdřív ptá toho, kdo ví nejvíc, a slovo mu na konci vrátí. A protože by se dalo splést i při sestavování, kontroluje se [celá cesta k předání](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/) dvakrát: před spuštěním na papíře a znovu těsně předtím, než se plán obrátí na servery."""
+Pořadí není náhoda. Plán se nejdřív ptá toho, kdo ví nejvíc, a slovo mu na konci vrátí. A protože by se dalo splést i při sestavování, kontroluje se [celá cesta k předání](/pravidla/bezpecna-cesta-k-ucinku/) dvakrát: před spuštěním na papíře a znovu těsně předtím, než se plán obrátí na servery."""
 id = "article-reasons"
 title = "Komu patřil který den"
 
@@ -143,7 +143,7 @@ Cyril neodpověděl. Třeba žádost přehlédl, třeba mu bylo hloupé psát �
 
 Ana s Benem podepsali pravdu a dál už nic neslyšeli. Nikdo po nich už nic nechtěl, a tak se ani nedozvědí, že právě jejich dva podpisy stačily. Není to maličkost. Kdo si myslí, že jeho hlas je jeden z mnoha, shání méně důkladně než ten, kdo ví, že může být poslední. Řekni jim to proto předem ty.
 
-Jana od první výzvy až do konce nedostala v tomhle běhu nic nového. Popis [zprávy o začátku ochranné lhůty](/grand-finale/zpetna-vazba/ochranna-lhuta-bezi/) na webu najdeš, dnešní verze ji ale neposílá. Kdo tedy odloží první výzvu se slovy „odpovím zítra“, ten by na další upozornění čekal marně.
+Jana od první výzvy až do konce nedostala v tomhle běhu nic nového. Popis [zprávy o začátku ochranné lhůty](/zpetna-vazba/ochranna-lhuta-bezi/) na webu najdeš, dnešní verze ji ale neposílá. Kdo tedy odloží první výzvu se slovy „odpovím zítra“, ten by na další upozornění čekal marně.
 
 Bratr před předáním nevěděl o ničem. Potom v simulaci dostal archiv a k němu jen obecný důvod, bez jmen těch, kdo podepsali. A dcera? Té plán neřekl vůbec nic, ani že dopis pro ni existuje. Že ho někde má hledat, by se dozvěděla jedině od Jany."""
 id = "article-seen"
@@ -151,9 +151,9 @@ title = "Co si asi myslel Cyril"
 
 [[extra.article.sections]]
 body = """
-Konců, které by vyšly jinak, je spousta a skoro všechny začínají u Jany. Kód opsaný z SMS kdykoli před koncem [ochranné lhůty](/grand-finale/slovnik/#hold) by předání zrušil. Jak to vypadá, když se člověk vrátí až v ní, ukazuje [Petra s důvěrným balíkem](/grand-finale/scenare/predani-duverneho-balicku/). Stačil by i jediný přítel s opačnou zprávou: to je příběh, ve kterém [Ana Janě zavolá](/grand-finale/scenare/potvrzeni-pritelem/).
+Konců, které by vyšly jinak, je spousta a skoro všechny začínají u Jany. Kód opsaný z SMS kdykoli před koncem [ochranné lhůty](/slovnik/#hold) by předání zrušil. Jak to vypadá, když se člověk vrátí až v ní, ukazuje [Petra s důvěrným balíkem](/scenare/predani-duverneho-balicku/). Stačil by i jediný přítel s opačnou zprávou: to je příběh, ve kterém [Ana Janě zavolá](/scenare/potvrzeni-pritelem/).
 
-Nejzajímavější je ale změna, které by si zvenku nikdo nevšiml. Nech všechno stejné, i oba podpisy, a vyměň jen pravidlo, podle kterého plán postupuje. [Opatrnější pravidlo](/grand-finale/scenare/opatrna-politika/) se po prvním zmeškání přátel vůbec neptá. Když na ně dojde, chce souhlas úplně všech. Podpisy od Any a Bena by v něm nestačily a Cyrilovo mlčení by plán zastavilo.
+Nejzajímavější je ale změna, které by si zvenku nikdo nevšiml. Nech všechno stejné, i oba podpisy, a vyměň jen pravidlo, podle kterého plán postupuje. [Opatrnější pravidlo](/scenare/opatrna-politika/) se po prvním zmeškání přátel vůbec neptá. Když na ně dojde, chce souhlas úplně všech. Podpisy od Any a Bena by v něm nestačily a Cyrilovo mlčení by plán zastavilo.
 
 Žádné z obou pravidel není to správné. Janino dojde k cíli i tehdy, když jeden přítel zrovna nereaguje. To opatrné se radši zastaví, i kdyby měl archiv zůstat zamčený. Vybíráš si, která z těch dvou možností by ti vadila víc."""
 id = "article-otherwise"
@@ -161,13 +161,13 @@ title = "Stejné ticho, stejné podpisy, jiný konec"
 
 [[extra.article.sections]]
 body = """
-Na jednu věc se snadno zapomene: předáním Janin plán končí. Žádná další výzva neodejde, přátelé se už nikdy nezeptají a dopis pro dceru v něm zůstane ležet. Dnešní plán zvládne jeden cíl. [Vlastní podmínky pro každou věc](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím jen navržené, a tak má dopis dostat svůj vlastní plán, nebo ještě lépe obyčejnou obálku.
+Na jednu věc se snadno zapomene: předáním Janin plán končí. Žádná další výzva neodejde, přátelé se už nikdy nezeptají a dopis pro dceru v něm zůstane ležet. Dnešní plán zvládne jeden cíl. [Vlastní podmínky pro každou věc](/funkce/samostatne-podminky-ucinku/) jsou zatím jen navržené, a tak má dopis dostat svůj vlastní plán, nebo ještě lépe obyčejnou obálku.
 
-Pak se podívej na čísla. [Výzvy po 14 dnech](/grand-finale/funkce/pravidelne-vyzvy/) a okno na 7 dní sedí někomu, kdo je skoro pořád k zastižení. Když jezdíš na dlouhé cesty bez telefonu, natáhni nejdřív svoje okno a teprve potom [čekání na přátele](/grand-finale/funkce/eskalace-a-ochranna-lhuta/). Obráceně bys jen nechal tři lidi déle hledat.
+Pak se podívej na čísla. [Výzvy po 14 dnech](/funkce/pravidelne-vyzvy/) a okno na 7 dní sedí někomu, kdo je skoro pořád k zastižení. Když jezdíš na dlouhé cesty bez telefonu, natáhni nejdřív svoje okno a teprve potom [čekání na přátele](/funkce/eskalace-a-ochranna-lhuta/). Obráceně bys jen nechal tři lidi déle hledat.
 
 Počítej i s tím, co v běhu vidět není. Jana tu přestala odpovídat zrovna ve chvíli, kdy výzva odešla. Kdyby se odmlčela až den po své odpovědi, čekalo by se nejdřív na příští výzvu a celá cesta by začala teprve potom. K bratrovi by se archiv dostal až za několik týdnů. Pro fotky je to v pořádku. Pro číslo pojistky nebo klíč od sklepa, kde teče voda, rozhodně ne. Takové věci ať má bratr rovnou.
 
-Janin archiv je vymyšlený a její bratr nic nedostal, celé předání je jen simulace. Právě proto má smysl [projít si ho krok za krokem](/grand-finale/simulace/predani-digitalniho-archivu/). U každého čekání si odpověz, kde bys v tu dobu byl ty a co by ti bránilo odpovědět. Jestli tě nenapadne nic obyčejného, třeba hory nebo rozbitý mobil, máš čas nastavený rozumně."""
+Janin archiv je vymyšlený a její bratr nic nedostal, celé předání je jen simulace. Právě proto má smysl [projít si ho krok za krokem](/simulace/predani-digitalniho-archivu/). U každého čekání si odpověz, kde bys v tu dobu byl ty a co by ti bránilo odpovědět. Jestli tě nenapadne nic obyčejného, třeba hory nebo rozbitý mobil, máš čas nastavený rozumně."""
 id = "article-yours"
 title = "Po předání už plán nepokračuje"
 

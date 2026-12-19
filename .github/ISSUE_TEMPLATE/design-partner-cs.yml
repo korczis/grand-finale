@@ -37,7 +37,7 @@ body:
     id: tried
     attributes:
       label: Zkusil(a) sis simulaci? Co v ní chybělo nebo nebylo jasné?
-      description: https://korczis.github.io/grand-finale/pro-koho/spravci-a-zakladatele/
+      description: https://ifever.dev/pro-koho/spravci-a-zakladatele/
   - type: checkboxes
     id: public
     attributes:

@@ -721,4 +721,4 @@ step = "en/simulate/evening-walk-home/?step=7#s7"
 title = "An evening walk home: one notice and nothing more"
 watch = "The plan's nodes agree; the hold runs"
 +++
-The simulator answers only what the runtime actually published ([challenges](/grand-finale/en/glossary/#challenge), escalations, rounds), signs with the published [test keys](/grand-finale/en/glossary/#test-key) and orders entries by receive time. The evaluator is a pure function `evaluate(plan, log, now)`.
+The simulator answers only what the runtime actually published ([challenges](/en/glossary/#challenge), escalations, rounds), signs with the published [test keys](/en/glossary/#test-key) and orders entries by receive time. The evaluator is a pure function `evaluate(plan, log, now)`.

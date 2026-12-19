@@ -86,24 +86,24 @@ a = "Technicky by mohl, ale nedávej mu to. Jestli se bojíš cizích očí, dat
 q = "Může postup smazat data, aby se k nim nikdo nedostal?"
 
 [[extra.article.questions]]
-a = "V jednom plánu ne, [cyklus](/grand-finale/slovnik/#cycle) dnes končí nejvýš jedním [účinkem](/grand-finale/slovnik/#action) a po něm plán skončí. Zprávu pro uživatele proto napiš předem a dej ji přímo do kroku jako text na stránce, která zůstane místo služby."
+a = "V jednom plánu ne, [cyklus](/slovnik/#cycle) dnes končí nejvýš jedním [účinkem](/slovnik/#action) a po něm plán skončí. Zprávu pro uživatele proto napiš předem a dej ji přímo do kroku jako text na stránce, která zůstane místo služby."
 q = "Dá se naplánovat nejdřív zpráva a potom vypnutí?"
 
 [[extra.article.sections]]
 body = """
 Řekněme, že provozuješ kurzy na internetu a jednou večer napíšeš krok: web přestane prodávat nové předplatné. Funguje, vyzkoušíš ho a uklidíš. Od té chvíle se ho nikdo nedotkne, protože přece není proč.
 
-Jenže ty dál pracuješ. Ve středu přejmenuješ server. Za měsíc vyměníš platební bránu. Na podzim rozdělíš web na dva. Pokaždé upravíš všechno, co se ozve chybou, a krok neřekne nic. Neběží, tak jak by se ozval. Až by ho [plán](/grand-finale/slovnik/#plan) jednou spustil, zavřel by prodej na adrese, na které už dávno nic není.
+Jenže ty dál pracuješ. Ve středu přejmenuješ server. Za měsíc vyměníš platební bránu. Na podzim rozdělíš web na dva. Pokaždé upravíš všechno, co se ozve chybou, a krok neřekne nic. Neběží, tak jak by se ozval. Až by ho [plán](/slovnik/#plan) jednou spustil, zavřel by prodej na adrese, na které už dávno nic není.
 
-Spící postup proto potřebuje budík, obyčejný záznam v kalendáři. Po každé větší změně ho pusť nanečisto a koukni, co by udělal. Kdyby se musel změnit i popis v plánu, [nestačí ho přepsat, musíš ho podepsat](/grand-finale/pravidla/autorizovana-revize/). V běžném týdnu o něm zákazníci nevědí. Ty bys ale měl vědět, kdy naposledy prošel zkouškou, a kdo jiný by to poznal, kdyby ne."""
+Spící postup proto potřebuje budík, obyčejný záznam v kalendáři. Po každé větší změně ho pusť nanečisto a koukni, co by udělal. Kdyby se musel změnit i popis v plánu, [nestačí ho přepsat, musíš ho podepsat](/pravidla/autorizovana-revize/). V běžném týdnu o něm zákazníci nevědí. Ty bys ale měl vědět, kdy naposledy prošel zkouškou, a kdo jiný by to poznal, kdyby ne."""
 id = "article-day"
 title = "Krok spí, systém kolem něj ne"
 
 [[extra.article.sections]]
 body = """
-Když na tuhle otázku nemáš dobrou odpověď, nedávej to stroji. Člověk se zarazí, když uvidí na stole rozdělanou objednávku. Postup ne. Dobré důvody existují dva: nikdo jiný k systému nemá přístup, nebo by čekání na člověka každý den zvětšovalo škodu. Jinak je lepší [předat provoz kolegovi](/grand-finale/konektory/predani/provozni-predani/) a nechat rozhodnutí na něm.
+Když na tuhle otázku nemáš dobrou odpověď, nedávej to stroji. Člověk se zarazí, když uvidí na stole rozdělanou objednávku. Postup ne. Dobré důvody existují dva: nikdo jiný k systému nemá přístup, nebo by čekání na člověka každý den zvětšovalo škodu. Jinak je lepší [předat provoz kolegovi](/konektory/predani/provozni-predani/) a nechat rozhodnutí na něm.
 
-Když má krok udělat cizí systém, třeba krizový protokol organizace, podívej se na [podepsanou zprávu ven](/grand-finale/konektory/predani/webhook-externiho-workflow/). Plán jen oznámí, co nastalo, a druhá strana se rozhodne podle svého. A když těch kroků potřebuješ celou řadu, hledáš [postup obnovy](/grand-finale/konektory/predani/spusteni-postupu-obnovy/).
+Když má krok udělat cizí systém, třeba krizový protokol organizace, podívej se na [podepsanou zprávu ven](/konektory/predani/webhook-externiho-workflow/). Plán jen oznámí, co nastalo, a druhá strana se rozhodne podle svého. A když těch kroků potřebuješ celou řadu, hledáš [postup obnovy](/konektory/predani/spusteni-postupu-obnovy/).
 
 Teď k ceně. Spuštění zasáhne lidi, kteří o plánu nikdy neslyšeli. Zákazník zaplatil a služba neběží. Autor si na tvém serveru nechal texty a jiné kopie nemá. Vypnutí mu můžeš vysvětlit, smazání ne. Vybírej proto krok, který přestane přijímat nové závazky, a nesahej na to, co už lidem patří."""
 id = "article-choose"
@@ -115,7 +115,7 @@ Krok proběhl, služba se zastavila, výsledek zní „hotovo“. O chvíli pozd
 
 Horší sourozenec téhož je vypnutí napůl. Web už nic neprodává, ale platební brána dál každý měsíc strhává předplatné za službu, která nejede. Tobě to nikdo neřekne, protože stížnosti chodí do schránky, kterou nikdo neotvírá. Takové peníze se vrátit dají, důvěra hůř.
 
-Obojí najdeš zkouškou na kopii, pokud v ní necháš zapnuté i všechno okolo. Nekoukej jen na to, jestli se krok povedl. Přijď se podívat druhý den a zeptej se, co běží a komu se strhly peníze. A počítej s tím, že [plán krok neopakuje](/grand-finale/temata/bezpecne-predani/) ani tehdy, když uvázne v půlce. Než skončí [ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), zastavíš ho jedním podpisem nebo kódem z [výzvy](/grand-finale/slovnik/#challenge). Potom už pomůže jen člověk, který ví, co má dělat ručně."""
+Obojí najdeš zkouškou na kopii, pokud v ní necháš zapnuté i všechno okolo. Nekoukej jen na to, jestli se krok povedl. Přijď se podívat druhý den a zeptej se, co běží a komu se strhly peníze. A počítej s tím, že [plán krok neopakuje](/temata/bezpecne-predani/) ani tehdy, když uvázne v půlce. Než skončí [ochranná lhůta](/pravidla/ochranna-lhuta-a-odvolani/), zastavíš ho jedním podpisem nebo kódem z [výzvy](/slovnik/#challenge). Potom už pomůže jen člověk, který ví, co má dělat ručně."""
 id = "article-trouble"
 title = "Vypnul službu a hlídač ji zase zapnul"
 
@@ -125,7 +125,7 @@ Tenhle konektor je jen návrh. Dnešní verze plány jen simuluje a žádný pos
 
 Druhá užitečná věc je vypínač pro člověka. Jedno tlačítko, kterým kolega zastaví prodej, a krátký návod vedle něj. Použiješ ho při výpadku brány, při útoku i na dovolené, a plán k tomu nepotřebuješ. Dost možná zjistíš, že ti tlačítko a dobrý kolega stačí.
 
-Pak si prohlédni běh, ve kterém [servery nenajdou shodu](/grand-finale/simulace/nedosazena-shoda-uzlu/). Všechno ostatní je splněné a stejně se nic nestane. U nevratného kroku je to správný konec. Zkus si ale představit, že na něj někdo čeká, protože mu neběží výplaty. Kdo by mu zavolal? Plán to neudělá, [po zastavení mlčí](/grand-finale/zpetna-vazba/plan-pozastaven/). A jestli chceš, aby pravidlo pro spuštění bylo přísnější než ve vzoru, podívej se, [co smí tvoje vlastní pravidlo](/grand-finale/temata/vlastni-pravidla/)."""
+Pak si prohlédni běh, ve kterém [servery nenajdou shodu](/simulace/nedosazena-shoda-uzlu/). Všechno ostatní je splněné a stejně se nic nestane. U nevratného kroku je to správný konec. Zkus si ale představit, že na něj někdo čeká, protože mu neběží výplaty. Kdo by mu zavolal? Plán to neudělá, [po zastavení mlčí](/zpetna-vazba/plan-pozastaven/). A jestli chceš, aby pravidlo pro spuštění bylo přísnější než ve vzoru, podívej se, [co smí tvoje vlastní pravidlo](/temata/vlastni-pravidla/)."""
 id = "article-today"
 title = "Nauč krok říkat, co by udělal"
 

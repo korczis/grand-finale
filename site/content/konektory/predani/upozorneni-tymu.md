@@ -88,19 +88,19 @@ q = "Má se ve zprávě psát, kdo mě nezastihl?"
 body = """
 V kanceláři je prázdná židle vidět. V týmu, kde každý pracuje odjinud, vypadá chybějící člověk stejně jako člověk, který se konečně soustředí. V pondělí neodpoví na otázku, v úterý ho někdo omluví, protože má asi dovolenou. Ve čtvrtek se zjistí, že zakázka leží.
 
-V takovém týmu nechybí starost, chybí dohoda, kdo se má ptát. Každý si něčeho všiml a každý předpokládal, že to ví vedoucí. Upozornění od [plánu](/grand-finale/slovnik/#plan) by z toho udělalo jednu jasnou věc pro jednoho člověka.
+V takovém týmu nechybí starost, chybí dohoda, kdo se má ptát. Každý si něčeho všiml a každý předpokládal, že to ví vedoucí. Upozornění od [plánu](/slovnik/#plan) by z toho udělalo jednu jasnou věc pro jednoho člověka.
 
-Může vypadat třeba takhle: „Neposílej to dál. Vít se neozval svému plánu a jeho [přátelé](/grand-finale/slovnik/#friend) ho nezastihli. Nevíme proč a nic z toho nevyvozujeme. Převezmi prosím jeho službu a zavolej Evě, ta je v kontaktu s rodinou.“ Nic víc v ní být nemá. Na stejné střídmosti stojí [upozornění pro Mainu sestru](/grand-finale/scenare/vecerni-cesta-domu/), jen je určené domů, a ne do práce. V běžném týdnu nevidí tým ani jedno z toho a Vít prostě odpovídá."""
+Může vypadat třeba takhle: „Neposílej to dál. Vít se neozval svému plánu a jeho [přátelé](/slovnik/#friend) ho nezastihli. Nevíme proč a nic z toho nevyvozujeme. Převezmi prosím jeho službu a zavolej Evě, ta je v kontaktu s rodinou.“ Nic víc v ní být nemá. Na stejné střídmosti stojí [upozornění pro Mainu sestru](/scenare/vecerni-cesta-domu/), jen je určené domů, a ne do práce. V běžném týdnu nevidí tým ani jedno z toho a Vít prostě odpovídá."""
 id = "article-day"
 title = "V týmu na dálku si ticha nikdo nevšimne"
 
 [[extra.article.sections]]
 body = """
-Podle toho vybírej příjemce. Kolega, který může převzít službu, zavolat rodině nebo odložit uzávěrku, do seznamu patří. Kolega, který by se jen lekl, ne. Jestli potřebuješ, aby o tom věděl celý [kanál](/grand-finale/slovnik/#channel), je na to [zpráva do společného kanálu](/grand-finale/konektory/predani/oznameni-tymu/). Ta se ale dostane ke každému, kdo v něm zrovna je, i k externistovi. A když má někdo zvednout telefon a hledat tě, není to práce pro tým, nýbrž [prosba nouzovému kontaktu](/grand-finale/konektory/predani/nouzova-eskalace/).
+Podle toho vybírej příjemce. Kolega, který může převzít službu, zavolat rodině nebo odložit uzávěrku, do seznamu patří. Kolega, který by se jen lekl, ne. Jestli potřebuješ, aby o tom věděl celý [kanál](/slovnik/#channel), je na to [zpráva do společného kanálu](/konektory/predani/oznameni-tymu/). Ta se ale dostane ke každému, kdo v něm zrovna je, i k externistovi. A když má někdo zvednout telefon a hledat tě, není to práce pro tým, nýbrž [prosba nouzovému kontaktu](/konektory/predani/nouzova-eskalace/).
 
-Nečekej, že tým bude vědět první. Vlastní text smí plán v dnešní verzi poslat až po stejné cestě jako dokument. Ve vzorovém plánu to znamená 7 dní ticha, podpisy dvou ze tří přátel a [shodu serverů](/grand-finale/slovnik/#node-agreement). Potom ještě běží [ochranná lhůta](/grand-finale/slovnik/#hold). Bez přátel se obejde jen soukromé upozornění s pevným zněním, jaké má Mai.
+Nečekej, že tým bude vědět první. Vlastní text smí plán v dnešní verzi poslat až po stejné cestě jako dokument. Ve vzorovém plánu to znamená 7 dní ticha, podpisy dvou ze tří přátel a [shodu serverů](/slovnik/#node-agreement). Potom ještě běží [ochranná lhůta](/slovnik/#hold). Bez přátel se obejde jen soukromé upozornění s pevným zněním, jaké má Mai.
 
-Navíc [jeden cyklus udělá nejvýš jednu věc](/grand-finale/funkce/samostatne-podminky-ucinku/). Upozornit tým a později předat provoz v jednom plánu dnes nejde, potřebuješ dva. Pro výpadek služby v noci se tohle nehodí vůbec, tam má pípnout dohled."""
+Navíc [jeden cyklus udělá nejvýš jednu věc](/funkce/samostatne-podminky-ucinku/). Upozornit tým a později předat provoz v jednom plánu dnes nejde, potřebuješ dva. Pro výpadek služby v noci se tohle nehodí vůbec, tam má pípnout dohled."""
 id = "article-choose"
 title = "Kdo z nich smí hned něco udělat?"
 
@@ -108,9 +108,9 @@ title = "Kdo z nich smí hned něco udělat?"
 body = """
 Zpráva dorazí třem lidem. Jeden z nich má o tebe starost, a tak ji pošle do skupiny s dotazem, jestli někdo něco neví. Odtud ji někdo vyfotí. Večer to ví zákazník a druhý den se ptá tvoje dospívající dcera, proč o tom píše cizí člověk na síti.
 
-Nikdo z nich nechtěl ublížit. A ty možná sedíš ve vlaku bez signálu, nebo řešíš něco, co je jen tvoje: léčbu, rozchod, pohovor jinde. Po návratu o tobě celá firma mluví a nejde to vzít zpět. Zprávu můžeš zastavit, dokud [neskončí ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Na to, co si z ní lidé dopovědí, už nedosáhneš.
+Nikdo z nich nechtěl ublížit. A ty možná sedíš ve vlaku bez signálu, nebo řešíš něco, co je jen tvoje: léčbu, rozchod, pohovor jinde. Po návratu o tobě celá firma mluví a nejde to vzít zpět. Zprávu můžeš zastavit, dokud [neskončí ochranná lhůta](/pravidla/ochranna-lhuta-a-odvolani/). Na to, co si z ní lidé dopovědí, už nedosáhneš.
 
-Proto testuj text na tom nejhorším čtenáři. Představ si ho vytištěný u výtahu: prozrazuje, kde jsi, s kým mluvíš nebo co se asi děje? Pak ho zkrať. Kdo pracuje v místech, kde může taková věta někoho ohrozit, ať si přečte i stránku o práci [v oblastech, kde padá spojení](/grand-finale/pro-koho/konfliktni-oblasti/). Tam je každé slovo navíc riziko pro lidi, kteří o plánu nevědí."""
+Proto testuj text na tom nejhorším čtenáři. Představ si ho vytištěný u výtahu: prozrazuje, kde jsi, s kým mluvíš nebo co se asi děje? Pak ho zkrať. Kdo pracuje v místech, kde může taková věta někoho ohrozit, ať si přečte i stránku o práci [v oblastech, kde padá spojení](/pro-koho/konfliktni-oblasti/). Tam je každé slovo navíc riziko pro lidi, kteří o plánu nevědí."""
 id = "article-trouble"
 title = "Kolega to v dobrém přepošle"
 
@@ -120,7 +120,7 @@ Plán dnes do žádného týmového nástroje nic neposílá, jen simuluje. Text
 
 Stejný rozhovor rovnou vyřeší i obyčejnou nemoc. Dohodněte se, do kdy se kdo ráno ohlásí, kdo se zeptá, když se neohlásí, a kdy se volá domů. Na tohle plán nečeká a nikdy by to nezvládl dost rychle.
 
-Nakonec si projděte [běh s rodinným archivem](/grand-finale/simulace/predani-digitalniho-archivu/) a místo předání si představte svou zprávu. Všimněte si, jak dlouhá cesta k ní vede. Kolik toho tým stihne poznat sám ještě před ní? Jestli skoro všechno, upozornění nepotřebujete a stačí ta dohoda o ránu. Jak si podobnou zkoušku připravit pořádně, popisuje lekce o [nacvičení plánu](/grand-finale/akademie/zkouska-a-revize/)."""
+Nakonec si projděte [běh s rodinným archivem](/simulace/predani-digitalniho-archivu/) a místo předání si představte svou zprávu. Všimněte si, jak dlouhá cesta k ní vede. Kolik toho tým stihne poznat sám ještě před ní? Jestli skoro všechno, upozornění nepotřebujete a stačí ta dohoda o ránu. Jak si podobnou zkoušku připravit pořádně, popisuje lekce o [nacvičení plánu](/akademie/zkouska-a-revize/)."""
 id = "article-today"
 title = "Pošli tu zprávu sám, a s nadpisem zkouška"
 

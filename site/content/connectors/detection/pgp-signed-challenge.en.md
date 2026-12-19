@@ -84,29 +84,29 @@ q = "What should I do if I lose the key while travelling?"
 body = """
 A signed answer is ordinary text. The check-in stands at the top, and below it a clump of letters that looks like a broken message. Ondra makes it at his desk when his token blinks, and sends it by mail. In a normal week that is all, and it takes about as long as replying to an invitation.
 
-The difference shows on days that are not normal. The hotel lets only some pages through, the mail does not connect, the phone is charging on another floor. Ondra takes the same block and puts it on a colleague's memory stick. The colleague pastes it into the [plan's](/grand-finale/en/glossary/#plan) page once they have a connection. They need neither his password nor his key. They carry a sealed letter and cannot add a word to it.
+The difference shows on days that are not normal. The hotel lets only some pages through, the mail does not connect, the phone is charging on another floor. Ondra takes the same block and puts it on a colleague's memory stick. The colleague pastes it into the [plan's](/en/glossary/#plan) page once they have a connection. They need neither his password nor his key. They carry a sealed letter and cannot add a word to it.
 
-One thing cannot be prepared ahead. You can only sign a check-in that already exists. A stock of answers for the whole summer would not help, because [each belongs to a single check-in](/grand-finale/en/rules/evidence-binding/). So Ondra first has to read somehow what the plan is asking, and only then work out which way to send it back."""
+One thing cannot be prepared ahead. You can only sign a check-in that already exists. A stock of answers for the whole summer would not help, because [each belongs to a single check-in](/en/rules/evidence-binding/). So Ondra first has to read somehow what the plan is asking, and only then work out which way to send it back."""
 id = "article-day"
 title = "A few lines that fit on a slip of paper"
 
 [[extra.article.sections]]
 body = """
-If you do, you probably do not need PGP. Somebody who always answers from the same desk into the same repository gets the same proof from a [signed commit](/grand-finale/en/connectors/detection/signed-git-commit/) and has nothing to copy. Somebody who always has a phone and an open web at hand will be happier with a [passkey](/grand-finale/en/connectors/detection/passkey-check-in/). PGP earns its place where you do not know the route and where somebody may bar it.
+If you do, you probably do not need PGP. Somebody who always answers from the same desk into the same repository gets the same proof from a [signed commit](/en/connectors/detection/signed-git-commit/) and has nothing to copy. Somebody who always has a phone and an open web at hand will be happier with a [passkey](/en/connectors/detection/passkey-check-in/). PGP earns its place where you do not know the route and where somebody may bar it.
 
 You pay for it as you go. The key has a date after which it stops being valid, it needs a backup, and a certificate in case you lose it. Those who come back to it once a year learn it anew each time. And mail can spoil a properly signed text as well: the program only has to wrap the lines or turn the text into a formatted message, and the signature no longer fits.
 
-A signature is a business card too. A public key usually carries your name and e-mail address. Whoever catches the message on its way cannot change it, but they learn who is answering. A journalist who signs their articles anyway need not mind. For somebody who wants to stay out of sight, it is a reason to start with the page for [whistleblowers](/grand-finale/en/for/whistleblowers/) and to leave the key with their name at home."""
+A signature is a business card too. A public key usually carries your name and e-mail address. Whoever catches the message on its way cannot change it, but they learn who is answering. A journalist who signs their articles anyway need not mind. For somebody who wants to stay out of sight, it is a reason to start with the page for [whistleblowers](/en/for/whistleblowers/) and to leave the key with their name at home."""
 id = "article-choose"
 title = "Do you know the route in advance?"
 
 [[extra.article.sections]]
 body = """
-Go back to the colleague with the memory stick. Ondra signed on Tuesday, the colleague found a connection on Saturday. In the sample plan the [window](/grand-finale/en/glossary/#window) is open for 7 days, so the answer is valid and the [cycle closes](/grand-finale/en/glossary/#complete). But what does it really prove? That Ondra was able to sign on Tuesday. Of the time in between the signature says nothing, and the plan cannot tell, because it knows only when the answer was received.
+Go back to the colleague with the memory stick. Ondra signed on Tuesday, the colleague found a connection on Saturday. In the sample plan the [window](/en/glossary/#window) is open for 7 days, so the answer is valid and the [cycle closes](/en/glossary/#complete). But what does it really prove? That Ondra was able to sign on Tuesday. Of the time in between the signature says nothing, and the plan cannot tell, because it knows only when the answer was received.
 
-A signed block behaves like cash. Whoever holds it decides when to use it. They may forget it in a jacket while the plan starts asking [friends](/grand-finale/en/glossary/#friend). They may also hide it on purpose and bring it out after the deadline. It still works then: a [valid answer after the window](/grand-finale/en/use-cases/late-reply/) stops the [cycle](/grand-finale/en/glossary/#cycle) until the [hold](/grand-finale/en/glossary/#hold) ends. Luckily it is no use for the next check-in.
+A signed block behaves like cash. Whoever holds it decides when to use it. They may forget it in a jacket while the plan starts asking [friends](/en/glossary/#friend). They may also hide it on purpose and bring it out after the deadline. It still works then: a [valid answer after the window](/en/use-cases/late-reply/) stops the [cycle](/en/glossary/#cycle) until the [hold](/en/glossary/#hold) ends. Luckily it is no use for the next check-in.
 
-So tell your courier by when the block must be sent, and ask them to let you know. If you hear nothing, send another signature by another route. Two valid answers to the same check-in do no harm. And do not just ask yourself whether you have signed. Ask whether there is a [receipt for the answer](/grand-finale/en/feedback/confirmation-receipt/), because only that means you are done."""
+So tell your courier by when the block must be sent, and ask them to let you know. If you hear nothing, send another signature by another route. Two valid answers to the same check-in do no harm. And do not just ask yourself whether you have signed. Ask whether there is a [receipt for the answer](/en/feedback/confirmation-receipt/), because only that means you are done."""
 id = "article-trouble"
 title = "An answer in somebody else's pocket"
 
@@ -116,7 +116,7 @@ The plan cannot check a PGP signature yet, nor is it among the ways that today's
 
 Sign a short sentence and send it to a friend twice: in the body of an e-mail and as an attachment. Have them check both. Quite possibly only the attachment passes, because something reformatted the body on the way. Then try the same by chat. After half an evening you know which route leaves the text unharmed, and that is exactly the knowledge you cannot catch up on in a hotel. The basics of safe communication are explained in plain words in the [digital self-defence guide by EFF](https://ssd.eff.org/).
 
-Finally play the [answers forged for Petra](/grand-finale/en/simulate/forged-replies/). Look out for the attempt with an old but genuine answer: it is that hidden block, brought out a cycle later. What the plan concludes from such a [trace](/grand-finale/en/glossary/#trace) and what it does not is taken apart in the topic of [evidence and signatures](/grand-finale/en/topics/evidence-and-signatures/)."""
+Finally play the [answers forged for Petra](/en/simulate/forged-replies/). Look out for the attempt with an old but genuine answer: it is that hidden block, brought out a cycle later. What the plan concludes from such a [trace](/en/glossary/#trace) and what it does not is taken apart in the topic of [evidence and signatures](/en/topics/evidence-and-signatures/)."""
 id = "article-today"
 title = "A letter that has to survive the journey"
 
