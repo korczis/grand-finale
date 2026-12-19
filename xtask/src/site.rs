@@ -142,7 +142,7 @@ struct HowText {
     intro: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct Faq {
     id: String,
@@ -152,6 +152,9 @@ struct Faq {
     rules: Vec<String>,
     #[serde(default)]
     features: Vec<String>,
+    /// An answer about the law: it links its source in each language.
+    #[serde(default)]
+    legal: bool,
     cs: Qa,
     en: Qa,
 }
@@ -240,6 +243,10 @@ struct Audience {
     /// protects no one yet.
     #[serde(default)]
     at_risk: bool,
+    /// The people the project looks for as design partners first (ADR 0013): their page carries
+    /// the call.
+    #[serde(default)]
+    partner: bool,
     /// The story's made-up character, named on the hub's card beside the persona.
     name: String,
     cs: AudienceText,
@@ -1274,6 +1281,37 @@ impl Ctx<'_> {
     }
 }
 
+/// The words by which a text says that Grand Finale or a plan is a will or takes a will's place.
+/// Neither is ever true (ADR 0013). A denial ("není závěť", "is not a will"), a question and a plain
+/// "where the will is" are no such claim.
+fn claims_a_will(text: &str) -> Option<String> {
+    const SUBJECTS: [&str; 3] = ["grand finale", "plán", "plan"];
+    const CLAIMS: [&str; 12] = [
+        "je závěť",
+        "je závětí",
+        "je tvoje závěť",
+        "je digitální závěť",
+        "nahrazuje závěť",
+        "nahradí závěť",
+        "is a will",
+        "is your will",
+        "is a digital will",
+        "replaces a will",
+        "replaces your will",
+        "is a legal instrument",
+    ];
+    let low = text.to_lowercase();
+    SUBJECTS
+        .iter()
+        .flat_map(|who| CLAIMS.iter().map(move |claim| format!("{who} {claim}")))
+        .find(|said| {
+            low.match_indices(said).any(|(at, _)| {
+                let after = low[at + said.len()..].chars().next();
+                !after.is_some_and(char::is_alphabetic)
+            })
+        })
+}
+
 /// The FAQ entries whose answer cites an entity, as links to their anchors on the FAQ page: the
 /// inverse of `Faq::rules` and `Faq::features`.
 fn faq_citing(reg: &Registry, lang: &str, cites: impl Fn(&Faq) -> bool) -> Vec<Value> {
@@ -1792,7 +1830,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
 }
 
 /// The prefixes of the strings `gen/words.<lang>.json` carries to the plan editor.
-const EDITOR_WORDS: [&str; 14] = [
+const EDITOR_WORDS: [&str; 15] = [
     "nodename_",
     "node_",
     "graph_sub_",
@@ -1803,6 +1841,7 @@ const EDITOR_WORDS: [&str; 14] = [
     "harm_",
     "fix_",
     "story_",
+    "state_",
     "result_",
     "wire_",
     "say_",
@@ -2285,6 +2324,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("limit".into(), json!(t.limit));
+            if a.partner {
+                extra.insert("partner".into(), json!(true));
+            }
             extra.insert(
                 "related_audiences".into(),
                 json!(related_audiences(ctx, reg, a, lang)),
@@ -3117,7 +3159,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .map(|r| ctx.link_rule(r, lang))
                     .chain(f.features.iter().map(|x| ctx.link_feature(x, lang)))
                     .collect();
-                json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a, "links": links})
+                json!({"id": f.id, "q": f.get(lang).q, "a": articles::sourced(&reg.articles, &f.get(lang).a).0,
+                       "links": links})
             })
             .collect();
         let mut extra = Map::new();
@@ -3294,6 +3337,24 @@ fn list_page(
 // ---------------------------------------------------------------------------------------------
 // Checks
 
+/// What is wrong with the sources of an answer: an answer about the law that links none, and a link
+/// `registry/articles/outside.toml` does not declare.
+fn source_problems(q: &Faq, all: &articles::Articles) -> Vec<String> {
+    let mut out = Vec::new();
+    for lang in LANGS {
+        let (_, found, unknown) = articles::sourced(all, &q.get(lang).a);
+        if q.legal && found == 0 {
+            out.push(format!(
+                "faq '{}' ({lang}): speaks of the law and links no source",
+                q.id
+            ));
+        }
+        let wrong = |to| format!("faq '{}' ({lang}): links unknown '{to}'", q.id);
+        out.extend(unknown.into_iter().map(wrong));
+    }
+    out
+}
+
 fn check_registry(ctx: &mut Ctx) {
     let reg = ctx.reg;
     let mut probs = Vec::new();
@@ -3456,6 +3517,9 @@ fn check_registry(ctx: &mut Ctx) {
                 probs.push(format!("faq '{}': unknown feature '{f}'", q.id));
             }
         }
+    }
+    for q in &reg.site.faq {
+        probs.extend(source_problems(q, &reg.articles));
     }
     for a in &reg.audiences {
         let shares = |b: &Audience| {
@@ -4117,6 +4181,15 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     link_terms(&mut ctx, &mut pages);
     articles::place(&ctx, &mut pages);
     articles::judge(&mut ctx, &pages);
+    for p in &pages {
+        let said = json!([p.title, p.description, p.body, p.extra]).to_string();
+        if let Some(claim) = claims_a_will(&said) {
+            ctx.problem(format!(
+                "{}: '{claim}': Grand Finale is no will and replaces none (ADR 0013)",
+                p.path
+            ));
+        }
+    }
     api::pages(&mut ctx, &mut pages)?;
     topics::pages(&mut ctx, &mut pages);
     articles::backlinks(&mut pages);
@@ -4605,6 +4678,56 @@ pub fn cards(root: &Path) -> Result<usize, String> {
 mod tests {
     use super::*;
 
+    /// Every source file that mentions `word`, below the folders of the crates.
+    fn files_with(root: &Path, dir: &Path, word: &str, out: &mut BTreeSet<String>) {
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                files_with(root, &path, word, out);
+            } else if path.extension().is_some_and(|x| x == "rs")
+                && std::fs::read_to_string(&path).unwrap().contains(word)
+            {
+                let rel = path.strip_prefix(root).unwrap();
+                out.insert(rel.to_string_lossy().into_owned());
+            }
+        }
+    }
+
+    /// ADR 0010: the ecosystem page shows every use of AlgoGlyph, each as a part with the file that
+    /// makes it, and no use that is not there. A file that starts calling a kernel fails here until
+    /// the page says so; a use that is taken out takes its part with it.
+    #[test]
+    fn every_use_of_algoglyph_is_a_part_of_its_page() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let reg = Registry::load(&root).unwrap();
+        let page = reg.arch.iter().find(|a| a.id == "ecosystem").unwrap();
+        let source = |id: &str| &page.node.iter().find(|n| n.id == id).unwrap().source;
+        let shown: BTreeSet<String> = page
+            .edge
+            .iter()
+            .filter(|e| e.from == "algoglyph")
+            .map(|e| source(&e.to).clone())
+            .collect();
+        let mut used = BTreeSet::new();
+        files_with(
+            &root,
+            &root.join("crates"),
+            "use algoglyph_kernels::",
+            &mut used,
+        );
+        assert!(used.len() > 2, "{used:?}");
+        assert_eq!(shown, used);
+        // The second opinion calls no kernel: its file holds the question for AlgoGlyph's server.
+        let asked = std::fs::read_to_string(root.join(source("second-opinion"))).unwrap();
+        assert!(asked.contains("algoglyph_graph_dijkstra"));
+        // The page names the revision that is compiled.
+        let cargo = std::fs::read_to_string(root.join("Cargo.toml")).unwrap();
+        let rev = cargo.split("korczis/algoglyph\", rev = \"").nth(1).unwrap();
+        for text in [&page.cs.body, &page.en.body] {
+            assert!(text.contains(&rev[..8]), "{}", &rev[..8]);
+        }
+    }
+
     /// The editor explains every code the validator can report and names every field it lets a
     /// reader change, in both languages: a new code or field without its words fails here.
     #[test]
@@ -4923,6 +5046,50 @@ mod tests {
                 problems[0].contains(&a.id) && problems[0].contains("'overview'"),
                 "{problems:?}"
             );
+        }
+    }
+
+    #[test]
+    fn an_answer_about_the_law_links_a_declared_source_in_each_language() {
+        let reg = Registry::load(&root()).expect("registry");
+        let legal: Vec<&Faq> = reg.site.faq.iter().filter(|q| q.legal).collect();
+        assert!(legal.len() >= 3);
+        let mut q = legal[0].clone();
+        assert_eq!(source_problems(&q, &reg.articles), Vec::<String>::new());
+        let (text, found, _) = articles::sourced(&reg.articles, &q.cs.a);
+        assert!(found > 0 && text.contains("](https://") && !text.contains("out:"));
+        q.cs.a = "Ne.".into();
+        q.en.a += " [More](out:nowhere).";
+        assert_eq!(
+            source_problems(&q, &reg.articles),
+            [
+                "faq 'will' (cs): speaks of the law and links no source",
+                "faq 'will' (en): links unknown 'out:nowhere'"
+            ]
+        );
+        q.legal = false;
+        assert_eq!(source_problems(&q, &reg.articles).len(), 1);
+    }
+
+    #[test]
+    fn no_text_may_call_a_plan_a_will() {
+        for wrong in [
+            "Grand Finale je závěť.",
+            "Podepsaný plán nahrazuje závěť",
+            "Grand Finale is a digital will for you.",
+            "This plan replaces your will.",
+        ] {
+            assert!(claims_a_will(wrong).is_some(), "{wrong}");
+        }
+        for right in [
+            "Je Grand Finale závěť? Ne.",
+            "Grand Finale není závěť.",
+            "Plán připomene, kde je závěť uložená.",
+            "Plán nenahrazuje závěť.",
+            "Is Grand Finale a will? The plan is a willing helper.",
+            "Grand Finale is not a will.",
+        ] {
+            assert_eq!(claims_a_will(right), None, "{right}");
         }
     }
 

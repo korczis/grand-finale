@@ -1,0 +1,122 @@
+{
+  "title": "The journalist plan's least time, asked of AlgoGlyph's own MCP server on 2026-12-18",
+  "description": "Recorded, not derived: `asked` is what validate_plan hands over as second_opinion, `answered` is what the server's capability algoglyph.graph.dijkstra v1 returned.",
+  "asked": {
+    "tool": "algoglyph_graph_dijkstra",
+    "arguments": {
+      "input": {
+        "kind": "graph",
+        "graph": {
+          "edges": [
+            {
+              "from": "schedule",
+              "to": "challenge",
+              "cost": 0
+            },
+            {
+              "from": "challenge",
+              "to": "window",
+              "cost": 0
+            },
+            {
+              "from": "challenge",
+              "to": "review",
+              "cost": 0
+            },
+            {
+              "from": "window",
+              "to": "confirmed",
+              "cost": 0
+            },
+            {
+              "from": "window",
+              "to": "policy",
+              "cost": 604800
+            },
+            {
+              "from": "window",
+              "to": "review",
+              "cost": 0
+            },
+            {
+              "from": "policy",
+              "to": "friends",
+              "cost": 0
+            },
+            {
+              "from": "policy",
+              "to": "missed",
+              "cost": 0
+            },
+            {
+              "from": "policy",
+              "to": "review",
+              "cost": 0
+            },
+            {
+              "from": "policy",
+              "to": "review",
+              "cost": 0
+            },
+            {
+              "from": "friends",
+              "to": "confirmed",
+              "cost": 0
+            },
+            {
+              "from": "friends",
+              "to": "quorum",
+              "cost": 86400
+            },
+            {
+              "from": "friends",
+              "to": "review",
+              "cost": 0
+            },
+            {
+              "from": "quorum",
+              "to": "release",
+              "cost": 86400
+            },
+            {
+              "from": "quorum",
+              "to": "review",
+              "cost": 0
+            },
+            {
+              "from": "quorum",
+              "to": "review",
+              "cost": 0
+            }
+          ]
+        }
+      },
+      "params": {
+        "start": "schedule",
+        "target": "release"
+      }
+    }
+  },
+  "answered": {
+    "cost": 777600,
+    "expansions": 10,
+    "graph": "b5a77015fa9a7c1cc2f6e4ec7646e50abcd44ef268b00cdc8a88aa272ddf2349",
+    "heuristic": null,
+    "label": "Dijkstra",
+    "path": [
+      "schedule",
+      "challenge",
+      "window",
+      "policy",
+      "friends",
+      "quorum",
+      "release"
+    ],
+    "pushed": 10,
+    "stale_skipped": 0,
+    "start": "schedule",
+    "status": "found",
+    "step": "algoglyph.graph.dijkstra",
+    "target": "release"
+  }
+}

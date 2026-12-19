@@ -6,6 +6,7 @@
 
 use crate::graph::count;
 use crate::plan::{CycleResult, Effect, Node, NodeSpec, NoticeReason, Plan, ResponseProof};
+use crate::soonest::Soonest;
 use crate::time::{format_instant, format_span, parse_instant, parse_span, HEALTH_SETTLE};
 use crate::validate::Report;
 use serde_json::{json, Value};
@@ -20,8 +21,11 @@ struct Say<'a, F: Fn(&str) -> String> {
     ui: &'a F,
     /// Whether the plan can reach any effect at all.
     acts: bool,
-    /// One list of sentences per section, each with the step it is about ("" for the whole plan).
-    out: [Vec<(String, String)>; SECTIONS.len()],
+    /// The least time to each effect, as the validator's report gives it.
+    soonest: &'a [Soonest],
+    /// One list of sentences per section, each with the step it is about ("" for the whole plan)
+    /// and, where it speaks of a route, the steps and outcomes of that route.
+    out: [Vec<Value>; SECTIONS.len()],
 }
 
 /// `report` is the validator's report of the same plan; `ui` gives the site's word for a key.
@@ -35,6 +39,7 @@ pub fn describe(plan: &Plan, report: &Report, ui: &impl Fn(&str) -> String) -> V
             .iter()
             .filter(reached)
             .any(|n| matches!(n.spec, NodeSpec::Action { .. })),
+        soonest: &report.inferred.soonest,
         out: Default::default(),
     };
     // The order a cycle takes them; a cyclic plan has none, so the plan's own order stands in.
@@ -64,13 +69,7 @@ pub fn describe(plan: &Plan, report: &Report, ui: &impl Fn(&str) -> String) -> V
         .iter()
         .zip(&s.out)
         .filter(|(_, lines)| !lines.is_empty())
-        .map(|(id, lines)| {
-            let lines: Vec<Value> = lines
-                .iter()
-                .map(|(node, text)| json!({"node": node, "text": text}))
-                .collect();
-            json!({"id": id, "title": ui(&format!("say_{id}_h")), "lines": lines})
-        })
+        .map(|(id, lines)| json!({"id": id, "title": ui(&format!("say_{id}_h")), "lines": lines}))
         .collect();
     json!({
         "schema": SCHEMA,
@@ -90,7 +89,7 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
             .iter()
             .position(|s| *s == section)
             .expect("a listed section");
-        self.out[at].push((node.to_string(), text));
+        self.out[at].push(json!({"node": node, "text": text}));
     }
 
     fn node(&mut self, n: &Node) {
@@ -229,10 +228,50 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 let none = parse_span(hold) == Ok(0);
                 let key = ["say_hold", "say_no_hold"][usize::from(none)];
                 self.line("effect", id, key, &[("hold", self.span(hold))]);
+                self.bound(id);
             }
             // Where a cycle ends is said by the step that leads there.
             NodeSpec::Pause { .. } | NodeSpec::Complete { .. } => {}
         }
+    }
+
+    /// The least time to the effect and what it is made of; an effect that can follow a call for
+    /// help at once has no such time.
+    fn bound(&mut self, id: &str) {
+        let none = format_span(0);
+        let Some(s) = self
+            .soonest
+            .iter()
+            .find(|s| s.action == id && s.at_least != none)
+        else {
+            return;
+        };
+        let parts: Vec<String> = s
+            .route
+            .iter()
+            .filter(|leg| leg.at_least != none)
+            .map(|leg| {
+                let key = match self.plan.node(&leg.node).map(|n| &n.spec) {
+                    Some(NodeSpec::Window { .. }) => "say_part_window",
+                    Some(NodeSpec::Attestation { .. }) => "say_part_people",
+                    _ => "say_part_hold",
+                };
+                (self.ui)(key).replace("{time}", &self.span(&leg.at_least))
+            })
+            .collect();
+        let vals = [
+            ("time", self.span(&s.at_least)),
+            ("parts", parts.join(", ")),
+        ];
+        let path: Vec<Value> = s
+            .route
+            .iter()
+            .map(|leg| json!({"node": leg.node, "outcome": leg.on}))
+            .collect();
+        self.line("effect", id, "say_soonest", &vals);
+        let at = SECTIONS.iter().position(|s| *s == "effect");
+        let lines = &mut self.out[at.expect("a listed section")];
+        lines.last_mut().expect("the line just said")["path"] = json!(path);
     }
 
     /// Who gets what. Every field has its sentence, so a new effect does not compile without one.
@@ -473,6 +512,13 @@ mod tests {
         assert!(effect.contains("a hold of 1 day runs"), "{effect}");
         assert!(
             effect.contains(
+                "It cannot happen sooner than 9 days after the challenge goes out \
+                 (7 days for your answer, 1 day for the answers of the people asked, 1 day of hold)."
+            ),
+            "{effect}"
+        );
+        assert!(
+            effect.contains(
                 "“Synthetic family archive” may be handed over. It goes to: “Synthetic brother”"
             ),
             "{effect}"
@@ -602,6 +648,42 @@ mod tests {
         let d = said(&p, "en");
         assert_eq!(d["valid"], false);
         assert!(section(&d, "people").contains("reached you, and a new challenge goes out"));
+    }
+
+    #[test]
+    fn the_least_time_names_its_parts_and_its_route() {
+        let plan = read("fixtures/plans/journalist.plan.json");
+        let d = said(&plan, "cs");
+        let effect = section(&d, "effect");
+        assert!(
+            effect.contains("Dřív než 9 dní po odeslání výzvy k tomu nemůže dojít (7 dní na tvou odpověď, 1 den na odpovědi oslovených lidí, 1 den ochranná lhůta)."),
+            "{effect}"
+        );
+        let sections = d["sections"].as_array().unwrap();
+        let routes: Vec<&Value> = sections
+            .iter()
+            .flat_map(|s| s["lines"].as_array().unwrap())
+            .filter_map(|l| l.get("path"))
+            .collect();
+        assert_eq!(routes.len(), 1, "one sentence speaks of a route");
+        let steps = routes[0].as_array().unwrap();
+        assert_eq!(steps[0]["outcome"], "due");
+        assert_eq!(
+            *steps.last().unwrap(),
+            json!({"node": "release", "outcome": null})
+        );
+        // After a call for help nothing has to be waited for, so only the other notice has a time.
+        let walk = section(
+            &said(&read("fixtures/plans/walk-home.plan.json"), "en"),
+            "effect",
+        );
+        assert_eq!(walk.matches("It cannot happen sooner than").count(), 1);
+        assert!(
+            walk.contains(
+                "sooner than 90 minutes after the challenge goes out (90 minutes for your answer)"
+            ),
+            "{walk}"
+        );
     }
 
     #[test]

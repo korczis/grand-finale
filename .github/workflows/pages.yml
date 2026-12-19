@@ -80,8 +80,8 @@ jobs:
       - name: Wiki sync and readme-index self-test (hermetic, no network)
         run: bash scripts/wiki-sync.test.sh
 
-      - name: Link-graph, page inventory, language-parity, deploy gate and container self-tests
-        run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs scripts/containers.test.mjs
+      - name: Link-graph, page inventory, language-parity, deploy gate, container and llms-full self-tests
+        run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs scripts/deploy-gates.test.mjs scripts/containers.test.mjs scripts/llms-full.test.mjs
 
       - name: Build and gate the site
         run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"

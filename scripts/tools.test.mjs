@@ -88,6 +88,22 @@ test('a plan is checked, signed, unsigned, broken or given as text, and never si
   assert.equal((await call('validate_plan', { plan: 'nonsense' })).ok, false);
 });
 
+// AlgoGlyph's MCP server answered this question once, and its answer is kept as it came. Our question
+// must stay the one it answered, and our answer must be its answer.
+test('the least time is the one another server found for the same question', async () => {
+  const { asked, answered } = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/algoglyph/journalist.dijkstra.json'), 'utf8'));
+  const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/plans/journalist.plan.json'), 'utf8'));
+  const { soonest } = await call('validate_plan', { plan });
+  assert.equal(soonest.length, 1);
+  const [{ at_least: time, route, second_opinion: question }] = soonest;
+  assert.deepEqual(question, asked, 'the question changed: ask AlgoGlyph again and keep its answer');
+  assert.deepEqual(route.map((s) => s.node), answered.path);
+  const unit = { d: 86400, h: 3600, m: 60 };
+  assert.equal([...time.matchAll(/(\d+)([dhm])/g)].reduce((sum, [, n, u]) => sum + n * unit[u], 0), answered.cost);
+  const refused = await call('validate_plan', { plan: { ...plan, edges: [] } });
+  assert.deepEqual([refused.ok, refused.soonest], [false, []], 'a refused plan promises nothing');
+});
+
 test('arguments outside the schema are refused with the reason', async () => {
   await refuses('nothing', {}, /there is no tool/);
   await refuses('list_entities', undefined, /kind is required/);
