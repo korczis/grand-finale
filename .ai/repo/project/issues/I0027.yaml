@@ -20,4 +20,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T23:57:06Z
+started_at: 2026-12-18T23:56:50Z
+started_event: sha256:b6409dcb24a0457086c0a6eba22aefd7e368861315443860b02f1bb5d4dc1a89
+verified_at: 2026-12-18T23:56:56Z
+verified_event: sha256:5e530f64fa52a3d4635c46e929d6c9570d1ad142ce743fea21f69ebd8033fcf1
+completed_at: 2026-12-18T23:57:06Z
+completed_event: sha256:1815cf2acff9c6eb5676c67465b6c4938675810e4c58fed056fee9639d09ae0e
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "node ~/.claude/skills/site-audit/site-audit.cjs https://korczis.github.io/grand-finale/ --axe --concurrency 2"
+    result: "exit 0 on production serving abbef162 before and after the run, 2026-12-18 23:14Z to 23:21Z. Report: 36 checks, 31 pass, 0 fail, 0 error, 3 skipped, 2 informational. 400 of the 522 pages were crawled (the audit's cap) and 935 internal targets and 10263 fragment links resolve; axe-core 4.14.0 (WCAG 2.2 AA) finds 0 violations in light and in dark mode on 25 page types; no console error on 400 pages; no sideways scroll on 40 pages at five widths; 0 of 4796 controls under 44 px. Skipped: orphans (the crawl stopped at its cap), the source check (no --repo) and the word list (no --denylist). The links in the answers, whose dark contrast was the last failing check, measure at least 5.25 to 1 on /otazky/ and /en/faq/, phone and desktop, both themes. The verify job of the same commit is green"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50400116991"
+    commit: abbef162f88fa26bd8d76993ba106df8a6ae3b35
+    recorded_at: 2026-12-18T23:57:02Z
