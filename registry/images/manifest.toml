@@ -1,0 +1,309 @@
+# The image manifest of Grand Finale (I0401): one record per editorial photograph, with its
+# provenance, its master and the variants served from it. Schema: registry/images/manifest.schema.json;
+# style contract: registry/images/style.toml. Edit the asset fields, then run
+# `node scripts/images.mjs --build <asset_id>`: it remakes the variants from the master and rewrites
+# this file in its canonical form (comments other than this header are not kept).
+# Coordinates are normalised to [0,1], origin top-left, x to the right, y down.
+
+schema = "grand-finale.images/v1"
+style = "registry/images/style.toml"
+
+[[asset]]
+asset_id = "defense-blackmail"
+entities = ["defense-blackmail"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-living-alone.webp",
+  "site/static/img/persona-self-hosters.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional man in his early fifties of South Asian origin, in a navy sweater, sitting very still at a wooden desk in a quiet study in natural window daylight, his smartphone lying face down in front of him and his hands resting flat beside it; focused and composed, serious but not frightened, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-intimate-image-blackmail"
+entities = ["defense-intimate-image-blackmail"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-living-alone.webp",
+  "site/static/img/persona-self-hosters.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a dignified, confidential consultation of two fictional adults across a small table in a calm counselling office: a man in his mid-twenties listening and a woman lawyer in her late fifties speaking quietly, a closed folder between them; nothing sensitive shown, both serious and respectful, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-duress-reply"
+entities = ["defense-duress-reply"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-living-alone.webp",
+  "site/static/img/persona-self-hosters.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional woman in her early sixties of Central European origin sitting on a sofa in an ordinary living room in afternoon daylight, holding her phone low and angled so that its screen cannot be seen, glancing at it with a neutral, unremarkable expression, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-forced-disable"
+entities = ["defense-forced-disable"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-living-alone.webp",
+  "site/static/img/persona-self-hosters.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional man in his thirties of West African descent at a kitchen table with his laptop closed in front of him and a small backup device (a plain hardware key) within reach of his hand; calm and deliberate, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-risky-meeting"
+entities = ["defense-risky-meeting"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional woman in her forties of Middle Eastern origin alone at a window table of a calm, half-empty public café in daylight before a meeting, a cup of coffee in front of her, with a natural serious expression, looking toward the entrance, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-detention"
+entities = ["defense-detention"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional man in his late fifties of Central European origin sitting on a plain bench in a neutral, institutional waiting room with pale walls and a closed door, his coat folded on his lap and his hands clasped; composed and patient, no uniforms and no violence, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-stalking"
+entities = ["defense-stalking"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-living-alone.webp",
+  "site/static/img/persona-self-hosters.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional man in his forties of Latin American origin writing notes in a paper notebook at a desk at home in the evening under one warm lamp, curtains drawn, the pages unreadable; methodical and calm, no address, map or route visible, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-safe-departure"
+entities = ["defense-safe-departure"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional woman in her thirties of Southern European origin with an ordinary shoulder bag leaving an apartment building's entrance hall together with a trusted companion, a man in his sixties of East Asian origin; both calm and purposeful in soft daylight, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-journalist-under-pressure"
+entities = ["defense-journalist-under-pressure"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional journalist, a woman in her thirties of South Asian origin, and her editor, a man in his sixties of Northern European origin, talking quietly at a civilian desk in a small newsroom corner with papers turned face down; attentive and serious, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-whistleblower"
+entities = ["defense-whistleblower"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a discreet professional consultation of two fictional adults in a quiet office: a man in his forties of East Asian origin and a lawyer, a woman in her fifties of African descent, a closed folder on the table between them; restrained and focused, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-evidence-destruction"
+entities = ["defense-evidence-destruction"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-living-alone.webp",
+  "site/static/img/persona-self-hosters.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional woman in her late sixties of Central European origin preparing documents and a small storage medium (a plain USB drive) at a dining table, sliding the face-down papers into a plain envelope; deliberate and calm, no readable personal data, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-threatened-witness"
+entities = ["defense-threatened-witness"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-living-alone.webp",
+  "site/static/img/persona-self-hosters.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional man in his thirties of North African origin at a kitchen table calmly recording his own testimony into a small handheld audio recorder, a closed notebook beside him; quiet and steady, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-seized-phone"
+entities = ["defense-seized-phone"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional young woman in her late twenties of Northern European origin working on a backup tablet (its screen angled away) at a table in a calm public library, no phone in sight; concentrated and practical, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-account-takeover"
+entities = ["defense-account-takeover"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-living-alone.webp",
+  "site/static/img/persona-self-hosters.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional man in his mid-sixties of Central European origin with reading glasses at his home desk, focused on recovering access on a trusted laptop whose screen faces away from the camera, a closed notebook and a plain hardware key beside it, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-compromised-contact"
+entities = ["defense-compromised-contact"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-whistleblowers.webp",
+  "site/static/img/persona-living-alone.webp",
+  "site/static/img/persona-self-hosters.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional woman in her fifties of South Asian origin sitting by a window, reconsidering her contacts: a closed paper address book on her knee and her phone lowered face down; thoughtful, in a discreet composition, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-forged-reassurance"
+entities = ["defense-forged-reassurance"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show two fictional colleagues checking information over a second channel in an office: a man in his forties of African descent calling back on a desk phone while a woman in her thirties of East Asian origin holds her mobile face down and listens; attentive and careful, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-cut-off"
+entities = ["defense-cut-off"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional woman in her fifties of Western European origin sitting on a bench at a quiet rural railway halt in overcast daylight, out of reach of a signal, her phone lowered in her lap, hills behind; calm, waiting, no disaster scene, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-provider-blocked"
+entities = ["defense-provider-blocked"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a fictional coordinator, a man in his thirties of Middle Eastern origin, at a desk in a realistic office looking for another connection: a laptop turned away from the camera, a second phone and a small router on the desk; focused problem solving, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-custodian-pressure"
+entities = ["defense-custodian-pressure"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a confidential handover meeting of two fictional custodians at a quiet office table: a man in his forties of Latin American origin passing a sealed envelope to a woman in her late sixties of Central European origin; formal, calm and discreet, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
+
+[[asset]]
+asset_id = "defense-temporary-delegation"
+entities = ["defense-temporary-delegation"]
+kind = "photograph"
+fictional = true
+style = "gf-editorial@1"
+status = "planned"
+references = [
+  "site/static/img/persona-journalists.webp",
+  "site/static/img/persona-human-rights-defenders.webp",
+  "site/static/img/persona-whistleblowers.webp",
+]
+prompt = "Create an original photorealistic editorial photograph matching the supplied Grand Finale reference photographs in lighting, color treatment, camera distance and restrained human tone. Show a civilian handover of work instructions to a trusted colleague in a bright office: a woman in her thirties of African descent handing a closed folder and a key to a colleague, a man in his fifties of South Asian origin; friendly but serious, with natural anatomy, a credible environment and an expression appropriate to the scenario. Compose a 16:10 landscape master whose face and hands sit inside the central 60 % of the width and the middle 80 % of the height, nothing important within 4 % of an edge, so that the 4:3 hero, the 16:10 card and detail and the 20:21 social crop (registry/images/style.toml) all keep them. No readable text, logos, identifiable private information or fabricated application interface. The scene illustrates a fictional situation; it is not evidence or a customer testimonial."
+negative = "masked or hooded figures, hacker in a hoodie, injuries, blood, weapons, restraints, staged violence, intimate or sexualised material, advertising smile, thumbs up, uniforms, handcuffs, police, readable text, logos, brand marks, readable screens, invented app interface, maps, addresses, licence plates, extra fingers, distorted hands or eyes, a real person's likeness"
