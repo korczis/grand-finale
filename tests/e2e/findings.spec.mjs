@@ -79,3 +79,79 @@ test('every finding has a repair and every one shows a consequence, with no gap 
     }
   }
 });
+
+for (const [lang, place, harm, fix] of [
+  ['cs', 'muj-plan.json, řádek 2: Soubor není platný JSON.', 'zůstává beze změny', 'soubor oprav a načti ho'],
+  ['en', 'muj-plan.json, line 2: The file is not valid JSON.', 'stays there unchanged', 'repair the file and import it'],
+]) {
+  test(`a file the engine cannot read says its place, its consequence and its repair (${lang})`, async ({ page }) => {
+    await open(page, lang);
+    const input = page.locator('[data-editor=import]');
+    const choose = (text) => input.setInputFiles({ name: 'muj-plan.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+    const box = page.locator('[data-editor=unread]');
+    const before = await page.locator('#editor').evaluate((el) => JSON.stringify(window.Alpine.$data(el).plan));
+    await expect(box).toBeHidden();
+    await choose('{\n "nodes": oops }');
+    let p = await parts(page, 'malformed_json');
+    expect(p.where).toBe(place);
+    expect(p.harm).toContain(harm);
+    expect(p.fix).toContain(fix);
+    await expect(box.locator('[data-issue-engine]')).toContainText('line 2');
+    await expect(page.locator('[data-editor=status]')).toContainText('muj-plan.json');
+
+    // JSON that is not a plan has no line, and the engine's own message says what it met: a value
+    // of another kind, a field that is missing, or one the plan does not know.
+    for (const [file, met] of [
+      ['{"nodes": 1}', /\S/],
+      ['{}', 'missing field'],
+      [JSON.stringify({ ...JSON.parse(before), surprise: 1 }), 'surprise'],
+    ]) {
+      await choose(file);
+      await expect(box.locator('[data-issue-engine] code')).toContainText(met);
+      p = await parts(page, 'schema');
+      expect(p.where).toBe(`muj-plan.json: ${words(lang).issue_schema_file}`);
+      expect(p.fix).toContain(fix);
+      await expect(box.locator('li')).toHaveCount(1);
+    }
+
+    // A file over the engine's limit has a repair of its own.
+    await choose(JSON.stringify({ text: 'x'.repeat(262144) }));
+    p = await parts(page, 'too_large');
+    expect(p.where).toContain(words(lang).issue_too_large);
+    expect(p.fix).toContain(words(lang).fix_too_large);
+
+    // The plan stayed, and the same file, repaired, can be chosen again.
+    expect(await page.locator('#editor').evaluate((el) => JSON.stringify(window.Alpine.$data(el).plan))).toBe(before);
+    expect(await input.evaluate((el) => el.value)).toBe('');
+    await choose(before);
+    await expect(box).toBeHidden();
+    await expect(page.locator('[data-editor=status]')).toContainText('✓');
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
+test('a file the browser cannot read says so, and the plan in the editor stays', async ({ page }) => {
+  await open(page);
+  const plan = () => page.locator('#editor').evaluate((el) => JSON.stringify(window.Alpine.$data(el).plan));
+  const before = await plan();
+  // The file was moved or locked after it had been chosen.
+  await page.evaluate(() => { Blob.prototype.text = () => Promise.reject(new Error('The file could not be read.')); });
+  await page.locator('[data-editor=import]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
+  await expect(page.locator('[data-editor=status]')).toContainText('The file could not be read.');
+  await expect(page.locator('[data-editor=unread]')).toBeHidden();
+  expect(await plan()).toBe(before);
+});
+
+test('an imported plan with a mistake shows the same three parts as an edited field', async ({ page }) => {
+  await open(page);
+  const plan = await page.locator('#editor').evaluate((el) => JSON.parse(JSON.stringify(window.Alpine.$data(el).plan)));
+  plan.nodes.find((n) => n.id === 'window').spec.duration = 'P8D';
+  await page.locator('[data-editor=import]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(plan)) });
+  const p = await parts(page, 'bad_span');
+  expect(p.where).toContain('(window)');
+  expect(p.harm).toContain(words('en').harm_error);
+  expect(p.fix).toContain('7d, 12h or 1d12h');
+  await expect(page.locator('[data-editor=unread]')).toBeHidden();
+  await put(page, 'window.duration', '7d');
+  await expect(page.locator('[data-editor=issues]')).toBeHidden();
+});

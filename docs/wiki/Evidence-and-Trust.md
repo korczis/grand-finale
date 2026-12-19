@@ -65,7 +65,8 @@ challenge.
 
 Signatures are Ed25519 (`ed25519-dalek`, RFC 8032) with strict verification. Signature failures
 appear as `evidence.rejected.signature_mismatch`, `.bad_signature_encoding`, `.bad_public_key`
-or `.not_canonical`.
+or `.not_canonical`. A stand-down that does not verify is named this way whenever it
+arrives, because its sender could otherwise believe that it worked.
 
 ## A deliberate confirmation
 
@@ -126,8 +127,10 @@ principal may still answer, so the pause comes at its end. Any other report that
 decision changes nothing. See
 [ADR 0017](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0017-a-late-outage-report-withdraws-the-silence.md).
 
-A challenge whose channels are all reported down when it is due is `unknown`
-(`challenge.no_channel`).
+A challenge whose channels are all reported down before it is due is `unknown`
+(`challenge.no_channel`). A report received in the very second the challenge is issued comes after
+it: the challenge stands, and the window reads the report. What a trace has given is never taken
+back by an entry received later or in the same second.
 
 ## Friends' attestations
 

@@ -88,6 +88,11 @@ for (const person of PEOPLE) for (const [lang, home] of [['cs', ''], ['en', 'en/
     await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
     await page.locator('[data-editor=simulate]').click();
     await expect(page.locator('[data-editor=state]')).toHaveText(person.state);
+    // The state is said in the reader's language; the engine's own English stands apart, named as such.
+    const words = JSON.parse(siteText(`gen/words.${lang}.json`));
+    await expect(page.locator('[data-editor=state-said]')).toHaveText(words[`state_${person.state}`]);
+    await expect(page.locator('[data-editor=reason]')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('[data-editor=reason]')).not.toBeEmpty();
     // She was reached and the cycle closed, so the page may not say that nothing has happened.
     if (person === PEOPLE[0]) await expect(page.locator('[data-editor=verdict]')).toHaveText(lang === 'cs' ? 'Uzavřeno. Kontakt je potvrzený a cyklus se uzavřel.' : 'Closed. Contact is confirmed and the cycle has closed.');
     const edited = await editor(page);

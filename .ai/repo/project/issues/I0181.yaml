@@ -29,4 +29,18 @@ validation:
 evidence_required:
   - "the merged commit, the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T22:19:46Z
+started_at: 2026-12-18T22:19:24Z
+started_event: sha256:bbfe0d35b0f8428cef77c5545eca98cdac88fb56d5d1c6692e7488eef0332a9d
+verified_at: 2026-12-18T22:19:32Z
+verified_event: sha256:e0ff8280b8defb6a5c0915fec8acc0522a5b2e49bb11f23f489baf360b17f54c
+completed_at: 2026-12-18T22:19:46Z
+completed_event: sha256:0008f87f4274228a50e3fff6f218134c4341e3f754b11a749a2b4d3181289dc5
+evidence:
+  - covers: "the merged commit, the served commit and a real-browser check on production"
+    type: ci
+    command: "GF_LIVE=1 npm run test:e2e, the verify job of .github/workflows/pages.yml"
+    result: "6 tests passed on https://github.com/korczis/grand-finale/actions/runs/50384638367: every recorded case of the ride is told without JavaScript in both languages, ends on the page as its trace ends, and the browser engine reaches its digest"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50384638367"
+    commit: f0b58ab53e630d19b55d80acc7b40f01947634f3
+    recorded_at: 2026-12-18T22:19:41Z
