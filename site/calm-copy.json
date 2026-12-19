@@ -1,0 +1,40 @@
+{
+  "plain_views": ["story"],
+  "max_lix": 40,
+  "min_words": 100,
+  "death_words": {
+    "cs": ["smrt*", "úmrt*", "umř*", "umír*", "zemř*", "mrtv*", "pohřeb*", "pohřb*", "hrob*", "hřbitov*", "rakev", "rakv*", "nebožt*", "zesnul*", "pozůstal*", "posmrtn*", "truchl*", "smuteční*"],
+    "en": ["death*", "dead", "die", "dies", "died", "dying", "deceased", "funeral*", "grave", "graves", "graveyard*", "cemeter*", "coffin*", "bereave*", "posthumous*", "mourn*", "obituar*", "burial*"]
+  },
+  "motifs": {
+    "cs": ["lebka", "lebky", "lebkou", "lebek", "kostra", "kostry", "rakev", "rakv*", "hrob*", "náhrob*", "hřbitov*", "svíčk*", "svíce", "svíc", "kříž", "kříže", "kříži", "křížem", "křížů", "věnec", "věnce", "věnců", "pohřeb*", "pohřb*", "smuteční*"],
+    "en": ["skull*", "skeleton*", "coffin*", "grave", "graves", "gravestone*", "tombstone*", "headstone*", "cemeter*", "graveyard*", "candle*", "crucifix*", "wreath*", "funeral*", "mourning"]
+  },
+  "exempt": {
+    "/en/connectors/detection/death-record-evidence/": {
+      "words": "The page explains this one document, and its name is the document's legal name."
+    },
+    "/konektory/detekce/doklad-o-umrti/": {
+      "words": "The page explains this one document, and its name is the document's legal name."
+    },
+    "/pro-koho/digitalni-pozustalost/": {
+      "words": "Digital estate is the subject a Czech reader searches for; the English page says legacy."
+    }
+  },
+  "lix": {
+    "/akademie/": 53,
+    "/akademie/plan-predem/": 41,
+    "/akademie/prijemce-a-kontrola/": 45,
+    "/akademie/ticho-a-nejistota/": 41,
+    "/akademie/vedome-potvrzeni/": 41,
+    "/akademie/zkouska-a-revize/": 42,
+    "/en/academy/": 48,
+    "/scenare/aktivita-neni-potvrzeni/": 42,
+    "/scenare/nedosazena-shoda-uzlu/": 43,
+    "/scenare/opatrna-politika/": 43,
+    "/scenare/planovana-nepritomnost/": 41,
+    "/scenare/predani-digitalniho-archivu/": 43,
+    "/scenare/predani-duverneho-balicku/": 44,
+    "/scenare/predani-projektu-nastupci/": 42
+  }
+}

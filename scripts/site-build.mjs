@@ -14,7 +14,9 @@
 //   8. scripts/page-inventory.mjs records every entity's pages and findings in target/page-inventory.json
 //      and .md, and refuses a broken relation, an unreachable page or a journey that stops;
 //   9. scripts/language-parity.mjs refuses a section, link, control, status, safety notice or
-//      interface word that one language's page has and the other's lacks.
+//      interface word that one language's page has and the other's lacks;
+//  10. scripts/calm-copy.mjs refuses a death word in an h1 or h2, a funeral motif in a picture's
+//      words and a story page that reads harder than LIX 40 (site/calm-copy.json).
 //
 //   node scripts/site-build.mjs [--base-url <url>] [--serve]
 
@@ -105,4 +107,5 @@ run('node', ['scripts/page-inventory.mjs', OUT, '--site', site, '--bar', 'site/p
 run('node', ['scripts/api-gate.mjs', OUT, '--site', site]);
 run('node', ['--test', '--test-reporter=dot', 'scripts/tools.test.mjs', 'scripts/mcp-server.test.mjs']);
 run('node', ['scripts/language-parity.mjs', OUT, '--site', site, '--policy', 'site/language-parity.json']);
+run('node', ['scripts/calm-copy.mjs', OUT, '--site', site, '--policy', 'site/calm-copy.json']);
 console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)})`);

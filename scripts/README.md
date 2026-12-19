@@ -19,6 +19,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 |---|---|
 | [api-gate.mjs](api-gate.mjs) | The gate of the public API and the tools on the built site (rule project.public-data-has-an-api). |
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |
+| [calm-copy.mjs](calm-copy.mjs) | The calm-copy gate of the built site (rule project.presentation-doctrine, lines 9 and 10), over every page the sitemap lists and inside <main> only. |
+| [calm-copy.test.mjs](calm-copy.test.mjs) | node --test scripts/calm-copy.test.mjs: the calm-copy gate on small planted pages, each defect alone. |
 | [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 JPEG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |
 | [cards.test.mjs](cards.test.mjs) | The cards a share preview shows: a photograph lies where the card says, a drawn card stays as drawn, and a card too heavy or without its photograph is refused. |
 | [containers.mjs](containers.mjs) | One container, and no width typed on an element (rule project.one-container): the layout of a page decides how wide a block is, so every page has one left and one right edge. |
