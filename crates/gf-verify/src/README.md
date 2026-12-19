@@ -15,6 +15,7 @@ Grand Finale verification reports (ADR 0018): the `grand-finale.verification/v1`
 |---|---|
 | [compare.rs](compare.rs) | A head report against its base: patch coverage, the coverage change and the test changes. |
 | [coverage.rs](coverage.rs) | Rust coverage from cargo-llvm-cov, read as untrusted data. |
+| [formal.rs](formal.rs) | The Lean proofs: `lake build` in formal/GrandFinale, then `formal/check.py --json` (`grand-finale.formal-check/v1`), read as data. |
 | [inventory.rs](inventory.rs) | What nextest was asked to run (`cargo nextest list --message-format json`), so that a test it never reached is `not_run`, not absent, and an ignored test is listed as skipped. |
 | [judge.rs](judge.rs) | The verdict of one report, decided from its expected matrix (ADR 0018). |
 | [junit.rs](junit.rs) | The JUnit XML that cargo-nextest writes (`[profile.<p>.junit]`), read as untrusted data. |
@@ -22,6 +23,7 @@ Grand Finale verification reports (ADR 0018): the `grand-finale.verification/v1`
 | [limits.rs](limits.rs) | Bounds on untrusted producer output (ADR 0018). A file past a bound is refused with a problem, never read in part and presented as whole. |
 | [model.rs](model.rs) | The `grand-finale.verification/v1` contract: what was tested, where, by which producer, with which result, and how complete that evidence is. |
 | [paths.rs](paths.rs) | Source paths from producer output, made repository-relative or refused. |
+| [playwright.rs](playwright.rs) | The Playwright JSON reporter (`reporter: [['json', { outputFile }]]`), read as untrusted data. |
 | [validate.rs](validate.rs) | Whole-report validation and the report's canonical digest. |
 
 <!-- readme-index:end -->

@@ -17,5 +17,6 @@ description: "What cargo-nextest 0.9.154 and cargo-llvm-cov 0.9.1 wrote for the 
 | [coverage.lcov](coverage.lcov) | — |
 | [junit.xml](junit.xml) | — |
 | [list.json](list.json) | — |
+| [playwright.json](playwright.json) | — |
 
 <!-- readme-index:end -->

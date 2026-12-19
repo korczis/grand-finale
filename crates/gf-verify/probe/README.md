@@ -14,6 +14,7 @@ description: "A tiny project outside the workspace with one test of each outcome
 | Folder | What it holds |
 |---|---|
 | [.config/](.config/README.md) | The probe's nextest profile: one retry, JUnit with the failure output, as the workspace's own ci profile. |
+| [e2e/](e2e/README.md) | The probe's Playwright tests, one of each outcome, and their config with one retry and the JSON reporter the verification contract reads. |
 | [src/](src/README.md) | The probe: code with a covered path and an uncovered one, and tests of every outcome. |
 
 | File | What it is |

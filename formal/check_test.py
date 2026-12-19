@@ -5,6 +5,7 @@ Each case copies formal/ (without .lake) into a temporary root next to links to 
 fixtures/, applies one defect and runs `check.py --no-audit` on it. Run: python3 check_test.py
 """
 
+import json
 import os
 import shutil
 import subprocess
@@ -114,6 +115,30 @@ class CheckTest(unittest.TestCase):
         with open(lean, "a", encoding="utf-8") as f:
             f.write("\n-- no sorry here\n/- nor admit -/\n")
         self.assertEqual(self.run_check().returncode, 0)
+
+    def test_json_result(self):
+        out = self.tmp / "result.json"
+        proc = subprocess.run(
+            [sys.executable, str(self.tmp / "formal" / "check.py"), "--root", str(self.tmp),
+             "--no-audit", "--json", str(out)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        result = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(result["schema"], "grand-finale.formal-check/v1")
+        self.assertEqual((result["audit"], result["ok"], result["errors"]), ("skipped", True, []))
+        self.assertEqual([r["id"] for r in result["invariants"]],
+                         [f"INV-{n:03d}" for n in range(1, 16)])
+        self.assertTrue(all(r["declared"] for r in result["invariants"]))
+        self.edit('theorem = "GrandFinale.inv001', 'theorem = "GrandFinale.nothing_inv001')
+        proc = subprocess.run(
+            [sys.executable, str(self.tmp / "formal" / "check.py"), "--root", str(self.tmp),
+             "--no-audit", "--json", str(out)],
+            capture_output=True, text=True,
+        )
+        result = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual((proc.returncode, result["ok"]), (1, False))
+        self.assertFalse(result["invariants"][0]["declared"])
 
 
 if __name__ == "__main__":

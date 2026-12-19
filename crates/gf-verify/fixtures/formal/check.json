@@ -1,0 +1,113 @@
+{
+  "schema": "grand-finale.formal-check/v1",
+  "audit": "skipped",
+  "ok": true,
+  "errors": [],
+  "invariants": [
+    {
+      "id": "INV-001",
+      "theorem": "GrandFinale.inv001_no_effect_without_authorization",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-002",
+      "theorem": "GrandFinale.inv002_missed_checkin_never_asserts_death",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-003",
+      "theorem": "GrandFinale.inv003_unknown_completeness_pauses",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-004",
+      "theorem": "GrandFinale.inv004_replay_isolation",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-005",
+      "theorem": "GrandFinale.inv005_identity_binding",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-006",
+      "theorem": "GrandFinale.inv006_invalid_or_revoked_proof_rejected",
+      "declared": true,
+      "status": "documented",
+      "gap": "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested."
+    },
+    {
+      "id": "INV-007",
+      "theorem": "GrandFinale.inv007_attestation_is_not_agreement",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-008",
+      "theorem": "GrandFinale.inv008_cycle_keeps_pinned_plan",
+      "declared": true,
+      "status": "documented",
+      "gap": "Weaker than the spec: the theorem proves only that an unauthorized revision yields no intents and that intent ids derive from the evaluated plan's digest. An authorized revision re-evaluates the whole log under the new plan (evaluate_with), and effect ids hash the digest, so the ledger's dedupe does not span revisions; no proof, Rust test or scenario shows that an authorized revision cannot re-effect a past cycle (claims audit of 100e21b, finding 5)."
+    },
+    {
+      "id": "INV-009",
+      "theorem": "GrandFinale.inv009_recipient_authorization",
+      "declared": true,
+      "status": "documented",
+      "gap": "validate.rs refuses an undeclared recipient (unknown_recipient), but no Rust test or scenario feeds one; the scenarios only release to declared recipients."
+    },
+    {
+      "id": "INV-010",
+      "theorem": "GrandFinale.inv010_private_never_implies_public",
+      "declared": true,
+      "status": "documented",
+      "gap": "Modelled extension: the engine has no delivery audience; Audience, Grant and permits exist only in Extensions.lean."
+    },
+    {
+      "id": "INV-011",
+      "theorem": "GrandFinale.inv011_cancel_before_hold_end_wins",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-012",
+      "theorem": "GrandFinale.inv012_insufficient_evidence_never_authorizes",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-013",
+      "theorem": "GrandFinale.inv013_idempotent_effect_intent",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-014",
+      "theorem": "GrandFinale.inv014_wellformed_state_preserved",
+      "declared": true,
+      "status": "simulated",
+      "gap": null
+    },
+    {
+      "id": "INV-015",
+      "theorem": "GrandFinale.inv015_secret_needs_declassification",
+      "declared": true,
+      "status": "documented",
+      "gap": "Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Its engine half, validate.rs refusing a real document (real_document, unknown_document), has no Rust test or scenario either."
+    }
+  ]
+}
