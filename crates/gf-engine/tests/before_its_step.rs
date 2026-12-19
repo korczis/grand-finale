@@ -266,15 +266,14 @@ fn an_acknowledgment_in_the_second_its_round_opens_is_read() {
         unreachable!()
     };
     assert_eq!(evidence_position, held);
-    // coord.c acknowledges in the second its round opens. The position a round names counts every
-    // entry up to the end of that second (`position_at`), this acknowledgment included, so it is
-    // signed for one more than the run named.
+    // coord.c acknowledges in the second its round opens, for the position the round announced. The
+    // position counts only the entries before that second (I0493), so this one does not move it.
     let st = ack_statement(
         &r.trace.plan_digest,
         cycle,
         &action,
         0,
-        held + 1,
+        held,
         &deadline,
         "coord.c",
         vote,
@@ -286,7 +285,7 @@ fn an_acknowledgment_in_the_second_its_round_opens_is_read() {
         cycle,
         action: action.clone(),
         round: 0,
-        evidence_position: held + 1,
+        evidence_position: held,
         deadline,
         vote,
         signature: sign_statement(&test_signing_key("coord.c"), &st),
