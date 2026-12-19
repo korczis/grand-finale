@@ -136,16 +136,16 @@
     </div>
   </section>
   {% endif %}
-  <section id="academy" class="gf-band gf-academy" aria-labelledby="academy-h">
+  <section id="academy" class="gf-band bg-neutral-secondary-soft" aria-labelledby="academy-h">
     <div class="gf-container grid items-center gap-10 lg:grid-cols-2">
       <div>
-        <p class="gf-academy-kicker">{{ copy.academy_kicker }}</p>
-        <h2 id="academy-h" class="gf-heading mt-3"><a href="{{ base }}{{ trans(key='path_academy', lang=lang) }}" class="gf-heading-link">{{ copy.academy_title }}</a></h2>
-        <p class="mt-5 text-lg leading-relaxed text-slate-200">{{ copy.academy_intro }}</p>
-        <a href="{{ base }}{{ trans(key='path_academy', lang=lang) }}" class="gf-academy-cta mt-7 inline-flex min-h-12 items-center justify-center rounded-base px-6 py-3 font-semibold focus:ring-4 focus:ring-brand-medium" data-home-academy>{{ copy.academy_cta }} <span class="ms-2" aria-hidden="true">→</span></a>
+        <p class="gf-kicker">{{ copy.academy_kicker }}</p>
+        <h2 id="academy-h" class="gf-heading mt-3 text-heading"><a href="{{ base }}{{ trans(key='path_academy', lang=lang) }}" class="gf-heading-link">{{ copy.academy_title }}</a></h2>
+        <p class="mt-5 text-lg leading-relaxed text-body">{{ copy.academy_intro }}</p>
+        <a href="{{ base }}{{ trans(key='path_academy', lang=lang) }}" class="mt-7 inline-flex bg-brand text-white hover:bg-brand-strong focus:outline-none min-h-12 items-center justify-center rounded-base px-6 py-3 font-semibold focus:ring-4 focus:ring-brand-medium" data-home-academy>{{ copy.academy_cta }} <span class="ms-2" aria-hidden="true">→</span></a>
       </div>
-      <ul class="gf-academy-list overflow-hidden rounded-base border border-slate-600">
-        {% for lesson in ex.academy_lessons %}<li><a href="{{ base }}{{ lesson.path }}" class="group flex min-h-14 items-center gap-4 p-5 text-white hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white sm:p-6" data-home-lesson="{{ lesson.id }}"><span class="gf-academy-number" aria-hidden="true">{{ loop.index }}</span><span class="flex flex-1 flex-col gap-1"><span class="font-medium group-hover:underline">{{ lesson.title }}</span><span class="text-base text-slate-200">{{ lesson.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</span></span><span aria-hidden="true">→</span></a></li>{% endfor %}
+      <ul class="divide-y divide-default overflow-hidden rounded-base border border-default bg-neutral-primary">
+        {% for lesson in ex.academy_lessons %}<li><a href="{{ base }}{{ lesson.path }}" class="group flex min-h-14 items-center gap-4 p-5 text-heading hover:bg-neutral-secondary-soft focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand sm:p-6" data-home-lesson="{{ lesson.id }}"><span class="gf-step grid h-8 w-8 shrink-0 place-items-center rounded-full font-bold" aria-hidden="true">{{ loop.index }}</span><span class="flex flex-1 flex-col gap-1"><span class="font-medium group-hover:underline">{{ lesson.title }}</span><span class="text-base text-body">{{ lesson.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</span></span><span aria-hidden="true">→</span></a></li>{% endfor %}
       </ul>
     </div>
   </section>
