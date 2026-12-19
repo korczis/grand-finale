@@ -395,6 +395,8 @@ Implementováno: vazba důkazů na plán, cyklus, účel a výzvu; odmítnutí o
 Mimo rozsah této verze: nátlak na autora plánu nebo jeho přátele (k spolupracujících přátel může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných kanálů a ochrana časových vzorců v produkci.
 
 Klíčové omezení: jeden provozovatel s čitelným obsahem a publikačním oprávněním obejde logickou shodu, protože ta existuje jen v softwaru, který sám spouští. Zmírnění je šifrování pro příjemce a prahové uvolnění klíče (ADR 0009), zatím návrh. Grand Finale nic negarantuje o anonymitě ani bezpečnosti nasazení.
+
+Tento web: stránky ifever.dev servíruje GitHub Pages přes Cloudflare. Návštěvníkům mimo EU přidává Cloudflare Web Analytics do každé stránky svůj skript ze static.cloudflareinsights.com, který každé načtení stránky nahlásí na ifever.dev/cdn-cgi/rum; podle Cloudflaru jde o adresu stránky, odkazující stránku, prohlížeč a časy načítání, bez cookies. Plány, klíče ani důkazy, které v editoru vytvoříš, v tomto hlášení nejsou a z prohlížeče neodcházejí; test na produkci to u editoru i u vlastních klíčů kontroluje.
 """
 en.body = """
 Implemented: evidence bound to plan, cycle, purpose and challenge; refusal of replays, duplicates, foreign keys and unregistered people; an unknown state instead of assumed silence; a safe path to an effect; a stand-down during the hold.
@@ -402,6 +404,8 @@ Implemented: evidence bound to plan, cycle, purpose and challenge; refusal of re
 Out of scope for this release: coercion of the principal or friends (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real channels and protection of timing patterns in production.
 
 The key limitation: one operator holding plaintext and a publishing credential bypasses a logical quorum, because the quorum exists only in software that operator runs. The mitigation is per-recipient encryption and threshold key release (ADR 0009), a design for now. Grand Finale guarantees nothing about anonymity or the security of a deployment.
+
+This website: GitHub Pages serves ifever.dev through Cloudflare. For visitors outside the EU, Cloudflare Web Analytics adds its script from static.cloudflareinsights.com to every page, and the script reports each page load to ifever.dev/cdn-cgi/rum; according to Cloudflare, that is the page's address, the referring page, the browser and the load times, without cookies. The plans, keys and evidence you make in the editor are not part of that report and do not leave your browser; a test on production checks this for the editor and for your own keys.
 """
 
 [[page.node]]

@@ -13,6 +13,27 @@ export const LIVE = process.env.GF_LIVE === '1';
 export const BASE = (process.env.GF_BASE || 'https://ifever.dev/').replace(/\/?$/, '/');
 export const COVERAGE_DIR = path.join(ROOT, 'test-results/coverage');
 
+// The owner keeps Cloudflare Web Analytics on for ifever.dev (answer of 2026-12-19, I0495): for a
+// visitor outside the EU, Cloudflare adds its beacon script to every page, and the beacon reports
+// each page load to the site's own /cdn-cgi/rum. On production these are the only requests a page
+// may make beyond the site's files; a local build has no Cloudflare, so there none is allowed.
+// Returns 'script' or 'report' for one of them, otherwise null.
+export function hostAnalytics(method, url, origin, { live = LIVE } = {}) {
+  if (!live) return null;
+  const u = new URL(url);
+  const beacon = u.origin === 'https://static.cloudflareinsights.com' && /^\/beacon\.min\.js(\/[\w.-]+)?$/.test(u.pathname);
+  if (method === 'GET' && beacon) return 'script';
+  if (method === 'POST' && u.origin === origin && u.pathname === '/cdn-cgi/rum') return 'report';
+  return null;
+}
+
+// The analytics reports that carry anything the reader made (a digest, a key), as it is or as a URL
+// encodes it. A report may carry none (I0495).
+export function reportsNaming(reports, made) {
+  const marks = made.filter(Boolean).flatMap((v) => [v, encodeURIComponent(v)]);
+  return reports.filter((body) => marks.some((m) => body.includes(m)));
+}
+
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml',

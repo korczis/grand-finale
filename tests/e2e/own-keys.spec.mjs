@@ -1,9 +1,10 @@
 // One path with keys the browser makes (I0097): every signature is made by WebCrypto and verified
 // by the Rust engine; a forged one is refused; the command line reaches the same trace from the
-// downloaded files; and nothing leaves the page.
+// downloaded files; and nothing leaves the page but the host's analytics, which carry none of it
+// (I0495).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { BASE, ROOT, expect, test } from './fixtures.mjs';
+import { BASE, ROOT, expect, hostAnalytics, reportsNaming, test } from './fixtures.mjs';
 
 const own = (page, name) => page.locator(`[data-own="${name}"]`);
 const stage = (page, s) => expect(page.locator('[data-own-keys]')).toHaveAttribute('data-stage', s);
@@ -39,7 +40,12 @@ async function download(page, name, file) {
 for (const lang of ['cs', 'en']) {
   test(`a handover signed with the browser's own keys is the same on the command line (${lang})`, async ({ page }, info) => {
     const sent = [];
-    page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith(new URL(BASE).origin)) sent.push(`${r.method()} ${r.url()}`); });
+    const reports = [];
+    page.on('request', (r) => {
+      const host = hostAnalytics(r.method(), r.url(), new URL(BASE).origin);
+      if (host === 'report') reports.push(r.postData() ?? '');
+      else if (!host && (r.method() !== 'GET' || !r.url().startsWith(new URL(BASE).origin))) sent.push(`${r.method()} ${r.url()}`);
+    });
     await begin(page, lang);
     await silentFriends(page);
     await stage(page, 'round');
@@ -69,7 +75,8 @@ for (const lang of ['cs', 'en']) {
     const cli = JSON.parse(execFileSync(process.env.GF_CLI || 'target/debug/grand-finale', ['evaluate', plan, log, now], { cwd: ROOT, encoding: 'utf8' }));
     expect(cli.status.state).toBe('effected');
     await expect(own(page, 'digest')).toHaveText(cli.trace_digest);
-    expect(sent, 'nothing is sent anywhere').toEqual([]);
+    expect(sent, 'nothing is sent anywhere but the host\'s analytics').toEqual([]);
+    expect(reportsNaming(reports, [cli.trace_digest, ...keys]), 'the analytics carry nothing the reader made').toEqual([]);
     expect(page.consoleErrors).toEqual([]);
   });
 }

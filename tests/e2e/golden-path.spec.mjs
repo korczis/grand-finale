@@ -2,10 +2,11 @@
 // their own situation, its simulated story, the same plan in the editor, a mistake and its repair,
 // an edit that changes the plan's graph and one that changes how it ends, the export, a clean
 // browser that imports it, and the command line that reaches the same digests. Nothing on the way
-// leaves the site: no request to another origin, and every effect in the trace is simulated.
+// leaves the site: no request to another origin but the host's analytics, which carry none of it
+// (I0495), and every effect in the trace is simulated.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { BASE, ROOT, expect, serveBuild, siteText, test } from './fixtures.mjs';
+import { BASE, ROOT, expect, hostAnalytics, reportsNaming, serveBuild, siteText, test } from './fixtures.mjs';
 
 const SCENARIO = 'maintainer-handover';
 const PLAN = 'maintainer-founder';
@@ -35,7 +36,12 @@ for (const [lang, home, audience, index] of [
     test.slow();
     const words = JSON.parse(siteText(`gen/words.${lang}.json`));
     const foreign = [];
-    const watch = (p) => p.on('request', (r) => { if (!/^(data|blob):/.test(r.url()) && !r.url().startsWith(BASE)) foreign.push(r.url()); });
+    const reports = [];
+    const watch = (p) => p.on('request', (r) => {
+      const host = /^(data|blob):/.test(r.url()) ? null : hostAnalytics(r.method(), r.url(), new URL(BASE).origin);
+      if (host === 'report') reports.push(r.postData() ?? '');
+      else if (!host && !/^(data|blob):/.test(r.url()) && !r.url().startsWith(BASE)) foreign.push(r.url());
+    });
     watch(page);
 
     // The reader finds their own situation from the home page.
@@ -136,7 +142,8 @@ for (const [lang, home, audience, index] of [
       expect(trace.events).toEqual(edited.trace.events);
       expect(trace.intents).toEqual(edited.trace.intents);
     }
-    expect(foreign, 'nothing is sent to another origin').toEqual([]);
+    expect(foreign, 'nothing is sent to another origin but the host\'s analytics').toEqual([]);
+    expect(reportsNaming(reports, [edited.digest, edited.trace.trace_digest]), 'the analytics carry nothing the reader made').toEqual([]);
     expect(page.consoleErrors).toEqual([]);
   });
 }

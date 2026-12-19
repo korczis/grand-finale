@@ -82,6 +82,12 @@ defences below are proven in simulation and tests only.
   addresses.
 - **Nothing in the engine phones home.** The evaluator has no I/O; the WASM build runs in the
   reader's browser.
+- **The website carries its host's analytics.** GitHub Pages serves ifever.dev through Cloudflare,
+  and for visitors outside the EU Cloudflare Web Analytics adds its script
+  (static.cloudflareinsights.com) to every page; the script reports each page load to
+  ifever.dev/cdn-cgi/rum. The owner keeps it on (I0495). The production checks
+  (`tests/e2e/golden-path.spec.mjs`, `tests/e2e/own-keys.spec.mjs`) allow exactly these two
+  requests and refuse a report that names a digest or key the reader made.
 
 ## Never claimed
 
