@@ -17,7 +17,9 @@ missed check-in leads to escalation, never to a conclusion about the person.
    authorization is missing or invalid gives `paused` (`plan.unauthorized`). The plan's policies
    are loaded once per call.
 2. **Ingestion.** Reading stops at the first entry received after `now`; bad times, wrong
-   positions, non-monotonic receive times and duplicates are refused (see [[Evidence and Trust]]).
+   positions and non-monotonic receive times are refused, and a repeat that no step can need is
+   dropped. Which copy of a signed statement counts is decided by the step that reads it (see
+   [[Evidence and Trust]]).
 3. **Cycles.** For cycle *k* opening at or before `now`, the engine walks from the schedule node,
    taking the edge for each node's outcome, until the cycle ends:
 

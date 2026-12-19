@@ -50,6 +50,12 @@ fn named(t: &Trace, rules: &[&str]) -> Vec<String> {
     of.map(|e| e.rule.clone()).collect()
 }
 
+/// What the trace says of the first copy.
+fn repeat(t: &Trace) -> &str {
+    let is = |e: &&gf_engine::eval::Event| e.rule == TWICE;
+    &t.events.iter().find(is).unwrap().detail
+}
+
 const EARLY: &str = "evidence.ignored.cycle_not_open";
 const WRONG: &str = "evidence.rejected.wrong_cycle";
 const ANSWER: &str = "evidence.accepted.deliberate_confirmation";
@@ -73,14 +79,15 @@ fn an_answer_sent_too_early_and_again_in_time_confirms_the_cycle() {
     assert_eq!(t.cycles[0].result, "confirmed");
     assert_eq!((&t.status, &t.intents), (&r.trace.status, &r.trace.intents));
     assert_eq!(named(&t, &[EARLY, ANSWER, TWICE]), [EARLY, ANSWER, ANSWER]);
-    // Two early copies: the second only repeats the first, and the one in time still counts.
+    // Two early copies: neither is counted, so neither is told to be, and the one in time counts.
     let t = with(&p, &r, &[(e, opened - HOUR), (e, opened - HOUR / 2)]);
     assert_eq!(t.cycles[0].result, "confirmed");
     let said = named(&t, &[EARLY, ANSWER, TWICE]);
-    assert_eq!(said, [EARLY, TWICE, ANSWER, ANSWER]);
+    assert_eq!(said, [EARLY, EARLY, ANSWER, ANSWER]);
     // After the answer was accepted, the same words say nothing new.
     let t = with(&p, &r, &[(e, at + HOUR)]);
     assert_eq!(named(&t, &[EARLY, ANSWER, TWICE]), [ANSWER, TWICE, ANSWER]);
+    assert!(repeat(&t).ends_with("counted once"), "{}", repeat(&t));
 }
 
 #[test]
@@ -166,4 +173,9 @@ fn a_friend_heard_too_early_is_heard_again_in_time() {
         assert_eq!(results(&t), results(&r.trace));
         assert!(named(&t, &[TWICE]).is_empty(), "{:?}", named(&t, &[TWICE]));
     }
+    // Twice before the friends are asked, and the copy in time: the second adds nothing, and the
+    // trace does not say that anything was counted.
+    let t = with(&p, &r, &[(e, opened + HOUR), (e, opened + 2 * HOUR)]);
+    assert_eq!(named(&t, &[TWICE]).len(), 1);
+    assert!(repeat(&t).ends_with("it adds nothing"), "{}", repeat(&t));
 }

@@ -156,4 +156,68 @@ theorem scanAttest_ignores_acks (cfg : Cfg) (k : Nat) (friends : List Ident) (no
       rw [hf]
       simp only [scanAttest, ih]
 
+/-! ### A copy counts once
+
+`Ev::repeats` passes over a copy of words that were accepted, or that the same step has read. The
+model needs no such set inside a step: there a copy changes nothing, as these theorems say. Only an
+answer can be read by a later step of its cycle too, as a stand-down, and `heard` settles that. -/
+
+theorem insertId_mem {c : Ident} {l : List Ident} (h : c ∈ l) : insertId c l = l := by
+  simp [insertId, h]
+
+/-- A copy of an answer that a window accepted is no stand-down. -/
+theorem standDown_copy {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInfo)} {e : Entry}
+    (hk : ∀ c sig, e.ev ≠ .cancel c sig)
+    (h : ∀ p ∈ chs, checkResponse cfg k p.2 p.2.expires e.ev = true → p.2.hasHeard e = true) :
+    standDown cfg k chs e = none := by
+  unfold standDown
+  split
+  · rename_i c sig hev; exact absurd hev (hk c sig)
+  · rw [ite_eq_right]
+    simp only [List.any_eq_true, Bool.and_eq_true, Bool.not_eq_true']
+    rintro ⟨p, hp, hn, hc⟩
+    simp [h p hp hc] at hn
+  · rfl
+
+/-- In its window an answer on a channel that has confirmed already adds nothing. -/
+theorem scanWindow_copy {cfg : Cfg} {k : Nat} {ch : ChallengeInfo} {we : Instant} {required : Nat}
+    {e : Entry} {rest : List Entry} {conf : List Ident} {channel c n p v x pr}
+    (hev : e.ev = .response channel c n p v x pr) (hm : channel ∈ conf) (hl : conf.length < required) :
+    scanWindow cfg k ch we required (e :: rest) conf = scanWindow cfg k ch we required rest conf := by
+  simp [scanWindow, hev, cancelValid, insertId_mem hm, Nat.not_le.mpr hl]
+
+/-- A friend who says the same again adds nothing. -/
+theorem scanAttest_copy {cfg : Cfg} {k : Nat} {friends : List Ident} {nonce : Nat} {ee : Instant}
+    {ct : Nat} {chs : List (Ident × ChallengeInfo)} {e : Entry} {rest : List Entry}
+    {seen : List (Ident × Observation)} {res : AttestResult} {f c n obs b x sig}
+    (hev : e.ev = .attestation f c n obs b x sig) (hs : lk f seen = some obs) :
+    scanAttest cfg k friends nonce ee ct chs (e :: rest) seen res =
+      scanAttest cfg k friends nonce ee ct chs rest seen res := by
+  simp [scanAttest, standDown, hev, hs]
+
+/-- Nor does a copy of the statement with which the friend contradicted the first one. -/
+theorem scanAttest_copy_conflicted {cfg : Cfg} {k : Nat} {friends : List Ident} {nonce : Nat}
+    {ee : Instant} {ct : Nat} {chs : List (Ident × ChallengeInfo)} {e : Entry} {rest : List Entry}
+    {seen : List (Ident × Observation)} {res : AttestResult} {f c n obs prev b x sig}
+    (hev : e.ev = .attestation f c n obs b x sig) (hs : lk f seen = some prev)
+    (hn : f ∉ res.noContact) (hc : f ∈ res.conflicted) :
+    scanAttest cfg k friends nonce ee ct chs (e :: rest) seen res =
+      scanAttest cfg k friends nonce ee ct chs rest seen res := by
+  have hf : res.noContact.filter (· != f) = res.noContact := by
+    rw [List.filter_eq_self]
+    intro a ha
+    simp only [bne_iff_ne, ne_eq]
+    intro h; subst h; exact hn ha
+  simp [scanAttest, standDown, hev, hs, hf, insertId_mem hc]
+
+/-- A coordinator who agrees again adds nothing. -/
+theorem scanRound_copy {cfg : Cfg} {k : Nat} {node : Ident} {coord : Coordination} {r pos : Nat}
+    {dl : Instant} {chs : List (Ident × ChallengeInfo)} {e : Entry} {rest : List Entry}
+    {proceed : List Ident} {c sig}
+    (hev : e.ev = .ack c k node r pos dl .proceed sig) (hm : c ∈ proceed)
+    (hl : proceed.length < coord.threshold) :
+    scanRound cfg k node coord r pos dl chs (e :: rest) proceed =
+      scanRound cfg k node coord r pos dl chs rest proceed := by
+  simp [scanRound, standDown, hev, insertId_mem hm, Nat.not_le.mpr hl]
+
 end GrandFinale

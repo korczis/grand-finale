@@ -919,7 +919,7 @@ impl<'p> Ev<'p> {
                                 );
                                 return End::Cancelled { at };
                             }
-                            // One for another cycle is named by `note_unopened_stand_downs`, here
+                            // One for another cycle is named by `note_unread`, here
                             // and in the friends' time and the rounds. The hold refuses it itself,
                             // as `wrong_cycle`.
                             Some(Err(code)) if code != "wrong_cycle" => {
@@ -2401,12 +2401,15 @@ impl<'p> Ev<'p> {
             .filter_map(|(i, e)| {
                 let what = e.ev.kind();
                 if let Some(cycle) = counted_by_a_step(e.ev) {
-                    let (rule, said) = if e.first != i {
-                        let said = format!("identical to an earlier entry ({what}): counted once");
-                        ("evidence.duplicate", said)
-                    } else if opened(e, cycle).is_none() {
+                    // Only a copy accepted before this one: a later one would change what is told.
+                    let counted = self.accepted.get(&e.first).is_some_and(|&j| j < i);
+                    let (rule, said) = if opened(e, cycle).is_none() && !counted {
                         let said = format!("{what} for cycle {cycle}, which is not open yet: nothing reads it");
                         ("evidence.ignored.cycle_not_open", said)
+                    } else if e.first != i {
+                        let but = if counted { "counted once" } else { "it adds nothing" };
+                        let said = format!("identical to an earlier entry ({what}): {but}");
+                        ("evidence.duplicate", said)
                     } else {
                         return None;
                     };

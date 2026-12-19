@@ -72,13 +72,19 @@ structure Cfg where
   rawTimes : List Instant
   now : Instant
 
-/-- `eval.rs`, `ChallengeInfo`. -/
+/-- `eval.rs`, `ChallengeInfo`, with the answers to this challenge that a window accepted
+(`Ev::accepted`, which the engine keeps for the whole run). -/
 structure ChallengeInfo where
   nonce : Nat
   purpose : Ident
   channels : List Ident
   expires : Instant
+  heard : List Entry
   deriving DecidableEq, Repr
+
+/-- `Ev::repeats`, for an answer read after its window: an earlier copy of it was accepted. -/
+def ChallengeInfo.hasHeard (ch : ChallengeInfo) (e : Entry) : Bool :=
+  ch.heard.any (fun x => x.ev == e.ev && decide (x.seq < e.seq))
 
 /-- `eval.rs`, `AttestResult`. -/
 structure AttestResult where
@@ -115,6 +121,11 @@ structure St where
   intents : List Intent
   vouched : List Vouched
   deriving DecidableEq, Repr
+
+/-- `Ev::accept`: the window accepted the answers `l` to challenge `c`. -/
+def St.hears (s : St) (c : Ident) (l : List Entry) : St :=
+  { s with challenges := s.challenges.map (fun p =>
+      if p.1 == c then (p.1, { p.2 with heard := l ++ p.2.heard }) else p) }
 
 /-- `eval.rs`, `End`: how a cycle ends. -/
 inductive End
@@ -198,13 +209,15 @@ def checkResponse (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (expires : Instant)
   | .error _ => false
 
 /-- `Ev::stand_down`: a valid signed cancel, or a valid (late) response to one of this cycle's
-challenges. `some true` is a stand-down. -/
-def standDown (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) (ev : Evidence) :
+challenges. `some true` is a stand-down. A copy of an answer that a window accepted is none
+(`Ev::repeats`): whoever holds the old answer could send it again. -/
+def standDown (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) (e : Entry) :
     Option Bool :=
-  match ev with
-  | .cancel .. => cancelValid cfg k ev
+  match e.ev with
+  | .cancel .. => cancelValid cfg k e.ev
   | .response .. =>
-    if chs.any (fun p => checkResponse cfg k p.2 p.2.expires ev) then some true else none
+    if chs.any (fun p => !p.2.hasHeard e && checkResponse cfg k p.2 p.2.expires e.ev)
+    then some true else none
   | _ => none
 
 /-- `Ev::channel_up_at`: no `down` report covering `t` was received before `t`. One received in that
@@ -323,7 +336,7 @@ def challengeStep (cfg : Cfg) (k : Nat) (s : St) (channels : List Ident) (purpos
     | none => s.t
   let intent : Intent := ⟨effectId (cfg.hash.effect cfg.digest k s.node .challenge), .challenge, k,
     s.node, s.t, [cfg.plan.principal], none⟩
-  advance cfg { s with challenges := (s.node, ⟨nonce, purpose, channels, expires⟩) :: s.challenges,
+  advance cfg { s with challenges := (s.node, ⟨nonce, purpose, channels, expires, []⟩) :: s.challenges,
                        intents := s.intents ++ [intent] } .challenge .issued s.t
 
 /-- The window's scan of its own interval: a valid cancel ends the cycle; enough valid responses
@@ -350,63 +363,85 @@ def scanWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (requir
       else scanWindow cfg k ch we required rest conf
     | _ => scanWindow cfg k ch we required rest conf
 
+/-- The answers the scan of the window accepted until it ended (`Ev::accept` in the same loop). -/
+def heardWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (required : Nat) :
+    List Entry → List Ident → List Entry
+  | [], _ => []
+  | e :: rest, conf =>
+    if cancelValid cfg k e.ev == some true then [] else
+    match e.ev with
+    | .response channel .. =>
+      if checkResponse cfg k ch we e.ev then
+        let conf' := insertId channel conf
+        if conf'.length ≥ required then [e]
+        else e :: heardWindow cfg k ch we required rest conf'
+      else heardWindow cfg k ch we required rest conf
+    | _ => heardWindow cfg k ch we required rest conf
+
 /-- `Ev::stand_down` over a list: the first stand-down in it. -/
 def findCancel (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) : List Entry → Option Instant
   | [] => none
-  | e :: rest => if standDown cfg k chs e.ev == some true then some e.recv else findCancel cfg k chs rest
+  | e :: rest => if standDown cfg k chs e == some true then some e.recv else findCancel cfg k chs rest
 
 /-- `Ev::stop_among`: the first entry of the list that stops the cycle, after the entries `pre`: a
 stand-down cancels it, an outage that leaves a window's silence unverified pauses it. -/
 def stopAmong (cfg : Cfg) (k : Nat) (s : St) : List Entry → List Entry → Option End
   | _, [] => none
   | pre, e :: rest =>
-    if standDown cfg k s.challenges e.ev == some true then some (.cancelled e.recv)
+    if standDown cfg k s.challenges e == some true then some (.cancelled e.recv)
     else if allStand s.vouched (pre ++ [e]) then stopAmong cfg k s (pre ++ [e]) rest
     else some (.paused s.node)
 
 /-- The entries before the first stand-down received from `s.t` on. -/
 def beforeStandDown (cfg : Cfg) (k : Nat) (s : St) : List Entry :=
-  cfg.log.takeWhile (fun e => !(decide (s.t ≤ e.recv) && standDown cfg k s.challenges e.ev == some true))
+  cfg.log.takeWhile (fun e => !(decide (s.t ≤ e.recv) && standDown cfg k s.challenges e == some true))
 
 /-- `Ev::pause_unverified`: the step's end `r`, unless an entry of `l`, all received before it, left a
 window's silence unverified: then the cycle paused there (`s'` is the state it paused in). -/
 def unlessWithdrawn (vs : List Vouched) (l : List Entry) (r : Res) (s' : St) : Res :=
   if allStand vs l then r else .stop (.paused s'.node) s'
 
-/-- `run_cycle`, `NodeSpec::Window`: confirmed, pending, `elapsed` only when at least
+/-- `run_cycle`, `NodeSpec::Window`, the window of challenge `ch`: confirmed, pending, `elapsed` only when at least
 `minHealthy` challenged channels were verified healthy and complete for the whole window by the
 entries the decision read, and `unknown` otherwise. A stand-down among the entries read after the
 window's end ends the cycle. An outage in a window passed earlier pauses it at this window's end, or
 when it is read after that; a window of a missed cycle before this one is such a window too. An elapsed window remembers the channels it stands on. -/
+def windowOver (cfg : Cfg) (k : Nat) (s : St) (ch : ChallengeInfo) (dur : Span) (required : Nat)
+    (minHealthy : Nat) : Res :=
+  let ws := s.t
+  let we := s.t + dur
+  match scanWindow cfg k ch we required (entriesIn cfg.log ws we) [] with
+  | .cancelled at_ => .stop (.cancelled at_) s
+  | .confirmed at_ => advance cfg s .window .confirmed at_
+  | .silent =>
+    if we > cfg.now then .stop (.pending s.node we) s else
+    let early := cfg.log.filter (fun e => decide (e.recv < we))
+    if !allStand s.vouched early then .stop (.paused s.node) s else
+    let limit := we + healthSettle
+    match settled ch.channels ws we limit cfg.now early we [] (entriesIn cfg.log we limit) with
+    | none =>
+      match stopAmong cfg k s early (cfg.log.filter (fun e => decide (we ≤ e.recv))) with
+      | some e => .stop e s
+      | none => .stop (.pending s.node limit) s
+    | some (t, got) =>
+      match stopAmong cfg k s early got with
+      | some e => .stop e s
+      | none =>
+        let ok := ch.channels.filter (fun c => healthy c ws we (early ++ got))
+        if ok.length ≥ minHealthy
+        then advance cfg { s with vouched := ⟨s.node, ws, we, ok, minHealthy⟩ :: s.vouched }
+          .window .elapsed t
+        else advance cfg s .window .unknown t
+
+/-- `run_cycle`, `NodeSpec::Window`: without its challenge the window is `unknown`. From here on the
+cycle remembers the answers the window accepted, so a copy of one says nothing new. -/
 def windowStep (cfg : Cfg) (k : Nat) (s : St) (challenge : Ident) (dur : Span) (required : Nat)
     (minHealthy : Nat) : Res :=
   match lk challenge s.challenges with
   | none => routeUnknown cfg s .window
   | some ch =>
-    let ws := s.t
-    let we := s.t + dur
-    match scanWindow cfg k ch we required (entriesIn cfg.log ws we) [] with
-    | .cancelled at_ => .stop (.cancelled at_) s
-    | .confirmed at_ => advance cfg s .window .confirmed at_
-    | .silent =>
-      if we > cfg.now then .stop (.pending s.node we) s else
-      let early := cfg.log.filter (fun e => decide (e.recv < we))
-      if !allStand s.vouched early then .stop (.paused s.node) s else
-      let limit := we + healthSettle
-      match settled ch.channels ws we limit cfg.now early we [] (entriesIn cfg.log we limit) with
-      | none =>
-        match stopAmong cfg k s early (cfg.log.filter (fun e => decide (we ≤ e.recv))) with
-        | some e => .stop e s
-        | none => .stop (.pending s.node limit) s
-      | some (t, got) =>
-        match stopAmong cfg k s early got with
-        | some e => .stop e s
-        | none =>
-          let ok := ch.channels.filter (fun c => healthy c ws we (early ++ got))
-          if ok.length ≥ minHealthy
-          then advance cfg { s with vouched := ⟨s.node, ws, we, ok, minHealthy⟩ :: s.vouched }
-            .window .elapsed t
-          else advance cfg s .window .unknown t
+    let l := heardWindow cfg k ch (s.t + dur) required (entriesIn cfg.log s.t (s.t + dur)) []
+    windowOver cfg k (s.hears challenge l) ch dur required minHealthy
 
 /-- `run_cycle`, `NodeSpec::Branch`: the policy proposes a route; an undeclared route or a
 policy failure is `unknown`. -/
@@ -442,7 +477,7 @@ def scanAttest (cfg : Cfg) (k : Nat) (friends : List Ident) (nonce : Nat) (ee : 
     List Entry → List (Ident × Observation) → AttestResult → AttOut
   | [], _, res => .collected res
   | e :: rest, seen, res =>
-    if standDown cfg k chs e.ev == some true then .cancelled e.recv else
+    if standDown cfg k chs e == some true then .cancelled e.recv else
     match e.ev with
     | .attestation friend _ _ obs _ _ _ =>
       if attestOk cfg k friends nonce ee e.ev then
@@ -571,7 +606,7 @@ def scanRound (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (r pos
     (deadline : Instant) (chs : List (Ident × ChallengeInfo)) : List Entry → List Ident → RoundScan
   | [], _ => .open_
   | e :: rest, proceed =>
-    if standDown cfg k chs e.ev == some true then .cancelled e.recv else
+    if standDown cfg k chs e == some true then .cancelled e.recv else
     match e.ev with
     | .ack c cyc act rd epos dl vote _ =>
       if !(cyc == k && act == node && rd == r) then scanRound cfg k node coord r pos deadline chs rest proceed
