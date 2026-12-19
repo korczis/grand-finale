@@ -103,6 +103,40 @@ It is not a will, it transfers no ownership and it does not decide whether someo
 To understand how it all holds together, read {{page:paper|the detailed paper}}. If you would rather try it, open {{page:simulate|the simulation}} or walk through {{page:academy|the Academy}}.
 '''
 
+# The author's page (I0472), below About. The owner decided on 2026-12-19 what it may say: the
+# handle and public links only, never a name, an employer, a place or a photograph. The projects
+# come from registry/author-projects.json (scripts/author-projects.mjs reads the author's public
+# CV data); `built_with` names those this repository is built on, and the generator refuses one
+# whose `evidence` file does not carry its `mark`. `{count}` in a lead is the number of projects.
+[author]
+handle = "korczis"
+profile = "https://github.com/korczis"
+site = "https://korczis.github.io/"
+built_with = [
+  { url = "https://korczis.github.io/algoglyph/", evidence = "Cargo.lock", mark = "git+https://github.com/korczis/algoglyph" },
+  { url = "https://majordomus.dev", evidence = ".ai/manifest.yaml", mark = "schema: ai-repository/v1" },
+]
+cs.title = "Autor"
+en.title = "The author"
+cs.description = "Kdo Grand Finale píše, na čem dalším pracuje a z čeho tento projekt vychází: korczis a další veřejné projekty."
+en.description = "Who writes Grand Finale, what else they build and what this project is built on: korczis and their public projects."
+cs.lead = "Grand Finale píše a udržuje **korczis**. Je to jeden z {count} projektů, které korczis veřejně vydává: nástroje pro vývoj s AI, zvuk a rádio, domácí síť, mapy a drobné utility. Každý níže vede na svou vlastní stránku."
+en.lead = "Grand Finale is written and kept by **korczis**. It is one of {count} projects korczis publishes: tools for AI-assisted development, sound and radio, a home network, maps and small utilities. Each one below leads to its own page."
+cs.built_with = "Na tomhle stavíme"
+en.built_with = "What this project is built on"
+cs.projects = "Další veřejné projekty"
+en.projects = "Other public projects"
+cs.this_project = "Tenhle projekt"
+en.this_project = "This project"
+cs.as_of = "Seznam je z veřejných dat autora"
+en.as_of = "The list comes from the author's public data"
+cs.links = "Odkazy"
+en.links = "Links"
+cs.cta = "Vyzkoušej Grand Finale"
+en.cta = "Try Grand Finale"
+cs.cta_text = "Přehraj si celý cyklus v prohlížeči, přečti pravidla, nebo si projdi zdrojový kód. Všechno je otevřené."
+en.cta_text = "Play a whole cycle in your browser, read the rules, or walk the source. Everything is open."
+
 [paper]
 cs.title = "Ticho není důkaz: návrh a ověření Grand Finale"
 en.title = "Silence Is Not Evidence: The Design of Grand Finale"

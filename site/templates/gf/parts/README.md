@@ -14,6 +14,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | File | What it is |
 |---|---|
 | [article.html](article.html) | The long text of a page (`ex.article`, registry/articles/<family>/<page>.toml): what is on it, its sections, a checklist and questions. |
+| [author-project.html](author-project.html) | One project of the author (`p`): its name, what it does, its keywords, and for a project this one is built on, the file of this repository that shows it. |
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
 | [controls.html](controls.html) | The controls of a player, once, for a run (run_player.html) and for situations (player.html): Flowbite's player bar (round icon buttons, the slider after the time so far, the step and the speed) in semantic tokens. |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |

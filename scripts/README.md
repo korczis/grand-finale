@@ -20,6 +20,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 |---|---|
 | [api-gate.mjs](api-gate.mjs) | The gate of the public API and the tools on the built site (rule project.public-data-has-an-api). |
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |
+| [author-projects.mjs](author-projects.mjs) | The author's other projects (I0472), taken from the author's own public CV data. |
+| [author-projects.test.mjs](author-projects.test.mjs) | scripts/author-projects.mjs (I0472): only projects leave the CV, and a project text that names the CV's person is refused. |
 | [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 JPEG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |
 | [cards.test.mjs](cards.test.mjs) | The cards a share preview shows: a photograph lies where the card says, a drawn card stays as drawn, and a card too heavy or without its photograph is refused. |
 | [containers.mjs](containers.mjs) | One container, and no width typed on an element (rule project.one-container): the layout of a page decides how wide a block is, so every page has one left and one right edge. |
