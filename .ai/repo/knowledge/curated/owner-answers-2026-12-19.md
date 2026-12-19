@@ -53,3 +53,25 @@ and answers are quoted verbatim; times are UTC.
   `bfs` refuses; its error was hidden, so active worktrees' build outputs and live sessions'
   scratchpads were deleted too. No source or history was touched, every reachable session
   was told, and the note now says how to write and prove an age filter.
+
+## AlgoGlyph #152, civil-days and interval-cover (I0228)
+
+- When: 2026-12-19T17:15Z, session 7e027337-ddf9-4ee4-950f-b0d29373962b, through AskUserQuestion.
+- Question: "AlgoGlyph PR #152 adds the civil-days and interval-cover packages with Rust kernels
+  (Lean without sorry, an independent oracle, tests). Grand Finale would then call them instead
+  of its own copies. Should I merge #152 into AlgoGlyph main once every check on its exact head
+  is green?"
+- Answer: "Yes, after green (Recommended)"
+- Consequence: #152 lands when every check on its exact head is green; then
+  `crates/gf-model/src/time.rs` calls `algoglyph_kernels::civil` and the evaluator's window
+  coverage calls `algoglyph_kernels::cover`, at a pin on AlgoGlyph's main.
+
+## The front-matter test's leftover folders
+
+- When: 2026-12-19T17:15Z, same session.
+- Question: "The temp directory holds 8,051 test folders `gf-fm-test-*` (about 0.1 GiB), left
+  by the old version of the Grand Finale front-matter test (fixed in #169). Should I delete
+  them?"
+- Answer: "Delete (Recommended)"
+- Consequence: only `$TMPDIR/gf-fm-test-*` older than an hour are removed, so no running test
+  loses its folder.
