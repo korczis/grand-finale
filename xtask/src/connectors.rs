@@ -755,19 +755,14 @@ pub fn derive(
 pub fn contract(c: &Connector) -> Option<Value> {
     use gf_connect::registry::{find, Connector as C};
     match find(&c.id)? {
-        // A built connector that is not operational (gf_connect derives it: no host runtime, or a
-        // safety that still waits for signed bindings) is verified against its emulator only.
-        C::Built { descriptor, .. } if !descriptor.operational() => Some(json!({
-            "state": "built",
-            "verified": "emulator",
-            "idempotency_window": descriptor.idempotency_window,
-            "operational": false,
-            "awaits": descriptor.awaits,
-        })),
+        // Whether it is operational is gf_connect's derivation (a host runtime and nothing
+        // awaited), said on every built connector, true or false.
         C::Built { descriptor, .. } => Some(json!({
             "state": "built",
             "verified": "emulator",
             "idempotency_window": descriptor.idempotency_window,
+            "operational": descriptor.operational(),
+            "awaits": descriptor.awaits,
         })),
         k @ C::Pending { issue, blocker, .. } => Some(json!({
             "state": if k.declined() { "declined" } else { "pending" },
@@ -794,7 +789,7 @@ fn contract_text(reg: &Registry, c: &Connector, lang: &str) -> Option<Value> {
     Some(if k["operational"] == false {
         json!({"state": "built", "operational": false, "text": reg.ui(lang, "c_contract_built_simulator")})
     } else if k["state"] == "built" {
-        json!({"state": "built", "text": reg.ui(lang, "c_contract_built")})
+        json!({"state": "built", "operational": true, "text": reg.ui(lang, "c_contract_built")})
     } else {
         let waits: Vec<Value> = k["waits_for"]
             .as_array()
@@ -2068,9 +2063,12 @@ mod tests {
             if k["state"] == "built" {
                 built += 1;
                 assert_eq!(k["verified"], "emulator");
-                // One that waits for signed bindings says it is not operational, in words too.
-                let waits = k.get("awaits").is_some();
-                assert_eq!(waits, k["operational"] == false, "{}", c.id);
+                // Every built one says whether it is operational, as a boolean; one that waits for
+                // signed bindings says it is not, in words too.
+                let waits = !k["awaits"].as_array().unwrap().is_empty();
+                assert_eq!(k["operational"], json!(!waits), "{}", c.id);
+                let said = contract_text(&reg, c, "cs").unwrap();
+                assert_eq!(said["operational"], json!(!waits), "{}", c.id);
                 let said = contract_text(&reg, c, "en").unwrap();
                 assert_eq!(
                     said["text"].as_str().unwrap().contains("not operational"),

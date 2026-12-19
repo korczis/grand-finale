@@ -139,6 +139,7 @@ path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [extra.contract]
+operational = true
 state = "built"
 text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 

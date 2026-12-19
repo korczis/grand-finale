@@ -106,7 +106,12 @@ fn a_built_connector_declares_what_it_does_and_a_pending_one_nothing() {
                 assert!(d.proof.is_none() || reads && d.channels, "{}", d.id);
                 assert!(reads || !d.channels, "{}: a sender names no channels", d.id);
                 if d.awaits.is_empty() {
-                    assert_eq!(c.status(), serde_json::json!({"state": "built"}));
+                    assert_eq!(
+                        c.status(),
+                        serde_json::json!({"state": "built", "operational": true, "awaits": []}),
+                        "{}",
+                        d.id
+                    );
                 } else {
                     // What it waits for is said, it claims not to be operational, and nothing
                     // runs it on a host.

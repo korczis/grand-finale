@@ -132,10 +132,7 @@ fn a_built_connector_without_a_host_runtime_never_reads_as_operational() {
             c.status()["operational"].clone(),
         )
     };
-    assert_eq!(
-        said(&probe(&[Runtime::Host], &[])),
-        (true, serde_json::Value::Null)
-    );
+    assert_eq!(said(&probe(&[Runtime::Host], &[])), (true, json!(true)));
     for (runtimes, awaits) in [
         (&[Runtime::Simulator][..], &[][..]),
         (&[][..], &[][..]),
@@ -151,22 +148,34 @@ fn a_built_connector_without_a_host_runtime_never_reads_as_operational() {
             "{runtimes:?} {awaits:?}"
         );
     }
-    // Every built connector of the registry: one that cannot run on a host says it is not
-    // operational in the list, in its description and in its status.
+    // Every built connector of the registry says whether it is operational, as a boolean, in the
+    // list, in its description and in its status; one that cannot run on a host says false.
     let l = list();
+    let entry = |id: &str| {
+        l["connectors"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|v| v["id"] == id)
+            .unwrap()
+            .clone()
+    };
+    let email = entry("email-message");
+    assert_eq!(
+        (&email["operational"], &email["awaits"]),
+        (&json!(true), &json!([]))
+    );
     for c in ALL {
         let Connector::Built { descriptor: d, .. } = c else {
             continue;
         };
-        let listed = l["connectors"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .find(|v| v["id"] == d.id)
-            .unwrap();
-        let claims = |v: &serde_json::Value| v.get("operational") != Some(&json!(false));
+        let claims = |v: &serde_json::Value| {
+            v["operational"]
+                .as_bool()
+                .unwrap_or_else(|| panic!("{}: operational is not a boolean in {v}", d.id))
+        };
         let reads = (
-            claims(listed),
+            claims(&entry(d.id)),
             claims(&describe(d.id).unwrap()),
             claims(&c.status()),
         );

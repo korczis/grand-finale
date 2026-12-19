@@ -193,6 +193,7 @@ path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
 
 [extra.contract]
+operational = true
 state = "built"
 text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 

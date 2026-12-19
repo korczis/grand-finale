@@ -42,14 +42,15 @@ impl Connector {
         matches!(self, Connector::Pending { blocker, .. } if blocker.starts_with("declined:"))
     }
 
-    /// `built`, or `pending` with its issue and blocker. A built connector that is not
-    /// [operational](Descriptor::operational) says so, and what its safety waits for.
+    /// `built`, or `pending` with its issue and blocker. A built connector always says whether it
+    /// is [operational](Descriptor::operational) and what its safety waits for.
     pub fn status(&self) -> serde_json::Value {
         match self {
-            Connector::Built { descriptor, .. } if !descriptor.operational() => {
-                serde_json::json!({"state": "built", "operational": false, "awaits": descriptor.awaits})
-            }
-            Connector::Built { .. } => serde_json::json!({"state": "built"}),
+            Connector::Built { descriptor, .. } => serde_json::json!({
+                "state": "built",
+                "operational": descriptor.operational(),
+                "awaits": descriptor.awaits,
+            }),
             Connector::Pending { issue, blocker, .. } => {
                 serde_json::json!({"state": "pending", "issue": issue, "blocker": blocker})
             }
