@@ -25,4 +25,6 @@ validation:
 evidence_required:
   - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: 2026-12-19T01:06:30Z
+started_at: 2026-12-19T01:06:30Z
+started_event: sha256:a2536bc2cf6337dc2bb90bacaff85feae2a6488a60086d567a0f71b5f0b3a1a6

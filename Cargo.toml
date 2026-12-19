@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
-members = ["crates/gf-model", "crates/gf-engine", "crates/gf-cli", "crates/gf-wasm", "xtask"]
-default-members = ["crates/gf-model", "crates/gf-engine", "crates/gf-cli", "xtask"]
+members = ["crates/gf-model", "crates/gf-engine", "crates/gf-connect", "crates/gf-cli", "crates/gf-wasm", "xtask"]
+default-members = ["crates/gf-model", "crates/gf-engine", "crates/gf-connect", "crates/gf-cli", "xtask"]
 
 [workspace.package]
 version = "0.1.0"
@@ -14,6 +14,7 @@ publish = false
 [workspace.dependencies]
 gf-model = { path = "crates/gf-model" }
 gf-engine = { path = "crates/gf-engine" }
+gf-connect = { path = "crates/gf-connect" }
 # AlgoGlyph (MIT, github.com/korczis/algoglyph): Kahn's topological order for the plan DAG and
 # the One Euro filter that smooths Safety Sessions position fixes (ADR 0015).
 algoglyph-kernels = { git = "https://github.com/korczis/algoglyph", rev = "bc0e3f06808d50fde423e8cbd1f7764503b0ffb8", default-features = false, features = ["workflow", "one-euro"] }

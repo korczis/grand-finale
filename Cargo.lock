@@ -398,6 +398,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "gf-connect"
+version = "0.1.0"
+dependencies = [
+ "gf-engine",
+ "gf-model",
+ "proptest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "toml",
+]
+
+[[package]]
 name = "gf-engine"
 version = "0.1.0"
 dependencies = [

@@ -41,6 +41,7 @@ Every effect is simulated. Product story:
   - [workflows](github-workflows)
 - [crates](crates)
   - [gf-cli](crates-gf-cli)
+  - [gf-connect](crates-gf-connect)
   - [gf-engine](crates-gf-engine)
   - [gf-model](crates-gf-model)
   - [gf-wasm](crates-gf-wasm)
