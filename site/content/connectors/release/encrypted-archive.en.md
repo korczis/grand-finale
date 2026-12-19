@@ -176,6 +176,19 @@ image = "gen/audience-forgery.svg"
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
 
+[extra.contract]
+issue = "I0341"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "ADR 0009's encrypted bundle"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "bundle delivery"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

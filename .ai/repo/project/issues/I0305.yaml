@@ -1,0 +1,25 @@
+id: "I0305"
+milestone: "M020"
+title: "The reference walkthrough across connectors"
+slug: "connector-walkthrough"
+priority: "p1"
+profile: "implementation"
+parallel_safe: false
+objective: "A synthetic plan checked every 14 days, a 7-day window, a following friends' window, closed by one valid confirmation, with separate rules for a private message, an encrypted bundle and a public post; built in the editor, exported and reopened, replayed in the CLI and in the browser with one versioned event set."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd)."
+scope:
+  - "crates/"
+  - "registry/"
+  - "xtask/"
+  - "formal/"
+  - "tests/"
+depends_on: ["I0300"]
+acceptance_criteria:
+  - "The CLI and the browser give the same normalized states, reasons and effect intents"
+  - "A valid reply, a friend's attestation, a late, forged and duplicate reply, an outage, a missing agreement, an incomplete observation, a cancel racing an effect and an unknown outcome are each shown in the trace"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

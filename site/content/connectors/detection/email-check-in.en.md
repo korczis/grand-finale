@@ -170,6 +170,10 @@ image = "gen/audience-station.svg"
 path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
 
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

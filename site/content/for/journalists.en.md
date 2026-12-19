@@ -673,14 +673,14 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
 [[extra.guide.items]]
 description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 

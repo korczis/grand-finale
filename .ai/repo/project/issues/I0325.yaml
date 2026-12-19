@@ -1,0 +1,33 @@
+id: "I0325"
+milestone: "M020"
+title: "Connector legal-document-verification: Legal document verification through the contract"
+slug: "connector-legal-document-verification"
+priority: "p2"
+profile: "implementation"
+parallel_safe: true
+objective: "Legal document verification (detection, people, evidence, sensitivity critical) runs through the connector contract as no evidence type: what an outside document proves is undecided, carried by a document from outside, with every interface derived from the registry."
+why: "The owner's order of 2026-12-19 'Grand Finale — dokonči všechny konektory' with 'implementuj vsechny connectory, pokryj testy, 100 % coverage' (session 28d7affd). Source: registry/connectors/detection-people.toml:289; engine adapter none (unregistered); simulated_by nothing."
+scope:
+  - "crates/"
+  - "registry/connectors/"
+  - "fixtures/"
+  - "tests/"
+  - "site/"
+depends_on: ["I0300", "I0304"]
+acceptance_criteria:
+  - "Descriptor: id legal-document-verification, role evidence (inbound), aliases overeni-pravniho-dokumentu, contract version, config schema and limits, registered once and loaded under every alias"
+  - "Meaning: no evidence type: what an outside document proves is undecided"
+  - "Transport: a document from outside; the test configuration is proven to reach the emulator, never a provider"
+  - "Failure: validation, denied, transient, permanent, unavailable, rate limited, timed out and unknown outcome each have a test, and an unknown outcome is held, never retried blindly"
+  - "Inbound: replay, duplicate, other cycle, other purpose, late, expired, revoked and an unreliable sender clock are refused or held, and routine activity never counts as a confirmation"
+  - "Contract suite, unit, property and integration tests run every line and branch it adds, with the denominator recorded"
+  - "Lean: the obligations it instantiates are named and bound to the Rust transition by a shared trace"
+  - "Surfaces: CLI, API, MCP, WebMCP, editor palette and its documentation page show it from the registry, and a scenario uses it"
+  - "Verification: simulated, emulated, sandbox and live are recorded separately; live stays open without the owner's authorization"
+validation:
+  - "cargo test --workspace"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the contract suite and coverage report naming this connector, and a real-browser check on production"
+created_at: "2026-12-19"
+updated_at: "2026-12-19"

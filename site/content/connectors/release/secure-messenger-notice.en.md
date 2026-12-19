@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-secure-messenger-notice.en.json"
 group = "messages"
 group_label = "Messages and notices"
 id = "secure-messenger-notice"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "en"
 lead = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
@@ -151,6 +151,10 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

@@ -238,21 +238,21 @@ title = "People and roles"
 [[extra.guide.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 
 [[extra.guide.items]]
 description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
 id = "operator"
-image = "gen/person-operator.svg"
+image = "img/role-operator-card-640.webp"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
 [[extra.guide.items]]
 description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 

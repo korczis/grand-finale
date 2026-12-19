@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-secure-messenger-notice.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "secure-messenger-notice"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
@@ -151,6 +151,10 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

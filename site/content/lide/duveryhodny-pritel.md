@@ -23,7 +23,8 @@ motives = ["Chce ti pomoct, aby vybitý telefon nebo dovolená nic nespustily je
 og_alt = "Důvěryhodný přítel: podepíše, jestli tě zastihl – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani…"
 og_image = "social/cs/people-trusted-friend.jpg"
 path = "lide/duveryhodny-pritel/"
-portrait = "gen/person-trusted-friend.svg"
+photo_caption = "Přítel volá, aby ověřil, že jsi v pořádku. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+portrait = "img/role-trusted-friend-detail-768.webp"
 position = [2, 7]
 readers = ["everyone"]
 steps = ["Přítel si vytvoří vlastní klíč; ty do plánu zaregistruješ jeho veřejnou část.", "Když tvé okno uplyne a kanály byly ověřeně zdravé, dostane žádost s termínem.", "Zkusí tě zastihnout po svém: zavolá, zajde za tebou, zeptá se rodiny.", "Do termínu podepíše „zastihl jsem“, nebo „nezastihl jsem“."]
@@ -100,20 +101,20 @@ q = "Co když přítel neodpoví vůbec?"
 first = true
 focus = "center"
 height = 480
-src = "gen/person-trusted-friend.svg"
+src = "img/role-trusted-friend-detail-768.webp"
 width = 768
 
 [extra.next]
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
-image = "gen/person-coordinator.svg"
+image = "img/role-coordinator-card-640.webp"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
 [extra.prev]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
-image = "gen/person-principal.svg"
+image = "img/role-principal-card-640.webp"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
@@ -140,7 +141,7 @@ title = "Lidé a role"
 [[extra.related.items]]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 

@@ -23,7 +23,8 @@ motives = ["Chce mít plán pod vlastní střechou, bez centrálního serveru, k
 og_alt = "Provozovatel: plán hostuje, ale nerozhoduje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám…"
 og_image = "social/cs/people-operator.jpg"
 path = "lide/provozovatel/"
-portrait = "gen/person-operator.svg"
+photo_caption = "Provozovatelka plán hostuje, ale nerozhoduje o něm. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+portrait = "img/role-operator-detail-768.webp"
 position = [6, 7]
 readers = ["everyone"]
 steps = []
@@ -236,20 +237,20 @@ q = "Co když provozovatel záznam zdrží nebo zahodí?"
 first = true
 focus = "center"
 height = 480
-src = "gen/person-operator.svg"
+src = "img/role-operator-detail-768.webp"
 width = 768
 
 [extra.next]
 description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
 id = "adversary"
-image = "gen/person-adversary.svg"
+image = "img/role-adversary-card-640.webp"
 path = "lide/protivnik/"
 title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
 
 [extra.prev]
 description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
 id = "independent-witness"
-image = "gen/person-independent-witness.svg"
+image = "img/role-independent-witness-card-640.webp"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 

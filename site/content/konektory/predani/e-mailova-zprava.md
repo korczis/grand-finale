@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-email-message.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "email-message"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
@@ -150,6 +150,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

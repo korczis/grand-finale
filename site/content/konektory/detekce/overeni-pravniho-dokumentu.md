@@ -138,6 +138,15 @@ image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
+[extra.contract]
+issue = "I0325"
+state = "declined"
+text = "Nestaví se: vlastník rozhodl, viz issue"
+
+[[extra.contract.waits_for]]
+issue = "I0304"
+text = "rozhodnutí vlastníka (ADR 0024): dokument zvenčí nikdy není důkaz, proto se nestaví"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

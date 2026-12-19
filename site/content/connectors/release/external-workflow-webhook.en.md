@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-external-workflow-webhook.en.json"
 group = "publication"
 group_label = "Publication"
 id = "external-workflow-webhook"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "en"
 lead = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
@@ -143,6 +143,10 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[extra.contract]
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator: its format, signature checks and refusals are tested. It sends and receives nothing real."
 
 [[extra.crumbs]]
 label = "Home"

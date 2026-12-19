@@ -266,7 +266,7 @@ MIT.
 | [assets/](assets/README.md) | Source files the site is built from but never serves: the masters of the editorial photographs. |
 | [crates/](crates/README.md) | The Rust crates of the engine: contracts, runtime, the command line and the browser build. |
 | [docs/](docs/README.md) | Project documentation: architecture decision records and the wiki source. |
-| [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, Rhai policies and scenarios. |
+| [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, connector bindings, Rhai policies and scenarios. |
 | [formal/](formal/README.md) | A Lean 4 model of the engine: 23 of the 23 safety invariants INV-001 to INV-023 carry a theorem the CI builds; 18 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement. |
 | [registry/](registry/README.md) | The site's registry: audiences, use cases, features, rules, architecture pages, site settings and the connector atlas; cargo xtask gen generates the bilingual pages from it. |
 | [scripts/](scripts/README.md) | Repository scripts: the README signpost generator, the site build and vendored tools. |
@@ -283,7 +283,7 @@ MIT.
 | [CLAUDE.md](CLAUDE.md) | CLAUDE.md |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to build, test and propose a change to Grand Finale: the site build, the README signposts, the hooks, the Majordomus task lifecycle, the commit format and the engine's Rust commands. |
 | [Cargo.lock](Cargo.lock) | Lockfile, written by its package manager. |
-| [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-cli, crates/gf-wasm, xtask. |
+| [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-connect, crates/gf-cli, crates/gf-wasm, xtask. |
 | [GEMINI.md](GEMINI.md) | GEMINI.md |
 | [LICENSE](LICENSE) | — |
 | [PROGRESS.md](PROGRESS.md) | Progress of the next clean push (M015) |

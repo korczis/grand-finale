@@ -148,6 +148,15 @@ image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
 
+[extra.contract]
+issue = "I0314"
+state = "pending"
+text = "Zatím nepostavený. Postaví ho issue"
+
+[[extra.contract.waits_for]]
+issue = "I0301"
+text = "další důkazy odpovědi kromě Ed25519 (passkey, PGP, blockchain)"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

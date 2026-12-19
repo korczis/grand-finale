@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-sms-retrieval-notice.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "sms-retrieval-notice"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
@@ -157,6 +157,10 @@ id = "walking-home"
 image = "gen/audience-lamplight.svg"
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

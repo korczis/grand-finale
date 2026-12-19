@@ -138,6 +138,15 @@ image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
+[extra.contract]
+issue = "I0325"
+state = "declined"
+text = "Not built: the owner decided so, see the issue"
+
+[[extra.contract.waits_for]]
+issue = "I0304"
+text = "the owner's decision (ADR 0024): an outside document is never evidence, so it is not built"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

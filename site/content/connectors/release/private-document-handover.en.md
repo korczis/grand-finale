@@ -158,6 +158,19 @@ image = "gen/audience-workshop.svg"
 path = "en/for/family-business/"
 title = "A family business: a late reply breaks nothing"
 
+[extra.contract]
+issue = "I0340"
+state = "pending"
+text = "Not built yet. The issue that builds it is"
+
+[[extra.contract.waits_for]]
+issue = "I0098"
+text = "ADR 0009's encrypted bundle"
+
+[[extra.contract.waits_for]]
+issue = "I0303"
+text = "bundle delivery"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

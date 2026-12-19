@@ -15,7 +15,7 @@ graph_src = "gen/graph/connector-emergency-escalation.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "emergency-escalation"
-idempotent = true
+idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
@@ -169,6 +169,10 @@ id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 path = "pro-koho/na-cestach-bez-doprovodu/"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[extra.contract]
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele: jeho formát, kontrola podpisů a odmítnutí jsou otestované. Ve skutečnosti nic neposílá ani nepřijímá."
 
 [[extra.crumbs]]
 label = "Domů"

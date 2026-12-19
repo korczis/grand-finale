@@ -23,7 +23,8 @@ motives = ["Provozuje vlastního koordinátora, protože nechce, aby o čemkoli 
 og_alt = "Koordinátor (server plánu): pojistka, že všichni vidí totéž – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Koordinátor je nezávislý počítač, který před účinkem potvrdí, že…"
 og_image = "social/cs/people-coordinator.jpg"
 path = "lide/koordinator/"
-portrait = "gen/person-coordinator.svg"
+photo_caption = "Koordinátor je nezávislý počítač, ne člověk. Smyšlená ilustrační scéna, fotografie vytvořená AI."
+portrait = "img/role-coordinator-detail-768.webp"
 position = [3, 7]
 readers = ["everyone"]
 steps = ["Shoda přátel je splněná na bezpečné cestě k účinku; plán otevře kolo.", "Každý koordinátor podepíše „pokračovat“, nebo „počkat“, vázané na stejných šest údajů.", "Dost shodných „pokračovat“ před termínem kola znamená shodu; jinak přijde další kolo.", "Po posledním neúspěšném kole se plán pozastaví."]
@@ -104,20 +105,20 @@ q = "Kolik souhlasů mám chtít?"
 first = true
 focus = "center"
 height = 480
-src = "gen/person-coordinator.svg"
+src = "img/role-coordinator-detail-768.webp"
 width = 768
 
 [extra.next]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
 id = "recipient"
-image = "gen/person-recipient.svg"
+image = "img/role-recipient-card-640.webp"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 
 [extra.prev]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
 id = "trusted-friend"
-image = "gen/person-trusted-friend.svg"
+image = "img/role-trusted-friend-card-640.webp"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 
