@@ -21,6 +21,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [graph.html](graph.html) | The one node graph (rule project.graphs-are-responsive, component gfGraph in js/gf-graph.js). |
 | [guide.html](guide.html) | The guide pages that link to this page (xtask/src/catalog.rs backlinks): one titled list per kind, read from `ex.guide`; nothing when no entry links here. |
 | [links.html](links.html) | A titled list of links, with an optional index for atlas ids and a short note. |
+| [masthead.html](masthead.html) | The picture of a page's head (rule project.masthead-picture-fills-its-edge). |
 | [moments.html](moments.html) | The moments of a run this page is about (`ex.cases`, each with its `hits`), played in place by gfCases (js/gf-sim.js) and opened on the first one. |
 | [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |
 | [presence.html](presence.html) | Where each feature can be seen: `groups` holds lists of features, each with `presence` (a count and an address per surface); on a feature's own page it is that one feature. |

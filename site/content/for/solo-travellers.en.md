@@ -350,6 +350,13 @@ path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-solo-travellers.webp"
+width = 768
+
 [extra.opens]
 label = "Timeline"
 path = "en/use-cases/planned-absence/?view=timeline"

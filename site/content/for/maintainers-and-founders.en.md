@@ -400,6 +400,13 @@ path = "en/features/self-hosting/"
 text = "No network traffic between nodes."
 title = "Self-hosted independent nodes"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 480
+src = "img/persona-maintainers-founders.webp"
+width = 768
+
 [extra.opens]
 label = "For developers"
 path = "en/use-cases/project-handover-to-successor/?view=developer"

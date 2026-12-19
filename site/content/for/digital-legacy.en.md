@@ -681,6 +681,13 @@ path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
 
+[extra.masthead]
+first = true
+focus = "center"
+height = 720
+src = "img/persona-digital-legacy.webp"
+width = 960
+
 [extra.opens]
 label = "Story"
 path = "en/use-cases/digital-archive-handover/?view=story"

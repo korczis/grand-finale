@@ -1,0 +1,19 @@
+{#- The picture of a page's head (rule project.masthead-picture-fills-its-edge). From lg up it lies
+    under the text, flush with the panel's right edge, as tall as the panel and in its proportions
+    (cropped, never stretched, when it would be wider than about half the panel), and fades out to
+    the left, so the text runs over it and stays solid. Below lg it is a band across the top of the
+    panel that fades into the text. The header carries `gf-panel gf-masthead` and `data-hero`, its
+    text `gf-masthead-text`. The picture is the page's `extra.masthead`, which the generator writes
+    from the page model's Masthead trait (xtask/src/masthead.rs: src, dark twin, width, height,
+    focus, first; its size read from the file) and site/front-matter.schema.json checks; a template
+    sets nothing by hand. Beside the text the box takes the picture's own proportions
+    (`--gf-masthead-ratio`).
+    tests/e2e/masthead.spec.mjs measures every page that has one; tests/e2e/routes.spec.mjs refuses
+    a picture beside a heading drawn without it. -#}
+{%- set m = ex.masthead %}
+<div class="gf-masthead-picture" aria-hidden="true" data-hero-picture{% if m.focus == "right" %} data-focus="right"{% endif %} style="--gf-masthead-ratio: {{ m.width }} / {{ m.height }}">
+  <img src="{{ base }}{{ m.src }}" alt="" width="{{ m.width }}" height="{{ m.height }}"{% if m.dark is defined %} class="dark:hidden"{% endif %} {% if m.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+  {%- if m.dark is defined %}
+  <img src="{{ base }}{{ m.dark }}" alt="" width="{{ m.width }}" height="{{ m.height }}" class="hidden dark:block" loading="lazy" decoding="async" data-dark-twin>
+  {%- endif %}
+</div>
