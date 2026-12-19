@@ -15,7 +15,35 @@ fn the_list_holds_every_connector_with_its_state() {
     let all = l["connectors"].as_array().unwrap();
     assert_eq!(
         (l["built"].as_u64(), l["total"].as_u64(), all.len()),
-        (Some(31), Some(60), 60)
+        (Some(38), Some(60), 60)
+    );
+    // The code and secrets connectors of I0302 are built and say they are not operational.
+    let waiting: Vec<&str> = all
+        .iter()
+        .filter(|c| c["operational"] == false)
+        .map(|c| c["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        waiting,
+        [
+            "repository-visibility",
+            "repository-succession",
+            "collaborator-access",
+            "domain-dns-handover",
+            "api-token-handover",
+            "ssh-key-handover",
+            "password-manager-emergency-access"
+        ]
+    );
+    let d = describe("predani-api-tokenu").unwrap();
+    assert_eq!(
+        (&d["state"], &d["operational"], &d["awaits"], &d["runtimes"]),
+        (
+            &json!("built"),
+            &json!(false),
+            &json!(["signed-bindings"]),
+            &json!(["simulator"])
+        )
     );
     let built = all.iter().find(|c| c["id"] == "email-check-in").unwrap();
     assert_eq!(
