@@ -193,8 +193,10 @@ main code {
 
 /* Customer landing: original editorial photography, generous figures, native CSS layout.
    Existing Flowbite surfaces, typography roles and focus tokens remain the component layer. */
-.gf-band { padding-block: clamp(3rem, 6vw, 6.5rem); }
-.gf-section-head { margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+/* The landing's bands stand close enough that the next one is in sight (I0432: the review measured
+   the explanation 5357 px down a 1920 x 963 window); the type and the controls keep their size. */
+.gf-band { padding-block: clamp(2.5rem, 4.5vw, 4.5rem); }
+.gf-section-head { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
 .gf-heading { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); letter-spacing: -.035em; font-weight: 720; text-wrap: balance; }
 /* A heading or a list item that is one link is a target of its own, not a word in a sentence: it
    fits a finger. */
@@ -223,7 +225,7 @@ main :is(h2, h3, dt, legend, .gf-link-item) > a:only-child { display: inline-fle
 .dark .gf-check { color:#c2fce4; background:#16483f; }
 .gf-featured-story { display:grid; }
 .gf-featured-photo { min-width:0; }
-.gf-featured-photo img { width:100%; height:100%; min-height: 16rem; max-height: 27rem; object-fit:cover; object-position: center; }
+.gf-featured-photo img { width:100%; height:100%; min-height: 12rem; max-height: 18rem; object-fit:cover; object-position: center; }
 .gf-story-photo { aspect-ratio: 16/10; }
 .gf-story-photo img { width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
 .gf-story-card:hover .gf-story-photo img { transform:scale(1.025); }
@@ -239,7 +241,7 @@ main :is(h2, h3, dt, legend, .gf-link-item) > a:only-child { display: inline-fle
   .gf-hero-picture { height:100%; bottom:0; }
   .gf-hero-picture img { object-position: 60% center; }
   .gf-hero-shade { background:linear-gradient(90deg, #0d1828 0%,#0d1828eb 35%,#0d18286b 65%,#0d182818 100%); }
-  .gf-hero-body { min-height: 38rem; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding-block:4.5rem; }
+  .gf-hero-body { min-height: 34rem; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding-block:4.5rem; }
   .gf-hero-title { max-width:37rem; }
   .gf-hero-lead { max-width:33rem; }
 }
@@ -248,10 +250,10 @@ main :is(h2, h3, dt, legend, .gf-link-item) > a:only-child { display: inline-fle
   .gf-section-head { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: 3rem; }
   .gf-section-head > * { grid-column: 1; }
   .gf-section-head > .gf-section-lead { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-top: 0; }
-  .gf-hero-body { min-height: min(43rem, 75vw); padding-block:6rem; }
+  .gf-hero-body { min-height: min(36rem, 62vw); padding-block:4.5rem; }
   .gf-hero-picture img { object-position: center; }
   .gf-hero-shade { background:linear-gradient(90deg, #0c1625e8 0%,#0c1625b8 35%,#0c16255c 56%,#0c162500 78%); }
-  .gf-featured-story { grid-template-columns: minmax(0, .95fr) minmax(0,1.05fr); }
+  .gf-featured-story { grid-template-columns: minmax(0, .7fr) minmax(0,1.3fr); }
   .gf-featured-photo img { max-height:none; }
 }
 @media (prefers-reduced-motion: reduce) { .gf-story-photo img { transition:none; } .gf-story-card:hover .gf-story-photo img { transform:none; } }

@@ -718,7 +718,6 @@ reason = "the simulated effect was produced; the plan ends"
 scenario = "evening-walk-missed"
 state = "effected"
 state_label = "The simulated notice ran; the plan has ended"
-timeline = "gen/timeline-evening-walk-missed.svg"
 trace_digest = "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
 worded = "notified"
 

@@ -258,13 +258,13 @@ path = "funkce/vizualni-editor/"
 title = "Editor plánu"
 
 [[extra.groups]]
-at = "akademie/"
-title = "Akademie"
+at = "otazky/"
+title = "Otázky"
 
 [[extra.groups.items]]
-description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
-path = "akademie/zkouska-a-revize/"
-title = "Procvič plán dřív, než mu začneš věřit"
+description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé, provozovatel a vztah k závěti."
+path = "otazky/"
+title = "Otázky"
 
 [[extra.groups]]
 at = "akce/"

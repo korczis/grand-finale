@@ -1,14 +1,15 @@
-// The reader's path in each language: home -> audience -> its use case -> a rule it rests on ->
-// the simulation step where that rule decided.
+// The reader's path in each language: home -> a need -> an audience -> its use case -> a rule it
+// rests on -> the simulation step where that rule decided.
 import { BASE, expect, test } from './fixtures.mjs';
 
 for (const [lang, home] of [['cs', BASE], ['en', `${BASE}en/`]]) {
   test(`journey ${lang}: home, audience, use case, rule, simulation step`, async ({ page }) => {
     await page.goto(home);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    await page.locator('main a.bg-brand').first().click();
-    await expect(page.locator('h1')).toBeVisible();
-    await page.locator('main ul.grid a').first().click();
+    // The hero's second button leads to the needs (I0432), and a need to the story of a person.
+    await page.locator('[data-hero-choose]').click();
+    await expect(page.locator('#needs')).toBeInViewport();
+    await page.locator('[data-need-person]').first().click();
     const audience = page.url();
     await expect(page.locator('#decision')).toBeVisible();
     await expect(page.locator('[data-consequence]')).toHaveCount(3);
@@ -29,10 +30,10 @@ for (const [lang, home] of [['cs', BASE], ['en', `${BASE}en/`]]) {
   });
 }
 
-test('the second CTA opens the simulation in both languages', async ({ page }) => {
+test('the next step offers the simulation beside the pilot in both languages', async ({ page }) => {
   for (const home of [BASE, `${BASE}en/`]) {
     await page.goto(home);
-    await page.locator('main a.bg-brand ~ a').first().click();
+    await page.locator('[data-pilot] [data-pilot-request] ~ a').click();
     await expect(page.locator('#editor')).toHaveCount(1);
   }
 });

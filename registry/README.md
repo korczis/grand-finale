@@ -32,7 +32,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [navigation.toml](navigation.toml) | How a visitor finds things: the sidebar's areas, the task groups of the features and of both connector families, the catalogue tree, and the words the search understands. |
 | [rules.toml](rules.toml) | Rules: what the runtime enforces. |
 | [sessions.toml](sessions.toml) | The safety sessions the site shows, minute by minute: what each recorded case is called and what its moments say. |
-| [site.toml](site.toml) | Site-wide text: the home page, section pages, FAQ and UI strings. |
+| [site.toml](site.toml) | Site-wide text: the home page (its demonstration, needs and pilot form), section pages, FAQ and UI strings. |
 | [stories.toml](stories.toml) | The story of every use case in four lengths: one sentence, a lead (perex), a paragraph and the four parts of a page that prints on one A4 sheet. |
 | [templates.toml](templates.toml) | Plan templates: one per fixture plan in fixtures/plans/ that a cycle scenario replays, each a persona and a plain-language text for every node of its plan, in Czech and English. |
 | [tools.toml](tools.toml) | The public tools and the page that explains them (I0065, I0080): one record per tool, read by xtask/src/api.rs, which writes api/v1/<lang>/tools.json. |

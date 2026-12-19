@@ -18,12 +18,16 @@ hero_alt = "Ilustrace: přerušené spojení mezi telefonem a třemi přáteli, 
 kind = "home"
 lang = "cs"
 lead = "Připrav předem, co má dostat rodina, přátelé nebo kolegové, když tě nemohou zastihnout. Ty vybíráš komu, kdy a za jakých podmínek. Všechno si nejprve bezpečně vyzkoušej v simulaci."
+live_counts = [16, 11, 10, 6]
+needs_lead = "Tři výchozí body. Každý vede k příběhům lidí v podobné situaci a k jejich simulaci."
+needs_title = "Co potřebuješ ty?"
 not_death = "Zmeškaná odpověď je stav scénáře, ne závěr o tvém životě."
 og_alt = "Když se neozveš, co se má stát? – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Grand Finale: předem autorizované kroky pro případ, že přestaneš být dosažitelný. Výzvy…"
 og_image = "social/cs/page-home.jpg"
 path = ""
 promises_title = "Co platí v každém plánu"
 readers = ["everyone"]
+run_label = "Časová osa (odvozená ze simulace): "
 status_note = "Projekt je ve fázi simulace: všechny kanály a účinky jsou simulované, data syntetická. Nepoužívej ho k ochraně ohrožených lidí."
 timeline_sim = "simulace/predani-digitalniho-archivu/"
 timeline_title = "Od výzvy k rozhodnutí"
@@ -57,6 +61,7 @@ description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané vý
 id = "away-for-a-while"
 image = "gen/audience-away.svg"
 image_alt = "Ilustrace: hory, telefon bez signálu a blízký člověk, který se po čase ozve."
+need = "reach-me"
 path = "pro-koho/na-cas-mimo-kontakt/"
 portrait = "img/persona-away-for-a-while.webp"
 situation = "Klára, vymyšlená postava, jde na měsíc sama přes hory. V údolích signál je, nahoře ne. Nastavila si jednoduchou věc: jednou za 14 dní odejde výzva a ona má 7 dní na odpověď. Když ji zmešká, nemá z toho být poplach. Má se jí jen ozvat někdo, komu věří: sestra Lenka, kamarád Ondra nebo sousedka Hana."
@@ -68,11 +73,64 @@ path = "scenare/ozve-se-ti-blizky-clovek/?view=story"
 title = "Ozve se ti člověk, kterému věříš"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/ozve-se-ti-blizky-clovek/?view=flow"
+released = 0
+rules = 7
+span = "+8d"
+state = "confirmed"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+steps = 7
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: zastihl/a (Lenka)"
+n = 5
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 6
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 7
+offset = "+8d"
+
 [[extra.audiences]]
 description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
 id = "motorcycle-riders"
 image = "gen/audience-ride.svg"
 image_alt = "Ilustrace: motorka na silnici, domluvený čas a dva blízcí lidé, kteří se dozvědí, že se jezdec neozval."
+need = "reach-me"
 path = "pro-koho/motorkari/"
 portrait = "img/persona-motorcycle-riders.webp"
 situation = "Jonas, vymyšlená postava, vyráží v sobotu ráno sám na motorce. Výzva odejde v deset dopoledne a na odpověď má 3 hodiny. Když se vrátí, opíše kód ze zprávy a tím to končí. Když se neozve, nemá to hned znamenat nehodu. Může mít vybitý telefon nebo se jen zapovídal. Partnerka a kamarád se ale mají dozvědět, že je čas mu zavolat."
@@ -84,11 +142,70 @@ path = "scenare/po-jizde-se-neozval/?view=timeline"
 title = "Po jízdě na motorce se neozval"
 view = "timeline"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/po-jizde-se-neozval/?view=flow"
+released = 1
+rules = 7
+span = "+3h12m"
+state = "notified"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+steps = 8
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+3h"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 4
+offset = "+3h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 5
+offset = "+3h5m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 6
+offset = "+3h12m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+3h12m"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+offset = "+3h12m"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak jedna cesta: zapečetěný archiv k jednomu příjemci. Dopis pro druhého čeká stranou na vlastní plán."
+need = "hand-over"
 path = "pro-koho/digitalni-pozustalost/"
 portrait = "img/persona-digital-legacy.webp"
 situation = "Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."
@@ -100,11 +217,118 @@ path = "scenare/predani-digitalniho-archivu/?view=story"
 title = "Předání digitálního archivu určenému příjemci"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/predani-digitalniho-archivu/?view=flow"
+released = 1
+rules = 14
+span = "+11d1h"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+steps = 16
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Ilustrace: telefon s otazníkem a přítelkyně, která podepsaným potvrzením odpovídá, že tě zastihla."
+need = "reach-me"
 path = "pro-koho/rodina-a-pratele/"
 portrait = "img/persona-family-friends.webp"
 situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana jí zavolá a zastihne ji. Ví, co potvrzuje, o kom to je a že její podpis platí jen pro tento cyklus."
@@ -116,11 +340,76 @@ path = "scenare/potvrzeni-pritelem/?view=story"
 title = "Potvrzení přítelem uzavře cyklus"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/potvrzeni-pritelem/?view=flow"
+released = 0
+rules = 9
+span = "+8d"
+state = "confirmed"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+steps = 9
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 8
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 9
+offset = "+8d"
+
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Ilustrace: přeškrtnutý signál, otazník neznámého stavu a symbol pauzy místo eskalace."
+need = "hand-over"
 path = "pro-koho/novinari/"
 portrait = "img/persona-journalists.webp"
 situation = "Tomáš, vymyšlená postava, je na reportáži daleko od redakce. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešný poplach by pro něj znamenal, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, a to jen kvůli rozbité bráně."
@@ -132,11 +421,46 @@ path = "scenare/vypadek-kontaktu/?view=flow"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 view = "flow"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/vypadek-kontaktu/?view=flow"
+released = 0
+rules = 4
+span = "+7d1h"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+steps = 4
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+
+[[extra.audiences.run.marks]]
+kind = "status"
+label = "Plán pozastaven"
+n = 4
+offset = "+7d1h"
+
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Ilustrace: zapečetěná obálka se zámkem, ochranná lhůta a jediný určený příjemce."
+need = "hand-over"
 path = "pro-koho/whistlebloweri/"
 portrait = "img/persona-whistleblowers.webp"
 situation = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka. Oba si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
@@ -148,11 +472,124 @@ path = "scenare/predani-duverneho-balicku/?view=story"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/predani-duverneho-balicku/?view=flow"
+released = 0
+rules = 15
+span = "+10d12h"
+state = "cancelled"
+state_label = "Zastaveno včas, cyklus se uzavřel"
+steps = 17
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 17
+offset = "+10d12h"
+
 [[extra.audiences]]
 description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
+need = "hand-over"
 path = "pro-koho/konfliktni-oblasti/"
 portrait = "img/persona-conflict-zones.webp"
 situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Cesty k ní po celé okno prokazatelně fungovaly, ona ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
@@ -164,11 +601,142 @@ path = "scenare/obnova-po-ztrate-spojeni/?view=story"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/obnova-po-ztrate-spojeni/?view=flow"
+released = 1
+rules = 16
+span = "+12d1h"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+steps = 20
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Server plánu vidí jiný stav (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Kolo bez shody (server B)"
+n = 15
+offset = "+11d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 16
+offset = "+11d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 17
+offset = "+11d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 18
+offset = "+11d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+11d1h"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 20
+offset = "+12d1h"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
+need = "keep-going"
 path = "pro-koho/integratori/"
 portrait = "img/persona-self-hosters.webp"
 situation = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce jednou provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."
@@ -180,11 +748,130 @@ path = "scenare/nedosazena-shoda-uzlu/?view=decisions"
 title = "Nedosažená shoda serverů vede na pauzu"
 view = "decisions"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/nedosazena-shoda-uzlu/?view=flow"
+released = 0
+rules = 14
+span = "+12d"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+steps = 18
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Kolo bez shody"
+n = 14
+offset = "+11d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 15
+offset = "+11d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 16
+offset = "+11d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Kolo bez shody"
+n = 17
+offset = "+12d"
+
+[[extra.audiences.run.marks]]
+kind = "status"
+label = "Servery se neshodly: pauza"
+n = 18
+offset = "+12d"
+
 [[extra.audiences]]
 description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak větev repozitáře, která po předem dohodnuté cestě přejde k jedinému jmenovanému nástupci."
+need = "keep-going"
 path = "pro-koho/spravci-a-zakladatele/"
 portrait = "img/persona-maintainers-founders.webp"
 situation = "Marek, vymyšlená postava, spravuje sám knihovnu a stojí na ní desítky dalších projektů. Práva k forge, registru balíčků i nasazení má jen on. Když se odmlčí, nová verze nevyjde. A kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
@@ -196,11 +883,118 @@ path = "scenare/predani-projektu-nastupci/?view=developer"
 title = "Předání projektu jmenovanému nástupci"
 view = "developer"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/predani-projektu-nastupci/?view=flow"
+released = 1
+rules = 14
+span = "+13d1h"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+steps = 16
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Eva)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Filip)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+13d1h"
+
 [[extra.audiences]]
 description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
 id = "living-alone"
 image = "gen/audience-steady.svg"
 image_alt = "Ilustrace: telefon s potvrzením, klidná řada kontrol, z nichž první dvě jsou zelené, a hrnek čaje."
+need = "reach-me"
 path = "pro-koho/ziju-sam/"
 portrait = "img/persona-living-alone.webp"
 situation = "Karel, vymyšlená postava, žije sám, pěstuje kytky a čaj si vaří v konvici po babičce. Děti by mu rády volaly každé ráno, jenže jemu to připadá jako dozor. Zároveň ví, že kdyby se dlouho neozval, hned by si toho nikdo nevšiml. Hledal něco mezi tím: krátkou otázku, na kterou odpoví, až bude mít chvíli."
@@ -212,11 +1006,82 @@ path = "scenare/bezne-potvrzeni/?view=timeline"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 view = "timeline"
 
+[extra.audiences.run]
+cycles = 2
+flow = "scenare/bezne-potvrzeni/?view=flow"
+released = 0
+rules = 5
+span = "+15d"
+state = "confirmed"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+steps = 10
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 5
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 6
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 7
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Vědomé potvrzení přijato"
+n = 8
+offset = "+15d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno skončilo potvrzením"
+n = 9
+offset = "+15d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 10
+offset = "+15d"
+
 [[extra.audiences]]
 description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
 id = "family-business"
 image = "gen/audience-workshop.svg"
 image_alt = "Ilustrace: otevřená dílenská kniha, přesýpací hodiny, čára termínu a za ní pozdní podepsaná odpověď, která platí."
+need = "keep-going"
 path = "pro-koho/rodinna-firma/"
 portrait = "img/persona-family-business.webp"
 situation = "Ester, vymyšlená postava, vede knihařskou dílnu, kterou převzala od rodičů. Rozdělané zakázky, ceny papíru i přístup k účtům má v hlavě jen ona. Kdyby se dlouho neozvala, měl by někdo vědět, co dál. Jenže před trhy pracuje od rána do noci a telefon leží pod hromadou papíru. Nechce, aby zmeškaný termín vypadal, jako by dílnu zavírala."
@@ -228,11 +1093,76 @@ path = "scenare/pozdni-odpoved/?view=story"
 title = "Pozdní odpověď cyklus zastaví"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/pozdni-odpoved/?view=flow"
+released = 0
+rules = 9
+span = "+8d"
+state = "cancelled"
+state_label = "Zastaveno včas, cyklus se uzavřel"
+steps = 9
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+7d2h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Pozdní platná odpověď: odvolání"
+n = 8
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 9
+offset = "+8d"
+
 [[extra.audiences]]
 description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
 id = "researchers"
 image = "gen/audience-station.svg"
 image_alt = "Ilustrace: měřicí stanice u vody sama vysílá tři záznamy, ty končí u čáry a za ní zůstává otazník."
+need = "hand-over"
 path = "pro-koho/vyzkumnici-v-terenu/"
 portrait = "img/persona-researchers.webp"
 situation = "Arjun, vymyšlená postava, měří vodu v jezeře daleko od města. Stanice nahrává hodnoty sama, příspěvky o projektu má napsané dopředu a platby za úložiště odcházejí automaticky. Kolegové doma proto vidí čilý provoz, i když je Arjun sám už několik dní nedostupný. Chce, aby plán rozlišil, co udělal přístroj a co on."
@@ -244,11 +1174,106 @@ path = "scenare/aktivita-neni-potvrzeni/?view=decisions"
 title = "Aktivita není potvrzení"
 view = "decisions"
 
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/aktivita-neni-potvrzeni/?view=flow"
+released = 0
+rules = 12
+span = "+10d"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+steps = 14
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Důkaz odmítnut"
+n = 3
+offset = "+3h"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 4
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 5
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 6
+offset = "+4d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 7
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 8
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 9
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 10
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Shoda přátel nesplněna"
+n = 13
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "status"
+label = "Plán pozastaven"
+n = 14
+offset = "+10d"
+
 [[extra.audiences]]
 description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
 id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 image_alt = "Ilustrace: tři podvržené podpisy jsou odmítnuté křížkem, štít s klíčem a vedle něj zapečetěný spis."
+need = "hand-over"
 path = "pro-koho/obhajci-lidskych-prav/"
 portrait = "img/persona-human-rights-defenders.webp"
 situation = "Lucía, vymyšlená postava, má malou advokátní kancelář a pomáhá lidem, kterým nikdo jiný pomoct nechce. Ví, že někomu by se hodilo, kdyby její ticho nebudilo otázky. Stačilo by poslat za ni pár slov. Chce proto plán, který se nenechá uklidnit zprávou od někoho jiného, a kterému může kdokoli z kanceláře zkontrolovat záznam."
@@ -260,11 +1285,148 @@ path = "scenare/podvrzene-odpovedi/?view=story"
 title = "Podvržená a znovu použitá odpověď"
 view = "story"
 
+[extra.audiences.run]
+cycles = 2
+flow = "scenare/podvrzene-odpovedi/?view=flow"
+released = 0
+rules = 18
+span = "+24d"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+steps = 21
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 5
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 6
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 7
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Duplicitní záznam započten jednou"
+n = 8
+offset = "+15d"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Důkaz odmítnut"
+n = 9
+offset = "+15d1h"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Důkaz odmítnut"
+n = 10
+offset = "+16d"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Důkaz odmítnut"
+n = 11
+offset = "+17d"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Důkaz odmítnut"
+n = 12
+offset = "+18d"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Důkaz odmítnut"
+n = 13
+offset = "+19d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 14
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 15
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 16
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 17
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 18
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 19
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Shoda přátel nesplněna"
+n = 20
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "status"
+label = "Plán pozastaven"
+n = 21
+offset = "+24d"
+
 [[extra.audiences]]
 description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
 id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 image_alt = "Ilustrace: cesta přes hřeben, obálka odeslaná před začátkem cyklu nikam nevede, druhá odeslaná včas má zelené potvrzení."
+need = "reach-me"
 path = "pro-koho/na-cestach-bez-doprovodu/"
 portrait = "img/persona-solo-travellers.webp"
 situation = "Klára, vymyšlená postava, chodí po horách sama a má to tak ráda. Před delší túrou chtěla mít klid, a tak plánu dopředu podepsala, že příští cyklus nemá nic dělat. Zdálo se jí to samozřejmé, jako když doma řekne, kdy se vrátí. Plán ale na sliby dopředu nehraje: odvolání platí jen pro cyklus, který právě běží."
@@ -276,11 +1438,160 @@ path = "scenare/planovana-nepritomnost/?view=timeline"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 view = "timeline"
 
+[extra.audiences.run]
+cycles = 2
+flow = "scenare/planovana-nepritomnost/?view=flow"
+released = 0
+rules = 19
+span = "+24d12h"
+state = "cancelled"
+state_label = "Zastaveno včas, cyklus se uzavřel"
+steps = 23
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 5
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+n = 6
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 7
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 8
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 9
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 10
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 11
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 12
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 13
+offset = "+22d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 14
+offset = "+22d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 15
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 16
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Shoda přátel splněna"
+n = 17
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 18
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 19
+offset = "+24d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 20
+offset = "+24d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 21
+offset = "+24d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Tvoje odvolání: nic se nestane"
+n = 22
+offset = "+24d12h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 23
+offset = "+24d12h"
+
 [[extra.audiences]]
 description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
 id = "walking-home"
 image = "gen/audience-lamplight.svg"
 image_alt = "Ilustrace: večerní ulice s lampami, telefon a dvě cesty k dvěma lidem, z nichž každý dostane jedno upozornění."
+need = "reach-me"
 path = "pro-koho/cesta-domu-v-noci/"
 portrait = "img/persona-walking-home.webp"
 situation = "Mai, vymyšlená postava, končí v pátek pozdě a domů to má kousek pěšky. Cestu zná a chodí ji ráda. Přesto se s blízkými domluvila, že by chtěli vědět, kdyby se neozvala. Nechce sdílet polohu ani psát každému zvlášť. Dnes potvrzení chybí. Proč, to plán neví a nikomu to netvrdí."
@@ -291,6 +1602,64 @@ label = "Časová osa"
 path = "scenare/vecerni-cesta-domu/?view=timeline"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 view = "timeline"
+
+[extra.audiences.run]
+cycles = 1
+flow = "scenare/vecerni-cesta-domu/?view=flow"
+released = 1
+rules = 7
+span = "+1h32m"
+state = "notified"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+steps = 8
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+1h30m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 4
+offset = "+1h30m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 5
+offset = "+1h31m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 6
+offset = "+1h32m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+1h32m"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+offset = "+1h32m"
 
 [[extra.connector_families]]
 count = 21
@@ -306,13 +1675,880 @@ family = "release"
 path = "konektory/predani/"
 title = "Konektory předání"
 
+[extra.control]
+lead = "Pozdní odpověď, nejistý stav, ochranná lhůta, odvolání. Každá karta je jeden přehraný běh: co se stalo a jak plán rozhodl."
+title = "Plán máš pod kontrolou"
+
+[[extra.control.runs]]
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
+id = "late-reply"
+outcome = "Cyklus je odvolaný, předání se nespustí."
+path = "scenare/pozdni-odpoved/"
+sim = "simulace/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[extra.control.runs.run]
+cycles = 1
+flow = "scenare/pozdni-odpoved/?view=flow"
+released = 0
+rules = 9
+span = "+8d"
+state = "cancelled"
+state_label = "Zastaveno včas, cyklus se uzavřel"
+steps = 9
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+7d2h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Pozdní platná odpověď: odvolání"
+n = 8
+offset = "+8d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 9
+offset = "+8d"
+
+[[extra.control.runs]]
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
+id = "no-node-agreement"
+outcome = "Obě kola selžou po termínu; plán se pozastaví."
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[extra.control.runs.run]
+cycles = 1
+flow = "scenare/nedosazena-shoda-uzlu/?view=flow"
+released = 0
+rules = 14
+span = "+12d"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+steps = 18
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 9
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 12
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Kolo bez shody"
+n = 14
+offset = "+11d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 15
+offset = "+11d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 16
+offset = "+11d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Kolo bez shody"
+n = 17
+offset = "+12d"
+
+[[extra.control.runs.run.marks]]
+kind = "status"
+label = "Servery se neshodly: pauza"
+n = 18
+offset = "+12d"
+
+[[extra.control.runs]]
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
+id = "confidential-bundle"
+outcome = "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.control.runs.run]
+cycles = 1
+flow = "scenare/predani-duverneho-balicku/?view=flow"
+released = 0
+rules = 15
+span = "+10d12h"
+state = "cancelled"
+state_label = "Zastaveno včas, cyklus se uzavřel"
+steps = 17
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 9
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 12
+offset = "+10d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 17
+offset = "+10d12h"
+
+[[extra.control.runs]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+outcome = "Odvolání poslané předem plán nepočítal. Zastavilo ho až druhé, které přišlo během ochranné lhůty, a nic se nepředalo."
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[extra.control.runs.run]
+cycles = 2
+flow = "scenare/planovana-nepritomnost/?view=flow"
+released = 0
+rules = 19
+span = "+24d12h"
+state = "cancelled"
+state_label = "Zastaveno včas, cyklus se uzavřel"
+steps = 23
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 5
+offset = "+1d"
+
+[[extra.control.runs.run.marks]]
+kind = "ignored"
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+n = 6
+offset = "+2d"
+
+[[extra.control.runs.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 7
+offset = "+14d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 8
+offset = "+14d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 9
+offset = "+21d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 10
+offset = "+21d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 11
+offset = "+21d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 12
+offset = "+21d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 13
+offset = "+22d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 14
+offset = "+22d6h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Okno přátel skončilo"
+n = 15
+offset = "+24d"
+
+[[extra.control.runs.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 16
+offset = "+24d"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Shoda přátel splněna"
+n = 17
+offset = "+24d"
+
+[[extra.control.runs.run.marks]]
+kind = "request"
+label = "Začíná kolo shody serverů"
+n = 18
+offset = "+24d"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 19
+offset = "+24d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 20
+offset = "+24d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 21
+offset = "+24d1h"
+
+[[extra.control.runs.run.marks]]
+kind = "accepted"
+label = "Tvoje odvolání: nic se nestane"
+n = 22
+offset = "+24d12h"
+
+[[extra.control.runs.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 23
+offset = "+24d12h"
+
 [extra.cta_primary]
-label = "Najít svůj scénář"
-path = "pro-koho/"
+label = "Přehrát ukázkový plán"
+path = "simulace/potvrzeni-pritelem/?play=1"
 
 [extra.cta_secondary]
-label = "Vyzkoušet simulaci"
+label = "Vybrat jinou situaci"
+path = "#needs"
+
+[extra.demo]
+lead = "Stejný plán a stejná pravidla jako v plné simulaci. Vyber, co se stane, a uvidíš, jak plán rozhodne."
+note = "Veřejná ukázka s vymyšlenými daty: neposílá žádné zprávy a nic nepředává."
 path = "simulace/"
+play = "friend-confirmation"
+title = "Jeden plán, tři průběhy"
+
+[[extra.demo.variants]]
+choice = "Odpovím na výzvu"
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
+id = "regular-check-in"
+outcome = "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle."
+path = "scenare/bezne-potvrzeni/"
+play = "simulace/bezne-potvrzeni/?play=1"
+sim = "simulace/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[extra.demo.variants.run]
+cycles = 2
+flow = "scenare/bezne-potvrzeni/?view=flow"
+released = 0
+rules = 5
+span = "+15d"
+state = "confirmed"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+steps = 10
+
+[[extra.demo.variants.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "accepted"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+2d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 5
+offset = "+2d"
+
+[[extra.demo.variants.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 6
+offset = "+14d"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 7
+offset = "+14d"
+
+[[extra.demo.variants.run.marks]]
+kind = "accepted"
+label = "Vědomé potvrzení přijato"
+n = 8
+offset = "+15d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Okno skončilo potvrzením"
+n = 9
+offset = "+15d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 10
+offset = "+15d"
+
+[[extra.demo.variants]]
+choice = "Neodpovím, ale zastihne mě blízký člověk"
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+id = "friend-confirmation"
+outcome = "Cyklus se uzavře jako potvrzený; žádný účinek, další výzva podle plánu."
+path = "scenare/potvrzeni-pritelem/"
+play = "simulace/potvrzeni-pritelem/?play=1"
+sim = "simulace/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.demo.variants.run]
+cycles = 1
+flow = "scenare/potvrzeni-pritelem/?view=flow"
+released = 0
+rules = 9
+span = "+8d"
+state = "confirmed"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
+steps = 9
+
+[[extra.demo.variants.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.demo.variants.run.marks]]
+kind = "policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+
+[[extra.demo.variants.run.marks]]
+kind = "policy"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+offset = "+7d"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Požádáni registrovaní přátelé"
+n = 6
+offset = "+7d"
+
+[[extra.demo.variants.run.marks]]
+kind = "accepted"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 8
+offset = "+8d"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Cyklus uzavřen"
+n = 9
+offset = "+8d"
+
+[[extra.demo.variants]]
+choice = "Vypadne kanál"
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
+id = "contact-outage"
+outcome = "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá."
+path = "scenare/vypadek-kontaktu/"
+play = "simulace/vypadek-kontaktu/?play=1"
+sim = "simulace/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[extra.demo.variants.run]
+cycles = 1
+flow = "scenare/vypadek-kontaktu/?view=flow"
+released = 0
+rules = 4
+span = "+7d1h"
+state = "paused"
+state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+steps = 4
+
+[[extra.demo.variants.run.marks]]
+kind = "cycle"
+label = "Začíná nový cyklus"
+n = 1
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "request"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+offset = "+0m"
+
+[[extra.demo.variants.run.marks]]
+kind = "outcome"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+
+[[extra.demo.variants.run.marks]]
+kind = "status"
+label = "Plán pozastaven"
+n = 4
+offset = "+7d1h"
+
+[[extra.needs]]
+id = "reach-me"
+path = "?need=reach-me#stories"
+text = "Výzva, odpověď a lidé, které vybereš. Když neodpovíš a cesty k tobě fungovaly, plán je požádá, aby se ti ozvali."
+title = "Chci, aby se někdo ozval, když budu nedostupný"
+
+[[extra.needs.people]]
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+name = "Klára"
+path = "pro-koho/na-cas-mimo-kontakt/"
+persona = "Cestovatelka"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.needs.people]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+name = "Karel"
+path = "pro-koho/ziju-sam/"
+persona = "Senior, který žije sám"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.needs.people]]
+description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+name = "Klára"
+path = "pro-koho/na-cestach-bez-doprovodu/"
+persona = "Turistka, která chodí sama"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.needs.people]]
+description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+name = "Mai"
+path = "pro-koho/cesta-domu-v-noci/"
+persona = "Žena na cestě domů"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.needs.people]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+name = "Jonas"
+path = "pro-koho/motorkari/"
+persona = "Motorkář"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.needs.people]]
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
+id = "family-friends"
+image = "gen/audience-friend.svg"
+name = "Ana"
+path = "pro-koho/rodina-a-pratele/"
+persona = "Přítelkyně"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.needs]]
+id = "hand-over"
+path = "?need=hand-over#stories"
+text = "Komu co připadne, za jakých podmínek a do kdy se předání dá ještě zastavit. Ticho samo nestačí."
+title = "Chci připravit předání důležitých věcí"
+
+[[extra.needs.people]]
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+name = "Jana"
+path = "pro-koho/digitalni-pozustalost/"
+persona = "Strážkyně rodinného archivu"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.needs.people]]
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
+id = "journalists"
+image = "gen/audience-outage.svg"
+name = "Tomáš"
+path = "pro-koho/novinari/"
+persona = "Novinář"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.needs.people]]
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+name = "Petra"
+path = "pro-koho/whistlebloweri/"
+persona = "Oznamovatelka"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.needs.people]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+name = "Arjun"
+path = "pro-koho/vyzkumnici-v-terenu/"
+persona = "Vědec v terénu"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.needs.people]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+name = "Lucía"
+path = "pro-koho/obhajci-lidskych-prav/"
+persona = "Právnička a obhájkyně lidských práv"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.needs.people]]
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+name = "Amira"
+path = "pro-koho/konfliktni-oblasti/"
+persona = "Humanitární pracovnice"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.needs]]
+id = "keep-going"
+path = "?need=keep-going#stories"
+text = "Jmenovaný nástupce, postup předání a servery, které se musí shodnout, než se cokoli stane."
+title = "Chci, aby projekt nebo firma mohly pokračovat"
+
+[[extra.needs.people]]
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+name = "Marek"
+path = "pro-koho/spravci-a-zakladatele/"
+persona = "Správce projektu"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.needs.people]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+name = "Ester"
+path = "pro-koho/rodinna-firma/"
+persona = "Majitelka malé dílny"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.needs.people]]
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
+id = "self-hosters"
+image = "gen/audience-nodes.svg"
+name = "Vít"
+path = "pro-koho/integratori/"
+persona = "Správce serverů"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.outcomes]]
+count = 3
+label = "Kontakt potvrzen, cyklus se uzavřel"
+state = "confirmed"
+
+[[extra.outcomes]]
+count = 2
+label = "Simulované upozornění proběhlo, plán skončil"
+state = "notified"
+
+[[extra.outcomes]]
+count = 3
+label = "Simulovaný účinek proběhl, plán skončil"
+state = "effected"
+
+[[extra.outcomes]]
+count = 4
+label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+state = "paused"
+
+[[extra.outcomes]]
+count = 3
+label = "Zastaveno včas, cyklus se uzavřel"
+state = "cancelled"
+
+[extra.pilot]
+cta = "Požádat o pilot na GitHubu"
+text = "Grand Finale je zatím simulace: nic neodesílá a nic skutečného nepředává. Pilot dnes znamená, že na GitHubu popíšeš svou situaci obecnými slovy, autor projektu ji s tebou veřejně projde v simulaci a zapíše, co v plánu chybí. Nic se neplatí a nic nepodepisuješ. Tento web nemá žádný formulář a nesbírá e-maily: co napíšeš na GitHub, uvidí každý."
+title = "Chceš si to ověřit na svém případu?"
+url = "https://github.com/korczis/grand-finale/issues/new?template=pilot-cs.yml"
 
 [[extra.promises]]
 id = "silence-is-not-death"
@@ -364,47 +2600,364 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[[extra.run_steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "Začíná nový cyklus"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+
+[[extra.run_steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+
+[[extra.run_steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
+then = "Pravidlo vybralo další krok"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
+
+[extra.run_steps.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.run_steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
+engine_rule = "rhai.policy.escalate.route"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo vybralo další krok"
+n = 4
+node = "policy"
+node_kind = "branch"
+offset = "+7d"
+said = "Pravidlo vybralo další krok"
+then = "Pravidlo určilo, jak dlouho čekat na přátele"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
+
+[extra.run_steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.run_steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "grace period 3d (bounds 1d..7d)"
+engine_rule = "rhai.policy.escalate.grace_hours"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 5
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Pravidlo určilo, jak dlouho čekat na přátele"
+then = "Požádáni registrovaní přátelé"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
+
+[extra.run_steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.run_steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "request"
+kind_label = "požadavek"
+label = "Požádáni registrovaní přátelé"
+n = 6
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Požádáni registrovaní přátelé"
+then = "Přítel potvrzuje: nezastihl/a (Ana)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
+
+[[extra.run_steps]]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
+n = 7
+node = "friends"
+node_kind = "attestation"
+offset = "+8d"
+said = "Přítel potvrzuje: nezastihl/a"
+then = "Přítel potvrzuje: nezastihl/a (Ben)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
+
+[extra.run_steps.rule]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.run_steps]]
+at = "2027-01-12T15:00:00Z"
+cycle = 0
+detail = "friend.ben attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+node = "friends"
+node_kind = "attestation"
+offset = "+8d6h"
+said = "Přítel potvrzuje: nezastihl/a"
+then = "Okno přátel skončilo"
+waiting = "Okno přátel skončilo (+10d)"
+
+[extra.run_steps.rule]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.run_steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Okno přátel skončilo"
+n = 9
+node = "friends"
+node_kind = "attestation"
+offset = "+10d"
+said = "Okno přátel skončilo"
+then = "Pravidlo určilo, kolik přátel se musí shodnout"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
+
+[[extra.run_steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "threshold 2 of 3"
+engine_rule = "rhai.policy.escalate.threshold"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "policy"
+kind_label = "politika"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 10
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "Pravidlo určilo, kolik přátel se musí shodnout"
+then = "Shoda přátel splněna"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
+
+[extra.run_steps.rule]
+path = "pravidla/politika-navrhuje/"
+title = "Politika navrhuje, hostitel rozhoduje"
+
+[[extra.run_steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 distinct friends of 2 required attest no contact"
+engine_rule = "quorum.met"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel splněna"
+n = 11
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "Shoda přátel splněna"
+then = "Začíná kolo shody serverů"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
+
+[extra.run_steps.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.run_steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
+engine_rule = "coordination.round_opened"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "request"
+kind_label = "požadavek"
+label = "Začíná kolo shody serverů"
+n = 12
+node = "release"
+node_kind = "action"
+offset = "+10d"
+said = "Začíná kolo shody serverů"
+then = "Server plánu potvrzuje stejný stav (server A)"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
+
+[[extra.run_steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.a acknowledges (1/2)"
+engine_rule = "coordination.ack"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 13
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "Server plánu potvrzuje stejný stav"
+then = "Server plánu potvrzuje stejný stav (server B)"
+waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
+
+[[extra.run_steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.b acknowledges (2/2)"
+engine_rule = "coordination.ack"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 14
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "Server plánu potvrzuje stejný stav"
+then = "Servery plánu se shodly, běží ochranná lhůta"
+waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
+
+[[extra.run_steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
+engine_rule = "coordination.agreed"
+intervene = "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "Servery plánu se shodly, běží ochranná lhůta"
+then = "Simulovaný účinek (nic se neodešle)"
+waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
+
+[extra.run_steps.rule]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.run_steps]]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-49137fa79de930ac: simulated effect (inert)"
+engine_rule = "effect.simulated_release"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+node = "release"
+node_kind = "action"
+offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.run_steps.rule]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
 [[extra.sections]]
+count = 0
 description = "Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda serverů, ochranná lhůta. Co rozhoduješ ty a co hlídá systém."
 path = "jak-to-funguje/"
 title = "Jak to funguje"
 
 [[extra.sections]]
+count = 6
 description = "Krátké lekce o plánu kontinuity, důkazech, nejistotě, důvěryhodných osobách, předání a bezpečné simulaci. Otázky a praktické procvičení."
 path = "akademie/"
 title = "Akademie"
 
 [[extra.sections]]
+count = 16
 description = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
 path = "scenare/"
 title = "Scénáře"
 
 [[extra.sections]]
+count = 10
 description = "Co Grand Finale umí a v jakém je to stavu: od návrhu přes simulaci po ověřený provoz, u každé funkce zvlášť."
 path = "funkce/"
 title = "Funkce"
 
 [[extra.sections]]
+count = 11
 description = "Pravidla, která engine vynucuje v simulaci: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a které testy to ukazují."
 path = "pravidla/"
 title = "Pravidla"
 
 [[extra.sections]]
+count = 17
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"
 
 [[extra.sections]]
+count = 0
 description = "Pro techniky: jak fungují důkazy, okna, kvórum, ochranná lhůta a odvolání, a co je implementuje. Odkazy do zdrojů."
 path = "architektura/"
 title = "Mechanismy a principy"
 
 [[extra.sections]]
+count = 13
 description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé, provozovatel a vztah k závěti."
 path = "otazky/"
 title = "Otázky"
 
 [[extra.sections]]
+count = 0
 description = "Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném odborném článku."
 path = "o-projektu/"
 title = "O projektu"
@@ -430,14 +2983,14 @@ path = "udalosti/"
 title = "Události"
 
 [[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "handover"
@@ -445,9 +2998,9 @@ path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
@@ -566,4 +3119,36 @@ waiting = "Simulovaný účinek proběhl, plán skončil"
 [extra.timeline.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
+
+[extra.trust]
+title = "Důvěra, stav a otázky"
+
+[extra.trust.about]
+path = "o-projektu/"
+text = "Grand Finale je plán pro chvíli, kdy se neozveš: předem určíš, kdo co dostane a co se musí ověřit, a samotné ticho nikdy nestačí."
+title = "O projektu"
+
+[[extra.trust.questions]]
+a = "Ne. Je to simulační základ: všechny kanály a účinky jsou simulované a data syntetická. Produkční správa klíčů, kanály a distribuovaný protokol jsou návrh."
+id = "ready"
+path = "otazky/#ready"
+q = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
+
+[[extra.trust.questions]]
+a = "Ne. Ztráta kontaktu znamená jen to, že nepřišla platná odpověď. Systém vyhodnocuje jen důkazy a pravidla, která sis nastavil, a při nejistotě se pozastaví."
+id = "death"
+path = "otazky/#death"
+q = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
+
+[[extra.trust.questions]]
+a = "Ne. Web nemá žádný formulář, nesbírá e-maily a nepoužívá analytiku. Simulace běží v tvém prohlížeči; ten si pamatuje jen motiv, stav menu, scénář, ze kterého přicházíš, a plán rozpracovaný v editoru. Zpětná vazba a žádost o pilot vedou na GitHub, kde je vše, co napíšeš, veřejné."
+id = "data"
+path = "otazky/#data"
+q = "Sbírá tento web nějaké údaje o mně?"
+
+[[extra.trust.questions]]
+a = "Ještě není rozhodnuto. Dnes běží jen simulace, v prohlížeči nebo na tvém počítači, zdarma a s otevřeným kódem pod licencí MIT. Hostovaná služba neexistuje a žádnou cenu neuvádíme. Kdyby někdy přibyl hostovaný server, bude jen jedním z těch, které se musí shodnout, a sám nikdy nerozhodne."
+id = "hosting"
+path = "otazky/#hosting"
+q = "Kde Grand Finale poběží a kolik bude stát?"
 +++

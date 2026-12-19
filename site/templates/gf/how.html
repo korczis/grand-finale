@@ -41,7 +41,7 @@
 </section>
 <section class="gf-section" aria-labelledby="ref">
   <h2 id="ref" class="gf-h2 mb-3"><a href="#ref" class="hover:text-fg-brand">{{ trans(key="how_record_h", lang=lang) }}</a></h2>
-  <figure class="gf-svg mb-4 hidden overflow-hidden rounded-base border border-default sm:block" role="group" aria-label="{{ trans(key='timeline', lang=lang) }}" data-how-timeline>{#- The figure names it in the page's language; the drawing's own name is for its file. -#}{{ load_data(path="static/" ~ ex.sim.timeline, format="plain") | replace(from='role="img" aria-label="timeline ' ~ ex.sim.scenario ~ '"', to='aria-hidden="true"') | safe }}</figure>
+  <div class="mb-4" data-how-timeline>{% set tc_steps = ex.steps %}{% set tc_label = trans(key="timeline", lang=lang) %}{% include "gf/parts/timeline_chart.html" %}</div>
   <div data-reference>{% set t_play = false %}{% set t_ids = true %}{% include "gf/parts/timeline.html" %}</div>
 </section>
 {% endblock content %}

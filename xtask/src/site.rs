@@ -28,6 +28,8 @@ mod connectors;
 mod exceptions;
 #[path = "glossary.rs"]
 mod glossary;
+#[path = "home.rs"]
+mod home;
 #[path = "lessons.rs"]
 mod lessons;
 #[path = "nav.rs"]
@@ -117,6 +119,13 @@ struct SiteFile {
     faq: Vec<Faq>,
     /// The promises every plan keeps, in the order the home page shows them.
     promise: Vec<Promise>,
+    /// The home page's first decision (I0432): the demonstration, the needs, the runs that show
+    /// control, the questions of trust and the pilot request (`home`).
+    demo: home::Demo,
+    need: Vec<home::Need>,
+    control: home::Control,
+    trust: home::Trust,
+    pilot: home::Pilot,
 }
 
 #[derive(Deserialize)]
@@ -138,6 +147,17 @@ struct HomeText {
     promises_title: String,
     connectors_title: String,
     connectors_lead: String,
+    demo_title: String,
+    demo_lead: String,
+    demo_note: String,
+    needs_title: String,
+    needs_lead: String,
+    control_title: String,
+    control_lead: String,
+    trust_title: String,
+    pilot_title: String,
+    pilot_text: String,
+    pilot_cta: String,
 }
 
 #[derive(Deserialize)]
@@ -1806,6 +1826,35 @@ fn who_label(reg: &Registry, lang: &str, id: &str) -> String {
     }
 }
 
+/// What a home card tells about the run of an audience's scenario: how many steps, how long it
+/// lasted, how it ended, how many cycles and rules it went through, and one mark per step, so the
+/// card says the run's shape before anyone opens it.
+fn home_run(ctx: &mut Ctx, use_case: &str, lang: &str) -> Value {
+    let scenario = ctx.use_case(use_case).expect("checked").scenario.clone();
+    let all = steps(ctx, &scenario, lang);
+    let summary = sim_summary(ctx, &scenario, lang);
+    let path = ctx.link_use_case(use_case, lang)["path"]
+        .as_str()
+        .unwrap_or_default()
+        .to_string();
+    let rules: std::collections::BTreeSet<&str> = all
+        .iter()
+        .filter_map(|s| s["engine_rule"].as_str())
+        .filter(|r| !r.is_empty())
+        .collect();
+    json!({
+        "steps": all.len(),
+        "span": all.last().map(|s| s["offset"].clone()).unwrap_or_default(),
+        "state": summary["worded"],
+        "state_label": summary["state_label"],
+        "cycles": summary["cycles"],
+        "rules": rules.len(),
+        "released": summary["released"].as_array().map_or(0, Vec::len),
+        "flow": format!("{path}?view=flow"),
+        "marks": all.iter().map(|s| json!({"n": s["n"], "kind": s["kind"], "label": s["label"], "offset": s["offset"]})).collect::<Vec<_>>(),
+    })
+}
+
 fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
     let reg = ctx.reg;
     let sim = &ctx.sims[sim_id];
@@ -1837,7 +1886,6 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
         "plan": sim.plan.id,
         "data": format!("sim/{}.json", sim.scenario),
         "graph": runs::src(&sim.scenario, lang),
-        "timeline": format!("gen/timeline-{}.svg", sim.scenario),
         "released": intents.iter().filter(|i| i["kind"].as_str().is_some_and(leaves)).cloned().collect::<Vec<_>>(),
         "intents": intents,
         "cycles": sim.trace.cycles.len(),
@@ -2057,32 +2105,151 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 .filter(|s| wanted.contains(&s["engine_rule"].as_str().unwrap_or("")))
                 .collect()
         };
-        let audiences: Vec<Value> = reg
-            .audiences
-            .iter()
-            .map(|a| {
-                let mut l = ctx.link_audience(&a.id, lang);
-                l["situation"] = json!(a.get(lang).situation);
-                l["image_alt"] = json!(ui(&format!("alt_{}", a.motif)));
-                l["portrait"] = json!(portrait(ctx, a));
-                l["opens"] = ctx.opens(a, lang);
-                l
-            })
-            .collect();
+        let mut audiences: Vec<Value> = Vec::new();
+        for a in &reg.audiences {
+            let mut l = ctx.link_audience(&a.id, lang);
+            l["situation"] = json!(a.get(lang).situation);
+            l["image_alt"] = json!(ui(&format!("alt_{}", a.motif)));
+            l["portrait"] = json!(portrait(ctx, a));
+            l["opens"] = ctx.opens(a, lang);
+            l["run"] = home_run(ctx, &a.use_case, lang);
+            // The need the audience answers, by which the stories are narrowed (`home::problems`
+            // gives every audience exactly one).
+            l["need"] = json!(reg
+                .site
+                .need
+                .iter()
+                .find(|n| n.audiences.contains(&a.id))
+                .map(|n| n.id.as_str())
+                .unwrap_or_default());
+            audiences.push(l);
+        }
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("home"));
         extra.insert("h1".into(), json!(h.h1));
         extra.insert("lead".into(), json!(h.lead));
+        // The first decision (I0432): the hero plays one prepared run of the demonstration, and
+        // its second button leads to the needs a visitor starts from.
+        let s = &reg.site;
+        let use_case = |u: &str| reg.use_cases.iter().find(|x| x.id == u).expect("checked");
+        let played = |u: &str| -> Value {
+            let uc = use_case(u);
+            let path = route(
+                Kind::Simulation,
+                lang,
+                Some(slug(lang, &uc.slug_cs, &uc.slug_en)),
+            );
+            json!(format!("{path}?play=1"))
+        };
+        let home_path = route(Kind::Home, lang, None);
         extra.insert(
             "cta_primary".into(),
-            json!({"label": h.cta_primary, "path": route(Kind::Audiences, lang, None)}),
+            json!({"label": h.cta_primary, "path": played(&s.demo.play)}),
         );
         extra.insert(
             "cta_secondary".into(),
-            json!({"label": h.cta_secondary, "path": route(Kind::Simulate, lang, None)}),
+            json!({"label": h.cta_secondary, "path": format!("{home_path}#needs")}),
+        );
+        let variants: Vec<Value> = s
+            .demo
+            .variant
+            .iter()
+            .map(|v| {
+                let uc = use_case(&v.use_case);
+                let mut l = ctx.link_use_case(&v.use_case, lang);
+                l["choice"] = json!(v.get(lang).choice);
+                l["outcome"] = json!(uc.get(lang).outcome);
+                l["play"] = played(&v.use_case);
+                l["run"] = home_run(ctx, &v.use_case, lang);
+                l
+            })
+            .collect();
+        extra.insert(
+            "demo".into(),
+            json!({"title": h.demo_title, "lead": h.demo_lead, "note": h.demo_note,
+                   "path": route(Kind::Simulate, lang, None), "play": s.demo.play,
+                   "variants": variants}),
+        );
+        let needs: Vec<Value> = s
+            .need
+            .iter()
+            .map(|n| {
+                let people: Vec<Value> = n
+                    .audiences
+                    .iter()
+                    .map(|id| {
+                        let a = reg.audiences.iter().find(|x| &x.id == id).expect("checked");
+                        let mut l = ctx.link_audience(id, lang);
+                        l["persona"] = json!(a.get(lang).persona);
+                        l["name"] = json!(a.name);
+                        l
+                    })
+                    .collect();
+                json!({"id": n.id, "title": n.get(lang).title, "text": n.get(lang).text,
+                       "path": format!("{home_path}?need={}#stories", n.id), "people": people})
+            })
+            .collect();
+        extra.insert("needs_title".into(), json!(h.needs_title));
+        extra.insert("needs_lead".into(), json!(h.needs_lead));
+        extra.insert("needs".into(), json!(needs));
+        let control: Vec<Value> = s
+            .control
+            .use_cases
+            .iter()
+            .map(|u| {
+                let uc = use_case(u);
+                let mut l = ctx.link_use_case(u, lang);
+                l["outcome"] = json!(uc.get(lang).outcome);
+                l["run"] = home_run(ctx, u, lang);
+                l
+            })
+            .collect();
+        extra.insert(
+            "control".into(),
+            json!({"title": h.control_title, "lead": h.control_lead, "runs": control}),
+        );
+        let faq_path = route(Kind::Faq, lang, None);
+        let questions: Vec<Value> = s
+            .trust
+            .faq
+            .iter()
+            .filter_map(|id| s.faq.iter().find(|q| &q.id == id))
+            .map(|q| {
+                let t = if lang == "cs" { &q.cs } else { &q.en };
+                json!({"id": q.id, "q": t.q, "a": t.a, "path": format!("{faq_path}#{}", q.id)})
+            })
+            .collect();
+        let about = reg.about.about.get(lang);
+        extra.insert(
+            "trust".into(),
+            json!({"title": h.trust_title, "questions": questions,
+                   "about": {"title": about.title,
+                             "text": if about.sentence.contains("{{") { &about.description } else { &about.sentence },
+                             "path": route(Kind::About, lang, None)}}),
+        );
+        extra.insert(
+            "pilot".into(),
+            json!({"title": h.pilot_title, "text": h.pilot_text, "cta": h.pilot_cta,
+                   "url": format!("{}/issues/new?template={}", reg.site.repo, s.pilot.get(lang).form)}),
         );
         extra.insert("timeline_title".into(), json!(h.timeline_title));
         extra.insert("timeline".into(), json!(timeline));
+        // The whole reference run, for the timeline chart beside the highlighted steps.
+        extra.insert("run_steps".into(), json!(steps(ctx, reference, lang)));
+        let named = reg
+            .use_cases
+            .iter()
+            .find(|u| u.scenario == reference)
+            .map(|u| {
+                ctx.link_use_case(&u.id, lang)["title"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string()
+            });
+        extra.insert(
+            "run_label".into(),
+            json!(format!("{}: {}", ui("timeline"), named.unwrap_or_default())),
+        );
         extra.insert(
             "timeline_sim".into(),
             json!(route(
@@ -2105,6 +2272,28 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 .map(|lesson| link_lesson(lesson, lang))
                 .collect::<Vec<_>>()),
         );
+        // What the live band counts, from the registry the build read.
+        extra.insert(
+            "live_counts".into(),
+            json!([
+                reg.use_cases.len(),
+                reg.rules.len(),
+                reg.features.len(),
+                reg.academy.lesson.len()
+            ]),
+        );
+        // The ways a run of the stories ends, each once, in the order the stories meet them.
+        let mut outcomes: Vec<Value> = Vec::new();
+        for a in &audiences {
+            let state = &a["run"]["state"];
+            if let Some(o) = outcomes.iter_mut().find(|o| &o["state"] == state) {
+                o["count"] = json!(o["count"].as_u64().unwrap_or(0) + 1);
+            } else {
+                outcomes
+                    .push(json!({"state": state, "label": a["run"]["state_label"], "count": 1}));
+            }
+        }
+        extra.insert("outcomes".into(), json!(outcomes));
         extra.insert("audiences_title".into(), json!(h.audiences_title));
         extra.insert("audiences".into(), json!(audiences));
         extra.insert("status_note".into(), json!(h.status_note));
@@ -2158,7 +2347,19 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "about" => (about.title.clone(), about.description.clone()),
                 _ => (sec(key), sec(&format!("{key}_desc"))),
             };
-            json!({"title": title, "description": desc, "path": route(*k, lang, None)})
+            // How many pages the section holds, counted from the registry, never typed.
+            let count = match *key {
+                "academy" => reg.academy.lesson.len(),
+                "use_cases" => reg.use_cases.len(),
+                "features" => reg.features.len(),
+                "rules" => reg.rules.len(),
+                // Set by `count_listed` once every page exists: the simulations the section
+                // lists, not the runs the engine replays (some runs have no page of their own).
+                "simulate" => 0,
+                "faq" => reg.site.faq.len(),
+                _ => 0,
+            };
+            json!({"title": title, "description": desc, "path": route(*k, lang, None), "count": count})
         })
         .chain(reg.catalog.tiles(lang))
         .collect();
@@ -3125,7 +3326,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "proof".into(),
                 json!({"title": link["title"], "path": format!("{}?step={n}#s{n}", link["sim"].as_str().unwrap_or_default()),
                        "offset": step["offset"], "label": step["label"],
-                       "timeline": sim_summary(ctx, &proof.scenario, lang)["timeline"],
+                       "steps": steps(ctx, &proof.scenario, lang),
                        "alt": format!("{}: {}", reg.ui(lang, "timeline"), link["title"].as_str().unwrap_or_default())}),
             );
             // Each rehearsed situation is played on the page itself, from its own engine run.
@@ -3253,7 +3454,39 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             body: String::new(),
         });
     }
+    count_listed(&mut pages);
     pages
+}
+
+/// The simulate card's count on each home page: the pages one level below the section's path in
+/// that language, so the card says exactly what the section lists.
+fn count_listed(pages: &mut [Page]) {
+    let below = |lang: &str, parent: &str| {
+        pages
+            .iter()
+            .filter(|p| p.lang == lang)
+            .filter_map(|p| p.path.strip_prefix(parent))
+            .filter(|rest| {
+                let rest = rest.trim_end_matches('/');
+                !rest.is_empty() && !rest.contains('/')
+            })
+            .count()
+    };
+    let homes: Vec<(usize, String, usize)> = (pages.iter().enumerate())
+        .filter(|(_, p)| p.kind == Kind::Home)
+        .map(|(i, p)| {
+            let path = route(Kind::Simulate, &p.lang, None);
+            let n = below(&p.lang, &path);
+            (i, path, n)
+        })
+        .collect();
+    for (i, path, n) in homes {
+        if let Some(Value::Array(sections)) = pages[i].extra.get_mut("sections") {
+            for s in sections.iter_mut().filter(|s| s["path"] == json!(path)) {
+                s["count"] = json!(n);
+            }
+        }
+    }
 }
 
 /// Links each term at its first use on every technical page, then adds the glossary, where each
@@ -3665,6 +3898,39 @@ fn check_registry(ctx: &mut Ctx) {
     }
     for p in &reg.site.promise {
         probs.extend(promise_problems(p, |kind, id| has(kind, id)));
+    }
+    {
+        let use_cases: Vec<&str> = reg.use_cases.iter().map(|u| u.id.as_str()).collect();
+        let audiences: Vec<&str> = reg.audiences.iter().map(|a| a.id.as_str()).collect();
+        let faq: Vec<&str> = reg.site.faq.iter().map(|q| q.id.as_str()).collect();
+        let sims = &ctx.sims;
+        let plan_of = |u: &str| {
+            reg.use_cases
+                .iter()
+                .find(|x| x.id == u)
+                .and_then(|x| sims.get(&x.scenario))
+                .map(|s| s.plan.id.clone())
+        };
+        let answer = |q: &str, lang: &str| {
+            reg.site.faq.iter().find(|x| x.id == q).map(|x| {
+                if lang == "cs" {
+                    x.cs.a.clone()
+                } else {
+                    x.en.a.clone()
+                }
+            })
+        };
+        let known = home::Known {
+            use_cases: &use_cases,
+            audiences: &audiences,
+            faq: &faq,
+            plan_of: &plan_of,
+            answer: &answer,
+        };
+        let s = &reg.site;
+        probs.extend(home::problems(
+            &s.demo, &s.need, &s.control, &s.trust, &known,
+        ));
     }
     for q in &reg.site.faq {
         if q.rules.is_empty() && q.features.is_empty() {
@@ -4442,6 +4708,35 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         expected.insert(file.clone());
     }
     out.write(root, "site/config.toml", &config(&reg, &pages))?;
+    // The pilot request's issue forms offer the needs the home page starts from (I0432).
+    for lang in LANGS {
+        let p = reg.site.pilot.get(lang);
+        let needs: Vec<&str> = reg
+            .site
+            .need
+            .iter()
+            .map(|n| n.get(lang).title.as_str())
+            .collect();
+        let uc = reg
+            .use_cases
+            .iter()
+            .find(|u| u.id == reg.site.demo.play)
+            .expect("checked");
+        let demo = format!(
+            "{}{}",
+            reg.site.base_url,
+            route(
+                Kind::Simulation,
+                lang,
+                Some(slug(lang, &uc.slug_cs, &uc.slug_en))
+            )
+        );
+        out.write(
+            root,
+            &format!(".github/ISSUE_TEMPLATE/{}", p.form),
+            &home::issue_form(p, &needs, &demo),
+        )?;
+    }
     nav::write(&mut ctx, root, &pages, out)?;
     let contract = articles::contract(&reg.articles, &pages);
     out.write(root, articles::CONTRACT, &json_pretty(&contract))?;
@@ -4486,11 +4781,6 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             root,
             &format!("site/static/sim/{}.json", sim.scenario),
             &json_pretty(&data),
-        )?;
-        out.write(
-            root,
-            &format!("site/static/gen/timeline-{}.svg", sim.scenario),
-            &svg::timeline(sim),
         )?;
     }
     for r in &reg.rules {
@@ -4931,6 +5221,78 @@ mod card_people_tests {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn page_at(kind: Kind, lang: &str, path: String, extra: Map<String, Value>) -> Page {
+        Page {
+            kind,
+            lang: lang.into(),
+            alt: path.clone(),
+            path,
+            title: String::new(),
+            description: String::new(),
+            template: "gf/list.html",
+            weight: None,
+            crumbs: Vec::new(),
+            social: None,
+            masthead: None,
+            extra,
+            body: String::new(),
+        }
+    }
+
+    /// The simulate card counts the pages one level below the section in its own language: not
+    /// the section itself, not a deeper page, not the other language's pages, and no other card.
+    #[test]
+    fn the_simulate_card_counts_what_the_section_lists() {
+        let mut pages = Vec::new();
+        for lang in ["cs", "en"] {
+            let sim = route(Kind::Simulate, lang, None);
+            let other = route(Kind::Rules, lang, None);
+            let mut extra = Map::new();
+            extra.insert(
+                "sections".into(),
+                json!([{"path": sim, "count": 0}, {"path": other, "count": 7}]),
+            );
+            pages.push(page_at(
+                Kind::Home,
+                lang,
+                route(Kind::Home, lang, None),
+                extra,
+            ));
+            pages.push(page_at(Kind::Simulate, lang, sim.clone(), Map::new()));
+            pages.push(page_at(
+                Kind::Simulation,
+                lang,
+                format!("{sim}a/"),
+                Map::new(),
+            ));
+            pages.push(page_at(
+                Kind::Simulation,
+                lang,
+                format!("{sim}a/deeper/"),
+                Map::new(),
+            ));
+        }
+        let sim = route(Kind::Simulate, "en", None);
+        pages.push(page_at(
+            Kind::Simulation,
+            "en",
+            format!("{sim}b/"),
+            Map::new(),
+        ));
+        count_listed(&mut pages);
+        let counts = |i: usize| pages[i].extra["sections"].clone();
+        assert_eq!(
+            counts(0),
+            json!([{"path": route(Kind::Simulate, "cs", None), "count": 1},
+                                     {"path": route(Kind::Rules, "cs", None), "count": 7}])
+        );
+        assert_eq!(
+            counts(4),
+            json!([{"path": sim, "count": 2},
+                                     {"path": route(Kind::Rules, "en", None), "count": 7}])
+        );
+    }
 
     /// Every source file that mentions `word`, below the folders of the crates.
     fn files_with(root: &Path, dir: &Path, word: &str, out: &mut BTreeSet<String>) {
