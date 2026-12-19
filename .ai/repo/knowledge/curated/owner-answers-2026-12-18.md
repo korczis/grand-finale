@@ -351,3 +351,21 @@ between 21:31Z and 21:49Z, in Czech; quoted as asked.
   two more weak spots of the same kind, repaired in #131, and three of the eight records were taken
   out, because a peer showed that their criteria do not hold yet. The repair of the import of an
   unreadable file (I0211) was not in the question, so it goes into a pull request of its own.
+
+## The refused stand-down and the unreadable file: pull request #134
+
+Asked through the question dialog in session 7e68c684-e863-4068-a7fb-c1a3f632390c on 2026-12-18
+between 23:21Z and 23:55Z, in Czech; quoted as asked.
+
+- Question: "Smím sloučit PR #134 v Grand Finale do main a tím ho nasadit na veřejný web? Obsahuje dvě
+  opravy. (1) Engine: když někdo pošle odvolání plánu s neplatným podpisem, engine ho odmítne, ale
+  dosud to zapsal jen během čekání před účinkem. Nově zůstane záznam vždy, ať přijde kdykoli.
+  Odmítnuté odvolání dál nic nezastaví a průběh plánů se nemění. (2) Editor: když naimportuješ soubor,
+  který nejde přečíst, uvidíš, kde je chyba, co z ní plyne a jak ji opravit (dřívější PR #132). Druhá
+  relace obě opravy přečetla a její nálezy jsou opravené. Oprava enginu prošla celým CI samostatně.
+  Spojená verze, do které jsem přidal i dnes sloučené PR #133, v CI teprve běží."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Až bude celé CI spojené verze zelené a #131 bude na main. Po nasazení
+  zkontroluji produkci a ukážu ti ji živě. Cena: jedno další nasazení, zhruba hodina čekání."
+- Consequence: #134 carries #131 and #132, both approved, so the three reach main in one merge and
+  need one deploy.

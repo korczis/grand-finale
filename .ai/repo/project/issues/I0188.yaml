@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the merge commit and the list of changed digests"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-19T00:32:08Z
+started_at: 2026-12-19T00:31:54Z
+started_event: sha256:89c45d8898c61f42e415476d0cbc0495ca76bcb8073beb7b5ed9502e00af6222
+verified_at: 2026-12-19T00:31:59Z
+verified_event: sha256:c155c551758986a016ebd57474140b672b69be3d6b0f9e2fe14d29aeed7b6fad
+completed_at: 2026-12-19T00:32:08Z
+completed_event: sha256:e3df4d5bae08a74b18af9d2c678b6409858397177a07dddd25437fbe7e995de8
+evidence:
+  - covers: "the merge commit and the list of changed digests"
+    type: ci
+    command: "cargo test; cargo xtask gen --check; grand-finale simulate <partition-recovery with two entries between the dispute and the next round>"
+    result: "Changed digests: none. Between 974ff4f6 and the merge 53b23d8c (PR #134) no line with a digest changed outside .ai, and the rust job on the branch head 7dbc149e says 'gen --check: every generated file is current'. Merge for the refused stand-down: 53b23d8c; for the rounds: 44f7fda3 (I0210). 1: a_disputed_round_ends_at_its_deadline_and_the_pause_with_the_last_one reads a disputed round before its deadline: awaiting, one round opened. 2: no test names this one; run by hand on a build that holds 44f7fda3: two activity entries placed between the dispute (round 0, position 5) and round 1 move its position from 7 to 9, and both servers acknowledge 9 and agree; the plan ends effected as without them. 3: a_refused_stand_down_is_named_once_at_any_hour_and_moves_nothing passed in the same job"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50409385759"
+    commit: 53b23d8c194f62cac56580ded2a92f98422c210c
+    recorded_at: 2026-12-19T00:32:04Z
