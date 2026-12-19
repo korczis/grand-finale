@@ -315,6 +315,10 @@ mod tests {
                 row("f", "not_applicable", 0, &[]),
                 "judged nothing and gives no reason",
             ),
+            (
+                row("g", "not_run", 0, &[""]),
+                "judged nothing and gives no reason",
+            ),
         ];
         for (bad, why) in cases {
             let r = read(&doc(json!([bad]))).unwrap();
