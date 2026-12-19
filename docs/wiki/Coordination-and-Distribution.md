@@ -59,7 +59,9 @@ sequenceDiagram
 
 - Each round requires `threshold` signed `proceed` acknowledgments bound to six values: the plan
   digest, the cycle, the action, the round, the **evidence position** and the deadline. The
-  evidence position is the number of log entries received when the round opened.
+  evidence position is the number of log entries received before the second in which the round
+  opened. An entry of that second may come after the round opened, an acknowledgment among them,
+  so it never changes what the round announced (I0493).
 - A coordinator that acknowledges a different position has a different view of the evidence:
   `coordination.disagreement`, and the round fails. A `hold` vote fails it too
   (`coordination.hold`). Nothing is recorded as failed yet: until the round's deadline the

@@ -153,9 +153,10 @@ def entriesIn (log : List Entry) (a b : Instant) : List Entry :=
 def entriesInIncl (log : List Entry) (a b : Instant) : List Entry :=
   log.filter (fun e => decide (a ≤ e.recv) && decide (e.recv ≤ b))
 
-/-- `Ev::position_at`: log positions received at or before `t`, refused entries included. -/
+/-- `Ev::position_at`: log positions received before the second `t`, refused entries included, so
+an entry of that second never changes what a round opened in it announced (I0493). -/
 def positionAt (raw : List Instant) (t : Instant) : Nat :=
-  (raw.filter (fun x => decide (x ≤ t))).length
+  (raw.filter (fun x => decide (x < t))).length
 
 /-- `Ev::cancel_valid`: `none` for evidence that is not a cancel, `some ok` otherwise. -/
 def cancelValid (cfg : Cfg) (k : Nat) : Evidence → Option Bool

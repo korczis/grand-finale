@@ -426,8 +426,12 @@ impl<'p> Ev<'p> {
         self.accepted.entry(self.log[i].first).or_insert(i);
     }
 
+    /// The evidence position a round that opens at `t` announces: the log entries received before
+    /// the second `t`, refused ones included. An entry of that second may come after the round
+    /// opened, an acknowledgment of the round among them, so it never changes what the round
+    /// announced (I0493).
     fn position_at(&self, t: Instant) -> u64 {
-        self.raw_times.iter().filter(|&&x| x <= t).count() as u64
+        self.raw_times.iter().filter(|&&x| x < t).count() as u64
     }
 
     fn policy(&self, id: &str) -> Result<&Policy, PolicyError> {
