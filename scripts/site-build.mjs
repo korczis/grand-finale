@@ -68,6 +68,7 @@ run('cargo', ['xtask', 'cards']);
 run('node', ['--test', 'scripts/cards.test.mjs']);
 run('node', ['scripts/cards.mjs', 'site/static']);
 run('node', ['scripts/readme-index.mjs', '--check']);
+run('node', ['scripts/tool-outputs.mjs', '--check']);
 run('node', ['scripts/illustrations.mjs', '--check']);
 run('node', ['scripts/images.mjs', '--check']);
 run('node', ['scripts/images.mjs', '--project', 'site/static/data/images.json']);
