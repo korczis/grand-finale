@@ -29,6 +29,32 @@ async function mirror(context) {
   return strays;
 }
 
+/** Records each stylesheet and script a page asks for (every hop of a redirect, each refusal) and
+ * each console line about mixed content. A redirect hop and a request the browser blocks never
+ * produce a 'response' event of their own, so the record starts from the request. */
+function watchAssets(page) {
+  const seen = { assets: [], mixed: [] };
+  const byRequest = new Map();
+  const kind = (r) => r.resourceType() === 'stylesheet' || r.resourceType() === 'script';
+  page.on('request', (r) => {
+    if (!kind(r)) return;
+    const a = { url: r.url(), status: 0, redirected: Boolean(r.redirectedFrom()) };
+    byRequest.set(r, a);
+    seen.assets.push(a);
+  });
+  page.on('response', (res) => {
+    const a = byRequest.get(res.request());
+    if (a) a.status = res.status();
+  });
+  page.on('console', (m) => { if (/mixed content/i.test(m.text())) seen.mixed.push(m.text()); });
+  return seen;
+}
+
+/** The stylesheets and scripts that did not come from `origin` over https in one answer: a request
+ * to another origin, over http, after a redirect, refused, or answered other than 200. */
+const foreign = (assets, origin) => assets.filter((a) =>
+  new URL(a.url).origin !== origin || new URL(a.url).protocol !== 'https:' || a.redirected || a.status !== 200);
+
 /** What a reader sees of the page's style and scripts. */
 const styled = (page) => page.evaluate(() => ({
   css: [...document.styleSheets].filter((s) => s.href && /\/css\/app\.css/.test(s.href) && s.cssRules.length > 0).length,
@@ -46,7 +72,11 @@ test.describe('a build served where it was never built for', () => {
       const context = await browser.newContext();
       const strays = await mirror(context);
       const page = await context.newPage();
+      const seen = watchAssets(page);
       await page.goto(MIRROR + p, { waitUntil: 'networkidle' });
+      expect(seen.assets.length, 'stylesheets and scripts loaded').toBeGreaterThan(0);
+      expect(foreign(seen.assets, new URL(MIRROR).origin)).toEqual([]);
+      expect(seen.mixed).toEqual([]);
       const s = await styled(page);
       expect(s.css, 'app.css applied').toBe(1);
       expect(s.alpine, 'Alpine started').toBe(true);
@@ -88,16 +118,39 @@ test.describe('a build served where it was never built for', () => {
   });
 });
 
+test('the asset check refuses what broke production on 2026-12-19', () => {
+  const origin = 'https://ifever.dev';
+  const ok = { url: 'https://ifever.dev/css/app.css', status: 200, redirected: false };
+  expect(foreign([ok], origin)).toEqual([]);
+  const moved = { url: 'https://korczis.github.io/grand-finale/css/app.css', status: 301, redirected: false };
+  const insecure = { url: 'http://ifever.dev/css/app.css', status: 200, redirected: true };
+  const plain = { url: 'http://ifever.dev/js/site.js', status: 200, redirected: false };
+  const missing = { url: 'https://ifever.dev/js/gone.js', status: 404, redirected: false };
+  const followed = { url: 'https://ifever.dev/js/site.js', status: 200, redirected: true };
+  expect(foreign([moved, insecure, plain, missing, followed], origin)).toHaveLength(5);
+});
+
 test.describe('production as a reader opens it', () => {
   test.skip(!LIVE, 'production only');
 
-  test('the home page applies its style and loads nothing over http', async ({ page }) => {
-    const insecure = [];
-    page.on('request', (r) => { if (r.url().startsWith('http:')) insecure.push(r.url()); });
-    await page.goto(BASE, { waitUntil: 'networkidle' });
-    const s = await styled(page);
-    expect(s.css, 'app.css applied').toBe(1);
-    expect(s.alpine).toBe(true);
-    expect(insecure).toEqual([]);
-  });
+  // The outage of 2026-12-19 in one check: every stylesheet and script went old address -> 301 ->
+  // http://ifever.dev/..., and the browser blocked each as mixed content.
+  for (const p of PAGES) {
+    test(`/${p} takes every stylesheet and script from its own origin over https, unredirected`, async ({ page }) => {
+      const insecure = [];
+      page.on('request', (r) => { if (r.url().startsWith('http:')) insecure.push(r.url()); });
+      const seen = watchAssets(page);
+      // 'load': every stylesheet and script of the document is fetched or refused by then; a broken
+      // page may never fall network-idle, and the finding, not a timeout, is what should fail.
+      await page.goto(BASE + p, { waitUntil: 'load' });
+      expect(seen.assets.length, 'stylesheets and scripts loaded').toBeGreaterThan(0);
+      expect(foreign(seen.assets, new URL(BASE).origin)).toEqual([]);
+      expect(seen.mixed, 'no Mixed Content in the console').toEqual([]);
+      expect(insecure).toEqual([]);
+      const s = await styled(page);
+      expect(s.css, 'app.css applied').toBe(1);
+      expect(s.alpine).toBe(true);
+    });
+  }
+
 });
