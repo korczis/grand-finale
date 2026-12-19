@@ -1,7 +1,15 @@
-{#- A titled list of links, with an optional index for atlas ids and a short note. -#}
+{#- A titled list of links, with an optional index for atlas ids and a short note. The title leads to
+    the hub of what the list holds, read from its id (related-rules and lesson-rules lead to the
+    rules), to `lpath` where a template names another page, and to itself where no page holds more. -#}
 {%- if litems | length > 0 %}
+{%- set hub = lid | replace(from="related-", to="") | replace(from="scenario-", to="") | replace(from="lesson-", to="") | replace(from="arch-", to="") | replace(from="-", to="_") | replace(from="questions", to="faq") %}
+{%- set lhref = "#" ~ lid %}
+{%- if lpath is defined and lpath %}{% set lhref = base ~ lpath %}
+{%- elif hub == "use_case" %}{% set lhref = base ~ litems[0].path %}
+{%- elif hub in ["about", "academy", "actions", "activity", "audiences", "connectors", "connectors_detection", "connectors_release", "faq", "features", "feedback", "people", "rules", "topics", "use_cases"] %}{% set lhref = base ~ trans(key="path_" ~ hub, lang=lang) %}
+{%- endif %}
 <section class="gf-section" aria-labelledby="{{ lid }}">
-  <h2 id="{{ lid }}" class="gf-h2 mb-3">{{ ltitle }}</h2>
+  <h2 id="{{ lid }}" class="gf-h2 mb-3"><a href="{{ lhref | safe }}" class="gf-heading-link">{{ ltitle }}</a></h2>
   {%- if lnote is defined and lnote %}<p class="mb-3 text-sm text-body">{{ lnote }}</p>{% endif %}
   {%- set folded = lid == 'scenario-connectors' and litems | length > 8 %}
   {%- if folded %}<details data-folded><summary class="inline-flex min-h-11 cursor-pointer items-center rounded-base border border-default px-4 text-base font-medium text-fg-brand hover:bg-neutral-secondary-soft">{{ trans(key="links_show", lang=lang) }} ({{ litems | length }})</summary><div class="mt-3">{% endif %}

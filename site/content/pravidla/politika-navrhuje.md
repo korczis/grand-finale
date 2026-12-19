@@ -482,6 +482,17 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.ends]
+awaiting = "Cyklus běží dál"
+cancelled = "Zastaveno tebou"
+confirmed = "Cyklus se v klidu uzavře"
+effected = "Dojde k předání (simulace)"
+invalid = "Plán je neplatný a neběží"
+missed = "Cyklus skončí bez odpovědi"
+notified = "Vybraní lidé dostanou upozornění (simulace)"
+paused = "Systém se zastaví a čeká na člověka"
+scheduled = "První výzva ještě nepřišla"
+
 [extra.enforced.function]
 line = 74
 name = "sandboxed_engine"
@@ -496,7 +507,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 
 [[extra.examples]]
 changes = []
-cycles = ["missed", "paused"]
+cycles = ["bez odpovědi", "pauza"]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
 label = "Pravidlo určilo, jak dlouho čekat na přátele"
@@ -554,7 +565,7 @@ title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.examples]]
 changes = ["nahrazena politika: policy.cautious"]
-cycles = ["missed", "paused"]
+cycles = ["bez odpovědi", "pauza"]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
 label = "Hostitel odmítl, co politika navrhla"
@@ -755,10 +766,10 @@ refuses = "Odmítne"
 run = "Spustit jádro"
 running = "Jádro běží…"
 same = "Stejná stopa jako při sestavení webu"
-state = "Stav plánu"
 test = "Test"
 try_h = "Změň příklad a spusť jádro"
 try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unmoved = "Vypnuté události na rozhodnutí ani na konci běhu nic nezměnily."
 unsigned = "plán bez podpisu autora"
 when = "Cyklus a čas od jeho začátku"
 +++

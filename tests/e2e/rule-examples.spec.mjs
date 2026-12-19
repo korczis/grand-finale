@@ -83,7 +83,7 @@ test('the reader changes an example and the engine decides again', async ({ page
   // Unchanged, the browser's engine reaches the build's trace and the decision the card shows.
   await box.locator('[data-rule-run-button]').click();
   await expect(box.locator('[data-result-same]')).toBeVisible();
-  await expect(box.locator('[data-result-state]')).toHaveText(data.examples[0].expect.state);
+  await expect(box.locator('[data-result-unmoved]')).toBeHidden();
   await expect(box.locator('[data-result-decisions]')).toContainText(data.examples[0].expect.rule);
   // The refused example without its forged reply: the refusal is gone and the trace differs.
   await box.locator('[data-pick="refuses"]').check();
@@ -114,6 +114,99 @@ test('the reader changes an example and the engine decides again', async ({ page
   await box.locator('[data-rule-run-button]').click();
   await expect(box.locator('[data-result-same]')).toBeVisible();
   await expect(box.locator('[data-result-decisions]')).toContainText('evidence.rejected.bad_code');
+  expect(page.consoleErrors).toEqual([]);
+});
+
+// The result tells how the run ended in the words of the example's own card, with the engine's name
+// for it beside them: the raw name alone is no answer to a reader, in either language (I0217). One
+// test per page: all pages in one test took longer than a test may on a CI runner.
+for (const url of rulePages.filter((u) => ruleOf(u).status !== 'proposed')) {
+  test(`an unchanged run ends in the words of its card: ${url.slice(BASE.length)}`, async ({ page }) => {
+    await page.goto(url);
+    const box = page.locator('[data-rule-run]');
+    for (const verdict of ['accepts', 'refuses']) {
+      const card = page.locator(`[data-example="${verdict}"] [data-state]`);
+      const end = await card.getAttribute('data-state');
+      const words = (await card.evaluate((el) => el.lastChild.textContent)).trim();
+      expect(words, verdict).not.toBe(end);
+      // The cycles of a longer run are told in the page's language too.
+      const cycles = page.locator(`[data-example="${verdict}"] [data-cycles]`);
+      if (!url.includes('/en/') && (await cycles.count())) await expect(cycles).not.toContainText(/confirmed|missed|cancelled|paused|effected|pending/);
+      await box.locator(`[data-pick="${verdict}"]`).check();
+      await box.locator('[data-rule-run-button]').click();
+      await expect(box.locator('[data-result-same]'), verdict).toBeVisible();
+      await expect(box.locator('[data-result-end]'), verdict).toHaveText(words);
+      await expect(box.locator('[data-result-state]'), verdict).toHaveText(end);
+      await expect(box.locator('[data-result-unmoved]'), verdict).toBeHidden();
+    }
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
+test('a switched-off event that changes nothing is said to change nothing', async ({ page }) => {
+  // The unauthorized plan stops before it reads an event: even the trace is the same.
+  await page.goto(`${BASE}pravidla/autorizovana-revize/`);
+  const box = page.locator('[data-rule-run]');
+  const unmoved = box.locator('[data-result-unmoved]');
+  const run = box.locator('[data-rule-run-button]');
+  await box.locator('[data-pick="refuses"]').check();
+  await box.locator('[data-events-of="1"] [data-event-n="0"]').uncheck();
+  await run.click();
+  await expect(box.locator('[data-result-same]')).toBeVisible();
+  await expect(unmoved).toBeVisible();
+  // Elsewhere the trace differs and the decision may stand or fall: the engine says which event does what.
+  await page.goto(`${BASE}en/rules/friend-attestation/`);
+  const data = JSON.parse(siteText('sim/rule/friend-attestation.json'));
+  const kinds = await page.evaluate(async ({ ex, ids }) => {
+    const call = await window.gfEngine();
+    const told = (events) => {
+      const r = call({ op: 'simulate', plan: ex.plan, scenario: { ...ex.scenario, events } });
+      const of = (e) => ids.some((x) => x === e.rule || (x.endsWith('.') && e.rule.startsWith(x))) || (e.rule === ex.expect.rule && e.kind === ex.expect.kind);
+      return { digest: r.trace.trace_digest, said: JSON.stringify([r.ending, r.trace.events.filter(of).map((e) => [e.kind, e.rule, e.detail])]) };
+    };
+    const all = ex.scenario.events;
+    const full = told(all);
+    return all.map((_, i) => {
+      const without = told(all.filter((_e, j) => j !== i));
+      return without.said !== full.said ? 'moves' : without.digest !== full.digest ? 'still' : 'same';
+    });
+  }, { ex: data.examples[0], ids: data.engine_rules });
+  for (const [kind, shown] of [['still', true], ['moves', false]]) {
+    const n = kinds.indexOf(kind);
+    expect(n, `${kind}: ${kinds}`).toBeGreaterThanOrEqual(0);
+    const event = box.locator(`[data-events-of="0"] [data-event-n="${n}"]`);
+    await event.uncheck();
+    await run.click();
+    await expect(box.locator('[data-result-differs]')).toBeVisible();
+    await expect(unmoved).toBeVisible({ visible: shown });
+    await event.check();
+  }
+  expect(page.consoleErrors).toEqual([]);
+});
+
+// A result on the screen is the answer to the example and the events the reader sees (I0217).
+test('a result goes when the events change, and one that comes late is not shown', async ({ page }) => {
+  await page.goto(`${BASE}en/rules/deliberate-confirmation/`);
+  const box = page.locator('[data-rule-run]');
+  const run = box.locator('[data-rule-run-button]');
+  const result = box.locator('[data-rule-result]');
+  // The data of the first run is held back, as on a slow line, until the reader has moved on.
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await page.route('**/sim/rule/deliberate-confirmation.json', async (route) => { await held; await route.fallback(); });
+  const asked = page.waitForRequest('**/sim/rule/deliberate-confirmation.json');
+  await run.click();
+  await asked;
+  await expect(run).toBeDisabled();
+  await box.locator('[data-pick="refuses"]').check();
+  release();
+  await expect(run).toBeEnabled();
+  await expect(result).toBeHidden();
+  // Asked again, the example on the screen is answered; switching one of its events off takes the answer away.
+  await run.click();
+  await expect(result).toBeVisible();
+  await box.locator('[data-events-of="1"] [data-event-n]').first().uncheck();
+  await expect(result).toBeHidden();
   expect(page.consoleErrors).toEqual([]);
 });
 

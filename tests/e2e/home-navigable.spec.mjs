@@ -57,7 +57,7 @@ for (const [rules, faq, never] of [['pravidla/', 'otazky/', /nikdo neobejde/i], 
   test(`the rules index at ${rules} claims the simulation and links its limit`, async ({ page }) => {
     await page.goto(BASE + rules);
     await expect(page.locator('main')).not.toContainText(never);
-    const limit = page.locator('section[aria-labelledby="more"] a');
+    const limit = page.locator('section[aria-labelledby="more"] li a');
     await expect(limit).toHaveCount(1);
     await limit.click();
     await expect(page).toHaveURL(new RegExp(`/${faq}#operator$`));
