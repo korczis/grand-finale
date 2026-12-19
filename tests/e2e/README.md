@@ -11,6 +11,10 @@ description: "Playwright end to end: every route in both languages under the Pag
 
 **Path:** [Grand Finale](../../README.md) / [tests](../README.md) / e2e
 
+| Folder | What it holds |
+|---|---|
+| [verification/](verification/README.md) | A fixture run of the Rust suite with a test of every outcome, from which the verification pages are built in every state they can be in. |
+
 | File | What it is |
 |---|---|
 | [about.spec.mjs](about.spec.mjs) | I0190: the project told at five lengths. |
@@ -66,6 +70,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [timeline.spec.mjs](timeline.spec.mjs) | A run is shown by one timeline (rule project.a-run-is-one-timeline). |
 | [topics.spec.mjs](topics.spec.mjs) | The site's tags (registry/topics.toml, xtask/src/topics.rs): every page names its topics and leads to them, each topic lists exactly the pages that name it and plays the moments its rules decided, and its search narrows the list. |
 | [typography.spec.mjs](typography.spec.mjs) | The type scale is derived and held (rule project.typography-is-derived): typography.js over registry/typography.json gives every size (scripts/typography.mjs), and every page of the sitemap is read at phone and desktop width: a text size outside that scale is refused. |
+| [verification.spec.mjs](verification.spec.mjs) | The verification pages (ADR 0021, xtask/src/verification_site.rs) in a real browser: the state the deployed build is in, then every state a build can be in, from scripts/verification-states.mjs (built in coverage-setup.mjs): a measured fixture run with a test of every outcome (passed, failed, passed after retry, skipped, not run), a report of another commit (named, never shown as this build's result) and no report ("not measured", never 100 %). |
 | [views.spec.mjs](views.spec.mjs) | A scenario page shows one engine run in eight views (I0046, I0193). |
 | [weight.spec.mjs](weight.spec.mjs) | What a page loads before anyone touches it (I0068): the graph libraries only where a graph is drawn, the engine never, and the scripts of both kinds of page inside a byte budget. |
 | [words.spec.mjs](words.spec.mjs) | What a plan will do, in plain sentences (I0200): the editor's preview before the simulation. |

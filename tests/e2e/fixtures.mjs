@@ -19,21 +19,22 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
 };
 
-// The file under site/public that answers a URL below BASE, as GitHub Pages resolves it.
-export function fileFor(url) {
+// The file under site/public (or another build, `root`) that answers a URL below BASE, as GitHub
+// Pages resolves it.
+export function fileFor(url, root = PUBLIC) {
   const rel = decodeURIComponent(new URL(url).pathname).slice(new URL(BASE).pathname.length);
-  let f = path.join(PUBLIC, rel);
-  if (!f.startsWith(PUBLIC)) return null;
+  let f = path.join(root, rel);
+  if (!f.startsWith(root)) return null;
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
   return fs.existsSync(f) ? f : null;
 }
 
-export async function serveBuild(context) {
+export async function serveBuild(context, root = PUBLIC) {
   if (LIVE) return;
   await context.route(`${BASE}**`, (route) => {
-    const f = fileFor(route.request().url());
+    const f = fileFor(route.request().url(), root);
     if (!f) {
-      return route.fulfill({ status: 404, contentType: TYPES['.html'], body: fs.readFileSync(path.join(PUBLIC, '404.html')) });
+      return route.fulfill({ status: 404, contentType: TYPES['.html'], body: fs.readFileSync(path.join(root, '404.html')) });
     }
     return route.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
   });

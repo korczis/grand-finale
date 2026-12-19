@@ -1,0 +1,8 @@
+{"rust-suites": {"gf-engine::semantics": {"package-name": "gf-engine", "testcases": {
+  "no_release_without_the_full_path": {"filter-match": {"status": "matches"}},
+  "every_fixture_scenario_meets_its_expectation": {"filter-match": {"status": "matches"}},
+  "every_scenario_with_verified_silence_has_reports_from_after_the_window": {"filter-match": {"status": "matches"}},
+  "a_window_that_fills_the_period_is_reported": {"filter-match": {"status": "matches"}},
+  "a_report_vouches_for_no_moment_after_it_was_received": {"filter-match": {"status": "mismatch", "reason": "ignored"}},
+  "the_same_report_said_again_after_the_window_counts": {"filter-match": {"status": "matches"}}
+}}}}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="4" failures="1" errors="0" uuid="00000000-0000-0000-0000-000000000000" timestamp="2026-12-19T04:00:00.000+00:00" time="2.500">
+  <testsuite name="gf-engine::semantics" tests="4" disabled="0" errors="0" failures="1">
+    <testcase name="no_release_without_the_full_path" classname="gf-engine::semantics" timestamp="2026-12-19T04:00:00.000+00:00" time="0.500">
+    </testcase>
+    <testcase name="every_fixture_scenario_meets_its_expectation" classname="gf-engine::semantics" timestamp="2026-12-19T04:00:00.500+00:00" time="1.000">
+      <failure message="scenario timely-confirmation: expected paused, got released" type="test failure">thread 'every_fixture_scenario_meets_its_expectation' panicked at crates/gf-engine/tests/semantics.rs:70:9</failure>
+    </testcase>
+    <testcase name="every_scenario_with_verified_silence_has_reports_from_after_the_window" classname="gf-engine::semantics" timestamp="2026-12-19T04:00:01.500+00:00" time="0.250">
+      <flakyFailure message="timed out once" type="test failure"/>
+    </testcase>
+    <testcase name="a_window_that_fills_the_period_is_reported" classname="gf-engine::semantics" timestamp="2026-12-19T04:00:01.750+00:00" time="0.125">
+    </testcase>
+  </testsuite>
+</testsuites>
