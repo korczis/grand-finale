@@ -401,7 +401,7 @@ test('a result goes when the scenario or the plan changes, and a warning is not 
 test('an import the engine cannot read leaves the plan in place', async ({ page }) => {
   await openEditor(page);
   await page.locator('[data-editor=import]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from('{"nodes": 1}') });
-  await expect(page.locator('[data-editor=status]')).toContainText('A value has a type the plan does not allow.');
+  await expect(page.locator('[data-editor=status]')).toContainText('The file is valid JSON, but not a plan');
   await expect(page.locator('[data-field="window.duration"]')).toHaveValue('7d');
 });
 
@@ -824,3 +824,48 @@ for (const theme of ['light', 'dark']) {
     }
   });
 }
+
+test('the keys of the drawing choose no step while a connection is being drawn', async ({ page }) => {
+  await openGraph(page);
+  const drawing = page.locator('[data-editor=graph] [data-graph-canvas]');
+  await drawing.focus();
+  await page.keyboard.press('n');
+  const before = await drawing.evaluate((el) => el.__gf.selected.id);
+  await drawing.evaluate((el) => el.__gf.wire(el.__gf.selected.id, el.__gf.selected.outcomes[0], true));
+  await drawing.focus();
+  await page.keyboard.press('n');
+  expect(await drawing.evaluate((el) => [el.__gf.selected.id, !!el.__gf.wiring]), 'the choice waits').toEqual([before, true]);
+  await drawing.evaluate((el) => el.__gf.unwire());
+  await drawing.focus();
+  await page.keyboard.press('n');
+  expect(await drawing.evaluate((el) => el.__gf.selected.id)).not.toBe(before);
+});
+
+// An imported plan may be broken in ways the editor itself never makes; the keys still work.
+test('the keys walk a plan with two steps of one name, and do nothing in a plan without steps', async ({ page }) => {
+  await openGraph(page);
+  const drawing = page.locator('[data-editor=graph] [data-graph-canvas]');
+  const broken = async (change) => {
+    const plan = JSON.parse(fs.readFileSync(new URL('../../fixtures/plans/journalist.plan.json', import.meta.url), 'utf8'));
+    change(plan);
+    await page.locator('[data-editor=import]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(plan)) });
+    await expect.poll(() => drawing.evaluate((el) => el.__gf.graph.nodes.map((n) => n.id).join())).toBe(plan.nodes.map((n) => n.id).join());
+    const names = [...new Set(plan.nodes.map((n) => n.id))];
+    // The projection comes a moment before its drawing; the keys are tried on the new one.
+    await expect.poll(() => drawing.evaluate((el) => el.__gf.cy.nodes('.node').length)).toBe(names.length);
+    await drawing.evaluate((el) => el.__gf.select(null, false));
+    await drawing.focus();
+    return names;
+  };
+  const ids = await broken((p) => { p.nodes[2].id = p.nodes[1].id; });
+  const walked = [];
+  for (let i = 0; i < ids.length; i++) {
+    await page.keyboard.press('n');
+    walked.push(await drawing.evaluate((el) => el.__gf.selected.id));
+  }
+  expect(walked, 'every name once').toEqual(ids);
+  await broken((p) => { p.nodes = []; });
+  for (const key of ['n', 'p', 'Enter']) await page.keyboard.press(key);
+  expect(await drawing.evaluate((el) => el.__gf.selected)).toBeNull();
+  expect(page.consoleErrors).toEqual([]);
+});

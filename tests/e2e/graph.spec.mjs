@@ -204,6 +204,80 @@ test('full screen frees every gesture, lays out for the screen and closes on Esc
   expect((await view(page)).full).toBe(false);
 });
 
+// A reader without a mouse works on the drawing itself, not only in the text version under it.
+for (const [lang, url, about] of [['cs', 'jak-to-funguje/', 'N a P'], ['en', 'en/how-it-works/', 'N and P'], ['en', 'en/architecture/plan-model/', 'N and P']]) {
+  test(`the keyboard alone chooses every step and opens what is said about it: ${url}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(BASE + url);
+    await ready(page);
+    const fig = page.locator('[data-graph]').first();
+    const canvas = fig.locator('[data-graph-canvas]');
+    const inspector = fig.locator('[data-graph-inspector]');
+    await expect(canvas, lang).toHaveAccessibleDescription(new RegExp(about));
+    // The last control above the drawing, then Tab: the drawing takes the focus.
+    await fig.locator('[data-graph-full]').focus();
+    const keys = fig.locator('[data-graph-keys]');
+    await expect(keys).toHaveClass(/(^| )sr-only/);
+    await page.keyboard.press('Tab');
+    await expect(canvas).toBeFocused();
+    // Who sees the page but uses no mouse reads the keys too, and the drawing stays in its place.
+    await expect(keys).not.toHaveClass(/sr-only/);
+    expect((await keys.boundingBox()).height).toBeGreaterThan(15);
+    const at = () => canvas.evaluate((el) => ({ id: el.__gf.selected && el.__gf.selected.id, drawn: el.__gf.cy.$('.node:selected').map((n) => n.id()) }));
+    const ids = await canvas.evaluate((el) => { el.__gf.select(null, false); return el.__gf.graph.nodes.map((n) => n.id); });
+    expect(ids.length).toBeGreaterThan(2);
+    await page.keyboard.press('Enter');
+    await expect(canvas, 'nothing is chosen yet, so Enter leads nowhere').toBeFocused();
+    for (const id of ids) {
+      await page.keyboard.press('n');
+      expect(await at()).toEqual({ id, drawn: [id] });
+      await page.keyboard.press('Enter');
+      await expect(inspector).toBeFocused();
+      await expect(inspector).toHaveAccessibleName(lang === 'cs' ? 'O vybraném kroku' : 'About the chosen step');
+      await expect(keys).toHaveClass(/(^| )sr-only/);
+      const said = await canvas.evaluate((el) => el.__gf.selected.sub);
+      await expect(inspector.locator('h3')).toHaveText(said);
+      await canvas.focus();
+    }
+    await page.keyboard.press('n');
+    expect((await at()).id, 'after the last step comes the first').toBe(ids[0]);
+    await page.keyboard.press('Shift+P');
+    expect((await at()).id, 'and before the first the last').toBe(ids.at(-1));
+    // With a modifier the key is the browser's: Ctrl and + enlarges the page, not the drawing.
+    const left = await canvas.evaluate((el) => {
+      const zoom = el.__gf.cy.zoom();
+      const taken = ['ctrlKey', 'metaKey', 'altKey'].flatMap((m) => ['+', '-', '0', 'n', 'ArrowLeft'].filter((key) => !el.dispatchEvent(new KeyboardEvent('keydown', { key, [m]: true, cancelable: true }))));
+      return { taken, same: el.__gf.cy.zoom() === zoom, id: el.__gf.selected.id };
+    });
+    expect(left).toEqual({ taken: [], same: true, id: ids.at(-1) });
+  });
+}
+
+test('in full screen the line with the keys leaves the size the reader chose', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}en/how-it-works/`);
+  await ready(page);
+  const full = page.locator('[data-graph-full]').first();
+  await full.click();
+  await expect.poll(async () => (await view(page)).full).toBe(true);
+  // A change of the canvas's size starts a new layout within a frame, and each has a number.
+  const frames = () => page.evaluate(() => new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(() => done(document.querySelector('[data-graph-canvas]').__gf.seq))); }));
+  // The drawing is laid out for the screen first; the reader's own size comes after that.
+  await frames();
+  await page.evaluate(async () => { await document.querySelector('[data-graph-canvas]').__gf.draw(); });
+  await page.locator('[data-graph-in]').first().click();
+  await page.locator('[data-graph-in]').first().click();
+  const chosen = await view(page);
+  const height = (await page.locator('[data-graph-canvas]').first().boundingBox()).height;
+  const layouts = await frames();
+  await full.focus();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('[data-graph-keys]').first()).not.toHaveClass(/sr-only/);
+  expect(await frames(), 'no new layout').toBe(layouts);
+  expect((await page.locator('[data-graph-canvas]').first().boundingBox()).height).toBe(height);
+  expect((await view(page)).zoom).toBeCloseTo(chosen.zoom, 5);
+});
+
 test('the text version and the inspector select nodes and follow outcomes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${BASE}en/how-it-works/`);
@@ -295,23 +369,36 @@ test('a library or a projection that fails to load is said, and the text version
   await page.route('**/gen/graph/*.json', (r) => r.fulfill({ status: 404, body: 'gone' }));
   await page.locator('[data-graph-retry]').click();
   await expect(page.locator('[data-graph-error]')).toContainText('HTTP 404');
+  // Both are back: the third try draws.
+  await page.unroute('**/gen/graph/*.json');
+  await page.locator('[data-graph-retry]').click();
+  await ready(page);
+  await expect(page.locator('[data-graph-error]')).toBeHidden();
 });
 
 // I0222: the layout worker failed on a live page and the figure said "drawing" for ever.
 for (const [lang, at, again] of [['cs', 'funkce/pravidelne-vyzvy/', 'Zkusit nakreslit znovu'], ['en', 'en/features/regular-check-ins/', 'Try drawing it again']]) {
   test(`a layout worker that does not arrive is said, and the reader can ask again (${lang})`, async ({ page }) => {
-    let down = true;
-    await page.route('**/vendor/elk-worker.min.js', (r) => (down ? r.fulfill({ status: 503, body: '' }) : r.fallback()));
+    let down = 'refused', cut = 0;
+    await page.route('**/vendor/elk-worker.min.js', (r) => {
+      if (down === 'refused') return r.fulfill({ status: 503, body: '' });
+      if (down !== 'cut') return r.fallback();
+      cut += 1;
+      return r.abort('connectionrefused');
+    });
     await page.goto(BASE + at);
     await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
     const error = page.locator('[data-graph-error]').first();
     await expect(error).toContainText('elk-worker.min.js: not loaded');
     await expect(page.locator('[data-graph-text] li').first()).toBeAttached();
     const button = error.getByRole('button', { name: again });
-    // Still down: the second failure is said as well.
+    // Now the network itself gives no answer: the second failure is said as well.
+    down = 'cut';
     await button.click();
-    await expect(error).toBeVisible();
-    down = false;
+    await expect.poll(() => cut).toBeGreaterThan(0);
+    await expect(error).toContainText('elk-worker.min.js: not loaded');
+    await expect(button).toBeVisible();
+    down = '';
     await button.focus();
     await page.keyboard.press('Enter');
     await ready(page);

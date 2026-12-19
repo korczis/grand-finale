@@ -33,4 +33,18 @@ validation:
 evidence_required:
   - "the merged commit, the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T21:08:29Z
+started_at: 2026-12-18T21:08:12Z
+started_event: sha256:78b1703964453f9a6eaa901ea226216eea4e544ec7137defac869237392f6b69
+verified_at: 2026-12-18T21:08:17Z
+verified_event: sha256:89f270d09da07b3dd78a5394b7a3e337dc34885ced62f932265a506139dcec25
+completed_at: 2026-12-18T21:08:29Z
+completed_event: sha256:0bfa88036029c5fd96382cfb52425004f239c8c106cecb8caa6385f195024399
+evidence:
+  - covers: "the merged commit, the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50369666665) on 81ed578e: rule-examples.spec.mjs:22 every rule has a page in both languages; rule-examples.spec.mjs:29 what it accepts and refuses, and where it is enforced: en/rules/authorized-revision/ (and 21 more); rule-examples.spec.mjs:78 the reader changes an example and the engine decides again; rule-examples.spec.mjs:120 a plan that never opens a cycle is shown without a time, and a refused proposal says it wa; rule-examples.spec.mjs:130 a rule whose engine does not load says so; rule-examples.spec.mjs:179 every example is the engine's: the native CLI reaches the same trace. ci run 50369666665: site::rule_examples::tests::an_implemented_rule_without_or_with_a_wrong_function_or_test_is_refused, site::rule_examples::tests::a_missing_unplayed_or_unreached_example_is_refused, site::rule_examples::tests::a_proposed_rule_offers_no_run, site::rule_examples::tests::words_missing_in_one_language_are_refused. Two sessions drove the pages by hand on production of 81ed578e: both examples of all 11 Czech rule pages at 390 and 1440 px, one example in each language with an event switched off; no console error, no sideways scroll"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50369666665"
+    commit: 81ed578e8df46516c01d52dcfbc3bd5f62a99211
+    recorded_at: 2026-12-18T21:08:24Z

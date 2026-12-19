@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T21:07:02Z
+started_at: 2026-12-18T21:06:44Z
+started_event: sha256:cb16d2e0739d01dfd7681a1c244e72917ad9691be1aadea3cf1839452fc421d6
+verified_at: 2026-12-18T21:06:51Z
+verified_event: sha256:a18ff261395d2e50fe7ec38ac937a280ca42b87bc396528423b15eeb0197b356
+completed_at: 2026-12-18T21:07:02Z
+completed_event: sha256:9eefb14298712388d2b5893d11d164c73cbb636c093d09300a285faa83290394
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50369666665) on 81ed578e: atlas.spec.mjs:33 every connector tells search engines and language models its status first. ci run 50369666665: site::connectors::tests::every_connector_description_starts_with_its_status"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50369666665"
+    commit: 81ed578e8df46516c01d52dcfbc3bd5f62a99211
+    recorded_at: 2026-12-18T21:06:57Z

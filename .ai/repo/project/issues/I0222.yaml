@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T22:20:20Z
+started_at: 2026-12-18T22:20:09Z
+started_event: sha256:14abbc33f00139b48011eb3ee3a9180504b6394ba911ac08e2f2dea897b7d4a9
+verified_at: 2026-12-18T22:20:13Z
+verified_event: sha256:d8ceaf31f2be67ea6574a568f93fa5dcadf9ea2dd535be35ec516a6df7e6de9e
+completed_at: 2026-12-18T22:20:20Z
+completed_event: sha256:03dc0b4b3dc6a2050cf3b8c9321832ad1515e1c62638b36efee2e1f5a77f14e2
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "GF_LIVE=1 npm run test:e2e, the verify job of .github/workflows/pages.yml"
+    result: "2 tests passed on https://github.com/korczis/grand-finale/actions/runs/50384638367: a layout worker answered with 503 is named in the figure, the text version stays, and the button draws the graph again, in both languages. A request cut by the network, which the test does not cover, was tried by hand on production in both languages with the same result; its test is in pull request 135"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50384638367"
+    commit: f0b58ab53e630d19b55d80acc7b40f01947634f3
+    recorded_at: 2026-12-18T22:20:17Z
