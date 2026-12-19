@@ -12,3 +12,4 @@ import GrandFinale.Extensions
 import GrandFinale.Checks
 import GrandFinale.Invariants
 import GrandFinale.Witnesses
+import GrandFinale.Defense

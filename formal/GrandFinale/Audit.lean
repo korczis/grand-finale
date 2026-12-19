@@ -6,7 +6,7 @@ import Lean
 
 Run with `lake env lean Audit.lean` (the library build does not include this file).
 
-1. `#print axioms` for each of the fifteen invariant theorems.
+1. `#print axioms` for each invariant theorem of `formal/invariants.toml`.
 2. `#audit_axioms` walks every theorem whose name starts with `GrandFinale`, collects the
    axioms it depends on, fails on any axiom outside Lean's standard three (`propext`,
    `Classical.choice`, `Quot.sound`) and on any `axiom` declared in the project, and prints one
@@ -30,6 +30,14 @@ open Lean Elab Command
 #print axioms GrandFinale.inv013_idempotent_effect_intent
 #print axioms GrandFinale.inv014_wellformed_state_preserved
 #print axioms GrandFinale.inv015_secret_needs_declassification
+#print axioms GrandFinale.inv016_no_defensive_effect_without_authorization
+#print axioms GrandFinale.inv017_duress_never_publishes
+#print axioms GrandFinale.inv018_wrong_context_is_refused
+#print axioms GrandFinale.inv019_missing_required_evidence_blocks
+#print axioms GrandFinale.inv020_plain_stand_down_before_the_decisive_moment_wins
+#print axioms GrandFinale.inv021_corroborated_stand_down_needs_its_friends
+#print axioms GrandFinale.inv022_revoked_key_is_refused
+#print axioms GrandFinale.inv023_no_blind_retry
 
 /-- Check every theorem of the project against the allowed axioms. -/
 elab "#audit_axioms" : command => do
