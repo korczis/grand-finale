@@ -1,1 +1,217 @@
-{"edges":[{"from":"files","from_label":"Your files","id":"files->encrypt","outcome":"encrypt","to":"encrypt","to_label":"Encrypted on your side"},{"from":"encrypt","from_label":"Encrypted on your side","id":"encrypt->bundle","outcome":"content","to":"bundle","to_label":"A bundle the operator cannot read"},{"from":"encrypt","from_label":"Encrypted on your side","id":"encrypt->shares","outcome":"key in shares","to":"shares","to_label":"Key shares with friends or servers"},{"from":"shares","from_label":"Key shares with friends or servers","id":"shares->enough","outcome":"plan's conditions","to":"enough","to_label":"Enough shares come together"},{"from":"bundle","from_label":"A bundle the operator cannot read","id":"bundle->open","outcome":"deliver","to":"open","to_label":"Only the recipient opens it"},{"from":"enough","from_label":"Enough shares come together","id":"enough->open","outcome":"unlock","to":"open","to_label":"Only the recipient opens it"},{"from":"sample","from_label":"A made-up document in the plan","id":"sample->today","outcome":"in the simulation","to":"today","to_label":"Today: the simulation hands it over unencrypted"}],"lang":"en","nodes":[{"id":"files","kind":"surface","kind_name":"You","kind_text":"A step you take yourself.","label":"Your files","outcomes":["encrypt"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Your files","terminal":false,"unwired":[]},{"id":"encrypt","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"Encrypted on your side","outcomes":["content","key in shares"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Encrypted on your side","terminal":false,"unwired":[]},{"id":"bundle","kind":"contract","kind_name":"Data contract","kind_text":"Data of a fixed shape that the parts pass to each other.","label":"A bundle the operator cannot read","outcomes":["deliver"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"A bundle the operator cannot read","terminal":false,"unwired":[]},{"id":"shares","kind":"contract","kind_name":"Data contract","kind_text":"Data of a fixed shape that the parts pass to each other.","label":"Key shares with friends or servers","outcomes":["plan's conditions"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Key shares with friends or servers","terminal":false,"unwired":[]},{"id":"enough","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"Enough shares come together","outcomes":["unlock"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Enough shares come together","terminal":false,"unwired":[]},{"id":"open","kind":"effect","kind_name":"Effect","kind_text":"What the plan would cause. Only simulated in this release.","label":"Only the recipient opens it","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Only the recipient opens it","terminal":true,"unwired":[]},{"id":"sample","kind":"contract","kind_name":"Data contract","kind_text":"Data of a fixed shape that the parts pass to each other.","label":"A made-up document in the plan","outcomes":["in the simulation"],"source":"","source_url":"","status":"simulated","status_label":"simulated","sub":"A made-up document in the plan","terminal":false,"unwired":[]},{"id":"today","kind":"effect","kind_name":"Effect","kind_text":"What the plan would cause. Only simulated in this release.","label":"Today: the simulation hands it over unencrypted","outcomes":[],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"simulated","status_label":"simulated","sub":"Today: the simulation hands it over unencrypted","terminal":true,"unwired":[]}],"plan":"feature-encrypted-bundle","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "files",
+      "from_label": "Your files",
+      "id": "files->encrypt",
+      "outcome": "encrypt",
+      "to": "encrypt",
+      "to_label": "Encrypted on your side"
+    },
+    {
+      "from": "encrypt",
+      "from_label": "Encrypted on your side",
+      "id": "encrypt->bundle",
+      "outcome": "content",
+      "to": "bundle",
+      "to_label": "A bundle the operator cannot read"
+    },
+    {
+      "from": "encrypt",
+      "from_label": "Encrypted on your side",
+      "id": "encrypt->shares",
+      "outcome": "key in shares",
+      "to": "shares",
+      "to_label": "Key shares with friends or servers"
+    },
+    {
+      "from": "shares",
+      "from_label": "Key shares with friends or servers",
+      "id": "shares->enough",
+      "outcome": "plan's conditions",
+      "to": "enough",
+      "to_label": "Enough shares come together"
+    },
+    {
+      "from": "bundle",
+      "from_label": "A bundle the operator cannot read",
+      "id": "bundle->open",
+      "outcome": "deliver",
+      "to": "open",
+      "to_label": "Only the recipient opens it"
+    },
+    {
+      "from": "enough",
+      "from_label": "Enough shares come together",
+      "id": "enough->open",
+      "outcome": "unlock",
+      "to": "open",
+      "to_label": "Only the recipient opens it"
+    },
+    {
+      "from": "sample",
+      "from_label": "A made-up document in the plan",
+      "id": "sample->today",
+      "outcome": "in the simulation",
+      "to": "today",
+      "to_label": "Today: the simulation hands it over unencrypted"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "proposed": "proposed",
+      "simulated": "simulated"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": false,
+    "status": "proposed",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "files",
+      "kind": "surface",
+      "kind_name": "You",
+      "kind_text": "A step you take yourself.",
+      "label": "Your files",
+      "outcomes": [
+        "encrypt"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Your files",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "encrypt",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Encrypted on your side",
+      "outcomes": [
+        "content",
+        "key in shares"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Encrypted on your side",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "bundle",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "A bundle the operator cannot read",
+      "outcomes": [
+        "deliver"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "A bundle the operator cannot read",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "shares",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Key shares with friends or servers",
+      "outcomes": [
+        "plan's conditions"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Key shares with friends or servers",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "enough",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "Enough shares come together",
+      "outcomes": [
+        "unlock"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Enough shares come together",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "open",
+      "kind": "effect",
+      "kind_name": "Effect",
+      "kind_text": "What the plan would cause. Only simulated in this release.",
+      "label": "Only the recipient opens it",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Only the recipient opens it",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "sample",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "A made-up document in the plan",
+      "outcomes": [
+        "in the simulation"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "A made-up document in the plan",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "today",
+      "kind": "effect",
+      "kind_name": "Effect",
+      "kind_text": "What the plan would cause. Only simulated in this release.",
+      "label": "Today: the simulation hands it over unencrypted",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "Today: the simulation hands it over unencrypted",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-encrypted-bundle",
+  "schema": "grand-finale.graph/v1"
+}

@@ -257,61 +257,6 @@
       },
     }));
 
-    // A scenario's switchable views (?view=<id>, rule project.presentation-doctrine line 2): the
-    // first one is the default and needs no parameter. An in-page anchor that lives inside a view
-    // opens it, so a link to a step or a heading is never a link to something hidden.
-    Alpine.data('gfViews', (views) => ({
-      views,
-      view: views[0],
-      init() {
-        this.restore();
-        window.addEventListener('popstate', () => this.restore());
-        // A link to a step opens on it. The simulation around this component looked for it before
-        // any view was chosen, so it is done here once the view is on the page.
-        if (this.stepped()) this.$nextTick(() => this.focus(false));
-      },
-      /** The address names a step, and this page has the view that plays steps. */
-      stepped() {
-        return views.includes('flow') && new URLSearchParams(location.search).has('step');
-      },
-      restore() {
-        const url = new URL(location.href);
-        const asked = url.searchParams.get('view');
-        // A step with no view is shown where steps are played; a view nobody knows leaves the address.
-        const start = this.stepped() ? 'flow' : views[0];
-        const at = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-        const holder = at && at.closest('[data-view]');
-        this.view = views.includes(asked) ? asked : holder && start !== 'flow' ? holder.dataset.view : start;
-        if (asked === null || views.includes(asked)) return;
-        url.searchParams.delete('view');
-        history.replaceState(null, '', url);
-      },
-      /** A reader chose a view: it gets its own entry in the browser's history. */
-      look(id) {
-        if (id === this.view) return;
-        this.view = id;
-        const url = new URL(location.href);
-        url.searchParams.set('view', id);
-        history.pushState(null, '', url);
-      },
-      /** Show a view, then act on it: Alpine reveals it in the next frame, and only then can the
-       * page move to it. */
-      show(id, act) {
-        this.look(id);
-        this.$nextTick(() => requestAnimationFrame(() => act()));
-      },
-      /** Arrows, Home and End move between the tabs and never reach the player. */
-      tab(ev) {
-        const i = views.indexOf(this.view);
-        const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: views.length - 1 }[ev.key];
-        if (n === undefined || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-        ev.preventDefault();
-        ev.stopPropagation();
-        this.look(views[(n + views.length) % views.length]);
-        this.$refs.tabs.querySelector(`[data-tab="${this.view}"]`).focus();
-      },
-    }));
-
     // How it works (one plan, many situations) and a lesson's practice. A situation brings its own
     // steps and its own flowchart (a grand-finale.case/v1 file derived from the engine's trace);
     // `whole` shows them on the graph of the whole plan instead. The chosen one and the step are

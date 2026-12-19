@@ -1,1 +1,201 @@
-{"edges":[{"from":"votes","from_label":"The friends' window ended","id":"votes->count","outcome":"count","to":"count","to_label":"How many friends had no contact?"},{"from":"count","from_label":"How many friends had no contact?","id":"count->met","outcome":"threshold met","to":"met","to_label":"Enough: the plan may go on"},{"from":"count","from_label":"How many friends had no contact?","id":"count->unmet","outcome":"below it","to":"unmet","to_label":"Too few friends"},{"from":"count","from_label":"How many friends had no contact?","id":"count->conflict","outcome":"conflict","to":"conflict","to_label":"A friend contradicts himself"},{"from":"met","from_label":"Enough: the plan may go on","id":"met->servers","outcome":"next","to":"servers","to_label":"The servers must agree next"},{"from":"unmet","from_label":"Too few friends","id":"unmet->stop","outcome":"pause","to":"stop","to_label":"A pause, no effect happens"},{"from":"conflict","from_label":"A friend contradicts himself","id":"conflict->stop","outcome":"pause","to":"stop","to_label":"A pause, no effect happens"}],"lang":"en","nodes":[{"id":"votes","kind":"attestation","kind_name":"Friends are asked","kind_text":"Escalates to registered friends and collects their signed attestations.","label":"The friends' window ended","outcomes":["count"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The friends' window ended","terminal":false,"unwired":[]},{"id":"count","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"How many friends had no contact?","outcomes":["threshold met","below it","conflict"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"How many friends had no contact?","terminal":false,"unwired":[]},{"id":"met","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"Enough: the plan may go on","outcomes":["next"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Enough: the plan may go on","terminal":false,"unwired":[]},{"id":"unmet","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"Too few friends","outcomes":["pause"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Too few friends","terminal":false,"unwired":[]},{"id":"conflict","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"A friend contradicts himself","outcomes":["pause"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"A friend contradicts himself","terminal":false,"unwired":[]},{"id":"servers","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"The servers must agree next","outcomes":[],"source":"","source_url":"","status":"simulated","status_label":"simulated","sub":"The servers must agree next","terminal":true,"unwired":[]},{"id":"stop","kind":"pause","kind_name":"Pause","kind_text":"Stops the plan safely until a new authorized revision.","label":"A pause, no effect happens","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A pause, no effect happens","terminal":true,"unwired":[]}],"plan":"rule-quorum-of-friends","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "votes",
+      "from_label": "The friends' window ended",
+      "id": "votes->count",
+      "outcome": "count",
+      "to": "count",
+      "to_label": "How many friends had no contact?"
+    },
+    {
+      "from": "count",
+      "from_label": "How many friends had no contact?",
+      "id": "count->met",
+      "outcome": "threshold met",
+      "to": "met",
+      "to_label": "Enough: the plan may go on"
+    },
+    {
+      "from": "count",
+      "from_label": "How many friends had no contact?",
+      "id": "count->unmet",
+      "outcome": "below it",
+      "to": "unmet",
+      "to_label": "Too few friends"
+    },
+    {
+      "from": "count",
+      "from_label": "How many friends had no contact?",
+      "id": "count->conflict",
+      "outcome": "conflict",
+      "to": "conflict",
+      "to_label": "A friend contradicts himself"
+    },
+    {
+      "from": "met",
+      "from_label": "Enough: the plan may go on",
+      "id": "met->servers",
+      "outcome": "next",
+      "to": "servers",
+      "to_label": "The servers must agree next"
+    },
+    {
+      "from": "unmet",
+      "from_label": "Too few friends",
+      "id": "unmet->stop",
+      "outcome": "pause",
+      "to": "stop",
+      "to_label": "A pause, no effect happens"
+    },
+    {
+      "from": "conflict",
+      "from_label": "A friend contradicts himself",
+      "id": "conflict->stop",
+      "outcome": "pause",
+      "to": "stop",
+      "to_label": "A pause, no effect happens"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core",
+      "simulated": "simulated"
+    },
+    "links": 7,
+    "parts": 7,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "votes",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "The friends' window ended",
+      "outcomes": [
+        "count"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The friends' window ended",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "count",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "How many friends had no contact?",
+      "outcomes": [
+        "threshold met",
+        "below it",
+        "conflict"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "How many friends had no contact?",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "met",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "Enough: the plan may go on",
+      "outcomes": [
+        "next"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Enough: the plan may go on",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "unmet",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "Too few friends",
+      "outcomes": [
+        "pause"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Too few friends",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "conflict",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "A friend contradicts himself",
+      "outcomes": [
+        "pause"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A friend contradicts himself",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "servers",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "The servers must agree next",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "The servers must agree next",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "stop",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "A pause, no effect happens",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A pause, no effect happens",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-quorum-of-friends",
+  "schema": "grand-finale.graph/v1"
+}

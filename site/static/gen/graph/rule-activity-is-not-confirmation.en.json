@@ -1,1 +1,142 @@
-{"edges":[{"from":"commit","from_label":"A commit, a post, a transaction","id":"commit->ignored","outcome":"activity","to":"ignored","to_label":"Recorded, confirms nothing"},{"from":"fetch","from_label":"A scanner opens the mail link","id":"fetch->rejected","outcome":"link fetch","to":"rejected","to_label":"Rejected as automated"},{"from":"ignored","from_label":"Recorded, confirms nothing","id":"ignored->open","outcome":"changes nothing","to":"open","to_label":"The window still waits for you"},{"from":"rejected","from_label":"Rejected as automated","id":"rejected->open","outcome":"changes nothing","to":"open","to_label":"The window still waits for you"}],"lang":"en","nodes":[{"id":"commit","kind":"surface","kind_name":"Activity","kind_text":"Something happened, but it does not answer the challenge.","label":"A commit, a post, a transaction","outcomes":["activity"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A commit, a post, a transaction","terminal":false,"unwired":[]},{"id":"fetch","kind":"surface","kind_name":"Activity","kind_text":"Something happened, but it does not answer the challenge.","label":"A scanner opens the mail link","outcomes":["link fetch"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A scanner opens the mail link","terminal":false,"unwired":[]},{"id":"ignored","kind":"control","kind_name":"Control","kind_text":"A measure that refuses or limits a threat.","label":"Recorded, confirms nothing","outcomes":["changes nothing"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Recorded, confirms nothing","terminal":false,"unwired":[]},{"id":"rejected","kind":"control","kind_name":"Control","kind_text":"A measure that refuses or limits a threat.","label":"Rejected as automated","outcomes":["changes nothing"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Rejected as automated","terminal":false,"unwired":[]},{"id":"open","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"The window still waits for you","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The window still waits for you","terminal":true,"unwired":[]}],"plan":"rule-activity-is-not-confirmation","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "commit",
+      "from_label": "A commit, a post, a transaction",
+      "id": "commit->ignored",
+      "outcome": "activity",
+      "to": "ignored",
+      "to_label": "Recorded, confirms nothing"
+    },
+    {
+      "from": "fetch",
+      "from_label": "A scanner opens the mail link",
+      "id": "fetch->rejected",
+      "outcome": "link fetch",
+      "to": "rejected",
+      "to_label": "Rejected as automated"
+    },
+    {
+      "from": "ignored",
+      "from_label": "Recorded, confirms nothing",
+      "id": "ignored->open",
+      "outcome": "changes nothing",
+      "to": "open",
+      "to_label": "The window still waits for you"
+    },
+    {
+      "from": "rejected",
+      "from_label": "Rejected as automated",
+      "id": "rejected->open",
+      "outcome": "changes nothing",
+      "to": "open",
+      "to_label": "The window still waits for you"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 4,
+    "parts": 5,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "commit",
+      "kind": "surface",
+      "kind_name": "Activity",
+      "kind_text": "Something happened, but it does not answer the challenge.",
+      "label": "A commit, a post, a transaction",
+      "outcomes": [
+        "activity"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A commit, a post, a transaction",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "fetch",
+      "kind": "surface",
+      "kind_name": "Activity",
+      "kind_text": "Something happened, but it does not answer the challenge.",
+      "label": "A scanner opens the mail link",
+      "outcomes": [
+        "link fetch"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A scanner opens the mail link",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "ignored",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "Recorded, confirms nothing",
+      "outcomes": [
+        "changes nothing"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Recorded, confirms nothing",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "rejected",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "Rejected as automated",
+      "outcomes": [
+        "changes nothing"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Rejected as automated",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "open",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "The window still waits for you",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The window still waits for you",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-activity-is-not-confirmation",
+  "schema": "grand-finale.graph/v1"
+}

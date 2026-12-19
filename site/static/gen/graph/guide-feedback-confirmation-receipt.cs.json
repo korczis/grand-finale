@@ -1,1 +1,324 @@
-{"edges":[{"from":"step-schedule-due","from_label":"Začíná nový cyklus","id":"step-schedule-due->step-challenge-issued","outcome":"+0m","to":"step-challenge-issued","to_label":"Výzva odeslána (simulovaně)"},{"from":"step-challenge-issued","from_label":"Výzva odeslána (simulovaně)","id":"step-challenge-issued->step-evidence-accepted-deliberate-confirmation","outcome":"+2d","to":"step-evidence-accepted-deliberate-confirmation","to_label":"Vědomé potvrzení přijato"},{"from":"page","from_label":"Potvrzení přijetí","id":"page->step-evidence-accepted-deliberate-confirmation","outcome":"tady","to":"step-evidence-accepted-deliberate-confirmation","to_label":"Vědomé potvrzení přijato"},{"from":"step-evidence-accepted-deliberate-confirmation","from_label":"Vědomé potvrzení přijato","id":"step-evidence-accepted-deliberate-confirmation->step-window-confirmed","outcome":"+2d","to":"step-window-confirmed","to_label":"Okno skončilo potvrzením"},{"from":"step-window-confirmed","from_label":"Okno skončilo potvrzením","id":"step-window-confirmed->step-cycle-confirmed","outcome":"+2d","to":"step-cycle-confirmed","to_label":"Cyklus uzavřen"},{"from":"step-cycle-confirmed","from_label":"Cyklus uzavřen","id":"step-cycle-confirmed->step-schedule-due","outcome":"+14d","to":"step-schedule-due","to_label":"Začíná nový cyklus"},{"from":"step-schedule-due","from_label":"Začíná nový cyklus","id":"step-schedule-due->end-confirmed","outcome":"konec","to":"end-confirmed","to_label":"Cyklus se v klidu uzavře"},{"from":"step-attestation-escalated","from_label":"Požádáni registrovaní přátelé","id":"step-attestation-escalated->step-attestation-no-contact","outcome":"+7d2h","to":"step-attestation-no-contact","to_label":"Přítel potvrzuje: nezastihl/a (Ana)"},{"from":"step-attestation-no-contact","from_label":"Přítel potvrzuje: nezastihl/a (Ana)","id":"step-attestation-no-contact->step-evidence-accepted-late-confirmation","outcome":"+8d","to":"step-evidence-accepted-late-confirmation","to_label":"Pozdní platná odpověď: odvolání"},{"from":"page","from_label":"Potvrzení přijetí","id":"page->step-evidence-accepted-late-confirmation","outcome":"tady","to":"step-evidence-accepted-late-confirmation","to_label":"Pozdní platná odpověď: odvolání"},{"from":"step-evidence-accepted-late-confirmation","from_label":"Pozdní platná odpověď: odvolání","id":"step-evidence-accepted-late-confirmation->step-cycle-stood-down","outcome":"+8d","to":"step-cycle-stood-down","to_label":"Cyklus uzavřen"},{"from":"step-cycle-stood-down","from_label":"Cyklus uzavřen","id":"step-cycle-stood-down->end-cancelled","outcome":"konec","to":"end-cancelled","to_label":"Zastaveno tebou"}],"lang":"cs","nodes":[{"id":"page","kind":"attestation","kind_name":"Tato stránka","kind_text":"Kde v průběhu plánu se to, o čem stránka píše, objeví.","label":"Potvrzení přijetí","outcomes":["tady"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Potvrzení přijetí","terminal":false,"unwired":[]},{"id":"step-schedule-due","kind":"schedule","kind_name":"Plán kontrol","kind_text":"Otevře každý cyklus podle deklarovaného opakování.","label":"Začíná nový cyklus","outcomes":["+0m","konec"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Začíná nový cyklus","terminal":false,"unwired":[]},{"id":"step-challenge-issued","kind":"challenge","kind_name":"Výzva k ozvání","kind_text":"Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.","label":"Výzva odeslána (simulovaně)","outcomes":["+2d"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Výzva odeslána (simulovaně)","terminal":false,"unwired":[]},{"id":"step-evidence-accepted-deliberate-confirmation","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Vědomé potvrzení přijato","outcomes":["+2d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Vědomé potvrzení přijato","terminal":false,"unwired":[]},{"id":"step-window-confirmed","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Okno skončilo potvrzením","outcomes":["+2d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Okno skončilo potvrzením","terminal":false,"unwired":[]},{"id":"step-cycle-confirmed","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Cyklus uzavřen","outcomes":["+14d"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Cyklus uzavřen","terminal":false,"unwired":[]},{"id":"end-confirmed","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Cyklus se v klidu uzavře","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Cyklus se v klidu uzavře","terminal":true,"unwired":[]},{"id":"step-attestation-escalated","kind":"attestation","kind_name":"Dotaz na přátele","kind_text":"Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.","label":"Požádáni registrovaní přátelé","outcomes":["+7d2h"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Požádáni registrovaní přátelé","terminal":false,"unwired":[]},{"id":"step-attestation-no-contact","kind":"attestation","kind_name":"Dotaz na přátele","kind_text":"Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.","label":"Přítel potvrzuje: nezastihl/a (Ana)","outcomes":["+8d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Přítel potvrzuje: nezastihl/a (Ana)","terminal":false,"unwired":[]},{"id":"step-evidence-accepted-late-confirmation","kind":"attestation","kind_name":"Dotaz na přátele","kind_text":"Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.","label":"Pozdní platná odpověď: odvolání","outcomes":["+8d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Pozdní platná odpověď: odvolání","terminal":false,"unwired":[]},{"id":"step-cycle-stood-down","kind":"schedule","kind_name":"Plán kontrol","kind_text":"Otevře každý cyklus podle deklarovaného opakování.","label":"Cyklus uzavřen","outcomes":["konec"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Cyklus uzavřen","terminal":false,"unwired":[]},{"id":"end-cancelled","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Zastaveno tebou","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Zastaveno tebou","terminal":true,"unwired":[]}],"plan":"guide-feedback-confirmation-receipt","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "step-schedule-due",
+      "from_label": "Začíná nový cyklus",
+      "id": "step-schedule-due->step-challenge-issued",
+      "outcome": "+0m",
+      "to": "step-challenge-issued",
+      "to_label": "Výzva odeslána (simulovaně)"
+    },
+    {
+      "from": "step-challenge-issued",
+      "from_label": "Výzva odeslána (simulovaně)",
+      "id": "step-challenge-issued->step-evidence-accepted-deliberate-confirmation",
+      "outcome": "+2d",
+      "to": "step-evidence-accepted-deliberate-confirmation",
+      "to_label": "Vědomé potvrzení přijato"
+    },
+    {
+      "from": "page",
+      "from_label": "Potvrzení přijetí",
+      "id": "page->step-evidence-accepted-deliberate-confirmation",
+      "outcome": "tady",
+      "to": "step-evidence-accepted-deliberate-confirmation",
+      "to_label": "Vědomé potvrzení přijato"
+    },
+    {
+      "from": "step-evidence-accepted-deliberate-confirmation",
+      "from_label": "Vědomé potvrzení přijato",
+      "id": "step-evidence-accepted-deliberate-confirmation->step-window-confirmed",
+      "outcome": "+2d",
+      "to": "step-window-confirmed",
+      "to_label": "Okno skončilo potvrzením"
+    },
+    {
+      "from": "step-window-confirmed",
+      "from_label": "Okno skončilo potvrzením",
+      "id": "step-window-confirmed->step-cycle-confirmed",
+      "outcome": "+2d",
+      "to": "step-cycle-confirmed",
+      "to_label": "Cyklus uzavřen"
+    },
+    {
+      "from": "step-cycle-confirmed",
+      "from_label": "Cyklus uzavřen",
+      "id": "step-cycle-confirmed->step-schedule-due",
+      "outcome": "+14d",
+      "to": "step-schedule-due",
+      "to_label": "Začíná nový cyklus"
+    },
+    {
+      "from": "step-schedule-due",
+      "from_label": "Začíná nový cyklus",
+      "id": "step-schedule-due->end-confirmed",
+      "outcome": "konec",
+      "to": "end-confirmed",
+      "to_label": "Cyklus se v klidu uzavře"
+    },
+    {
+      "from": "step-attestation-escalated",
+      "from_label": "Požádáni registrovaní přátelé",
+      "id": "step-attestation-escalated->step-attestation-no-contact",
+      "outcome": "+7d2h",
+      "to": "step-attestation-no-contact",
+      "to_label": "Přítel potvrzuje: nezastihl/a (Ana)"
+    },
+    {
+      "from": "step-attestation-no-contact",
+      "from_label": "Přítel potvrzuje: nezastihl/a (Ana)",
+      "id": "step-attestation-no-contact->step-evidence-accepted-late-confirmation",
+      "outcome": "+8d",
+      "to": "step-evidence-accepted-late-confirmation",
+      "to_label": "Pozdní platná odpověď: odvolání"
+    },
+    {
+      "from": "page",
+      "from_label": "Potvrzení přijetí",
+      "id": "page->step-evidence-accepted-late-confirmation",
+      "outcome": "tady",
+      "to": "step-evidence-accepted-late-confirmation",
+      "to_label": "Pozdní platná odpověď: odvolání"
+    },
+    {
+      "from": "step-evidence-accepted-late-confirmation",
+      "from_label": "Pozdní platná odpověď: odvolání",
+      "id": "step-evidence-accepted-late-confirmation->step-cycle-stood-down",
+      "outcome": "+8d",
+      "to": "step-cycle-stood-down",
+      "to_label": "Cyklus uzavřen"
+    },
+    {
+      "from": "step-cycle-stood-down",
+      "from_label": "Cyklus uzavřen",
+      "id": "step-cycle-stood-down->end-cancelled",
+      "outcome": "konec",
+      "to": "end-cancelled",
+      "to_label": "Zastaveno tebou"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 12,
+    "parts": 12,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "Tato stránka",
+      "kind_text": "Kde v průběhu plánu se to, o čem stránka píše, objeví.",
+      "label": "Potvrzení přijetí",
+      "outcomes": [
+        "tady"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Potvrzení přijetí",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-schedule-due",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Začíná nový cyklus",
+      "outcomes": [
+        "+0m",
+        "konec"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Začíná nový cyklus",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-challenge-issued",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-accepted-deliberate-confirmation",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Vědomé potvrzení přijato",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Vědomé potvrzení přijato",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-window-confirmed",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Okno skončilo potvrzením",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Okno skončilo potvrzením",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-cycle-confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cyklus uzavřen",
+      "outcomes": [
+        "+14d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Cyklus uzavřen",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Cyklus se v klidu uzavře",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Cyklus se v klidu uzavře",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "step-attestation-escalated",
+      "kind": "attestation",
+      "kind_name": "Dotaz na přátele",
+      "kind_text": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
+      "label": "Požádáni registrovaní přátelé",
+      "outcomes": [
+        "+7d2h"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Požádáni registrovaní přátelé",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-attestation-no-contact",
+      "kind": "attestation",
+      "kind_name": "Dotaz na přátele",
+      "kind_text": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
+      "label": "Přítel potvrzuje: nezastihl/a (Ana)",
+      "outcomes": [
+        "+8d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Přítel potvrzuje: nezastihl/a (Ana)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-accepted-late-confirmation",
+      "kind": "attestation",
+      "kind_name": "Dotaz na přátele",
+      "kind_text": "Obrátí se na registrované přátele a sbírá jejich podepsaná potvrzení.",
+      "label": "Pozdní platná odpověď: odvolání",
+      "outcomes": [
+        "+8d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Pozdní platná odpověď: odvolání",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-cycle-stood-down",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Cyklus uzavřen",
+      "outcomes": [
+        "konec"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Cyklus uzavřen",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-cancelled",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Zastaveno tebou",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Zastaveno tebou",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-feedback-confirmation-receipt",
+  "schema": "grand-finale.graph/v1"
+}

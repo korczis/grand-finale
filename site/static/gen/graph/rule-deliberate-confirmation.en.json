@@ -1,1 +1,141 @@
-{"edges":[{"from":"reply","from_label":"A reply to the challenge","id":"reply->inside","outcome":"received","to":"inside","to_label":"Did it arrive in the window?"},{"from":"inside","from_label":"Did it arrive in the window?","id":"inside->valid","outcome":"yes","to":"valid","to_label":"The code or signature holds"},{"from":"inside","from_label":"Did it arrive in the window?","id":"inside->late","outcome":"too late","to":"late","to_label":"Counts only as a stand-down"},{"from":"valid","from_label":"The code or signature holds","id":"valid->closed","outcome":"enough of them","to":"closed","to_label":"The window ends confirmed"}],"lang":"en","nodes":[{"id":"reply","kind":"challenge","kind_name":"A check-in request","kind_text":"Issues a fresh, cycle-bound challenge on the chosen channels.","label":"A reply to the challenge","outcomes":["received"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A reply to the challenge","terminal":false,"unwired":[]},{"id":"inside","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"Did it arrive in the window?","outcomes":["yes","too late"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Did it arrive in the window?","terminal":false,"unwired":[]},{"id":"valid","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"The code or signature holds","outcomes":["enough of them"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The code or signature holds","terminal":false,"unwired":[]},{"id":"closed","kind":"complete","kind_name":"End of the cycle","kind_text":"Closes the cycle: confirmed resets the miss counter, missed increments it.","label":"The window ends confirmed","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The window ends confirmed","terminal":true,"unwired":[]},{"id":"late","kind":"complete","kind_name":"End of the cycle","kind_text":"Closes the cycle: confirmed resets the miss counter, missed increments it.","label":"Counts only as a stand-down","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Counts only as a stand-down","terminal":true,"unwired":[]}],"plan":"rule-deliberate-confirmation","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "reply",
+      "from_label": "A reply to the challenge",
+      "id": "reply->inside",
+      "outcome": "received",
+      "to": "inside",
+      "to_label": "Did it arrive in the window?"
+    },
+    {
+      "from": "inside",
+      "from_label": "Did it arrive in the window?",
+      "id": "inside->valid",
+      "outcome": "yes",
+      "to": "valid",
+      "to_label": "The code or signature holds"
+    },
+    {
+      "from": "inside",
+      "from_label": "Did it arrive in the window?",
+      "id": "inside->late",
+      "outcome": "too late",
+      "to": "late",
+      "to_label": "Counts only as a stand-down"
+    },
+    {
+      "from": "valid",
+      "from_label": "The code or signature holds",
+      "id": "valid->closed",
+      "outcome": "enough of them",
+      "to": "closed",
+      "to_label": "The window ends confirmed"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 4,
+    "parts": 5,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "reply",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A reply to the challenge",
+      "outcomes": [
+        "received"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A reply to the challenge",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "inside",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "Did it arrive in the window?",
+      "outcomes": [
+        "yes",
+        "too late"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Did it arrive in the window?",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "valid",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "The code or signature holds",
+      "outcomes": [
+        "enough of them"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The code or signature holds",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "closed",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "The window ends confirmed",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The window ends confirmed",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "late",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "Counts only as a stand-down",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Counts only as a stand-down",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-deliberate-confirmation",
+  "schema": "grand-finale.graph/v1"
+}

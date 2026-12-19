@@ -49,6 +49,24 @@
       "to_label": "Stopa a její otisk"
     }
   ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 6,
+    "parts": 6,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "cs",
   "nodes": [
     {

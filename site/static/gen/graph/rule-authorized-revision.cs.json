@@ -1,1 +1,141 @@
-{"edges":[{"from":"plan","from_label":"Obsah plánu","id":"plan->digest","outcome":"spočítat","to":"digest","to_label":"Otisk obsahu"},{"from":"digest","from_label":"Otisk obsahu","id":"digest->signature","outcome":"porovnat","to":"signature","to_label":"Podepsal jsi tento otisk?"},{"from":"signature","from_label":"Podepsal jsi tento otisk?","id":"signature->runs","outcome":"ano","to":"runs","to_label":"Revize běží"},{"from":"signature","from_label":"Podepsal jsi tento otisk?","id":"signature->stopped","outcome":"ne, nebo změna","to":"stopped","to_label":"Nespustí se ani jeden krok"}],"lang":"cs","nodes":[{"id":"plan","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Obsah plánu","outcomes":["spočítat"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Obsah plánu","terminal":false,"unwired":[]},{"id":"digest","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Otisk obsahu","outcomes":["porovnat"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Otisk obsahu","terminal":false,"unwired":[]},{"id":"signature","kind":"branch","kind_name":"Kontrola","kind_text":"Otázka, na kterou plán odpoví, než jde dál.","label":"Podepsal jsi tento otisk?","outcomes":["ano","ne, nebo změna"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Podepsal jsi tento otisk?","terminal":false,"unwired":[]},{"id":"runs","kind":"schedule","kind_name":"Plán kontrol","kind_text":"Otevře každý cyklus podle deklarovaného opakování.","label":"Revize běží","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Revize běží","terminal":true,"unwired":[]},{"id":"stopped","kind":"pause","kind_name":"Pauza","kind_text":"Bezpečně zastaví plán do nové autorizované revize.","label":"Nespustí se ani jeden krok","outcomes":[],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Nespustí se ani jeden krok","terminal":true,"unwired":[]}],"plan":"rule-authorized-revision","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "plan",
+      "from_label": "Obsah plánu",
+      "id": "plan->digest",
+      "outcome": "spočítat",
+      "to": "digest",
+      "to_label": "Otisk obsahu"
+    },
+    {
+      "from": "digest",
+      "from_label": "Otisk obsahu",
+      "id": "digest->signature",
+      "outcome": "porovnat",
+      "to": "signature",
+      "to_label": "Podepsal jsi tento otisk?"
+    },
+    {
+      "from": "signature",
+      "from_label": "Podepsal jsi tento otisk?",
+      "id": "signature->runs",
+      "outcome": "ano",
+      "to": "runs",
+      "to_label": "Revize běží"
+    },
+    {
+      "from": "signature",
+      "from_label": "Podepsal jsi tento otisk?",
+      "id": "signature->stopped",
+      "outcome": "ne, nebo změna",
+      "to": "stopped",
+      "to_label": "Nespustí se ani jeden krok"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 4,
+    "parts": 5,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "plan",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Obsah plánu",
+      "outcomes": [
+        "spočítat"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Obsah plánu",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "digest",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Otisk obsahu",
+      "outcomes": [
+        "porovnat"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Otisk obsahu",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "signature",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Podepsal jsi tento otisk?",
+      "outcomes": [
+        "ano",
+        "ne, nebo změna"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Podepsal jsi tento otisk?",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "runs",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Revize běží",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Revize běží",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "stopped",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Nespustí se ani jeden krok",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Nespustí se ani jeden krok",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-authorized-revision",
+  "schema": "grand-finale.graph/v1"
+}

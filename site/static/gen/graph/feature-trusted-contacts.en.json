@@ -1,1 +1,141 @@
-{"edges":[{"from":"choose","from_label":"You choose people you trust","id":"choose->key","outcome":"register","to":"key","to_label":"Each has a key of their own"},{"from":"key","from_label":"Each has a key of their own","id":"key->asked","outcome":"if you go quiet","to":"asked","to_label":"The plan asks them"},{"from":"asked","from_label":"The plan asks them","id":"asked->well","outcome":"reached you","to":"well","to_label":"One reached you: it ends"},{"from":"asked","from_label":"The plan asks them","id":"asked->enough","outcome":"no contact","to":"enough","to_label":"Enough could not: it goes on"}],"lang":"en","nodes":[{"id":"choose","kind":"surface","kind_name":"You","kind_text":"A step you take yourself.","label":"You choose people you trust","outcomes":["register"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"You choose people you trust","terminal":false,"unwired":[]},{"id":"key","kind":"contract","kind_name":"Data contract","kind_text":"Data of a fixed shape that the parts pass to each other.","label":"Each has a key of their own","outcomes":["if you go quiet"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Each has a key of their own","terminal":false,"unwired":[]},{"id":"asked","kind":"attestation","kind_name":"Friends are asked","kind_text":"Escalates to registered friends and collects their signed attestations.","label":"The plan asks them","outcomes":["reached you","no contact"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The plan asks them","terminal":false,"unwired":[]},{"id":"well","kind":"complete","kind_name":"End of the cycle","kind_text":"Closes the cycle: confirmed resets the miss counter, missed increments it.","label":"One reached you: it ends","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"One reached you: it ends","terminal":true,"unwired":[]},{"id":"enough","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"Enough could not: it goes on","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Enough could not: it goes on","terminal":true,"unwired":[]}],"plan":"feature-trusted-contacts","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "choose",
+      "from_label": "You choose people you trust",
+      "id": "choose->key",
+      "outcome": "register",
+      "to": "key",
+      "to_label": "Each has a key of their own"
+    },
+    {
+      "from": "key",
+      "from_label": "Each has a key of their own",
+      "id": "key->asked",
+      "outcome": "if you go quiet",
+      "to": "asked",
+      "to_label": "The plan asks them"
+    },
+    {
+      "from": "asked",
+      "from_label": "The plan asks them",
+      "id": "asked->well",
+      "outcome": "reached you",
+      "to": "well",
+      "to_label": "One reached you: it ends"
+    },
+    {
+      "from": "asked",
+      "from_label": "The plan asks them",
+      "id": "asked->enough",
+      "outcome": "no contact",
+      "to": "enough",
+      "to_label": "Enough could not: it goes on"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 4,
+    "parts": 5,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "choose",
+      "kind": "surface",
+      "kind_name": "You",
+      "kind_text": "A step you take yourself.",
+      "label": "You choose people you trust",
+      "outcomes": [
+        "register"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "You choose people you trust",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "key",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Each has a key of their own",
+      "outcomes": [
+        "if you go quiet"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Each has a key of their own",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "asked",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "The plan asks them",
+      "outcomes": [
+        "reached you",
+        "no contact"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan asks them",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "well",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "One reached you: it ends",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "One reached you: it ends",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "enough",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "Enough could not: it goes on",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Enough could not: it goes on",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-trusted-contacts",
+  "schema": "grand-finale.graph/v1"
+}

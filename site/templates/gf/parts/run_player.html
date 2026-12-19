@@ -9,7 +9,7 @@
       away and nothing covers the page. -#}
   <div class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_25rem]">
     <div class="min-w-0 rounded-base border border-default bg-neutral-primary lg:col-start-2 lg:row-start-1 lg:self-start">{% include "gf/parts/controls.html" %}</div>
-    <div class="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">{% set g_src = ex.sim.graph %}{% set g_max = 1 %}{% set g_player = true %}{% set g_label = trans(key="story_run_graph", lang=lang) %}{% include "gf/parts/graph.html" %}
+    <div class="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">{% set g_src = ex.sim.graph %}{% set g_max = 1 %}{% set g_player = true %}{% set g_label = trans(key="story_run_graph", lang=lang) %}{% set c_id = "run" %}{% set c_key = "run" %}{% include "gf/parts/composition.html" %}
       <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{{ trans(key="story_run_note", lang=lang) }}</p>
     </div>
     <p class="sr-only" role="status" x-cloak x-show="ready" data-now x-text="`{{ trans(key='sim_step', lang=lang) }} ${step}/{{ total }}: ${labels[step - 1]}`"></p>

@@ -57,6 +57,24 @@
       "to_label": "Projektová pravidla"
     }
   ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "cs",
   "nodes": [
     {

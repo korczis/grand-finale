@@ -57,6 +57,24 @@
       "to_label": "Project rules"
     }
   ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "en",
   "nodes": [
     {

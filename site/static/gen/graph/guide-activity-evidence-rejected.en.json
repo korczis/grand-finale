@@ -1,1 +1,217 @@
-{"edges":[{"from":"step-schedule-due","from_label":"A new cycle opens","id":"step-schedule-due->step-challenge-issued","outcome":"+14d","to":"step-challenge-issued","to_label":"Challenge issued (simulated)"},{"from":"step-challenge-issued","from_label":"Challenge issued (simulated)","id":"step-challenge-issued->step-evidence-duplicate","outcome":"+15d","to":"step-evidence-duplicate","to_label":"Duplicate entry counted once"},{"from":"page","from_label":"Evidence rejected","id":"page->step-evidence-duplicate","outcome":"here","to":"step-evidence-duplicate","to_label":"Duplicate entry counted once"},{"from":"step-evidence-duplicate","from_label":"Duplicate entry counted once","id":"step-evidence-duplicate->step-evidence-rejected-signature-mismatch","outcome":"+15d1h","to":"step-evidence-rejected-signature-mismatch","to_label":"Evidence rejected"},{"from":"step-evidence-rejected-signature-mismatch","from_label":"Evidence rejected","id":"step-evidence-rejected-signature-mismatch->step-evidence-rejected-bad-code","outcome":"+16d","to":"step-evidence-rejected-bad-code","to_label":"Evidence rejected"},{"from":"step-evidence-rejected-bad-code","from_label":"Evidence rejected","id":"step-evidence-rejected-bad-code->step-evidence-rejected-wrong-nonce","outcome":"+17d","to":"step-evidence-rejected-wrong-nonce","to_label":"Evidence rejected"},{"from":"step-evidence-rejected-wrong-nonce","from_label":"Evidence rejected","id":"step-evidence-rejected-wrong-nonce->end-paused","outcome":"end","to":"end-paused","to_label":"The system stops and waits for a person"}],"lang":"en","nodes":[{"id":"page","kind":"attestation","kind_name":"This page","kind_text":"Where in a run the subject of this page appears.","label":"Evidence rejected","outcomes":["here"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Evidence rejected","terminal":false,"unwired":[]},{"id":"step-schedule-due","kind":"schedule","kind_name":"The schedule","kind_text":"Opens every cycle on the recurrence it declares.","label":"A new cycle opens","outcomes":["+14d"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"A new cycle opens","terminal":false,"unwired":[]},{"id":"step-challenge-issued","kind":"challenge","kind_name":"A check-in request","kind_text":"Issues a fresh, cycle-bound challenge on the chosen channels.","label":"Challenge issued (simulated)","outcomes":["+15d"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Challenge issued (simulated)","terminal":false,"unwired":[]},{"id":"step-evidence-duplicate","kind":"schedule","kind_name":"The schedule","kind_text":"Opens every cycle on the recurrence it declares.","label":"Duplicate entry counted once","outcomes":["+15d1h"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Duplicate entry counted once","terminal":false,"unwired":[]},{"id":"step-evidence-rejected-signature-mismatch","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"Evidence rejected","outcomes":["+16d"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Evidence rejected","terminal":false,"unwired":[]},{"id":"step-evidence-rejected-bad-code","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"Evidence rejected","outcomes":["+17d"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Evidence rejected","terminal":false,"unwired":[]},{"id":"step-evidence-rejected-wrong-nonce","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"Evidence rejected","outcomes":["end"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Evidence rejected","terminal":false,"unwired":[]},{"id":"end-paused","kind":"pause","kind_name":"Pause","kind_text":"Stops the plan safely until a new authorized revision.","label":"The system stops and waits for a person","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The system stops and waits for a person","terminal":true,"unwired":[]}],"plan":"guide-activity-evidence-rejected","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "step-schedule-due",
+      "from_label": "A new cycle opens",
+      "id": "step-schedule-due->step-challenge-issued",
+      "outcome": "+14d",
+      "to": "step-challenge-issued",
+      "to_label": "Challenge issued (simulated)"
+    },
+    {
+      "from": "step-challenge-issued",
+      "from_label": "Challenge issued (simulated)",
+      "id": "step-challenge-issued->step-evidence-duplicate",
+      "outcome": "+15d",
+      "to": "step-evidence-duplicate",
+      "to_label": "Duplicate entry counted once"
+    },
+    {
+      "from": "page",
+      "from_label": "Evidence rejected",
+      "id": "page->step-evidence-duplicate",
+      "outcome": "here",
+      "to": "step-evidence-duplicate",
+      "to_label": "Duplicate entry counted once"
+    },
+    {
+      "from": "step-evidence-duplicate",
+      "from_label": "Duplicate entry counted once",
+      "id": "step-evidence-duplicate->step-evidence-rejected-signature-mismatch",
+      "outcome": "+15d1h",
+      "to": "step-evidence-rejected-signature-mismatch",
+      "to_label": "Evidence rejected"
+    },
+    {
+      "from": "step-evidence-rejected-signature-mismatch",
+      "from_label": "Evidence rejected",
+      "id": "step-evidence-rejected-signature-mismatch->step-evidence-rejected-bad-code",
+      "outcome": "+16d",
+      "to": "step-evidence-rejected-bad-code",
+      "to_label": "Evidence rejected"
+    },
+    {
+      "from": "step-evidence-rejected-bad-code",
+      "from_label": "Evidence rejected",
+      "id": "step-evidence-rejected-bad-code->step-evidence-rejected-wrong-nonce",
+      "outcome": "+17d",
+      "to": "step-evidence-rejected-wrong-nonce",
+      "to_label": "Evidence rejected"
+    },
+    {
+      "from": "step-evidence-rejected-wrong-nonce",
+      "from_label": "Evidence rejected",
+      "id": "step-evidence-rejected-wrong-nonce->end-paused",
+      "outcome": "end",
+      "to": "end-paused",
+      "to_label": "The system stops and waits for a person"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "This page",
+      "kind_text": "Where in a run the subject of this page appears.",
+      "label": "Evidence rejected",
+      "outcomes": [
+        "here"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Evidence rejected",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-schedule-due",
+      "kind": "schedule",
+      "kind_name": "The schedule",
+      "kind_text": "Opens every cycle on the recurrence it declares.",
+      "label": "A new cycle opens",
+      "outcomes": [
+        "+14d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A new cycle opens",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-challenge-issued",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "Challenge issued (simulated)",
+      "outcomes": [
+        "+15d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-duplicate",
+      "kind": "schedule",
+      "kind_name": "The schedule",
+      "kind_text": "Opens every cycle on the recurrence it declares.",
+      "label": "Duplicate entry counted once",
+      "outcomes": [
+        "+15d1h"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Duplicate entry counted once",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-rejected-signature-mismatch",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Evidence rejected",
+      "outcomes": [
+        "+16d"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Evidence rejected",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-rejected-bad-code",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Evidence rejected",
+      "outcomes": [
+        "+17d"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Evidence rejected",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-rejected-wrong-nonce",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Evidence rejected",
+      "outcomes": [
+        "end"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Evidence rejected",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-paused",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "The system stops and waits for a person",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The system stops and waits for a person",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-activity-evidence-rejected",
+  "schema": "grand-finale.graph/v1"
+}

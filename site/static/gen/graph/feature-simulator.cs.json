@@ -1,1 +1,167 @@
-{"edges":[{"from":"plan","from_label":"Podepsaný plán","id":"plan->engine","outcome":"vstup","to":"engine","to_label":"Stejný engine v prohlížeči"},{"from":"story","from_label":"Smyšlené události","id":"story->engine","outcome":"vstup","to":"engine","to_label":"Stejný engine v prohlížeči"},{"from":"clock","from_label":"Virtuální čas","id":"clock->engine","outcome":"vstup","to":"engine","to_label":"Stejný engine v prohlížeči"},{"from":"engine","from_label":"Stejný engine v prohlížeči","id":"engine->trace","outcome":"vyhodnotí","to":"trace","to_label":"Záznam každého kroku"},{"from":"trace","from_label":"Záznam každého kroku","id":"trace->check","outcome":"porovnat","to":"check","to_label":"Otisk souhlasí s nativním během"}],"lang":"cs","nodes":[{"id":"plan","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Podepsaný plán","outcomes":["vstup"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Podepsaný plán","terminal":false,"unwired":[]},{"id":"story","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Smyšlené události","outcomes":["vstup"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Smyšlené události","terminal":false,"unwired":[]},{"id":"clock","kind":"schedule","kind_name":"Plán kontrol","kind_text":"Otevře každý cyklus podle deklarovaného opakování.","label":"Virtuální čas","outcomes":["vstup"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Virtuální čas","terminal":false,"unwired":[]},{"id":"engine","kind":"component","kind_name":"Součást","kind_text":"Kód, který něco počítá nebo ověřuje.","label":"Stejný engine v prohlížeči","outcomes":["vyhodnotí"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Stejný engine v prohlížeči","terminal":false,"unwired":[]},{"id":"trace","kind":"contract","kind_name":"Datový kontrakt","kind_text":"Data s pevným tvarem, která si části předávají.","label":"Záznam každého kroku","outcomes":["porovnat"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Záznam každého kroku","terminal":false,"unwired":[]},{"id":"check","kind":"branch","kind_name":"Kontrola","kind_text":"Otázka, na kterou plán odpoví, než jde dál.","label":"Otisk souhlasí s nativním během","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Otisk souhlasí s nativním během","terminal":true,"unwired":[]}],"plan":"feature-simulator","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "plan",
+      "from_label": "Podepsaný plán",
+      "id": "plan->engine",
+      "outcome": "vstup",
+      "to": "engine",
+      "to_label": "Stejný engine v prohlížeči"
+    },
+    {
+      "from": "story",
+      "from_label": "Smyšlené události",
+      "id": "story->engine",
+      "outcome": "vstup",
+      "to": "engine",
+      "to_label": "Stejný engine v prohlížeči"
+    },
+    {
+      "from": "clock",
+      "from_label": "Virtuální čas",
+      "id": "clock->engine",
+      "outcome": "vstup",
+      "to": "engine",
+      "to_label": "Stejný engine v prohlížeči"
+    },
+    {
+      "from": "engine",
+      "from_label": "Stejný engine v prohlížeči",
+      "id": "engine->trace",
+      "outcome": "vyhodnotí",
+      "to": "trace",
+      "to_label": "Záznam každého kroku"
+    },
+    {
+      "from": "trace",
+      "from_label": "Záznam každého kroku",
+      "id": "trace->check",
+      "outcome": "porovnat",
+      "to": "check",
+      "to_label": "Otisk souhlasí s nativním během"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 5,
+    "parts": 6,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "plan",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Podepsaný plán",
+      "outcomes": [
+        "vstup"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Podepsaný plán",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "story",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Smyšlené události",
+      "outcomes": [
+        "vstup"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Smyšlené události",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "clock",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Virtuální čas",
+      "outcomes": [
+        "vstup"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Virtuální čas",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "engine",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Stejný engine v prohlížeči",
+      "outcomes": [
+        "vyhodnotí"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Stejný engine v prohlížeči",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "trace",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Záznam každého kroku",
+      "outcomes": [
+        "porovnat"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Záznam každého kroku",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "check",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Otisk souhlasí s nativním během",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Otisk souhlasí s nativním během",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-simulator",
+  "schema": "grand-finale.graph/v1"
+}

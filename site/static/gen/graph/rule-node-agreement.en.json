@@ -1,1 +1,185 @@
-{"edges":[{"from":"round","from_label":"A round with a deadline","id":"round->same","outcome":"agree","to":"same","to_label":"Enough servers see the same"},{"from":"round","from_label":"A round with a deadline","id":"round->differs","outcome":"differ","to":"differs","to_label":"A server sees another state"},{"from":"round","from_label":"A round with a deadline","id":"round->failed","outcome":"silent","to":"failed","to_label":"The round ends without agreement"},{"from":"same","from_label":"Enough servers see the same","id":"same->hold","outcome":"agreed","to":"hold","to_label":"The hold begins"},{"from":"differs","from_label":"A server sees another state","id":"differs->failed","outcome":"no agreement","to":"failed","to_label":"The round ends without agreement"},{"from":"failed","from_label":"The round ends without agreement","id":"failed->round","outcome":"a round is left","to":"round","to_label":"A round with a deadline"},{"from":"failed","from_label":"The round ends without agreement","id":"failed->pause","outcome":"last round","to":"pause","to_label":"No rounds left: a pause"}],"lang":"en","nodes":[{"id":"round","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"A round with a deadline","outcomes":["agree","differ","silent"],"source":"","source_url":"","status":"simulated","status_label":"simulated","sub":"A round with a deadline","terminal":false,"unwired":[]},{"id":"same","kind":"component","kind_name":"Component","kind_text":"Code that computes or checks something.","label":"Enough servers see the same","outcomes":["agreed"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulated","sub":"Enough servers see the same","terminal":false,"unwired":[]},{"id":"differs","kind":"threat","kind_name":"Threat","kind_text":"The situation the mechanism stands against.","label":"A server sees another state","outcomes":["no agreement"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulated","sub":"A server sees another state","terminal":false,"unwired":[]},{"id":"failed","kind":"control","kind_name":"Control","kind_text":"A measure that refuses or limits a threat.","label":"The round ends without agreement","outcomes":["a round is left","last round"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulated","sub":"The round ends without agreement","terminal":false,"unwired":[]},{"id":"hold","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"The hold begins","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The hold begins","terminal":true,"unwired":[]},{"id":"pause","kind":"pause","kind_name":"Pause","kind_text":"Stops the plan safely until a new authorized revision.","label":"No rounds left: a pause","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulated","sub":"No rounds left: a pause","terminal":true,"unwired":[]}],"plan":"rule-node-agreement","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "round",
+      "from_label": "A round with a deadline",
+      "id": "round->same",
+      "outcome": "agree",
+      "to": "same",
+      "to_label": "Enough servers see the same"
+    },
+    {
+      "from": "round",
+      "from_label": "A round with a deadline",
+      "id": "round->differs",
+      "outcome": "differ",
+      "to": "differs",
+      "to_label": "A server sees another state"
+    },
+    {
+      "from": "round",
+      "from_label": "A round with a deadline",
+      "id": "round->failed",
+      "outcome": "silent",
+      "to": "failed",
+      "to_label": "The round ends without agreement"
+    },
+    {
+      "from": "same",
+      "from_label": "Enough servers see the same",
+      "id": "same->hold",
+      "outcome": "agreed",
+      "to": "hold",
+      "to_label": "The hold begins"
+    },
+    {
+      "from": "differs",
+      "from_label": "A server sees another state",
+      "id": "differs->failed",
+      "outcome": "no agreement",
+      "to": "failed",
+      "to_label": "The round ends without agreement"
+    },
+    {
+      "from": "failed",
+      "from_label": "The round ends without agreement",
+      "id": "failed->round",
+      "outcome": "a round is left",
+      "to": "round",
+      "to_label": "A round with a deadline"
+    },
+    {
+      "from": "failed",
+      "from_label": "The round ends without agreement",
+      "id": "failed->pause",
+      "outcome": "last round",
+      "to": "pause",
+      "to_label": "No rounds left: a pause"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core",
+      "simulated": "simulated"
+    },
+    "links": 7,
+    "parts": 6,
+    "role": "explains",
+    "shared": false,
+    "status": "simulated",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "round",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "A round with a deadline",
+      "outcomes": [
+        "agree",
+        "differ",
+        "silent"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "A round with a deadline",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "same",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Enough servers see the same",
+      "outcomes": [
+        "agreed"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "Enough servers see the same",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "differs",
+      "kind": "threat",
+      "kind_name": "Threat",
+      "kind_text": "The situation the mechanism stands against.",
+      "label": "A server sees another state",
+      "outcomes": [
+        "no agreement"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "A server sees another state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "failed",
+      "kind": "control",
+      "kind_name": "Control",
+      "kind_text": "A measure that refuses or limits a threat.",
+      "label": "The round ends without agreement",
+      "outcomes": [
+        "a round is left",
+        "last round"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "The round ends without agreement",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "hold",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "The hold begins",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The hold begins",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "pause",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "No rounds left: a pause",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "No rounds left: a pause",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-node-agreement",
+  "schema": "grand-finale.graph/v1"
+}

@@ -105,6 +105,24 @@
       "to_label": "Stopped by you, nothing happens"
     }
   ],
+  "figure": {
+    "file": "crates/gf-engine/src/eval.rs",
+    "file_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 13,
+    "parts": 14,
+    "role": "played",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "en",
   "nodes": [
     {

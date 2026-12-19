@@ -1,1 +1,195 @@
-{"edges":[{"from":"reply","from_label":"Podepsaná odpověď","id":"reply->yes","outcome":"patří k výzvě","to":"yes","to_label":"Potvrzuje"},{"from":"reply","from_label":"Podepsaná odpověď","id":"reply->bad","outcome":"nepatří","to":"bad","to_label":"Odmítnuto"},{"from":"noise","from_label":"Aktivita na síti","id":"noise->note","outcome":"není odpověď","to":"note","to_label":"Jen poznámka"},{"from":"silence","from_label":"Ticho na kanálech","id":"silence->unknown","outcome":"málo zdravých kanálů","to":"unknown","to_label":"Neznámý stav"},{"from":"silence","from_label":"Ticho na kanálech","id":"silence->missed","outcome":"dost zdravých kanálů","to":"missed","to_label":"Ověřené mlčení"}],"lang":"cs","nodes":[{"id":"reply","kind":"challenge","kind_name":"Výzva k ozvání","kind_text":"Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.","label":"Podepsaná odpověď","outcomes":["patří k výzvě","nepatří"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Podepsaná odpověď","terminal":false,"unwired":[]},{"id":"noise","kind":"surface","kind_name":"Aktivita","kind_text":"Něco se stalo, ale není to odpověď na výzvu.","label":"Aktivita na síti","outcomes":["není odpověď"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Aktivita na síti","terminal":false,"unwired":[]},{"id":"silence","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Ticho na kanálech","outcomes":["málo zdravých kanálů","dost zdravých kanálů"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Ticho na kanálech","terminal":false,"unwired":[]},{"id":"yes","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Potvrzuje","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Potvrzuje","terminal":true,"unwired":[]},{"id":"bad","kind":"control","kind_name":"Ochrana","kind_text":"Opatření, které hrozbu odmítne nebo omezí.","label":"Odmítnuto","outcomes":[],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Odmítnuto","terminal":true,"unwired":[]},{"id":"note","kind":"control","kind_name":"Ochrana","kind_text":"Opatření, které hrozbu odmítne nebo omezí.","label":"Jen poznámka","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Jen poznámka","terminal":true,"unwired":[]},{"id":"unknown","kind":"pause","kind_name":"Pauza","kind_text":"Bezpečně zastaví plán do nové autorizované revize.","label":"Neznámý stav","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Neznámý stav","terminal":true,"unwired":[]},{"id":"missed","kind":"branch","kind_name":"Rozhodné pravidlo","kind_text":"Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.","label":"Ověřené mlčení","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Ověřené mlčení","terminal":true,"unwired":[]}],"plan":"feature-evidence-verification","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "reply",
+      "from_label": "Podepsaná odpověď",
+      "id": "reply->yes",
+      "outcome": "patří k výzvě",
+      "to": "yes",
+      "to_label": "Potvrzuje"
+    },
+    {
+      "from": "reply",
+      "from_label": "Podepsaná odpověď",
+      "id": "reply->bad",
+      "outcome": "nepatří",
+      "to": "bad",
+      "to_label": "Odmítnuto"
+    },
+    {
+      "from": "noise",
+      "from_label": "Aktivita na síti",
+      "id": "noise->note",
+      "outcome": "není odpověď",
+      "to": "note",
+      "to_label": "Jen poznámka"
+    },
+    {
+      "from": "silence",
+      "from_label": "Ticho na kanálech",
+      "id": "silence->unknown",
+      "outcome": "málo zdravých kanálů",
+      "to": "unknown",
+      "to_label": "Neznámý stav"
+    },
+    {
+      "from": "silence",
+      "from_label": "Ticho na kanálech",
+      "id": "silence->missed",
+      "outcome": "dost zdravých kanálů",
+      "to": "missed",
+      "to_label": "Ověřené mlčení"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 5,
+    "parts": 8,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "reply",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Podepsaná odpověď",
+      "outcomes": [
+        "patří k výzvě",
+        "nepatří"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Podepsaná odpověď",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "noise",
+      "kind": "surface",
+      "kind_name": "Aktivita",
+      "kind_text": "Něco se stalo, ale není to odpověď na výzvu.",
+      "label": "Aktivita na síti",
+      "outcomes": [
+        "není odpověď"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Aktivita na síti",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "silence",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Ticho na kanálech",
+      "outcomes": [
+        "málo zdravých kanálů",
+        "dost zdravých kanálů"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ticho na kanálech",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "yes",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Potvrzuje",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Potvrzuje",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "bad",
+      "kind": "control",
+      "kind_name": "Ochrana",
+      "kind_text": "Opatření, které hrozbu odmítne nebo omezí.",
+      "label": "Odmítnuto",
+      "outcomes": [],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odmítnuto",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "note",
+      "kind": "control",
+      "kind_name": "Ochrana",
+      "kind_text": "Opatření, které hrozbu odmítne nebo omezí.",
+      "label": "Jen poznámka",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Jen poznámka",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "unknown",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Neznámý stav",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Neznámý stav",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "missed",
+      "kind": "branch",
+      "kind_name": "Rozhodné pravidlo",
+      "kind_text": "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.",
+      "label": "Ověřené mlčení",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ověřené mlčení",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-evidence-verification",
+  "schema": "grand-finale.graph/v1"
+}

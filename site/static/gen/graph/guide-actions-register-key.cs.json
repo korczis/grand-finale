@@ -1,1 +1,217 @@
-{"edges":[{"from":"step-challenge-issued","from_label":"Výzva odeslána (simulovaně)","id":"step-challenge-issued->step-evidence-duplicate","outcome":"+15d","to":"step-evidence-duplicate","to_label":"Duplicitní záznam započten jednou"},{"from":"step-evidence-duplicate","from_label":"Duplicitní záznam započten jednou","id":"step-evidence-duplicate->step-evidence-rejected-signature-mismatch","outcome":"+15d1h","to":"step-evidence-rejected-signature-mismatch","to_label":"Důkaz odmítnut"},{"from":"page","from_label":"Zaregistrovat klíč","id":"page->step-evidence-rejected-signature-mismatch","outcome":"tady","to":"step-evidence-rejected-signature-mismatch","to_label":"Důkaz odmítnut"},{"from":"step-evidence-rejected-signature-mismatch","from_label":"Důkaz odmítnut","id":"step-evidence-rejected-signature-mismatch->step-evidence-rejected-bad-code","outcome":"+16d","to":"step-evidence-rejected-bad-code","to_label":"Důkaz odmítnut"},{"from":"step-evidence-rejected-bad-code","from_label":"Důkaz odmítnut","id":"step-evidence-rejected-bad-code->step-evidence-rejected-wrong-nonce","outcome":"+17d","to":"step-evidence-rejected-wrong-nonce","to_label":"Důkaz odmítnut"},{"from":"step-evidence-rejected-wrong-nonce","from_label":"Důkaz odmítnut","id":"step-evidence-rejected-wrong-nonce->step-evidence-rejected-wrong-cycle","outcome":"+18d","to":"step-evidence-rejected-wrong-cycle","to_label":"Důkaz odmítnut"},{"from":"step-evidence-rejected-wrong-cycle","from_label":"Důkaz odmítnut","id":"step-evidence-rejected-wrong-cycle->end-paused","outcome":"konec","to":"end-paused","to_label":"Systém se zastaví a čeká na člověka"}],"lang":"cs","nodes":[{"id":"page","kind":"attestation","kind_name":"Tato stránka","kind_text":"Kde v průběhu plánu se to, o čem stránka píše, objeví.","label":"Zaregistrovat klíč","outcomes":["tady"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Zaregistrovat klíč","terminal":false,"unwired":[]},{"id":"step-challenge-issued","kind":"challenge","kind_name":"Výzva k ozvání","kind_text":"Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.","label":"Výzva odeslána (simulovaně)","outcomes":["+15d"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Výzva odeslána (simulovaně)","terminal":false,"unwired":[]},{"id":"step-evidence-duplicate","kind":"schedule","kind_name":"Plán kontrol","kind_text":"Otevře každý cyklus podle deklarovaného opakování.","label":"Duplicitní záznam započten jednou","outcomes":["+15d1h"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Duplicitní záznam započten jednou","terminal":false,"unwired":[]},{"id":"step-evidence-rejected-signature-mismatch","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Důkaz odmítnut","outcomes":["+16d"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Důkaz odmítnut","terminal":false,"unwired":[]},{"id":"step-evidence-rejected-bad-code","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Důkaz odmítnut","outcomes":["+17d"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Důkaz odmítnut","terminal":false,"unwired":[]},{"id":"step-evidence-rejected-wrong-nonce","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Důkaz odmítnut","outcomes":["+18d"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Důkaz odmítnut","terminal":false,"unwired":[]},{"id":"step-evidence-rejected-wrong-cycle","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Důkaz odmítnut","outcomes":["konec"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Důkaz odmítnut","terminal":false,"unwired":[]},{"id":"end-paused","kind":"pause","kind_name":"Pauza","kind_text":"Bezpečně zastaví plán do nové autorizované revize.","label":"Systém se zastaví a čeká na člověka","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Systém se zastaví a čeká na člověka","terminal":true,"unwired":[]}],"plan":"guide-actions-register-key","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "step-challenge-issued",
+      "from_label": "Výzva odeslána (simulovaně)",
+      "id": "step-challenge-issued->step-evidence-duplicate",
+      "outcome": "+15d",
+      "to": "step-evidence-duplicate",
+      "to_label": "Duplicitní záznam započten jednou"
+    },
+    {
+      "from": "step-evidence-duplicate",
+      "from_label": "Duplicitní záznam započten jednou",
+      "id": "step-evidence-duplicate->step-evidence-rejected-signature-mismatch",
+      "outcome": "+15d1h",
+      "to": "step-evidence-rejected-signature-mismatch",
+      "to_label": "Důkaz odmítnut"
+    },
+    {
+      "from": "page",
+      "from_label": "Zaregistrovat klíč",
+      "id": "page->step-evidence-rejected-signature-mismatch",
+      "outcome": "tady",
+      "to": "step-evidence-rejected-signature-mismatch",
+      "to_label": "Důkaz odmítnut"
+    },
+    {
+      "from": "step-evidence-rejected-signature-mismatch",
+      "from_label": "Důkaz odmítnut",
+      "id": "step-evidence-rejected-signature-mismatch->step-evidence-rejected-bad-code",
+      "outcome": "+16d",
+      "to": "step-evidence-rejected-bad-code",
+      "to_label": "Důkaz odmítnut"
+    },
+    {
+      "from": "step-evidence-rejected-bad-code",
+      "from_label": "Důkaz odmítnut",
+      "id": "step-evidence-rejected-bad-code->step-evidence-rejected-wrong-nonce",
+      "outcome": "+17d",
+      "to": "step-evidence-rejected-wrong-nonce",
+      "to_label": "Důkaz odmítnut"
+    },
+    {
+      "from": "step-evidence-rejected-wrong-nonce",
+      "from_label": "Důkaz odmítnut",
+      "id": "step-evidence-rejected-wrong-nonce->step-evidence-rejected-wrong-cycle",
+      "outcome": "+18d",
+      "to": "step-evidence-rejected-wrong-cycle",
+      "to_label": "Důkaz odmítnut"
+    },
+    {
+      "from": "step-evidence-rejected-wrong-cycle",
+      "from_label": "Důkaz odmítnut",
+      "id": "step-evidence-rejected-wrong-cycle->end-paused",
+      "outcome": "konec",
+      "to": "end-paused",
+      "to_label": "Systém se zastaví a čeká na člověka"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "Tato stránka",
+      "kind_text": "Kde v průběhu plánu se to, o čem stránka píše, objeví.",
+      "label": "Zaregistrovat klíč",
+      "outcomes": [
+        "tady"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Zaregistrovat klíč",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-challenge-issued",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+15d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-duplicate",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Duplicitní záznam započten jednou",
+      "outcomes": [
+        "+15d1h"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Duplicitní záznam započten jednou",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-rejected-signature-mismatch",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Důkaz odmítnut",
+      "outcomes": [
+        "+16d"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Důkaz odmítnut",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-rejected-bad-code",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Důkaz odmítnut",
+      "outcomes": [
+        "+17d"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Důkaz odmítnut",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-rejected-wrong-nonce",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Důkaz odmítnut",
+      "outcomes": [
+        "+18d"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Důkaz odmítnut",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-evidence-rejected-wrong-cycle",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Důkaz odmítnut",
+      "outcomes": [
+        "konec"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Důkaz odmítnut",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-paused",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Systém se zastaví a čeká na člověka",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Systém se zastaví a čeká na člověka",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-actions-register-key",
+  "schema": "grand-finale.graph/v1"
+}

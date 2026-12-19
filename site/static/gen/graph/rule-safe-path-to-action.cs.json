@@ -1,1 +1,192 @@
-{"edges":[{"from":"silence","from_label":"Ověřené mlčení","id":"silence->friends","outcome":"nutné","to":"friends","to_label":"Shoda přátel"},{"from":"friends","from_label":"Shoda přátel","id":"friends->guard","outcome":"nutné","to":"guard","to_label":"Hostitel hlídá cestu k účinku"},{"from":"unknown","from_label":"Cokoli neznámého po cestě","id":"unknown->guard","outcome":"vyloučit","to":"guard","to_label":"Hostitel hlídá cestu k účinku"},{"from":"guard","from_label":"Hostitel hlídá cestu k účinku","id":"guard->still","outcome":"obojí splněno","to":"still","to_label":"Pak ještě shoda serverů a ochranná lhůta"},{"from":"still","from_label":"Pak ještě shoda serverů a ochranná lhůta","id":"still->effect","outcome":"lhůta uplyne","to":"effect","to_label":"Účinek smí nastat"},{"from":"guard","from_label":"Hostitel hlídá cestu k účinku","id":"guard->refused","outcome":"něco chybí","to":"refused","to_label":"Odmítnuto, plán čeká"}],"lang":"cs","nodes":[{"id":"silence","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Ověřené mlčení","outcomes":["nutné"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Ověřené mlčení","terminal":false,"unwired":[]},{"id":"friends","kind":"quorum","kind_name":"Shoda přátel","kind_text":"Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.","label":"Shoda přátel","outcomes":["nutné"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Shoda přátel","terminal":false,"unwired":[]},{"id":"guard","kind":"control","kind_name":"Ochrana","kind_text":"Opatření, které hrozbu odmítne nebo omezí.","label":"Hostitel hlídá cestu k účinku","outcomes":["obojí splněno","něco chybí"],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Hostitel hlídá cestu k účinku","terminal":false,"unwired":[]},{"id":"still","kind":"component","kind_name":"Součást","kind_text":"Kód, který něco počítá nebo ověřuje.","label":"Pak ještě shoda serverů a ochranná lhůta","outcomes":["lhůta uplyne"],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Pak ještě shoda serverů a ochranná lhůta","terminal":false,"unwired":[]},{"id":"effect","kind":"effect","kind_name":"Účinek","kind_text":"Co by plán způsobil. V tomto vydání jen simulace.","label":"Účinek smí nastat","outcomes":[],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"simulated","status_label":"simulováno","sub":"Účinek smí nastat","terminal":true,"unwired":[]},{"id":"unknown","kind":"threat","kind_name":"Hrozba","kind_text":"Situace, proti které mechanismus stojí.","label":"Cokoli neznámého po cestě","outcomes":["vyloučit"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Cokoli neznámého po cestě","terminal":false,"unwired":[]},{"id":"refused","kind":"pause","kind_name":"Pauza","kind_text":"Bezpečně zastaví plán do nové autorizované revize.","label":"Odmítnuto, plán čeká","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Odmítnuto, plán čeká","terminal":true,"unwired":[]}],"plan":"rule-safe-path-to-action","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "silence",
+      "from_label": "Ověřené mlčení",
+      "id": "silence->friends",
+      "outcome": "nutné",
+      "to": "friends",
+      "to_label": "Shoda přátel"
+    },
+    {
+      "from": "friends",
+      "from_label": "Shoda přátel",
+      "id": "friends->guard",
+      "outcome": "nutné",
+      "to": "guard",
+      "to_label": "Hostitel hlídá cestu k účinku"
+    },
+    {
+      "from": "unknown",
+      "from_label": "Cokoli neznámého po cestě",
+      "id": "unknown->guard",
+      "outcome": "vyloučit",
+      "to": "guard",
+      "to_label": "Hostitel hlídá cestu k účinku"
+    },
+    {
+      "from": "guard",
+      "from_label": "Hostitel hlídá cestu k účinku",
+      "id": "guard->still",
+      "outcome": "obojí splněno",
+      "to": "still",
+      "to_label": "Pak ještě shoda serverů a ochranná lhůta"
+    },
+    {
+      "from": "still",
+      "from_label": "Pak ještě shoda serverů a ochranná lhůta",
+      "id": "still->effect",
+      "outcome": "lhůta uplyne",
+      "to": "effect",
+      "to_label": "Účinek smí nastat"
+    },
+    {
+      "from": "guard",
+      "from_label": "Hostitel hlídá cestu k účinku",
+      "id": "guard->refused",
+      "outcome": "něco chybí",
+      "to": "refused",
+      "to_label": "Odmítnuto, plán čeká"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře",
+      "simulated": "simulováno"
+    },
+    "links": 6,
+    "parts": 7,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "silence",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Ověřené mlčení",
+      "outcomes": [
+        "nutné"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ověřené mlčení",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "friends",
+      "kind": "quorum",
+      "kind_name": "Shoda přátel",
+      "kind_text": "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.",
+      "label": "Shoda přátel",
+      "outcomes": [
+        "nutné"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Shoda přátel",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "guard",
+      "kind": "control",
+      "kind_name": "Ochrana",
+      "kind_text": "Opatření, které hrozbu odmítne nebo omezí.",
+      "label": "Hostitel hlídá cestu k účinku",
+      "outcomes": [
+        "obojí splněno",
+        "něco chybí"
+      ],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Hostitel hlídá cestu k účinku",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "still",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Pak ještě shoda serverů a ochranná lhůta",
+      "outcomes": [
+        "lhůta uplyne"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Pak ještě shoda serverů a ochranná lhůta",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "effect",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Účinek smí nastat",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Účinek smí nastat",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "unknown",
+      "kind": "threat",
+      "kind_name": "Hrozba",
+      "kind_text": "Situace, proti které mechanismus stojí.",
+      "label": "Cokoli neznámého po cestě",
+      "outcomes": [
+        "vyloučit"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Cokoli neznámého po cestě",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "refused",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Odmítnuto, plán čeká",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odmítnuto, plán čeká",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-safe-path-to-action",
+  "schema": "grand-finale.graph/v1"
+}

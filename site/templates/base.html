@@ -78,8 +78,12 @@
 {%- if ex.views is defined or ex.cases is defined or ex.examples is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate")) %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
 {%- endif %}
-{%- if ex.graph_src is defined or ex.graphs is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case")) %}
+{%- set gf_drawn = ex.graph_src is defined or ex.graphs is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case")) %}
+{%- if gf_drawn %}
 <script defer src="{{ get_url(path='js/gf-graph.js', cachebust=true) }}"></script>
+{%- endif %}
+{%- if gf_drawn or ex.views is defined %}
+<script defer src="{{ get_url(path='js/gf-views.js', cachebust=true) }}"></script>
 {%- endif %}
 {%- if ex.session is defined %}
 <script defer src="{{ get_url(path='js/gf-session.js', cachebust=true) }}"></script>
@@ -92,9 +96,10 @@
 <script type="module" src="{{ get_url(path='js/gf-console.js', cachebust=true) }}"></script>
 {%- endif %}
 <script defer src="{{ base }}vendor/alpine.min.js"></script>
-{%- if ex.views is defined %}
-{#- The same layer as the rule it undoes: an important rule in a layer wins over one outside. -#}
-<noscript><style>@layer base{[data-view][x-cloak]{display:block!important}}</style></noscript>
+{%- if gf_drawn or ex.views is defined %}
+{#- The same layer as the rule it undoes: an important rule in a layer wins over one outside.
+    Without JavaScript every view of a page and of a figure follows the one before it. -#}
+<noscript><style>@layer base{[data-view][x-cloak],[data-part-view][x-cloak]{display:block!important}}</style></noscript>
 {%- endif %}
 </head>
 <body class="bg-neutral-primary-soft text-body antialiased" data-base="{{ base }}" data-lang="{{ lang }}">

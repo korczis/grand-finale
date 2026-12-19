@@ -73,6 +73,24 @@
       "to_label": "Pauza"
     }
   ],
+  "figure": {
+    "file": "fixtures/plans/away-for-a-while.plan.json",
+    "file_url": "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/away-for-a-while.plan.json",
+    "labels": {
+      "implemented": "vyhodnocuje engine"
+    },
+    "links": 9,
+    "parts": 7,
+    "role": "played",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "kinds": [
     "schedule",
     "challenge",

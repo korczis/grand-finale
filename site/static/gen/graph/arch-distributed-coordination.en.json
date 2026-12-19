@@ -57,6 +57,26 @@
       "to_label": "Coordinator acknowledgments (k of n)"
     }
   ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core",
+      "proposed": "proposed",
+      "simulated": "simulated"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "en",
   "nodes": [
     {

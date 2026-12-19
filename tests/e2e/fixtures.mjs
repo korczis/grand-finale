@@ -196,3 +196,22 @@ export { expect };
 export function simulationUrls() {
   return sitemapUrls().filter((u) => /\/(simulace|en\/simulate)\/[^/]+\/$/.test(u) && !/\/(vlastni-klice|own-keys)\/$/.test(u));
 }
+
+/** Shows the tree of the first figure of parts (gf/parts/composition.html) inside `scope`, the way
+ * a reader does: by its tab from md up, by its select on a phone. Returns that tree. */
+export async function partsTree(scope) {
+  const fig = scope.locator('[data-composition]').first();
+  const select = fig.locator('[data-view-select]');
+  if (await select.isVisible()) await select.selectOption('tree');
+  else await fig.locator('[data-tab="tree"]').click();
+  const tree = fig.locator('[data-part-view="tree"]');
+  await expect(tree).toBeVisible();
+  return tree;
+}
+
+/** Chooses a part in that tree by the words on it: the figure shows the drawing with the part
+ * chosen, and a simulation on the page moves to the part's step. */
+export async function choosePart(scope, name) {
+  const tree = await partsTree(scope);
+  await tree.locator('[data-locate]:visible', { hasText: name }).first().click();
+}

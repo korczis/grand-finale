@@ -17,6 +17,24 @@
       "to_label": "Plán pozastaven"
     }
   ],
+  "figure": {
+    "file": "crates/gf-engine/src/eval.rs",
+    "file_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře"
+    },
+    "links": 2,
+    "parts": 3,
+    "role": "played",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "cs",
   "nodes": [
     {

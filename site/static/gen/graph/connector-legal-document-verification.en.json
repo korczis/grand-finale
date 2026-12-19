@@ -1,1 +1,239 @@
-{"edges":[{"from":"stage-0","from_label":"The presented document","id":"stage-0->stage-1","outcome":"then","to":"stage-1","to_label":"The named reviewer"},{"from":"stage-1","from_label":"The named reviewer","id":"stage-1->stage-2","outcome":"then","to":"stage-2","to_label":"Reviewer signature check"},{"from":"stage-2","from_label":"Reviewer signature check","id":"stage-2->stage-3","outcome":"then","to":"stage-3","to_label":"Effect condition check"},{"from":"stage-3","from_label":"Effect condition check","id":"stage-3->stage-4","outcome":"then","to":"stage-4","to_label":"The plan's rule"},{"from":"in-0","from_label":"a document presented by the named person","id":"in-0->stage-1","outcome":"goes in","to":"stage-1","to_label":"The named reviewer"},{"from":"in-1","from_label":"the reviewer's signed decision","id":"in-1->stage-1","outcome":"goes in","to":"stage-1","to_label":"The named reviewer"},{"from":"stage-3","from_label":"Effect condition check","id":"stage-3->out-0","outcome":"results","to":"out-0","to_label":"a met or unmet condition for a specific effect"},{"from":"stage-3","from_label":"Effect condition check","id":"stage-3->out-1","outcome":"results","to":"out-1","to_label":"an entry in the evidence log"}],"lang":"en","nodes":[{"id":"stage-0","kind":"component","kind_name":"Step of the path","kind_text":"A step something else than this connector does.","label":"The presented document","outcomes":["then"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"The presented document","terminal":false,"unwired":[]},{"id":"stage-1","kind":"component","kind_name":"Step of the path","kind_text":"A step something else than this connector does.","label":"The named reviewer","outcomes":["then"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"The named reviewer","terminal":false,"unwired":[]},{"id":"stage-2","kind":"component","kind_name":"Step of the path","kind_text":"A step something else than this connector does.","label":"Reviewer signature check","outcomes":["then"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Reviewer signature check","terminal":false,"unwired":[]},{"id":"stage-3","kind":"attestation","kind_name":"The connector at work","kind_text":"The step of the path this very connector does.","label":"Effect condition check","outcomes":["then","results"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"Effect condition check","terminal":false,"unwired":[]},{"id":"stage-4","kind":"component","kind_name":"Step of the path","kind_text":"A step something else than this connector does.","label":"The plan's rule","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"The plan's rule","terminal":true,"unwired":[]},{"id":"in-0","kind":"branch","kind_name":"Comes in","kind_text":"What the connector receives.","label":"a document presented by the named person","outcomes":["goes in"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"a document presented by the named person","terminal":false,"unwired":[]},{"id":"in-1","kind":"branch","kind_name":"Comes in","kind_text":"What the connector receives.","label":"the reviewer's signed decision","outcomes":["goes in"],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"the reviewer's signed decision","terminal":false,"unwired":[]},{"id":"out-0","kind":"complete","kind_name":"Comes out","kind_text":"What the connector leaves or sends.","label":"a met or unmet condition for a specific effect","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"a met or unmet condition for a specific effect","terminal":true,"unwired":[]},{"id":"out-1","kind":"complete","kind_name":"Comes out","kind_text":"What the connector leaves or sends.","label":"an entry in the evidence log","outcomes":[],"source":"","source_url":"","status":"proposed","status_label":"proposed","sub":"an entry in the evidence log","terminal":true,"unwired":[]}],"plan":"connector-legal-document-verification","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "stage-0",
+      "from_label": "The presented document",
+      "id": "stage-0->stage-1",
+      "outcome": "then",
+      "to": "stage-1",
+      "to_label": "The named reviewer"
+    },
+    {
+      "from": "stage-1",
+      "from_label": "The named reviewer",
+      "id": "stage-1->stage-2",
+      "outcome": "then",
+      "to": "stage-2",
+      "to_label": "Reviewer signature check"
+    },
+    {
+      "from": "stage-2",
+      "from_label": "Reviewer signature check",
+      "id": "stage-2->stage-3",
+      "outcome": "then",
+      "to": "stage-3",
+      "to_label": "Effect condition check"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Effect condition check",
+      "id": "stage-3->stage-4",
+      "outcome": "then",
+      "to": "stage-4",
+      "to_label": "The plan's rule"
+    },
+    {
+      "from": "in-0",
+      "from_label": "a document presented by the named person",
+      "id": "in-0->stage-1",
+      "outcome": "goes in",
+      "to": "stage-1",
+      "to_label": "The named reviewer"
+    },
+    {
+      "from": "in-1",
+      "from_label": "the reviewer's signed decision",
+      "id": "in-1->stage-1",
+      "outcome": "goes in",
+      "to": "stage-1",
+      "to_label": "The named reviewer"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Effect condition check",
+      "id": "stage-3->out-0",
+      "outcome": "results",
+      "to": "out-0",
+      "to_label": "a met or unmet condition for a specific effect"
+    },
+    {
+      "from": "stage-3",
+      "from_label": "Effect condition check",
+      "id": "stage-3->out-1",
+      "outcome": "results",
+      "to": "out-1",
+      "to_label": "an entry in the evidence log"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "proposed": "proposed"
+    },
+    "links": 8,
+    "parts": 9,
+    "role": "explains",
+    "shared": true,
+    "status": "proposed",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "stage-0",
+      "kind": "component",
+      "kind_name": "Step of the path",
+      "kind_text": "A step something else than this connector does.",
+      "label": "The presented document",
+      "outcomes": [
+        "then"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "The presented document",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-1",
+      "kind": "component",
+      "kind_name": "Step of the path",
+      "kind_text": "A step something else than this connector does.",
+      "label": "The named reviewer",
+      "outcomes": [
+        "then"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "The named reviewer",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-2",
+      "kind": "component",
+      "kind_name": "Step of the path",
+      "kind_text": "A step something else than this connector does.",
+      "label": "Reviewer signature check",
+      "outcomes": [
+        "then"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Reviewer signature check",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-3",
+      "kind": "attestation",
+      "kind_name": "The connector at work",
+      "kind_text": "The step of the path this very connector does.",
+      "label": "Effect condition check",
+      "outcomes": [
+        "then",
+        "results"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Effect condition check",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "stage-4",
+      "kind": "component",
+      "kind_name": "Step of the path",
+      "kind_text": "A step something else than this connector does.",
+      "label": "The plan's rule",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "The plan's rule",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "in-0",
+      "kind": "branch",
+      "kind_name": "Comes in",
+      "kind_text": "What the connector receives.",
+      "label": "a document presented by the named person",
+      "outcomes": [
+        "goes in"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "a document presented by the named person",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "in-1",
+      "kind": "branch",
+      "kind_name": "Comes in",
+      "kind_text": "What the connector receives.",
+      "label": "the reviewer's signed decision",
+      "outcomes": [
+        "goes in"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "the reviewer's signed decision",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "out-0",
+      "kind": "complete",
+      "kind_name": "Comes out",
+      "kind_text": "What the connector leaves or sends.",
+      "label": "a met or unmet condition for a specific effect",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "a met or unmet condition for a specific effect",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "out-1",
+      "kind": "complete",
+      "kind_name": "Comes out",
+      "kind_text": "What the connector leaves or sends.",
+      "label": "an entry in the evidence log",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "an entry in the evidence log",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "connector-legal-document-verification",
+  "schema": "grand-finale.graph/v1"
+}

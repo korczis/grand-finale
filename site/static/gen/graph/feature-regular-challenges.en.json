@@ -1,1 +1,184 @@
-{"edges":[{"from":"rhythm","from_label":"You set how often you check in","id":"rhythm->ask","outcome":"cycle","to":"ask","to_label":"A request with a fresh code"},{"from":"ask","from_label":"A request with a fresh code","id":"ask->email","outcome":"sends","to":"email","to_label":"Email"},{"from":"ask","from_label":"A request with a fresh code","id":"ask->sms","outcome":"sends","to":"sms","to_label":"SMS"},{"from":"ask","from_label":"A request with a fresh code","id":"ask->git","outcome":"sends","to":"git","to_label":"A signed Git commit"},{"from":"email","from_label":"Email","id":"email->window","outcome":"code","to":"window","to_label":"Answering on one is enough"},{"from":"sms","from_label":"SMS","id":"sms->window","outcome":"code","to":"window","to_label":"Answering on one is enough"},{"from":"git","from_label":"A signed Git commit","id":"git->window","outcome":"signature","to":"window","to_label":"Answering on one is enough"}],"lang":"en","nodes":[{"id":"rhythm","kind":"schedule","kind_name":"The schedule","kind_text":"Opens every cycle on the recurrence it declares.","label":"You set how often you check in","outcomes":["cycle"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"You set how often you check in","terminal":false,"unwired":[]},{"id":"ask","kind":"challenge","kind_name":"A check-in request","kind_text":"Issues a fresh, cycle-bound challenge on the chosen channels.","label":"A request with a fresh code","outcomes":["sends"],"source":"","source_url":"","status":"simulated","status_label":"simulated","sub":"A request with a fresh code","terminal":false,"unwired":[]},{"id":"email","kind":"component","kind_name":"Channel","kind_text":"The way a challenge arrives and an answer leaves. Simulated in this release.","label":"Email","outcomes":["code"],"source":"","source_url":"","status":"simulated","status_label":"simulated","sub":"Email","terminal":false,"unwired":[]},{"id":"sms","kind":"component","kind_name":"Channel","kind_text":"The way a challenge arrives and an answer leaves. Simulated in this release.","label":"SMS","outcomes":["code"],"source":"","source_url":"","status":"simulated","status_label":"simulated","sub":"SMS","terminal":false,"unwired":[]},{"id":"git","kind":"component","kind_name":"Channel","kind_text":"The way a challenge arrives and an answer leaves. Simulated in this release.","label":"A signed Git commit","outcomes":["signature"],"source":"","source_url":"","status":"simulated","status_label":"simulated","sub":"A signed Git commit","terminal":false,"unwired":[]},{"id":"window","kind":"window","kind_name":"Time to reply","kind_text":"Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.","label":"Answering on one is enough","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Answering on one is enough","terminal":true,"unwired":[]}],"plan":"feature-regular-challenges","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "rhythm",
+      "from_label": "You set how often you check in",
+      "id": "rhythm->ask",
+      "outcome": "cycle",
+      "to": "ask",
+      "to_label": "A request with a fresh code"
+    },
+    {
+      "from": "ask",
+      "from_label": "A request with a fresh code",
+      "id": "ask->email",
+      "outcome": "sends",
+      "to": "email",
+      "to_label": "Email"
+    },
+    {
+      "from": "ask",
+      "from_label": "A request with a fresh code",
+      "id": "ask->sms",
+      "outcome": "sends",
+      "to": "sms",
+      "to_label": "SMS"
+    },
+    {
+      "from": "ask",
+      "from_label": "A request with a fresh code",
+      "id": "ask->git",
+      "outcome": "sends",
+      "to": "git",
+      "to_label": "A signed Git commit"
+    },
+    {
+      "from": "email",
+      "from_label": "Email",
+      "id": "email->window",
+      "outcome": "code",
+      "to": "window",
+      "to_label": "Answering on one is enough"
+    },
+    {
+      "from": "sms",
+      "from_label": "SMS",
+      "id": "sms->window",
+      "outcome": "code",
+      "to": "window",
+      "to_label": "Answering on one is enough"
+    },
+    {
+      "from": "git",
+      "from_label": "A signed Git commit",
+      "id": "git->window",
+      "outcome": "signature",
+      "to": "window",
+      "to_label": "Answering on one is enough"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core",
+      "simulated": "simulated"
+    },
+    "links": 7,
+    "parts": 6,
+    "role": "explains",
+    "shared": false,
+    "status": "simulated",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "rhythm",
+      "kind": "schedule",
+      "kind_name": "The schedule",
+      "kind_text": "Opens every cycle on the recurrence it declares.",
+      "label": "You set how often you check in",
+      "outcomes": [
+        "cycle"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "You set how often you check in",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "ask",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A request with a fresh code",
+      "outcomes": [
+        "sends"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "A request with a fresh code",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "email",
+      "kind": "component",
+      "kind_name": "Channel",
+      "kind_text": "The way a challenge arrives and an answer leaves. Simulated in this release.",
+      "label": "Email",
+      "outcomes": [
+        "code"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "Email",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "sms",
+      "kind": "component",
+      "kind_name": "Channel",
+      "kind_text": "The way a challenge arrives and an answer leaves. Simulated in this release.",
+      "label": "SMS",
+      "outcomes": [
+        "code"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "SMS",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "git",
+      "kind": "component",
+      "kind_name": "Channel",
+      "kind_text": "The way a challenge arrives and an answer leaves. Simulated in this release.",
+      "label": "A signed Git commit",
+      "outcomes": [
+        "signature"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "A signed Git commit",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Answering on one is enough",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Answering on one is enough",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-regular-challenges",
+  "schema": "grand-finale.graph/v1"
+}

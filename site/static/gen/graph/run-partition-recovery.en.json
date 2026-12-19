@@ -129,6 +129,25 @@
       "to_label": "Content handed over (simulated): the editor, the lawyer"
     }
   ],
+  "figure": {
+    "file": "crates/gf-engine/src/eval.rs",
+    "file_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+    "labels": {
+      "implemented": "implemented in the simulated core",
+      "simulated": "simulated"
+    },
+    "links": 16,
+    "parts": 17,
+    "role": "played",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "en",
   "nodes": [
     {

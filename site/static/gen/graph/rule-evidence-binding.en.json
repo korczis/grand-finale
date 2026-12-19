@@ -1,1 +1,243 @@
-{"edges":[{"from":"in","from_label":"Incoming evidence","id":"in->twice","outcome":"repeated","to":"twice","to_label":"Is the same entry here already?"},{"from":"in","from_label":"Incoming evidence","id":"in->nonce","outcome":"wrong challenge","to":"nonce","to_label":"The code is another challenge's"},{"from":"in","from_label":"Incoming evidence","id":"in->cycle","outcome":"wrong cycle","to":"cycle","to_label":"A reply from another cycle"},{"from":"in","from_label":"Incoming evidence","id":"in->signature","outcome":"wrong key","to":"signature","to_label":"The signature does not match"},{"from":"in","from_label":"Incoming evidence","id":"in->code","outcome":"mistyped","to":"code","to_label":"The typed code is wrong"},{"from":"twice","from_label":"Is the same entry here already?","id":"twice->once","outcome":"yes","to":"once","to_label":"Counted only once"},{"from":"nonce","from_label":"The code is another challenge's","id":"nonce->out","outcome":"reject","to":"out","to_label":"Rejected, with the reason"},{"from":"cycle","from_label":"A reply from another cycle","id":"cycle->out","outcome":"reject","to":"out","to_label":"Rejected, with the reason"},{"from":"signature","from_label":"The signature does not match","id":"signature->out","outcome":"reject","to":"out","to_label":"Rejected, with the reason"},{"from":"code","from_label":"The typed code is wrong","id":"code->out","outcome":"reject","to":"out","to_label":"Rejected, with the reason"}],"lang":"en","nodes":[{"id":"in","kind":"challenge","kind_name":"A check-in request","kind_text":"Issues a fresh, cycle-bound challenge on the chosen channels.","label":"Incoming evidence","outcomes":["repeated","wrong challenge","wrong cycle","wrong key","mistyped"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Incoming evidence","terminal":false,"unwired":[]},{"id":"twice","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"Is the same entry here already?","outcomes":["yes"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"Is the same entry here already?","terminal":false,"unwired":[]},{"id":"nonce","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"The code is another challenge's","outcomes":["reject"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The code is another challenge's","terminal":false,"unwired":[]},{"id":"cycle","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"A reply from another cycle","outcomes":["reject"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"A reply from another cycle","terminal":false,"unwired":[]},{"id":"signature","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"The signature does not match","outcomes":["reject"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The signature does not match","terminal":false,"unwired":[]},{"id":"code","kind":"branch","kind_name":"Check","kind_text":"A question the plan answers before it goes on.","label":"The typed code is wrong","outcomes":["reject"],"source":"crates/gf-model/src/evidence.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The typed code is wrong","terminal":false,"unwired":[]},{"id":"out","kind":"pause","kind_name":"Pause","kind_text":"Stops the plan safely until a new authorized revision.","label":"Rejected, with the reason","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Rejected, with the reason","terminal":true,"unwired":[]},{"id":"once","kind":"complete","kind_name":"End of the cycle","kind_text":"Closes the cycle: confirmed resets the miss counter, missed increments it.","label":"Counted only once","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Counted only once","terminal":true,"unwired":[]}],"plan":"rule-evidence-binding","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "in",
+      "from_label": "Incoming evidence",
+      "id": "in->twice",
+      "outcome": "repeated",
+      "to": "twice",
+      "to_label": "Is the same entry here already?"
+    },
+    {
+      "from": "in",
+      "from_label": "Incoming evidence",
+      "id": "in->nonce",
+      "outcome": "wrong challenge",
+      "to": "nonce",
+      "to_label": "The code is another challenge's"
+    },
+    {
+      "from": "in",
+      "from_label": "Incoming evidence",
+      "id": "in->cycle",
+      "outcome": "wrong cycle",
+      "to": "cycle",
+      "to_label": "A reply from another cycle"
+    },
+    {
+      "from": "in",
+      "from_label": "Incoming evidence",
+      "id": "in->signature",
+      "outcome": "wrong key",
+      "to": "signature",
+      "to_label": "The signature does not match"
+    },
+    {
+      "from": "in",
+      "from_label": "Incoming evidence",
+      "id": "in->code",
+      "outcome": "mistyped",
+      "to": "code",
+      "to_label": "The typed code is wrong"
+    },
+    {
+      "from": "twice",
+      "from_label": "Is the same entry here already?",
+      "id": "twice->once",
+      "outcome": "yes",
+      "to": "once",
+      "to_label": "Counted only once"
+    },
+    {
+      "from": "nonce",
+      "from_label": "The code is another challenge's",
+      "id": "nonce->out",
+      "outcome": "reject",
+      "to": "out",
+      "to_label": "Rejected, with the reason"
+    },
+    {
+      "from": "cycle",
+      "from_label": "A reply from another cycle",
+      "id": "cycle->out",
+      "outcome": "reject",
+      "to": "out",
+      "to_label": "Rejected, with the reason"
+    },
+    {
+      "from": "signature",
+      "from_label": "The signature does not match",
+      "id": "signature->out",
+      "outcome": "reject",
+      "to": "out",
+      "to_label": "Rejected, with the reason"
+    },
+    {
+      "from": "code",
+      "from_label": "The typed code is wrong",
+      "id": "code->out",
+      "outcome": "reject",
+      "to": "out",
+      "to_label": "Rejected, with the reason"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 10,
+    "parts": 8,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "in",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "Incoming evidence",
+      "outcomes": [
+        "repeated",
+        "wrong challenge",
+        "wrong cycle",
+        "wrong key",
+        "mistyped"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Incoming evidence",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "twice",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "Is the same entry here already?",
+      "outcomes": [
+        "yes"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Is the same entry here already?",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "nonce",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "The code is another challenge's",
+      "outcomes": [
+        "reject"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The code is another challenge's",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "cycle",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "A reply from another cycle",
+      "outcomes": [
+        "reject"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A reply from another cycle",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "signature",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "The signature does not match",
+      "outcomes": [
+        "reject"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The signature does not match",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "code",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "The typed code is wrong",
+      "outcomes": [
+        "reject"
+      ],
+      "source": "crates/gf-model/src/evidence.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evidence.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The typed code is wrong",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "out",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "Rejected, with the reason",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Rejected, with the reason",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "once",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "Counted only once",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Counted only once",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "rule-evidence-binding",
+  "schema": "grand-finale.graph/v1"
+}

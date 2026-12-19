@@ -33,6 +33,25 @@
       "to_label": "Threshold key custody (ADR 0009)"
     }
   ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core",
+      "proposed": "proposed"
+    },
+    "links": 4,
+    "parts": 8,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "en",
   "nodes": [
     {

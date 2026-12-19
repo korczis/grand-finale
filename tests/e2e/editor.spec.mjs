@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, ROOT, expect, siteText, test, widerFont } from './fixtures.mjs';
+import { BASE, ROOT, choosePart, expect, siteText, test, widerFont } from './fixtures.mjs';
 
 const KEY = 'grand-finale.editor.plan/v1';
 
@@ -210,19 +210,19 @@ for (const lang of ['cs', 'en']) {
   });
 }
 
-// The editor's graph: the engine's projection of the plan being edited, with its text version, and
+// The editor's graph: the engine's projection of the plan being edited, with its tree of parts, and
 // a way from a drawn step to its field and back.
 test('the graph follows the plan, leads to a field and keeps the last readable version', async ({ page }) => {
   await openEditor(page);
   const figure = page.locator('[data-editor=graph] figure');
   await figure.scrollIntoViewIfNeeded();
   await expect(figure).toHaveAttribute('data-dir', /RIGHT|DOWN/);
-  const text = figure.locator('[data-graph-live]');
-  await figure.locator('[data-graph-text] summary').click();
+  const editor = page.locator('[data-editor=graph]');
+  const text = editor.locator('[data-parts-live]');
   await expect(text).toContainText('7 days to answer');
 
-  // From the drawing to the field, and the field's step marked in the drawing.
-  await text.getByRole('button', { name: /7 days to answer/ }).click();
+  // From the tree to the drawing and on to the field, and the field's step marked in the drawing.
+  await choosePart(editor, /7 days to answer/);
   await expect(figure.locator('[data-graph-inspector]')).toContainText('7 days to answer');
   await figure.locator('[data-graph-edit]').click();
   await expect(page.locator('[data-field="window.duration"]')).toBeFocused();
@@ -235,7 +235,7 @@ test('the graph follows the plan, leads to a field and keeps the last readable v
   await expect(figure.locator('[data-graph-inspector]')).toBeHidden();
 
   // An edit redraws the step, its text and the open inspector, and drops the older path.
-  await text.getByRole('button', { name: /7 days to answer/ }).click();
+  await choosePart(editor, /7 days to answer/);
   await page.locator('[data-field="window.duration"]').fill('9d');
   await page.locator('[data-field="window.duration"]').press('Enter');
   await expect(text).toContainText('9 days to answer');
@@ -549,7 +549,7 @@ test('findings are marked in the drawing at the step, the outcome and the connec
   await openGraph(page);
   const marked = (kind) => canvas(page, `cy.elements('.${kind}').map((x) => x.data('edge') || x.id()).sort()`);
   const figure = page.locator('[data-editor=graph] figure');
-  const said = figure.locator('[data-graph-live] [data-found]');
+  const said = page.locator('[data-editor=graph] [data-parts-live] [data-found]');
   expect(await marked('bad')).toEqual([]);
   expect(await marked('warn')).toEqual([]);
 
@@ -562,9 +562,8 @@ test('findings are marked in the drawing at the step, the outcome and the connec
   // The mark is a shape too, not only a colour: a double border on a step, a diamond at an outcome.
   expect(await canvas(page, "cy.$id('release').style('border-style')")).toBe('double');
   expect(await canvas(page, "cy.nodes('.port.bad').map((n) => n.style('shape'))")).toEqual(['diamond']);
-  await figure.locator('[data-graph-text] summary').click();
   await expect(said.filter({ hasText: 'Fix: A route to the effect skips one of the safeguards' })).toHaveCount(1);
-  await figure.locator('[data-graph-live]').getByRole('button', { name: /^A pre-approved effect/ }).click();
+  await choosePart(page.locator('[data-editor=graph]'), /^A pre-approved effect/);
   await expect(figure.locator('[data-graph-inspector] [data-found=bad]')).toContainText('A route to the effect skips one of the safeguards');
 
   // An outcome that leads nowhere is marked at its port, a leftover connection on its line.
@@ -720,9 +719,8 @@ test('a connection is made without drawing, and one that changes nothing keeps t
   const figure = await openGraph(page);
   const auth = page.locator('[data-editor=auth]');
   const prompt = figure.locator('[data-graph-wiring]');
-  const text = figure.locator('[data-graph-live]');
-  await figure.locator('[data-graph-text] summary').click();
-  const choose = (name) => text.getByRole('button', { name }).click();
+  // The steps are chosen in the tree of parts beside the drawing, without touching the drawing.
+  const choose = (name) => choosePart(page.locator('[data-editor=graph]'), name);
   await choose(/^Friends are asked/);
   const start = figure.locator('[data-graph-wire=collected]');
   await start.click();
@@ -740,7 +738,7 @@ test('a connection is made without drawing, and one that changes nothing keeps t
 
   // Where it already leads: the plan and its signature stay.
   await start.click();
-  await text.locator('button').filter({ hasText: /^Friends agree/ }).click();
+  await choose(/^Friends agree/);
   await expect(prompt).toBeEmpty();
   await expect(auth).toHaveText('valid');
   await expect(page.locator('[data-editor=undo]')).toBeDisabled();
@@ -755,8 +753,7 @@ test('a connection is made without drawing, and one that changes nothing keeps t
 
 test('a step chosen before the way out appears is connected without an error', async ({ page }) => {
   const figure = await openGraph(page);
-  await figure.locator('[data-graph-text] summary').click();
-  await figure.locator('[data-graph-live]').getByRole('button', { name: /^Friends are asked/ }).click();
+  await choosePart(page.locator('[data-editor=graph]'), /^Friends are asked/);
   await figure.locator('[data-graph-wire=collected]').evaluate((ask) => {
     ask.click();
     document.querySelector('[data-editor=graph] [x-ref=canvas]').__gf.cy.$id('release').emit('tap');
@@ -772,8 +769,7 @@ test('on a phone a connection is asked for in a readable box and nothing reaches
   await expect(page.locator('[data-editor=scenario] option')).not.toHaveCount(0);
   const past = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(await past(), 'the scenarios are loaded, whose long names set the width of their list').toBe(0);
-  await figure.locator('[data-graph-text] summary').click();
-  await figure.locator('[data-graph-live]').getByRole('button', { name: /^Time to reply/ }).click();
+  await choosePart(page.locator('[data-editor=graph]'), /^Time to reply/);
   const start = figure.locator('[data-graph-wire=elapsed]');
   const code = await start.locator('code').evaluate((c) => c.getClientRects().length && c.offsetHeight / parseFloat(getComputedStyle(c).lineHeight));
   expect(code, 'the code stays on one line').toBeLessThan(1.5);

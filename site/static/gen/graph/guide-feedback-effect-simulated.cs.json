@@ -1,1 +1,143 @@
-{"edges":[{"from":"step-coordination-ack","from_label":"Server plánu potvrzuje stejný stav (server A)","id":"step-coordination-ack->step-coordination-agreed","outcome":"+10d1h","to":"step-coordination-agreed","to_label":"Servery plánu se shodly, běží ochranná lhůta"},{"from":"step-coordination-agreed","from_label":"Servery plánu se shodly, běží ochranná lhůta","id":"step-coordination-agreed->step-effect-simulated-release","outcome":"+11d1h","to":"step-effect-simulated-release","to_label":"Simulovaný účinek (nic se neodešle)"},{"from":"page","from_label":"Simulovaný účinek","id":"page->step-effect-simulated-release","outcome":"tady","to":"step-effect-simulated-release","to_label":"Simulovaný účinek (nic se neodešle)"},{"from":"step-effect-simulated-release","from_label":"Simulovaný účinek (nic se neodešle)","id":"step-effect-simulated-release->end-effected","outcome":"konec","to":"end-effected","to_label":"Dojde k předání (simulace)"}],"lang":"cs","nodes":[{"id":"page","kind":"attestation","kind_name":"Tato stránka","kind_text":"Kde v průběhu plánu se to, o čem stránka píše, objeví.","label":"Simulovaný účinek","outcomes":["tady"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Simulovaný účinek","terminal":false,"unwired":[]},{"id":"step-coordination-ack","kind":"action","kind_name":"Předem schválený účinek","kind_text":"Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.","label":"Server plánu potvrzuje stejný stav (server A)","outcomes":["+10d1h"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Server plánu potvrzuje stejný stav (server A)","terminal":false,"unwired":[]},{"id":"step-coordination-agreed","kind":"action","kind_name":"Předem schválený účinek","kind_text":"Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.","label":"Servery plánu se shodly, běží ochranná lhůta","outcomes":["+11d1h"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Servery plánu se shodly, běží ochranná lhůta","terminal":false,"unwired":[]},{"id":"step-effect-simulated-release","kind":"action","kind_name":"Předem schválený účinek","kind_text":"Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.","label":"Simulovaný účinek (nic se neodešle)","outcomes":["konec"],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Simulovaný účinek (nic se neodešle)","terminal":false,"unwired":[]},{"id":"end-effected","kind":"effect","kind_name":"Účinek","kind_text":"Co by plán způsobil. V tomto vydání jen simulace.","label":"Dojde k předání (simulace)","outcomes":[],"source":"","source_url":"","status":"simulated","status_label":"simulováno","sub":"Dojde k předání (simulace)","terminal":true,"unwired":[]}],"plan":"guide-feedback-effect-simulated","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "step-coordination-ack",
+      "from_label": "Server plánu potvrzuje stejný stav (server A)",
+      "id": "step-coordination-ack->step-coordination-agreed",
+      "outcome": "+10d1h",
+      "to": "step-coordination-agreed",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "step-coordination-agreed",
+      "from_label": "Servery plánu se shodly, běží ochranná lhůta",
+      "id": "step-coordination-agreed->step-effect-simulated-release",
+      "outcome": "+11d1h",
+      "to": "step-effect-simulated-release",
+      "to_label": "Simulovaný účinek (nic se neodešle)"
+    },
+    {
+      "from": "page",
+      "from_label": "Simulovaný účinek",
+      "id": "page->step-effect-simulated-release",
+      "outcome": "tady",
+      "to": "step-effect-simulated-release",
+      "to_label": "Simulovaný účinek (nic se neodešle)"
+    },
+    {
+      "from": "step-effect-simulated-release",
+      "from_label": "Simulovaný účinek (nic se neodešle)",
+      "id": "step-effect-simulated-release->end-effected",
+      "outcome": "konec",
+      "to": "end-effected",
+      "to_label": "Dojde k předání (simulace)"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře",
+      "simulated": "simulováno"
+    },
+    "links": 4,
+    "parts": 5,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "Tato stránka",
+      "kind_text": "Kde v průběhu plánu se to, o čem stránka píše, objeví.",
+      "label": "Simulovaný účinek",
+      "outcomes": [
+        "tady"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Simulovaný účinek",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-coordination-ack",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Server plánu potvrzuje stejný stav (server A)",
+      "outcomes": [
+        "+10d1h"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Server plánu potvrzuje stejný stav (server A)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-coordination-agreed",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Servery plánu se shodly, běží ochranná lhůta",
+      "outcomes": [
+        "+11d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Servery plánu se shodly, běží ochranná lhůta",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-effect-simulated-release",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Simulovaný účinek (nic se neodešle)",
+      "outcomes": [
+        "konec"
+      ],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Simulovaný účinek (nic se neodešle)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-effected",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Dojde k předání (simulace)",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Dojde k předání (simulace)",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-feedback-effect-simulated",
+  "schema": "grand-finale.graph/v1"
+}

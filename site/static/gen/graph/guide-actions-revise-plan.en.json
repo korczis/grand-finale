@@ -1,1 +1,142 @@
-{"edges":[{"from":"step-rhai-policy-cautious-threshold","from_label":"The policy set how many friends must agree","id":"step-rhai-policy-cautious-threshold->step-quorum-unmet","outcome":"+26d","to":"step-quorum-unmet","to_label":"The friends' quorum is not met"},{"from":"step-quorum-unmet","from_label":"The friends' quorum is not met","id":"step-quorum-unmet->step-pause-declared","outcome":"+26d","to":"step-pause-declared","to_label":"The plan pauses"},{"from":"page","from_label":"Revise a plan","id":"page->step-pause-declared","outcome":"here","to":"step-pause-declared","to_label":"The plan pauses"},{"from":"step-pause-declared","from_label":"The plan pauses","id":"step-pause-declared->end-paused","outcome":"end","to":"end-paused","to_label":"The system stops and waits for a person"}],"lang":"en","nodes":[{"id":"page","kind":"attestation","kind_name":"This page","kind_text":"Where in a run the subject of this page appears.","label":"Revise a plan","outcomes":["here"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Revise a plan","terminal":false,"unwired":[]},{"id":"step-rhai-policy-cautious-threshold","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"The policy set how many friends must agree","outcomes":["+26d"],"source":"crates/gf-engine/src/policy.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The policy set how many friends must agree","terminal":false,"unwired":[]},{"id":"step-quorum-unmet","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"The friends' quorum is not met","outcomes":["+26d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The friends' quorum is not met","terminal":false,"unwired":[]},{"id":"step-pause-declared","kind":"pause","kind_name":"Pause","kind_text":"Stops the plan safely until a new authorized revision.","label":"The plan pauses","outcomes":["end"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The plan pauses","terminal":false,"unwired":[]},{"id":"end-paused","kind":"pause","kind_name":"Pause","kind_text":"Stops the plan safely until a new authorized revision.","label":"The system stops and waits for a person","outcomes":[],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The system stops and waits for a person","terminal":true,"unwired":[]}],"plan":"guide-actions-revise-plan","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "step-rhai-policy-cautious-threshold",
+      "from_label": "The policy set how many friends must agree",
+      "id": "step-rhai-policy-cautious-threshold->step-quorum-unmet",
+      "outcome": "+26d",
+      "to": "step-quorum-unmet",
+      "to_label": "The friends' quorum is not met"
+    },
+    {
+      "from": "step-quorum-unmet",
+      "from_label": "The friends' quorum is not met",
+      "id": "step-quorum-unmet->step-pause-declared",
+      "outcome": "+26d",
+      "to": "step-pause-declared",
+      "to_label": "The plan pauses"
+    },
+    {
+      "from": "page",
+      "from_label": "Revise a plan",
+      "id": "page->step-pause-declared",
+      "outcome": "here",
+      "to": "step-pause-declared",
+      "to_label": "The plan pauses"
+    },
+    {
+      "from": "step-pause-declared",
+      "from_label": "The plan pauses",
+      "id": "step-pause-declared->end-paused",
+      "outcome": "end",
+      "to": "end-paused",
+      "to_label": "The system stops and waits for a person"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core"
+    },
+    "links": 4,
+    "parts": 5,
+    "role": "explains",
+    "shared": true,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "This page",
+      "kind_text": "Where in a run the subject of this page appears.",
+      "label": "Revise a plan",
+      "outcomes": [
+        "here"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Revise a plan",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-rhai-policy-cautious-threshold",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "The policy set how many friends must agree",
+      "outcomes": [
+        "+26d"
+      ],
+      "source": "crates/gf-engine/src/policy.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The policy set how many friends must agree",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-quorum-unmet",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "The friends' quorum is not met",
+      "outcomes": [
+        "+26d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The friends' quorum is not met",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-pause-declared",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "The plan pauses",
+      "outcomes": [
+        "end"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan pauses",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-paused",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "The system stops and waits for a person",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The system stops and waits for a person",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-actions-revise-plan",
+  "schema": "grand-finale.graph/v1"
+}

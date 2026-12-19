@@ -1,1 +1,218 @@
-{"edges":[{"from":"step-rhai-policy-escalate-grace-hours","from_label":"The policy set how long to wait for friends","id":"step-rhai-policy-escalate-grace-hours->step-attestation-escalated","outcome":"+7d","to":"step-attestation-escalated","to_label":"Registered friends asked"},{"from":"step-attestation-escalated","from_label":"Registered friends asked","id":"step-attestation-escalated->step-attestation-no-contact","outcome":"+8d","to":"step-attestation-no-contact","to_label":"A friend attests: no contact (Ana)"},{"from":"page","from_label":"Attest no contact","id":"page->step-attestation-no-contact","outcome":"here","to":"step-attestation-no-contact","to_label":"A friend attests: no contact (Ana)"},{"from":"step-attestation-no-contact","from_label":"A friend attests: no contact (Ana)","id":"step-attestation-no-contact->step-attestation-collected","outcome":"+10d","to":"step-attestation-collected","to_label":"The friends' window ends"},{"from":"step-attestation-collected","from_label":"The friends' window ends","id":"step-attestation-collected->step-rhai-policy-escalate-threshold","outcome":"+10d","to":"step-rhai-policy-escalate-threshold","to_label":"The policy set how many friends must agree"},{"from":"step-rhai-policy-escalate-threshold","from_label":"The policy set how many friends must agree","id":"step-rhai-policy-escalate-threshold->step-quorum-met","outcome":"+10d","to":"step-quorum-met","to_label":"The friends' quorum is met"},{"from":"step-quorum-met","from_label":"The friends' quorum is met","id":"step-quorum-met->end-effected","outcome":"end","to":"end-effected","to_label":"The handover happens (simulated)"}],"lang":"en","nodes":[{"id":"page","kind":"attestation","kind_name":"This page","kind_text":"Where in a run the subject of this page appears.","label":"Attest no contact","outcomes":["here"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Attest no contact","terminal":false,"unwired":[]},{"id":"step-rhai-policy-escalate-grace-hours","kind":"attestation","kind_name":"Friends are asked","kind_text":"Escalates to registered friends and collects their signed attestations.","label":"The policy set how long to wait for friends","outcomes":["+7d"],"source":"crates/gf-engine/src/policy.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The policy set how long to wait for friends","terminal":false,"unwired":[]},{"id":"step-attestation-escalated","kind":"attestation","kind_name":"Friends are asked","kind_text":"Escalates to registered friends and collects their signed attestations.","label":"Registered friends asked","outcomes":["+8d"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"Registered friends asked","terminal":false,"unwired":[]},{"id":"step-attestation-no-contact","kind":"attestation","kind_name":"Friends are asked","kind_text":"Escalates to registered friends and collects their signed attestations.","label":"A friend attests: no contact (Ana)","outcomes":["+10d"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"A friend attests: no contact (Ana)","terminal":false,"unwired":[]},{"id":"step-attestation-collected","kind":"attestation","kind_name":"Friends are asked","kind_text":"Escalates to registered friends and collects their signed attestations.","label":"The friends' window ends","outcomes":["+10d"],"source":"","source_url":"","status":"implemented","status_label":"implemented in the simulated core","sub":"The friends' window ends","terminal":false,"unwired":[]},{"id":"step-rhai-policy-escalate-threshold","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"The policy set how many friends must agree","outcomes":["+10d"],"source":"crates/gf-engine/src/policy.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The policy set how many friends must agree","terminal":false,"unwired":[]},{"id":"step-quorum-met","kind":"quorum","kind_name":"Friends agree","kind_text":"As many distinct friends as the plan asks for attested no contact.","label":"The friends' quorum is met","outcomes":["end"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implemented in the simulated core","sub":"The friends' quorum is met","terminal":false,"unwired":[]},{"id":"end-effected","kind":"effect","kind_name":"Effect","kind_text":"What the plan would cause. Only simulated in this release.","label":"The handover happens (simulated)","outcomes":[],"source":"","source_url":"","status":"simulated","status_label":"simulated","sub":"The handover happens (simulated)","terminal":true,"unwired":[]}],"plan":"guide-actions-attest-no-contact","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "step-rhai-policy-escalate-grace-hours",
+      "from_label": "The policy set how long to wait for friends",
+      "id": "step-rhai-policy-escalate-grace-hours->step-attestation-escalated",
+      "outcome": "+7d",
+      "to": "step-attestation-escalated",
+      "to_label": "Registered friends asked"
+    },
+    {
+      "from": "step-attestation-escalated",
+      "from_label": "Registered friends asked",
+      "id": "step-attestation-escalated->step-attestation-no-contact",
+      "outcome": "+8d",
+      "to": "step-attestation-no-contact",
+      "to_label": "A friend attests: no contact (Ana)"
+    },
+    {
+      "from": "page",
+      "from_label": "Attest no contact",
+      "id": "page->step-attestation-no-contact",
+      "outcome": "here",
+      "to": "step-attestation-no-contact",
+      "to_label": "A friend attests: no contact (Ana)"
+    },
+    {
+      "from": "step-attestation-no-contact",
+      "from_label": "A friend attests: no contact (Ana)",
+      "id": "step-attestation-no-contact->step-attestation-collected",
+      "outcome": "+10d",
+      "to": "step-attestation-collected",
+      "to_label": "The friends' window ends"
+    },
+    {
+      "from": "step-attestation-collected",
+      "from_label": "The friends' window ends",
+      "id": "step-attestation-collected->step-rhai-policy-escalate-threshold",
+      "outcome": "+10d",
+      "to": "step-rhai-policy-escalate-threshold",
+      "to_label": "The policy set how many friends must agree"
+    },
+    {
+      "from": "step-rhai-policy-escalate-threshold",
+      "from_label": "The policy set how many friends must agree",
+      "id": "step-rhai-policy-escalate-threshold->step-quorum-met",
+      "outcome": "+10d",
+      "to": "step-quorum-met",
+      "to_label": "The friends' quorum is met"
+    },
+    {
+      "from": "step-quorum-met",
+      "from_label": "The friends' quorum is met",
+      "id": "step-quorum-met->end-effected",
+      "outcome": "end",
+      "to": "end-effected",
+      "to_label": "The handover happens (simulated)"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implemented in the simulated core",
+      "simulated": "simulated"
+    },
+    "links": 7,
+    "parts": 8,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "page",
+      "kind": "attestation",
+      "kind_name": "This page",
+      "kind_text": "Where in a run the subject of this page appears.",
+      "label": "Attest no contact",
+      "outcomes": [
+        "here"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Attest no contact",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-rhai-policy-escalate-grace-hours",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "The policy set how long to wait for friends",
+      "outcomes": [
+        "+7d"
+      ],
+      "source": "crates/gf-engine/src/policy.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The policy set how long to wait for friends",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-attestation-escalated",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "Registered friends asked",
+      "outcomes": [
+        "+8d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Registered friends asked",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-attestation-no-contact",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "A friend attests: no contact (Ana)",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A friend attests: no contact (Ana)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-attestation-collected",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "The friends' window ends",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The friends' window ends",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-rhai-policy-escalate-threshold",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "The policy set how many friends must agree",
+      "outcomes": [
+        "+10d"
+      ],
+      "source": "crates/gf-engine/src/policy.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The policy set how many friends must agree",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "step-quorum-met",
+      "kind": "quorum",
+      "kind_name": "Friends agree",
+      "kind_text": "As many distinct friends as the plan asks for attested no contact.",
+      "label": "The friends' quorum is met",
+      "outcomes": [
+        "end"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The friends' quorum is met",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "end-effected",
+      "kind": "effect",
+      "kind_name": "Effect",
+      "kind_text": "What the plan would cause. Only simulated in this release.",
+      "label": "The handover happens (simulated)",
+      "outcomes": [],
+      "source": "",
+      "source_url": "",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "The handover happens (simulated)",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "guide-actions-attest-no-contact",
+  "schema": "grand-finale.graph/v1"
+}

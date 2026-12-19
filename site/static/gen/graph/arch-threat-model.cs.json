@@ -33,6 +33,25 @@
       "to_label": "Prahová úschova klíčů (ADR 0009)"
     }
   ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře",
+      "proposed": "navrženo"
+    },
+    "links": 4,
+    "parts": 8,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
   "lang": "cs",
   "nodes": [
     {

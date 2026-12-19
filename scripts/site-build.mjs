@@ -55,6 +55,7 @@ run('node', ['--test', 'scripts/front-matter.test.mjs']);
 run('node', ['scripts/front-matter.mjs']);
 run('node', ['scripts/typography.mjs', '--check']);
 run('node', ['scripts/containers.mjs']);
+run('node', ['scripts/composition.mjs']);
 run('cargo', ['build', '--locked', '-p', 'gf-wasm', '--profile', 'wasm', '--target', 'wasm32-unknown-unknown']);
 fs.mkdirSync(path.join(SITE, 'static/wasm'), { recursive: true });
 fs.copyFileSync(path.join(process.env.CARGO_TARGET_DIR || path.join(ROOT, 'target'), 'wasm32-unknown-unknown/wasm/gf_wasm.wasm'), path.join(SITE, 'static/wasm/gf_wasm.wasm'));

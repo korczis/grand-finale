@@ -1,1 +1,185 @@
-{"edges":[{"from":"quiet","from_label":"Ověřené mlčení","id":"quiet->first","outcome":"požádat","to":"first","to_label":"1. čas pro přátele"},{"from":"first","from_label":"1. čas pro přátele","id":"first->second","outcome":"dost přátel","to":"second","to_label":"2. souhlas serverů"},{"from":"second","from_label":"2. souhlas serverů","id":"second->third","outcome":"čekat","to":"third","to_label":"3. ochranná lhůta"},{"from":"third","from_label":"3. ochranná lhůta","id":"third->act","outcome":"uplyne","to":"act","to_label":"Teprve teď účinek"},{"from":"first","from_label":"1. čas pro přátele","id":"first->you","outcome":"ozveš se","to":"you","to_label":"Kdykoli se ozveš: stop"},{"from":"second","from_label":"2. souhlas serverů","id":"second->you","outcome":"ozveš se","to":"you","to_label":"Kdykoli se ozveš: stop"},{"from":"third","from_label":"3. ochranná lhůta","id":"third->you","outcome":"ozveš se","to":"you","to_label":"Kdykoli se ozveš: stop"}],"lang":"cs","nodes":[{"id":"quiet","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"Ověřené mlčení","outcomes":["požádat"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Ověřené mlčení","terminal":false,"unwired":[]},{"id":"first","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"1. čas pro přátele","outcomes":["dost přátel","ozveš se"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"1. čas pro přátele","terminal":false,"unwired":[]},{"id":"second","kind":"component","kind_name":"Součást","kind_text":"Kód, který něco počítá nebo ověřuje.","label":"2. souhlas serverů","outcomes":["čekat","ozveš se"],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"simulated","status_label":"simulováno","sub":"2. souhlas serverů","terminal":false,"unwired":[]},{"id":"third","kind":"window","kind_name":"Čas na odpověď","kind_text":"Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.","label":"3. ochranná lhůta","outcomes":["uplyne","ozveš se"],"source":"","source_url":"","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"3. ochranná lhůta","terminal":false,"unwired":[]},{"id":"act","kind":"effect","kind_name":"Účinek","kind_text":"Co by plán způsobil. V tomto vydání jen simulace.","label":"Teprve teď účinek","outcomes":[],"source":"crates/gf-model/src/validate.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs","status":"simulated","status_label":"simulováno","sub":"Teprve teď účinek","terminal":true,"unwired":[]},{"id":"you","kind":"complete","kind_name":"Konec cyklu","kind_text":"Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.","label":"Kdykoli se ozveš: stop","outcomes":[],"source":"crates/gf-engine/src/eval.rs","source_url":"https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs","status":"implemented","status_label":"implementováno v simulovaném jádře","sub":"Kdykoli se ozveš: stop","terminal":true,"unwired":[]}],"plan":"feature-escalation-grace","schema":"grand-finale.graph/v1"}
+{
+  "edges": [
+    {
+      "from": "quiet",
+      "from_label": "Ověřené mlčení",
+      "id": "quiet->first",
+      "outcome": "požádat",
+      "to": "first",
+      "to_label": "1. čas pro přátele"
+    },
+    {
+      "from": "first",
+      "from_label": "1. čas pro přátele",
+      "id": "first->second",
+      "outcome": "dost přátel",
+      "to": "second",
+      "to_label": "2. souhlas serverů"
+    },
+    {
+      "from": "second",
+      "from_label": "2. souhlas serverů",
+      "id": "second->third",
+      "outcome": "čekat",
+      "to": "third",
+      "to_label": "3. ochranná lhůta"
+    },
+    {
+      "from": "third",
+      "from_label": "3. ochranná lhůta",
+      "id": "third->act",
+      "outcome": "uplyne",
+      "to": "act",
+      "to_label": "Teprve teď účinek"
+    },
+    {
+      "from": "first",
+      "from_label": "1. čas pro přátele",
+      "id": "first->you",
+      "outcome": "ozveš se",
+      "to": "you",
+      "to_label": "Kdykoli se ozveš: stop"
+    },
+    {
+      "from": "second",
+      "from_label": "2. souhlas serverů",
+      "id": "second->you",
+      "outcome": "ozveš se",
+      "to": "you",
+      "to_label": "Kdykoli se ozveš: stop"
+    },
+    {
+      "from": "third",
+      "from_label": "3. ochranná lhůta",
+      "id": "third->you",
+      "outcome": "ozveš se",
+      "to": "you",
+      "to_label": "Kdykoli se ozveš: stop"
+    }
+  ],
+  "figure": {
+    "file": "",
+    "file_url": "",
+    "labels": {
+      "implemented": "implementováno v simulovaném jádře",
+      "simulated": "simulováno"
+    },
+    "links": 7,
+    "parts": 6,
+    "role": "explains",
+    "shared": false,
+    "status": "implemented",
+    "view": "graph",
+    "views": [
+      "graph",
+      "tree",
+      "table"
+    ]
+  },
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "quiet",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Ověřené mlčení",
+      "outcomes": [
+        "požádat"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ověřené mlčení",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "first",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "1. čas pro přátele",
+      "outcomes": [
+        "dost přátel",
+        "ozveš se"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "1. čas pro přátele",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "second",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "2. souhlas serverů",
+      "outcomes": [
+        "čekat",
+        "ozveš se"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "2. souhlas serverů",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "third",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "3. ochranná lhůta",
+      "outcomes": [
+        "uplyne",
+        "ozveš se"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "3. ochranná lhůta",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "act",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Teprve teď účinek",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Teprve teď účinek",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "you",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Kdykoli se ozveš: stop",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Kdykoli se ozveš: stop",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "feature-escalation-grace",
+  "schema": "grand-finale.graph/v1"
+}

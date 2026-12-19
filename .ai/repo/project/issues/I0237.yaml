@@ -1,0 +1,36 @@
+id: I0237
+milestone: M008
+title: "What a thing consists of and how its parts connect is one compact component with switchable views"
+slug: composition-views
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every page that shows parts and their connections shows them through one data-driven component, site/templates/gf/parts/composition.html, that offers views of the same grand-finale.graph/v1 projection (the drawing, a tree and a table), says a status once for the whole figure, keeps the chosen view in the URL per figure, and opens in the compact view its page kind's data chooses; the projection reaches it through one Rust trait in xtask."
+why: "The owner, 2026-12-19, about https://korczis.github.io/grand-finale/architektura/model-planu/ and its sections 'Z čeho se skládá' and 'Jak se části propojují': 'nemuze byt tohle obecne komponenta a kompaktnejsi', then 'obecne z ceho se sklada a jak sse casti propojuji na vsech pages zabiraji strasne mloc mista = mela by to byt data driven paramterizovana kompoenntqa s moznosti prepinani views - tree, chart, table, etc . you name it, DRY !' and 'zaved vic traits/protocols, at to ma kulturu a lepe se to enforucje', 'kazda page / module musi mit trait'. Measured on the build of 53b23d8c the same day: on that page the two sections took 1852 of 8606 px at 390 px and 1271 of 5347 px at 1280 px, each of the six parts repeated the same status, and the graph's own text version was a third copy of the same nodes and edges."
+scope:
+  - "site/templates/"
+  - "site/static/js/"
+  - "site/styles/"
+  - "registry/site.toml"
+  - "xtask/"
+  - "tests/e2e/"
+  - "scripts/"
+  - ".ai/repo/rules/project/"
+  - ".ai/repo/project/issues/I0237.yaml"
+depends_on: []
+acceptance_criteria:
+  - "site/templates/gf/parts/composition.html is the only template that includes gf/parts/graph.html or lists the nodes or edges of a projection, and a script gate refuses any other"
+  - "The component offers the graph, a tree and a table of the same projection, switched by tabs from md up and a select on a phone, with the view kept in the URL per figure"
+  - "A status shared by every part is said once for the figure, and a part says its own only where it differs"
+  - "The architecture pages lose their two hand-written sections, and the default view is shorter than they were at 390 and 1280 px"
+  - "Every projection under site/static/gen/graph/ is written through the Topology trait of xtask/src/topology.rs, and a unit test fails when one is written without it"
+  - "A browser test per page kind covers each view at 390 and 1280 px in light and dark, and the coverage gate keeps gf-graph.js and gf-views.js at 100 % of their lines"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+  - "node --test scripts/composition.test.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and the browser suite on production"
+created_at: 2026-12-19
+updated_at: 2026-12-19

@@ -12,7 +12,7 @@
 </header>
 <section class="gf-section" aria-labelledby="diagram" data-diagram>
   <h2 id="diagram" class="gf-h2 mb-3">{{ trans(key="diagram_rule", lang=lang) }}</h2>
-  {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
+  {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% set c_id = "diagram" %}{% set c_key = "diagram" %}{% include "gf/parts/composition.html" %}
 </section>
 <div class="overflow-x-auto rounded-base border border-default">
   <table class="w-full text-left text-base sm:text-sm text-body">

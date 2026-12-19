@@ -1,13 +1,25 @@
-{#- The switch between the views of a page (`ex.views`), inside a gfViews component: tabs, and one
-    select on a phone. Each view is a panel `#view-<id>` with data-view. -#}
-<div class="border-b border-default pb-3" x-cloak x-show="views.length">
-  <label class="mb-1 block text-sm font-medium text-heading md:hidden" for="view-select">{{ trans(key="views_label", lang=lang) }}</label>
-  <select id="view-select" class="block min-h-11 w-full rounded-base border border-default bg-neutral-primary px-3 text-base text-heading focus:border-brand focus:ring-brand md:hidden" @change="look($event.target.value)" data-view-select>
-    {%- for v in ex.views %}<option value="{{ v }}" :selected="view === '{{ v }}'">{{ trans(key="view_" ~ v, lang=lang) }}</option>{% endfor %}
+{#- The one view switch (gfViews and gfParts in js/gf-views.js): tabs from md up, one select on a phone.
+    A page's own views are `ex.views`, each the panel `#view-<id>` with data-view. A figure of parts
+    and connections (gf/parts/composition.html) sets `v_for` to its id while it includes this: its views
+    are `c_views`, each the panel `#<id>-view-<id>`, and its tabs are one compact group with icons. -#}
+{%- set v_of = v_for | default(value="") %}
+{%- if v_of %}{% set v_pre = v_of ~ "-" %}{% set v_all = c_views %}{% set v_name = "parts_view_" %}{% set v_say = trans(key="parts_views", lang=lang) %}
+{%- else %}{% set v_pre = "" %}{% set v_all = ex.views %}{% set v_name = "view_" %}{% set v_say = trans(key="views_label", lang=lang) %}{% endif %}
+<div class="{% if v_of %}flex w-full items-center gap-2 md:w-auto{% else %}border-b border-default pb-3{% endif %}" x-cloak x-show="views.length">
+  <label class="{% if v_of %}shrink-0 text-base text-body{% else %}mb-1 block text-sm font-medium text-heading{% endif %} md:hidden" for="{{ v_pre }}view-select">{{ v_say }}</label>
+  <select id="{{ v_pre }}view-select" class="block min-h-11 {% if v_of %}min-w-0 flex-1{% else %}w-full{% endif %} rounded-base border border-default bg-neutral-primary ps-3 pe-10 text-base text-heading focus:border-brand focus:ring-brand md:hidden" @change="look($event.target.value)" data-view-select>
+    {%- for v in v_all %}<option value="{{ v }}" :selected="view === '{{ v }}'">{{ trans(key=v_name ~ v, lang=lang) }}</option>{% endfor %}
   </select>
-  <div role="tablist" aria-label="{{ trans(key='views_label', lang=lang) }}" class="hidden flex-wrap gap-2 md:flex" @keydown="tab($event)" x-ref="tabs">
-    {%- for v in ex.views %}
+  <div role="tablist" aria-label="{{ v_say }}" class="hidden {% if v_of %}gap-0.5 rounded-base border border-default bg-neutral-primary p-0.5{% else %}flex-wrap gap-2{% endif %} md:flex" @keydown="tab($event)" x-ref="tabs">
+    {%- for v in v_all %}
+    {%- if v_of %}
+    <button type="button" role="tab" id="{{ v_pre }}tab-{{ v }}" aria-controls="{{ v_pre }}view-{{ v }}" :aria-selected="view === '{{ v }}'" :tabindex="view === '{{ v }}' ? 0 : -1" @click="look('{{ v }}')" class="inline-flex min-h-11 items-center gap-2 rounded-base px-3 text-sm font-medium" :class="view === '{{ v }}' ? 'bg-brand text-white' : 'text-heading hover:bg-neutral-secondary-soft'" data-tab="{{ v }}"><svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      {%- if v == "graph" %}<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h6M6 9v3.5h6V15M18 9v3.5h-6"/>
+      {%- elif v == "tree" %}<path d="M4 5h7M8 12h8M8 19h8M5 5v14h3M5 12h3"/>
+      {%- else %}<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16"/>{% endif %}</svg>{{ trans(key=v_name ~ v, lang=lang) }}</button>
+    {%- else %}
     <button type="button" role="tab" id="tab-{{ v }}" aria-controls="view-{{ v }}" :aria-selected="view === '{{ v }}'" :tabindex="view === '{{ v }}' ? 0 : -1" @click="look('{{ v }}')" class="inline-flex min-h-11 items-center rounded-base border px-4 text-base font-medium" :class="view === '{{ v }}' ? 'border-brand bg-brand text-white' : 'border-default bg-neutral-primary text-heading hover:bg-neutral-secondary-soft'" data-tab="{{ v }}">{{ trans(key="view_" ~ v, lang=lang) }}</button>
+    {%- endif %}
     {%- endfor %}
   </div>
 </div>

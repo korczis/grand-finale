@@ -246,7 +246,7 @@ test('both ways and at three speeds: a node in the graph moves to its step', asy
   await hold(page);
   const nodes = await page.evaluate(() => JSON.parse(document.querySelector('[data-story]').getAttribute('x-data').match(/(\[.*?\])/)[1]));
   const target = nodes[2];
-  await page.locator(`[data-graph-text] button`).filter({ hasText: /./ }).first().waitFor({ state: 'attached' });
+  await page.locator('[data-parts-tree] [data-locate]').first().waitFor({ state: 'attached' });
   await page.evaluate((id) => document.querySelector('[data-graph-canvas]').__gf.pick(id, false), target);
   expect((await state(page)).step, 'the first step on the node').toBe(nodes.indexOf(target) + 1);
   await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.pick('no-such-node', false));
