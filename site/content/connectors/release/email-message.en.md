@@ -94,19 +94,19 @@ q = "Can I write in the e-mail what happened to me?"
 body = """
 Jana writes at home at the table, calmly, over a cup of tea. Her sister Eva would open the message somewhere quite different: on the tram, with one hand, on her way to work. She sees the subject and the first two lines, and decides by them whether to read on. "Important notice" looks like a scam. "Eva, this is Jana: three things I need your help with" gets opened.
 
-The other surprise is time. In the sample [plan](/grand-finale/en/glossary/#plan) there are first 7 days to answer, then 3 days for the [friends](/grand-finale/en/glossary/#friend), then the servers agree, and at the end the [hold](/grand-finale/en/glossary/#hold) lasts 24 hours. The text itself may date from the spring. So sentences like "I am up on the ridge now" or "the plumber was due tomorrow" only confuse Eva. Write it so that it is true on any day, and put the date of writing at the top.
+The other surprise is time. In the sample [plan](/en/glossary/#plan) there are first 7 days to answer, then 3 days for the [friends](/en/glossary/#friend), then the servers agree, and at the end the [hold](/en/glossary/#hold) lasts 24 hours. The text itself may date from the spring. So sentences like "I am up on the ridge now" or "the plumber was due tomorrow" only confuse Eva. Write it so that it is true on any day, and put the date of writing at the top.
 
-Nor is such a message a lighter kind of handover. A simulated message with your own wording has to pass the same steps as the [archive for Jana's brother](/grand-finale/en/use-cases/digital-archive-handover/), including the friends' signatures. It is no good for a quick "give her a ring"."""
+Nor is such a message a lighter kind of handover. A simulated message with your own wording has to pass the same steps as the [archive for Jana's brother](/en/use-cases/digital-archive-handover/), including the friends' signatures. It is no good for a quick "give her a ring"."""
 id = "article-day"
 title = "Eva will open it on the tram"
 
 [[extra.article.sections]]
 body = """
-E-mail wins at one thing only, but an important one: it can be found again. Eva can look it up a month later, print it and tick off what she has already done. Whom to ring about the rent, who looks after the cat, who keeps the insurance [policy](/grand-finale/en/glossary/#policy). If your message is a list somebody will work with, you are in the right place.
+E-mail wins at one thing only, but an important one: it can be found again. Eva can look it up a month later, print it and tick off what she has already done. Whom to ring about the rent, who looks after the cat, who keeps the insurance [policy](/en/glossary/#policy). If your message is a list somebody will work with, you are in the right place.
 
-When a message only has to ring the bell and say "something is waiting for you", a [short text message](/grand-finale/en/connectors/release/sms-retrieval-notice/) will do. People notice it sooner and do not search through it. And sentences that are read once, and alone, belong in a [personal letter](/grand-finale/en/connectors/release/personal-letters/). Among receipts they would feel out of place.
+When a message only has to ring the bell and say "something is waiting for you", a [short text message](/en/connectors/release/sms-retrieval-notice/) will do. People notice it sooner and do not search through it. And sentences that are read once, and alone, belong in a [personal letter](/en/connectors/release/personal-letters/). Among receipts they would feel out of place.
 
-Being easy to find has its price. What Eva can find can also be found by whoever gets into her mail years from now. So try a simple question on every line: would I mind if this lay in someone else's mailbox long after it stopped being true? If so, put it among the [documents handed over separately](/grand-finale/en/connectors/release/private-document-handover/), or do not send it at all."""
+Being easy to find has its price. What Eva can find can also be found by whoever gets into her mail years from now. So try a simple question on every line: would I mind if this lay in someone else's mailbox long after it stopped being true? If so, put it among the [documents handed over separately](/en/connectors/release/private-document-handover/), or do not send it at all."""
 id = "article-choose"
 title = "Will anybody come back to it?"
 
@@ -114,7 +114,7 @@ title = "Will anybody come back to it?"
 body = """
 "The keys are under the flowerpot." Jana means well. But the sentence also says that the flat is empty and how to get in. Eva, in good faith, forwards it to an aunt so that she can water the plants, and the aunt forwards it to an uncle. From then on nobody knows who has read it. It may harm people who never heard of any plan: the neighbour with the spare keys, or the friend whose illness Jana mentioned. Neither Jana nor Eva can call a forwarded copy back. Better write "the keys are with the person we agreed on".
 
-The second surprise comes right after. Eva taps Reply and writes: "Jana, where are you?" Her message goes to the plan's address and not to Jana's mailbox. Nor does the plan take anything from it, because [only your own answer counts](/grand-finale/en/rules/deliberate-confirmation/). Eva waits, and is afraid.
+The second surprise comes right after. Eva taps Reply and writes: "Jana, where are you?" Her message goes to the plan's address and not to Jana's mailbox. Nor does the plan take anything from it, because [only your own answer counts](/en/rules/deliberate-confirmation/). Eva waits, and is afraid.
 
 And when Jana comes back a few days later, no second e-mail with an apology goes out by itself. The plan ended with the handover. Jana has to calm Eva herself, and ring her before she starts unpacking."""
 id = "article-trouble"
@@ -124,9 +124,9 @@ title = "The kindest sentence is a guide for a burglar"
 body = """
 This version only simulates e-mail, so nothing goes out to Eva today. Writing the message is worth it all the same. Take the finished text and ask of every sentence why the recipient could not know it now. The insurer's number, the name of the vet, the day the rent is due: Eva can have all of that tonight in an ordinary e-mail. Who has the spare keys is better told over the phone. What remains is the real content of the plan, and there is often surprisingly little of it.
 
-If you have a Google account, its [Inactive Account Manager](https://support.google.com/accounts/answer/3036546) can send your message to chosen people when nobody has used the account for a long time. That works already. But bear in mind that it watches the use of the account, not you. And [traffic on an account is not an answer](/grand-finale/en/rules/activity-is-not-confirmation/), for instance when a colleague takes care of your mail.
+If you have a Google account, its [Inactive Account Manager](https://support.google.com/accounts/answer/3036546) can send your message to chosen people when nobody has used the account for a long time. That works already. But bear in mind that it watches the use of the account, not you. And [traffic on an account is not an answer](/en/rules/activity-is-not-confirmation/), for instance when a colleague takes care of your mail.
 
-Finally, play the [handover of the family archive](/grand-finale/en/simulate/digital-archive-handover/) and at the last step imagine your text in place of the archive. Would it still make sense at that moment? What else to settle before sending is covered by the lesson [on the recipient and who has the last word](/grand-finale/en/academy/recipient-and-control/)."""
+Finally, play the [handover of the family archive](/en/simulate/digital-archive-handover/) and at the last step imagine your text in place of the archive. Would it still make sense at that moment? What else to settle before sending is covered by the lesson [on the recipient and who has the last word](/en/academy/recipient-and-control/)."""
 id = "article-today"
 title = "Send half of that message right away"
 

@@ -365,9 +365,12 @@
     const from = bar && ask(() => JSON.parse(sessionStorage.getItem(THREAD)));
     if (!from || from.lang !== document.documentElement.lang) return;
     const home = new URL(base(), location.href);
-    if (!from.path.startsWith(home.pathname)) return;
+    // Resolved first: on a site served at the root every path starts with '/', and so does a
+    // protocol-relative '//elsewhere' (I0473).
+    const to = new URL(String(from.path), location.href);
+    if (to.origin !== location.origin || !to.pathname.startsWith(home.pathname)) return;
     const link = bar.querySelector('a');
-    link.href = from.path;
+    link.href = to.pathname + to.search;
     link.textContent = `← ${from.step ? bar.dataset.backStep.replace('{n}', from.step) : bar.dataset.back}: ${from.title}`;
     bar.hidden = false;
   });

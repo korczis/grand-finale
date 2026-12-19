@@ -783,4 +783,4 @@ step = "en/simulate/evening-walk-home/?step=8#s8"
 title = "An evening walk home: one notice and nothing more"
 watch = "The simulated notice to two people chosen in advance that contact is lost; no document moves."
 +++
-Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/grand-finale/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/grand-finale/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/grand-finale/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/grand-finale/en/glossary/#inert-adapter).
+Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/en/glossary/#inert-adapter).

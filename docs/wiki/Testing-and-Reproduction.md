@@ -4,7 +4,7 @@ The engine is built to be checked by anyone: the same plan, log and `now` give a
 trace and trace digest on any machine, in the command line and in the browser. This page lists
 what is tested, where, and how to reproduce a result yourself. Every scenario is simulated.
 
-> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
+> The reader's version: [Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
@@ -153,7 +153,7 @@ grand-finale safety check
   contacts are told. In `position-unavailable` the phone reports but does not know where it is: the
   state is unknown and nobody is told. In `missed-check-in` the rider is home but does not end the
   ride: he is reminded, and five minutes later the contacts are told.
-- The [rider's page](https://korczis.github.io/grand-finale/en/for/motorcycle-riders/#session) shows
+- The [rider's page](https://ifever.dev/en/for/motorcycle-riders/#session) shows
   the same cases minute by minute. Its button replays the chosen one with the engine in your browser
   and compares the digest with the recorded one.
 - `--session <session.json>` takes another session file. One that was changed after it was signed
@@ -162,7 +162,7 @@ grand-finale safety check
 
 ## Reproduce a scenario in the browser
 
-Open a simulation at <https://korczis.github.io/grand-finale/en/simulate/>. The page
+Open a simulation at <https://ifever.dev/en/simulate/>. The page
 runs the fixture through the WASM engine in your browser and shows whether its trace digest
 matches the one computed by the native engine at build time.
 
@@ -176,4 +176,4 @@ diff that was shown. See [[Home]].
 ## Related
 
 [[Build and Verify]] · [[Evidence and Trust]] · [[Actions and Recovery]] ·
-[Simulations](https://korczis.github.io/grand-finale/en/simulate/)
+[Simulations](https://ifever.dev/en/simulate/)

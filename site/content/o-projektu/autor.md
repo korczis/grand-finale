@@ -41,7 +41,7 @@ description = "Samostatně hostovatelná pojistka pro kontinuitu, bezpečí a di
 keywords = ["Rust", "Rhai", "WebAssembly", "Zola"]
 name = "Grand Finale"
 role = "this"
-url = "https://korczis.github.io/grand-finale/en/"
+url = "https://ifever.dev/en/"
 
 [[extra.groups]]
 count = 2
@@ -312,7 +312,7 @@ description = "Samostatně hostovatelná pojistka pro kontinuitu, bezpečí a di
 keywords = ["Rust", "Rhai", "WebAssembly", "Zola"]
 name = "Grand Finale"
 role = "this"
-url = "https://korczis.github.io/grand-finale/en/"
+url = "https://ifever.dev/en/"
 
 [[extra.projects]]
 description = "Články, detektory markerů, hodnocení zdrojů, skórovací karty, krizové simulace a kvízy s opakováním v intervalech, offline na displeji 128x64. Balíček staví deterministický kompilátor; čte ho jádro v C s kontrolou mezí přes 2 KiB cache."

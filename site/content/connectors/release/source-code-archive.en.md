@@ -83,7 +83,7 @@ path = "en/actions/register-a-key/"
 title = "Register a key: who may sign in the plan"
 
 [[extra.article.questions]]
-a = "Then they cannot open the archive, and whoever runs the plan cannot help them. You have to encrypt it again for a new key and [register that key](/grand-finale/en/actions/register-a-key/). Ask about the key every time you refresh the archive. When it is needed, there will be nobody to ask."
+a = "Then they cannot open the archive, and whoever runs the plan cannot help them. You have to encrypt it again for a new key and [register that key](/en/actions/register-a-key/). Ask about the key every time you refresh the archive. When it is needed, there will be nobody to ask."
 q = "What if a successor loses their key?"
 
 [[extra.article.questions]]
@@ -96,7 +96,7 @@ Jana opens the archive and sees dozens of repositories in alphabetical order. On
 
 The most valuable page in the whole bundle is therefore the one without code. It only has to say what runs, who uses it, what it is built from and what may be thrown away. A date at the top tells how old the copy is.
 
-Remember the people who do not show in the archive, too. Ondra wrote tools for a newsroom. A folder named after a source may have stayed in the settings or the tests. Only two people open the archive, but one of them may pass it on, and then nobody gets it back. How to part what is needed from what is sensitive is covered by the topic of [a safe handover](/grand-finale/en/topics/safe-handover/)."""
+Remember the people who do not show in the archive, too. Ondra wrote tools for a newsroom. A folder named after a source may have stayed in the settings or the tests. Only two people open the archive, but one of them may pass it on, and then nobody gets it back. How to part what is needed from what is sensitive is covered by the topic of [a safe handover](/en/topics/safe-handover/)."""
 id = "article-day"
 title = "Dozens of folders and no cover sheet"
 
@@ -104,9 +104,9 @@ title = "Dozens of folders and no cover sheet"
 body = """
 Ondra wants to give the archive to both Jana and Marek, because two copies are safer than one. For keeping it, that is true. For carrying on, it is not. Both receive the same thing, both fix something in good faith, and in time there are two projects of one name. So write into the archive itself who carries on. The other only holds a copy in case the first cannot.
 
-If each is to take over a different part, one shared copy is wrong. Better is a [package divided by recipient](/grand-finale/en/connectors/release/multi-recipient-package/), where Jana does not see what belongs to Marek.
+If each is to take over a different part, one shared copy is wrong. Better is a [package divided by recipient](/en/connectors/release/multi-recipient-package/), where Jana does not see what belongs to Marek.
 
-And if what matters is the address people are used to, an archive does not help at all. A new maintainer builds the project again from it, but somewhere else. Only a [repository transfer](/grand-finale/en/connectors/release/repository-transfer-to-successor/) keeps the old address, and that in turn depends on the service and on the successor accepting it. The archive is a rescue copy, the transfer is a continuation. Whoever can will prepare both, the archive first, because it needs nobody's permission."""
+And if what matters is the address people are used to, an archive does not help at all. A new maintainer builds the project again from it, but somewhere else. Only a [repository transfer](/en/connectors/release/repository-transfer-to-successor/) keeps the old address, and that in turn depends on the service and on the successor accepting it. The archive is a rescue copy, the transfer is a continuation. Whoever can will prepare both, the archive first, because it needs nobody's permission."""
 id = "article-choose"
 title = "Two successors, two truths"
 
@@ -116,17 +116,17 @@ The worst fault of an archive is not that it fails to open. That comes out at on
 
 At his own computer Ondra does not notice. Everything missing is on his disk, or is quietly downloaded because he is signed in. That is why you try a restore elsewhere: on somebody else's computer, without his account and with the network off. What cannot be built there, Jana will not build either.
 
-The second unpleasant discovery waits in the [plan](/grand-finale/en/glossary/#plan). In his [sample project handover](/grand-finale/en/use-cases/project-handover-to-successor/) Marek has a source archive listed, but no step gives it to anyone. The successor there receives only the runbook. A document on the list does not yet mean that somebody gets it."""
+The second unpleasant discovery waits in the [plan](/en/glossary/#plan). In his [sample project handover](/en/use-cases/project-handover-to-successor/) Marek has a source archive listed, but no step gives it to anyone. The successor there receives only the runbook. A document on the list does not yet mean that somebody gets it."""
 id = "article-trouble"
 title = "The copy opens, but nothing can be built from it"
 
 [[extra.article.sections]]
 body = """
-Handing over an archive exists today only as a simulation with a made-up document. Play it with the example of [Jana and her brother](/grand-finale/en/simulate/digital-archive-handover/) and notice how much had to come together before he got the document. The [encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is still a proposal, so do not trust the plan with real code.
+Handing over an archive exists today only as a simulation with a made-up document. Play it with the example of [Jana and her brother](/en/simulate/digital-archive-handover/) and notice how much had to come together before he got the document. The [encrypted bundle](/en/features/encrypted-bundle/) is still a proposal, so do not trust the plan with real code.
 
-The copy, though, you can prepare now. The command `git clone --mirror` downloads a repository with all its [branches](/grand-finale/en/glossary/#branch) and tags. Inside it, `git bundle create project.bundle --all` turns the whole history into one file and `git bundle verify project.bundle` checks it. On the other computer `git clone project.bundle` is enough. Bug reports are not in it, so export those from your service separately.
+The copy, though, you can prepare now. The command `git clone --mirror` downloads a repository with all its [branches](/en/glossary/#branch) and tags. Inside it, `git bundle create project.bundle --all` turns the whole history into one file and `git bundle verify project.bundle` checks it. On the other computer `git clone project.bundle` is enough. Bug reports are not in it, so export those from your service separately.
 
-Put the file on an encrypted disk and give that to somebody you trust. It works without a plan and without servers. Just write the date on it and agree when you will replace it. If you care more about data and methods from research, there are similar thoughts on the page for [researchers](/grand-finale/en/for/field-researchers/)."""
+Put the file on an encrypted disk and give that to somebody you trust. It works without a plan and without servers. Just write the date on it and agree when you will replace it. If you care more about data and methods from research, there are similar thoughts on the page for [researchers](/en/for/field-researchers/)."""
 id = "article-today"
 title = "Back it up and restore it straight away"
 

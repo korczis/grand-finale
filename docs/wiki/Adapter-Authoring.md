@@ -8,7 +8,7 @@ inert: they declare what they would need and refuse to be constructed.
 > **Source.** `crates/gf-engine/src/adapters.rs`. That file's registry is the list every generated
 > inventory derives from; the table below is a copy of it and is not generated. If the two differ,
 > the source wins.
-> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
+> The reader's version: [Rust, Rhai and WASM](https://ifever.dev/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
@@ -90,4 +90,4 @@ A real adapter will promise only what the service behind it allows.
 ## Related
 
 [[Coordination and Distribution]] · [[Actions and Recovery]] · [[ADR Index]] ·
-[Rust, Rhai and WASM in Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)
+[Rust, Rhai and WASM in Mechanisms and principles](https://ifever.dev/en/architecture/rust-rhai-wasm/)

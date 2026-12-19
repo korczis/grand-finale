@@ -1,6 +1,7 @@
 // I0190: the project told at five lengths. The short ones are copied as plain text, the page and
 // the paper are read, and the paper's tables, figure, sources and links lead somewhere.
 import fs from 'node:fs';
+import { parse } from 'smol-toml';
 import { BASE, expect, siteText, test } from './fixtures.mjs';
 
 const PAGES = {
@@ -121,7 +122,15 @@ test('the table of results agrees with the engine runs the site serves', async (
 // from registry/author-projects.json, each marked by what it is to this project.
 const SNAPSHOT = JSON.parse(fs.readFileSync(new URL('../../registry/author-projects.json', import.meta.url), 'utf8'));
 const BUILT_ON = ['https://korczis.github.io/algoglyph/', 'https://majordomus.dev'];
-const OTHERS = SNAPSHOT.projects.filter((p) => !p.url.startsWith('https://korczis.github.io/grand-finale/') && !BUILT_ON.includes(p.url));
+// This site's addresses, the current one first: the snapshot may name it at a former one (I0473).
+const SITE = parse(fs.readFileSync(new URL('../../registry/site.toml', import.meta.url), 'utf8'));
+const ADDRESSES = [SITE.base_url, ...(SITE.former ?? [])].map((a) => a.replace(/\/?$/, '/'));
+/** Where the page links a project: one of this site at the address it is served from now. */
+const linked = (url) => {
+  const at = ADDRESSES.find((a) => url.startsWith(a));
+  return at ? BASE + url.slice(at.length) : url;
+};
+const OTHERS = SNAPSHOT.projects.filter((p) => linked(p.url) === p.url && !BUILT_ON.includes(p.url));
 const AUTHOR = {
   cs: { about: 'o-projektu/', path: 'o-projektu/autor/', title: 'Autor' },
   en: { about: 'en/about/', path: 'en/about/author/', title: 'The author' },
@@ -146,7 +155,9 @@ for (const [lang, a] of Object.entries(AUTHOR)) {
     expect(evidence.sort()).toEqual(['.ai/manifest.yaml', 'Cargo.lock']);
     await expect(page.locator('[data-projects="other"] [data-project]')).toHaveCount(OTHERS.length);
     const hrefs = await page.locator('[data-project] > a').evaluateAll((l) => l.map((x) => x.getAttribute('href')));
-    expect(hrefs.sort()).toEqual(SNAPSHOT.projects.map((p) => p.url).sort());
+    expect(hrefs.sort()).toEqual(SNAPSHOT.projects.map((p) => linked(p.url)).sort());
+    // The snapshot names this site at its former address; the page links it where it is now.
+    expect(SNAPSHOT.projects.some((p) => linked(p.url) !== p.url)).toBe(true);
     await expect(page.locator('[data-source] time')).toHaveAttribute('datetime', SNAPSHOT.modified);
     await expect(page.locator('[data-source]')).toHaveAttribute('data-source-url', SNAPSHOT.sources[lang]);
     const text = await page.locator('main').innerText();

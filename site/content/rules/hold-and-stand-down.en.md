@@ -1512,12 +1512,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "[Node agreement](/grand-finale/en/glossary/#node-agreement)."
+text = "[Node agreement](/en/glossary/#node-agreement)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "A [stand-down](/grand-finale/en/glossary/#stand-down) signed by the [principal's](/grand-finale/en/glossary/#principal) key for this [cycle](/grand-finale/en/glossary/#cycle), or a valid reply to this cycle's [challenge](/grand-finale/en/glossary/#challenge)."
+text = "A [stand-down](/en/glossary/#stand-down) signed by the [principal's](/en/glossary/#principal) key for this [cycle](/en/glossary/#cycle), or a valid reply to this cycle's [challenge](/en/glossary/#challenge)."
 
 [[extra.table]]
 key = "authority"
@@ -1527,17 +1527,17 @@ text = "Only the principal."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The end of the [hold](/grand-finale/en/glossary/#hold); a tie goes to the stand-down."
+text = "The end of the [hold](/en/glossary/#hold); a tie goes to the stand-down."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`cancelled` without [effect](/grand-finale/en/glossary/#action), or the effect and a `late` stand-down."
+text = "`cancelled` without [effect](/en/glossary/#action), or the effect and a `late` stand-down."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "History is not rewritten: a stand-down after the effect undoes nothing. One for a cycle that is not running stops nothing, and the [trace](/grand-finale/en/glossary/#trace) says so."
+text = "History is not rewritten: a stand-down after the effect undoes nothing. One for a cycle that is not running stops nothing, and the [trace](/en/glossary/#trace) says so."
 
 [[extra.tags]]
 id = "stopping"

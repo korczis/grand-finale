@@ -88,7 +88,7 @@ q = "Může zkratka v telefonu odpovědět, když přijdu domů?"
 body = """
 Ondra svoje tlačítko mačká ráno, když se vaří voda na kávu. Po pár týdnech to dělá poslepu. Právě proto je důležité, co tlačítko udělá potom. Když jen cvakne, neví Ondra nic: odpověď mohla odejít, ale taky uvíznout u routeru. Cvaknutí uklidňuje stejně v obou případech.
 
-Dobrý nástroj proto svítí podle toho, co se dozvěděl zpátky. Zeleně až tehdy, když má [potvrzení, že se odpověď počítá](/grand-finale/zpetna-vazba/potvrzeni-prijeti/). Červeně, když ji [plán](/grand-finale/slovnik/#plan) odmítl. A zhasnuté zůstane, když zrovna není na co odpovídat, protože mezi dvěma výzvami je to nejčastější stav. Teprve takové tlačítko říká pravdu o plánu, a ne jen o svém kontaktu.
+Dobrý nástroj proto svítí podle toho, co se dozvěděl zpátky. Zeleně až tehdy, když má [potvrzení, že se odpověď počítá](/zpetna-vazba/potvrzeni-prijeti/). Červeně, když ji [plán](/slovnik/#plan) odmítl. A zhasnuté zůstane, když zrovna není na co odpovídat, protože mezi dvěma výzvami je to nejčastější stav. Teprve takové tlačítko říká pravdu o plánu, a ne jen o svém kontaktu.
 
 Stejná úvaha platí pro zkratku v telefonu i pro příkaz v terminálu. Samotné odeslání zabere minutu programování. Zbytek práce je v tom, aby nástroj poctivě přiznal, že něco nevyšlo. Na tuhle část se při nadšeném víkendovém stavění obvykle nedostane."""
 id = "article-day"
@@ -98,19 +98,19 @@ title = "Tlačítko, které musí umět i zčervenat"
 body = """
 Vlastní nástroj má jediného technika a tím jsi ty. Dokud se něco porouchá v klidném týdnu, je to zábava. Horší je, když vyprší certifikát nebo se po aktualizaci změní adresa zrovna ve dnech, kdy nemáš sílu sednout k počítači. Plán uvidí funkční cestu a žádnou odpověď. Dnešní plán navíc zná jediný tvůj klíč. Kdyby ho nesl nástroj, zloděj nástroje by za tebe mohl nejen odpovědět, ale i plán odvolat nebo podepsat jeho novou verzi.
 
-[Přístupový klíč](/grand-finale/konektory/detekce/pristupovy-klic/) nabízí podobné pohodlí, tedy jeden dotyk, a o jeho opravy se stará výrobce telefonu. [Potvrzení e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) je méně elegantní, ale odpovíš jím z čehokoli, co má obrazovku. Webhook vyhrává v jediném případě: když ti běžné cesty nevyhovují rukám, očím nebo zvykům. Velké tlačítko na stole může být pro někoho jediný způsob, jak odpovědět bez cizí pomoci. To je mnohem lepší důvod než radost z pájení.
+[Přístupový klíč](/konektory/detekce/pristupovy-klic/) nabízí podobné pohodlí, tedy jeden dotyk, a o jeho opravy se stará výrobce telefonu. [Potvrzení e-mailem](/konektory/detekce/potvrzeni-e-mailem/) je méně elegantní, ale odpovíš jím z čehokoli, co má obrazovku. Webhook vyhrává v jediném případě: když ti běžné cesty nevyhovují rukám, očím nebo zvykům. Velké tlačítko na stole může být pro někoho jediný způsob, jak odpovědět bez cizí pomoci. To je mnohem lepší důvod než radost z pájení.
 
-A pokud tě láká hlavně to, že by se odpovídalo samo, hledáš jinou věc. [Pravidelný signál ze zařízení](/grand-finale/konektory/detekce/pravidelny-heartbeat/) řekne, že běží stroj, a nepředstírá nic víc."""
+A pokud tě láká hlavně to, že by se odpovídalo samo, hledáš jinou věc. [Pravidelný signál ze zařízení](/konektory/detekce/pravidelny-heartbeat/) řekne, že běží stroj, a nepředstírá nic víc."""
 id = "article-choose"
 title = "Kdo ho opraví, až budeš v posteli s horečkou?"
 
 [[extra.article.sections]]
 body = """
-Slušný program se po neúspěchu pokusí znovu. Ondra to tak naprogramoval taky. Jednou ráno zmáčkne tlačítko, jenže domácí síť nejede. Odpoví tedy kódem z telefonu a na tlačítko zapomene. To se ale nevzdalo. Zkouší to dál, den za dnem, až mu síť konečně odpoví. Mezitím odešla další [výzva](/grand-finale/slovnik/#challenge), a tak si nástroj stáhne tu novou, poctivě ji podepíše a odešle.
+Slušný program se po neúspěchu pokusí znovu. Ondra to tak naprogramoval taky. Jednou ráno zmáčkne tlačítko, jenže domácí síť nejede. Odpoví tedy kódem z telefonu a na tlačítko zapomene. To se ale nevzdalo. Zkouší to dál, den za dnem, až mu síť konečně odpoví. Mezitím odešla další [výzva](/slovnik/#challenge), a tak si nástroj stáhne tu novou, poctivě ji podepíše a odešle.
 
-Plán dostal bezvadnou odpověď. Nese správný klíč, správný [cyklus](/grand-finale/slovnik/#cycle) i správnou výzvu. [Vazba na výzvu](/grand-finale/pravidla/vazba-dukazu/) tu nepomůže, protože ji nástroj splnil do puntíku. Jen u toho nebyl Ondra. Nikdo ho nenapadl a nic neselhalo, stačilo jedno slušně míněné „zkus to znovu“.
+Plán dostal bezvadnou odpověď. Nese správný klíč, správný [cyklus](/slovnik/#cycle) i správnou výzvu. [Vazba na výzvu](/pravidla/vazba-dukazu/) tu nepomůže, protože ji nástroj splnil do puntíku. Jen u toho nebyl Ondra. Nikdo ho nenapadl a nic neselhalo, stačilo jedno slušně míněné „zkus to znovu“.
 
-Poznáš to ze záznamu: je v něm přijatá odpověď z hodiny, kdy jsi spal. Lék je v návrhu nástroje. Stisk má platit pro jedinou výzvu, tu, která byla na řadě v okamžiku stisku, a má se podepsat hned. Když si ji nástroj nemůže stáhnout, ať zčervená a na stisk zapomene. Opakovat se smí už jen odeslání hotové odpovědi. Když pak dorazí pozdě nebo podruhé, plán si s ní poradí a v nejhorším ji [odmítne s uvedením důvodu](/grand-finale/udalosti/dukaz-odmitnut/)."""
+Poznáš to ze záznamu: je v něm přijatá odpověď z hodiny, kdy jsi spal. Lék je v návrhu nástroje. Stisk má platit pro jedinou výzvu, tu, která byla na řadě v okamžiku stisku, a má se podepsat hned. Když si ji nástroj nemůže stáhnout, ať zčervená a na stisk zapomene. Opakovat se smí už jen odeslání hotové odpovědi. Když pak dorazí pozdě nebo podruhé, plán si s ní poradí a v nejhorším ji [odmítne s uvedením důvodu](/udalosti/dukaz-odmitnut/)."""
 id = "article-trouble"
 title = "Jeden stisk, dvě odpovědi"
 
@@ -120,7 +120,7 @@ Adresa, na kterou by se webhook dal poslat, zatím neexistuje a dnešní verze t
 
 Pak mu začni škodit. Vytáhni kabel a zmáčkni ho. Restartuj ho uprostřed odesílání. Půjč ho dítěti nebo kočce. Po čase si sedni nad soubor a ke každému řádku se pokus vybavit, kde jsi stál. Řádky, které si nevybavíš, jsou ty, na kterých by plán jednou postavil závěr, že ses ozval.
 
-Co hostitel pustí a co ne, ukazují [podvrhy poslané za Petru](/grand-finale/simulace/podvrzene-odpovedi/). Zkus si u každého říct, jestli by ho tvůj nástroj dokázal vyrobit omylem. U opakované staré odpovědi bude odpověď nejspíš ano. Rozdíl mezi stopou a odpovědí najdeš celý v tématu [potvrzení](/grand-finale/temata/potvrzeni/), a jestli stavíš víc takových věcí, podívej se, na co narážejí [správci vlastních systémů](/grand-finale/pro-koho/integratori/)."""
+Co hostitel pustí a co ne, ukazují [podvrhy poslané za Petru](/simulace/podvrzene-odpovedi/). Zkus si u každého říct, jestli by ho tvůj nástroj dokázal vyrobit omylem. U opakované staré odpovědi bude odpověď nejspíš ano. Rozdíl mezi stopou a odpovědí najdeš celý v tématu [potvrzení](/temata/potvrzeni/), a jestli stavíš víc takových věcí, podívej se, na co narážejí [správci vlastních systémů](/pro-koho/integratori/)."""
 id = "article-today"
 title = "Postav ho, ale nech ho mluvit jen k sobě"
 

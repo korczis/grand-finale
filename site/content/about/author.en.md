@@ -41,7 +41,7 @@ description = "A self-hostable, simulation-first safeguard for continuity, safet
 keywords = ["Rust", "Rhai", "WebAssembly", "Zola"]
 name = "Grand Finale"
 role = "this"
-url = "https://korczis.github.io/grand-finale/en/"
+url = "https://ifever.dev/en/"
 
 [[extra.groups]]
 count = 2
@@ -312,7 +312,7 @@ description = "A self-hostable, simulation-first safeguard for continuity, safet
 keywords = ["Rust", "Rhai", "WebAssembly", "Zola"]
 name = "Grand Finale"
 role = "this"
-url = "https://korczis.github.io/grand-finale/en/"
+url = "https://ifever.dev/en/"
 
 [[extra.projects]]
 description = "Articles, marker detectors, source grading, scorecards, crisis simulations and spaced-repetition quizzes, offline on a 128x64 screen. A deterministic compiler builds the pack; a bounds-checked C core reads it through a 2 KiB cache."

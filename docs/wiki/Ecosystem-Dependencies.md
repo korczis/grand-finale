@@ -4,7 +4,7 @@ Grand Finale reuses parts of its owner's ecosystem where the code and licence al
 each integration exactly as it is. This page follows
 [ADR 0010](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md)
 The reader's version:
-[Majordomus, Prismatic and AlgoGlyph](https://korczis.github.io/grand-finale/en/architecture/majordomus-prismatic-algoglyph/)
+[Majordomus, Prismatic and AlgoGlyph](https://ifever.dev/en/architecture/majordomus-prismatic-algoglyph/)
 in Mechanisms and principles.
 
 ## Status
@@ -70,4 +70,4 @@ the content atlas as a typed bilingual registry (0003). See [[ADR Index]].
 ## Related
 
 [[ADR Index]] · [[Testing and Reproduction]] ·
-[Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/)
+[Mechanisms and principles](https://ifever.dev/en/architecture/)

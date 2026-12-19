@@ -92,11 +92,11 @@ q = "What if the browser does not offer my passkey?"
 
 [[extra.article.sections]]
 body = """
-Eva has a bookmark on her phone, and on Monday it beeps with a short message: the [plan](/grand-finale/en/glossary/#plan) is asking. No link, no code. In the evening she opens the bookmark, puts her finger on the sensor and can go and make tea. There is nothing to copy, so there is nothing to get wrong.
+Eva has a bookmark on her phone, and on Monday it beeps with a short message: the [plan](/en/glossary/#plan) is asking. No link, no code. In the evening she opens the bookmark, puts her finger on the sensor and can go and make tea. There is nothing to copy, so there is nothing to get wrong.
 
 That empty reminder is the best part of it. A message with a code is valuable in itself, because whoever reads it can answer. Here a stranger would learn only that Eva is due to answer. And once she is used to going only through the bookmark, she can ignore every link in her mail, real or fake.
 
-A weekend at her parents' is harder, with nothing but an old computer. It may work there too: a QR code appears on the screen, Eva points her phone at it and signs on the phone. But both devices need Bluetooth for that, and if the computer has none, she answers straight from the phone. That she must have with her. A key is a thing, even when it looks like a feature. So the [answer to an ordinary check-in](/grand-finale/en/use-cases/regular-check-in/) takes a moment, as long as you do not leave at home the only object that can sign it."""
+A weekend at her parents' is harder, with nothing but an old computer. It may work there too: a QR code appears on the screen, Eva points her phone at it and signs on the phone. But both devices need Bluetooth for that, and if the computer has none, she answers straight from the phone. That she must have with her. A key is a thing, even when it looks like a feature. So the [answer to an ordinary check-in](/en/use-cases/regular-check-in/) takes a moment, as long as you do not leave at home the only object that can sign it."""
 id = "article-day"
 title = "A reminder with nothing to click"
 
@@ -104,19 +104,19 @@ title = "A reminder with nothing to click"
 body = """
 The word "passkey" covers two rather different things. A synced key moves with you to a new phone, and losing the device does not destroy it. The price is that the real key is now the account it is copied through. A key in a hardware token cannot be copied by anybody. Not by you either, once you have dropped it in a lake.
 
-With other services the answer is a second token in a drawer. Here that is not possible yet, because the plan knows a single key of yours. If you want a token, you need a way with a code beside it, such as [e-mail](/grand-finale/en/connectors/detection/email-check-in/). But that opens the very door the token was meant to close. So for a family a synced key and a well locked account make more sense. Keep the token for the case that you fear somebody who knows how to take accounts over.
+With other services the answer is a second token in a drawer. Here that is not possible yet, because the plan knows a single key of yours. If you want a token, you need a way with a code beside it, such as [e-mail](/en/connectors/detection/email-check-in/). But that opens the very door the token was meant to close. So for a family a synced key and a well locked account make more sense. Keep the token for the case that you fear somebody who knows how to take accounts over.
 
-Are you really looking for something that reminds you by itself? Then a [notification in an app](/grand-finale/en/connectors/detection/mobile-push-check-in/) is closer. And if you do not want to depend on any page, because somebody could block it for you, a [PGP signature](/grand-finale/en/connectors/detection/pgp-signed-challenge/) travels by any route. All three are only proposals so far, so you can decide at leisure."""
+Are you really looking for something that reminds you by itself? Then a [notification in an app](/en/connectors/detection/mobile-push-check-in/) is closer. And if you do not want to depend on any page, because somebody could block it for you, a [PGP signature](/en/connectors/detection/pgp-signed-challenge/) travels by any route. All three are only proposals so far, so you can decide at leisure."""
 id = "article-choose"
 title = "May your key be copied?"
 
 [[extra.article.sections]]
 body = """
-There is a tablet at home on which you once stored your fingerprint. Then a child added theirs to watch cartoons, and in the end so did Grandma. Since then the device knows only that somebody it recognises has unlocked it. It does not care who. If it held the passkey to your plan, any of them could answer for you, and in the honest belief that they were closing an annoying [window](/grand-finale/en/glossary/#window).
+There is a tablet at home on which you once stored your fingerprint. Then a child added theirs to watch cartoons, and in the end so did Grandma. Since then the device knows only that somebody it recognises has unlocked it. It does not care who. If it held the passkey to your plan, any of them could answer for you, and in the honest belief that they were closing an annoying [window](/en/glossary/#window).
 
-A shared password vault is less conspicuous. A couple sets it up for streaming and the electricity bill and puts everything into it. When they part they divide the books, but the vault stays. A former partner may thus [hold](/grand-finale/en/glossary/#hold) a copy of the key you no longer know about. The plan [recognises a valid signature](/grand-finale/en/rules/evidence-binding/), not the hand that made it. And a valid signature can silence it even past the deadline, until the hold ends.
+A shared password vault is less conspicuous. A couple sets it up for streaming and the electricity bill and puts everything into it. When they part they divide the books, but the vault stays. A former partner may thus [hold](/en/glossary/#hold) a copy of the key you no longer know about. The plan [recognises a valid signature](/en/rules/evidence-binding/), not the hand that made it. And a valid signature can silence it even past the deadline, until the hold ends.
 
-How would you notice? No error appears, because there was none. All you find is an answer you do not remember. When that happens, changing a password is not enough. You need a [new version of the plan](/grand-finale/en/actions/revise-a-plan/) with a key that has never been shared."""
+How would you notice? No error appears, because there was none. All you find is an answer you do not remember. When that happens, changing a password is not enough. You need a [new version of the plan](/en/actions/revise-a-plan/) with a key that has never been shared."""
 id = "article-trouble"
 title = "Somebody else's finger on your tablet"
 
@@ -124,9 +124,9 @@ title = "Somebody else's finger on your tablet"
 body = """
 There is no page that asks for a passkey to a plan. This version only simulates other ways, and this one not even as a rehearsal. If somebody writing in the plan's name asks you to create a passkey, close it.
 
-Passkeys themselves work today, though, and many a mail service offers them. Create one there and put it to the test at once. Sign in with it on a [friend's](/grand-finale/en/glossary/#friend) computer. See which account it lives in and how that account is recovered. You may find that the most modern sign-in hangs in the end on an old e-mail address with a weak password. Mending that one spot helps you more than a new token.
+Passkeys themselves work today, though, and many a mail service offers them. Create one there and put it to the test at once. Sign in with it on a [friend's](/en/glossary/#friend) computer. See which account it lives in and how that account is recovered. You may find that the most modern sign-in hangs in the end on an old e-mail address with a weak password. Mending that one spot helps you more than a new token.
 
-Why not just any signature will do, you can see in the [attempts to answer for Petra](/grand-finale/en/simulate/forged-replies/). A genuine key over an old check-in fails there, and so does a foreign key. A short lesson on [what is a confirmation and what is only a trace](/grand-finale/en/academy/deliberate-check-ins/) adds the rest without technology. And if you want to explain something like this to your parents, start with the page for [family and friends](/grand-finale/en/for/family-and-friends/) rather than with the word cryptography."""
+Why not just any signature will do, you can see in the [attempts to answer for Petra](/en/simulate/forged-replies/). A genuine key over an old check-in fails there, and so does a foreign key. A short lesson on [what is a confirmation and what is only a trace](/en/academy/deliberate-check-ins/) adds the rest without technology. And if you want to explain something like this to your parents, start with the page for [family and friends](/en/for/family-and-friends/) rather than with the word cryptography."""
 id = "article-today"
 title = "A dry run with your own mailbox"
 
