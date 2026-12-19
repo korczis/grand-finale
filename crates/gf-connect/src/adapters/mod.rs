@@ -3,12 +3,14 @@
 //! [`formats`].
 
 pub mod channels;
+pub mod code;
 pub mod crypto;
 pub mod formats;
 pub mod messages;
 pub mod observation;
 pub mod people;
 pub mod publication;
+pub mod secrets;
 
 use crate::descriptor::{Capability, Descriptor, Direction, Field, Limits, Runtime};
 use crate::CONTRACT_VERSION;
@@ -45,6 +47,7 @@ pub(crate) const fn reads(
         proof,
         idempotency_window: None,
         public: false,
+        awaits: &[],
         channels,
     }
 }
@@ -108,5 +111,17 @@ mod tests {
         let p = publication::SOCIAL;
         let again = publication::publishes(p.id, p.aliases, p.idempotency_window);
         assert_eq!(format!("{again:?}"), format!("{p:?}"));
+        for d in [code::REPOSITORY_VISIBILITY, secrets::API_TOKEN_HANDOVER] {
+            let again = code::delegates(
+                d.id,
+                d.role,
+                d.aliases,
+                d.capabilities,
+                d.settings,
+                d.idempotency_window,
+                d.public,
+            );
+            assert_eq!(format!("{again:?}"), format!("{d:?}"));
+        }
     }
 }

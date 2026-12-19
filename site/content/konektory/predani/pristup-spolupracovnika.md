@@ -140,13 +140,9 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [extra.contract]
-issue = "I0329"
-state = "pending"
-text = "Zatím nepostavený. Postaví ho issue"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "typy účinků pro delegaci a změnu stavu"
+operational = false
+state = "built"
+text = "Postavený přes jednotný kontrakt konektorů (ADR 0018) a ověřený proti emulátoru poskytovatele, ale zatím není provozní: běží jen v simulátoru. Kterému účtu přístup nebo vlastnictví připadne, dnes určuje jen nepodepsaná konfigurace hostitele; dokud vazby nepodepíšeš (ADR 0018, otevřené), hostitel ho odmítne spustit."
 
 [[extra.crumbs]]
 label = "Domů"

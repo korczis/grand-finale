@@ -9,6 +9,7 @@ import GrandFinale.Health
 import GrandFinale.Run
 import GrandFinale.Adapters
 import GrandFinale.Extensions
+import GrandFinale.Effects
 import GrandFinale.Checks
 import GrandFinale.Invariants
 import GrandFinale.Witnesses

@@ -755,10 +755,14 @@ pub fn derive(
 pub fn contract(c: &Connector) -> Option<Value> {
     use gf_connect::registry::{find, Connector as C};
     match find(&c.id)? {
+        // Whether it is operational is gf_connect's derivation (a host runtime and nothing
+        // awaited), said on every built connector, true or false.
         C::Built { descriptor, .. } => Some(json!({
             "state": "built",
             "verified": "emulator",
             "idempotency_window": descriptor.idempotency_window,
+            "operational": descriptor.operational(),
+            "awaits": descriptor.awaits,
         })),
         k @ C::Pending { issue, blocker, .. } => Some(json!({
             "state": if k.declined() { "declined" } else { "pending" },
@@ -782,8 +786,10 @@ pub fn waits_for(blocker: &str) -> Vec<String> {
 /// What a page says about the contract, in its language.
 fn contract_text(reg: &Registry, c: &Connector, lang: &str) -> Option<Value> {
     let k = contract(c)?;
-    Some(if k["state"] == "built" {
-        json!({"state": "built", "text": reg.ui(lang, "c_contract_built")})
+    Some(if k["operational"] == false {
+        json!({"state": "built", "operational": false, "text": reg.ui(lang, "c_contract_built_simulator")})
+    } else if k["state"] == "built" {
+        json!({"state": "built", "operational": true, "text": reg.ui(lang, "c_contract_built")})
     } else {
         let waits: Vec<Value> = k["waits_for"]
             .as_array()
@@ -2047,7 +2053,7 @@ mod tests {
     #[test]
     fn the_contract_state_is_derived_from_gf_connect() {
         let reg = Registry::load(&root()).unwrap();
-        let mut built = 0;
+        let (mut built, mut not_operational) = (0, 0);
         for c in &reg.connectors {
             let k = contract(c).unwrap();
             for lang in ["cs", "en"] {
@@ -2057,6 +2063,20 @@ mod tests {
             if k["state"] == "built" {
                 built += 1;
                 assert_eq!(k["verified"], "emulator");
+                // Every built one says whether it is operational, as a boolean; one that waits for
+                // signed bindings says it is not, in words too.
+                let waits = !k["awaits"].as_array().unwrap().is_empty();
+                assert_eq!(k["operational"], json!(!waits), "{}", c.id);
+                let said = contract_text(&reg, c, "cs").unwrap();
+                assert_eq!(said["operational"], json!(!waits), "{}", c.id);
+                let said = contract_text(&reg, c, "en").unwrap();
+                assert_eq!(
+                    said["text"].as_str().unwrap().contains("not operational"),
+                    waits,
+                    "{}",
+                    c.id
+                );
+                not_operational += usize::from(waits);
             } else {
                 assert!(!k["waits_for"].as_array().unwrap().is_empty(), "{}", c.id);
                 let declined = ["legal-document-verification", "death-record-evidence"]
@@ -2064,7 +2084,11 @@ mod tests {
                 assert_eq!(k["state"] == "declined", declined, "{}", c.id);
             }
         }
-        assert_eq!((built, reg.connectors.len()), (31, 60));
+        assert_eq!((built, reg.connectors.len()), (38, 60));
+        assert_eq!(
+            not_operational, 7,
+            "the code and secrets connectors of I0302"
+        );
         assert_eq!(
             waits_for("waits for a (I0301) and b (I0098), not (x), (I12) or (Ix123)"),
             ["I0301", "I0098"]

@@ -137,13 +137,9 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [extra.contract]
-issue = "I0333"
-state = "pending"
-text = "Not built yet. The issue that builds it is"
-
-[[extra.contract.waits_for]]
-issue = "I0302"
-text = "effect types for delegation and state change"
+operational = false
+state = "built"
+text = "Built through the one connector contract (ADR 0018) and verified against the provider's emulator, but not operational yet: it runs only in the simulator. Which account receives an access or an ownership is today said only by the host's unsigned configuration; until bindings are signed (ADR 0018, open), a host refuses to run it."
 
 [[extra.crumbs]]
 label = "Home"

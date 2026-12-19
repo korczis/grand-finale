@@ -618,6 +618,24 @@ pub fn validate(plan: &Plan) -> Report {
                         ));
                     }
                 };
+                // A delegation or state change names the resource by the plan's own id (the host's
+                // binding says which one it is) and states its purpose.
+                let delegated = |resource: &str, purpose: &str, errors: &mut Vec<Issue>| {
+                    if !valid_id(resource) {
+                        errors.push(issue(
+                            "bad_resource",
+                            p("effect.resource"),
+                            "a resource is named by an id: ^[a-z][a-z0-9._-]{0,63}$",
+                        ));
+                    }
+                    if purpose.is_empty() || purpose.len() > MAX_LABEL {
+                        errors.push(issue(
+                            "bad_effect_purpose",
+                            p("effect.purpose"),
+                            format!("1..={MAX_LABEL} bytes"),
+                        ));
+                    }
+                };
                 let none = Vec::new();
                 let (recips, kind) = match effect {
                     Effect::SimulatedRelease {
@@ -644,11 +662,36 @@ pub fn validate(plan: &Plan) -> Report {
                         }
                         (recipients, "effect.simulated_notify")
                     }
+                    Effect::GrantAccess {
+                        resource,
+                        recipients,
+                        purpose,
+                        ..
+                    }
+                    | Effect::TransferOwnership {
+                        resource,
+                        recipients,
+                        purpose,
+                    } => {
+                        delegated(resource, purpose, &mut errors);
+                        (recipients, "")
+                    }
+                    Effect::ChangeState {
+                        resource, purpose, ..
+                    } => {
+                        delegated(resource, purpose, &mut errors);
+                        (&none, "")
+                    }
                     Effect::SafetyNotice { recipients, .. } => {
                         (recipients, "effect.simulated_safety_notice")
                     }
                 };
-                caps.insert(kind.into());
+                let kind = if kind.is_empty() {
+                    format!("effect.{}", effect.intent_kind())
+                } else {
+                    kind.to_string()
+                };
+                caps.insert(kind);
                 if recips.is_empty() && effect.class() != EffectClass::PublicDisclosure {
                     errors.push(issue(
                         "no_recipients",

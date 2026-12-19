@@ -61,7 +61,8 @@ pub struct Event {
 pub struct Intent {
     pub effect_id: String,
     /// `simulated_challenge`, `simulated_escalation_notice`, `simulated_release`, `simulated_notify`,
-    /// `simulated_publish`, `simulated_safety_notice`.
+    /// `simulated_publish`, `simulated_safety_notice`, `simulated_grant_access`,
+    /// `simulated_transfer_ownership`, `simulated_state_change`.
     pub kind: String,
     pub cycle: u32,
     pub node: String,
@@ -1948,6 +1949,16 @@ impl<'p> Ev<'p> {
             Effect::SimulatedNotify { recipients, .. } => {
                 ("simulated_notify", recipients.clone(), None, GUARDED)
             }
+            // A delegation or state change (I0302): its resource, access and purpose stay in the
+            // plan, where the connector reads them; the intent names who receives it.
+            Effect::GrantAccess { .. }
+            | Effect::TransferOwnership { .. }
+            | Effect::ChangeState { .. } => (
+                effect.intent_kind(),
+                effect.recipients().to_vec(),
+                None,
+                GUARDED,
+            ),
             Effect::SimulatedPublish { document } => (
                 "simulated_publish",
                 Vec::new(),

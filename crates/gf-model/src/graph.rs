@@ -184,10 +184,14 @@ pub fn sub(spec: &NodeSpec, plan: &Plan, ui: &impl Fn(&str) -> String) -> String
             let recipients = match effect {
                 Effect::SimulatedRelease { recipients, .. }
                 | Effect::SimulatedNotify { recipients, .. }
-                | Effect::SafetyNotice { recipients, .. } => {
+                | Effect::SafetyNotice { recipients, .. }
+                | Effect::GrantAccess { recipients, .. }
+                | Effect::TransferOwnership { recipients, .. } => {
                     count(recipients.len() as i64, &ui("unit_recipient"))
                 }
-                Effect::SimulatedPublish { .. } => ui("graph_sub_public"),
+                Effect::SimulatedPublish { .. } | Effect::ChangeState { .. } => {
+                    ui("graph_sub_public")
+                }
             };
             fill(
                 "graph_sub_action",

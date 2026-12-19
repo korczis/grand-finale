@@ -82,9 +82,31 @@ pub struct Descriptor {
     pub idempotency_window: Option<i64>,
     /// Whether it publishes to everyone: its bindings name no recipients, only a `target`.
     pub public: bool,
+    /// What its safety still waits for before it may act on a real provider; empty when nothing.
+    /// A connector that waits is built and verified against its provider's emulator, declares
+    /// only the simulator as its runtime, and is not [operational](Descriptor::operational): the
+    /// gateway refuses it on a host (ADR 0018 records signed bindings as open).
+    pub awaits: &'static [Await],
+}
+
+/// Something a connector's safety waits for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Await {
+    /// A binding the principal signs (ADR 0018, open): until then the host's own configuration
+    /// says which account receives an access or an ownership, and a changed one is caught only
+    /// once a part was intended.
+    SignedBindings,
 }
 
 impl Descriptor {
+    /// Whether it may act on a real provider, derived and never declared: it runs on a host and
+    /// its safety waits for nothing. A connector that runs only in the simulator, or whose safety
+    /// still waits for signed bindings, is not operational.
+    pub fn operational(&self) -> bool {
+        self.runs_on(Runtime::Host) && self.awaits.is_empty()
+    }
+
     pub fn answers_to(&self, name: &str) -> bool {
         self.id == name || self.aliases.contains(&name)
     }

@@ -40,6 +40,7 @@ pub(crate) const fn sends(
         channels: false,
         idempotency_window: None,
         public: false,
+        awaits: &[],
     }
 }
 
