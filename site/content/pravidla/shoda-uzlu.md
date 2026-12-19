@@ -622,8 +622,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.agreed",'
-text = "crates/gf-engine/src/eval.rs:1918"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1918"
+text = "crates/gf-engine/src/eval.rs:1976"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1976"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -710,8 +710,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = 'self.ev(at, Some(k), Some(node), "rejected", "coordination.disagreement", format!("{coordinator} acknowledged position {evidence_position}, the host holds {pos}: views differ"), Some(seq));'
-text = "crates/gf-engine/src/eval.rs:1822"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1822"
+text = "crates/gf-engine/src/eval.rs:1880"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1880"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -767,8 +767,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.round_failed",'
-text = "crates/gf-engine/src/eval.rs:1880"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1880"
+text = "crates/gf-engine/src/eval.rs:1938"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1938"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -830,8 +830,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.engine.detail.facts.items]]
 code = '"coordination.pause",'
-text = "crates/gf-engine/src/eval.rs:1897"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1897"
+text = "crates/gf-engine/src/eval.rs:1955"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1955"
 
 [[extra.detail.engine.detail.facts]]
 id = "code"
@@ -893,8 +893,8 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "fn action("
-text = "crates/gf-engine/src/eval.rs:1667"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1667"
+text = "crates/gf-engine/src/eval.rs:1719"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1719"
 
 [[extra.detail.evidence.source.facts]]
 id = "code"
@@ -903,23 +903,23 @@ source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.disagreement"
-text = "crates/gf-engine/src/eval.rs:1822"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1822"
-
-[[extra.detail.evidence.source.facts.items]]
-code = "coordination.round_failed"
 text = "crates/gf-engine/src/eval.rs:1880"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1880"
 
 [[extra.detail.evidence.source.facts.items]]
+code = "coordination.round_failed"
+text = "crates/gf-engine/src/eval.rs:1938"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1938"
+
+[[extra.detail.evidence.source.facts.items]]
 code = "coordination.pause"
-text = "crates/gf-engine/src/eval.rs:1897"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1897"
+text = "crates/gf-engine/src/eval.rs:1955"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1955"
 
 [[extra.detail.evidence.source.facts.items]]
 code = "coordination.agreed"
-text = "crates/gf-engine/src/eval.rs:1918"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1918"
+text = "crates/gf-engine/src/eval.rs:1976"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1976"
 
 [[extra.detail.evidence.source.facts]]
 id = "file"
@@ -927,7 +927,7 @@ label = "Soubor"
 source = "crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "řádků: 2389 · funkcí: 33"
+text = "řádků: 2527 · funkcí: 38"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -1536,10 +1536,10 @@ text = "Vstupní událost"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 1717
+line = 1719
 name = "action"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1717"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1719"
 
 [extra.enforced.test]
 line = 60
