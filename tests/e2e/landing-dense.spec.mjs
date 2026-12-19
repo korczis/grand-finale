@@ -83,9 +83,19 @@ for (const [locale, home] of HOMES) {
       expect(href, `the card counting ${count} leads to its page`).toBeTruthy();
       expect(text, `the card of ${href} shows its count`).toContain(count);
       await page.goto(href);
-      // The page lists each of its entries once, as a link to a page of the site one level below it.
-      const below = await page.locator('main a[href]').evaluateAll((all, at) => new Set(all.map((a) => a.href.split(/[?#]/)[0])
-        .filter((h) => h.startsWith(at) && h !== at && !h.slice(at.length).replace(/\/$/, '').includes('/'))).size, href.split(/[?#]/)[0]);
+      // The page lists each of its entries once: as links to pages one level below it or, on a
+      // page that holds its entries itself (the FAQ), as links to their own anchors.
+      const below = await page.locator('main a[href]').evaluateAll((all, at) => {
+        const pages = new Set();
+        const anchors = new Set();
+        for (const a of all) {
+          const [h, hash] = a.href.split('#');
+          const bare = h.split('?')[0];
+          if (bare.startsWith(at) && bare !== at && !bare.slice(at.length).replace(/\/$/, '').includes('/')) pages.add(bare);
+          if (bare === at && hash && document.getElementById(hash)?.contains(a)) anchors.add(hash);
+        }
+        return pages.size || anchors.size;
+      }, href.split(/[?#]/)[0]);
       expect(below, `${href} lists as many entries as its card counts`).toBe(number(count));
     }
     expect(page.consoleErrors).toEqual([]);
