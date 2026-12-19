@@ -9,7 +9,7 @@ missed check-in leads to escalation, never to a conclusion about the person.
 > **Source.** `crates/gf-engine/src/eval.rs` and `crates/gf-model/src/time.rs`. Time in the engine
 > is virtual: it never reads a wall clock. Every instant comes from the plan, the evidence log or
 > the caller's `now`.
-> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.
+> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://ifever.dev/en/architecture/plan-model/) in Mechanisms and principles.
 
 ## The evaluation loop
 
@@ -151,11 +151,11 @@ quorum of 2 of 3, and a release behind 2 of 3 coordinators, a 1-day acknowledgme
 
 `timely-confirmation`, `friend-confirms-contact`, `late-confirmation`, `channel-outage`,
 `cautious-policy`, `automated-activity`. Run them with `grand-finale simulate`
-([[Build and Verify]]) or in the browser at <https://korczis.github.io/grand-finale/en/simulate/>.
+([[Build and Verify]]) or in the browser at <https://ifever.dev/en/simulate/>.
 
 ## Related
 
 [[Plan Schema]] · [[Evidence and Trust]] ·
-[Unknown is not silence](https://korczis.github.io/grand-finale/en/rules/unknown-is-not-silence/) ·
-[Friends' quorum](https://korczis.github.io/grand-finale/en/rules/friends-quorum/) ·
-[Self-hosted check-in and escalation workflows](https://korczis.github.io/grand-finale/en/architecture/self-hosted-check-ins/)
+[Unknown is not silence](https://ifever.dev/en/rules/unknown-is-not-silence/) ·
+[Friends' quorum](https://ifever.dev/en/rules/friends-quorum/) ·
+[Self-hosted check-in and escalation workflows](https://ifever.dev/en/architecture/self-hosted-check-ins/)

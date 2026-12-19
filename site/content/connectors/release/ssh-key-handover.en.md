@@ -78,7 +78,7 @@ path = "en/actions/register-a-key/"
 title = "Register a key: who may sign in the plan"
 
 [[extra.article.questions]]
-a = "Because the logs cannot tell you who signed in, and when one person leaves you have to change the key for everybody. With separate keys you delete a single line and the others do not notice. The same goes for keys in a plan: [everyone has their own](/grand-finale/en/actions/register-a-key/)."
+a = "Because the logs cannot tell you who signed in, and when one person leaves you have to change the key for everybody. With separate keys you delete a single line and the others do not notice. The same goes for keys in a plan: [everyone has their own](/en/actions/register-a-key/)."
 q = "Why not have one shared key for the whole team?"
 
 [[extra.article.questions]]
@@ -89,7 +89,7 @@ q = "Should Eva's key have a passphrase?"
 body = """
 Nobody in the newsroom talks about servers. Articles open, the mail runs, and now and then Ondra writes that there will be a restart at night. His colleague Eva knows her way around a command line but has never signed in to his machines. If she had to step in this afternoon, she would not know which address to connect to, nor under what name.
 
-The key itself is the shortest part of the work. Eva creates a pair, keeps the private half and gives Ondra the public one. It is a line of text. It can lie in a [signed plan](/grand-finale/en/rules/authorized-revision/) for as long as you like, because nobody can work out the private half from it.
+The key itself is the shortest part of the work. Eva creates a pair, keeps the private half and gives Ondra the public one. It is a line of text. It can lie in a [signed plan](/en/rules/authorized-revision/) for as long as you like, because nobody can work out the private half from it.
 
 What matters starts behind that line: what Eva may do with it. An account that can only restart the website is not the same as one that can do anything on the machine. Ondra decides this now, in peace. If he left it open, it would be decided by whoever happens to be in a hurry. And in a hurry everyone gets everything."""
 id = "article-day"
@@ -97,11 +97,11 @@ title = "One line of text that opens nothing yet"
 
 [[extra.article.sections]]
 body = """
-It sounds like a jibe, but it is the most useful question. Anyone you would trust with all the servers one day can have a small account today. Eva learns where things are, and Ondra sees when she signed in. No [plan](/grand-finale/en/glossary/#plan) is needed for that. The price is one more live key that somebody has to look after.
+It sounds like a jibe, but it is the most useful question. Anyone you would trust with all the servers one day can have a small account today. Eva learns where things are, and Ondra sees when she signed in. No [plan](/en/glossary/#plan) is needed for that. The price is one more live key that somebody has to look after.
 
-Waiting makes sense when she should not have access earlier, for instance because of the mail of the whole newsroom. Then you pay elsewhere. Whatever is to add the key at the right moment must itself be allowed onto the server. The plan would [hold](/grand-finale/en/glossary/#hold) the very power you have just refused Eva. So prepare the account in advance and leave the plan only the last small step.
+Waiting makes sense when she should not have access earlier, for instance because of the mail of the whole newsroom. Then you pay elsewhere. Whatever is to add the key at the right moment must itself be allowed onto the server. The plan would [hold](/en/glossary/#hold) the very power you have just refused Eva. So prepare the account in advance and leave the plan only the last small step.
 
-OpenSSH helps here. A key can be limited in where it may come from and what it may do, and access can also be issued as a certificate that expires by itself. A temporary administrator then does not remain one just because everybody forgot. For a paid service you do not enter over SSH, there is the [API token handover](/grand-finale/en/connectors/release/api-token-handover/). And no key will tell Eva what to do once inside. That belongs in the [operational handover](/grand-finale/en/connectors/release/operational-handover/)."""
+OpenSSH helps here. A key can be limited in where it may come from and what it may do, and access can also be issued as a certificate that expires by itself. A temporary administrator then does not remain one just because everybody forgot. For a paid service you do not enter over SSH, there is the [API token handover](/en/connectors/release/api-token-handover/). And no key will tell Eva what to do once inside. That belongs in the [operational handover](/en/connectors/release/operational-handover/)."""
 id = "article-choose"
 title = "Why not give her the access now?"
 
@@ -111,7 +111,7 @@ Eva has everything the handover promised her. The key is on the server, she know
 
 A list will not show you this, only a try on her computer and in her network. At the first sign-in the program also asks about the server's fingerprint. If Eva has nothing to compare it with, she will accept anything, even a forged machine.
 
-Now the more serious part. Whoever has full rights on a server can read the mail, the drafts and the messages of people who confided in the newsroom. With the key removed they cannot sign in again. But what they copied stays with them, and they may have kept another way in. The [threat model](/grand-finale/en/architecture/threat-model/) states this limit openly. Whether Eva may see such data is not for Ondra or the plan to decide, but for the newsroom, its contracts and a lawyer."""
+Now the more serious part. Whoever has full rights on a server can read the mail, the drafts and the messages of people who confided in the newsroom. With the key removed they cannot sign in again. But what they copied stays with them, and they may have kept another way in. The [threat model](/en/architecture/threat-model/) states this limit openly. Whether Eva may see such data is not for Ondra or the plan to decide, but for the newsroom, its contracts and a lawyer."""
 id = "article-trouble"
 title = "The key fits, the network does not let you in"
 
@@ -119,9 +119,9 @@ title = "The key fits, the network does not let you in"
 body = """
 From her own computer Eva signs in to one server and finds out whether the website is running. That is the easy half. Then let her try what her account should not be able to do: list the folder with the newsroom's mail, or add another user. If it works, she was given more than Ondra intended, and the list of rights has to be corrected. Afterwards keep the account or close it, whichever you decided.
 
-The plan will not add a key for you today. This version only simulates the decision, and this step is missing from it even as a rehearsal. Still, the [outage that befell Tomáš](/grand-finale/en/simulate/contact-outage/) is useful. The SMS gateway went down after 2 days, there was no news of the way through Git, and the plan stopped. If Eva's access hung on it, she would not get it. Besides, only Ondra can sign [a new version of the plan](/grand-finale/en/actions/revise-a-plan/). What the newsroom needs every day has to be arranged in another way.
+The plan will not add a key for you today. This version only simulates the decision, and this step is missing from it even as a rehearsal. Still, the [outage that befell Tomáš](/en/simulate/contact-outage/) is useful. The SMS gateway went down after 2 days, there was no news of the way through Git, and the plan stopped. If Eva's access hung on it, she would not get it. Besides, only Ondra can sign [a new version of the plan](/en/actions/revise-a-plan/). What the newsroom needs every day has to be arranged in another way.
 
-Finally, find the account with the provider. A server nobody pays for disappears together with all its keys. You can add a second contact for the invoices right away. Other weak spots of running things yourself are gathered on the page for people who [look after their own servers](/grand-finale/en/for/self-hosters/)."""
+Finally, find the account with the provider. A server nobody pays for disappears together with all its keys. You can add a second contact for the invoices right away. Other weak spots of running things yourself are gathered on the page for people who [look after their own servers](/en/for/self-hosters/)."""
 id = "article-today"
 title = "Try what Eva's key should not allow, too"
 

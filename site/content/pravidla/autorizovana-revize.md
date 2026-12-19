@@ -617,7 +617,7 @@ text = "Každé vyhodnocení."
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "`authorization.digest` = [otisk plánu](/grand-finale/slovnik/#plan-digest) a podpis klíčem [autora plánu](/grand-finale/slovnik/#principal) sedí."
+text = "`authorization.digest` = [otisk plánu](/slovnik/#plan-digest) a podpis klíčem [autora plánu](/slovnik/#principal) sedí."
 
 [[extra.table]]
 key = "authority"
@@ -627,17 +627,17 @@ text = "Jen autor plánu."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Před prvním [cyklem](/grand-finale/slovnik/#cycle)."
+text = "Před prvním [cyklem](/slovnik/#cycle)."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "[Neautorizovaná revize](/grand-finale/slovnik/#authorization) = [pauza](/grand-finale/slovnik/#pause) bez jediného [záměru](/grand-finale/slovnik/#intent)."
+text = "[Neautorizovaná revize](/slovnik/#authorization) = [pauza](/slovnik/#pause) bez jediného [záměru](/slovnik/#intent)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Rizikovější změny (kratší [okno](/grand-finale/slovnik/#window), nižší práh) budou vyžadovat odklad a druhý [kanál](/grand-finale/slovnik/#channel): návrh."
+text = "Rizikovější změny (kratší [okno](/slovnik/#window), nižší práh) budou vyžadovat odklad a druhý [kanál](/slovnik/#channel): návrh."
 
 [[extra.tags]]
 id = "own-rules"

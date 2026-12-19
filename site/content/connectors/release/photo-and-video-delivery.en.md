@@ -96,17 +96,17 @@ Between the holidays Ondra sits down at the drive and picks another year for Mar
 
 In the album for his sister Eva he comes across their parents' wedding and a man he does not know. He rings her. Eva starts talking, the man suddenly has a name, and Ondra notes down half a page. The selection will no longer be a surprise to her, but she will know what she is looking at. A call like that is worth more than another hundred pictures. A year from now she might not have remembered the name either.
 
-One last step remains, and after the holidays it gets forgotten. An added year is a change, and it counts only once Ondra has approved it. So [signing the edited plan again](/grand-finale/en/actions/revise-a-plan/) belongs to the same evening as the choosing."""
+One last step remains, and after the holidays it gets forgotten. An added year is a change, and it counts only once Ondra has approved it. So [signing the edited plan again](/en/actions/revise-a-plan/) belongs to the same evening as the choosing."""
 id = "article-day"
 title = "Between the holidays, at one drive"
 
 [[extra.article.sections]]
 body = """
-Marek's childhood is closed. Nothing will be added to it. An album like that can bear being copied, and he may as well have it now, because it gains nothing by waiting. A [plan](/grand-finale/en/glossary/#plan) makes sense only if there is a reason not to hand it over yet. You pay for it in that nothing can be corrected after the handover, not even a wrong caption.
+Marek's childhood is closed. Nothing will be added to it. An album like that can bear being copied, and he may as well have it now, because it gains nothing by waiting. A [plan](/en/glossary/#plan) makes sense only if there is a reason not to hand it over yet. You pay for it in that nothing can be corrected after the handover, not even a wrong caption.
 
-A family album that somebody keeps adding to is another case. A copy of it is out of date by the first Sunday. The recipient would get its state as of your last signature, and if you skipped one round of adding, nothing would point it out. [Access to a shared folder](/grand-finale/en/connectors/release/cloud-drive-delegation/) suits this better, because it shows today's state. But you can set it up only with the service itself, the plan cannot do it even in the simulation. The price runs the other way: along with new pictures the recipient will also see ones you were not thinking of when you shared it, and the access may end before they have saved them.
+A family album that somebody keeps adding to is another case. A copy of it is out of date by the first Sunday. The recipient would get its state as of your last signature, and if you skipped one round of adding, nothing would point it out. [Access to a shared folder](/en/connectors/release/cloud-drive-delegation/) suits this better, because it shows today's state. But you can set it up only with the service itself, the plan cannot do it even in the simulation. The price runs the other way: along with new pictures the recipient will also see ones you were not thinking of when you shared it, and the access may end before they have saved them.
 
-Raw camera footage that fits nowhere is a job for somebody who can handle [links into storage](/grand-finale/en/connectors/release/object-storage-delivery/). In the plan these are only a proposal so far. And a video in which you speak to one person does not belong in an album. That is a [personal recording](/grand-finale/en/connectors/release/personal-recording/), and it deserves other treatment than the beach and the cake."""
+Raw camera footage that fits nowhere is a job for somebody who can handle [links into storage](/en/connectors/release/object-storage-delivery/). In the plan these are only a proposal so far. And a video in which you speak to one person does not belong in an album. That is a [personal recording](/en/connectors/release/personal-recording/), and it deserves other treatment than the beach and the cake."""
 id = "article-choose"
 title = "Is the album finished, or is it still growing?"
 
@@ -116,17 +116,17 @@ Ondra wants to give Marek "that whole summer". He marks everything from June to 
 
 Sound is even harder to find. In the video from the party a child blows out candles, and behind, in the kitchen, two adults are talking about a divorce. The picture is fine, the sound is not. Some phones also record a bit of sound with an ordinary photograph.
 
-Whom does it hurt? Those who know nothing of the album: the guests in the kitchen, or the little girl in the paddling pool who is an adult today. The plan guards only the way [to the first recipient](/grand-finale/en/people/recipient/). What Marek then sends to his cousins, nobody can bring back. Nor will [your word before the hold ends](/grand-finale/en/rules/hold-and-stand-down/) help here, because you will not know about the mistake. You find it only by playing the selection on a big screen, with sound, and best of all next to somebody who asks questions."""
+Whom does it hurt? Those who know nothing of the album: the guests in the kitchen, or the little girl in the paddling pool who is an adult today. The plan guards only the way [to the first recipient](/en/people/recipient/). What Marek then sends to his cousins, nobody can bring back. Nor will [your word before the hold ends](/en/rules/hold-and-stand-down/) help here, because you will not know about the mistake. You find it only by playing the selection on a big screen, with sound, and best of all next to somebody who asks questions."""
 id = "article-trouble"
 title = "A gallery holds more than photographs"
 
 [[extra.article.sections]]
 body = """
-This version takes no photographs from you. It only simulates: in the [archive handover you can play](/grand-finale/en/simulate/digital-archive-handover/) a single recipient gets a made-up document. One plan gives all its recipients the same thing, so a selection for Marek and one for Eva would today mean two plans. You will not find a step in it for choosing an album or removing a location.
+This version takes no photographs from you. It only simulates: in the [archive handover you can play](/en/simulate/digital-archive-handover/) a single recipient gets a made-up document. One plan gives all its recipients the same thing, so a selection for Marek and one for Eva would today mean two plans. You will not find a step in it for choosing an album or removing a location.
 
 So begin with an album that is finished. Take it on a drive to the person it belongs to and open it at their place. You will see at once whether their computer can show pictures from your phone, and what they will want to tell you about. Have a few of the most important ones printed, and write on the back in pencil who is in them. Paper needs no account and no password, and the family can get to it without any plan.
 
-Remove the location on a copy and keep the original. Then check in the details of the file that the place is really gone, because some programs merely stop showing it. And for photos kept in a Google account, set up [passing on data after inactivity](https://support.google.com/accounts/answer/3036546), which works today. Anyone who has letters and old recordings beside the photographs will find the whole approach on the page about a [digital legacy](/grand-finale/en/for/digital-legacy/)."""
+Remove the location on a copy and keep the original. Then check in the details of the file that the place is really gone, because some programs merely stop showing it. And for photos kept in a Google account, set up [passing on data after inactivity](https://support.google.com/accounts/answer/3036546), which works today. Anyone who has letters and old recordings beside the photographs will find the whole approach on the page about a [digital legacy](/en/for/digital-legacy/)."""
 id = "article-today"
 title = "One album on the sofa"
 

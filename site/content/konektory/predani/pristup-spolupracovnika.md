@@ -78,7 +78,7 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.article.questions]]
-a = "Může, ale podepisoval by něco, z čeho sám dostane přístup. Lepší jsou [lidé, kteří z předání nic nemají](/grand-finale/temata/lide-kterym-veris/). Ondra může pomoct jinak: když Leu zastihne, ať jí připomene, že na ni čeká [výzva](/grand-finale/slovnik/#challenge). Odpovědět na ni musí ona."
+a = "Může, ale podepisoval by něco, z čeho sám dostane přístup. Lepší jsou [lidé, kteří z předání nic nemají](/temata/lide-kterym-veris/). Ondra může pomoct jinak: když Leu zastihne, ať jí připomene, že na ni čeká [výzva](/slovnik/#challenge). Odpovědět na ni musí ona."
 q = "Může být spolupracovník zároveň přítelem, který podepisuje?"
 
 [[extra.article.questions]]
@@ -91,17 +91,17 @@ Lea je pryč a nástroj, kterým redakce čte dokumenty, odmítne nový typ soub
 
 Pozvánka řeší přesně tohle. Ondra nedostane projekt ani právo o něm rozhodovat. Může jen dokončit práci na místě, kde ji Lea po návratu uvidí a případně vrátí.
 
-Háček je jinde než v kódu. U nástroje na uniklé dokumenty bývají v repozitáři vzorky, na kterých se zkoušel. Stačí kousek skutečné smlouvy a s přístupem ke kódu dostane Ondra i [stopu](/grand-finale/slovnik/#trace) ke zdroji. Co si jednou stáhne, to mu odebráním práv nevezmeš. Proč je na to redakce citlivá, ukazuje stránka pro [novináře](/grand-finale/pro-koho/novinari/)."""
+Háček je jinde než v kódu. U nástroje na uniklé dokumenty bývají v repozitáři vzorky, na kterých se zkoušel. Stačí kousek skutečné smlouvy a s přístupem ke kódu dostane Ondra i [stopu](/slovnik/#trace) ke zdroji. Co si jednou stáhne, to mu odebráním práv nevezmeš. Proč je na to redakce citlivá, ukazuje stránka pro [novináře](/pro-koho/novinari/)."""
 id = "article-day"
 title = "Oprava na tři řádky, kterou nemá kdo uložit"
 
 [[extra.article.sections]]
 body = """
-U převodu nebo zveřejnění je horší brzy. Tady to bývá naopak. Omylem poslanou pozvánku Lea zruší, kdežto pozvánka po jejím návratu nepomohla nikomu. Opatrnost, která chrání jiné kroky, tu může škodit. V ukázce s přísnějším pravidlem se [plán](/grand-finale/slovnik/#plan) [přátel](/grand-finale/slovnik/#friend) zeptá až po druhém zmeškaném [cyklu](/grand-finale/slovnik/#cycle) a nechá jim 5 dní. Kdo je pryč kratší dobu, je mezitím doma.
+U převodu nebo zveřejnění je horší brzy. Tady to bývá naopak. Omylem poslanou pozvánku Lea zruší, kdežto pozvánka po jejím návratu nepomohla nikomu. Opatrnost, která chrání jiné kroky, tu může škodit. V ukázce s přísnějším pravidlem se [plán](/slovnik/#plan) [přátel](/slovnik/#friend) zeptá až po druhém zmeškaném [cyklu](/slovnik/#cycle) a nechá jim 5 dní. Kdo je pryč kratší dobu, je mezitím doma.
 
-Když o cestě víš předem, plán na to nepotřebuješ. Dej Ondrovi před odjezdem právo zápisu a po návratu mu ho vezmi. Pozvánka z plánu má smysl pro absenci, kterou nikdo nečekal. Klářin příběh ukazuje, proč ani [předem ohlášená nepřítomnost](/grand-finale/scenare/planovana-nepritomnost/) sama plán nezastaví.
+Když o cestě víš předem, plán na to nepotřebuješ. Dej Ondrovi před odjezdem právo zápisu a po návratu mu ho vezmi. Pozvánka z plánu má smysl pro absenci, kterou nikdo nečekal. Klářin příběh ukazuje, proč ani [předem ohlášená nepřítomnost](/scenare/planovana-nepritomnost/) sama plán nezastaví.
 
-Někdy přístup nepotřebuje ani on. Má-li nástroj jen znovu spustit, stačí mu [příručka k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/). A co když se Lea k nástroji vracet nechce? Pak je poctivější [převod na nástupce](/grand-finale/konektory/predani/predani-repozitare-nastupci/), protože na pozvánce se projekt řídit nedá."""
+Někdy přístup nepotřebuje ani on. Má-li nástroj jen znovu spustit, stačí mu [příručka k provozu](/konektory/predani/provozni-prirucka-infrastruktury/). A co když se Lea k nástroji vracet nechce? Pak je poctivější [převod na nástupce](/konektory/predani/predani-repozitare-nastupci/), protože na pozvánce se projekt řídit nedá."""
 id = "article-choose"
 title = "Co je horší: pozvat ho brzy, nebo pozdě?"
 
@@ -109,7 +109,7 @@ title = "Co je horší: pozvat ho brzy, nebo pozdě?"
 body = """
 Lea vybrala malou roli a má klid: Ondra nic nesmaže ani nezveřejní. Jenže v repozitáři leží i předpis, podle kterého se nástroj sestaví a nahraje na server. Na mnoha službách ho smí změnit každý, kdo smí zapisovat, a předpis pracuje s uloženými klíči. Kdo ho upraví, může si nechat klíče vypsat nebo na server poslat cokoli. Nemusí to být Ondra. Stačí, když mu někdo ukradne notebook. Nejvíc by to odnesli lidé, o kterých se v dokumentech píše, protože na server se dostanou všechny.
 
-Poznáš to předem, když si projdeš nastavení automatizace a u každého tajemství se zeptáš, kdo ho může použít. Nasazení pak podmiň souhlasem druhého člověka. Na koho ještě myslet, rozepisuje [model hrozeb](/grand-finale/architektura/model-hrozeb/).
+Poznáš to předem, když si projdeš nastavení automatizace a u každého tajemství se zeptáš, kdo ho může použít. Nasazení pak podmiň souhlasem druhého člověka. Na koho ještě myslet, rozepisuje [model hrozeb](/architektura/model-hrozeb/).
 
 Stejné místo zkontroluj po návratu. Odebráním přístupu zmizí Ondra ze seznamu, ale úloha, kterou mezitím přidal, může běžet dál. Nemusí v tom být zlý úmysl. Třeba si jen nechával posílat hlášení o chybách, a ta teď odcházejí někomu, kdo už je číst nemá."""
 id = "article-trouble"
@@ -117,7 +117,7 @@ title = "Právo zápisu, které dosáhne až na server"
 
 [[extra.article.sections]]
 body = """
-Plán dnes nikoho nepozve, pozvánku ani nesimuluje. Pustit si ale můžeš [opatrnější pravidlo v simulaci](/grand-finale/simulace/opatrna-politika/). Dva přátelé v ní podepíšou, třetí ne, a plán se zastaví. Kdyby na konci čekala pozvánka, Ondra by ji nedostal a redakce by měla dál dvě verze. Zvaž, jestli by ti pro takový krok nestačilo mírnější [pravidlo plánu](/grand-finale/funkce/rhai-politiky/).
+Plán dnes nikoho nepozve, pozvánku ani nesimuluje. Pustit si ale můžeš [opatrnější pravidlo v simulaci](/simulace/opatrna-politika/). Dva přátelé v ní podepíšou, třetí ne, a plán se zastaví. Kdyby na konci čekala pozvánka, Ondra by ji nedostal a redakce by měla dál dvě verze. Zvaž, jestli by ti pro takový krok nestačilo mírnější [pravidlo plánu](/funkce/rhai-politiky/).
 
 Bez plánu udělej tohle. Vyber malou chybu a nech ji Ondru opravit od začátku do konce, s přesně tou rolí, kterou by jednou dostal. Nepomáhej mu. Zapisuj si, kde se zasekl: chybí mu heslo, testovací data, nebo jen neví, komu dát vědět?
 

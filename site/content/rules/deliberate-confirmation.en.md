@@ -1380,12 +1380,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "A reply delivered on a [channel](/grand-finale/en/glossary/#channel) during the [window](/grand-finale/en/glossary/#window)."
+text = "A reply delivered on a [channel](/en/glossary/#channel) during the [window](/en/glossary/#window)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "The channel was challenged; the [verifier](/grand-finale/en/glossary/#verifier) is the [principal](/grand-finale/en/glossary/#principal); [cycle](/grand-finale/en/glossary/#cycle), nonce, purpose and expiry match; the code or Ed25519 signature verifies."
+text = "The channel was challenged; the [verifier](/en/glossary/#verifier) is the [principal](/en/glossary/#principal); [cycle](/en/glossary/#cycle), nonce, purpose and expiry match; the code or Ed25519 signature verifies."
 
 [[extra.table]]
 key = "authority"
@@ -1395,12 +1395,12 @@ text = "Only the principal (their registered key or channel)."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The end of the window `[start, end)`; later it only counts as a [stand-down](/grand-finale/en/glossary/#stand-down)."
+text = "The end of the window `[start, end)`; later it only counts as a [stand-down](/en/glossary/#stand-down)."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "The window ends with `confirmed`; the [cycle closes](/grand-finale/en/glossary/#complete)."
+text = "The window ends with `confirmed`; the [cycle closes](/en/glossary/#complete)."
 
 [[extra.table]]
 key = "exceptions"

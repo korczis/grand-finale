@@ -3,7 +3,7 @@
 Everything the site publishes is also data, and the simulator behind it can be called. One registry,
 [`registry/tools.toml`](https://github.com/korczis/grand-finale/blob/main/registry/tools.toml),
 declares the tools; three surfaces offer them. The reader's page, with a form for every tool:
-<https://korczis.github.io/grand-finale/en/api/>.
+<https://ifever.dev/en/api/>.
 
 | Surface | What it is | Code |
 |---|---|---|
@@ -13,7 +13,7 @@ declares the tools; three surfaces offer them. The reader's page, with a form fo
 
 ## The API
 
-Start at [`/api/v1/index.json`](https://korczis.github.io/grand-finale/api/v1/index.json): the kinds,
+Start at [`/api/v1/index.json`](https://ifever.dev/api/v1/index.json): the kinds,
 their counts and where everything is. A document carries `kind`, `id`, `lang`, `title`,
 `description`, the `url` of its page, its own address in `api`, its twin in `alternate`, `links` to
 related documents and the facts of the entry in `data`. The documents are written from the same

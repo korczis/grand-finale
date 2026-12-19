@@ -1320,12 +1320,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Jakákoli odpověď, [potvrzení](/grand-finale/slovnik/#confirmation) [přítele](/grand-finale/slovnik/#friend), potvrzení serveru nebo [odvolání](/grand-finale/slovnik/#stand-down)."
+text = "Jakákoli odpověď, [potvrzení](/slovnik/#confirmation) [přítele](/slovnik/#friend), potvrzení serveru nebo [odvolání](/slovnik/#stand-down)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Prohlášení se ověří v kanonické podobě [GF-CJ1](/grand-finale/slovnik/#canonical-json) proti otisku připnutému pro [cyklus](/grand-finale/slovnik/#cycle)."
+text = "Prohlášení se ověří v kanonické podobě [GF-CJ1](/slovnik/#canonical-json) proti otisku připnutému pro [cyklus](/slovnik/#cycle)."
 
 [[extra.table]]
 key = "authority"
@@ -1335,7 +1335,7 @@ text = "Držitel registrovaného klíče pro danou roli."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Platnost uvedená ve [výzvě](/grand-finale/slovnik/#challenge)."
+text = "Platnost uvedená ve [výzvě](/slovnik/#challenge)."
 
 [[extra.table]]
 key = "result"
