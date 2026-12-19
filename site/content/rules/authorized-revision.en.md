@@ -126,8 +126,8 @@ source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.function.facts.items]]
 code = "pub fn validate(plan: &Plan) -> Report"
-text = "crates/gf-model/src/validate.rs:208"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L208"
+text = "crates/gf-model/src/validate.rs:435"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L435"
 
 [[extra.detail.evidence.function.facts]]
 id = "doc"
@@ -144,7 +144,7 @@ label = "The file"
 source = "crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.source.facts.items]]
-text = "lines: 1071 · functions: 13"
+text = "lines: 1302 · functions: 18"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"
 
 [[extra.detail.evidence.test.facts]]
@@ -410,10 +410,10 @@ text = "Trigger"
 url = "https://github.com/korczis/grand-finale/blob/main/registry/rules.toml"
 
 [extra.enforced.function]
-line = 208
+line = 435
 name = "validate"
 path = "crates/gf-model/src/validate.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L208"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L435"
 
 [extra.enforced.test]
 line = 979

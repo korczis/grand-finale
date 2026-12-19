@@ -132,9 +132,9 @@ of refusals), fn `derive_nonce`, and the `sig` closure of fn `Ev::action`.
 
 (1) A cancel whose signature was made for another plan digest or another cycle is never accepted
 as a stand-down. (2) An acknowledgment whose signature was made for another plan digest is never
-accepted. (3) A response by the principal on a challenged channel for another cycle is refused as
-`wrong_cycle`, and one for this cycle with another nonce as `wrong_nonce`, before any proof is
-read. (4) A response carrying a nonce derived for another plan digest or cycle never answers a
+accepted. (3) A response on a challenged channel by the key that answers there (the principal's,
+or the response key the channel names) for another cycle is refused as `wrong_cycle`, and one for
+this cycle with another nonce as `wrong_nonce`, before any proof is read. (4) A response carrying a nonce derived for another plan digest or cycle never answers a
 challenge issued in this cycle. (1), (2) assume `Crypto.Binding`; (4) assumes `NonceInjective`. -/
 theorem inv004_replay_isolation (cfg : Cfg) (k : Nat) :
     (cfg.crypto.Binding → ∀ c sig v d' c', cfg.plan.verifier? cfg.plan.principal = some v →
@@ -145,10 +145,12 @@ theorem inv004_replay_isolation (cfg : Cfg) (k : Nat) :
       ackOk cfg coord (.ack c cyc act rd pos dl vote sig) = false) ∧
     (∀ ch expires channel c nonce purpose exp proof, channel ∈ ch.channels → c ≠ k →
       responseCheck cfg k ch expires
-        (.response channel c nonce purpose cfg.plan.principal exp proof) = .error .wrongCycle) ∧
+        (.response channel c nonce purpose (cfg.plan.answering channel) exp proof) =
+          .error .wrongCycle) ∧
     (∀ ch expires channel nonce purpose exp proof, channel ∈ ch.channels → nonce ≠ ch.nonce →
       responseCheck cfg k ch expires
-        (.response channel k nonce purpose cfg.plan.principal exp proof) = .error .wrongNonce) ∧
+        (.response channel k nonce purpose (cfg.plan.answering channel) exp proof) =
+          .error .wrongNonce) ∧
     (NonceInjective cfg.hash → ∀ (s : St) node ch, CycleInv cfg k s → (node, ch) ∈ s.challenges →
       ∀ d' k' n' p' expires channel c purpose verifier exp proof, (d' ≠ cfg.digest ∨ k' ≠ k) →
       checkResponse cfg k ch expires
@@ -190,22 +192,28 @@ theorem inv004_replay_isolation (cfg : Cfg) (k : Nat) :
       · exact absurd h2 hne
 
 /-- **INV-005 Identity binding.**
-Models `crates/gf-engine/src/eval.rs`: fn `Ev::check_response` (`not_principal`, the signature
-check with the principal's key), the `check` closure of the attestation node in fn
-`Ev::run_cycle` (`not_registered_friend`, the friend's own key) and the `sig` closure of fn
-`Ev::action` (`not_registered_coordinator`, the coordinator's own key).
+Models `crates/gf-engine/src/eval.rs`: fn `Ev::check_response` (`not_principal`, the proof
+checked with the answering key, `crates/gf-model/src/proofs/mod.rs` fn `verify`), the `check`
+closure of the attestation node in fn `Ev::run_cycle` (`not_registered_friend`, the friend's own
+key) and the `sig` closure of fn `Ev::action` (`not_registered_coordinator`, the coordinator's own
+key).
 
-An accepted response names the principal and, on a signature channel, verifies under the
-principal's key; an accepted attestation is by a registered friend of the node and verifies under
-that friend's key; an accepted acknowledgment is by a registered coordinator of the action and
-verifies under that coordinator's key. -/
+An accepted response names the key that answers on its channel: the principal's, unless the
+channel names one of the principal's response keys (ADR 0020), so on a channel that names none it
+names the principal. On every channel but a code channel it carries a proof that verifies under
+that key. An accepted attestation is by a registered friend of the node and verifies under that
+friend's key; an accepted acknowledgment is by a registered coordinator of the action and verifies
+under that coordinator's key. That a named response key is the principal's own (its role) is the
+validator's rule `response_key_role` (`crates/gf-model/src/validate.rs`), not modelled here. -/
 theorem inv005_identity_binding (cfg : Cfg) (k : Nat) :
     (∀ ch expires channel c nonce purpose verifier exp proof,
       checkResponse cfg k ch expires (.response channel c nonce purpose verifier exp proof) = true →
-      verifier = cfg.plan.principal ∧ ∀ chan, cfg.plan.channel? channel = some chan →
-        chan.proof = .signature → ∃ v, cfg.plan.verifier? cfg.plan.principal = some v ∧
-          cfg.crypto.verify v.pk
-            (.confirm cfg.plan.id cfg.digest k purpose nonce channel verifier exp) proof = true) ∧
+      verifier = cfg.plan.answering channel ∧
+      (∀ chan, cfg.plan.channel? channel = some chan → chan.verifier = none →
+        verifier = cfg.plan.principal) ∧
+      ∀ chan, cfg.plan.channel? channel = some chan → chan.proof ≠ .code →
+        ∃ v, cfg.plan.verifier? verifier = some v ∧ cfg.crypto.proves chan.proof v.pk
+          (.confirm cfg.plan.id cfg.digest k purpose nonce channel verifier exp) proof = true) ∧
     (∀ friends nonce ee f c n obs basis exp sig,
       attestOk cfg k friends nonce ee (.attestation f c n obs basis exp sig) = true →
       f ∈ friends ∧ ∃ v, cfg.plan.verifier? f = some v ∧
@@ -217,13 +225,13 @@ theorem inv005_identity_binding (cfg : Cfg) (k : Nat) :
   refine ⟨?_, ?_, ?_⟩
   · intro ch expires channel c nonce purpose verifier exp proof h
     obtain ⟨-, hv, -, -, -, -, chan, hchan, hp⟩ := checkResponse_true h
-    refine ⟨hv, ?_⟩
-    intro chan' hchan' hsig
+    refine ⟨hv, fun chan' hc' hnone => hv.trans (Plan.answering_principal hc' hnone), ?_⟩
+    intro chan' hchan' hkey
     rw [hchan] at hchan'
     cases hchan'
-    rcases hp with ⟨hc, -⟩ | ⟨-, v, hv', hver⟩
-    · rw [hc] at hsig; cases hsig
-    · subst hv; exact ⟨v, hv', hver⟩
+    rcases hp with ⟨hc, -⟩ | ⟨-, hver⟩
+    · exact absurd hc hkey
+    · exact hver
   · intro friends nonce ee f c n obs basis exp sig h
     obtain ⟨hf, -, -, -, v, hv, hver⟩ := attestOk_true h
     exact ⟨hf, v, hv, hver⟩
@@ -235,12 +243,13 @@ Models `crates/gf-engine/src/eval.rs`: fn `Ev::cancel_valid`, fn `Ev::check_resp
 attestation `check` closure of fn `Ev::run_cycle` and the `sig` closure of fn `Ev::action`, all
 over `crates/gf-model/src/crypto.rs`, fn `verify_statement`.
 
-(1)-(4): a cancel, attestation, acknowledgment or signature-channel response whose signature does
-not verify over the exact statement the engine reconstructs is refused, and a code-channel
-response whose code differs from the statement's code is refused. (5) **Modelled extension, not
-engine behaviour**: the engine has no key revocation; with verification wrapped by
-`Crypto.revoking`, every revoked key fails verification, so by (1)-(4) no proof under a revoked
-key is accepted. -/
+(1)-(4): a cancel, attestation or acknowledgment whose signature does not verify over the exact
+statement the engine reconstructs is refused; so is a response whose proof (an Ed25519 signature,
+or one of the person's own proofs of ADR 0020) does not verify over it, and a code-channel
+response whose code differs from the statement's code. (5) **Modelled extension, not engine
+behaviour**: the engine has no key revocation; with verification wrapped by `Crypto.revoking`,
+every revoked key fails verification, for signatures and the person's own proofs alike, so by
+(1)-(4) no proof under a revoked key is accepted. -/
 theorem inv006_invalid_or_revoked_proof_rejected (cfg : Cfg) (k : Nat) :
     (∀ c sig v, cfg.plan.verifier? cfg.plan.principal = some v →
       cfg.crypto.verify v.pk (.cancel cfg.digest k) sig = false →
@@ -253,14 +262,15 @@ theorem inv006_invalid_or_revoked_proof_rejected (cfg : Cfg) (k : Nat) :
       ackOk cfg coord (.ack c cyc act rd pos dl vote sig) = false) ∧
     (∀ ch expires channel c nonce purpose verifier exp proof chan,
       cfg.plan.channel? channel = some chan →
-      (chan.proof = .signature → ∀ v, cfg.plan.verifier? verifier = some v →
-        cfg.crypto.verify v.pk (.confirm cfg.plan.id cfg.digest k purpose nonce channel verifier exp)
-          proof = false) →
+      (chan.proof ≠ .code → ∀ v, cfg.plan.verifier? verifier = some v →
+        cfg.crypto.proves chan.proof v.pk
+          (.confirm cfg.plan.id cfg.digest k purpose nonce channel verifier exp) proof = false) →
       (chan.proof = .code →
         proof ≠ cfg.crypto.code (.confirm cfg.plan.id cfg.digest k purpose nonce channel verifier exp)) →
       checkResponse cfg k ch expires (.response channel c nonce purpose verifier exp proof) = false) ∧
-    (∀ (revoked : List Key) pk st sig, pk ∈ revoked →
-      (cfg.crypto.revoking revoked).verify pk st sig = false) := by
+    (∀ (revoked : List Key) kind pk st sig, pk ∈ revoked →
+      (cfg.crypto.revoking revoked).verify pk st sig = false ∧
+        (cfg.crypto.revoking revoked).proves kind pk st sig = false) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro c sig v hv hf hacc
     obtain ⟨rfl, v', hv', hver⟩ := cancelValid_true hacc
@@ -280,18 +290,19 @@ theorem inv006_invalid_or_revoked_proof_rejected (cfg : Cfg) (k : Nat) :
       obtain ⟨-, v', hv', hver⟩ := ackOk_true hok
       rw [hv] at hv'; cases hv'
       rw [hf] at hver; cases hver
-  · intro ch expires channel c nonce purpose verifier exp proof chan hchan hsig hcode
+  · intro ch expires channel c nonce purpose verifier exp proof chan hchan hkey hcode
     cases hok : checkResponse cfg k ch expires
         (.response channel c nonce purpose verifier exp proof) with
     | false => rfl
     | true =>
-      obtain ⟨-, rfl, -, -, -, -, chan', hchan', hp⟩ := checkResponse_true hok
+      obtain ⟨-, -, -, -, -, -, chan', hchan', hp⟩ := checkResponse_true hok
       rw [hchan] at hchan'; cases hchan'
-      rcases hp with ⟨hc, hpr⟩ | ⟨hs, v, hv, hver⟩
+      rcases hp with ⟨hc, hpr⟩ | ⟨hk, v, hv, hver⟩
       · exact absurd hpr (hcode hc)
-      · rw [hsig hs v hv] at hver; cases hver
-  · intro revoked pk st sig h
-    exact Crypto.revoking_refuses cfg.crypto revoked h st sig
+      · rw [hkey hk v hv] at hver; cases hver
+  · intro revoked kind pk st sig h
+    exact ⟨Crypto.revoking_refuses cfg.crypto revoked h st sig,
+      Crypto.revoking_refuses_proof cfg.crypto revoked h kind st sig⟩
 
 /-- **INV-007 Friend attestation is not node agreement.**
 Models `crates/gf-engine/src/eval.rs`: the acknowledgment loop of fn `Ev::action` and the
