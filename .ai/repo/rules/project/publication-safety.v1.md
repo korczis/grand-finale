@@ -11,7 +11,7 @@ depends_on: []
 tags: [product, doctrine, atlas]
 
 x-majordomus:
-  reviewed_because: "a reviewer judges content against it; the engine enforces the mechanical half (each effect behind its own window, quorum, acknowledgments and hold)"
+  reviewed_because: "a reviewer judges content against it; the engine enforces the mechanical half (each effect behind its own window, quorum, acknowledgments and hold), and cargo xtask gen refuses a page that calls a plan a will"
 ---
 
 # Rationale
@@ -28,6 +28,12 @@ late message; it is exposing a source while the journalist merely has no signal.
 - A legal will, custodial arrangements, legal succession and service-provider permissions are
   four different things from technical execution; a repository transfer, organisation control,
   a domain transfer, credentials and legal ownership are five different operations.
+
+# The law, checked
+
+`cargo xtask gen` refuses a page on which Grand Finale or a plan is a will, or takes a will's place
+(`claims_a_will`), and an answer of the FAQ marked `legal` that links no source declared in
+`registry/articles/outside.toml` in either language (`source_problems`).
 
 # Source
 

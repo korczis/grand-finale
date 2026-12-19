@@ -601,6 +601,10 @@ title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
 path = "otazky/#outage"
 title = "Co když vypadne SMS brána nebo e-mail?"
 
+[[extra.questions]]
+path = "otazky/#deceased-data"
+title = "Platí GDPR i pro údaje člověka, který zemřel?"
+
 [[extra.read_in]]
 path = "konektory/detekce/"
 title = "Konektory detekce"

@@ -20,6 +20,7 @@ lang = "cs"
 limit = "Grand Finale dnes předání jen simuluje. Repozitář, práva v registru ani klíče k nasazení nepřevede."
 og_alt = "Projekt, který nezůstane bez správce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo…"
 og_image = "social/cs/audience-maintainers-founders.jpg"
+partner = true
 path = "pro-koho/spravci-a-zakladatele/"
 portrait = "img/persona-maintainers-founders.webp"
 readers = ["maintainers-founders"]
