@@ -57,7 +57,9 @@ keeps the form tested.
 
 **Algorithms live there (I0228).** The owner decided the same day that a general algorithm is never
 implemented here: a missing one is added to AlgoGlyph, whole, and used from there (rule
-`project.algorithms-live-in-algoglyph`). The safety geometry moves first.
+`project.algorithms-live-in-algoglyph`). The safety geometry moved first: `gf_model::safety` keeps the
+contract's types and reads the kernel `geo`, and the results are the same to the last bit. The two
+walks over a plan's graph in the validator ask the Dijkstra kernel.
 
 The next use starts when the one before it is live and a reader or a peer asks for more:
 breadth-first search for the steps no effect can happen without. Two uses were

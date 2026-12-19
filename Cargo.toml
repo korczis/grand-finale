@@ -16,7 +16,7 @@ gf-model = { path = "crates/gf-model" }
 gf-engine = { path = "crates/gf-engine" }
 # AlgoGlyph (MIT, github.com/korczis/algoglyph): Kahn's topological order for the plan DAG and
 # the One Euro filter that smooths Safety Sessions position fixes (ADR 0015).
-algoglyph-kernels = { git = "https://github.com/korczis/algoglyph", rev = "bc0e3f06808d50fde423e8cbd1f7764503b0ffb8", default-features = false, features = ["workflow", "one-euro"] }
+algoglyph-kernels = { git = "https://github.com/korczis/algoglyph", rev = "bc0e3f06808d50fde423e8cbd1f7764503b0ffb8", default-features = false, features = ["workflow", "one-euro", "geo"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
 sha2 = "0.10.9"

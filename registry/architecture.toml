@@ -571,6 +571,33 @@ cs = "Vyhlazení polohy"
 en = "Smoothing of positions"
 
 [[page.node]]
+id = "distance"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/safety/point.rs"
+algorithm = "geofence-margin"
+cs = "Vzdálenost dvou míst"
+en = "The distance between two places"
+
+[[page.node]]
+id = "side"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/safety/contain.rs"
+algorithm = "geofence-margin"
+cs = "Uvnitř, venku, nebo nejisté"
+en = "Inside, outside or unknown"
+
+[[page.node]]
+id = "domain"
+kind = "component"
+status = "implemented"
+source = "crates/gf-model/src/safety/fence.rs"
+algorithm = "geofence-margin"
+cs = "Kde geometrie platí"
+en = "Where the geometry holds"
+
+[[page.node]]
 id = "second-opinion"
 kind = "component"
 status = "implemented"
@@ -624,6 +651,24 @@ from = "algoglyph"
 to = "smooth"
 cs = "filtr One Euro"
 en = "the One Euro filter"
+
+[[page.edge]]
+from = "algoglyph"
+to = "distance"
+cs = "vzdálenost po kouli"
+en = "great-circle distance"
+
+[[page.edge]]
+from = "algoglyph"
+to = "side"
+cs = "vzdálenost od hranice"
+en = "distance to the boundary"
+
+[[page.edge]]
+from = "algoglyph"
+to = "domain"
+cs = "kontrola tvaru"
+en = "check of the shape"
 
 [[page.edge]]
 from = "soonest"

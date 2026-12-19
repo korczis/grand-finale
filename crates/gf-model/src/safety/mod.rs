@@ -16,8 +16,7 @@
 //! - [`smooth`]: fixes smoothed with AlgoGlyph's One Euro filter before a decision.
 //! - [`track`]: geofence events from an observation log, and stale, unavailable, revoked or
 //!   implausible fixes that stay unknown.
-//! - [`trig`]: the engine's own trigonometry, so native code and WASM compute identical bits.
-//! - [`point`]: integer positions and spherical distance.
+//! - [`point`]: integer positions; their geometry is AlgoGlyph's.
 //! - [`signal`]: check-in, completion, heartbeat, SOS and incident candidate, distinct and
 //!   signed; only a deliberate check-in or completion confirms.
 //! - [`scenario`]: fixture scenarios: timed steps as signed log entries, their expectations and
@@ -44,7 +43,6 @@ pub mod session;
 pub mod signal;
 pub mod smooth;
 pub mod track;
-pub mod trig;
 
 use serde::{Deserialize, Serialize};
 
