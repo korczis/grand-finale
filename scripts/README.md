@@ -17,6 +17,8 @@ Repository scripts: the README signpost generator, the site build and vendored t
 
 | File | What it is |
 |---|---|
+| [algoglyph-conformance.mjs](algoglyph-conformance.mjs) | Grand Finale's answers judged by AlgoGlyph's own oracles (I0485). |
+| [algoglyph-conformance.test.mjs](algoglyph-conformance.test.mjs) | The AlgoGlyph conformance step (I0485): its parsing, every verdict a row can carry, and the command line, on the built engine and tool registry. |
 | [api-gate.mjs](api-gate.mjs) | The gate of the public API and the tools on the built site (rule project.public-data-has-an-api). |
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |
 | [cards.mjs](cards.mjs) | Every social card `cargo xtask cards` wrote (SVG) becomes the 1200x630 JPEG a share preview shows: rsvg-convert draws the card, and a card that names a photograph (data-photo, data-left) is laid over it. |

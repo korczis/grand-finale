@@ -4,7 +4,8 @@
 #            --check), the engine built for the browser, social cards, README signposts, Zola
 #            pinned in .zola-version, Tailwind 4 + Flowbite 4, site-kit SEO and link gate; then
 #            Playwright on that exact build (every route in both languages, journeys, WASM
-#            against CLI digests, editor, phone, keyboard, no-JS, the coverage gate)
+#            against CLI digests, editor, phone, keyboard, no-JS, the coverage gate), and the
+#            engine's answers judged by AlgoGlyph's oracles at the pinned revision
 #   engine   main only: ci.yml, the Rust gates (a pull request runs ci.yml by itself)
 #   proofs   main only: lean.yml, the Lean proofs and their audit
 #   deploy   main only, after site, engine and proofs: a red one never reaches production (I0059)
@@ -85,6 +86,41 @@ jobs:
 
       - name: Build and gate the site
         run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
+
+      # Grand Finale's answers judged by AlgoGlyph's own oracles at the revision Cargo.toml pins
+      # (I0485, rule project.algorithms-live-in-algoglyph): the tests run every line of the step
+      # and fail on any disagreement; the rows go up as an artifact for the verification report.
+      - name: The AlgoGlyph revision Cargo.toml pins
+        id: algoglyph
+        run: |
+          rev=$(grep -o 'korczis/algoglyph", rev = "[0-9a-f]\{40\}"' Cargo.toml \
+            | grep -o '[0-9a-f]\{40\}')
+          test -n "$rev"
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: korczis/algoglyph
+          ref: ${{ steps.algoglyph.outputs.rev }}
+          path: .algoglyph
+          sparse-checkout: |
+            src/contract
+            scripts/lib
+            public/capabilities.json
+          sparse-checkout-cone-mode: false
+
+      - name: Grand Finale's answers judged by AlgoGlyph's oracles
+        env:
+          ALGOGLYPH_DIR: ${{ github.workspace }}/.algoglyph
+        run: |
+          npm run test:algoglyph-conformance
+          node scripts/algoglyph-conformance.mjs --algoglyph .algoglyph \
+            --out algoglyph-conformance.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: algoglyph-conformance
+          path: algoglyph-conformance.json
 
       - name: Playwright browser
         run: npx playwright install --with-deps chromium

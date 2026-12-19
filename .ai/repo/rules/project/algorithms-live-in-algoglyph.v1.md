@@ -37,6 +37,9 @@ implementation, a proof, a page where a reader can run it and one place to repai
    digests prove it. A change of a result is a change of its own.
 5. **Shown.** Each use is a part of the ecosystem page (`registry/architecture.toml`, `algorithm`), with
    a link to the algorithm's page.
+6. **Judged by its own oracle.** Each use's answers on the fixtures are judged by the package's
+   oracle (`src/contract/<id>.mjs`) at the pinned revision, so the same code is checked by the method
+   AlgoGlyph proves, not by a copy of it. A use that cannot be judged yet says why, in its row.
 
 # How it is checked
 
@@ -45,3 +48,10 @@ implementation, a proof, a page where a reader can run it and one place to repai
 - `every_algorithm_in_use_is_a_whole_package_of_algoglyph` opens the revision cargo compiled and names
   each part a package lacks: `README.md`, `algorithm.rhai`, `algorithm.lean`, `cases.json`,
   `contract.json`, `tests/`, `i18n/cs.md` and `i18n/en.md`.
+
+`scripts/algoglyph-conformance.mjs` (I0485) writes one row per (node with an `algorithm`, fixture):
+`agrees`, `disagrees`, `not_run` with its reason, or `not_applicable`. The pages workflow checks
+out AlgoGlyph at the pin and runs `npm run test:algoglyph-conformance`, which runs every line of the
+step and fails when an answer disagrees or when an answer corrupted on purpose is not refused; the
+rows are uploaded as the `algoglyph-conformance` artifact (schema
+`grand-finale.algorithm-conformance/v1`).
