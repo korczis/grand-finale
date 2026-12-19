@@ -2205,7 +2205,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "use_cases" => reg.use_cases.len(),
                 "features" => reg.features.len(),
                 "rules" => reg.rules.len(),
-                "simulate" => ctx.sims.len(),
+                // Set by `count_listed` once every page exists: the simulations the section
+                // lists, not the runs the engine replays (some runs have no page of their own).
+                "simulate" => 0,
                 "faq" => reg.site.faq.len(),
                 _ => 0,
             };
@@ -3261,7 +3263,39 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             body: String::new(),
         });
     }
+    count_listed(&mut pages);
     pages
+}
+
+/// The simulate card's count on each home page: the pages one level below the section's path in
+/// that language, so the card says exactly what the section lists.
+fn count_listed(pages: &mut [Page]) {
+    let below = |lang: &str, parent: &str| {
+        pages
+            .iter()
+            .filter(|p| p.lang == lang)
+            .filter_map(|p| p.path.strip_prefix(parent))
+            .filter(|rest| {
+                let rest = rest.trim_end_matches('/');
+                !rest.is_empty() && !rest.contains('/')
+            })
+            .count()
+    };
+    let homes: Vec<(usize, String, usize)> = (pages.iter().enumerate())
+        .filter(|(_, p)| p.kind == Kind::Home)
+        .map(|(i, p)| {
+            let path = route(Kind::Simulate, &p.lang, None);
+            let n = below(&p.lang, &path);
+            (i, path, n)
+        })
+        .collect();
+    for (i, path, n) in homes {
+        if let Some(Value::Array(sections)) = pages[i].extra.get_mut("sections") {
+            for s in sections.iter_mut().filter(|s| s["path"] == json!(path)) {
+                s["count"] = json!(n);
+            }
+        }
+    }
 }
 
 /// Links each term at its first use on every technical page, then adds the glossary, where each
@@ -4746,6 +4780,77 @@ pub fn cards(root: &Path) -> Result<usize, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn page_at(kind: Kind, lang: &str, path: String, extra: Map<String, Value>) -> Page {
+        Page {
+            kind,
+            lang: lang.into(),
+            alt: path.clone(),
+            path,
+            title: String::new(),
+            description: String::new(),
+            template: "gf/list.html",
+            weight: None,
+            crumbs: Vec::new(),
+            social: None,
+            extra,
+            body: String::new(),
+        }
+    }
+
+    /// The simulate card counts the pages one level below the section in its own language: not
+    /// the section itself, not a deeper page, not the other language's pages, and no other card.
+    #[test]
+    fn the_simulate_card_counts_what_the_section_lists() {
+        let mut pages = Vec::new();
+        for lang in ["cs", "en"] {
+            let sim = route(Kind::Simulate, lang, None);
+            let other = route(Kind::Rules, lang, None);
+            let mut extra = Map::new();
+            extra.insert(
+                "sections".into(),
+                json!([{"path": sim, "count": 0}, {"path": other, "count": 7}]),
+            );
+            pages.push(page_at(
+                Kind::Home,
+                lang,
+                route(Kind::Home, lang, None),
+                extra,
+            ));
+            pages.push(page_at(Kind::Simulate, lang, sim.clone(), Map::new()));
+            pages.push(page_at(
+                Kind::Simulation,
+                lang,
+                format!("{sim}a/"),
+                Map::new(),
+            ));
+            pages.push(page_at(
+                Kind::Simulation,
+                lang,
+                format!("{sim}a/deeper/"),
+                Map::new(),
+            ));
+        }
+        let sim = route(Kind::Simulate, "en", None);
+        pages.push(page_at(
+            Kind::Simulation,
+            "en",
+            format!("{sim}b/"),
+            Map::new(),
+        ));
+        count_listed(&mut pages);
+        let counts = |i: usize| pages[i].extra["sections"].clone();
+        assert_eq!(
+            counts(0),
+            json!([{"path": route(Kind::Simulate, "cs", None), "count": 1},
+                                     {"path": route(Kind::Rules, "cs", None), "count": 7}])
+        );
+        assert_eq!(
+            counts(4),
+            json!([{"path": sim, "count": 2},
+                                     {"path": route(Kind::Rules, "en", None), "count": 7}])
+        );
+    }
 
     /// Every source file that mentions `word`, below the folders of the crates.
     fn files_with(root: &Path, dir: &Path, word: &str, out: &mut BTreeSet<String>) {
