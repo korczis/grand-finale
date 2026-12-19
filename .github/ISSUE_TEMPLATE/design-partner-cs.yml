@@ -1,0 +1,47 @@
+# The Czech form the site's call for design partners opens (I0093, ADR 0013).
+name: Chci pomoct s návrhem
+description: Stojí na tobě projekt, vydání nebo infrastruktura a chceš ovlivnit, jak má vypadat předání.
+title: "Partner pro návrh: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Tohle issue je veřejné.** Nepiš jména dalších lidí, klíče, hesla, adresy ani nic, co by mohl zneužít útočník. Situaci popiš obecně.
+
+        Grand Finale dnes jen simuluje: nic neposílá a nic nepředává. Partner si simulaci zkusí na vlastní situaci a řekne, co v ní chybí. Nic se neplatí, není to smlouva a neslibujeme žádný termín.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Co na tobě stojí?
+      options:
+        - Open source projekt nebo jeho vydání
+        - Firma nebo produkt, který jsem založil(a)
+        - Servery, domény nebo jiná infrastruktura
+        - Klienti, kterým radím nebo které zastupuji (advokát, notář, konzultant)
+        - Něco jiného
+    validations:
+      required: true
+  - type: textarea
+    id: situation
+    attributes:
+      label: Co by se zastavilo, kdybys měsíc nebyl(a) k zastižení?
+      description: Obecně. Kdo by si toho všiml první a co by nemohl udělat?
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: Jak to máš zařízené dnes?
+      placeholder: Druhý vlastník repozitáře, zalepená obálka, správce hesel, zatím nijak
+  - type: textarea
+    id: tried
+    attributes:
+      label: Zkusil(a) sis simulaci? Co v ní chybělo nebo nebylo jasné?
+      description: https://korczis.github.io/grand-finale/pro-koho/spravci-a-zakladatele/
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Než to odešleš
+      options:
+        - label: Vím, že issue je veřejné, a nejsou v něm klíče, hesla ani soukromé údaje jiných lidí.
+          required: true

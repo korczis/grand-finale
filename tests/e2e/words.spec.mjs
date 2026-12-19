@@ -54,11 +54,14 @@ test('an edit changes the sentence it is about and marks it', async ({ page }, i
   await set(page, 'window.duration', '10d');
   await expect(panel(page).locator('[data-words=answer]')).toContainText('Na odpověď máš 10 dní.');
   const marked = panel(page).locator('li:has([data-words-changed]:visible)');
-  await expect(marked).toHaveCount(1);
-  await expect(marked).toContainText('změněno: Na odpověď máš 10 dní.');
+  // The answer's own sentence, and the least time to the effect that it is a part of.
+  await expect(marked).toHaveCount(2);
+  await expect(marked.first()).toContainText('změněno: Na odpověď máš 10 dní.');
+  await expect(marked.last()).toContainText('změněno: Dřív než 12 dní po odeslání výzvy k tomu nemůže dojít (10 dní na tvou odpověď,');
   await set(page, 'release.hold', '48h');
-  await expect(marked, 'the mark belongs to the last edit').toHaveCount(1);
-  await expect(marked).toContainText('Ochranná lhůta pak trvá 2 dny.');
+  await expect(marked, 'the mark belongs to the last edit').toHaveCount(2);
+  await expect(marked.first()).toContainText('Ochranná lhůta pak trvá 2 dny.');
+  await expect(marked.last()).toContainText('Dřív než 13 dní po odeslání výzvy');
   if (process.env.GF_CLI) {
     const out = await cli(page, 'cs', info.outputPath('edited.plan.json'));
     expect(out.lines).toEqual(await lines(page));
@@ -110,3 +113,41 @@ if (process.env.GF_CLI) {
     expect(run(bad).stdout).toBe('');
   });
 }
+
+// The least time to an effect (I0225): AlgoGlyph's Dijkstra kernel finds it in the engine, the
+// sentence names its parts and the graph shows the route it adds up.
+for (const lang of ['cs', 'en']) {
+  test(`the soonest effect is shown as a route in the plan and as one sum (${lang})`, async ({ page }) => {
+    const outside = [];
+    page.on('request', (r) => r.url().includes('/algoglyph/') && outside.push(r.url()));
+    await open(page, lang);
+    const graph = page.locator('[data-editor=graph] [data-graph]');
+    await page.locator('[data-editor=graph]').scrollIntoViewIfNeeded();
+    await expect(graph).toHaveAttribute('data-dir', /RIGHT|DOWN/, { timeout: 30_000 });
+    await expect(graph).not.toHaveAttribute('data-traced', /./);
+    const button = panel(page).getByRole('button', { name: words(lang).say_show_path });
+    await expect(button, 'one sentence of this plan speaks of a route').toHaveCount(1);
+    await button.click();
+    const { route, at_least: total } = await page.evaluate(() => window.Alpine.$data(document.getElementById('editor')).report.inferred.soonest[0]);
+    await expect(graph).toHaveAttribute('data-traced', String(route.length));
+    await expect(page.locator('[data-editor=graph]')).toBeInViewport();
+    expect(route.map((l) => l.at_least).filter((t) => t !== '0m'), total).toEqual(['7d', '1d', '1d']);
+    expect(total).toBe('9d');
+    // An edit takes the marks back: they belonged to the plan before it.
+    await set(page, 'window.duration', '8d');
+    await expect(graph).not.toHaveAttribute('data-traced', /./);
+    const kernel = panel(page).locator('[data-words-kernel]');
+    await expect(kernel).toContainText(words(lang).say_kernel);
+    await expect(kernel.getByRole('link')).toHaveAttribute('href', 'https://korczis.github.io/algoglyph/#/p/dijkstra');
+    expect(outside, 'the page asks AlgoGlyph for nothing').toEqual([]);
+  });
+}
+
+test('a plan with a mistake promises no least time', async ({ page }) => {
+  await open(page, 'en');
+  await expect(panel(page).locator('[data-words-path]:visible')).toHaveCount(1);
+  await set(page, 'window.duration', 'P8D');
+  await expect(panel(page).locator('[data-words-note]')).toBeVisible();
+  await expect(panel(page).locator('[data-words-path]:visible')).toHaveCount(0);
+  await expect(panel(page).locator('[data-words-kernel]')).toBeHidden();
+});

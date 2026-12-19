@@ -1,5 +1,6 @@
-# Help and tools outside this site that the articles cite as out:<id>: the platforms' own tools
-# first, and who really helps people at risk. One no article cites is refused.
+# Help, tools and laws outside this site that the articles and the answers of the FAQ cite as
+# out:<id>: the platforms' own tools first, who really helps people at risk, and the texts of the
+# law. One that nothing cites is refused.
 
 [[out]]
 id = "google-inactive-account"
@@ -109,4 +110,39 @@ checked = "2026-12-18"
 [[out]]
 id = "white-circle-of-safety"
 url = "https://www.bkb.cz/pomoc-obetem/"
+checked = "2026-12-18"
+
+[[out]]
+id = "czech-civil-code"
+url = "https://www.zakonyprolidi.cz/cs/2012-89#p1494"
+checked = "2026-12-18"
+
+[[out]]
+id = "czech-notarial-will"
+url = "https://www.nkcr.cz/sluzby/dedicke-pravo/zavet"
+checked = "2026-12-18"
+
+[[out]]
+id = "czech-advance-declaration"
+url = "https://www.zakonyprolidi.cz/cs/2012-89#p38"
+checked = "2026-12-18"
+
+[[out]]
+id = "czech-guardian-register"
+url = "https://www.nkcr.cz/sluzby/rodina-majetek-a-ochrana-prav/urceni-opatrovnika-pro-pripad-budouci-vlastni-nezpusobilosti"
+checked = "2026-12-18"
+
+[[out]]
+id = "czech-advance-healthcare-wish"
+url = "https://www.zakonyprolidi.cz/cs/2011-372#p36"
+checked = "2026-12-18"
+
+[[out]]
+id = "gdpr-recital-27-cs"
+url = "https://gdpr-text.com/cs/read/recital-27/"
+checked = "2026-12-18"
+
+[[out]]
+id = "gdpr-recital-27-en"
+url = "https://gdpr-text.com/read/recital-27"
 checked = "2026-12-18"

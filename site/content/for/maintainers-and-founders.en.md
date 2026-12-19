@@ -20,6 +20,7 @@ lang = "en"
 limit = "Grand Finale does not transfer a repository, registry rights or deploy keys today; it only simulates the handover."
 og_alt = "A project that is not left without a maintainer – A Grand Finale card picturing the made-up people the page is for: Name a successor for your repository, package registry and deploys in advance, so a…"
 og_image = "social/en/audience-maintainers-founders.jpg"
+partner = true
 path = "en/for/maintainers-and-founders/"
 portrait = "img/persona-maintainers-founders.webp"
 readers = ["maintainers-founders"]
