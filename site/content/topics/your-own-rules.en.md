@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 102
+count = 103
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -220,6 +220,15 @@ path = "en/"
 [[extra.crumbs]]
 label = "Topics"
 path = "en/topics/"
+
+[[extra.groups]]
+at = "en/"
+title = "Grand Finale: if you stop checking in, what should happen?"
+
+[[extra.groups.items]]
+description = "Actions you authorize in advance for when you can no longer be reached: check-ins, friends, grace periods and verifiable rules, simulated in your browser."
+path = "en/"
+title = "Grand Finale: if you stop checking in, what should happen?"
 
 [[extra.groups]]
 at = "en/how-it-works/"

@@ -18,12 +18,14 @@ hero_alt = "Illustration: a broken connection between a phone and three friends,
 kind = "home"
 lang = "en"
 lead = "Prepare what family, friends or colleagues should receive if they cannot reach you. You choose who, when and under what conditions. Rehearse everything safely in the simulator first."
+live_counts = [16, 11, 10, 6]
 not_death = "A missed reply is a state of the scenario, not a conclusion about your life."
 og_alt = "If you stop checking in, what should happen? – A Grand Finale card picturing the made-up people the page is for: Actions you authorize in advance for when you can no longer be reached: check-ins…"
 og_image = "social/en/page-home.jpg"
 path = "en/"
 promises_title = "What every plan keeps"
 readers = ["everyone"]
+run_label = "Timeline (derived from the simulation): "
 status_note = "The project is at the simulation stage: every channel and effect is simulated, all data is synthetic. Do not use it to protect people at risk."
 timeline_sim = "en/simulate/digital-archive-handover/"
 timeline_title = "From check-in to decision"
@@ -68,6 +70,58 @@ path = "en/use-cases/a-trusted-person-gets-in-touch/?view=story"
 title = "Someone you trust gets in touch"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/a-trusted-person-gets-in-touch/?view=flow"
+released = 0
+rules = 7
+span = "+8d"
+state = "confirmed"
+state_label = "Contact confirmed; the cycle has closed"
+steps = 7
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: contact (Lenka)"
+n = 5
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "A friend confirmed contact; the cycle closes"
+n = 6
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 7
+offset = "+8d"
+
 [[extra.audiences]]
 description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
 id = "motorcycle-riders"
@@ -83,6 +137,64 @@ label = "Timeline"
 path = "en/use-cases/no-answer-after-a-ride/?view=timeline"
 title = "No answer after a motorcycle ride"
 view = "timeline"
+
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/no-answer-after-a-ride/?view=flow"
+released = 1
+rules = 7
+span = "+3h12m"
+state = "notified"
+state_label = "The simulated notice ran; the plan has ended"
+steps = 8
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+3h"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 4
+offset = "+3h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 5
+offset = "+3h5m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 6
+offset = "+3h12m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+3h12m"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+offset = "+3h12m"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -100,6 +212,112 @@ path = "en/use-cases/digital-archive-handover/?view=story"
 title = "Passing a digital archive to a designated recipient"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/digital-archive-handover/?view=flow"
+released = 1
+rules = 14
+span = "+11d1h"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+steps = 16
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
@@ -115,6 +333,70 @@ label = "Story"
 path = "en/use-cases/friend-confirmation/?view=story"
 title = "A friend's confirmation closes the cycle"
 view = "story"
+
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/friend-confirmation/?view=flow"
+released = 0
+rules = 9
+span = "+8d"
+state = "confirmed"
+state_label = "Contact confirmed; the cycle has closed"
+steps = 9
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 9
+offset = "+8d"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -132,6 +414,40 @@ path = "en/use-cases/contact-outage/?view=flow"
 title = "Contact outage: unknown, not escalation"
 view = "flow"
 
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/contact-outage/?view=flow"
+released = 0
+rules = 4
+span = "+7d1h"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+steps = 4
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+
+[[extra.audiences.run.marks]]
+kind = "status"
+label = "The plan pauses"
+n = 4
+offset = "+7d1h"
+
 [[extra.audiences]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
@@ -147,6 +463,118 @@ label = "Story"
 path = "en/use-cases/confidential-bundle-release/?view=story"
 title = "A confidential bundle and a stand-down in the hold"
 view = "story"
+
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/confidential-bundle-release/?view=flow"
+released = 0
+rules = 15
+span = "+10d12h"
+state = "cancelled"
+state_label = "Stopped in time; the cycle has closed"
+steps = 17
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 17
+offset = "+10d12h"
 
 [[extra.audiences]]
 description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
@@ -164,6 +592,136 @@ path = "en/use-cases/recovery-after-lost-connection/?view=story"
 title = "Recovery after a lost connection"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/recovery-after-lost-connection/?view=flow"
+released = 1
+rules = 16
+span = "+12d1h"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+steps = 20
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "A node sees a different state (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The round fails (server B)"
+n = 15
+offset = "+11d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 16
+offset = "+11d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 17
+offset = "+11d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 18
+offset = "+11d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+11d1h"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulated effect (nothing is sent)"
+n = 20
+offset = "+12d1h"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -179,6 +737,124 @@ label = "Decisions"
 path = "en/use-cases/no-node-agreement/?view=decisions"
 title = "Missing node agreement leads to a pause"
 view = "decisions"
+
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/no-node-agreement/?view=flow"
+released = 0
+rules = 14
+span = "+12d"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+steps = 18
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The round fails"
+n = 14
+offset = "+11d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 15
+offset = "+11d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 16
+offset = "+11d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The round fails"
+n = 17
+offset = "+12d"
+
+[[extra.audiences.run.marks]]
+kind = "status"
+label = "No node agreement: pause"
+n = 18
+offset = "+12d"
 
 [[extra.audiences]]
 description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
@@ -196,6 +872,112 @@ path = "en/use-cases/project-handover-to-successor/?view=developer"
 title = "Handing a project to a named successor"
 view = "developer"
 
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/project-handover-to-successor/?view=flow"
+released = 1
+rules = 14
+span = "+13d1h"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+steps = 16
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Eva)"
+n = 7
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Filip)"
+n = 8
+offset = "+8d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 9
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 14
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+13d1h"
+
 [[extra.audiences]]
 description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
 id = "living-alone"
@@ -211,6 +993,76 @@ label = "Timeline"
 path = "en/use-cases/regular-check-in/?view=timeline"
 title = "A regular check-in: you answer and nothing happens"
 view = "timeline"
+
+[extra.audiences.run]
+cycles = 2
+flow = "en/use-cases/regular-check-in/?view=flow"
+released = 0
+rules = 5
+span = "+15d"
+state = "confirmed"
+state_label = "Contact confirmed; the cycle has closed"
+steps = 10
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The window ends confirmed"
+n = 4
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 5
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 6
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 7
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Deliberate confirmation accepted"
+n = 8
+offset = "+15d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The window ends confirmed"
+n = 9
+offset = "+15d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 10
+offset = "+15d"
 
 [[extra.audiences]]
 description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
@@ -228,6 +1080,70 @@ path = "en/use-cases/late-reply/?view=story"
 title = "A late reply stops the cycle"
 view = "story"
 
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/late-reply/?view=flow"
+released = 0
+rules = 9
+span = "+8d"
+state = "cancelled"
+state_label = "Stopped in time; the cycle has closed"
+steps = 9
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 6
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+offset = "+7d2h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 9
+offset = "+8d"
+
 [[extra.audiences]]
 description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
 id = "researchers"
@@ -243,6 +1159,100 @@ label = "Decisions"
 path = "en/use-cases/activity-is-not-proof/?view=decisions"
 title = "Activity is not confirmation"
 view = "decisions"
+
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/activity-is-not-proof/?view=flow"
+released = 0
+rules = 12
+span = "+10d"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+steps = 14
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Evidence rejected"
+n = 3
+offset = "+3h"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Activity recorded, confirms nothing"
+n = 4
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Activity recorded, confirms nothing"
+n = 5
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Activity recorded, confirms nothing"
+n = 6
+offset = "+4d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 7
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 8
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 9
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 10
+offset = "+7d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 11
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 12
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is not met"
+n = 13
+offset = "+10d"
+
+[[extra.audiences.run.marks]]
+kind = "status"
+label = "The plan pauses"
+n = 14
+offset = "+10d"
 
 [[extra.audiences]]
 description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
@@ -260,6 +1270,142 @@ path = "en/use-cases/forged-replies/?view=story"
 title = "Forged and replayed replies"
 view = "story"
 
+[extra.audiences.run]
+cycles = 2
+flow = "en/use-cases/forged-replies/?view=flow"
+released = 0
+rules = 18
+span = "+24d"
+state = "paused"
+state_label = "Paused: waiting for a person and a new authorized revision"
+steps = 21
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The window ends confirmed"
+n = 4
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 5
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 6
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 7
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Duplicate entry counted once"
+n = 8
+offset = "+15d"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Evidence rejected"
+n = 9
+offset = "+15d1h"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Evidence rejected"
+n = 10
+offset = "+16d"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Evidence rejected"
+n = 11
+offset = "+17d"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Evidence rejected"
+n = 12
+offset = "+18d"
+
+[[extra.audiences.run.marks]]
+kind = "rejected"
+label = "Evidence rejected"
+n = 13
+offset = "+19d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 14
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 15
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 16
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 17
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 18
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 19
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is not met"
+n = 20
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "status"
+label = "The plan pauses"
+n = 21
+offset = "+24d"
+
 [[extra.audiences]]
 description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
 id = "solo-travellers"
@@ -276,6 +1422,154 @@ path = "en/use-cases/planned-absence/?view=timeline"
 title = "A planned absence: a stand-down ahead is not enough"
 view = "timeline"
 
+[extra.audiences.run]
+cycles = 2
+flow = "en/use-cases/planned-absence/?view=flow"
+released = 0
+rules = 19
+span = "+24d12h"
+state = "cancelled"
+state_label = "Stopped in time; the cycle has closed"
+steps = 23
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The window ends confirmed"
+n = 4
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 5
+offset = "+1d"
+
+[[extra.audiences.run.marks]]
+kind = "ignored"
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 7
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 8
+offset = "+14d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 9
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy chose the next step"
+n = 10
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how long to wait for friends"
+n = 11
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Registered friends asked"
+n = 12
+offset = "+21d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 13
+offset = "+22d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 14
+offset = "+22d6h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' window ends"
+n = 15
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "policy"
+label = "The policy set how many friends must agree"
+n = 16
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The friends' quorum is met"
+n = 17
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 18
+offset = "+24d"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 19
+offset = "+24d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 20
+offset = "+24d1h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 21
+offset = "+24d1h"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "You stand down: nothing happens"
+n = 22
+offset = "+24d12h"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The cycle closes"
+n = 23
+offset = "+24d12h"
+
 [[extra.audiences]]
 description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
 id = "walking-home"
@@ -291,6 +1585,64 @@ label = "Timeline"
 path = "en/use-cases/evening-walk-home/?view=timeline"
 title = "An evening walk home: one notice and nothing more"
 view = "timeline"
+
+[extra.audiences.run]
+cycles = 1
+flow = "en/use-cases/evening-walk-home/?view=flow"
+released = 1
+rules = 7
+span = "+1h32m"
+state = "notified"
+state_label = "The simulated notice ran; the plan has ended"
+steps = 8
+
+[[extra.audiences.run.marks]]
+kind = "cycle"
+label = "A new cycle opens"
+n = 1
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "Challenge issued (simulated)"
+n = 2
+offset = "+0m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+1h30m"
+
+[[extra.audiences.run.marks]]
+kind = "request"
+label = "A node-agreement round opens"
+n = 4
+offset = "+1h30m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 5
+offset = "+1h31m"
+
+[[extra.audiences.run.marks]]
+kind = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 6
+offset = "+1h32m"
+
+[[extra.audiences.run.marks]]
+kind = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+1h32m"
+
+[[extra.audiences.run.marks]]
+kind = "intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+offset = "+1h32m"
 
 [[extra.connector_families]]
 count = 21
@@ -313,6 +1665,31 @@ path = "en/for/"
 [extra.cta_secondary]
 label = "Try the simulation"
 path = "en/simulate/"
+
+[[extra.outcomes]]
+count = 3
+label = "Contact confirmed; the cycle has closed"
+state = "confirmed"
+
+[[extra.outcomes]]
+count = 2
+label = "The simulated notice ran; the plan has ended"
+state = "notified"
+
+[[extra.outcomes]]
+count = 3
+label = "The simulated effect ran; the plan has ended"
+state = "effected"
+
+[[extra.outcomes]]
+count = 4
+label = "Paused: waiting for a person and a new authorized revision"
+state = "paused"
+
+[[extra.outcomes]]
+count = 3
+label = "Stopped in time; the cycle has closed"
+state = "cancelled"
 
 [[extra.promises]]
 id = "silence-is-not-death"
@@ -364,47 +1741,364 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[[extra.run_steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Verified silence: channels healthy all window (+7d)"
+
+[[extra.run_steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+7d)"
+
+[[extra.run_steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d"
+said = "Verified silence: channels healthy all window"
+then = "The policy chose the next step"
+waiting = "A friend attests: no contact (+8d)"
+
+[extra.run_steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.run_steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
+engine_rule = "rhai.policy.escalate.route"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy chose the next step"
+n = 4
+node = "policy"
+node_kind = "branch"
+offset = "+7d"
+said = "The policy chose the next step"
+then = "The policy set how long to wait for friends"
+waiting = "A friend attests: no contact (+8d)"
+
+[extra.run_steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.run_steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "grace period 3d (bounds 1d..7d)"
+engine_rule = "rhai.policy.escalate.grace_hours"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "The policy set how long to wait for friends"
+then = "Registered friends asked"
+waiting = "A friend attests: no contact (+8d)"
+
+[extra.run_steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.run_steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "request"
+kind_label = "request"
+label = "Registered friends asked"
+n = 6
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Registered friends asked"
+then = "A friend attests: no contact (Ana)"
+waiting = "A friend attests: no contact (+8d)"
+
+[[extra.run_steps]]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+node = "friends"
+node_kind = "attestation"
+offset = "+8d"
+said = "A friend attests: no contact"
+then = "A friend attests: no contact (Ben)"
+waiting = "A friend attests: no contact (+8d6h)"
+
+[extra.run_steps.rule]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.run_steps]]
+at = "2027-01-12T15:00:00Z"
+cycle = 0
+detail = "friend.ben attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 8
+node = "friends"
+node_kind = "attestation"
+offset = "+8d6h"
+said = "A friend attests: no contact"
+then = "The friends' window ends"
+waiting = "The friends' window ends (+10d)"
+
+[extra.run_steps.rule]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.run_steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' window ends"
+n = 9
+node = "friends"
+node_kind = "attestation"
+offset = "+10d"
+said = "The friends' window ends"
+then = "The policy set how many friends must agree"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[[extra.run_steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "threshold 2 of 3"
+engine_rule = "rhai.policy.escalate.threshold"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how many friends must agree"
+n = 10
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "The policy set how many friends must agree"
+then = "The friends' quorum is met"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[extra.run_steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.run_steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 distinct friends of 2 required attest no contact"
+engine_rule = "quorum.met"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is met"
+n = 11
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "The friends' quorum is met"
+then = "A node-agreement round opens"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[extra.run_steps.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.run_steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
+engine_rule = "coordination.round_opened"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "request"
+kind_label = "request"
+label = "A node-agreement round opens"
+n = 12
+node = "release"
+node_kind = "action"
+offset = "+10d"
+said = "A node-agreement round opens"
+then = "A node acknowledges the same state (server A)"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[[extra.run_steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.a acknowledges (1/2)"
+engine_rule = "coordination.ack"
+intervene = "You (late reply or stand-down until the hold ends)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "A node acknowledges the same state"
+then = "A node acknowledges the same state (server B)"
+waiting = "Simulated effect (nothing is sent) (+11d1h)"
+
+[[extra.run_steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.b acknowledges (2/2)"
+engine_rule = "coordination.ack"
+intervene = "You (late reply or stand-down until the hold ends)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 14
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "A node acknowledges the same state"
+then = "The plan's nodes agree; the hold runs"
+waiting = "Simulated effect (nothing is sent) (+11d1h)"
+
+[[extra.run_steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
+engine_rule = "coordination.agreed"
+intervene = "You (late reply or stand-down until the hold ends)"
+kind = "outcome"
+kind_label = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "The plan's nodes agree; the hold runs"
+then = "Simulated effect (nothing is sent)"
+waiting = "Simulated effect (nothing is sent) (+11d1h)"
+
+[extra.run_steps.rule]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.run_steps]]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-49137fa79de930ac: simulated effect (inert)"
+engine_rule = "effect.simulated_release"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 16
+node = "release"
+node_kind = "action"
+offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.run_steps.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
 [[extra.sections]]
+count = 0
 description = "One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and what the runtime guards."
 path = "en/how-it-works/"
 title = "How it works"
 
 [[extra.sections]]
+count = 6
 description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
 path = "en/academy/"
 title = "Academy"
 
 [[extra.sections]]
+count = 16
 description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
 path = "en/use-cases/"
 title = "Use cases"
 
 [[extra.sections]]
+count = 10
 description = "What Grand Finale can do and how far along each part is: from proposed through simulated to operationally verified."
 path = "en/features/"
 title = "Features"
 
 [[extra.sections]]
+count = 11
 description = "The rules the engine enforces in the simulation: what starts them, who may step in, by when, what follows, and which tests show it."
 path = "en/rules/"
 title = "Rules"
 
 [[extra.sections]]
+count = 22
 description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
 path = "en/simulate/"
 title = "Simulation"
 
 [[extra.sections]]
+count = 0
 description = "For engineers: how evidence, windows, quorum, the hold and stand-down work, and what implements each. Links to the source."
 path = "en/architecture/"
 title = "Mechanisms and principles"
 
 [[extra.sections]]
+count = 12
 description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends, the operator and how it relates to a will."
 path = "en/faq/"
 title = "FAQ"
 
 [[extra.sections]]
+count = 0
 description = "What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a detailed paper."
 path = "en/about/"
 title = "About"
@@ -430,14 +2124,14 @@ path = "en/activity/"
 title = "Activity"
 
 [[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
-
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
 
 [[extra.tags]]
 id = "handover"
@@ -445,9 +2139,9 @@ path = "en/topics/safe-handover/"
 title = "Safe handover"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"

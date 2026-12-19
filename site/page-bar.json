@@ -3,9 +3,6 @@
   "allowed": {
     "glossary": [
       "inconsistent"
-    ],
-    "home": [
-      "non-interactive"
     ]
   }
 }

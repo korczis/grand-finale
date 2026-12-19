@@ -1,4 +1,4 @@
-{#- A grid of link cards from `items` (title, description, path, optional image, status, state,
+{#- A grid of link cards from `items` (title, description, path, optional image, count, status, state,
     and for an audience its persona label, fiction mark and "this is you if" line). -#}
 <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {%- for it in items %}
@@ -10,7 +10,7 @@
         {%- if it.status %}<span>{% set st = it.status %}{% set stl = it.status_label %}{% include "gf/parts/status.html" %}</span>{% endif %}
         {%- if it.state %}<span>{% set sv = it.state %}{% set svl = it.state_label %}{% include "gf/parts/state.html" %}</span>{% endif %}
         {%- if it.persona %}<span class="gf-kicker" data-persona-label>{{ it.persona }} <span class="font-normal text-body">· {{ it.fiction }}</span></span>{% endif %}
-        <span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ it.title }}</span>
+        <span class="flex items-baseline justify-between gap-3"><span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ it.title }}</span>{% if it.count %}<span class="shrink-0 rounded-sm bg-neutral-tertiary px-2 py-0.5 font-mono text-sm font-semibold text-heading" data-card-count>{{ it.count }}</span>{% endif %}</span>
         <span class="text-base sm:text-sm text-body">{{ it.description }}</span>
         {%- if it.you_if %}<span class="mt-auto border-s-2 border-brand ps-3 pt-1 text-base sm:text-sm text-heading" data-you-if>{{ it.you_if }}</span>{% endif %}
       </span>

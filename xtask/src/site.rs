@@ -1791,6 +1791,35 @@ fn who_label(reg: &Registry, lang: &str, id: &str) -> String {
     }
 }
 
+/// What a home card tells about the run of an audience's scenario: how many steps, how long it
+/// lasted, how it ended, how many cycles and rules it went through, and one mark per step, so the
+/// card says the run's shape before anyone opens it.
+fn home_run(ctx: &mut Ctx, use_case: &str, lang: &str) -> Value {
+    let scenario = ctx.use_case(use_case).expect("checked").scenario.clone();
+    let all = steps(ctx, &scenario, lang);
+    let summary = sim_summary(ctx, &scenario, lang);
+    let path = ctx.link_use_case(use_case, lang)["path"]
+        .as_str()
+        .unwrap_or_default()
+        .to_string();
+    let rules: std::collections::BTreeSet<&str> = all
+        .iter()
+        .filter_map(|s| s["engine_rule"].as_str())
+        .filter(|r| !r.is_empty())
+        .collect();
+    json!({
+        "steps": all.len(),
+        "span": all.last().map(|s| s["offset"].clone()).unwrap_or_default(),
+        "state": summary["worded"],
+        "state_label": summary["state_label"],
+        "cycles": summary["cycles"],
+        "rules": rules.len(),
+        "released": summary["released"].as_array().map_or(0, Vec::len),
+        "flow": format!("{path}?view=flow"),
+        "marks": all.iter().map(|s| json!({"n": s["n"], "kind": s["kind"], "label": s["label"], "offset": s["offset"]})).collect::<Vec<_>>(),
+    })
+}
+
 fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
     let reg = ctx.reg;
     let sim = &ctx.sims[sim_id];
@@ -2033,18 +2062,16 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 .filter(|s| wanted.contains(&s["engine_rule"].as_str().unwrap_or("")))
                 .collect()
         };
-        let audiences: Vec<Value> = reg
-            .audiences
-            .iter()
-            .map(|a| {
-                let mut l = ctx.link_audience(&a.id, lang);
-                l["situation"] = json!(a.get(lang).situation);
-                l["image_alt"] = json!(ui(&format!("alt_{}", a.motif)));
-                l["portrait"] = json!(portrait(ctx, a));
-                l["opens"] = ctx.opens(a, lang);
-                l
-            })
-            .collect();
+        let mut audiences: Vec<Value> = Vec::new();
+        for a in &reg.audiences {
+            let mut l = ctx.link_audience(&a.id, lang);
+            l["situation"] = json!(a.get(lang).situation);
+            l["image_alt"] = json!(ui(&format!("alt_{}", a.motif)));
+            l["portrait"] = json!(portrait(ctx, a));
+            l["opens"] = ctx.opens(a, lang);
+            l["run"] = home_run(ctx, &a.use_case, lang);
+            audiences.push(l);
+        }
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("home"));
         extra.insert("h1".into(), json!(h.h1));
@@ -2059,6 +2086,22 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         );
         extra.insert("timeline_title".into(), json!(h.timeline_title));
         extra.insert("timeline".into(), json!(timeline));
+        // The whole reference run, for the timeline chart beside the highlighted steps.
+        extra.insert("run_steps".into(), json!(steps(ctx, reference, lang)));
+        let named = reg
+            .use_cases
+            .iter()
+            .find(|u| u.scenario == reference)
+            .map(|u| {
+                ctx.link_use_case(&u.id, lang)["title"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string()
+            });
+        extra.insert(
+            "run_label".into(),
+            json!(format!("{}: {}", ui("timeline"), named.unwrap_or_default())),
+        );
         extra.insert(
             "timeline_sim".into(),
             json!(route(
@@ -2081,6 +2124,28 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 .map(|lesson| link_lesson(lesson, lang))
                 .collect::<Vec<_>>()),
         );
+        // What the live band counts, from the registry the build read.
+        extra.insert(
+            "live_counts".into(),
+            json!([
+                reg.use_cases.len(),
+                reg.rules.len(),
+                reg.features.len(),
+                reg.academy.lesson.len()
+            ]),
+        );
+        // The ways a run of the stories ends, each once, in the order the stories meet them.
+        let mut outcomes: Vec<Value> = Vec::new();
+        for a in &audiences {
+            let state = &a["run"]["state"];
+            if let Some(o) = outcomes.iter_mut().find(|o| &o["state"] == state) {
+                o["count"] = json!(o["count"].as_u64().unwrap_or(0) + 1);
+            } else {
+                outcomes
+                    .push(json!({"state": state, "label": a["run"]["state_label"], "count": 1}));
+            }
+        }
+        extra.insert("outcomes".into(), json!(outcomes));
         extra.insert("audiences_title".into(), json!(h.audiences_title));
         extra.insert("audiences".into(), json!(audiences));
         extra.insert("status_note".into(), json!(h.status_note));
@@ -2134,7 +2199,17 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "about" => (about.title.clone(), about.description.clone()),
                 _ => (sec(key), sec(&format!("{key}_desc"))),
             };
-            json!({"title": title, "description": desc, "path": route(*k, lang, None)})
+            // How many pages the section holds, counted from the registry, never typed.
+            let count = match *key {
+                "academy" => reg.academy.lesson.len(),
+                "use_cases" => reg.use_cases.len(),
+                "features" => reg.features.len(),
+                "rules" => reg.rules.len(),
+                "simulate" => ctx.sims.len(),
+                "faq" => reg.site.faq.len(),
+                _ => 0,
+            };
+            json!({"title": title, "description": desc, "path": route(*k, lang, None), "count": count})
         })
         .chain(reg.catalog.tiles(lang))
         .collect();

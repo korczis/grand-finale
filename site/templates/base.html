@@ -81,8 +81,11 @@
 {%- if ex.graph_src is defined or ex.graphs is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case")) %}
 <script defer src="{{ get_url(path='js/gf-graph.js', cachebust=true) }}"></script>
 {%- endif %}
-{%- if ex.steps is defined or ex.proof is defined %}
+{%- if ex.steps is defined or ex.proof is defined or ex.run_steps is defined %}
 <script defer src="{{ get_url(path='js/gf-timeline.js', cachebust=true) }}"></script>
+{%- endif %}
+{%- if ex.kind is defined and ex.kind == "home" %}
+<script defer src="{{ get_url(path='js/gf-home.js', cachebust=true) }}"></script>
 {%- endif %}
 {%- if ex.session is defined %}
 <script defer src="{{ get_url(path='js/gf-session.js', cachebust=true) }}"></script>

@@ -40,6 +40,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [how.spec.mjs](how.spec.mjs) | How it works (atlas mission 4B): one plan, every situation the engine has run on it. |
 | [journey.spec.mjs](journey.spec.mjs) | The reader's path in each language: home -> audience -> its use case -> a rule it rests on -> the simulation step where that rule decided. |
 | [journeys.spec.mjs](journeys.spec.mjs) | The release journeys of the connector atlas, clicked from the home page as a reader would. |
+| [landing-live.spec.mjs](landing-live.spec.mjs) | The landing's live parts (js/gf-home.js). |
 | [landing-premium.spec.mjs](landing-premium.spec.mjs) | A user-facing landing must remain a genuine entry point, not just a set of pretty cards. |
 | [layout.spec.mjs](layout.spec.mjs) | One container, and width belongs to the layout (rule project.one-container), measured on the built pages: a container never stands in another, all of a page share their edges, and a block in the normal flow fills its parent. |
 | [llms.spec.mjs](llms.spec.mjs) | llms-full.txt on the built site (issue I0021): it has every page of the sitemap once, under the title the page shows, in the part of its language, and llms.txt leads to it. |

@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "en/topics/your-own-rules/"
 alt_lang = "en"
-count = 102
+count = 103
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "own-rules"
 kind = "topic"
@@ -220,6 +220,15 @@ path = ""
 [[extra.crumbs]]
 label = "Témata"
 path = "temata/"
+
+[[extra.groups]]
+at = ""
+title = "Grand Finale: když se neozveš, co se má stát?"
+
+[[extra.groups.items]]
+description = "Grand Finale: předem autorizované kroky pro případ, že přestaneš být dosažitelný. Výzvy, přátelé, ochranné lhůty a ověřitelná pravidla. Simulace v prohlížeči."
+path = ""
+title = "Grand Finale: když se neozveš, co se má stát?"
 
 [[extra.groups]]
 at = "jak-to-funguje/"
