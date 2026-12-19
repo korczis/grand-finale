@@ -13,6 +13,7 @@ scope:
   - "scripts/site-build.mjs"
   - "site/"
   - "xtask/src/site.rs"
+  - "xtask/src/masthead.rs"
   - "tests/e2e/"
   - ".ai/repo/rules/project/"
 depends_on: []
